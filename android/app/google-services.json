@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "61140707727",
+    "project_id": "vfoods88",
+    "storage_bucket": "vfoods88.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:61140707727:android:a7f3f8e72069d0756f03fa",
+        "android_client_info": {
+          "package_name": "com.vfoods.vsafe"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDX9OFgQ4jJj49FQ-LAlBkSlwvBUvWJLoY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
