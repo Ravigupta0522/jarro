@@ -1,4 +1,5 @@
 import 'package:vfoods/core/common/theme/colors.dart';
+import 'package:vfoods/gen/assets.gen.dart';
 
 import '../../../../core/helpers/exports.dart';
 
@@ -15,8 +16,9 @@ class LeftLoginBanner extends StatelessWidget {
           color: AppColors.primary,
         ),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Image.asset(),
+            Image.asset(Assets.icons.logo.path),
           ],
         ),
       ),
