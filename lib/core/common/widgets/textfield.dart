@@ -4,7 +4,7 @@ import 'package:vfoods/core/common/theme/colors.dart';
 import 'package:vfoods/core/common/theme/textstyle.dart';
 import 'package:vfoods/core/helpers/extentions.dart';
 
-class CustomTextFormField extends StatefulWidget {
+class AppTextField extends StatefulWidget {
   final TextEditingController? textEditingController;
   final Function(String)? onTextChanged;
   final Function()? onEditComplete;
@@ -39,7 +39,7 @@ class CustomTextFormField extends StatefulWidget {
   final TextStyle? errorStyle;
   final TextStyle? style;
 
-  const CustomTextFormField({
+  const AppTextField({
     super.key,
     this.textEditingController,
     this.onTextChanged,
@@ -77,10 +77,10 @@ class CustomTextFormField extends StatefulWidget {
   });
 
   @override
-  State<CustomTextFormField> createState() => _CustomTextFormFieldState();
+  State<AppTextField> createState() => _AppTextFieldState();
 }
 
-class _CustomTextFormFieldState extends State<CustomTextFormField> {
+class _AppTextFieldState extends State<AppTextField> {
   @override
   Widget build(BuildContext context) {
     return widget.titleText.isNotNullEmptyOrWhitespace
