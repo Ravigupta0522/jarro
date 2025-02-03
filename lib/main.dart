@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/splash/splash.dart';
 
@@ -13,8 +14,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const GetMaterialApp(
-      home: SplashScreen(),
+    return GetMaterialApp(
+      home: const SplashScreen(),
+      initialBinding: BindingsBuilder(() {
+        Get.put(AuthController(), permanent: true);
+      }),
       debugShowCheckedModeBanner: false,
     );
   }
