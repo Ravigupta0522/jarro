@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/dashboard/dashboard_controller.dart';
 import 'package:vfoods/features/dashboard/views/dashboard.dart';
 
 class LoginWidget extends GetWidget<AuthController> {
@@ -48,7 +49,10 @@ class LoginWidget extends GetWidget<AuthController> {
             ),
             PrimaryButton(
               onPressed: () {
-                Get.to(() => DashboardScreen());
+                Get.to(() => DashboardScreen(),
+                    binding: BindingsBuilder.put(
+                      () => DashboardController(),
+                    ));
               },
               text: AppStrings.signIn,
             ),

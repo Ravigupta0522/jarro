@@ -8,22 +8,100 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(color: Colors.teal),
-      width: 250,
+      decoration: const BoxDecoration(color: AppColors.white, boxShadow: [
+        BoxShadow(
+          color: AppColors.black,
+        )
+      ]),
+      width: 200,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Padding(
+            padding: const EdgeInsets.only(left: 15, top: 10),
+            child: const Text(
+              AppStrings.logo,
+              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+            ),
+          ),
+          const SizedBox(
+            height: 15,
+          ),
+          iconRow(
+            isSelected: true,
+            Assets.svg.home.svg(),
+            AppStrings.dashboard,
+            () {},
+          ),
+          iconRow(
+            Assets.svg.home.svg(),
+            AppStrings.products,
+            () {},
+          ),
+          iconRow(
+            Assets.svg.home.svg(),
+            AppStrings.accounts,
+            () {},
+          ),
+          iconRow(
+            Assets.svg.home.svg(),
+            AppStrings.investments,
+            () {},
+          ),
+          iconRow(
+            Assets.svg.home.svg(),
+            AppStrings.creditcard,
+            () {},
+          ),
+          iconRow(
+            Assets.svg.home.svg(),
+            AppStrings.loans,
+            () {},
+          ),
+          iconRow(
+            Assets.svg.home.svg(),
+            AppStrings.services,
+            () {},
+          ),
+          iconRow(
+            Assets.svg.home.svg(),
+            AppStrings.myprivileges,
+            () {},
+          ),
+          iconRow(
+            Assets.svg.home.svg(),
+            AppStrings.settings,
+            () {},
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget iconRow(SvgPicture icon, String text, Function() onTap,
+      {bool isSelected = false}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          color: isSelected ? AppColors.primary : null,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+          child: Row(
             children: [
-              Icon(Icons.home),
+              icon,
+              const SizedBox(
+                width: 10,
+              ),
               Expanded(
                 child: Text(
-                  "data",
-                  style: f16BoldBoldGrey,
+                  text,
+                  style: isSelected ? f16SemiBoldWhite : f16BoldBoldGrey,
                 ),
               )
             ],
-          )
-        ],
+          ),
+        ),
       ),
     );
   }
