@@ -51,6 +51,7 @@ const f15RegularBlack = AppTextStyle(15, regular, AppColors.black);
 const f16RegularGrey = AppTextStyle(16, regular, AppColors.grey);
 const f16RegularWhite = AppTextStyle(16, regular, AppColors.white);
 const f16SemiBoldGrey = AppTextStyle(16, semiBold, AppColors.grey);
+const f16BoldBoldGrey = AppTextStyle(16, bold, AppColors.grey);
 const f16SemiBoldWhite = AppTextStyle(16, semiBold, AppColors.white);
 const f16RegularBlack = AppTextStyle(16, regular, AppColors.black);
 const f16RegularRed = AppTextStyle(16, regular, AppColors.red);
@@ -63,6 +64,7 @@ const f20RegularGrey = AppTextStyle(20, regular, AppColors.grey);
 const f22SemiboldBlack = AppTextStyle(22, semiBold, AppColors.black);
 
 const f26BoldWhite = AppTextStyle(26, bold, AppColors.white);
+const f26BoldBlack = AppTextStyle(26, bold, AppColors.black);
 
 const f14SemiBoldLinkPrimary = AppTextStyle(14, semiBold, AppColors.primary,
     decoration: TextDecoration.underline);

@@ -1,21 +1,24 @@
-import 'package:vfoods/core/common/theme/textstyle.dart';
-import 'package:vfoods/core/common/widgets/buttons.dart';
-import 'package:vfoods/core/common/widgets/textfield.dart';
-import 'package:vfoods/core/helpers/app_strings.dart';
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/gen/assets.gen.dart';
 
 class LoginWidget extends GetWidget<AuthController> {
   const LoginWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    print("object");
     return Expanded(
       child: SizedBox(
         height: Helpers.height,
         child: ListView(
           children: [
+            SizedBox(
+              height: 20,
+            ),
+            const Center(
+              child: Text(
+                AppStrings.welcomeSignin,
+                style: f22SemiboldBlack,
+              ),
+            ),
             Assets.svg.loginGirl.svg(height: 300),
             const AppTextField(
               hintText: AppStrings.userName,
