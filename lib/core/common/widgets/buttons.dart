@@ -1,26 +1,20 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:vfoods/core/common/theme/colors.dart';
-import 'package:vfoods/core/common/theme/textstyle.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
 class PrimaryButton extends RoundedButton {
   const PrimaryButton({
-    required VoidCallback? onPressed,
-    required String text,
-    TextStyle? buttonTextStyle,
-    Color backgroundColor = AppColors.primary,
-    Color foregroundColor = AppColors.white,
-    final IconData? rightIcon,
-    double? borderRadius,
+    required super.onPressed,
+    required super.text,
+    super.buttonTextStyle,
+    super.backgroundColor = AppColors.primary,
+    super.foregroundColor = AppColors.white,
+    super.rightIcon,
+    super.borderRadius,
     super.key,
   }) : super(
-          onPressed: onPressed,
-          text: text,
           height: 48,
-          buttonTextStyle: buttonTextStyle,
-          backgroundColor: backgroundColor,
-          foregroundColor: foregroundColor,
-          rightIcon: rightIcon,
-          borderRadius: borderRadius,
         );
 }
 
