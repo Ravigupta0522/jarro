@@ -17,14 +17,10 @@ class LoginScreen extends GetView<AuthController> {
       //     : null,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return ListView(
+          return Row(
             children: [
-              Row(
-                children: [
-                  if (Helpers.isDesktop) const LeftLoginBanner(),
-                  const LoginWidget(),
-                ],
-              ),
+              if (Helpers.isDesktop) const LeftLoginBanner(),
+              const LoginWidget(),
             ],
           );
         },

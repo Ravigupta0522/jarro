@@ -10,16 +10,16 @@ class LoginWidget extends GetWidget<AuthController> {
 
   @override
   Widget build(BuildContext context) {
+    print("object");
     return Expanded(
-      child: Container(
-        height: Get.height,
-        padding: const EdgeInsets.all(20),
+      child: SizedBox(
+        height: Helpers.height,
         child: ListView(
           children: [
             Assets.svg.loginGirl.svg(height: 300),
             const AppTextField(
-              hintText: "Username",
-              titleText: "Username",
+              hintText: AppStrings.userName,
+              titleText: AppStrings.userName,
             ),
             const SizedBox(
               height: 10,
@@ -42,7 +42,10 @@ class LoginWidget extends GetWidget<AuthController> {
             const SizedBox(
               height: 30,
             ),
-            PrimaryButton(onPressed: () {}, text: "Sign In"),
+            PrimaryButton(
+              onPressed: () {},
+              text: AppStrings.signIn,
+            ),
           ],
         ),
       ),
