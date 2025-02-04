@@ -7,3 +7,6 @@ export 'package:vfoods/features/auth/auth_controller.dart';
 export 'package:vfoods/services/storage_service.dart';
 export 'package:vfoods/core/common/widgets/scaffold.dart';
 export 'package:vfoods/core/helpers/app_helpers.dart';
+export 'package:firebase_core/firebase_core.dart';
+export 'package:flutter/services.dart';
+export 'package:vfoods/firebase_options.dart';
