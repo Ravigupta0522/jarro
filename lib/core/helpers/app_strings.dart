@@ -7,4 +7,7 @@ class AppStrings {
 
   // Forgot Password
   static const forgotPassword = 'Forgot Password?';
+
+  // Dasboard drawer
+  static const dashboard = 'Dashboard';
 }
