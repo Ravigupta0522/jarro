@@ -1,5 +1,4 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:get/get.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/splash/splash.dart';
 import 'package:vfoods/firebase_options.dart';

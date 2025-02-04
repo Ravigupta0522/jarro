@@ -12,68 +12,69 @@ const disabled = AppColors.disabledButtonTextColor;
 const fwbold = TextStyle(fontWeight: extraBold);
 const fwsemibold = TextStyle(fontWeight: semiBold);
 
-const f10RegularBlack = DrivenTextStyle(10, regular, AppColors.black);
-const f10RegularWhite = DrivenTextStyle(10, regular, AppColors.white);
-const f10RegularGrey = DrivenTextStyle(10, regular, AppColors.grey);
+const f10RegularBlack = AppTextStyle(10, regular, AppColors.black);
+const f10RegularWhite = AppTextStyle(10, regular, AppColors.white);
+const f10RegularGrey = AppTextStyle(10, regular, AppColors.grey);
 
-const f12SemiboldBlack = DrivenTextStyle(12, semiBold, AppColors.black);
-const f12SemiboldGrey = DrivenTextStyle(12, semiBold, AppColors.grey);
-const f12SemiboldWhite = DrivenTextStyle(12, semiBold, AppColors.white);
-const f12BoldBlack = DrivenTextStyle(12, bold, AppColors.black);
-const f12BoldWhite = DrivenTextStyle(12, bold, AppColors.white);
-const f12RegularBlack = DrivenTextStyle(12, regular, AppColors.black);
-const f12RegularGrey = DrivenTextStyle(12, regular, AppColors.grey);
+const f12SemiboldBlack = AppTextStyle(12, semiBold, AppColors.black);
+const f12SemiboldGrey = AppTextStyle(12, semiBold, AppColors.grey);
+const f12SemiboldWhite = AppTextStyle(12, semiBold, AppColors.white);
+const f12BoldBlack = AppTextStyle(12, bold, AppColors.black);
+const f12BoldWhite = AppTextStyle(12, bold, AppColors.white);
+const f12RegularBlack = AppTextStyle(12, regular, AppColors.black);
+const f12RegularGrey = AppTextStyle(12, regular, AppColors.grey);
 
-const f13RegularGrey = DrivenTextStyle(13, regular, AppColors.grey);
-const f13RegularBlack = DrivenTextStyle(13, regular, AppColors.black);
+const f13RegularGrey = AppTextStyle(13, regular, AppColors.grey);
+const f13RegularBlack = AppTextStyle(13, regular, AppColors.black);
 
-const f14RegularBlack = DrivenTextStyle(14, regular, AppColors.black);
+const f14RegularBlack = AppTextStyle(14, regular, AppColors.black);
 
-const f14SemiboldBlack = DrivenTextStyle(14, semiBold, AppColors.black);
-const f14SemiboldDisabled = DrivenTextStyle(14, semiBold, disabled);
-const f14SemiboldWhite = DrivenTextStyle(14, semiBold, AppColors.white);
-const f14BoldWhite = DrivenTextStyle(14, bold, AppColors.white);
-const f14SemiboldGrey = DrivenTextStyle(14, semiBold, AppColors.grey);
-const f14SemiBoldWhite = DrivenTextStyle(14, semiBold, AppColors.white);
-const f14BoldBlack = DrivenTextStyle(14, bold, AppColors.black);
-const f14RegularGrey = DrivenTextStyle(14, regular, AppColors.grey);
-const f14RegularLightGrey = DrivenTextStyle(14, regular, AppColors.lightGrey);
-const f14RegularWhite = DrivenTextStyle(14, regular, AppColors.white);
-const f14RegularRed = DrivenTextStyle(14, regular, AppColors.red);
-const f14SemiBoldGreen = DrivenTextStyle(14, semiBold, AppColors.green);
-const f14SemiBoldRed = DrivenTextStyle(14, semiBold, AppColors.red);
-const f14BoldRed = DrivenTextStyle(14, bold, AppColors.red);
-const f14RegularGreyBlue = DrivenTextStyle(14, regular, AppColors.greyBlue);
+const f14SemiboldBlack = AppTextStyle(14, semiBold, AppColors.black);
+const f14SemiboldDisabled = AppTextStyle(14, semiBold, disabled);
+const f14SemiboldWhite = AppTextStyle(14, semiBold, AppColors.white);
+const f14BoldWhite = AppTextStyle(14, bold, AppColors.white);
+const f14SemiboldGrey = AppTextStyle(14, semiBold, AppColors.grey);
+const f14SemiBoldWhite = AppTextStyle(14, semiBold, AppColors.white);
+const f14BoldBlack = AppTextStyle(14, bold, AppColors.black);
+const f14RegularGrey = AppTextStyle(14, regular, AppColors.grey);
+const f14RegularLightGrey = AppTextStyle(14, regular, AppColors.lightGrey);
+const f14RegularWhite = AppTextStyle(14, regular, AppColors.white);
+const f14RegularRed = AppTextStyle(14, regular, AppColors.red);
+const f14SemiBoldGreen = AppTextStyle(14, semiBold, AppColors.green);
+const f14SemiBoldRed = AppTextStyle(14, semiBold, AppColors.red);
+const f14BoldRed = AppTextStyle(14, bold, AppColors.red);
+const f14RegularGreyBlue = AppTextStyle(14, regular, AppColors.greyBlue);
 
-const f15RegularWhite = DrivenTextStyle(15, regular, AppColors.white);
-const f15RegularBlack = DrivenTextStyle(15, regular, AppColors.black);
+const f15RegularWhite = AppTextStyle(15, regular, AppColors.white);
+const f15RegularBlack = AppTextStyle(15, regular, AppColors.black);
 
-const f16RegularGrey = DrivenTextStyle(16, regular, AppColors.grey);
-const f16RegularWhite = DrivenTextStyle(16, regular, AppColors.white);
-const f16SemiBoldGrey = DrivenTextStyle(16, semiBold, AppColors.grey);
-const f16SemiBoldWhite = DrivenTextStyle(16, semiBold, AppColors.white);
-const f16RegularBlack = DrivenTextStyle(16, regular, AppColors.black);
+const f16RegularGrey = AppTextStyle(16, regular, AppColors.grey);
+const f16RegularWhite = AppTextStyle(16, regular, AppColors.white);
+const f16SemiBoldGrey = AppTextStyle(16, semiBold, AppColors.grey);
+const f16SemiBoldWhite = AppTextStyle(16, semiBold, AppColors.white);
+const f16RegularBlack = AppTextStyle(16, regular, AppColors.black);
+const f16RegularRed = AppTextStyle(16, regular, AppColors.red);
 
 const f24ExtraboldPrimary =
-    DrivenTextStyle(24, extraBold, AppColors.primaryAmazon);
+    AppTextStyle(24, extraBold, AppColors.primaryAmazon);
 
-const f20RegularGrey = DrivenTextStyle(20, regular, AppColors.grey);
+const f20RegularGrey = AppTextStyle(20, regular, AppColors.grey);
 
-const f22SemiboldBlack = DrivenTextStyle(22, semiBold, AppColors.black);
+const f22SemiboldBlack = AppTextStyle(22, semiBold, AppColors.black);
 
-const f26BoldWhite = DrivenTextStyle(26, bold, AppColors.white);
+const f26BoldWhite = AppTextStyle(26, bold, AppColors.white);
 
-const f14SemiBoldLinkPrimary = DrivenTextStyle(14, semiBold, AppColors.primary,
+const f14SemiBoldLinkPrimary = AppTextStyle(14, semiBold, AppColors.primary,
     decoration: TextDecoration.underline);
 
-const f16SemiBoldLink = DrivenTextStyle(16, semiBold, AppColors.primary,
+const f16SemiBoldLink = AppTextStyle(16, semiBold, AppColors.primary,
     decoration: TextDecoration.underline);
-const f16SemiBoldLinkTeal = DrivenTextStyle(16, semiBold, AppColors.primary,
+const f16SemiBoldLinkTeal = AppTextStyle(16, semiBold, AppColors.primary,
     decoration: TextDecoration.underline);
 
-const f16SemiBoldLinkWhite = DrivenTextStyle(16, semiBold, AppColors.white,
+const f16SemiBoldLinkWhite = AppTextStyle(16, semiBold, AppColors.white,
     decoration: TextDecoration.underline);
-const f14SemiBoldLinkWhite = DrivenTextStyle(14, semiBold, AppColors.white,
+const f14SemiBoldLinkWhite = AppTextStyle(14, semiBold, AppColors.white,
     decoration: TextDecoration.underline);
 
 const f14SemiboldPurpleUnderline = TextStyle(
@@ -83,8 +84,8 @@ const f14SemiboldPurpleUnderline = TextStyle(
   decoration: TextDecoration.underline,
 );
 
-class DrivenTextStyle extends TextStyle {
-  const DrivenTextStyle(
+class AppTextStyle extends TextStyle {
+  const AppTextStyle(
     double fontSize,
     FontWeight fontWeight,
     Color color, {
