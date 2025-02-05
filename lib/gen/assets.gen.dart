@@ -15,11 +15,15 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/forgot_password-banner.webp
+  AssetGenImage get forgotPasswordBanner =>
+      const AssetGenImage('assets/icons/forgot_password-banner.webp');
+
   /// File path: assets/icons/logo.png
   AssetGenImage get logo => const AssetGenImage('assets/icons/logo.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [logo];
+  List<AssetGenImage> get values => [forgotPasswordBanner, logo];
 }
 
 class $AssetsSvgGen {
