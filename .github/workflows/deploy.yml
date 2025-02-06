@@ -35,3 +35,4 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VFOODS88 }}
           projectId: vfoods88
+          channelId: live
