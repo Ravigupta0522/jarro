@@ -1,6 +1,3 @@
-import 'package:vfoods/core/common/theme/colors.dart';
-import 'package:vfoods/gen/assets.gen.dart';
-
 import '../../../../core/helpers/exports.dart';
 
 class LeftForgotPasswordBanner extends StatelessWidget {
