@@ -1,6 +1,5 @@
 import 'package:vfoods/features/auth/view/widgets/left_login_banner.dart';
 import 'package:vfoods/features/auth/view/widgets/login_widget.dart';
-
 import '../../../core/helpers/exports.dart';
 
 class LoginScreen extends GetView<AuthController> {

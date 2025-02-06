@@ -3,8 +3,8 @@ import 'package:vfoods/gen/assets.gen.dart';
 
 import '../../../../core/helpers/exports.dart';
 
-class LeftForgotPAsswordBanner extends StatelessWidget {
-  const LeftForgotPAsswordBanner({super.key});
+class LeftForgotPasswordBanner extends StatelessWidget {
+  const LeftForgotPasswordBanner({super.key});
 
   @override
   Widget build(BuildContext context) {

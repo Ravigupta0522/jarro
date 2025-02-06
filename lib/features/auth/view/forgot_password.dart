@@ -13,7 +13,7 @@ class ForgotPasswordScreen extends GetView<AuthController> {
         builder: (context, constraints) {
           return Row(
             children: [
-              if (Helpers.isDesktop) const LeftForgotPAsswordBanner(),
+              if (Helpers.isDesktop) const LeftForgotPasswordBanner(),
               const ForgotPasswordWidget(),
             ],
           );
