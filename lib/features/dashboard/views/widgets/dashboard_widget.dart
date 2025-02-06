@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/dashboard/dashboard_controller.dart';
+import 'package:vfoods/features/dashboard/views/widgets/search_bar_widget.dart';
 
 class DashboardWidget extends GetView<DashboardController> {
   const DashboardWidget({super.key});
@@ -8,84 +8,37 @@ class DashboardWidget extends GetView<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              Text(
-                AppStrings.title,
-                style: f16BoldBoldGrey,
-              ),
-              SizedBox(
-                width: 50,
-              ),
-              Expanded(child: AppTextField()),
-              SizedBox(
-                width: 20,
-              ),
-              CircleAvatar(
-                // radius: 25,
-                child: Icon(Icons.notification_add),
-              ),
-              SizedBox(
-                width: 10,
-              ),
-              CircleAvatar(
-                child: Icon(Icons.notification_add),
-              ),
-              SizedBox(
-                width: 10,
-              ),
-              CircleAvatar(
-                child: Icon(Icons.notification_add),
-              )
-            ],
-          ),
-          Padding(
-            padding:
-                const EdgeInsets.only(left: 10, right: 10, top: 30, bottom: 20),
-            child: Wrap(
+      child: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          // crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SearchBarWidget(),
+            const SizedBox(
+              height: 30,
+            ),
+            Wrap(
               spacing: 20,
               runSpacing: 20,
+              alignment: WrapAlignment.start,
               children: [
-                DashboardButtons(
-                    Icon(
+                dashboardButtons(
+                    const Icon(
                       Icons.shopping_basket_sharp,
                       size: 50,
                     ),
                     "12",
                     "New Order"),
-                DashboardButtons(
-                    Icon(
-                      Icons.shopping_basket_sharp,
-                      size: 50,
-                    ),
-                    "12",
-                    "New Order"),
-                DashboardButtons(
-                    Icon(
-                      Icons.shopping_basket_sharp,
-                      size: 50,
-                    ),
-                    "12",
-                    "New Order"),
-                DashboardButtons(
-                    Icon(
-                      Icons.shopping_basket_sharp,
-                      size: 50,
-                    ),
-                    "12",
-                    "New Order"),
-                DashboardButtons(
-                    Icon(
-                      Icons.shopping_basket_sharp,
-                      size: 50,
-                    ),
-                    "12",
-                    "New Order"),
-                DashboardButtons(
-                    Icon(
+                dashboardButtons(
+                  const Icon(
+                    Icons.shopping_basket_sharp,
+                    size: 50,
+                  ),
+                  "12",
+                  "New Order",
+                ),
+                dashboardButtons(
+                    const Icon(
                       Icons.shopping_basket_sharp,
                       size: 50,
                     ),
@@ -93,30 +46,33 @@ class DashboardWidget extends GetView<DashboardController> {
                     "New Order"),
               ],
             ),
-          )
-        ],
+          ],
+        ),
       ),
     );
   }
 
-  Container DashboardButtons(Icon icon, String itemcount, String itemname) {
+  Container dashboardButtons(Icon icon, String itemcount, String itemname) {
     return Container(
       height: 100,
       width: 200,
-      padding: EdgeInsets.all(15),
-      decoration: BoxDecoration(color: AppColors.primary),
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(
+            Radius.circular(10),
+          ),
+          border: Border.all(color: AppColors.primary, width: 3.0)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           icon,
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                itemcount,
-                style: TextStyle(fontSize: 30),
-              ),
-              Text(itemname, style: f15RegularWhite)
+              Text(itemcount, style: f15RegularBlack),
+              Text(itemname, style: f16BoldBoldGrey)
             ],
           )
         ],

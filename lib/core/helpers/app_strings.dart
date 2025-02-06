@@ -11,7 +11,7 @@ class AppStrings {
   static const forgotPassword = 'Forgot Password?';
 
   // Dasboard drawer
-  static const logo = 'vSafe';
+  static const logo = 'vFood';
   static const dashboard = 'Dashboard';
   static const products = 'Products';
   static const accounts = 'Accounts';
@@ -23,4 +23,5 @@ class AppStrings {
   static const settings = 'Settings';
   static const title = 'OverView';
   static const buttontext = 'New Order';
+  static const textfieldtext = 'Search For Somthing';
 }

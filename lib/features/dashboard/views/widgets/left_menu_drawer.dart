@@ -1,4 +1,6 @@
 import 'package:vfoods/features/dashboard/dashboard_controller.dart';
+import 'package:vfoods/features/dashboard/views/dashboard.dart';
+import 'package:vfoods/features/product/view/product.dart';
 
 import '../../../../core/helpers/exports.dart';
 
@@ -17,9 +19,9 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 15, top: 10),
-            child: const Text(
+          const Padding(
+            padding: EdgeInsets.only(left: 15, top: 10),
+            child: Text(
               AppStrings.logo,
               style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
             ),
@@ -31,12 +33,16 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
             isSelected: true,
             Assets.svg.home.svg(),
             AppStrings.dashboard,
-            () {},
+            () {
+              Get.to(() => const DashboardScreen());
+            },
           ),
           iconRow(
             Assets.svg.home.svg(),
             AppStrings.products,
-            () {},
+            () {
+              Get.to(() => const ProductScreen());
+            },
           ),
           iconRow(
             Assets.svg.home.svg(),

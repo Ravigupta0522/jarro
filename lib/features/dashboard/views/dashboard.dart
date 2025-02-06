@@ -1,6 +1,3 @@
-import 'package:vfoods/core/common/theme/colors.dart';
-import 'package:vfoods/features/auth/view/widgets/left_login_banner.dart';
-import 'package:vfoods/features/auth/view/widgets/login_widget.dart';
 import 'package:vfoods/features/dashboard/views/widgets/left_menu_drawer.dart';
 import 'package:vfoods/features/dashboard/views/widgets/dashboard_widget.dart';
 
@@ -12,14 +9,10 @@ class DashboardScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      // appBar: Helpers.isMobile
-      //     ? AppBar(
-      //         title:
-      //       )
-      //     : null,
+      // appBar: Helpers.isMobile ? AppBar() : null,
       // drawer: Helpers.isMobile
       //     ? const Drawer(
-      //         child: LeftLoginBanner(),
+      //         child:
       //       )
       //     : null,
       body: LayoutBuilder(
