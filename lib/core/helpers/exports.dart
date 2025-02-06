@@ -12,5 +12,4 @@ export 'package:vfoods/core/common/theme/textstyle.dart';
 export 'package:vfoods/core/helpers/app_strings.dart';
 export 'package:vfoods/core/common/widgets/buttons.dart';
 export 'package:vfoods/core/common/widgets/textfield.dart';
-
 export 'package:vfoods/gen/assets.gen.dart';

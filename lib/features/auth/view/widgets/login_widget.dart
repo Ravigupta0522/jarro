@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/auth/view/forgot_password.dart';
 
 class LoginWidget extends GetWidget<AuthController> {
   const LoginWidget({super.key});
@@ -10,7 +11,7 @@ class LoginWidget extends GetWidget<AuthController> {
         height: Helpers.height,
         child: ListView(
           children: [
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             const Center(
@@ -36,11 +37,14 @@ class LoginWidget extends GetWidget<AuthController> {
             const SizedBox(
               height: 10,
             ),
-            const Align(
+            Align(
                 alignment: Alignment.centerRight,
-                child: Text(
-                  AppStrings.forgotPassword,
-                  style: f16SemiBoldLink,
+                child: TextButton(
+                  onPressed: () => Get.to(() => const ForgotPasswordScreen()),
+                  child: const Text(
+                    AppStrings.forgotPassword,
+                    style: f16SemiBoldLink,
+                  ),
                 )),
             const SizedBox(
               height: 30,
