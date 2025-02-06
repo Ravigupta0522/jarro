@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 class AppStrings {
   // Login Screen
   static const password = 'Password';

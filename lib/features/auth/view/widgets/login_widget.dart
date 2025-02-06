@@ -12,7 +12,7 @@ class LoginWidget extends GetWidget<AuthController> {
         height: Helpers.height,
         child: ListView(
           children: [
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             const Center(
@@ -49,7 +49,7 @@ class LoginWidget extends GetWidget<AuthController> {
             ),
             PrimaryButton(
               onPressed: () {
-                Get.to(() => DashboardScreen(),
+                Get.to(() => const DashboardScreen(),
                     binding: BindingsBuilder.put(
                       () => DashboardController(),
                     ));
