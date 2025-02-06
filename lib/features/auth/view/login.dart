@@ -1,6 +1,5 @@
 import 'package:vfoods/features/auth/view/widgets/left_login_banner.dart';
 import 'package:vfoods/features/auth/view/widgets/login_widget.dart';
-
 import '../../../core/helpers/exports.dart';
 
 class LoginScreen extends GetView<AuthController> {
@@ -9,7 +8,11 @@ class LoginScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      // appBar: Helpers.isMobile ? AppBar() : null,
+      // appBar: Helpers.isMobile
+      //     ? AppBar(
+      //         title:
+      //       )
+      //     : null,
       // drawer: Helpers.isMobile
       //     ? const Drawer(
       //         child: LeftLoginBanner(),
@@ -17,14 +20,10 @@ class LoginScreen extends GetView<AuthController> {
       //     : null,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return ListView(
+          return Row(
             children: [
-              Row(
-                children: [
-                  if (Helpers.isDesktop) const LeftLoginBanner(),
-                  const LoginWidget(),
-                ],
-              ),
+              if (Helpers.isDesktop) const LeftLoginBanner(),
+              const LoginWidget(),
             ],
           );
         },

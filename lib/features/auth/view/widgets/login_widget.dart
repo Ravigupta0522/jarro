@@ -1,9 +1,5 @@
-import 'package:vfoods/core/common/theme/textstyle.dart';
-import 'package:vfoods/core/common/widgets/buttons.dart';
-import 'package:vfoods/core/common/widgets/textfield.dart';
-import 'package:vfoods/core/helpers/app_strings.dart';
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/gen/assets.gen.dart';
+import 'package:vfoods/features/auth/view/forgot_password.dart';
 
 class LoginWidget extends GetWidget<AuthController> {
   const LoginWidget({super.key});
@@ -11,15 +7,23 @@ class LoginWidget extends GetWidget<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Container(
-        height: Get.height,
-        padding: const EdgeInsets.all(20),
+      child: SizedBox(
+        height: Helpers.height,
         child: ListView(
           children: [
+            const SizedBox(
+              height: 20,
+            ),
+            const Center(
+              child: Text(
+                AppStrings.welcomeSignin,
+                style: f22SemiboldBlack,
+              ),
+            ),
             Assets.svg.loginGirl.svg(height: 300),
             const AppTextField(
-              hintText: "Username",
-              titleText: "Username",
+              hintText: AppStrings.userName,
+              titleText: AppStrings.userName,
             ),
             const SizedBox(
               height: 10,
@@ -33,16 +37,22 @@ class LoginWidget extends GetWidget<AuthController> {
             const SizedBox(
               height: 10,
             ),
-            const Align(
+            Align(
                 alignment: Alignment.centerRight,
-                child: Text(
-                  AppStrings.forgotPassword,
-                  style: f16SemiBoldLink,
+                child: TextButton(
+                  onPressed: () => Get.to(() => const ForgotPasswordScreen()),
+                  child: const Text(
+                    AppStrings.forgotPassword,
+                    style: f16SemiBoldLink,
+                  ),
                 )),
             const SizedBox(
               height: 30,
             ),
-            PrimaryButton(onPressed: () {}, text: "Sign In"),
+            PrimaryButton(
+              onPressed: () {},
+              text: AppStrings.signIn,
+            ),
           ],
         ),
       ),
