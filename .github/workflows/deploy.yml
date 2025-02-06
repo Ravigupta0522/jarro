@@ -15,14 +15,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install dependencies
-        run: flutter pub get
-        
+      
       - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.22.3"
+
+      - name: Install dependencies
+        run: flutter pub get
+        
+
 
       - name: Build Flutter Web
         run: flutter build web
