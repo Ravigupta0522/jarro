@@ -49,7 +49,7 @@ class $AssetsSvgGen {
 
   /// List of all assets
   List<SvgGenImage> get values =>
-      [forgotPasswordAmico, mailSentRafiki, loginGirl, setNewPassword];
+      [forgotPasswordAmico, mailSentRafiki, home, loginGirl, setNewPassword];
 }
 
 class Assets {
