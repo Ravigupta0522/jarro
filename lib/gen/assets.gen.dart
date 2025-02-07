@@ -37,6 +37,9 @@ class $AssetsSvgGen {
   SvgGenImage get mailSentRafiki =>
       const SvgGenImage('assets/svg/Mail sent-rafiki.svg');
 
+  /// File path: assets/svg/home.svg
+  SvgGenImage get home => const SvgGenImage('assets/svg/home.svg');
+
   /// File path: assets/svg/login_girl.svg
   SvgGenImage get loginGirl => const SvgGenImage('assets/svg/login_girl.svg');
 
@@ -46,7 +49,7 @@ class $AssetsSvgGen {
 
   /// List of all assets
   List<SvgGenImage> get values =>
-      [forgotPasswordAmico, mailSentRafiki, loginGirl, setNewPassword];
+      [forgotPasswordAmico, mailSentRafiki, home, loginGirl, setNewPassword];
 }
 
 class Assets {
