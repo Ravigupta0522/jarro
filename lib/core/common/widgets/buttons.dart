@@ -1,6 +1,5 @@
 // ignore_for_file: deprecated_member_use
 
-import 'package:vfoods/core/common/theme/colors.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
 class PrimaryButton extends RoundedButton {
