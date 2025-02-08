@@ -1,0 +1,1 @@
+enum HomeScreenType { dashboard, inventory }

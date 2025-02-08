@@ -1,7 +1,3 @@
-import 'package:vfoods/features/dashboard/dashboard_controller.dart';
-import 'package:vfoods/features/dashboard/views/dashboard.dart';
-import 'package:vfoods/features/product/view/product.dart';
-
 import '../../../../core/helpers/exports.dart';
 
 class LeftMenuDrawer extends GetWidget<DashboardController> {
@@ -16,75 +12,86 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
         )
       ]),
       width: 200,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Padding(
-            padding: EdgeInsets.only(left: 15, top: 10),
-            child: Text(
-              AppStrings.logo,
-              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+      child: Obx(() => SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                logo(),
+                const SizedBox(
+                  height: 15,
+                ),
+                iconRow(
+                  isSelected:
+                      controller.selectedScreen() == HomeScreenType.dashboard,
+                  Assets.svg.home.path,
+                  AppStrings.dashboard,
+                  () {
+                    controller.selectedScreen(HomeScreenType.dashboard);
+                    Get.to(() => const DashboardScreen());
+                  },
+                ),
+                iconRow(
+                  isSelected:
+                      controller.selectedScreen() == HomeScreenType.inventory,
+                  Assets.svg.home.path,
+                  AppStrings.products,
+                  () {
+                    controller.selectedScreen(HomeScreenType.inventory);
+                    Get.to(() => const InventoryScreen());
+                  },
+                ),
+                iconRow(
+                  Assets.svg.home.path,
+                  AppStrings.accounts,
+                  () {},
+                ),
+                iconRow(
+                  Assets.svg.home.path,
+                  AppStrings.investments,
+                  () {},
+                ),
+                iconRow(
+                  Assets.svg.home.path,
+                  AppStrings.creditcard,
+                  () {},
+                ),
+                iconRow(
+                  Assets.svg.home.path,
+                  AppStrings.loans,
+                  () {},
+                ),
+                iconRow(
+                  Assets.svg.home.path,
+                  AppStrings.services,
+                  () {},
+                ),
+                iconRow(
+                  Assets.svg.home.path,
+                  AppStrings.myprivileges,
+                  () {},
+                ),
+                iconRow(
+                  Assets.svg.home.path,
+                  AppStrings.settings,
+                  () {},
+                ),
+              ],
             ),
-          ),
-          const SizedBox(
-            height: 15,
-          ),
-          iconRow(
-            isSelected: true,
-            Assets.svg.home.svg(),
-            AppStrings.dashboard,
-            () {
-              Get.to(() => const DashboardScreen());
-            },
-          ),
-          iconRow(
-            Assets.svg.home.svg(),
-            AppStrings.products,
-            () {
-              Get.to(() => const ProductScreen());
-            },
-          ),
-          iconRow(
-            Assets.svg.home.svg(),
-            AppStrings.accounts,
-            () {},
-          ),
-          iconRow(
-            Assets.svg.home.svg(),
-            AppStrings.investments,
-            () {},
-          ),
-          iconRow(
-            Assets.svg.home.svg(),
-            AppStrings.creditcard,
-            () {},
-          ),
-          iconRow(
-            Assets.svg.home.svg(),
-            AppStrings.loans,
-            () {},
-          ),
-          iconRow(
-            Assets.svg.home.svg(),
-            AppStrings.services,
-            () {},
-          ),
-          iconRow(
-            Assets.svg.home.svg(),
-            AppStrings.myprivileges,
-            () {},
-          ),
-          iconRow(
-            Assets.svg.home.svg(),
-            AppStrings.settings,
-            () {},
-          ),
-        ],
+          )),
+    );
+  }
+
+  Padding logo() {
+    return const Padding(
+      padding: EdgeInsets.only(left: 15, top: 10),
+      child: Text(
+        AppStrings.logo,
+        style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
       ),
     );
   }
 
-  Widget iconRow(SvgPicture icon, String text, Function() onTap,
+  Widget iconRow(String icon, String text, Function() onTap,
       {bool isSelected = false}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
@@ -95,7 +102,10 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
           child: Row(
             children: [
-              icon,
+              SvgPicture.asset(
+                icon,
+                color: isSelected ? AppColors.white : null,
+              ),
               const SizedBox(
                 width: 10,
               ),
