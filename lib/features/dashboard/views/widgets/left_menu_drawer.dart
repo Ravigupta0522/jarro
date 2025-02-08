@@ -6,6 +6,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: Helpers.height,
       decoration: const BoxDecoration(color: AppColors.white, boxShadow: [
         BoxShadow(
           color: AppColors.black,

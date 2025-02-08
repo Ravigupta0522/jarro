@@ -6,17 +6,20 @@ class DashboardWidget extends GetView<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          // crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SearchBarWidget(),
-            const SizedBox(
-              height: 30,
-            ),
-            menuButtons(),
-          ],
+      child: SizedBox(
+        height: Helpers.height,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            // crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SearchBarWidget(),
+              const SizedBox(
+                height: 30,
+              ),
+              menuButtons(),
+            ],
+          ),
         ),
       ),
     );
