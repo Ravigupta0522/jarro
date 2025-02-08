@@ -32,4 +32,10 @@ class AppStrings {
   static const newPassword = "New Password";
   static const confirmPassword = "Confirm Password";
   static const setNewPassword = "Set New Password";
+
+  //Inventory Screen
+  static const category = "Category";
+  static const categories = "Categories";
+  static const tables = "Tables";
+  static const product = "Product";
 }

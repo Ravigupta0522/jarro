@@ -1,10 +1,10 @@
 import 'package:vfoods/features/dashboard/views/widgets/left_menu_drawer.dart';
-import 'package:vfoods/features/product/view/widget/product_widget.dart';
+import 'package:vfoods/features/inventory/view/widget/product_widget.dart';
 
 import '../../../core/helpers/exports.dart';
 
-class ProductScreen extends GetView<AuthController> {
-  const ProductScreen({super.key});
+class InventoryScreen extends GetView<AuthController> {
+  const InventoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class ProductScreen extends GetView<AuthController> {
           return Row(
             children: [
               if (Helpers.isDesktop) const LeftMenuDrawer(),
-              ProductWidget(),
+              const ProductWidget(),
             ],
           );
         },

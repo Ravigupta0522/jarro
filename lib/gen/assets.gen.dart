@@ -37,6 +37,19 @@ class $AssetsSvgGen {
   SvgGenImage get mailSentRafiki =>
       const SvgGenImage('assets/svg/Mail sent-rafiki.svg');
 
+  /// File path: assets/svg/add_order.svg
+  SvgGenImage get addOrder => const SvgGenImage('assets/svg/add_order.svg');
+
+  /// File path: assets/svg/categories.svg
+  SvgGenImage get categories => const SvgGenImage('assets/svg/categories.svg');
+
+  /// File path: assets/svg/clock.svg
+  SvgGenImage get clock => const SvgGenImage('assets/svg/clock.svg');
+
+  /// File path: assets/svg/foodProducts.svg
+  SvgGenImage get foodProducts =>
+      const SvgGenImage('assets/svg/foodProducts.svg');
+
   /// File path: assets/svg/home.svg
   SvgGenImage get home => const SvgGenImage('assets/svg/home.svg');
 
@@ -47,9 +60,22 @@ class $AssetsSvgGen {
   SvgGenImage get setNewPassword =>
       const SvgGenImage('assets/svg/set new password.svg');
 
+  /// File path: assets/svg/tables.svg
+  SvgGenImage get tables => const SvgGenImage('assets/svg/tables.svg');
+
   /// List of all assets
-  List<SvgGenImage> get values =>
-      [forgotPasswordAmico, mailSentRafiki, home, loginGirl, setNewPassword];
+  List<SvgGenImage> get values => [
+        forgotPasswordAmico,
+        mailSentRafiki,
+        addOrder,
+        categories,
+        clock,
+        foodProducts,
+        home,
+        loginGirl,
+        setNewPassword,
+        tables
+      ];
 }
 
 class Assets {

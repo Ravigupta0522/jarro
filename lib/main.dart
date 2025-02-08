@@ -21,6 +21,7 @@ class MyApp extends StatelessWidget {
         Get.put(AuthController(), permanent: true);
       }),
       debugShowCheckedModeBanner: false,
+      defaultTransition: Transition.noTransition,
     );
   }
 }

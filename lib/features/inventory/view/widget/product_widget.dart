@@ -1,0 +1,51 @@
+import 'package:vfoods/core/helpers/exports.dart';
+
+import 'package:vfoods/features/inventory/inventory_controller.dart';
+
+class ProductWidget extends GetView<InventoryController> {
+  const ProductWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+        child: SizedBox(
+      height: Get.height,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            menuButtons(),
+          ],
+        ),
+      ),
+    ));
+  }
+
+  Wrap menuButtons() {
+    return Wrap(
+      spacing: 20,
+      runSpacing: 20,
+      alignment: WrapAlignment.start,
+      children: [
+        DashboardButton(
+          iconPath: Assets.svg.categories.path,
+          itemCount: "12",
+          itemName: AppStrings.categories,
+          onTap: () {},
+        ),
+        DashboardButton(
+          iconPath: Assets.svg.foodProducts.path,
+          itemCount: "10",
+          itemName: AppStrings.products,
+          onTap: () {},
+        ),
+        DashboardButton(
+          iconPath: Assets.svg.tables.path,
+          itemCount: "10",
+          itemName: AppStrings.tables,
+          onTap: () {},
+        ),
+      ],
+    );
+  }
+}
