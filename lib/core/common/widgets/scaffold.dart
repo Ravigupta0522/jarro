@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/dashboard/views/widgets/left_menu_drawer.dart';
 
 class AppScaffold extends StatelessWidget {
   const AppScaffold(
@@ -12,8 +13,13 @@ class AppScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: appBar,
-        drawer: drawer,
+        appBar: (Helpers.isMobile ? appBar : null),
+        drawer: Helpers.isMobile
+            ? drawer ??
+                const Drawer(
+                  child: LeftMenuDrawer(),
+                )
+            : null,
         backgroundColor: backgroundColor,
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
