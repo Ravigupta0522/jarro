@@ -20,4 +20,4 @@ export 'package:vfoods/features/dashboard/dashboard_controller.dart';
 export 'package:vfoods/features/dashboard/views/widgets/dashboard_button.dart';
 export 'package:vfoods/features/dashboard/views/widgets/search_bar_widget.dart';
 export 'package:vfoods/features/dashboard/views/dashboard.dart';
-export 'package:vfoods/features/inventory/view/product.dart';
+export 'package:vfoods/features/inventory/view/inventory.dart';

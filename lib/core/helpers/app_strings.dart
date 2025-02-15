@@ -12,7 +12,7 @@ class AppStrings {
   // Dasboard drawer
   static const logo = 'vFood';
   static const dashboard = 'Dashboard';
-  static const products = 'Products';
+  static const inventory = 'Inventory';
   static const accounts = 'Accounts';
   static const investments = 'investments';
   static const creditcard = 'Credit Cards';
@@ -38,4 +38,25 @@ class AppStrings {
   static const categories = "Categories";
   static const tables = "Tables";
   static const product = "Product";
+
+  // Categories screen
+  static const categoryheader = 'Food Categories';
+  static const categoryTextfield = 'Search Categories...';
+  static const addcategories = 'Add Categories';
+
+  //Tables Screen
+  static const tableheader = 'Tables';
+
+  //Menu Screen
+  static const menuheader = 'Menu';
+
+  //order Screen
+  static const orderheader = 'Order';
+
+  //analytics screen
+  static const analyticsheader = 'Analytics';
+
+  // image
+  static const url =
+      'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?cs=srgb&dl=pexels-chanwalrus-958545.jpg&fm=jpg';
 }

@@ -1,7 +1,6 @@
-import 'package:vfoods/features/dashboard/views/widgets/left_menu_drawer.dart';
-import 'package:vfoods/features/inventory/view/widget/product_widget.dart';
-
 import '../../../core/helpers/exports.dart';
+import '../../dashboard/views/widgets/left_menu_drawer.dart';
+import 'widget/Inventory_widget.dart';
 
 class InventoryScreen extends GetView<AuthController> {
   const InventoryScreen({super.key});
@@ -15,7 +14,7 @@ class InventoryScreen extends GetView<AuthController> {
           return Row(
             children: [
               if (Helpers.isDesktop) const LeftMenuDrawer(),
-              const ProductWidget(),
+              const InventoryWidget(),
             ],
           );
         },
