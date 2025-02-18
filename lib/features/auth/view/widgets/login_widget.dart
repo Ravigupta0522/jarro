@@ -1,6 +1,4 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/dashboard/dashboard_controller.dart';
-import 'package:vfoods/features/dashboard/views/dashboard.dart';
 import 'package:vfoods/features/auth/view/forgot_password.dart';
 
 class LoginWidget extends GetWidget<AuthController> {

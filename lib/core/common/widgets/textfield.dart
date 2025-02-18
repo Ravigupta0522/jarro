@@ -12,6 +12,7 @@ class AppTextField extends StatefulWidget {
   final String? Function(String?)? onValidate;
   final bool isObscureText;
   final IconData? suffixIcon;
+  final IconData? prefixIcon;
   final FocusNode? focusNode;
   final List<TextInputFormatter>? textInputFormatters;
   final BorderSide? enabledBorder;
@@ -47,6 +48,7 @@ class AppTextField extends StatefulWidget {
     this.isObscureText = false,
     this.onValidate,
     this.suffixIcon,
+    this.prefixIcon,
     this.onSuffixIconPressed,
     this.focusNode,
     this.textInputFormatters,
