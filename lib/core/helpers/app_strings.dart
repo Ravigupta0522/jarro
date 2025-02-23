@@ -20,7 +20,7 @@ class AppStrings {
   static const services = 'Services';
   static const myprivileges = 'My Privileges';
   static const settings = 'Settings';
-  static const title = 'OverView';
+  static const overview = 'OverView';
   static const buttontext = 'New Order';
   static const textfieldtext = 'Search For Somthing';
   static const emailHint = "Your Email Address";

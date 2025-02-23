@@ -49,17 +49,18 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                 iconRow(
                   isSelected:
                       controller.selectedScreen() == HomeScreenType.categories,
-                  Assets.svg.home.path,
+                  Assets.svg.categories.path,
                   AppStrings.categories,
                   () {
                     controller.selectedScreen(HomeScreenType.categories);
                     Get.to(() => const CategoriesScreen());
                   },
+                  size: 24,
                 ),
                 iconRow(
                   isSelected:
                       controller.selectedScreen() == HomeScreenType.tables,
-                  Assets.svg.home.path,
+                  Assets.svg.tables.path,
                   AppStrings.tableheader,
                   () {
                     controller.selectedScreen(HomeScreenType.tables);
@@ -79,7 +80,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                 iconRow(
                   isSelected:
                       controller.selectedScreen() == HomeScreenType.order,
-                  Assets.svg.home.path,
+                  Assets.svg.addOrder.path,
                   AppStrings.orderheader,
                   () {
                     controller.selectedScreen(HomeScreenType.order);
@@ -113,7 +114,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   }
 
   Widget iconRow(String icon, String text, Function() onTap,
-      {bool isSelected = false}) {
+      {bool isSelected = false, double size = 30}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: InkWell(
@@ -125,6 +126,8 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
             children: [
               SvgPicture.asset(
                 icon,
+                width: size,
+                height: size,
                 color: isSelected ? AppColors.white : null,
               ),
               const SizedBox(

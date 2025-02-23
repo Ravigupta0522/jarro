@@ -21,10 +21,7 @@ class AppScaffold extends StatelessWidget {
                 )
             : null,
         backgroundColor: backgroundColor,
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: body,
-        ),
+        body: body,
       ),
     );
   }

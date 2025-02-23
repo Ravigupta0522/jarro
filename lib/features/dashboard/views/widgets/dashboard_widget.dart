@@ -9,11 +9,10 @@ class DashboardWidget extends GetView<DashboardController> {
       child: SizedBox(
         height: Helpers.height,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20.0),
           child: Column(
             // crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SearchBarWidget(),
+              const DashboardTopWidget(),
               const SizedBox(
                 height: 30,
               ),
