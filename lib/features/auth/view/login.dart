@@ -8,24 +8,11 @@ class LoginScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      // appBar: Helpers.isMobile
-      //     ? AppBar(
-      //         title:
-      //       )
-      //     : null,
-      // drawer: Helpers.isMobile
-      //     ? const Drawer(
-      //         child: LeftLoginBanner(),
-      //       )
-      //     : null,
+      isShowAppBar: false,
+      leftSideWidget: const LeftLoginBanner(),
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return Row(
-            children: [
-              if (Helpers.isDesktop) const LeftLoginBanner(),
-              const LoginWidget(),
-            ],
-          );
+          return const LoginWidget();
         },
       ),
     );

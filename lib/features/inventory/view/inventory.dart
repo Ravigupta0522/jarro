@@ -1,5 +1,4 @@
 import '../../../core/helpers/exports.dart';
-import '../../dashboard/views/widgets/left_menu_drawer.dart';
 import 'widget/Inventory_widget.dart';
 
 class InventoryScreen extends GetView<AuthController> {
@@ -11,12 +10,7 @@ class InventoryScreen extends GetView<AuthController> {
       appBar: AppBar(),
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return Row(
-            children: [
-              if (Helpers.isDesktop) const LeftMenuDrawer(),
-              const InventoryWidget(),
-            ],
-          );
+          return const InventoryWidget();
         },
       ),
     );

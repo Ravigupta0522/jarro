@@ -21,3 +21,6 @@ export 'package:vfoods/features/dashboard/views/widgets/dashboard_button.dart';
 export 'package:vfoods/core/common/widgets/top_bar_widget.dart';
 export 'package:vfoods/features/dashboard/views/dashboard.dart';
 export 'package:vfoods/features/inventory/view/inventory.dart';
+export 'package:vfoods/features/dashboard/views/widgets/left_menu_drawer.dart';
+export 'package:vfoods/core/common/widgets/action_button_widget.dart';
+export 'package:vfoods/features/categories/categories_controller.dart';

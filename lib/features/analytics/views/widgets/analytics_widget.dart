@@ -1,31 +1,29 @@
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/anlytics/analytics_controller.dart';
+import 'package:vfoods/features/analytics/analytics_controller.dart';
 
 class AnalyticsWidget extends GetView<AnalyticsController> {
   const AnalyticsWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: ListView(children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text("Overview of your restaurant's performance",
-                  style: f16RegularGrey),
-              const SizedBox(height: 16),
-              _buildMetricsCard(),
-              const SizedBox(height: 20),
-              _buildChartsSection(),
-              const SizedBox(height: 20),
-              _buildTopSellingItemsTable(),
-            ],
-          ),
-        ]),
-      ),
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: ListView(children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text("Overview of your restaurant's performance",
+                style: f16RegularGrey),
+            const SizedBox(height: 16),
+            _buildMetricsCard(),
+            const SizedBox(height: 20),
+            _buildChartsSection(),
+            const SizedBox(height: 20),
+            _buildTopSellingItemsTable(),
+          ],
+        ),
+      ]),
     );
   }
 

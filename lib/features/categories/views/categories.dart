@@ -1,7 +1,5 @@
-import 'package:vfoods/core/common/widgets/action_button_widget.dart';
 import 'package:vfoods/features/categories/categories_controller.dart';
-import 'package:vfoods/features/categories/views/widgets/categories_widget.dart';
-import 'package:vfoods/features/dashboard/views/widgets/left_menu_drawer.dart';
+import 'package:vfoods/features/categories/views/widgets/categories_content.dart';
 import '../../../core/helpers/exports.dart';
 
 class CategoriesScreen extends GetView<CategoriesController> {
@@ -10,19 +8,9 @@ class CategoriesScreen extends GetView<CategoriesController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      appBar: Helpers.isMobile
-          ? AppBar(
-              title: const TopHeaderWidget(),
-            )
-          : null,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return Row(
-            children: [
-              if (Helpers.isDesktop) const LeftMenuDrawer(),
-              const CategoriesWidget(),
-            ],
-          );
+          return const CategoriesWidget();
         },
       ),
       floatingActionButton: ActionButtonWidget(

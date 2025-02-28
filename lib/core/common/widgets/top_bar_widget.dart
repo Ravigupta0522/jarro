@@ -6,7 +6,7 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+      padding: const EdgeInsets.all(20),
       margin: const EdgeInsets.only(bottom: 10),
       color: AppColors.white,
       child: Row(
@@ -15,27 +15,23 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
                 getHeaderText(),
                 style: f16BoldBoldGrey,
               )),
-          const Spacer(),
-          const CircleAvatar(
-            backgroundColor: AppColors.primary,
-            child: Icon(
-              Icons.notifications,
-              color: AppColors.white,
-            ),
-          ),
-          const SizedBox(
-            width: 10,
-          ),
-          const CircleAvatar(
-            backgroundColor: AppColors.primary,
-            child: Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Icon(
-                Icons.person,
-                color: AppColors.white,
+          const Expanded(
+              child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Icon(
+                Icons.notifications,
+                color: AppColors.primary,
               ),
-            ),
-          ),
+              SizedBox(
+                width: 10,
+              ),
+              Icon(
+                Icons.person,
+                color: AppColors.primary,
+              ),
+            ],
+          ))
         ],
       ),
     );

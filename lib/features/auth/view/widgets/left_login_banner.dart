@@ -8,7 +8,6 @@ class LeftLoginBanner extends StatelessWidget {
     return Expanded(
       child: Container(
         height: Helpers.height,
-        margin: const EdgeInsets.only(right: 20),
         decoration: const BoxDecoration(
           color: AppColors.primary,
         ),

@@ -14,7 +14,7 @@ class InventoryWidget extends GetView<InventoryController> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            const TopHeaderWidget(),
+            if (Helpers.isDesktop) const TopHeaderWidget(),
             menuButtons(),
           ],
         ),

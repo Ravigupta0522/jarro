@@ -1,5 +1,4 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import '../../categories_controller.dart';
 import 'menu_card.dart';
 
 class CategoriesWidget extends GetView<CategoriesController> {

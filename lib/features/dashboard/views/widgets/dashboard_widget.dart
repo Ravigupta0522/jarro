@@ -5,20 +5,18 @@ class DashboardWidget extends GetView<DashboardController> {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: SizedBox(
-        height: Helpers.height,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const TopHeaderWidget(),
-              const SizedBox(
-                height: 30,
-              ),
-              menuButtons(),
-            ],
-          ),
+    return SizedBox(
+      height: Helpers.height,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (Helpers.isDesktop) const TopHeaderWidget(),
+            const SizedBox(
+              height: 30,
+            ),
+            menuButtons(),
+          ],
         ),
       ),
     );
