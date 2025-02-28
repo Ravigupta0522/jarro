@@ -16,11 +16,25 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
                 style: f16BoldBoldGrey,
               )),
           const Spacer(),
-          CircleAvatar(
-            child: Assets.svg.notification.svg(),
+          const CircleAvatar(
+            backgroundColor: AppColors.primary,
+            child: Icon(
+              Icons.notifications,
+              color: AppColors.white,
+            ),
           ),
-          CircleAvatar(
-            child: Assets.svg.notification.svg(),
+          const SizedBox(
+            width: 10,
+          ),
+          const CircleAvatar(
+            backgroundColor: AppColors.primary,
+            child: Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Icon(
+                Icons.person,
+                color: AppColors.white,
+              ),
+            ),
           ),
         ],
       ),

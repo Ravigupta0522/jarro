@@ -10,13 +10,11 @@ class CategoriesScreen extends GetView<CategoriesController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      // appBar: Helpers.isMobile ? AppBar() : null,
-
-      // drawer: Helpers.isMobile
-      //     ? const Drawer(
-      //         child:
-      //       )
-      //     : null,
+      appBar: Helpers.isMobile
+          ? AppBar(
+              title: const TopHeaderWidget(),
+            )
+          : null,
       body: LayoutBuilder(
         builder: (context, constraints) {
           return Row(

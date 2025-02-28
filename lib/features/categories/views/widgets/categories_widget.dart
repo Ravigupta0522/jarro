@@ -9,9 +9,9 @@ class CategoriesWidget extends GetView<CategoriesController> {
   Widget build(BuildContext context) {
     return Expanded(
         child: ListView(
-      children: const [
-        TopHeaderWidget(),
-        Padding(
+      children: [
+        if (Helpers.isDesktop) const TopHeaderWidget(),
+        const Padding(
           padding: EdgeInsets.symmetric(horizontal: 18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -25,23 +25,25 @@ class CategoriesWidget extends GetView<CategoriesController> {
               SizedBox(
                 height: 20,
               ),
-              Wrap(
-                spacing: 5,
-                runSpacing: 10,
-                children: [
-                  CategoryCard(
-                      icon: Icons.bolt, title: "Main Course", itemCount: 32),
-                  CategoryCard(
-                      icon: Icons.local_drink,
-                      title: "Beverages",
-                      itemCount: 18),
-                  CategoryCard(
-                      icon: Icons.bolt, title: "Main Course", itemCount: 32),
-                  CategoryCard(
-                      icon: Icons.local_drink,
-                      title: "Beverages",
-                      itemCount: 18),
-                ],
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceEvenly,
+                  children: [
+                    CategoryCard(
+                        icon: Icons.bolt, title: "Main Course", itemCount: 32),
+                    CategoryCard(
+                        icon: Icons.local_drink,
+                        title: "Beverages",
+                        itemCount: 18),
+                    CategoryCard(
+                        icon: Icons.bolt, title: "Main Course", itemCount: 32),
+                    CategoryCard(
+                        icon: Icons.local_drink,
+                        title: "Beverages",
+                        itemCount: 18),
+                  ],
+                ),
               )
             ],
           ),

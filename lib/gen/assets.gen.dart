@@ -63,6 +63,9 @@ class $AssetsSvgGen {
   SvgGenImage get notification =>
       const SvgGenImage('assets/svg/notification.svg');
 
+  /// File path: assets/svg/profile.svg
+  SvgGenImage get profile => const SvgGenImage('assets/svg/profile.svg');
+
   /// File path: assets/svg/set new password.svg
   SvgGenImage get setNewPassword =>
       const SvgGenImage('assets/svg/set new password.svg');
@@ -82,6 +85,7 @@ class $AssetsSvgGen {
         home,
         loginGirl,
         notification,
+        profile,
         setNewPassword,
         tables
       ];

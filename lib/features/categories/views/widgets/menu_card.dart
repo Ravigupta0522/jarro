@@ -14,7 +14,7 @@ class CategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 300,
+      width: 200,
       margin: const EdgeInsets.all(5),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -42,12 +42,6 @@ class CategoryCard extends StatelessWidget {
               ],
             ),
           ),
-          IconButton(
-              icon: const Icon(Icons.edit, color: AppColors.grey),
-              onPressed: () {}),
-          IconButton(
-              icon: const Icon(Icons.delete, color: AppColors.grey),
-              onPressed: () {}),
         ],
       ),
     );
