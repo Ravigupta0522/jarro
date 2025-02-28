@@ -1,3 +1,4 @@
+import 'package:vfoods/core/common/widgets/action_button_widget.dart';
 import 'package:vfoods/features/categories/categories_controller.dart';
 import 'package:vfoods/features/categories/views/widgets/categories_widget.dart';
 import 'package:vfoods/features/dashboard/views/widgets/left_menu_drawer.dart';
@@ -25,6 +26,10 @@ class CategoriesScreen extends GetView<CategoriesController> {
             ],
           );
         },
+      ),
+      floatingActionButton: ActionButtonWidget(
+        onPressed: () {},
+        buttonText: AppStrings.addCategories,
       ),
     );
   }

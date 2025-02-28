@@ -10,9 +10,9 @@ class DashboardWidget extends GetView<DashboardController> {
         height: Helpers.height,
         child: SingleChildScrollView(
           child: Column(
-            // crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const DashboardTopWidget(),
+              const TopHeaderWidget(),
               const SizedBox(
                 height: 30,
               ),
@@ -24,25 +24,28 @@ class DashboardWidget extends GetView<DashboardController> {
     );
   }
 
-  Wrap menuButtons() {
-    return Wrap(
-      spacing: 20,
-      runSpacing: 20,
-      alignment: WrapAlignment.start,
-      children: [
-        DashboardButton(
-          iconPath: Assets.svg.addOrder.path,
-          itemCount: "12",
-          itemName: "New Orders",
-          onTap: () {},
-        ),
-        DashboardButton(
-          iconPath: Assets.svg.clock.path,
-          itemCount: "10",
-          itemName: "Pending Orders",
-          onTap: () {},
-        ),
-      ],
+  Widget menuButtons() {
+    return Padding(
+      padding: const EdgeInsets.all(18.0),
+      child: Wrap(
+        spacing: 20,
+        runSpacing: 20,
+        alignment: WrapAlignment.start,
+        children: [
+          DashboardButton(
+            iconPath: Assets.svg.addOrder.path,
+            itemCount: "12",
+            itemName: "New Orders",
+            onTap: () {},
+          ),
+          DashboardButton(
+            iconPath: Assets.svg.clock.path,
+            itemCount: "10",
+            itemName: "Pending Orders",
+            onTap: () {},
+          ),
+        ],
+      ),
     );
   }
 }

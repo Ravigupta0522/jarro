@@ -8,47 +8,24 @@ class CategoriesWidget extends GetView<CategoriesController> {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-        child: Padding(
-      padding: const EdgeInsets.all(10.0),
-      child: ListView(
-        children: [
-          Column(
+        child: ListView(
+      children: const [
+        TopHeaderWidget(),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 18),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    AppStrings.categoryheader,
-                    style: f16BoldBoldGrey,
-                  ),
-                  SizedBox(
-                    height: 30,
-                    child: ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blueAccent,
-                          padding: const EdgeInsets.all(5)),
-                      onPressed: () {},
-                      icon: const Icon(Icons.add, color: Colors.white),
-                      label: const Text(AppStrings.addcategories,
-                          style: f14RegularWhite),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              const AppTextField(
+              AppTextField(
                 hintText: AppStrings.categoryTextfield,
                 hintStyle: f14RegularLightGrey,
                 suffixIcon: Icons.search,
                 suffixIconColor: Colors.grey,
               ),
-              const SizedBox(
+              SizedBox(
                 height: 20,
               ),
-              const Wrap(
+              Wrap(
                 spacing: 5,
                 runSpacing: 10,
                 children: [
@@ -68,8 +45,8 @@ class CategoriesWidget extends GetView<CategoriesController> {
               )
             ],
           ),
-        ],
-      ),
+        ),
+      ],
     ));
   }
 }

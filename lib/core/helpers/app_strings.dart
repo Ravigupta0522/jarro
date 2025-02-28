@@ -40,9 +40,9 @@ class AppStrings {
   static const product = "Product";
 
   // Categories screen
-  static const categoryheader = 'Food Categories';
+  static const categoryHeader = 'Food Categories';
   static const categoryTextfield = 'Search Categories...';
-  static const addcategories = 'Add Categories';
+  static const addCategories = 'Add Categories';
 
   //Tables Screen
   static const tableheader = 'Tables';
