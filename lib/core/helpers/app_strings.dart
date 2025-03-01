@@ -45,6 +45,7 @@ class AppStrings {
   static const categoryTextfield = 'Search Categories...';
   static const addCategories = 'Add Categories';
   static const categoryName = 'Category Name';
+  static const import = 'Import';
 
   //Tables Screen
   static const tableheader = 'Tables';

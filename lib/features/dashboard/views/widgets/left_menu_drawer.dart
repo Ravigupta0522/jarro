@@ -33,7 +33,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.dashboard,
                   () {
                     controller.selectedScreen(HomeScreenType.dashboard);
-                    Get.to(() => const DashboardScreen());
+                    Get.offAll(() => const DashboardScreen());
                   },
                 ),
                 iconRow(
@@ -43,7 +43,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.inventory,
                   () {
                     controller.selectedScreen(HomeScreenType.inventory);
-                    Get.to(() => const InventoryScreen());
+                    Get.offAll(() => const InventoryScreen());
                   },
                 ),
                 iconRow(
@@ -53,7 +53,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.categories,
                   () {
                     controller.selectedScreen(HomeScreenType.categories);
-                    Get.to(() => const CategoriesScreen());
+                    Get.offAll(() => const CategoriesScreen());
                   },
                   size: 24,
                 ),
@@ -64,7 +64,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.tableheader,
                   () {
                     controller.selectedScreen(HomeScreenType.tables);
-                    Get.to(() => const TablesScreen());
+                    Get.offAll(() => const TablesScreen());
                   },
                 ),
                 iconRow(
@@ -74,7 +74,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.menuheader,
                   () {
                     controller.selectedScreen(HomeScreenType.menu);
-                    Get.to(() => const MenuScreen());
+                    Get.offAll(() => const MenuScreen());
                   },
                 ),
                 iconRow(
@@ -84,7 +84,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.orderheader,
                   () {
                     controller.selectedScreen(HomeScreenType.order);
-                    Get.to(() => const OrdersScreen());
+                    Get.offAll(() => const OrdersScreen());
                   },
                 ),
                 iconRow(
@@ -94,7 +94,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.analyticsheader,
                   () {
                     controller.selectedScreen(HomeScreenType.analytics);
-                    Get.to(() => const AnalyticsScreen());
+                    Get.offAll(() => const AnalyticsScreen());
                   },
                 ),
               ],

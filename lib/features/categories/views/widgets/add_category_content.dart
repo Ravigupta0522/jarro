@@ -12,14 +12,30 @@ class AddCategoryContent extends GetView<CategoriesController> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            const Text(
-              AppStrings.addCategories,
-              style: f22SemiboldPrimary,
+            Row(
+              children: [
+                const Text(
+                  AppStrings.addCategories,
+                  style: f22SemiboldPrimary,
+                ),
+                const Spacer(),
+                SizedBox(
+                    width: 100,
+                    height: 30,
+                    child: PrimaryButton(
+                        onPressed: () {}, text: AppStrings.import))
+              ],
             ),
+            verticalSpace20,
             const AppTextField(
               titleText: AppStrings.categoryName,
             ),
-            PrimaryButton(onPressed: () {}, text: AppStrings.save)
+            verticalSpace20,
+            PrimaryButton(
+                onPressed: () {
+                  Get.back();
+                },
+                text: AppStrings.save)
           ],
         ),
       )
