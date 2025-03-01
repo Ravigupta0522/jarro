@@ -12,7 +12,7 @@ class OrderSearchBarWidget extends StatelessWidget {
           suffixIcon: Icons.search,
           hintText: AppStrings.textfieldtext,
         )),
-        const SizedBox(width: 10),
+        horizontalSpace10,
         DropdownButton<String>(
           value: "All Status",
           items: const [
@@ -37,7 +37,7 @@ class OrderSearchBarWidget extends StatelessWidget {
           ],
           onChanged: (value) {},
         ),
-        const SizedBox(width: 10),
+        horizontalSpace10,
         DropdownButton(
           value: "All Status",
           items: ["All Status", "Pending", "Preparing", "Completed"]

@@ -31,7 +31,7 @@ class CategoryCard extends StatelessWidget {
               color: AppColors.white,
             ),
           ),
-          const SizedBox(width: 10),
+          horizontalSpace10,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

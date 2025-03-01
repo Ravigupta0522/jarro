@@ -7,8 +7,7 @@ class InventoryWidget extends GetView<InventoryController> {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-        child: SizedBox(
+    return SizedBox(
       height: Get.height,
       child: SingleChildScrollView(
         child: Column(
@@ -19,7 +18,7 @@ class InventoryWidget extends GetView<InventoryController> {
           ],
         ),
       ),
-    ));
+    );
   }
 
   Wrap menuButtons() {

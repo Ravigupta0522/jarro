@@ -1,3 +1,4 @@
+import 'package:vfoods/core/common/widgets/sizebox.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
 class ManuSearchBarWidget extends StatelessWidget {
@@ -12,7 +13,7 @@ class ManuSearchBarWidget extends StatelessWidget {
           suffixIcon: Icons.search,
           hintText: AppStrings.textfieldtext,
         )),
-        const SizedBox(width: 10),
+        horizontalSpace10,
         DropdownButton<String>(
           value: "All Status",
           items: const [
@@ -37,7 +38,7 @@ class ManuSearchBarWidget extends StatelessWidget {
           ],
           onChanged: (value) {},
         ),
-        const SizedBox(width: 10),
+        horizontalSpace10,
         DropdownButton<String>(
           value: "Capacity: All",
           items: const [

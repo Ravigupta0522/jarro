@@ -1,3 +1,5 @@
+import 'package:vfoods/core/common/widgets/sizebox.dart';
+
 import '../../helpers/exports.dart';
 
 class TopHeaderWidget extends GetWidget<DashboardController> {
@@ -15,18 +17,16 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
                 getHeaderText(),
                 style: f16BoldBoldGrey,
               )),
-          const Expanded(
+          Expanded(
               child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Icon(
+              const Icon(
                 Icons.notifications,
                 color: AppColors.primary,
               ),
-              SizedBox(
-                width: 10,
-              ),
-              Icon(
+              horizontalSpace10,
+              const Icon(
                 Icons.person,
                 color: AppColors.primary,
               ),

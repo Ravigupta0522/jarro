@@ -27,6 +27,7 @@ class AppStrings {
   static const sendOtp = "Send OTP";
   static const enterOtp = "Enter OTP";
   static const submit = "Submit";
+  static const save = "Save";
 
   // Set New Password
   static const newPassword = "New Password";
@@ -43,6 +44,7 @@ class AppStrings {
   static const categoryHeader = 'Food Categories';
   static const categoryTextfield = 'Search Categories...';
   static const addCategories = 'Add Categories';
+  static const categoryName = 'Category Name';
 
   //Tables Screen
   static const tableheader = 'Tables';

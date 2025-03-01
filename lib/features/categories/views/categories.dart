@@ -1,4 +1,5 @@
 import 'package:vfoods/features/categories/categories_controller.dart';
+import 'package:vfoods/features/categories/views/add_categories.dart';
 import 'package:vfoods/features/categories/views/widgets/categories_content.dart';
 import '../../../core/helpers/exports.dart';
 
@@ -14,7 +15,9 @@ class CategoriesScreen extends GetView<CategoriesController> {
         },
       ),
       floatingActionButton: ActionButtonWidget(
-        onPressed: () {},
+        onPressed: () {
+          Get.to(() => const AddCategoriesScreen());
+        },
         buttonText: AppStrings.addCategories,
       ),
     );

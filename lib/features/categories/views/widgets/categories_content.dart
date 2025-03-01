@@ -6,29 +6,31 @@ class CategoriesWidget extends GetView<CategoriesController> {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-        child: ListView(
+    return ListView(
       children: [
         if (Helpers.isDesktop) const TopHeaderWidget(),
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 18),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AppTextField(
+              const AppTextField(
                 hintText: AppStrings.categoryTextfield,
                 hintStyle: f14RegularLightGrey,
                 suffixIcon: Icons.search,
                 suffixIconColor: Colors.grey,
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               SizedBox(
                 width: double.infinity,
                 child: Wrap(
-                  alignment: WrapAlignment.spaceEvenly,
-                  children: [
+                  alignment: Helpers.isDesktop
+                      ? WrapAlignment.start
+                      : WrapAlignment.spaceEvenly,
+                  runSpacing: 10,
+                  children: const [
                     CategoryCard(
                         icon: Icons.bolt, title: "Main Course", itemCount: 32),
                     CategoryCard(
@@ -48,6 +50,6 @@ class CategoriesWidget extends GetView<CategoriesController> {
           ),
         ),
       ],
-    ));
+    );
   }
 }

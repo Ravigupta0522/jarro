@@ -12,7 +12,7 @@ class TableSearchBarWidget extends StatelessWidget {
           suffixIcon: Icons.search,
           hintText: AppStrings.textfieldtext,
         )),
-        const SizedBox(width: 10),
+        horizontalSpace10,
         DropdownButton<String>(
           value: "All Status",
           items: const [
@@ -26,7 +26,7 @@ class TableSearchBarWidget extends StatelessWidget {
           ],
           onChanged: (value) {},
         ),
-        const SizedBox(width: 10),
+        horizontalSpace10,
         DropdownButton<String>(
           dropdownColor: AppColors.primary,
           value: "Capacity: All",
