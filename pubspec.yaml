@@ -48,6 +48,7 @@ dependencies:
   lucide_icons: ^0.257.0
   
 
+  vector_graphics: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

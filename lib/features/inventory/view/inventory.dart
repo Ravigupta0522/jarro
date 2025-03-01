@@ -1,5 +1,5 @@
 import '../../../core/helpers/exports.dart';
-import 'widget/Inventory_widget.dart';
+import 'widget/inventory_widget.dart';
 
 class InventoryScreen extends GetView<AuthController> {
   const InventoryScreen({super.key});
