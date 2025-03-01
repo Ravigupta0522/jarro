@@ -1,4 +1,9 @@
+import 'package:vfoods/features/categories/views/categories.dart';
+import 'package:vfoods/features/menu/views/menu.dart';
+import 'package:vfoods/features/orders/views/orders.dart';
+import 'package:vfoods/features/tables/views/tables.dart';
 import '../../../../core/helpers/exports.dart';
+import '../../../analytics/views/analytics.dart';
 
 class LeftMenuDrawer extends GetWidget<DashboardController> {
   const LeftMenuDrawer({super.key});
@@ -28,53 +33,69 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.dashboard,
                   () {
                     controller.selectedScreen(HomeScreenType.dashboard);
-                    Get.to(() => const DashboardScreen());
+                    Get.offAll(() => const DashboardScreen());
                   },
                 ),
                 iconRow(
                   isSelected:
                       controller.selectedScreen() == HomeScreenType.inventory,
                   Assets.svg.home.path,
-                  AppStrings.products,
+                  AppStrings.inventory,
                   () {
                     controller.selectedScreen(HomeScreenType.inventory);
-                    Get.to(() => const InventoryScreen());
+                    Get.offAll(() => const InventoryScreen());
                   },
                 ),
                 iconRow(
-                  Assets.svg.home.path,
-                  AppStrings.accounts,
-                  () {},
+                  isSelected:
+                      controller.selectedScreen() == HomeScreenType.categories,
+                  Assets.svg.categories.path,
+                  AppStrings.categories,
+                  () {
+                    controller.selectedScreen(HomeScreenType.categories);
+                    Get.offAll(() => const CategoriesScreen());
+                  },
+                  size: 24,
                 ),
                 iconRow(
-                  Assets.svg.home.path,
-                  AppStrings.investments,
-                  () {},
+                  isSelected:
+                      controller.selectedScreen() == HomeScreenType.tables,
+                  Assets.svg.tables.path,
+                  AppStrings.tableheader,
+                  () {
+                    controller.selectedScreen(HomeScreenType.tables);
+                    Get.offAll(() => const TablesScreen());
+                  },
                 ),
                 iconRow(
+                  isSelected:
+                      controller.selectedScreen() == HomeScreenType.menu,
                   Assets.svg.home.path,
-                  AppStrings.creditcard,
-                  () {},
+                  AppStrings.menuheader,
+                  () {
+                    controller.selectedScreen(HomeScreenType.menu);
+                    Get.offAll(() => const MenuScreen());
+                  },
                 ),
                 iconRow(
-                  Assets.svg.home.path,
-                  AppStrings.loans,
-                  () {},
+                  isSelected:
+                      controller.selectedScreen() == HomeScreenType.order,
+                  Assets.svg.addOrder.path,
+                  AppStrings.orderheader,
+                  () {
+                    controller.selectedScreen(HomeScreenType.order);
+                    Get.offAll(() => const OrdersScreen());
+                  },
                 ),
                 iconRow(
+                  isSelected:
+                      controller.selectedScreen() == HomeScreenType.analytics,
                   Assets.svg.home.path,
-                  AppStrings.services,
-                  () {},
-                ),
-                iconRow(
-                  Assets.svg.home.path,
-                  AppStrings.myprivileges,
-                  () {},
-                ),
-                iconRow(
-                  Assets.svg.home.path,
-                  AppStrings.settings,
-                  () {},
+                  AppStrings.analyticsheader,
+                  () {
+                    controller.selectedScreen(HomeScreenType.analytics);
+                    Get.offAll(() => const AnalyticsScreen());
+                  },
                 ),
               ],
             ),
@@ -93,7 +114,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   }
 
   Widget iconRow(String icon, String text, Function() onTap,
-      {bool isSelected = false}) {
+      {bool isSelected = false, double size = 30}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: InkWell(
@@ -105,6 +126,8 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
             children: [
               SvgPicture.asset(
                 icon,
+                width: size,
+                height: size,
                 color: isSelected ? AppColors.white : null,
               ),
               const SizedBox(

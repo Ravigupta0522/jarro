@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:vfoods/core/common/theme/colors.dart';
 import 'package:vfoods/core/common/theme/textstyle.dart';
+import 'package:vfoods/core/common/widgets/sizebox.dart';
 import 'package:vfoods/core/helpers/extentions.dart';
 
 class AppTextField extends StatefulWidget {
@@ -12,6 +13,7 @@ class AppTextField extends StatefulWidget {
   final String? Function(String?)? onValidate;
   final bool isObscureText;
   final IconData? suffixIcon;
+  final IconData? prefixIcon;
   final FocusNode? focusNode;
   final List<TextInputFormatter>? textInputFormatters;
   final BorderSide? enabledBorder;
@@ -47,6 +49,7 @@ class AppTextField extends StatefulWidget {
     this.isObscureText = false,
     this.onValidate,
     this.suffixIcon,
+    this.prefixIcon,
     this.onSuffixIconPressed,
     this.focusNode,
     this.textInputFormatters,
@@ -89,14 +92,12 @@ class _AppTextFieldState extends State<AppTextField> {
   }
 
   Widget _labelWithTextFormField() {
-    return SizedBox(
-      child: Column(
-        children: [
-          _label(),
-          const SizedBox(height: 10),
-          _textFormField(),
-        ],
-      ),
+    return Column(
+      children: [
+        _label(),
+        verticalSpace10,
+        _textFormField(),
+      ],
     );
   }
 
@@ -165,7 +166,7 @@ class _AppTextFieldState extends State<AppTextField> {
   Widget? _suffixImage() {
     return widget.suffixImage != null && widget.suffixIcon == null
         ? widget.suffixImage
-        : const SizedBox();
+        : const SizedBox.shrink();
   }
 
   String? _errorText() {

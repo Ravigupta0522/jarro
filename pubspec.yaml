@@ -45,6 +45,7 @@ dependencies:
   loadmore_listview: ^1.0.7
   get_storage: ^2.1.1
   firebase_core: ^3.10.1
+  lucide_icons: ^0.257.0
   
 
 dev_dependencies:

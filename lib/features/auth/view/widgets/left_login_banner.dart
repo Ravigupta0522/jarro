@@ -1,4 +1,3 @@
-import 'package:vfoods/core/common/theme/colors.dart';
 import '../../../../core/helpers/exports.dart';
 
 class LeftLoginBanner extends StatelessWidget {
@@ -9,7 +8,6 @@ class LeftLoginBanner extends StatelessWidget {
     return Expanded(
       child: Container(
         height: Helpers.height,
-        margin: const EdgeInsets.only(right: 20),
         decoration: const BoxDecoration(
           color: AppColors.primary,
         ),
@@ -17,7 +15,7 @@ class LeftLoginBanner extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
-              height: Helpers.height - 40,
+              height: Helpers.height - 45,
               child: Image.asset(
                 Assets.icons.logo.path,
               ),

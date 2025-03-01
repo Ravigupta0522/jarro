@@ -12,12 +12,7 @@ class DashboardScreen extends GetView<AuthController> {
       appBar: AppBar(),
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return Row(
-            children: [
-              if (Helpers.isDesktop) const LeftMenuDrawer(),
-              const DashboardWidget(),
-            ],
-          );
+          return const DashboardWidget();
         },
       ),
     );

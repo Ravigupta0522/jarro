@@ -1,19 +1,33 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/dashboard/views/widgets/left_menu_drawer.dart';
 
 class AppScaffold extends StatelessWidget {
-  const AppScaffold(
-      {super.key, this.appBar, this.body, this.drawer, this.backgroundColor});
+  const AppScaffold({
+    super.key,
+    this.appBar,
+    required this.body,
+    this.drawer,
+    this.backgroundColor,
+    this.floatingActionButton,
+    this.leftSideWidget,
+    this.isShowAppBar = true,
+  });
   final PreferredSizeWidget? appBar;
-  final Widget? body;
+  final Widget body;
+  final Widget? leftSideWidget;
   final Widget? drawer;
   final Color? backgroundColor;
+  final Widget? floatingActionButton;
+  final bool isShowAppBar;
 
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: (Helpers.isMobile ? appBar : null),
+        appBar: Helpers.isMobile && isShowAppBar
+            ? AppBar(
+                title: const TopHeaderWidget(),
+              )
+            : null,
         drawer: Helpers.isMobile
             ? drawer ??
                 const Drawer(
@@ -21,10 +35,15 @@ class AppScaffold extends StatelessWidget {
                 )
             : null,
         backgroundColor: backgroundColor,
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          child: body,
+        body: Row(
+          children: [
+            (Helpers.isDesktop)
+                ? leftSideWidget ?? const LeftMenuDrawer()
+                : const SizedBox.shrink(),
+            Expanded(child: body),
+          ],
         ),
+        floatingActionButton: floatingActionButton,
       ),
     );
   }

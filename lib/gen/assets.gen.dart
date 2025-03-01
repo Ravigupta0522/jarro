@@ -46,6 +46,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/clock.svg
   SvgGenImage get clock => const SvgGenImage('assets/svg/clock.svg');
 
+  /// File path: assets/svg/food.svg
+  SvgGenImage get food => const SvgGenImage('assets/svg/food.svg');
+
   /// File path: assets/svg/foodProducts.svg
   SvgGenImage get foodProducts =>
       const SvgGenImage('assets/svg/foodProducts.svg');
@@ -55,6 +58,13 @@ class $AssetsSvgGen {
 
   /// File path: assets/svg/login_girl.svg
   SvgGenImage get loginGirl => const SvgGenImage('assets/svg/login_girl.svg');
+
+  /// File path: assets/svg/notification.svg
+  SvgGenImage get notification =>
+      const SvgGenImage('assets/svg/notification.svg');
+
+  /// File path: assets/svg/profile.svg
+  SvgGenImage get profile => const SvgGenImage('assets/svg/profile.svg');
 
   /// File path: assets/svg/set new password.svg
   SvgGenImage get setNewPassword =>
@@ -70,9 +80,12 @@ class $AssetsSvgGen {
         addOrder,
         categories,
         clock,
+        food,
         foodProducts,
         home,
         loginGirl,
+        notification,
+        profile,
         setNewPassword,
         tables
       ];

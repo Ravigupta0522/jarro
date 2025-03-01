@@ -19,6 +19,7 @@ class MyApp extends StatelessWidget {
       home: const SplashScreen(),
       initialBinding: BindingsBuilder(() {
         Get.put(AuthController(), permanent: true);
+        Get.put(DashboardController(), permanent: true);
       }),
       debugShowCheckedModeBanner: false,
       defaultTransition: Transition.noTransition,

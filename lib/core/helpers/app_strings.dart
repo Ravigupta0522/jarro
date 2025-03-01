@@ -12,7 +12,7 @@ class AppStrings {
   // Dasboard drawer
   static const logo = 'vFood';
   static const dashboard = 'Dashboard';
-  static const products = 'Products';
+  static const inventory = 'Inventory';
   static const accounts = 'Accounts';
   static const investments = 'investments';
   static const creditcard = 'Credit Cards';
@@ -20,13 +20,14 @@ class AppStrings {
   static const services = 'Services';
   static const myprivileges = 'My Privileges';
   static const settings = 'Settings';
-  static const title = 'OverView';
+  static const overview = 'OverView';
   static const buttontext = 'New Order';
   static const textfieldtext = 'Search For Somthing';
   static const emailHint = "Your Email Address";
   static const sendOtp = "Send OTP";
   static const enterOtp = "Enter OTP";
   static const submit = "Submit";
+  static const save = "Save";
 
   // Set New Password
   static const newPassword = "New Password";
@@ -38,4 +39,27 @@ class AppStrings {
   static const categories = "Categories";
   static const tables = "Tables";
   static const product = "Product";
+
+  // Categories screen
+  static const categoryHeader = 'Food Categories';
+  static const categoryTextfield = 'Search Categories...';
+  static const addCategories = 'Add Categories';
+  static const categoryName = 'Category Name';
+  static const import = 'Import';
+
+  //Tables Screen
+  static const tableheader = 'Tables';
+
+  //Menu Screen
+  static const menuheader = 'Menu';
+
+  //order Screen
+  static const orderheader = 'Order';
+
+  //analytics screen
+  static const analyticsheader = 'Analytics';
+
+  // image
+  static const url =
+      'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?cs=srgb&dl=pexels-chanwalrus-958545.jpg&fm=jpg';
 }

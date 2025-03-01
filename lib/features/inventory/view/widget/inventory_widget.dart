@@ -2,23 +2,23 @@ import 'package:vfoods/core/helpers/exports.dart';
 
 import 'package:vfoods/features/inventory/inventory_controller.dart';
 
-class ProductWidget extends GetView<InventoryController> {
-  const ProductWidget({super.key});
+class InventoryWidget extends GetView<InventoryController> {
+  const InventoryWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-        child: SizedBox(
+    return SizedBox(
       height: Get.height,
       child: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
+            if (Helpers.isDesktop) const TopHeaderWidget(),
             menuButtons(),
           ],
         ),
       ),
-    ));
+    );
   }
 
   Wrap menuButtons() {
@@ -36,7 +36,7 @@ class ProductWidget extends GetView<InventoryController> {
         DashboardButton(
           iconPath: Assets.svg.foodProducts.path,
           itemCount: "10",
-          itemName: AppStrings.products,
+          itemName: AppStrings.inventory,
           onTap: () {},
         ),
         DashboardButton(
