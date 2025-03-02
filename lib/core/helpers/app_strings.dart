@@ -49,9 +49,20 @@ class AppStrings {
 
   //Tables Screen
   static const tableheader = 'Tables';
+  static const addtables = 'Add Tables';
+  static const tablename = 'Table Name';
+  static const tableCapacity = 'Capacity';
+  static const tableLocation = 'Location';
+  static const tableStatus = 'Status';
 
   //Menu Screen
   static const menuheader = 'Menu';
+  static const addMenu = 'Add Menu Item';
+  static const menuItemName = 'Food Name';
+  static const foodPrize = 'Price';
+  static const foodType = 'Food Type (eg; Sweets, veg, non-veg)';
+  static const foodBio = 'Food Bio';
+  static const foodStatus = 'Food Status(eg:available or not)';
 
   //order Screen
   static const orderheader = 'Order';

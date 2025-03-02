@@ -1,3 +1,4 @@
+import 'package:vfoods/features/menu/views/widgets/add_menu.dart';
 import 'package:vfoods/features/menu/views/widgets/menu_widgets.dart';
 import '../../../core/helpers/exports.dart';
 
@@ -7,13 +8,6 @@ class MenuScreen extends GetView<MenuController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      // appBar: Helpers.isMobile ? AppBar() : null,
-
-      // drawer: Helpers.isMobile
-      //     ? const Drawer(
-      //         child:
-      //       )
-      //     : null,
       body: LayoutBuilder(
         builder: (context, constraints) {
           return Row(
@@ -23,6 +17,12 @@ class MenuScreen extends GetView<MenuController> {
             ],
           );
         },
+      ),
+      floatingActionButton: ActionButtonWidget(
+        onPressed: () {
+          Get.to(() => const AddMenuScreen());
+        },
+        buttonText: AppStrings.addMenu,
       ),
     );
   }

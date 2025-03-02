@@ -8,9 +8,12 @@ class OrderSearchBarWidget extends StatelessWidget {
     return Row(
       children: [
         const Expanded(
-            child: AppTextField(
-          suffixIcon: Icons.search,
-          hintText: AppStrings.textfieldtext,
+            child: SizedBox(
+          height: 40,
+          child: AppTextField(
+            suffixIcon: Icons.search,
+            hintText: AppStrings.textfieldtext,
+          ),
         )),
         horizontalSpace10,
         DropdownButton<String>(
