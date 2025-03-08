@@ -15,4 +15,11 @@ class AuthController extends GetxController {
       });
     }
   }
+
+  void onSigninTap() {
+    Get.to(() => const DashboardScreen(),
+        binding: BindingsBuilder.put(
+          () => DashboardController(),
+        ));
+  }
 }

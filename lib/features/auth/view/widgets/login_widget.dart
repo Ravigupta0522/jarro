@@ -50,12 +50,7 @@ class LoginWidget extends GetWidget<AuthController> {
             height: 30,
           ),
           PrimaryButton(
-            onPressed: () {
-              Get.to(() => const DashboardScreen(),
-                  binding: BindingsBuilder.put(
-                    () => DashboardController(),
-                  ));
-            },
+            onPressed: controller.onSigninTap,
             text: AppStrings.signIn,
           ),
         ],
