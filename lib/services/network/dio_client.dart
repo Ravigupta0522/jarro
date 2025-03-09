@@ -25,7 +25,8 @@ class DioClient {
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
         options.headers["Content-Type"] = "application/json";
-        options.headers["Authorization"] = StorageService().accessToken;
+        options.headers["Authorization"] =
+            "Bearer ${StorageService().accessToken}";
         DateTime startTime = DateTime.now();
         options.extra["startTime"] = startTime;
 

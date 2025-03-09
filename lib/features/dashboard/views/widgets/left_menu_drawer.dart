@@ -53,7 +53,9 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.categories,
                   () {
                     controller.selectedScreen(HomeScreenType.categories);
-                    Get.offAll(() => const CategoriesScreen());
+                    Get.offAll(() => const CategoriesScreen(),
+                        binding:
+                            BindingsBuilder.put(() => CategoriesController()));
                   },
                   size: 24,
                 ),
