@@ -1,5 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'menu_card.dart';
+import 'category_card.dart';
 
 class CategoriesContent extends GetView<CategoriesController> {
   const CategoriesContent({super.key});
@@ -25,26 +25,20 @@ class CategoriesContent extends GetView<CategoriesController> {
               ),
               SizedBox(
                 width: double.infinity,
-                child: Wrap(
-                  alignment: Helpers.isDesktop
-                      ? WrapAlignment.start
-                      : WrapAlignment.spaceEvenly,
-                  runSpacing: 10,
-                  children: const [
-                    CategoryCard(
-                        icon: Icons.bolt, title: "Main Course", itemCount: 32),
-                    CategoryCard(
-                        icon: Icons.local_drink,
-                        title: "Beverages",
-                        itemCount: 18),
-                    CategoryCard(
-                        icon: Icons.bolt, title: "Main Course", itemCount: 32),
-                    CategoryCard(
-                        icon: Icons.local_drink,
-                        title: "Beverages",
-                        itemCount: 18),
-                  ],
-                ),
+                child: Obx(() => controller.loading()
+                    ? Center(
+                        child: Helpers.getLoadingWidget(),
+                      )
+                    : Wrap(
+                        alignment: Helpers.isDesktop
+                            ? WrapAlignment.start
+                            : WrapAlignment.spaceEvenly,
+                        runSpacing: 10,
+                        children: controller.categories
+                            .map((e) => CategoryCard(
+                                  category: e,
+                                ))
+                            .toList())),
               )
             ],
           ),

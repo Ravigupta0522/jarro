@@ -1,15 +1,13 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/response_model/category/category_response.dart';
 
 class CategoryCard extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final int itemCount;
+  final Category category;
 
-  const CategoryCard(
-      {super.key,
-      required this.icon,
-      required this.title,
-      required this.itemCount});
+  const CategoryCard({
+    super.key,
+    required this.category,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,11 +21,11 @@ class CategoryCard extends StatelessWidget {
           border: Border.all(color: AppColors.primary)),
       child: Row(
         children: [
-          CircleAvatar(
+          const CircleAvatar(
             backgroundColor: AppColors.primary,
             radius: 20,
             child: Icon(
-              icon,
+              Icons.food_bank_outlined,
               color: AppColors.white,
             ),
           ),
@@ -37,8 +35,8 @@ class CategoryCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(title, style: f16BoldBoldGrey),
-                Text("$itemCount items", style: f15RegularBlack),
+                Text(category.name ?? "", style: f16BoldBoldGrey),
+                const Text("12 items", style: f15RegularBlack),
               ],
             ),
           ),
