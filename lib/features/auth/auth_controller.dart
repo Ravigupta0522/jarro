@@ -45,9 +45,10 @@ class AuthController extends GetxController {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
-    // Get.to(() => const DashboardScreen(),
-    //     binding: BindingsBuilder.put(
-    //       () => DashboardController(),
-    //     ));
+  }
+
+  void logOut() {
+    StorageService().clearStorage();
+    checkLoginStatus();
   }
 }
