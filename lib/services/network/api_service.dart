@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
+import 'package:vfoods/core/models/response_model/category/category_response.dart';
 
 import '../../core/models/request_model/auth/login_request.dart';
 
@@ -15,6 +16,6 @@ abstract class ApiService {
   @POST("/api/auth/login")
   Future<LoginResponse> login(@Body() LoginRequest requestModel);
 
-  // @POST("/users")
-  // Future<UserResponse> createUser(@Body() UserRequest user);
+  @GET("/api/category")
+  Future<CategoriesResponse> getCategoryList();
 }

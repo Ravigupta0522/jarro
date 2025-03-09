@@ -28,6 +28,16 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
                 Icons.person,
                 color: AppColors.primary,
               ),
+              horizontalSpace10,
+              InkWell(
+                onTap: () {
+                  Get.find<AuthController>().logOut();
+                },
+                child: const Icon(
+                  Icons.logout,
+                  color: AppColors.primary,
+                ),
+              ),
             ],
           ))
         ],

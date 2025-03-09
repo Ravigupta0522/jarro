@@ -1,8 +1,8 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'menu_card.dart';
 
-class CategoriesWidget extends GetView<CategoriesController> {
-  const CategoriesWidget({super.key});
+class CategoriesContent extends GetView<CategoriesController> {
+  const CategoriesContent({super.key});
 
   @override
   Widget build(BuildContext context) {
