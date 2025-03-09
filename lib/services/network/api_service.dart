@@ -1,0 +1,20 @@
+import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
+import 'package:vfoods/core/helpers/constants.dart';
+import 'package:vfoods/core/models/response_model/auth/login_response.dart';
+
+import '../../core/models/request_model/auth/login_request.dart';
+
+part 'api_service.g.dart';
+//  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
+
+@RestApi(baseUrl: AppConstants.baseUrl)
+abstract class ApiService {
+  factory ApiService(Dio dio, {String baseUrl}) = _ApiService;
+
+  @POST("/api/auth/login")
+  Future<LoginResponse> login(@Body() LoginRequest requestModel);
+
+  // @POST("/users")
+  // Future<UserResponse> createUser(@Body() UserRequest user);
+}

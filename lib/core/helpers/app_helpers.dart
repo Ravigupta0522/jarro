@@ -1,3 +1,5 @@
+import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:vfoods/core/common/widgets/loading_dialog.dart';
 import 'exports.dart';
 
 class Helpers {
@@ -7,4 +9,48 @@ class Helpers {
 
   static double get height => Get.height;
   static double get width => Get.width;
+
+  static showSnackBar(String message) {
+    Get.rawSnackbar(
+      message: message.isNotEmpty ? message : AppStrings.someThingWentWrong,
+      snackPosition: isDesktop ? SnackPosition.TOP : SnackPosition.BOTTOM,
+      maxWidth: isDesktop ? width * .5 : width,
+      mainButton: InkWell(
+        onTap: Get.back,
+        child: Container(
+          width: 30,
+          height: 30,
+          decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(color: AppColors.white)),
+          child: const Icon(Icons.close, color: AppColors.white),
+        ),
+      ),
+    );
+  }
+
+  static showLoading({final text = ""}) {
+    Get.dialog(
+      LoadingDialog(text: text),
+      barrierDismissible: kDebugMode,
+    );
+    return;
+  }
+
+  static getLoadingWidget() => LoadingAnimationWidget.flickr(
+        leftDotColor: AppColors.orange,
+        rightDotColor: AppColors.primary,
+        size: 100,
+      );
+
+  static dismissLoadingWidget() {
+    if (Get.isDialogOpen == true) {
+      Get.back();
+    }
+    if (Get.isDialogOpen == true) {
+      Get.back();
+    }
+  }
+
+  static hideKeyboard() => FocusManager.instance.primaryFocus!.unfocus();
 }

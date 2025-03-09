@@ -1,10 +1,17 @@
 class AppStrings {
+// Common
+  static const someThingWentWrong = 'Something went wrong.';
+  static const String success = "Success";
   // Login Screen
   static const password = 'Password';
   static const userName = 'UserName';
   static const signIn = "Sign In";
   static const welcomeSignin = "Welcome to vFoods";
   static const email = "Email Address";
+  static const String enterUsername = 'Please enter username';
+  static const String enterPassword = 'Please enter password';
+  static const String passwordLengthError =
+      'Password length should be more than 6 digits';
 
   // Forgot Password
   static const forgotPassword = 'Forgot Password?';
@@ -59,7 +66,35 @@ class AppStrings {
   //analytics screen
   static const analyticsheader = 'Analytics';
 
+  //error handler
+  // error handler
+  static const String badRequestError =
+      "Invalid request. Please check your input.";
+  static const String noContent = "No data available.";
+  static const String forbiddenError =
+      "Access denied. You do not have permission.";
+  static const String unauthorizedError =
+      "Unauthorized access. Please log in again.";
+  static const String notFoundError = "Requested resource not found.";
+  static const String conflictError = "Conflict detected. Please try again.";
+  static const String internalServerError =
+      "Server error. Please try again later.";
+  static const String unknownError =
+      "An unknown error occurred. Please try again.";
+  static const String timeoutError =
+      "Request timed out. Please check your internet connection.";
+  static const String defaultError = "Something went wrong. Please try again.";
+  static const String cacheError = "Error retrieving data from cache.";
+  static const String noInternetError =
+      "No internet connection. Please check your network.";
+
   // image
   static const url =
       'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?cs=srgb&dl=pexels-chanwalrus-958545.jpg&fm=jpg';
+
+  static const String loremIpsum =
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '
+      'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. '
+      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi '
+      'ut aliquip ex ea commodo consequat.';
 }
