@@ -15,14 +15,16 @@ class AuthController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    checkLoginStatus();
+    Future.delayed(const Duration(microseconds: 1), () {
+      checkLoginStatus();
+    });
   }
 
   void checkLoginStatus() {
     if (StorageService().accessToken == null) {
-      Future.delayed(const Duration(microseconds: 1), () {
-        Get.offAll(() => const LoginScreen());
-      });
+      Get.offAll(() => const LoginScreen());
+    } else {
+      Get.offAll(() => const DashboardScreen());
     }
   }
 
@@ -35,6 +37,10 @@ class AuthController extends GetxController {
         password: passwordCtrl.text.trim(),
       );
       var res = await apiService.login(request);
+      if (res.token != null) {
+        StorageService().setAccessToken(res.token!);
+        checkLoginStatus();
+      }
     } catch (e) {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);

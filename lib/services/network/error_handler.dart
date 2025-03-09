@@ -1,9 +1,9 @@
+// ignore_for_file: avoid_print
+
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
-import 'package:vfoods/core/helpers/app_helpers.dart';
 import 'package:vfoods/core/helpers/exports.dart'; // Required for kIsWeb
 
 class ErrorHandler {
@@ -51,6 +51,19 @@ class ErrorHandler {
         }
       }
     }
-    return AppStrings.someThingWentWrong;
+    switch (error.type) {
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.receiveTimeout:
+      case DioExceptionType.sendTimeout:
+        return AppStrings.timeoutError;
+      case DioExceptionType.cancel:
+        return AppStrings.requestCancelled;
+      case DioExceptionType.badResponse:
+        return AppStrings.badResponseError;
+      case DioExceptionType.connectionError:
+        return AppStrings.connectionError;
+      default:
+        return AppStrings.someThingWentWrong;
+    }
   }
 }

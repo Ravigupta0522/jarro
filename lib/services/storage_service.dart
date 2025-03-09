@@ -4,4 +4,5 @@ class StorageService {
   final String _accessTokenKey = '_accessTokenKey';
   final storage = GetStorage();
   String? get accessToken => storage.read(_accessTokenKey) as String?;
+  void setAccessToken(String token) => storage.write(_accessTokenKey, token);
 }

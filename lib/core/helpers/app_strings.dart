@@ -5,7 +5,7 @@ class AppStrings {
   static const password = 'Password';
   static const userName = 'UserName';
   static const signIn = "Sign In";
-  static const welcomeSignin = "Welcome to vFoods";
+  static const welcomeSignin = "Welcome to JARRo";
   static const email = "Email Address";
   static const String enterUsername = 'Please enter username';
   static const String enterPassword = 'Please enter password';
@@ -16,7 +16,7 @@ class AppStrings {
   static const forgotPassword = 'Forgot Password?';
 
   // Dasboard drawer
-  static const logo = 'vFood';
+  static const logo = 'JARRo';
   static const dashboard = 'Dashboard';
   static const inventory = 'Inventory';
   static const accounts = 'Accounts';
@@ -76,6 +76,13 @@ class AppStrings {
   static const String unknownError =
       "An unknown error occurred. Please try again.";
   static const String defaultError = "Something went wrong. Please try again.";
+
+  static const String timeoutError = "Request timed out. Please try again.";
+  static const String requestCancelled = "Request was cancelled.";
+  static const String badResponseError =
+      "Received an unexpected response from the server.";
+  static const String connectionError =
+      "Connection error. Please check your internet and try again.";
 
   // image
   static const url =

@@ -128,7 +128,9 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                 icon,
                 width: size,
                 height: size,
-                color: isSelected ? AppColors.white : null,
+                colorFilter: isSelected
+                    ? const ColorFilter.mode(AppColors.white, BlendMode.srcIn)
+                    : null,
               ),
               const SizedBox(
                 width: 10,
