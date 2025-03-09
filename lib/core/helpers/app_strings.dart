@@ -1,6 +1,5 @@
 class AppStrings {
 // Common
-  static const someThingWentWrong = 'Something went wrong.';
   static const String success = "Success";
   // Login Screen
   static const password = 'Password';
@@ -67,26 +66,16 @@ class AppStrings {
   static const analyticsheader = 'Analytics';
 
   //error handler
-  // error handler
-  static const String badRequestError =
-      "Invalid request. Please check your input.";
-  static const String noContent = "No data available.";
-  static const String forbiddenError =
-      "Access denied. You do not have permission.";
-  static const String unauthorizedError =
-      "Unauthorized access. Please log in again.";
-  static const String notFoundError = "Requested resource not found.";
-  static const String conflictError = "Conflict detected. Please try again.";
-  static const String internalServerError =
-      "Server error. Please try again later.";
-  static const String unknownError =
-      "An unknown error occurred. Please try again.";
-  static const String timeoutError =
-      "Request timed out. Please check your internet connection.";
-  static const String defaultError = "Something went wrong. Please try again.";
-  static const String cacheError = "Error retrieving data from cache.";
+  static const String someThingWentWrong =
+      "Something went wrong. Please try again.";
   static const String noInternetError =
       "No internet connection. Please check your network.";
+  static const String pluginMissingError = "A required plugin is missing.";
+  static const String invalidFormatError = "Invalid data format encountered.";
+  static const String typeMismatchError = "A type mismatch occurred.";
+  static const String unknownError =
+      "An unknown error occurred. Please try again.";
+  static const String defaultError = "Something went wrong. Please try again.";
 
   // image
   static const url =

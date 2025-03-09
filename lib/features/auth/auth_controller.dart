@@ -6,8 +6,10 @@ import 'package:vfoods/services/network/error_handler.dart';
 class AuthController extends GetxController {
   final apiService = DioClient().apiService;
 
-  TextEditingController userNameCtrl = TextEditingController();
-  TextEditingController passwordCtrl = TextEditingController();
+  TextEditingController userNameCtrl =
+      TextEditingController(text: kDebugMode ? "hardoi_kitchen" : null);
+  TextEditingController passwordCtrl =
+      TextEditingController(text: kDebugMode ? "hardoi_kitchen" : null);
   RxBool isPasswordVisible = false.obs;
 
   @override
@@ -34,7 +36,8 @@ class AuthController extends GetxController {
       );
       var res = await apiService.login(request);
     } catch (e) {
-      ErrorHandler.handle(e);
+      Helpers.dismissLoadingWidget();
+      ErrorHandler.handleError(e);
     }
     // Get.to(() => const DashboardScreen(),
     //     binding: BindingsBuilder.put(

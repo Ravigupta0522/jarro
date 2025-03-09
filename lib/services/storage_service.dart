@@ -3,5 +3,5 @@ import 'package:get_storage/get_storage.dart';
 class StorageService {
   final String _accessTokenKey = '_accessTokenKey';
   final storage = GetStorage();
-  String? get accessToken => storage.read(_accessTokenKey);
+  String? get accessToken => storage.read(_accessTokenKey) as String?;
 }

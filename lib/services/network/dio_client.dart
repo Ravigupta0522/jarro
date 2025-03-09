@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'api_service.dart';
+import 'package:vfoods/core/helpers/exports.dart';
+// Import the ErrorHandler class
 
 class DioClient {
-  static final DioClient _instance =
-      DioClient._internal(); // Singleton instance
+  static final DioClient _instance = DioClient._internal();
   late Dio _dio;
   late ApiService apiService;
 
@@ -18,10 +18,12 @@ class DioClient {
         receiveTimeout: const Duration(seconds: 10),
       ),
     );
+    // _dio.options.validateStatus = (status) => true; // Accept all status codes
 
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
         options.headers["Content-Type"] = "application/json";
+        options.headers["Authorization"] = StorageService().accessToken;
         DateTime startTime = DateTime.now();
         options.extra["startTime"] = startTime;
 
@@ -56,8 +58,8 @@ class DioClient {
             '====================================================================');
         print(
             "❌ API Error (${executionTime.inMilliseconds} ms): ${e.requestOptions.uri}");
-        print("🛑 Message: ${e.message}");
-        return handler.next(e);
+        print("🛑 Status Code: ${e.response?.statusCode}");
+        return handler.reject(e);
       },
     ));
 
