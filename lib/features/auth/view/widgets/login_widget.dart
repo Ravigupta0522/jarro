@@ -95,7 +95,7 @@ class LoginWidget extends GetWidget<AuthController> {
 
   bool validate() {
     if (controller.userNameCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.loremIpsum);
+      Helpers.showSnackBar(AppStrings.enterUsername);
       return false;
     }
     if (controller.passwordCtrl.text.trim().isEmpty) {
