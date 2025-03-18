@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:vfoods/core/common/theme/colors.dart';
 import 'package:vfoods/core/common/theme/textstyle.dart';
 import 'package:vfoods/core/common/widgets/sizebox.dart';
+import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/helpers/extentions.dart';
 
 class AppTextField extends StatefulWidget {
@@ -94,12 +95,15 @@ class _AppTextFieldState extends State<AppTextField> {
   }
 
   Widget _labelWithTextFormField() {
-    return Column(
-      children: [
-        _label(),
-        verticalSpace10,
-        _textFormField(),
-      ],
+    return SizedBox(
+      width: Helpers.isDesktop ? 400 : double.infinity,
+      child: Column(
+        children: [
+          _label(),
+          verticalSpace10,
+          _textFormField(),
+        ],
+      ),
     );
   }
 

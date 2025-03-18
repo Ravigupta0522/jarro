@@ -1,3 +1,4 @@
+import 'package:vfoods/core/common/widgets/import_excel_dialog.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
 class AddCategoryContent extends GetView<CategoriesController> {
@@ -11,6 +12,7 @@ class AddCategoryContent extends GetView<CategoriesController> {
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
@@ -23,7 +25,10 @@ class AddCategoryContent extends GetView<CategoriesController> {
                     width: 100,
                     height: 30,
                     child: PrimaryButton(
-                        onPressed: () {}, text: AppStrings.import))
+                        onPressed: () {
+                          Get.dialog(ImportExcelDialog());
+                        },
+                        text: AppStrings.import))
               ],
             ),
             verticalSpace20,

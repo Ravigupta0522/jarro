@@ -11,6 +11,7 @@ class PrimaryButton extends RoundedButton {
     super.foregroundColor = AppColors.white,
     super.rightIcon,
     super.borderRadius,
+    super.width,
     super.key,
   }) : super(
           height: 48,
@@ -29,10 +30,12 @@ class RoundedButton extends StatelessWidget {
   final IconData? rightIcon;
   final double? borderRadius;
   final Widget? prefix;
+  final double? width;
 
   const RoundedButton({
     required this.onPressed,
     required this.text,
+    required this.width,
     required this.height,
     required this.backgroundColor,
     required this.foregroundColor,
@@ -47,8 +50,8 @@ class RoundedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-        container: true,
+    return SizedBox(
+        width: width ?? (Helpers.isDesktop ? 200 : double.infinity),
         child: TextButton(
           onPressed: onPressed,
           style: _style(),

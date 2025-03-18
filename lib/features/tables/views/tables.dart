@@ -11,12 +11,7 @@ class TablesScreen extends GetView<TablesController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return Row(
-            children: [
-              if (Helpers.isDesktop) const LeftMenuDrawer(),
-              const TablesWidget(),
-            ],
-          );
+          return const TablesWidget();
         },
       ),
       floatingActionButton: ActionButtonWidget(
