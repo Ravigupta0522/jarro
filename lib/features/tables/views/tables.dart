@@ -1,4 +1,5 @@
 import 'package:vfoods/features/tables/tables_controller.dart';
+import 'package:vfoods/features/tables/views/widgets/add_table.dart';
 import 'package:vfoods/features/tables/views/widgets/tables_widget.dart';
 import '../../../core/helpers/exports.dart';
 
@@ -8,13 +9,6 @@ class TablesScreen extends GetView<TablesController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      // appBar: Helpers.isMobile ? AppBar() : null,
-
-      // drawer: Helpers.isMobile
-      //     ? const Drawer(
-      //         child:
-      //       )
-      //     : null,
       body: LayoutBuilder(
         builder: (context, constraints) {
           return Row(
@@ -24,6 +18,12 @@ class TablesScreen extends GetView<TablesController> {
             ],
           );
         },
+      ),
+      floatingActionButton: ActionButtonWidget(
+        onPressed: () {
+          Get.to(() => const AddTableScreen());
+        },
+        buttonText: AppStrings.addtables,
       ),
     );
   }
