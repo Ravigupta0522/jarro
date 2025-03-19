@@ -1,9 +1,3 @@
-import 'dart:typed_data';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:flutter_dropzone/flutter_dropzone.dart';
-import 'package:file_picker/file_picker.dart';
-import 'package:vfoods/core/helpers/app_helpers.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
 class ImportExcelDialog extends StatelessWidget {
@@ -12,7 +6,7 @@ class ImportExcelDialog extends StatelessWidget {
       required this.onFileSelected,
       this.title = AppStrings.importExcelTitle});
   final Function(PlatformFile?) onFileSelected;
-  DropzoneViewController? controller;
+
   RxBool isDragging = false.obs;
   Rx<PlatformFile?> selectedFile = Rx<PlatformFile?>(null);
   final String title;
@@ -46,50 +40,56 @@ class ImportExcelDialog extends StatelessWidget {
   InkWell filePickerBox() {
     return InkWell(
       onTap: () async {
-        selectedFile.value = await Helpers.pickSingleFile();
+        selectedFile.value = await Helpers.pickSingleFile(allowedExtensions: [
+          "xlsx",
+          "xls",
+        ]);
       },
-      child: Container(
-        height: 300,
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: isDragging()
-              ? AppColors.primary.withOpacity(0.2)
-              : Colors.transparent,
-          border: Border.all(color: AppColors.primary, width: 2),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Obx(() => Stack(
+      child: Obx(
+        () => Container(
+            height: 300,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: isDragging()
+                  ? AppColors.red.withOpacity(0.2)
+                  : Colors.transparent,
+              border: Border.all(color: AppColors.primary, width: 2),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Stack(
               children: [
                 dragWidget(),
-                selectedFile.value == null
-                    ? dragAndDropText()
-                    : selectedFileDetail(),
               ],
             )),
       ),
     );
   }
 
-  DropzoneView dragWidget() {
-    return DropzoneView(
-      operation: DragOperation.copy,
-      cursor: CursorType.grab,
-      onCreated: (ctrl) => controller = ctrl,
-      onHover: () => isDragging.value = true,
-      onLeave: () => isDragging.value = false,
-      onDropFile: (file) async {
-        String name = await controller!.getFilename(file);
-        Uint8List data = await controller!.getFileData(file);
+  Widget dragWidget() {
+    return DropTarget(
+      onDragDone: (detail) async {
+        isDragging.value = false;
+        String name = detail.files.first.name;
+        Uint8List data = await detail.files.first.readAsBytes();
 
         if (name.endsWith(".xlsx") || name.endsWith(".xls")) {
           selectedFile.value = PlatformFile(
-            name: name,
-            size: data.length,
-            bytes: data,
-          );
+              name: name,
+              size: data.length,
+              bytes: data,
+              path: detail.files.first.path);
           isDragging.value = false;
         } else {}
       },
+      onDragEntered: (detail) {
+        print("object");
+        isDragging.value = true;
+      },
+      onDragExited: (detail) {
+        isDragging.value = false;
+      },
+      child:
+          selectedFile.value == null ? dragAndDropText() : selectedFileDetail(),
     );
   }
 
