@@ -26,7 +26,10 @@ class AddCategoryContent extends GetView<CategoriesController> {
                     height: 30,
                     child: PrimaryButton(
                         onPressed: () {
-                          Get.dialog(ImportExcelDialog());
+                          Get.dialog(ImportExcelDialog(
+                            onFileSelected: (p0) {},
+                            title: AppStrings.importCategoryExcel,
+                          ));
                         },
                         text: AppStrings.import))
               ],

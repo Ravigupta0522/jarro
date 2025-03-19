@@ -1,3 +1,4 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:vfoods/core/common/widgets/loading_dialog.dart';
@@ -51,6 +52,27 @@ class Helpers {
     if (Get.isDialogOpen == true) {
       Get.back();
     }
+  }
+
+  static Future<PlatformFile?> pickSingleFile(
+      {List<String>? allowedExtensions}) async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: allowedExtensions != null ? FileType.custom : FileType.any,
+      allowedExtensions: allowedExtensions,
+    );
+
+    return result?.files.first;
+  }
+
+  static Future<List<PlatformFile>> pickMultipleFiles(
+      {List<String>? allowedExtensions}) async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: allowedExtensions != null ? FileType.custom : FileType.any,
+      allowedExtensions: allowedExtensions,
+      allowMultiple: true,
+    );
+
+    return result?.files ?? [];
   }
 
   static hideKeyboard() => FocusManager.instance.primaryFocus!.unfocus();

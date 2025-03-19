@@ -157,3 +157,31 @@ class RoundedButtonStyle extends ButtonStyle {
     );
   }
 }
+
+// Out line button
+
+class OutlinedPrimaryButton extends RoundedButton {
+  OutlinedPrimaryButton({
+    required super.onPressed,
+    required super.text,
+    super.backgroundColor = AppColors.transparent,
+    super.foregroundColor = AppColors.primary,
+    Color borderColor = AppColors.primary,
+    super.buttonTextStyle,
+    double? borderWidth,
+    super.borderRadius,
+    super.prefix,
+    super.width,
+    super.key,
+  }) : super(
+          height: 48,
+          disabledBackgroundColor: AppColors.white,
+          side: BorderSide(
+              color: _outlineColor(onPressed, borderColor),
+              width: borderWidth ?? 2),
+        );
+
+  static Color _outlineColor(VoidCallback? onPressed, Color borderColor) {
+    return onPressed == null ? AppColors.disabledButtonTextColor : borderColor;
+  }
+}

@@ -5,6 +5,7 @@ class AppStrings {
   static const password = 'Password';
   static const userName = 'UserName';
   static const signIn = "Sign In";
+  static const cancel = "Cancel";
   static const welcomeSignin = "Welcome to JARRo";
   static const email = "Email Address";
   static const String enterUsername = 'Please enter username';
@@ -52,6 +53,9 @@ class AppStrings {
   static const addCategories = 'Add Categories';
   static const categoryName = 'Category Name';
   static const import = 'Import';
+  static const dragAndDropText = "Drag & Drop Excel File Here";
+  static const importCategoryExcel = "Import Categories Excel File";
+  static const importExcelTitle = "Import Excel File";
 
   //Tables Screen
   static const tableheader = 'Tables';
