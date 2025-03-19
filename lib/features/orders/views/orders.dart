@@ -10,12 +10,7 @@ class OrdersScreen extends GetView<OrderController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return Row(
-            children: [
-              if (Helpers.isDesktop) const LeftMenuDrawer(),
-              const OrdersWidgets(),
-            ],
-          );
+          return const OrdersWidgets();
         },
       ),
     );

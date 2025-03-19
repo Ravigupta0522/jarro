@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:vfoods/core/common/theme/colors.dart';
 import 'package:vfoods/core/common/theme/textstyle.dart';
 import 'package:vfoods/core/common/widgets/sizebox.dart';
+import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/helpers/extentions.dart';
 
 class AppTextField extends StatefulWidget {
@@ -40,6 +41,7 @@ class AppTextField extends StatefulWidget {
   final TextStyle? labelStyle;
   final TextStyle? errorStyle;
   final TextStyle? style;
+  final TextInputAction? textInputAction;
 
   const AppTextField({
     super.key,
@@ -77,6 +79,7 @@ class AppTextField extends StatefulWidget {
     this.labelStyle,
     this.errorStyle,
     this.style,
+    this.textInputAction,
   });
 
   @override
@@ -92,12 +95,15 @@ class _AppTextFieldState extends State<AppTextField> {
   }
 
   Widget _labelWithTextFormField() {
-    return Column(
-      children: [
-        _label(),
-        verticalSpace10,
-        _textFormField(),
-      ],
+    return SizedBox(
+      width: Helpers.isDesktop ? 400 : double.infinity,
+      child: Column(
+        children: [
+          _label(),
+          verticalSpace10,
+          _textFormField(),
+        ],
+      ),
     );
   }
 
@@ -106,7 +112,7 @@ class _AppTextFieldState extends State<AppTextField> {
       label: widget.semanticLabel,
       value: widget.semanticLabel,
       child: TextFormField(
-        textInputAction: TextInputAction.done,
+        textInputAction: widget.textInputAction,
         controller: widget.textEditingController,
         onChanged: widget.onTextChanged,
         focusNode: widget.focusNode,
@@ -138,7 +144,7 @@ class _AppTextFieldState extends State<AppTextField> {
       focusedBorder: _focusedBorder(),
       fillColor: widget.fillColor,
       filled: true,
-      enabledBorder: _focusedBorder(),
+      enabledBorder: _enabledBorder(),
       errorText: _errorText(),
       errorStyle: widget.errorStyle,
       hintText: widget.hintText,
@@ -176,6 +182,23 @@ class _AppTextFieldState extends State<AppTextField> {
   }
 
   OutlineInputBorder _focusedBorder() {
+    if (widget.showSuccessBorder) {
+      return const OutlineInputBorder(
+        borderSide: BorderSide(
+          color: AppColors.green,
+        ),
+      );
+    } else {
+      return widget.isShowErrorBorder
+          ? const OutlineInputBorder(borderSide: BorderSide(color: Colors.red))
+          : OutlineInputBorder(
+              borderSide: const BorderSide(color: AppColors.primary),
+              borderRadius: BorderRadius.circular(4),
+            );
+    }
+  }
+
+  OutlineInputBorder _enabledBorder() {
     if (widget.showSuccessBorder) {
       return const OutlineInputBorder(
         borderSide: BorderSide(

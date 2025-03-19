@@ -1,4 +1,3 @@
-
 import '../../helpers/exports.dart';
 
 class TopHeaderWidget extends GetWidget<DashboardController> {
@@ -29,6 +28,16 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
                 Icons.person,
                 color: AppColors.primary,
               ),
+              horizontalSpace10,
+              InkWell(
+                onTap: () {
+                  Get.find<AuthController>().logOut();
+                },
+                child: const Icon(
+                  Icons.logout,
+                  color: AppColors.primary,
+                ),
+              ),
             ],
           ))
         ],
@@ -47,9 +56,6 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
         break;
       case HomeScreenType.categories:
         text = AppStrings.categories;
-        break;
-      case HomeScreenType.dashboard:
-        text = AppStrings.dashboard;
         break;
       // TODO:(ATIN) add other screen conditions
       default:

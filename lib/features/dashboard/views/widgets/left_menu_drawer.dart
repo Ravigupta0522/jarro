@@ -53,7 +53,9 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.categories,
                   () {
                     controller.selectedScreen(HomeScreenType.categories);
-                    Get.offAll(() => const CategoriesScreen());
+                    Get.offAll(() => const CategoriesScreen(),
+                        binding:
+                            BindingsBuilder.put(() => CategoriesController()));
                   },
                   size: 24,
                 ),
@@ -128,7 +130,9 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                 icon,
                 width: size,
                 height: size,
-                color: isSelected ? AppColors.white : null,
+                colorFilter: isSelected
+                    ? const ColorFilter.mode(AppColors.white, BlendMode.srcIn)
+                    : null,
               ),
               const SizedBox(
                 width: 10,

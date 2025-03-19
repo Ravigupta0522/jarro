@@ -10,12 +10,7 @@ class MenuScreen extends GetView<MenuController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return Row(
-            children: [
-              if (Helpers.isDesktop) const LeftMenuDrawer(),
-              const MenuWidget(),
-            ],
-          );
+          return const MenuWidget();
         },
       ),
       floatingActionButton: ActionButtonWidget(

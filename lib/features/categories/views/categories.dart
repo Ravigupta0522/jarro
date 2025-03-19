@@ -10,14 +10,8 @@ class CategoriesScreen extends GetView<CategoriesController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const CategoriesWidget();
+          return const CategoriesContent();
         },
-      ),
-      floatingActionButton: ActionButtonWidget(
-        onPressed: () {
-          Get.to(() => const AddCategoriesScreen());
-        },
-        buttonText: AppStrings.addCategories,
       ),
     );
   }
