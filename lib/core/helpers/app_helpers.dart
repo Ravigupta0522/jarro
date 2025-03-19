@@ -75,5 +75,8 @@ class Helpers {
     return result?.files ?? [];
   }
 
-  static hideKeyboard() => FocusManager.instance.primaryFocus!.unfocus();
+  static hideKeyboard() {
+    Get.closeCurrentSnackbar();
+    FocusManager.instance.primaryFocus!.unfocus();
+  }
 }

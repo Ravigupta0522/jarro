@@ -55,6 +55,7 @@ class Category {
   DateTime? createdAt;
   DateTime? updatedAt;
   int? v;
+  int? menuItemCount;
 
   Category({
     this.id,
@@ -62,6 +63,7 @@ class Category {
     this.name,
     this.createdAt,
     this.updatedAt,
+    this.menuItemCount,
     this.v,
   });
 
@@ -76,6 +78,7 @@ class Category {
             ? null
             : DateTime.parse(json["updatedAt"]),
         v: json["__v"],
+        menuItemCount: json["menuItemCount"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -85,5 +88,6 @@ class Category {
         "createdAt": createdAt?.toIso8601String(),
         "updatedAt": updatedAt?.toIso8601String(),
         "__v": v,
+        "menuItemCount": menuItemCount,
       };
 }

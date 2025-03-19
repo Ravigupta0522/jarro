@@ -1,6 +1,7 @@
 // ignore_for_file: avoid_print
 
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -40,7 +41,7 @@ class ErrorHandler {
   static String _handleDioError(DioException error) {
     if (error.response != null) {
       final responseData = error.response?.data;
-
+      log(responseData.toString());
       if (responseData is Map<String, dynamic>) {
         print('Dio Response ${jsonEncode(responseData)}');
         if (responseData.containsKey('message')) {
@@ -49,6 +50,9 @@ class ErrorHandler {
             responseData['errors'] is List) {
           List errors = responseData['errors'];
           return errors.map((e) => e['message']).join("\n");
+        } else if (responseData.containsKey('error')) {
+          return responseData['error']['message'] ??
+              responseData['error'].toString();
         }
       }
     }

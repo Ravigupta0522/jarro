@@ -1,8 +1,8 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/auth/view/forgot_password.dart';
 
-class LoginWidget extends GetWidget<AuthController> {
-  const LoginWidget({super.key});
+class LoginContent extends GetWidget<AuthController> {
+  const LoginContent({super.key});
 
   @override
   Widget build(BuildContext context) {

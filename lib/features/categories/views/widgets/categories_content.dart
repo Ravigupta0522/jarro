@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/categories/views/add_categories.dart';
 import 'category_card.dart';
 
 class CategoriesContent extends GetView<CategoriesController> {
@@ -14,15 +15,8 @@ class CategoriesContent extends GetView<CategoriesController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const AppTextField(
-                hintText: AppStrings.categoryTextfield,
-                hintStyle: f14RegularLightGrey,
-                suffixIcon: Icons.search,
-                suffixIconColor: Colors.grey,
-              ),
-              const SizedBox(
-                height: 20,
-              ),
+              topActionWidget(),
+              verticalSpace20,
               SizedBox(
                 width: double.infinity,
                 child: Obx(() => controller.loading()
@@ -42,6 +36,29 @@ class CategoriesContent extends GetView<CategoriesController> {
               )
             ],
           ),
+        ),
+      ],
+    );
+  }
+
+  Row topActionWidget() {
+    return Row(
+      children: [
+        const Expanded(
+          child: AppTextField(
+            hintText: AppStrings.categoryTextfield,
+            hintStyle: f14RegularLightGrey,
+            suffixIcon: Icons.search,
+            suffixIconColor: Colors.grey,
+          ),
+        ),
+        horizontalSpace10,
+        ActionButtonWidget(
+          onPressed: () {
+            controller.resetController();
+            Get.to(() => const AddCategoriesScreen());
+          },
+          buttonText: AppStrings.addCategories,
         ),
       ],
     );

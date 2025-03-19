@@ -1,8 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
+import 'package:vfoods/core/common/models/common_response.dart';
 import 'package:vfoods/core/helpers/constants.dart';
+import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
+import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
+import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
 
 import '../../core/models/request_model/auth/login_request.dart';
 
@@ -18,4 +22,19 @@ abstract class ApiService {
 
   @GET("/api/category")
   Future<CategoriesResponse> getCategoryList();
+
+  @POST("/api/category/create")
+  Future<CreateCategoryResponse> createCategory(
+      @Body() CreateCategoryRequest request);
+
+  @PUT("/api/category/{id}")
+  Future<UpdateCategoryResponse> updateCategory(
+    @Path("id") String categoryId,
+    @Body() CreateCategoryRequest request,
+  );
+
+  @DELETE("/api/category/{id}")
+  Future<CommonResponse> deleteCategory(
+    @Path("id") String categoryId,
+  );
 }

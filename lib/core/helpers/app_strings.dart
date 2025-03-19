@@ -12,6 +12,11 @@ class AppStrings {
   static const String enterPassword = 'Please enter password';
   static const String passwordLengthError =
       'Password length should be more than 6 digits';
+  static const String confirmationTitle = "Confirmation";
+  static const String confirmationMessage = "Are you sure?";
+  static const String yes = "Yes";
+  static const String no = "No";
+  static const String deleteConfirmMessage = 'Are you sure you want to delete';
 
   // Forgot Password
   static const forgotPassword = 'Forgot Password?';
@@ -56,6 +61,10 @@ class AppStrings {
   static const dragAndDropText = "Drag & Drop Excel File Here";
   static const importCategoryExcel = "Import Categories Excel File";
   static const importExcelTitle = "Import Excel File";
+  static const downloadExcelSample = "Download Sample File";
+  static const String enterCategoryname = 'Please enter category name';
+  static const String categoryCreatedSuccess = 'Category created successfully';
+  static const String categoryUpdatedSuccess = 'Category updated successfully';
 
   //Tables Screen
   static const tableheader = 'Tables';

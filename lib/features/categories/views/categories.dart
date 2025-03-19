@@ -13,12 +13,6 @@ class CategoriesScreen extends GetView<CategoriesController> {
           return const CategoriesContent();
         },
       ),
-      floatingActionButton: ActionButtonWidget(
-        onPressed: () {
-          Get.to(() => const AddCategoriesScreen());
-        },
-        buttonText: AppStrings.addCategories,
-      ),
     );
   }
 }

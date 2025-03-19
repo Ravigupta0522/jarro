@@ -30,11 +30,11 @@ class DioClient {
         DateTime startTime = DateTime.now();
         options.extra["startTime"] = startTime;
 
-        print(
+        debugPrint(
             '====================================================================');
-        print("🚀 API Request: ${options.method} ${options.uri}");
-        print("🔀 Headers: ${options.headers}");
-        print("📦 Data: ${options.data}");
+        debugPrint("🚀 API Request: ${options.method} ${options.uri}");
+        debugPrint("🔀 Headers: ${options.headers}");
+        debugPrint("📦 Data: ${options.data}");
 
         handler.next(options);
       },
@@ -43,12 +43,11 @@ class DioClient {
         DateTime endTime = DateTime.now();
         Duration executionTime = endTime.difference(startTime);
 
-        print(
+        debugPrint(
             '====================================================================');
-        print(
-            "✅ API Response (${executionTime.inMilliseconds} ms): ${response.requestOptions.uri}");
-        print("📥 Data: ${response.data}");
-
+        debugPrint(
+            "✅ API Response (${executionTime.inMilliseconds} ms):${response.requestOptions.method} ${response.statusCode}   ${response.requestOptions.uri}");
+        debugPrint("📥 Data: ${response.data}");
         handler.next(response);
       },
       onError: (DioException e, handler) {
@@ -57,11 +56,11 @@ class DioClient {
         DateTime endTime = DateTime.now();
         Duration executionTime = endTime.difference(startTime);
 
-        print(
+        debugPrint(
             '====================================================================');
-        print(
+        debugPrint(
             "❌ API Error (${executionTime.inMilliseconds} ms): ${e.requestOptions.uri}");
-        print("🛑 Status Code: ${e.response?.statusCode}");
+        debugPrint("🛑 Status Code: ${e.response?.statusCode}");
         return handler.reject(e);
       },
     ));

@@ -14,39 +14,77 @@ class AddCategoryContent extends GetView<CategoriesController> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            topActionButtons(),
+            verticalSpace20,
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.end,
+              spacing: 20,
+              runSpacing: 20,
               children: [
-                const Text(
-                  AppStrings.addCategories,
-                  style: f22SemiboldPrimary,
+                AppTextField(
+                  titleText: AppStrings.categoryName,
+                  hintText: AppStrings.categoryName,
+                  textEditingController: controller.categoryNameController,
                 ),
-                const Spacer(),
-                SizedBox(
-                    width: 100,
-                    height: 30,
-                    child: PrimaryButton(
-                        onPressed: () {
-                          Get.dialog(ImportExcelDialog(
-                            onFileSelected: (p0) {},
-                            title: AppStrings.importCategoryExcel,
-                          ));
-                        },
-                        text: AppStrings.import))
+                PrimaryButton(
+                  onPressed: () {
+                    if (validate()) {
+                      isEdit
+                          ? controller.editCategory()
+                          : controller.createCategory();
+                    }
+                  },
+                  text: AppStrings.save,
+                )
               ],
             ),
-            verticalSpace20,
-            const AppTextField(
-              titleText: AppStrings.categoryName,
-            ),
-            verticalSpace20,
-            PrimaryButton(
-                onPressed: () {
-                  Get.back();
-                },
-                text: AppStrings.save)
           ],
         ),
       )
     ]);
+  }
+
+  bool get isEdit => controller.selectedCategory.value != null;
+
+  bool validate() {
+    if (controller.categoryNameController.text.trim().isEmpty) {
+      Helpers.showSnackBar(AppStrings.enterCategoryname);
+      return false;
+    }
+
+    return true;
+  }
+
+  Row topActionButtons() {
+    return Row(
+      children: [
+        const Expanded(
+          child: Text(
+            AppStrings.addCategories,
+            style: f22SemiboldPrimary,
+          ),
+        ),
+        SizedBox(
+            width: 150,
+            height: 30,
+            child: PrimaryButton(
+              onPressed: () {},
+              text: AppStrings.downloadExcelSample,
+            )),
+        horizontalSpace10,
+        SizedBox(
+            width: 100,
+            height: 30,
+            child: PrimaryButton(
+                onPressed: () {
+                  Get.dialog(ImportExcelDialog(
+                    onFileSelected: (p0) {},
+                    title: AppStrings.importCategoryExcel,
+                  ));
+                },
+                text: AppStrings.import)),
+      ],
+    );
   }
 }
