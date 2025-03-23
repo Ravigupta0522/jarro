@@ -11,7 +11,7 @@ class TablesScreen extends GetView<TablesController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const TablesWidget();
+          return const TablesContent();
         },
       ),
       floatingActionButton: ActionButtonWidget(

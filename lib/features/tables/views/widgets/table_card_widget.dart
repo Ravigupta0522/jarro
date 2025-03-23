@@ -1,19 +1,14 @@
+import 'package:vfoods/core/models/response_model/table/table_response.dart';
+
 import '../../../../core/helpers/exports.dart';
 
 class TableCardWidget extends StatelessWidget {
-  final String tableName;
-  final String status;
-  final Color statusColor;
-  final String capacity;
-  final String location;
+final TableModel table;
 
   const TableCardWidget({
     super.key,
-    required this.tableName,
-    required this.status,
-    required this.statusColor,
-    required this.capacity,
-    required this.location,
+    required this.table
+
   });
 
   @override
@@ -36,7 +31,7 @@ class TableCardWidget extends StatelessWidget {
           Row(
             children: [
               Text(
-                tableName,
+                table.tableNumber??"",
                 style:
                     const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
@@ -45,20 +40,21 @@ class TableCardWidget extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: statusColor.withOpacity(0.1),
+                  // color: statusColor.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  status,
+                  table.status??"",
                   style: TextStyle(
-                      color: statusColor, fontWeight: FontWeight.bold),
+                      // color: statusColor,
+                       fontWeight: FontWeight.bold),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 5),
-          Text("Capacity: $capacity", style: f14RegularGrey),
-          Text("Location: $location", style: f14RegularGrey),
+          Text("Capacity: ${table.capacity}", style: f14RegularGrey),
+          Text("Location: ${table.location}", style: f14RegularGrey),
           Row(
             children: [
               IconButton(

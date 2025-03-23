@@ -7,8 +7,11 @@ import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
 import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
+import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
+import 'package:vfoods/core/models/response_model/table/table_response.dart';
 
 import '../../core/models/request_model/auth/login_request.dart';
+import '../../core/models/request_model/table/create_table_request.dart';
 
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
@@ -37,4 +40,18 @@ abstract class ApiService {
   Future<CommonResponse> deleteCategory(
     @Path("id") String categoryId,
   );
+
+  @GET("/api/table/")
+  Future<TableResponse> getTableList();
+
+  @POST("/api/table/create")
+  Future<CreateTableResponse> createTable(
+    @Body() CreateTableRequest request);
+
+  @PUT("/api/table/{id}")
+  Future<UpdateCategoryResponse> updateTable(
+    @Path("id") String categoryId,
+    @Body() CreateCategoryRequest request,
+  );
 }
+
