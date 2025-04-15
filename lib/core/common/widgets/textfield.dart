@@ -1,8 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:vfoods/core/common/theme/colors.dart';
-import 'package:vfoods/core/common/theme/textstyle.dart';
-import 'package:vfoods/core/common/widgets/sizebox.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/helpers/extentions.dart';
 

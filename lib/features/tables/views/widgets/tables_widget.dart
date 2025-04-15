@@ -15,8 +15,8 @@ class TablesContent extends GetView<TablesController> {
           children:  [
             Column(
               children: [
-                TableSearchBarWidget(),
-                SizedBox(
+                const TableSearchBarWidget(),
+                const SizedBox(
                   height: 10,
                 ),
                SizedBox(

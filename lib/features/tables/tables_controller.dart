@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
-import 'package:vfoods/core/models/request_model/table/table_request.dart';
+//import 'package:vfoods/core/models/request_model/table/table_request.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/services/network/error_handler.dart';
 
@@ -8,11 +8,6 @@ class TablesController extends GetxController {
     final apiService = DioClient().apiService;
      RxList<TableModel> tableList = RxList.empty();
      RxBool loading = true.obs;
-     @override
-  void onReady() {
-   
-    super.onReady();
-  }
 
 
     void getTableList() async {

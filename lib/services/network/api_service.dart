@@ -3,10 +3,13 @@ import 'package:retrofit/retrofit.dart';
 import 'package:vfoods/core/common/models/common_response.dart';
 import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
+import 'package:vfoods/core/models/request_model/menu/create_menu.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
 import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
+import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 
@@ -53,5 +56,13 @@ abstract class ApiService {
     @Path("id") String categoryId,
     @Body() CreateCategoryRequest request,
   );
+
+  @GET("/api/restaurant/?page=1&limit=30")
+  Future<MenuResponse> getMenuList();
+
+  @POST("/api/restaurant/create")
+  Future<CreateMenuResponse> createMenu(
+      @Body() CreateMenuRequest request);
+
 }
 

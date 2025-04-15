@@ -45,7 +45,7 @@ final TableModel table;
                 ),
                 child: Text(
                   table.status??"",
-                  style: TextStyle(
+                  style: const TextStyle(
                       // color: statusColor,
                        fontWeight: FontWeight.bold),
                 ),
