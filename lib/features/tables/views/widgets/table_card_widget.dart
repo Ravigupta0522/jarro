@@ -1,15 +1,14 @@
+import 'package:vfoods/core/common/widgets/confirmationDialog.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
+import 'package:vfoods/features/tables/tables_controller.dart';
+import 'package:vfoods/features/tables/views/widgets/add_table.dart';
 
 import '../../../../core/helpers/exports.dart';
 
-class TableCardWidget extends StatelessWidget {
-final TableModel table;
+class TableCardWidget extends GetWidget<TablesController> {
+  final TableModel table;
 
-  const TableCardWidget({
-    super.key,
-    required this.table
-
-  });
+  const TableCardWidget({super.key, required this.table});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +30,7 @@ final TableModel table;
           Row(
             children: [
               Text(
-                table.tableNumber??"",
+                table.tableNumber ?? "",
                 style:
                     const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
@@ -44,10 +43,10 @@ final TableModel table;
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  table.status??"",
+                  table.status ?? "",
                   style: const TextStyle(
                       // color: statusColor,
-                       fontWeight: FontWeight.bold),
+                      fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -57,13 +56,33 @@ final TableModel table;
           Text("Location: ${table.location}", style: f14RegularGrey),
           Row(
             children: [
-              IconButton(
-                icon: const Icon(Icons.edit, color: AppColors.grey),
-                onPressed: () {},
+              InkWell(
+                onTap: () {
+                  controller.selectedTable(table);
+                  controller.tableNameCtrl.text = table.tableNumber ?? '';
+                  controller.locationCtrl.text = table.location ?? '';
+                  controller.selectedStatus.value = table.status?.toLowerCase();
+                  // controller.selectedStatus(table.status?.toLowerCase());
+                  controller.capacity.value = table.capacity!;
+
+                  Get.to(() => const AddTableScreen());
+                },
+                child: const Icon(
+                  Icons.edit,
+                  color: AppColors.primary,
+                ),
               ),
-              IconButton(
-                icon: const Icon(Icons.delete, color: AppColors.grey),
-                onPressed: () {},
+              InkWell(
+                onTap: () {
+                  Get.dialog(ConfirmationDialog(
+                    onConfirm: () => controller.deleteTable(table),
+                    message: AppStrings.deleteConfirmMessage,
+                  ));
+                },
+                child: const Icon(
+                  Icons.delete,
+                  color: AppColors.red,
+                ),
               ),
             ],
           ),

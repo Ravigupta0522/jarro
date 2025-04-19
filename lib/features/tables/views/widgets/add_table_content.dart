@@ -80,6 +80,7 @@ class AddTableContent extends GetView<TablesController> {
                       print("table capacity ${controller.capacity.value}");
                       print("table location ${controller.locationCtrl.text}");
                       print("table status ${controller.selectedStatus.value}");
+                      onSave();
                     },
                     text: AppStrings.save)
               ],
@@ -91,8 +92,25 @@ class AddTableContent extends GetView<TablesController> {
   }
 
   void onSave() {
-    // if (validate()) {
-    //   isEdit ? controller.editCategory() : controller.createCategory();
-    // }
+    if (validateTableForm()) {
+      isEdit ? controller.editTable() : controller.createTable();
+      // controller.createTable();
+    }
+  }
+
+  bool get isEdit => controller.selectedTable.value != null;
+
+  bool validateTableForm() {
+    if (controller.tableNameCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar("Please enter table number");
+      return false;
+    }
+    if (controller.selectedStatus.value == null ||
+        controller.selectedStatus.value!.isEmpty) {
+      Helpers.showSnackBar("Please select table status");
+      return false;
+    }
+
+    return true;
   }
 }

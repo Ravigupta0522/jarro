@@ -12,6 +12,7 @@ import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
+import 'package:vfoods/core/models/response_model/table/update_table_response.dart';
 
 import '../../core/models/request_model/auth/login_request.dart';
 import '../../core/models/request_model/table/create_table_request.dart';
@@ -48,21 +49,21 @@ abstract class ApiService {
   Future<TableResponse> getTableList();
 
   @POST("/api/table/create")
-  Future<CreateTableResponse> createTable(
-    @Body() CreateTableRequest request);
+  Future<CreateTableResponse> createTable(@Body() CreateTableRequest request);
 
   @PUT("/api/table/{id}")
-  Future<UpdateCategoryResponse> updateTable(
-    @Path("id") String categoryId,
-    @Body() CreateCategoryRequest request,
+  Future<UpdateTableResponse> updateTable(
+    @Path("id") String tableId,
+    @Body() CreateTableRequest request,
+  );
+  @DELETE("/api/table/{id}")
+  Future<CommonResponse> deleteTable(
+    @Path("id") String tableId,
   );
 
   @GET("/api/restaurant/?page=1&limit=30")
   Future<MenuResponse> getMenuList();
 
   @POST("/api/restaurant/create")
-  Future<CreateMenuResponse> createMenu(
-      @Body() CreateMenuRequest request);
-
+  Future<CreateMenuResponse> createMenu(@Body() CreateMenuRequest request);
 }
-

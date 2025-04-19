@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
 //import 'package:vfoods/core/models/request_model/table/table_request.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/services/network/error_handler.dart';
@@ -6,6 +7,7 @@ import 'package:vfoods/services/network/error_handler.dart';
 class TablesController extends GetxController {
   final apiService = DioClient().apiService;
   RxList<TableModel> tableList = RxList.empty();
+  Rx<TableModel?> selectedTable = Rx<TableModel?>(null);
   RxBool loading = true.obs;
   TextEditingController tableNameCtrl = TextEditingController();
   TextEditingController locationCtrl = TextEditingController();
@@ -14,6 +16,7 @@ class TablesController extends GetxController {
     AppStrings.available,
     AppStrings.inactive,
     AppStrings.occupied,
+    AppStrings.reserved,
   ].obs;
   RxInt capacity = 1.obs;
 
@@ -34,52 +37,83 @@ class TablesController extends GetxController {
       ErrorHandler.handleError(e);
     }
   }
+
+  void createTable() async {
+    Helpers.hideKeyboard();
+    try {
+      // Create a request with values from your controllers and observables
+      var request = CreateTableRequest(
+        tableNumber: tableNameCtrl.text.trim(),
+        qrCode: null,
+        location: locationCtrl.text.trim(),
+        status: selectedStatus.value ?? AppStrings.available,
+        capacity: capacity.value,
+      );
+
+      Helpers.showLoading();
+
+      var res = await apiService.createTable(request);
+
+      Helpers.dismissLoadingWidget();
+
+      if (res.table != null) {
+        tableList.add(res.table!);
+        resetController();
+        Get.back();
+        Helpers.showSnackBar("Table created successfully!");
+      }
+    } catch (e) {
+      Helpers.dismissLoadingWidget();
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void resetController() {
+    tableNameCtrl.clear();
+    locationCtrl.clear();
+    selectedStatus.value = null;
+    capacity.value = 1;
+  }
+
+  void deleteTable(TableModel table) async {
+    try {
+      Helpers.showLoading();
+      var res = await apiService.deleteTable(table.id!);
+      Helpers.dismissLoadingWidget();
+      Helpers.showSnackBar(res.message ?? AppStrings.success);
+      tableList.remove(table);
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void editTable() async {
+    try {
+      Helpers.hideKeyboard();
+
+      var request = CreateTableRequest(
+        tableNumber: tableNameCtrl.text.trim(),
+        qrCode: null,
+        location: locationCtrl.text.trim(),
+        status: selectedStatus.value ?? AppStrings.available,
+        capacity: capacity.value,
+      );
+      Helpers.showLoading();
+
+      var res = await apiService.updateTable(selectedTable.value!.id!, request);
+      Helpers.dismissLoadingWidget();
+      if (res.table != null) {
+        var index = tableList
+            .indexWhere((element) => element.id == selectedTable.value!.id);
+
+        tableList[index] = res.table!;
+
+        resetController();
+        Get.back();
+        Helpers.showSnackBar(AppStrings.categoryUpdatedSuccess);
+      }
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
 }
-
-  // void createCategory() async {
-  //   Helpers.hideKeyboard();
-  //   try {
-  //     var request =
-  //         CreateTableRequest(name: TextEditingController.text.trim());
-  //     Helpers.showLoading();
-
-  //     var res = await apiService.createTable(request);
-  //     Helpers.dismissLoadingWidget();
-  //     if (res.category != null) {
-  //       categories.add(res.category!);
-  //       resetController();
-  //       Get.back();
-  //       Helpers.showSnackBar(AppStrings.categoryCreatedSuccess);
-  //     }
-  //   } catch (e) {
-  //     ErrorHandler.handleError(e);
-  //   }
-
-
-//  void editTable() async {
-//     try {
-//       Helpers.hideKeyboard();
-//       if (tableNameController.text == selectedTable.value!.name!) {
-//         Get.back();
-//         return;
-//       }
-//       var request =
-//           CreateTableRequest(name: TablesController.text.trim());
-//       Helpers.showLoading();
-
-//       var res =
-//           await apiService.updateTable(selectedTable.value!.id!, request);
-//       Helpers.dismissLoadingWidget();
-//       if (res.category != null) {
-//         var index = Table
-//             .indexWhere((element) => element.id == selectedTable.value!.id);
-//         table[index] = res.category!;
-//         table.value = List.from(categories);
-//         resetController();
-//         Get.back();
-//         Helpers.showSnackBar(AppStrings.categoryUpdatedSuccess);
-//       }
-//     } catch (e) {
-//       ErrorHandler.handleError(e);
-//     }
-//   }
