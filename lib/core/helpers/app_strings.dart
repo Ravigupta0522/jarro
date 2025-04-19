@@ -68,8 +68,8 @@ class AppStrings {
 
   //Tables Screen
   static const tableheader = 'Tables';
-  static const addtables = 'Add Tables';
-  static const tablename = 'Table Name';
+  static const addTables = 'Add Tables';
+  static const tableName = 'Table Name';
   static const tableCapacity = 'Capacity';
   static const tableLocation = 'Location';
   static const tableStatus = 'Status';

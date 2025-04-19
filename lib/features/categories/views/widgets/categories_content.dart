@@ -20,19 +20,19 @@ class CategoriesContent extends GetView<CategoriesController> {
               SizedBox(
                 width: double.infinity,
                 child: Obx(() => controller.loading()
-                    ? Center(
-                        child: Helpers.getLoadingWidget(),
-                      )
-                    : Wrap(
-                        alignment: Helpers.isDesktop
-                            ? WrapAlignment.start
-                            : WrapAlignment.spaceEvenly,
-                        runSpacing: 10,
-                        children: controller.categories
-                            .map((e) => CategoryCard(
-                                  category: e,
-                                ))
-                            .toList())),
+                    ? Center(child: Helpers.getLoadingWidget())
+                    : Obx(() {
+                        return Wrap(
+                            alignment: Helpers.isDesktop
+                                ? WrapAlignment.start
+                                : WrapAlignment.spaceEvenly,
+                            runSpacing: 10,
+                            children: controller.categories
+                                .map((e) => CategoryCard(
+                                      category: e,
+                                    ))
+                                .toList());
+                      })),
               )
             ],
           ),

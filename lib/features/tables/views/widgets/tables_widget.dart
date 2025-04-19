@@ -8,18 +8,18 @@ class TablesContent extends GetView<TablesController> {
   const TablesContent({super.key});
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: ListView(
-          children:  [
-            Column(
-              children: [
-                const TableSearchBarWidget(),
-                const SizedBox(
-                  height: 10,
-                ),
-               SizedBox(
+    return ListView(
+      children: [
+        if (Helpers.isDesktop) const TopHeaderWidget(),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 18),
+          child: Column(
+            children: [
+              TableSearchBarWidget(),
+              SizedBox(
+                height: 10,
+              ),
+              SizedBox(
                 width: double.infinity,
                 child: Obx(() => controller.loading()
                     ? Center(
@@ -36,11 +36,10 @@ class TablesContent extends GetView<TablesController> {
                                 ))
                             .toList())),
               )
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }

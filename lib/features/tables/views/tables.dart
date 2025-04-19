@@ -14,12 +14,6 @@ class TablesScreen extends GetView<TablesController> {
           return const TablesContent();
         },
       ),
-      floatingActionButton: ActionButtonWidget(
-        onPressed: () {
-          Get.to(() => const AddTableScreen());
-        },
-        buttonText: AppStrings.addtables,
-      ),
     );
   }
 }

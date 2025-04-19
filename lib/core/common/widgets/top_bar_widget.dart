@@ -57,6 +57,9 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
       case HomeScreenType.categories:
         text = AppStrings.categories;
         break;
+      case HomeScreenType.tables:
+        text = AppStrings.tables;
+        break;
       // TODO:(ATIN) add other screen conditions
       default:
         text = "Not Defined";
