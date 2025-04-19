@@ -62,19 +62,18 @@ class AddTableContent extends GetView<TablesController> {
                   hintText: AppStrings.tableName,
                   textEditingController: controller.locationCtrl,
                 ),
-                // verticalSpace10,
-                // const AppTextField(titleText: AppStrings.tableStatus),
-                // verticalSpace10,
                 Obx(() => AppDropdown<String>(
                       titleText: AppStrings.tableStatus,
                       hintText: AppStrings.tableStatus,
                       items: controller.statusList,
+                      enableSearch: false,
                       selectedItem: controller.selectedStatus.value,
                       itemAsString: (e) => e,
                       onChanged: (val) {
                         controller.selectedStatus(val);
                       },
                     )),
+                verticalSpace10,
                 PrimaryButton(
                     onPressed: () {
                       print("table name ${controller.tableNameCtrl.text}");

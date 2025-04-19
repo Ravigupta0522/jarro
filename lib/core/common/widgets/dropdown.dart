@@ -18,6 +18,7 @@ class AppDropdown<T> extends StatelessWidget {
   final String? semanticLabel;
   final bool showSuccessBorder;
   final bool readOnly;
+  final bool enableSearch; // NEW
 
   const AppDropdown({
     super.key,
@@ -37,6 +38,7 @@ class AppDropdown<T> extends StatelessWidget {
     this.semanticLabel,
     this.showSuccessBorder = false,
     this.readOnly = false,
+    this.enableSearch = true, // default: true
   });
 
   @override
@@ -61,6 +63,42 @@ class AppDropdown<T> extends StatelessWidget {
   }
 
   Widget _dropdownField(BuildContext context) {
+    if (!enableSearch) {
+      // Native Dropdown
+      return DropdownButtonFormField<T>(
+        value: selectedItem,
+        decoration: InputDecoration(
+          filled: true,
+          fillColor: fillColor,
+          errorText: errorText,
+          errorStyle: errorStyle,
+          hintText: hintText,
+          hintStyle: hintStyle ?? f14RegularLightGrey,
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          enabledBorder: _enabledBorder(),
+          focusedBorder: _focusedBorder(),
+          errorBorder: _errorBorder(),
+          focusedErrorBorder: _errorBorder(),
+        ),
+        icon: const Icon(Icons.keyboard_arrow_down_rounded),
+        items: items.map((item) {
+          return DropdownMenuItem<T>(
+            value: item,
+            child: Text(itemAsString(item), style: style ?? f14SemiboldBlack),
+          );
+        }).toList(),
+        onChanged: readOnly
+            ? null
+            : (val) {
+                if (val != null) {
+                  onChanged(val);
+                }
+              },
+      );
+    }
+
+    // Searchable Dropdown
     return GestureDetector(
       onTap: readOnly ? null : () => _openSearchDialog(context),
       child: Semantics(
@@ -80,11 +118,22 @@ class AppDropdown<T> extends StatelessWidget {
             errorBorder: _errorBorder(),
             focusedErrorBorder: _errorBorder(),
           ),
-          child: Text(
-            selectedItem != null ? itemAsString(selectedItem!) : hintText ?? '',
-            style: selectedItem != null
-                ? (style ?? f14SemiboldBlack)
-                : (hintStyle ?? f14RegularLightGrey),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  selectedItem != null
+                      ? itemAsString(selectedItem!)
+                      : hintText ?? '',
+                  style: selectedItem != null
+                      ? (style ?? f14SemiboldBlack)
+                      : (hintStyle ?? f14RegularLightGrey),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const Icon(Icons.keyboard_arrow_down_rounded),
+            ],
           ),
         ),
       ),

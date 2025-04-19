@@ -50,7 +50,7 @@ class DioClient {
         debugPrint("📥 Data: ${response.data}");
         handler.next(response);
       },
-      onError: (DioException e, handler) {
+      onError: (DioException e, handler) async {
         DateTime startTime =
             e.requestOptions.extra["startTime"] ?? DateTime.now();
         DateTime endTime = DateTime.now();
@@ -61,6 +61,26 @@ class DioClient {
         debugPrint(
             "❌ API Error (${executionTime.inMilliseconds} ms): ${e.requestOptions.uri}");
         debugPrint("🛑 Status Code: ${e.response?.statusCode}");
+        final statusCode = e.response?.statusCode;
+        final errorMsg = e.response?.data?['msg'];
+        if (statusCode == 401 && errorMsg == "Token is not valid") {
+          final newToken = await Get.find<AuthController>().refreshToken();
+          if (newToken != null) {
+            // Retry the failed request
+            final options = e.requestOptions;
+            options.headers["Authorization"] = "Bearer $newToken";
+
+            try {
+              final cloneReq = await _dio.fetch(options);
+              return handler.resolve(cloneReq);
+            } catch (err) {
+              return handler.reject(err as DioException);
+            }
+          } else {
+            // Token refresh failed - maybe force logout
+            return handler.reject(e);
+          }
+        }
         return handler.reject(e);
       },
     ));

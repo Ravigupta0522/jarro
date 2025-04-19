@@ -40,12 +40,35 @@ class AuthController extends GetxController {
       var res = await apiService.login(request);
       if (res.token != null) {
         StorageService().setAccessToken(res.token!);
+        StorageService().setCredentials([request.username, request.password]);
         checkLoginStatus();
       }
     } catch (e) {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
+  }
+
+  Future<String?> refreshToken() async {
+    try {
+      var cred = StorageService().credentials;
+      if (cred == null) {
+        logOut();
+        return null;
+      }
+      var request = LoginRequest(
+        username: cred.first.trim(),
+        password: cred.last.trim(),
+      );
+      var res = await apiService.login(request);
+      if (res.token != null) {
+        StorageService().setAccessToken(res.token!);
+        return res.token;
+      }
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+    return null;
   }
 
   void logOut() {
