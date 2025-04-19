@@ -24,17 +24,14 @@ class AddCategoryContent extends GetView<CategoriesController> {
               children: [
                 AppTextField(
                   titleText: AppStrings.categoryName,
+                  autoFocus: true,
+                  textInputAction: TextInputAction.next,
+                  onEditComplete: onSave,
                   hintText: AppStrings.categoryName,
                   textEditingController: controller.categoryNameController,
                 ),
                 PrimaryButton(
-                  onPressed: () {
-                    if (validate()) {
-                      isEdit
-                          ? controller.editCategory()
-                          : controller.createCategory();
-                    }
-                  },
+                  onPressed: onSave,
                   text: AppStrings.save,
                 )
               ],
@@ -43,6 +40,12 @@ class AddCategoryContent extends GetView<CategoriesController> {
         ),
       )
     ]);
+  }
+
+  void onSave() {
+    if (validate()) {
+      isEdit ? controller.editCategory() : controller.createCategory();
+    }
   }
 
   bool get isEdit => controller.selectedCategory.value != null;

@@ -75,15 +75,24 @@ class CategoriesController extends GetxController {
       var request =
           CreateCategoryRequest(name: categoryNameController.text.trim());
       Helpers.showLoading();
-
+      // loading(true);
       var res =
           await apiService.updateCategory(selectedCategory.value!.id!, request);
       Helpers.dismissLoadingWidget();
       if (res.category != null) {
         var index = categories
             .indexWhere((element) => element.id == selectedCategory.value!.id);
-        categories[index] = res.category!;
-        categories.value = List.from(categories);
+        print("found at $index");
+        // loading(false);
+        categories.removeAt(index);
+        categories.insert(index, Category.fromJson(res.category!.toJson()));
+
+        var temp = List.from(categories);
+
+        print("updated ${temp[index].toJson()}");
+
+        // categories(List.from(temp));
+        categories.refresh();
         resetController();
         Get.back();
         Helpers.showSnackBar(AppStrings.categoryUpdatedSuccess);

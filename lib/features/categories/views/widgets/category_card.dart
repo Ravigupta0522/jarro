@@ -4,12 +4,10 @@ import 'package:vfoods/core/models/response_model/category/category_response.dar
 import 'package:vfoods/features/categories/views/add_categories.dart';
 
 class CategoryCard extends GetWidget<CategoriesController> {
-  final Category category;
+  final Rx<Category> category;
 
-  const CategoryCard({
-    super.key,
-    required this.category,
-  });
+  CategoryCard({super.key, required Category category})
+      : category = category.obs;
 
   @override
   Widget build(BuildContext context) {
@@ -31,12 +29,12 @@ class CategoryCard extends GetWidget<CategoriesController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        category.name ?? "",
-                        style: f16BoldBoldGrey,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      Text("${category.menuItemCount} items",
+                      Obx(() => Text(
+                            category.value.name ?? "",
+                            style: f16BoldBoldGrey,
+                            overflow: TextOverflow.ellipsis,
+                          )),
+                      Text("${category.value.menuItemCount} items",
                           style: f15RegularBlack),
                     ],
                   ),
@@ -48,8 +46,8 @@ class CategoryCard extends GetWidget<CategoriesController> {
             children: [
               InkWell(
                 onTap: () {
-                  controller.selectedCategory(category);
-                  controller.categoryNameController.text = category.name!;
+                  controller.selectedCategory(category.value);
+                  controller.categoryNameController.text = category.value.name!;
                   Get.to(() => const AddCategoriesScreen());
                 },
                 child: const Icon(
@@ -61,7 +59,7 @@ class CategoryCard extends GetWidget<CategoriesController> {
               InkWell(
                 onTap: () {
                   Get.dialog(ConfirmationDialog(
-                    onConfirm: () => controller.deleteCategory(category),
+                    onConfirm: () => controller.deleteCategory(category.value),
                     message: AppStrings.deleteConfirmMessage,
                   ));
                 },

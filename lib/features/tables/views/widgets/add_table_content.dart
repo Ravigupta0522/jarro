@@ -1,3 +1,5 @@
+import 'package:vfoods/core/common/widgets/dropdown.dart';
+import 'package:vfoods/core/common/widgets/numeric_capacity_picker.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
 class AddTableContent extends GetView<CategoriesController> {
@@ -15,7 +17,7 @@ class AddTableContent extends GetView<CategoriesController> {
             Row(
               children: [
                 const Text(
-                  AppStrings.addtables,
+                  AppStrings.addTables,
                   style: f22SemiboldPrimary,
                 ),
                 const Spacer(),
@@ -27,25 +29,51 @@ class AddTableContent extends GetView<CategoriesController> {
               ],
             ),
             verticalSpace20,
-            const AppTextField(
-              titleText: AppStrings.tablename,
-            ),
-            verticalSpace10,
-            const AppTextField(
-              titleText: AppStrings.tableCapacity,
-            ),
-            verticalSpace10,
-            const AppTextField(
-              titleText: AppStrings.tableLocation,
-            ),
-            verticalSpace10,
-            const AppTextField(titleText: AppStrings.tableStatus),
-            verticalSpace10,
-            PrimaryButton(
-                onPressed: () {
-                  Get.back();
-                },
-                text: AppStrings.save)
+            Wrap(
+              alignment: Helpers.isDesktop
+                  ? WrapAlignment.start
+                  : WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.end,
+              spacing: 20,
+              runSpacing: 20,
+              children: [
+                const AppTextField(
+                  titleText: AppStrings.tableName,
+                ),
+                verticalSpace10,
+                NumericCapacityPicker(
+                  onChanged: (int value) {},
+                  label: AppStrings.tableCapacity,
+                ),
+                // const AppTextField(
+                //   titleText: AppStrings.tableCapacity,
+                // ),
+                verticalSpace10,
+                const AppTextField(
+                  titleText: AppStrings.tableLocation,
+                  isRequired: false,
+                ),
+                verticalSpace10,
+                const AppTextField(titleText: AppStrings.tableStatus),
+                verticalSpace10,
+                AppDropdown<String>(
+                  titleText: 'Select Category',
+                  hintText: 'Choose one',
+                  items: ['Food', 'Drinks', 'Dessert'],
+                  selectedItem: 'Food',
+                  itemAsString: (e) => e,
+                  onChanged: (val) {
+                    // setState(() => selectedCategory = val);
+                  },
+                ),
+
+                PrimaryButton(
+                    onPressed: () {
+                      Get.back();
+                    },
+                    text: AppStrings.save)
+              ],
+            )
           ],
         ),
       )
