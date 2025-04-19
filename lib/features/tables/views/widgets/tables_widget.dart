@@ -12,11 +12,11 @@ class TablesContent extends GetView<TablesController> {
       children: [
         if (Helpers.isDesktop) const TopHeaderWidget(),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 18),
+          padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Column(
             children: [
-              TableSearchBarWidget(),
-              SizedBox(
+              const TableSearchBarWidget(),
+              const SizedBox(
                 height: 10,
               ),
               SizedBox(

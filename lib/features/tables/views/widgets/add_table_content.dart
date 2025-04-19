@@ -1,8 +1,9 @@
 import 'package:vfoods/core/common/widgets/dropdown.dart';
 import 'package:vfoods/core/common/widgets/numeric_capacity_picker.dart';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/tables/tables_controller.dart';
 
-class AddTableContent extends GetView<CategoriesController> {
+class AddTableContent extends GetView<TablesController> {
   const AddTableContent({super.key});
 
   @override
@@ -37,39 +38,49 @@ class AddTableContent extends GetView<CategoriesController> {
               spacing: 20,
               runSpacing: 20,
               children: [
-                const AppTextField(
+                AppTextField(
                   titleText: AppStrings.tableName,
+                  autoFocus: true,
+                  textInputAction: TextInputAction.next,
+                  hintText: AppStrings.tableName,
+                  textEditingController: controller.tableNameCtrl,
                 ),
                 verticalSpace10,
-                NumericCapacityPicker(
-                  onChanged: (int value) {},
-                  label: AppStrings.tableCapacity,
-                ),
-                // const AppTextField(
-                //   titleText: AppStrings.tableCapacity,
-                // ),
+                Obx(() => NumericCapacityPicker(
+                      initialValue: controller.capacity.value,
+                      onChanged: (int value) {
+                        controller.capacity(value);
+                      },
+                      label: AppStrings.tableCapacity,
+                    )),
                 verticalSpace10,
-                const AppTextField(
+                AppTextField(
                   titleText: AppStrings.tableLocation,
                   isRequired: false,
+                  autoFocus: true,
+                  textInputAction: TextInputAction.next,
+                  hintText: AppStrings.tableName,
+                  textEditingController: controller.locationCtrl,
                 ),
-                verticalSpace10,
-                const AppTextField(titleText: AppStrings.tableStatus),
-                verticalSpace10,
-                AppDropdown<String>(
-                  titleText: 'Select Category',
-                  hintText: 'Choose one',
-                  items: ['Food', 'Drinks', 'Dessert'],
-                  selectedItem: 'Food',
-                  itemAsString: (e) => e,
-                  onChanged: (val) {
-                    // setState(() => selectedCategory = val);
-                  },
-                ),
-
+                // verticalSpace10,
+                // const AppTextField(titleText: AppStrings.tableStatus),
+                // verticalSpace10,
+                Obx(() => AppDropdown<String>(
+                      titleText: AppStrings.tableStatus,
+                      hintText: AppStrings.tableStatus,
+                      items: controller.statusList,
+                      selectedItem: controller.selectedStatus.value,
+                      itemAsString: (e) => e,
+                      onChanged: (val) {
+                        controller.selectedStatus(val);
+                      },
+                    )),
                 PrimaryButton(
                     onPressed: () {
-                      Get.back();
+                      print("table name ${controller.tableNameCtrl.text}");
+                      print("table capacity ${controller.capacity.value}");
+                      print("table location ${controller.locationCtrl.text}");
+                      print("table status ${controller.selectedStatus.value}");
                     },
                     text: AppStrings.save)
               ],
@@ -78,5 +89,11 @@ class AddTableContent extends GetView<CategoriesController> {
         ),
       )
     ]);
+  }
+
+  void onSave() {
+    // if (validate()) {
+    //   isEdit ? controller.editCategory() : controller.createCategory();
+    // }
   }
 }

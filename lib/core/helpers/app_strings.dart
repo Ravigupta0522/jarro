@@ -73,6 +73,9 @@ class AppStrings {
   static const tableCapacity = 'Capacity';
   static const tableLocation = 'Location';
   static const tableStatus = 'Status';
+  static const available = 'Available';
+  static const occupied = 'Occupied';
+  static const inactive = 'Inactive';
 
   //Menu Screen
   static const menuheader = 'Menu';

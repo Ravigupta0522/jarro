@@ -1,5 +1,4 @@
 import 'package:vfoods/features/tables/tables_controller.dart';
-import 'package:vfoods/features/tables/views/widgets/add_table.dart';
 import 'package:vfoods/features/tables/views/widgets/tables_widget.dart';
 import '../../../core/helpers/exports.dart';
 

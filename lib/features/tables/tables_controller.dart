@@ -1,16 +1,29 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
 //import 'package:vfoods/core/models/request_model/table/table_request.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/services/network/error_handler.dart';
 
 class TablesController extends GetxController {
-    final apiService = DioClient().apiService;
-     RxList<TableModel> tableList = RxList.empty();
-     RxBool loading = true.obs;
+  final apiService = DioClient().apiService;
+  RxList<TableModel> tableList = RxList.empty();
+  RxBool loading = true.obs;
+  TextEditingController tableNameCtrl = TextEditingController();
+  TextEditingController locationCtrl = TextEditingController();
+  Rx<String?> selectedStatus = Rx<String?>(null);
+  RxList<String> statusList = [
+    AppStrings.available,
+    AppStrings.inactive,
+    AppStrings.occupied,
+  ].obs;
+  RxInt capacity = 1.obs;
 
+  @override
+  void onReady() {
+    super.onReady();
+    getTableList();
+  }
 
-    void getTableList() async {
+  void getTableList() async {
     try {
       loading(true);
       var res = await apiService.getTableList();
