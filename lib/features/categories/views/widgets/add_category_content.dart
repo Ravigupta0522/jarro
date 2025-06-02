@@ -25,7 +25,11 @@ class AddCategoryContent extends GetView<CategoriesController> {
                 AppTextField(
                   titleText: AppStrings.categoryName,
                   autoFocus: true,
+                  keyboardType: TextInputType.text,
                   textInputAction: TextInputAction.next,
+                  textInputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9]'))
+                  ],
                   onEditComplete: onSave,
                   hintText: AppStrings.categoryName,
                   textEditingController: controller.categoryNameController,

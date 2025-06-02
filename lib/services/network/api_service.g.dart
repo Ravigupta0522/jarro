@@ -312,16 +312,15 @@ class _ApiService implements ApiService {
     )
         .compose(
           _dio.options,
-          '/api/table/${tableId}', // 🔥 Correct endpoint
+          '/api/table/${tableId}',
           queryParameters: queryParameters,
           data: _data,
         )
         .copyWith(
-          baseUrl: _combineBaseUrls(
-            _dio.options.baseUrl,
-            baseUrl,
-          ),
-        ));
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
     late CommonResponse _value;
     try {

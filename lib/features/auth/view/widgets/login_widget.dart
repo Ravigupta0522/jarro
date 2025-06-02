@@ -89,7 +89,7 @@ class LoginContent extends GetWidget<AuthController> {
 
   void onPressed() {
     if (validate()) {
-      controller.onSigninTap();
+      controller.signIn();
     }
   }
 

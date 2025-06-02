@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/services/socket_service.dart';
 
 class DashboardWidget extends GetView<DashboardController> {
   const DashboardWidget({super.key});
@@ -34,7 +35,9 @@ class DashboardWidget extends GetView<DashboardController> {
             iconPath: Assets.svg.addOrder.path,
             itemCount: "12",
             itemName: "New Orders",
-            onTap: () {},
+            onTap: () {
+              SocketService.instance.connect();
+            },
           ),
           DashboardButton(
             iconPath: Assets.svg.clock.path,

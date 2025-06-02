@@ -1,4 +1,6 @@
-import '../../helpers/exports.dart';
+import 'package:vfoods/core/common/widgets/top_appbar_widgets/profile_icon.dart';
+
+import '../../../helpers/exports.dart';
 
 class TopHeaderWidget extends GetWidget<DashboardController> {
   const TopHeaderWidget({super.key});
@@ -23,12 +25,7 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
                 Icons.notifications,
                 color: AppColors.primary,
               ),
-              horizontalSpace10,
-              const Icon(
-                Icons.person,
-                color: AppColors.primary,
-              ),
-              horizontalSpace10,
+              const AppBarProfileIcon(),
               InkWell(
                 onTap: () {
                   Get.find<AuthController>().logOut();
@@ -46,6 +43,10 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
   }
 
   String getHeaderText() {
+    if (Helpers.isDesktop && controller.authController.user() != null) {
+      return 'Welcome ${controller.authController.user()?.email ?? ''}';
+    }
+
     String text = '';
     switch (controller.selectedScreen()) {
       case HomeScreenType.dashboard:

@@ -12,8 +12,11 @@ class StorageService {
   void setCredentials(List<String> cred) =>
       storage.write(_credentialsKey, cred);
 
-  List<String>? get credentials =>
-      storage.read(_credentialsKey) as List<String>?;
+  List<String>? get credentials {
+    final result = storage.read(_credentialsKey);
+    if (result == null) return null;
+    return List<String>.from(result);
+  }
 
   void clearStorage() => storage.erase();
 }
