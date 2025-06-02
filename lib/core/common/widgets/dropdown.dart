@@ -124,7 +124,7 @@ class AppDropdown<T> extends StatelessWidget {
               Expanded(
                 child: Text(
                   selectedItem != null
-                      ? itemAsString(selectedItem!)
+                      ? itemAsString(selectedItem as T)
                       : hintText ?? '',
                   style: selectedItem != null
                       ? (style ?? f14SemiboldBlack)

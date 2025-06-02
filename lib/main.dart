@@ -1,6 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/splash/splash.dart';
-import 'package:vfoods/services/socket_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

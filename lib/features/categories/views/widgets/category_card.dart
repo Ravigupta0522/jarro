@@ -1,4 +1,4 @@
-import 'package:vfoods/core/common/widgets/confirmationDialog.dart';
+import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/features/categories/views/add_categories.dart';

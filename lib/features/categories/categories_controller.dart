@@ -82,14 +82,10 @@ class CategoriesController extends GetxController {
       if (res.category != null) {
         var index = categories
             .indexWhere((element) => element.id == selectedCategory.value!.id);
-        print("found at $index");
+
         // loading(false);
         categories.removeAt(index);
         categories.insert(index, Category.fromJson(res.category!.toJson()));
-
-        var temp = List.from(categories);
-
-        print("updated ${temp[index].toJson()}");
 
         // categories(List.from(temp));
         categories.refresh();

@@ -1,4 +1,4 @@
-import 'package:vfoods/core/common/widgets/confirmationDialog.dart';
+import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/features/tables/tables_controller.dart';
 import 'package:vfoods/features/tables/views/widgets/add_table.dart';

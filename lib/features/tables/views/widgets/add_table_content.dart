@@ -76,10 +76,6 @@ class AddTableContent extends GetView<TablesController> {
                 verticalSpace10,
                 PrimaryButton(
                     onPressed: () {
-                      print("table name ${controller.tableNameCtrl.text}");
-                      print("table capacity ${controller.capacity.value}");
-                      print("table location ${controller.locationCtrl.text}");
-                      print("table status ${controller.selectedStatus.value}");
                       onSave();
                     },
                     text: AppStrings.save)
