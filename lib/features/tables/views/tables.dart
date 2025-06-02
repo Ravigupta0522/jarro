@@ -1,5 +1,4 @@
 import 'package:vfoods/features/tables/tables_controller.dart';
-import 'package:vfoods/features/tables/views/widgets/add_table.dart';
 import 'package:vfoods/features/tables/views/widgets/tables_widget.dart';
 import '../../../core/helpers/exports.dart';
 
@@ -11,14 +10,8 @@ class TablesScreen extends GetView<TablesController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const TablesWidget();
+          return const TablesContent();
         },
-      ),
-      floatingActionButton: ActionButtonWidget(
-        onPressed: () {
-          Get.to(() => const AddTableScreen());
-        },
-        buttonText: AppStrings.addtables,
       ),
     );
   }

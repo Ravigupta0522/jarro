@@ -18,7 +18,7 @@ export 'package:vfoods/gen/assets.gen.dart';
 export '../../core/helpers/enums.dart';
 export 'package:vfoods/features/dashboard/dashboard_controller.dart';
 export 'package:vfoods/features/dashboard/views/widgets/dashboard_button.dart';
-export 'package:vfoods/core/common/widgets/top_bar_widget.dart';
+export 'package:vfoods/core/common/widgets/top_appbar_widgets/top_bar_widget.dart';
 export 'package:vfoods/features/dashboard/views/dashboard.dart';
 export 'package:vfoods/features/inventory/view/inventory.dart';
 export 'package:vfoods/features/dashboard/views/widgets/left_menu_drawer.dart';

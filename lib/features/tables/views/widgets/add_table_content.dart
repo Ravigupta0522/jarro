@@ -1,6 +1,9 @@
+import 'package:vfoods/core/common/widgets/dropdown.dart';
+import 'package:vfoods/core/common/widgets/numeric_capacity_picker.dart';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/tables/tables_controller.dart';
 
-class AddTableContent extends GetView<CategoriesController> {
+class AddTableContent extends GetView<TablesController> {
   const AddTableContent({super.key});
 
   @override
@@ -15,7 +18,7 @@ class AddTableContent extends GetView<CategoriesController> {
             Row(
               children: [
                 const Text(
-                  AppStrings.addtables,
+                  AppStrings.addTables,
                   style: f22SemiboldPrimary,
                 ),
                 const Spacer(),
@@ -27,28 +30,83 @@ class AddTableContent extends GetView<CategoriesController> {
               ],
             ),
             verticalSpace20,
-            const AppTextField(
-              titleText: AppStrings.tablename,
-            ),
-            verticalSpace10,
-            const AppTextField(
-              titleText: AppStrings.tableCapacity,
-            ),
-            verticalSpace10,
-            const AppTextField(
-              titleText: AppStrings.tableLocation,
-            ),
-            verticalSpace10,
-            const AppTextField(titleText: AppStrings.tableStatus),
-            verticalSpace10,
-            PrimaryButton(
-                onPressed: () {
-                  Get.back();
-                },
-                text: AppStrings.save)
+            Wrap(
+              alignment: Helpers.isDesktop
+                  ? WrapAlignment.start
+                  : WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.end,
+              spacing: 20,
+              runSpacing: 20,
+              children: [
+                AppTextField(
+                  titleText: AppStrings.tableName,
+                  autoFocus: true,
+                  textInputAction: TextInputAction.next,
+                  hintText: AppStrings.tableName,
+                  textEditingController: controller.tableNameCtrl,
+                ),
+                verticalSpace10,
+                Obx(() => NumericCapacityPicker(
+                      initialValue: controller.capacity.value,
+                      onChanged: (int value) {
+                        controller.capacity(value);
+                      },
+                      label: AppStrings.tableCapacity,
+                    )),
+                verticalSpace10,
+                AppTextField(
+                  titleText: AppStrings.tableLocation,
+                  isRequired: false,
+                  autoFocus: true,
+                  textInputAction: TextInputAction.next,
+                  hintText: AppStrings.tableName,
+                  textEditingController: controller.locationCtrl,
+                ),
+                Obx(() => AppDropdown<String>(
+                      titleText: AppStrings.tableStatus,
+                      hintText: AppStrings.tableStatus,
+                      items: controller.statusList,
+                      enableSearch: false,
+                      selectedItem: controller.selectedStatus.value,
+                      itemAsString: (e) => e,
+                      onChanged: (val) {
+                        controller.selectedStatus(val);
+                      },
+                    )),
+                verticalSpace10,
+                PrimaryButton(
+                    onPressed: () {
+                      onSave();
+                    },
+                    text: AppStrings.save)
+              ],
+            )
           ],
         ),
       )
     ]);
+  }
+
+  void onSave() {
+    if (validateTableForm()) {
+      isEdit ? controller.editTable() : controller.createTable();
+      // controller.createTable();
+    }
+  }
+
+  bool get isEdit => controller.selectedTable.value != null;
+
+  bool validateTableForm() {
+    if (controller.tableNameCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar("Please enter table number");
+      return false;
+    }
+    if (controller.selectedStatus.value == null ||
+        controller.selectedStatus.value!.isEmpty) {
+      Helpers.showSnackBar("Please select table status");
+      return false;
+    }
+
+    return true;
   }
 }

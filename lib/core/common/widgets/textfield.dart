@@ -1,8 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:vfoods/core/common/theme/colors.dart';
-import 'package:vfoods/core/common/theme/textstyle.dart';
-import 'package:vfoods/core/common/widgets/sizebox.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/helpers/extentions.dart';
 
@@ -21,7 +16,7 @@ class AppTextField extends StatefulWidget {
   final Widget? suffixImage;
   final TextInputType? keyboardType;
   final int? textMaxLength;
-  final TextAlign? textAlign;
+  final TextAlign textAlign;
   final String? errorText;
   final InputDecoration? inputDecoration;
   final bool? enabled;
@@ -42,10 +37,12 @@ class AppTextField extends StatefulWidget {
   final TextStyle? errorStyle;
   final TextStyle? style;
   final TextInputAction? textInputAction;
+  final bool isRequired;
 
   const AppTextField({
     super.key,
     this.textEditingController,
+    this.isRequired = true,
     this.onTextChanged,
     this.onEditComplete,
     this.isObscureText = false,
@@ -116,6 +113,7 @@ class _AppTextFieldState extends State<AppTextField> {
         controller: widget.textEditingController,
         onChanged: widget.onTextChanged,
         focusNode: widget.focusNode,
+        textAlign: widget.textAlign,
         keyboardType: widget.keyboardType,
         obscureText: widget.suffixIcon == Icons.visibility_off_outlined,
         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -219,9 +217,13 @@ class _AppTextFieldState extends State<AppTextField> {
     return Semantics(
       container: true,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Text(widget.titleText, style: widget.labelStyle ?? f14SemiboldGrey),
+          if (widget.isRequired) ...[
+            horizontalSpace5,
+            const Text('*', style: f14BoldRed),
+          ]
         ],
       ),
     );

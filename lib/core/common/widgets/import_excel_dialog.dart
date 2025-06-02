@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 
+// ignore: must_be_immutable
 class ImportExcelDialog extends StatelessWidget {
   ImportExcelDialog(
       {super.key,
@@ -82,7 +83,6 @@ class ImportExcelDialog extends StatelessWidget {
         } else {}
       },
       onDragEntered: (detail) {
-        print("object");
         isDragging.value = true;
       },
       onDragExited: (detail) {

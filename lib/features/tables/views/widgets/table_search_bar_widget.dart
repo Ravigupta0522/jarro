@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/tables/views/widgets/add_table.dart';
 
 class TableSearchBarWidget extends StatelessWidget {
   const TableSearchBarWidget({super.key});
@@ -8,35 +9,20 @@ class TableSearchBarWidget extends StatelessWidget {
     return Row(
       children: [
         const Expanded(
-            child: AppTextField(
-          suffixIcon: Icons.search,
-          hintText: AppStrings.textfieldtext,
-        )),
-        horizontalSpace10,
-        DropdownButton<String>(
-          value: "All Status",
-          items: const [
-            DropdownMenuItem(
-                value: "All Status",
-                child: Text(
-                  "All Status",
-                )),
-            DropdownMenuItem(value: "Available", child: Text("Available")),
-            DropdownMenuItem(value: "Occupied", child: Text("Occupied")),
-          ],
-          onChanged: (value) {},
+          child: AppTextField(
+            hintText: AppStrings.categoryTextfield,
+            hintStyle: f14RegularLightGrey,
+            suffixIcon: Icons.search,
+            suffixIconColor: Colors.grey,
+          ),
         ),
         horizontalSpace10,
-        DropdownButton<String>(
-          dropdownColor: AppColors.primary,
-          value: "Capacity: All",
-          items: const [
-            DropdownMenuItem(
-                value: "Capacity: All", child: Text("Capacity: All")),
-            DropdownMenuItem(value: "4 People", child: Text("4 People")),
-            DropdownMenuItem(value: "6 People", child: Text("6 People")),
-          ],
-          onChanged: (value) {},
+        ActionButtonWidget(
+          onPressed: () {
+            // controller.resetController();
+            Get.to(() => const AddTableScreen());
+          },
+          buttonText: AppStrings.addTables,
         ),
       ],
     );
