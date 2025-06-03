@@ -79,13 +79,14 @@ class AppStrings {
   static const reserved = 'reserved';
 
   //Menu Screen
-  static const menuheader = 'Menu';
+  static const menu = 'Menu';
   static const addMenu = 'Add Menu Item';
   static const menuItemName = 'Food Name';
   static const foodPrize = 'Price';
   static const foodType = 'Food Type (eg; Sweets, veg, non-veg)';
   static const foodBio = 'Food Bio';
   static const foodStatus = 'Food Status(eg:available or not)';
+  static const searchMenu = 'Search Categories...';
 
   //order Screen
   static const orderheader = 'Order';

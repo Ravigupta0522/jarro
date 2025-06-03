@@ -67,15 +67,15 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.tableheader,
                   () {
                     controller.selectedScreen(HomeScreenType.tables);
-                    Get.offAll(() => const TablesScreen(),  binding:
-                            BindingsBuilder.put(() => TablesController()));
+                    Get.offAll(() => const TablesScreen(),
+                        binding: BindingsBuilder.put(() => TablesController()));
                   },
                 ),
                 iconRow(
                   isSelected:
                       controller.selectedScreen() == HomeScreenType.menu,
                   Assets.svg.home.path,
-                  AppStrings.menuheader,
+                  AppStrings.menu,
                   () {
                     controller.selectedScreen(HomeScreenType.menu);
                     Get.offAll(() => const MenuScreen());

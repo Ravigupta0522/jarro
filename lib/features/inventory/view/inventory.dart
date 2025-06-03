@@ -7,7 +7,6 @@ class InventoryScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      appBar: AppBar(),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return const InventoryWidget();

@@ -7,16 +7,16 @@ class InventoryWidget extends GetView<InventoryController> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: Get.height,
-      child: SingleChildScrollView(
-        child: Column(
+    return ListView(
+      children: [
+        Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
+            if (Helpers.isDesktop) const TopHeaderWidget(),
             menuButtons(),
           ],
         ),
-      ),
+      ],
     );
   }
 
