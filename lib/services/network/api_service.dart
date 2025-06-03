@@ -3,7 +3,7 @@ import 'package:retrofit/retrofit.dart';
 import 'package:vfoods/core/common/models/common_response.dart';
 import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
-import 'package:vfoods/core/models/request_model/menu/create_menu.dart';
+import 'package:vfoods/core/models/request_model/menu/create_menu_request.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
@@ -64,6 +64,6 @@ abstract class ApiService {
   @GET("/api/restaurant/?page=1&limit=30")
   Future<MenuResponse> getMenuList();
 
-  @POST("/api/restaurant/create")
+  @POST("/api/menu/menu")
   Future<CreateMenuResponse> createMenu(@Body() CreateMenuRequest request);
 }
