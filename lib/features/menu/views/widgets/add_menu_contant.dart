@@ -1,6 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/menu/menu_controller.dart';
 
-class AddMenuContant extends GetView<CategoriesController> {
+class AddMenuContant extends GetView<AppMenuController> {
   const AddMenuContant({super.key});
 
   @override
@@ -27,27 +28,29 @@ class AddMenuContant extends GetView<CategoriesController> {
               ],
             ),
             verticalSpace20,
-            const AppTextField(
+            AppTextField(
               titleText: AppStrings.menuItemName,
+              textEditingController: controller.menuNameCtrl,
             ),
             verticalSpace10,
-            const AppTextField(
+            AppTextField(
               titleText: AppStrings.foodPrize,
+              textEditingController: controller.priceCtrl,
             ),
             verticalSpace10,
-            const AppTextField(
+            AppTextField(
               titleText: AppStrings.foodBio,
+              textEditingController: controller.descriptionCtrl,
             ),
             verticalSpace10,
-            const AppTextField(
-              titleText: AppStrings.foodStatus,
+            AppTextField(
+              titleText: AppStrings.foodImg,
+              textEditingController: controller.imageUrlCtrl,
             ),
-            verticalSpace10,
-            const AppTextField(titleText: AppStrings.tableStatus),
             verticalSpace10,
             PrimaryButton(
                 onPressed: () {
-                  Get.back();
+                  controller.createMenu();
                 },
                 text: AppStrings.save)
           ],

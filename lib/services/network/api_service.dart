@@ -64,6 +64,6 @@ abstract class ApiService {
   @GET("/api/restaurant/?page=1&limit=30")
   Future<MenuResponse> getMenuList();
 
-  @POST("/api/menu/menu")
+  @POST("/api/menu/create")
   Future<CreateMenuResponse> createMenu(@Body() CreateMenuRequest request);
 }

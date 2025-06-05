@@ -9,7 +9,7 @@ CreateMenuRequest createMenuRequestFromJson(String str) => CreateMenuRequest.fro
 String createMenuRequestToJson(CreateMenuRequest data) => json.encode(data.toJson());
 
 class CreateMenuRequest {
-    String restaurantId;
+    
     String categoryId;
     String name;
     String description;
@@ -17,7 +17,7 @@ class CreateMenuRequest {
     String imageUrl;
 
     CreateMenuRequest({
-        required this.restaurantId,
+        
         required this.categoryId,
         required this.name,
         required this.description,
@@ -26,7 +26,7 @@ class CreateMenuRequest {
     });
 
     factory CreateMenuRequest.fromJson(Map<String, dynamic> json) => CreateMenuRequest(
-        restaurantId: json["restaurantId"],
+        
         categoryId: json["categoryId"],
         name: json["name"],
         description: json["description"],
@@ -35,8 +35,8 @@ class CreateMenuRequest {
     );
 
     Map<String, dynamic> toJson() => {
-        "restaurantId": restaurantId,
-        "categoryId": categoryId,
+        
+       "categoryId": categoryId,
         "name": name,
         "description": description,
         "price": price,
