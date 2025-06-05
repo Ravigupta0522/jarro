@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:vfoods/core/common/theme/colors.dart';
-import 'package:vfoods/core/common/theme/textstyle.dart';
-import 'package:vfoods/core/common/widgets/sizebox.dart';
+import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/helpers/extentions.dart';
 
 class AppTextField extends StatefulWidget {
@@ -20,7 +16,7 @@ class AppTextField extends StatefulWidget {
   final Widget? suffixImage;
   final TextInputType? keyboardType;
   final int? textMaxLength;
-  final TextAlign? textAlign;
+  final TextAlign textAlign;
   final String? errorText;
   final InputDecoration? inputDecoration;
   final bool? enabled;
@@ -40,10 +36,13 @@ class AppTextField extends StatefulWidget {
   final TextStyle? labelStyle;
   final TextStyle? errorStyle;
   final TextStyle? style;
+  final TextInputAction? textInputAction;
+  final bool isRequired;
 
   const AppTextField({
     super.key,
     this.textEditingController,
+    this.isRequired = true,
     this.onTextChanged,
     this.onEditComplete,
     this.isObscureText = false,
@@ -77,6 +76,7 @@ class AppTextField extends StatefulWidget {
     this.labelStyle,
     this.errorStyle,
     this.style,
+    this.textInputAction,
   });
 
   @override
@@ -92,12 +92,15 @@ class _AppTextFieldState extends State<AppTextField> {
   }
 
   Widget _labelWithTextFormField() {
-    return Column(
-      children: [
-        _label(),
-        verticalSpace10,
-        _textFormField(),
-      ],
+    return SizedBox(
+      width: Helpers.isDesktop ? 400 : double.infinity,
+      child: Column(
+        children: [
+          _label(),
+          verticalSpace10,
+          _textFormField(),
+        ],
+      ),
     );
   }
 
@@ -106,10 +109,11 @@ class _AppTextFieldState extends State<AppTextField> {
       label: widget.semanticLabel,
       value: widget.semanticLabel,
       child: TextFormField(
-        textInputAction: TextInputAction.done,
+        textInputAction: widget.textInputAction,
         controller: widget.textEditingController,
         onChanged: widget.onTextChanged,
         focusNode: widget.focusNode,
+        textAlign: widget.textAlign,
         keyboardType: widget.keyboardType,
         obscureText: widget.suffixIcon == Icons.visibility_off_outlined,
         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -138,7 +142,7 @@ class _AppTextFieldState extends State<AppTextField> {
       focusedBorder: _focusedBorder(),
       fillColor: widget.fillColor,
       filled: true,
-      enabledBorder: _focusedBorder(),
+      enabledBorder: _enabledBorder(),
       errorText: _errorText(),
       errorStyle: widget.errorStyle,
       hintText: widget.hintText,
@@ -186,6 +190,23 @@ class _AppTextFieldState extends State<AppTextField> {
       return widget.isShowErrorBorder
           ? const OutlineInputBorder(borderSide: BorderSide(color: Colors.red))
           : OutlineInputBorder(
+              borderSide: const BorderSide(color: AppColors.primary),
+              borderRadius: BorderRadius.circular(4),
+            );
+    }
+  }
+
+  OutlineInputBorder _enabledBorder() {
+    if (widget.showSuccessBorder) {
+      return const OutlineInputBorder(
+        borderSide: BorderSide(
+          color: AppColors.green,
+        ),
+      );
+    } else {
+      return widget.isShowErrorBorder
+          ? const OutlineInputBorder(borderSide: BorderSide(color: Colors.red))
+          : OutlineInputBorder(
               borderSide: const BorderSide(color: AppColors.enableBorderColor),
               borderRadius: BorderRadius.circular(4),
             );
@@ -196,9 +217,13 @@ class _AppTextFieldState extends State<AppTextField> {
     return Semantics(
       container: true,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Text(widget.titleText, style: widget.labelStyle ?? f14SemiboldGrey),
+          if (widget.isRequired) ...[
+            horizontalSpace5,
+            const Text('*', style: f14BoldRed),
+          ]
         ],
       ),
     );

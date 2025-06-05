@@ -1,6 +1,7 @@
 import 'package:vfoods/features/categories/views/categories.dart';
 import 'package:vfoods/features/menu/views/menu.dart';
 import 'package:vfoods/features/orders/views/orders.dart';
+import 'package:vfoods/features/tables/tables_controller.dart';
 import 'package:vfoods/features/tables/views/tables.dart';
 import '../../../../core/helpers/exports.dart';
 import '../../../analytics/views/analytics.dart';
@@ -53,7 +54,9 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.categories,
                   () {
                     controller.selectedScreen(HomeScreenType.categories);
-                    Get.offAll(() => const CategoriesScreen());
+                    Get.offAll(() => const CategoriesScreen(),
+                        binding:
+                            BindingsBuilder.put(() => CategoriesController()));
                   },
                   size: 24,
                 ),
@@ -64,14 +67,15 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.tableheader,
                   () {
                     controller.selectedScreen(HomeScreenType.tables);
-                    Get.offAll(() => const TablesScreen());
+                    Get.offAll(() => const TablesScreen(),
+                        binding: BindingsBuilder.put(() => TablesController()));
                   },
                 ),
                 iconRow(
                   isSelected:
                       controller.selectedScreen() == HomeScreenType.menu,
                   Assets.svg.home.path,
-                  AppStrings.menuheader,
+                  AppStrings.menu,
                   () {
                     controller.selectedScreen(HomeScreenType.menu);
                     Get.offAll(() => const MenuScreen());
@@ -128,7 +132,9 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                 icon,
                 width: size,
                 height: size,
-                color: isSelected ? AppColors.white : null,
+                colorFilter: isSelected
+                    ? const ColorFilter.mode(AppColors.white, BlendMode.srcIn)
+                    : null,
               ),
               const SizedBox(
                 width: 10,

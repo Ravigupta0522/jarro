@@ -10,9 +10,9 @@ class OrdersWidgets extends GetView<OrderController> {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: SingleChildScrollView(
         child: Column(
           children: [
             orderMenuCard(), //menu item

@@ -12,7 +12,7 @@ class LoginScreen extends GetView<AuthController> {
       leftSideWidget: const LeftLoginBanner(),
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const LoginWidget();
+          return const LoginContent();
         },
       ),
     );

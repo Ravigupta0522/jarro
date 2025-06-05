@@ -2,7 +2,7 @@ import 'package:vfoods/features/dashboard/views/widgets/dashboard_widget.dart';
 
 import '../../../core/helpers/exports.dart';
 
-class DashboardScreen extends GetView<AuthController> {
+class DashboardScreen extends GetView<DashboardController> {
   const DashboardScreen({super.key});
 
   @override

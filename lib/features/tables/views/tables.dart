@@ -8,21 +8,9 @@ class TablesScreen extends GetView<TablesController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      // appBar: Helpers.isMobile ? AppBar() : null,
-
-      // drawer: Helpers.isMobile
-      //     ? const Drawer(
-      //         child:
-      //       )
-      //     : null,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return Row(
-            children: [
-              if (Helpers.isDesktop) const LeftMenuDrawer(),
-              const TablesWidget(),
-            ],
-          );
+          return const TablesContent();
         },
       ),
     );

@@ -1,16 +1,28 @@
 class AppStrings {
+// Common
+  static const String success = "Success";
   // Login Screen
   static const password = 'Password';
   static const userName = 'UserName';
   static const signIn = "Sign In";
-  static const welcomeSignin = "Welcome to vFoods";
+  static const cancel = "Cancel";
+  static const welcomeSignin = "Welcome to JARRo";
   static const email = "Email Address";
+  static const String enterUsername = 'Please enter username';
+  static const String enterPassword = 'Please enter password';
+  static const String passwordLengthError =
+      'Password length should be more than 6 digits';
+  static const String confirmationTitle = "Confirmation";
+  static const String confirmationMessage = "Are you sure?";
+  static const String yes = "Yes";
+  static const String no = "No";
+  static const String deleteConfirmMessage = 'Are you sure you want to delete';
 
   // Forgot Password
   static const forgotPassword = 'Forgot Password?';
 
   // Dasboard drawer
-  static const logo = 'vFood';
+  static const logo = 'JARRo';
   static const dashboard = 'Dashboard';
   static const inventory = 'Inventory';
   static const accounts = 'Accounts';
@@ -46,12 +58,35 @@ class AppStrings {
   static const addCategories = 'Add Categories';
   static const categoryName = 'Category Name';
   static const import = 'Import';
+  static const dragAndDropText = "Drag & Drop Excel File Here";
+  static const importCategoryExcel = "Import Categories Excel File";
+  static const importExcelTitle = "Import Excel File";
+  static const downloadExcelSample = "Download Sample File";
+  static const String enterCategoryname = 'Please enter category name';
+  static const String categoryCreatedSuccess = 'Category created successfully';
+  static const String categoryUpdatedSuccess = 'Category updated successfully';
 
   //Tables Screen
   static const tableheader = 'Tables';
+  static const addTables = 'Add Tables';
+  static const tableName = 'Table Name';
+  static const tableCapacity = 'Capacity';
+  static const tableLocation = 'Location';
+  static const tableStatus = 'Status';
+  static const available = 'available';
+  static const occupied = 'occupied';
+  static const inactive = 'inactive';
+  static const reserved = 'reserved';
 
   //Menu Screen
-  static const menuheader = 'Menu';
+  static const menu = 'Menu';
+  static const addMenu = 'Add Menu Item';
+  static const menuItemName = 'Food Name';
+  static const foodPrize = 'Price';
+  static const foodType = 'Food Type (eg; Sweets, veg, non-veg)';
+  static const foodBio = 'Food Bio';
+  static const foodStatus = 'Food Status(eg:available or not)';
+  static const searchMenu = 'Search Categories...';
 
   //order Screen
   static const orderheader = 'Order';
@@ -59,7 +94,32 @@ class AppStrings {
   //analytics screen
   static const analyticsheader = 'Analytics';
 
+  //error handler
+  static const String someThingWentWrong =
+      "Something went wrong. Please try again.";
+  static const String noInternetError =
+      "No internet connection. Please check your network.";
+  static const String pluginMissingError = "A required plugin is missing.";
+  static const String invalidFormatError = "Invalid data format encountered.";
+  static const String typeMismatchError = "A type mismatch occurred.";
+  static const String unknownError =
+      "An unknown error occurred. Please try again.";
+  static const String defaultError = "Something went wrong. Please try again.";
+
+  static const String timeoutError = "Request timed out. Please try again.";
+  static const String requestCancelled = "Request was cancelled.";
+  static const String badResponseError =
+      "Received an unexpected response from the server.";
+  static const String connectionError =
+      "Connection error. Please check your internet and try again.";
+
   // image
   static const url =
       'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?cs=srgb&dl=pexels-chanwalrus-958545.jpg&fm=jpg';
+
+  static const String loremIpsum =
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '
+      'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. '
+      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi '
+      'ut aliquip ex ea commodo consequat.';
 }

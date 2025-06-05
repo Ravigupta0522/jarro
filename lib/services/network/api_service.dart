@@ -1,0 +1,69 @@
+import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
+import 'package:vfoods/core/common/models/common_response.dart';
+import 'package:vfoods/core/helpers/constants.dart';
+import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
+import 'package:vfoods/core/models/request_model/menu/create_menu.dart';
+import 'package:vfoods/core/models/response_model/auth/login_response.dart';
+import 'package:vfoods/core/models/response_model/category/category_response.dart';
+import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
+import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
+import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
+import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
+import 'package:vfoods/core/models/response_model/table/table_response.dart';
+import 'package:vfoods/core/models/response_model/table/update_table_response.dart';
+
+import '../../core/models/request_model/auth/login_request.dart';
+import '../../core/models/request_model/table/create_table_request.dart';
+
+part 'api_service.g.dart';
+//  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
+
+@RestApi(baseUrl: AppConstants.baseUrl)
+abstract class ApiService {
+  factory ApiService(Dio dio, {String baseUrl}) = _ApiService;
+
+  @POST("/api/auth/login")
+  Future<LoginResponse> login(@Body() LoginRequest requestModel);
+
+  @GET("/api/category")
+  Future<CategoriesResponse> getCategoryList();
+
+  @POST("/api/category/create")
+  Future<CreateCategoryResponse> createCategory(
+      @Body() CreateCategoryRequest request);
+
+  @PUT("/api/category/{id}")
+  Future<UpdateCategoryResponse> updateCategory(
+    @Path("id") String categoryId,
+    @Body() CreateCategoryRequest request,
+  );
+
+  @DELETE("/api/category/{id}")
+  Future<CommonResponse> deleteCategory(
+    @Path("id") String categoryId,
+  );
+
+  @GET("/api/table/")
+  Future<TableResponse> getTableList();
+
+  @POST("/api/table/create")
+  Future<CreateTableResponse> createTable(@Body() CreateTableRequest request);
+
+  @PUT("/api/table/{id}")
+  Future<UpdateTableResponse> updateTable(
+    @Path("id") String tableId,
+    @Body() CreateTableRequest request,
+  );
+  @DELETE("/api/table/{id}")
+  Future<CommonResponse> deleteTable(
+    @Path("id") String tableId,
+  );
+
+  @GET("/api/restaurant/?page=1&limit=30")
+  Future<MenuResponse> getMenuList();
+
+  @POST("/api/restaurant/create")
+  Future<CreateMenuResponse> createMenu(@Body() CreateMenuRequest request);
+}

@@ -1,5 +1,6 @@
+import 'package:vfoods/core/common/widgets/top_appbar_widgets/profile_icon.dart';
 
-import '../../helpers/exports.dart';
+import '../../../helpers/exports.dart';
 
 class TopHeaderWidget extends GetWidget<DashboardController> {
   const TopHeaderWidget({super.key});
@@ -24,10 +25,15 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
                 Icons.notifications,
                 color: AppColors.primary,
               ),
-              horizontalSpace10,
-              const Icon(
-                Icons.person,
-                color: AppColors.primary,
+              const AppBarProfileIcon(),
+              InkWell(
+                onTap: () {
+                  Get.find<AuthController>().logOut();
+                },
+                child: const Icon(
+                  Icons.logout,
+                  color: AppColors.primary,
+                ),
               ),
             ],
           ))
@@ -37,6 +43,10 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
   }
 
   String getHeaderText() {
+    if (Helpers.isDesktop && controller.authController.user() != null) {
+      return 'Welcome ${controller.authController.user()?.email ?? ''}';
+    }
+
     String text = '';
     switch (controller.selectedScreen()) {
       case HomeScreenType.dashboard:
@@ -48,8 +58,8 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
       case HomeScreenType.categories:
         text = AppStrings.categories;
         break;
-      case HomeScreenType.dashboard:
-        text = AppStrings.dashboard;
+      case HomeScreenType.tables:
+        text = AppStrings.tables;
         break;
       // TODO:(ATIN) add other screen conditions
       default:

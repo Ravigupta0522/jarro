@@ -1,20 +1,14 @@
+import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
+import 'package:vfoods/core/models/response_model/table/table_response.dart';
+import 'package:vfoods/features/tables/tables_controller.dart';
+import 'package:vfoods/features/tables/views/widgets/add_table.dart';
+
 import '../../../../core/helpers/exports.dart';
 
-class TableCardWidget extends StatelessWidget {
-  final String tableName;
-  final String status;
-  final Color statusColor;
-  final String capacity;
-  final String location;
+class TableCardWidget extends GetWidget<TablesController> {
+  final TableModel table;
 
-  const TableCardWidget({
-    super.key,
-    required this.tableName,
-    required this.status,
-    required this.statusColor,
-    required this.capacity,
-    required this.location,
-  });
+  const TableCardWidget({super.key, required this.table});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +30,7 @@ class TableCardWidget extends StatelessWidget {
           Row(
             children: [
               Text(
-                tableName,
+                table.tableNumber ?? "",
                 style:
                     const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
@@ -45,29 +39,50 @@ class TableCardWidget extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: statusColor.withOpacity(0.1),
+                  // color: statusColor.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  status,
-                  style: TextStyle(
-                      color: statusColor, fontWeight: FontWeight.bold),
+                  table.status ?? "",
+                  style: const TextStyle(
+                      // color: statusColor,
+                      fontWeight: FontWeight.bold),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 5),
-          Text("Capacity: $capacity", style: f14RegularGrey),
-          Text("Location: $location", style: f14RegularGrey),
+          Text("Capacity: ${table.capacity}", style: f14RegularGrey),
+          Text("Location: ${table.location}", style: f14RegularGrey),
           Row(
             children: [
-              IconButton(
-                icon: const Icon(Icons.edit, color: AppColors.grey),
-                onPressed: () {},
+              InkWell(
+                onTap: () {
+                  controller.selectedTable(table);
+                  controller.tableNameCtrl.text = table.tableNumber ?? '';
+                  controller.locationCtrl.text = table.location ?? '';
+                  controller.selectedStatus.value = table.status?.toLowerCase();
+                  // controller.selectedStatus(table.status?.toLowerCase());
+                  controller.capacity.value = table.capacity!;
+
+                  Get.to(() => const AddTableScreen());
+                },
+                child: const Icon(
+                  Icons.edit,
+                  color: AppColors.primary,
+                ),
               ),
-              IconButton(
-                icon: const Icon(Icons.delete, color: AppColors.grey),
-                onPressed: () {},
+              InkWell(
+                onTap: () {
+                  Get.dialog(ConfirmationDialog(
+                    onConfirm: () => controller.deleteTable(table),
+                    message: AppStrings.deleteConfirmMessage,
+                  ));
+                },
+                child: const Icon(
+                  Icons.delete,
+                  color: AppColors.red,
+                ),
               ),
             ],
           ),
