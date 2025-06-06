@@ -1,8 +1,8 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
 
-class AddMenuContant extends GetView<AppMenuController> {
-  const AddMenuContant({super.key});
+class AddMenuContent extends GetView<AppMenuController> {
+  const AddMenuContent({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -45,17 +45,45 @@ class AddMenuContant extends GetView<AppMenuController> {
             verticalSpace10,
             AppTextField(
               titleText: AppStrings.foodImg,
-              textEditingController: controller.imageUrlCtrl,
+              //textEditingController: controller.imageUrlCtrl,
             ),
             verticalSpace10,
             PrimaryButton(
                 onPressed: () {
-                  controller.createMenu();
+                  onSave();
+                  //controller.createMenu();
                 },
                 text: AppStrings.save)
           ],
         ),
       )
     ]);
+  }
+
+  void onSave() {
+    if (validateMenuForm()) {
+      isEdit ? controller.editMenuItem() : controller.createMenu();
+      // controller.createTable();
+    }
+  }
+
+  bool get isEdit => controller.selectedMenu.value != null;
+
+  bool validateMenuForm() {
+    if (controller.menuNameCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar("Please enter table number");
+      return false;
+    }
+
+    if (controller.descriptionCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar("Please enter table number");
+      return false;
+    }
+
+    if (controller.priceCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar("Please enter table number");
+      return false;
+    }
+    return true;
   }
 }
