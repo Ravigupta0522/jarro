@@ -1,4 +1,5 @@
 import 'package:vfoods/features/categories/views/categories.dart';
+import 'package:vfoods/features/menu/menu_controller.dart';
 import 'package:vfoods/features/menu/views/menu.dart';
 import 'package:vfoods/features/orders/views/orders.dart';
 import 'package:vfoods/features/tables/tables_controller.dart';
@@ -78,7 +79,9 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.menu,
                   () {
                     controller.selectedScreen(HomeScreenType.menu);
-                    Get.offAll(() => const MenuScreen());
+                    Get.offAll(() => const MenuScreen(),
+                      binding: BindingsBuilder.put(()=>AppMenuController())
+                    );
                   },
                 ),
                 iconRow(

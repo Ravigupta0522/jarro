@@ -1,7 +1,8 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/menu/menu_controller.dart';
 
-class AddMenuContant extends GetView<CategoriesController> {
-  const AddMenuContant({super.key});
+class AddMenuContent extends GetView<AppMenuController> {
+  const AddMenuContent({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -27,32 +28,62 @@ class AddMenuContant extends GetView<CategoriesController> {
               ],
             ),
             verticalSpace20,
-            const AppTextField(
+            AppTextField(
               titleText: AppStrings.menuItemName,
+              textEditingController: controller.menuNameCtrl,
             ),
             verticalSpace10,
-            const AppTextField(
+            AppTextField(
               titleText: AppStrings.foodPrize,
+              textEditingController: controller.priceCtrl,
             ),
             verticalSpace10,
-            const AppTextField(
+            AppTextField(
               titleText: AppStrings.foodBio,
+              textEditingController: controller.descriptionCtrl,
             ),
             verticalSpace10,
-            const AppTextField(
-              titleText: AppStrings.foodStatus,
+            AppTextField(
+              titleText: AppStrings.foodImg,
+              //textEditingController: controller.imageUrlCtrl,
             ),
-            verticalSpace10,
-            const AppTextField(titleText: AppStrings.tableStatus),
             verticalSpace10,
             PrimaryButton(
                 onPressed: () {
-                  Get.back();
+                  onSave();
+                  //controller.createMenu();
                 },
                 text: AppStrings.save)
           ],
         ),
       )
     ]);
+  }
+
+  void onSave() {
+    if (validateMenuForm()) {
+      isEdit ? controller.editMenuItem() : controller.createMenu();
+      // controller.createTable();
+    }
+  }
+
+  bool get isEdit => controller.selectedMenu.value != null;
+
+  bool validateMenuForm() {
+    if (controller.menuNameCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar("Please enter table number");
+      return false;
+    }
+
+    if (controller.descriptionCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar("Please enter table number");
+      return false;
+    }
+
+    if (controller.priceCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar("Please enter table number");
+      return false;
+    }
+    return true;
   }
 }
