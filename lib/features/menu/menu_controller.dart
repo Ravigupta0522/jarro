@@ -30,7 +30,6 @@ class AppMenuController extends GetxController {
       if (res.menuItem != null) {
         menuList.add(res.menuItem!);
         resetController();
-        resetController();
         Get.back();
         Helpers.showSnackBar(AppStrings.menuItmeCreatedSuccess);
       }
