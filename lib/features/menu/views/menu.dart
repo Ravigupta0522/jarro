@@ -1,4 +1,3 @@
-import 'package:vfoods/features/menu/views/widgets/add_menu.dart';
 import 'package:vfoods/features/menu/views/widgets/menu_widgets.dart';
 import '../../../core/helpers/exports.dart';
 
@@ -12,12 +11,6 @@ class MenuScreen extends GetView<MenuController> {
         builder: (context, constraints) {
           return const MenuWidget();
         },
-      ),
-      floatingActionButton: ActionButtonWidget(
-        onPressed: () {
-          Get.to(() => const AddMenuScreen());
-        },
-        buttonText: AppStrings.addMenu,
       ),
     );
   }

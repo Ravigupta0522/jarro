@@ -10,21 +10,19 @@ class OrdersWidgets extends GetView<OrderController> {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              orderMenuCard(), //menu item
-              const SizedBox(height: 20),
-              const OrderSearchBarWidget(), //search bar
-              const SizedBox(height: 20),
-              const OrderTable(), // table
-              const SizedBox(height: 16),
-              const PaginationControls(), // paging
-            ],
-          ),
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            orderMenuCard(), //menu item
+            const SizedBox(height: 20),
+            const OrderSearchBarWidget(), //search bar
+            const SizedBox(height: 20),
+            const OrderTable(), // table
+            const SizedBox(height: 16),
+            const PaginationControls(), // paging
+          ],
         ),
       ),
     );

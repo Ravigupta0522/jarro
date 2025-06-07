@@ -54,11 +54,10 @@ class AuthController extends GetxController {
       if (res.token != null) {
         StorageService().setAccessToken(res.token!);
         user(res.user);
+        if (SocketService.instance.isConnected.isFalse) {
+          SocketService.instance.initialize();
+        }
         if (isLoggedInUser) {
-          if (SocketService.instance.isConnected.isFalse) {
-            SocketService.instance.connect();
-          }
-
           return;
         }
         StorageService().setCredentials([request.username, request.password]);

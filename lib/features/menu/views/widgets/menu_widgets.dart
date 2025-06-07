@@ -1,74 +1,89 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/menu/views/widgets/add_menu.dart';
 import 'package:vfoods/features/menu/views/widgets/menu_itemcard_widget.dart';
-import 'package:vfoods/features/menu/views/widgets/menu_search_bar_widget.dart';
 
 class MenuWidget extends GetView<MenuController> {
   const MenuWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: ListView(
-          children: [
-            Column(
-              children: [
-                const ManuSearchBarWidget(),
-                const SizedBox(
-                  height: 20,
-                ),
-                // Menu Items
-                Wrap(
-                  spacing: 20,
-                  runSpacing: 20,
-                  alignment: WrapAlignment.start,
-                  children:
-                      menuItems.map((item) => MenuItemCard(item)).toList(),
-                ),
-                // Pagination
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    // Items per page
-                    DropdownButton(
-                      value: "10 / page",
-                      items: ["10 / page", "20 / page", "50 / page"]
-                          .map(
-                              (e) => DropdownMenuItem(value: e, child: Text(e)))
-                          .toList(),
-                      onChanged: (value) {},
-                    ),
-                    // Pagination Buttons
-                    Row(
-                      children: [
-                        TextButton(
-                            onPressed: () {}, child: const Text("Previous")),
-                        ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
-                            foregroundColor: Colors.white,
-                          ),
-                          child: const Text("1"),
+    return ListView(
+      children: [
+        if (Helpers.isDesktop) const TopHeaderWidget(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Column(
+            children: [
+              topActionWidget(),
+              verticalSpace20,
+              Wrap(
+                spacing: 20,
+                runSpacing: 20,
+                alignment: WrapAlignment.start,
+                children: menuItems.map((item) => MenuItemCard(item)).toList(),
+              ),
+              // Pagination
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // Items per page
+                  DropdownButton(
+                    value: "10 / page",
+                    items: ["10 / page", "20 / page", "50 / page"]
+                        .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                        .toList(),
+                    onChanged: (value) {},
+                  ),
+                  // Pagination Buttons
+                  Row(
+                    children: [
+                      TextButton(
+                          onPressed: () {}, child: const Text("Previous")),
+                      ElevatedButton(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blue,
+                          foregroundColor: Colors.white,
                         ),
-                        TextButton(onPressed: () {}, child: const Text("2")),
-                        TextButton(onPressed: () {}, child: const Text("3")),
-                        TextButton(onPressed: () {}, child: const Text("Next")),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ],
+                        child: const Text("1"),
+                      ),
+                      TextButton(onPressed: () {}, child: const Text("2")),
+                      TextButton(onPressed: () {}, child: const Text("3")),
+                      TextButton(onPressed: () {}, child: const Text("Next")),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-      ),
+      ],
+    );
+  }
+
+  Row topActionWidget() {
+    return Row(
+      children: [
+        const Expanded(
+          child: AppTextField(
+            hintText: AppStrings.searchMenu,
+            hintStyle: f14RegularLightGrey,
+            suffixIcon: Icons.search,
+            suffixIconColor: Colors.grey,
+          ),
+        ),
+        horizontalSpace10,
+        ActionButtonWidget(
+          onPressed: () {
+            Get.to(() => const AddMenuScreen());
+          },
+          buttonText: AppStrings.addMenu,
+        ),
+      ],
     );
   }
 }
 
-// 📌 **Menu Item Model**
 class MenuItem {
   final String name, category, description, status;
   final double price;
