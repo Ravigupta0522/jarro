@@ -6,19 +6,21 @@ class LeftForgotPasswordBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Container(
-        height: Helpers.height,
-        margin: const EdgeInsets.only(right: 20),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: Helpers.height - 40,
-              child: Image.asset(Assets.icons.forgotPasswordBanner.path),
-            ),
-          ],
+      child: ListView(children: [
+        Container(
+          height: Helpers.height,
+          margin: const EdgeInsets.only(right: 20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: Helpers.height - 40,
+                child: Image.asset(Assets.icons.forgotPasswordBanner.path),
+              ),
+            ],
+          ),
         ),
-      ),
+      ]),
     );
   }
 }

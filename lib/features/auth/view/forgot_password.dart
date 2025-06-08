@@ -9,6 +9,7 @@ class ForgotPasswordScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      // leftSideWidget: null,
       body: LayoutBuilder(
         builder: (context, constraints) {
           return Row(

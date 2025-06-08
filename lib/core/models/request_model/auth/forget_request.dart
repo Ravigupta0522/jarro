@@ -4,21 +4,21 @@
 
 import 'dart:convert';
 
-CreateSendeOtpRequest createSendeOtpRequestFromJson(String str) =>
-    CreateSendeOtpRequest.fromJson(json.decode(str));
+SendeOtpRequest createSendeOtpRequestFromJson(String str) =>
+    SendeOtpRequest.fromJson(json.decode(str));
 
-String createSendeOtpRequestToJson(CreateSendeOtpRequest data) =>
+String createSendeOtpRequestToJson(SendeOtpRequest data) =>
     json.encode(data.toJson());
 
-class CreateSendeOtpRequest {
+class SendeOtpRequest {
   String email;
 
-  CreateSendeOtpRequest({
+  SendeOtpRequest({
     required this.email,
   });
 
-  factory CreateSendeOtpRequest.fromJson(Map<String, dynamic> json) =>
-      CreateSendeOtpRequest(
+  factory SendeOtpRequest.fromJson(Map<String, dynamic> json) =>
+      SendeOtpRequest(
         email: json["email"],
       );
 

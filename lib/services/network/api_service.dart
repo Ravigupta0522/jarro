@@ -72,8 +72,7 @@ abstract class ApiService {
   Future<CreateMenuResponse> createMenu(@Body() CreateMenuRequest request);
 
   @POST("/api/auth/send-otp")
-  Future<CreateSendeOtpResponse> createSendOtp(
-      @Body() CreateSendeOtpRequest request);
+  Future<SendeOtpResponse> createSendOtp(@Body() SendeOtpRequest request);
 
   @POST("/api/auth/verify-otp")
   Future<CreateVerifyOtpResponse> createVerifyOtp(
