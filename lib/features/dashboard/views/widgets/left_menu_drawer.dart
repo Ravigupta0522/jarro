@@ -80,8 +80,8 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   () {
                     controller.selectedScreen(HomeScreenType.menu);
                     Get.offAll(() => const MenuScreen(),
-                      binding: BindingsBuilder.put(()=>AppMenuController())
-                    );
+                        binding:
+                            BindingsBuilder.put(() => AppMenuController()));
                   },
                 ),
                 iconRow(
