@@ -20,6 +20,11 @@ class AppStrings {
 
   // Forgot Password
   static const forgotPassword = 'Forgot Password?';
+  // static const String emailHint = "Enter your email";
+  // static const String enterOtp = "Enter OTP";
+// static const String submit = "Submit";
+  static const String verifyOtp = "Verify OTP";
+  static const String resendOtp = "ResendOTP";
 
   // Dasboard drawer
   static const logo = 'JARRo';

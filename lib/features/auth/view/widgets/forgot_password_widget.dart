@@ -1,5 +1,4 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/auth/view/set_new_password.dart';
 
 class ForgotPasswordWidget extends GetWidget<AuthController> {
   const ForgotPasswordWidget({super.key});
@@ -23,15 +22,16 @@ class ForgotPasswordWidget extends GetWidget<AuthController> {
                 ),
               ),
               Assets.svg.forgotPasswordAmico.svg(height: 300),
-              const AppTextField(
+              AppTextField(
+                textEditingController: controller.emailCtrl,
                 hintText: AppStrings.emailHint,
                 titleText: AppStrings.email,
               ),
-
               const SizedBox(
                 height: 20,
               ),
-              const AppTextField(
+              AppTextField(
+                textEditingController: controller.otpCtrl,
                 hintText: AppStrings.enterOtp,
                 titleText: AppStrings.enterOtp,
               ),
@@ -40,9 +40,16 @@ class ForgotPasswordWidget extends GetWidget<AuthController> {
               ),
               PrimaryButton(
                 onPressed: () {
-                  Get.to(() => const SetNewPasswordScreen());
+                  controller.sendForgetOtp2();
                 },
                 text: AppStrings.submit,
+              ),
+              verticalSpace20,
+              PrimaryButton(
+                onPressed: () {
+                  controller.verifyOtp();
+                },
+                text: AppStrings.verifyOtp,
               ),
             ],
           ),
