@@ -13,6 +13,24 @@ class AppMenuController extends GetxController {
   TextEditingController descriptionCtrl = TextEditingController();
   //TextEditingController imageUrlCtrl = TextEditingController();
 
+  @override
+  void onReady() {
+    super.onReady();
+    getMenuList();
+  }
+
+  void getMenuList() async {
+    try {
+      loading(true);
+      var res = await apiService.getMenuList();
+      menuList(res.menuItems!.cast<MenuItem>());
+      loading(false);
+    } catch (e) {
+      loading(false);
+      ErrorHandler.handleError(e);
+    }
+  }
+
   void createMenu() async {
     Helpers.hideKeyboard();
     try {

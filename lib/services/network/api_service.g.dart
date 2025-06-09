@@ -345,7 +345,7 @@ class _ApiService implements ApiService {
     )
         .compose(
           _dio.options,
-          '/api/restaurant/?page=1&limit=30',
+          '/api/menu/',
           queryParameters: queryParameters,
           data: _data,
         )
