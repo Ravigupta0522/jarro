@@ -23,7 +23,7 @@ class AppMenuController extends GetxController {
     try {
       loading(true);
       var res = await apiService.getMenuList();
-      menuList(res.menuItems!.cast<MenuItem>());
+      menuList(res.menuItems);
       loading(false);
     } catch (e) {
       loading(false);

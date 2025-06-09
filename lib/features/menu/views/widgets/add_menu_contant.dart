@@ -43,11 +43,6 @@ class AddMenuContent extends GetView<AppMenuController> {
               textEditingController: controller.descriptionCtrl,
             ),
             verticalSpace10,
-            AppTextField(
-              titleText: AppStrings.foodImg,
-              //textEditingController: controller.imageUrlCtrl,
-            ),
-            verticalSpace10,
             PrimaryButton(
                 onPressed: () {
                   onSave();

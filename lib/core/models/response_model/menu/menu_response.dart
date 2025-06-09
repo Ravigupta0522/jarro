@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+
 MenuResponse menuResponseFromJson(String str) =>
     MenuResponse.fromJson(json.decode(str));
 
@@ -43,66 +45,6 @@ class MenuResponse {
         "limit": limit,
         "totalItems": totalItems,
         "totalPages": totalPages,
-      };
-}
-
-class MenuItem {
-  String? id;
-  RestaurantId? restaurantId;
-  CategoryId? categoryId;
-  Name? name;
-  Description? description;
-  double? price;
-  List<String>? imageUrls;
-  DateTime? createdAt;
-  DateTime? updatedAt;
-  int? v;
-
-  MenuItem({
-    this.id,
-    this.restaurantId,
-    this.categoryId,
-    this.name,
-    this.description,
-    this.price,
-    this.imageUrls,
-    this.createdAt,
-    this.updatedAt,
-    this.v,
-  });
-
-  factory MenuItem.fromJson(Map<String, dynamic> json) => MenuItem(
-        id: json["_id"],
-        restaurantId: restaurantIdValues.map[json["restaurantId"]]!,
-        categoryId: categoryIdValues.map[json["categoryId"]]!,
-        name: nameValues.map[json["name"]]!,
-        description: descriptionValues.map[json["description"]]!,
-        price: json["price"]?.toDouble(),
-        imageUrls: json["imageUrls"] == null
-            ? []
-            : List<String>.from(json["imageUrls"]!.map((x) => x)),
-        createdAt: json["createdAt"] == null
-            ? null
-            : DateTime.parse(json["createdAt"]),
-        updatedAt: json["updatedAt"] == null
-            ? null
-            : DateTime.parse(json["updatedAt"]),
-        v: json["__v"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "_id": id,
-        "restaurantId": restaurantIdValues.reverse[restaurantId],
-        "categoryId": categoryIdValues.reverse[categoryId],
-        "name": nameValues.reverse[name],
-        "description": descriptionValues.reverse[description],
-        "price": price,
-        "imageUrls": imageUrls == null
-            ? []
-            : List<dynamic>.from(imageUrls!.map((x) => x)),
-        "createdAt": createdAt?.toIso8601String(),
-        "updatedAt": updatedAt?.toIso8601String(),
-        "__v": v,
       };
 }
 
