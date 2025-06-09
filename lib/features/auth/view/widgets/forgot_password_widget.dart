@@ -5,52 +5,61 @@ class ForgotPasswordWidget extends GetWidget<AuthController> {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          const SizedBox(
-            height: 20,
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        verticalSpace20,
+        headerText(),
+        verticalSpace10,
+        Assets.svg.forgotPasswordAmico.svg(height: 300),
+        emailTextfield(),
+        verticalSpace20,
+        otpTextfield(),
+        verticalSpace20,
+        submitbutton(),
+      ],
+    );
+  }
+
+  Obx submitbutton() {
+    return Obx(() => PrimaryButton(
+          onPressed: () {
+            if (controller.otpResponse() == null) {
+              if (validateEmail()) controller.sendForgetOtp();
+            } else {
+              if (validateOtp()) controller.verifyOtp();
+            }
+          },
+          text: controller.otpResponse() == null
+              ? AppStrings.sendOtp
+              : AppStrings.verifyOtp,
+        ));
+  }
+
+  Obx otpTextfield() {
+    return Obx(() => Visibility(
+          visible: controller.otpResponse() != null,
+          child: AppTextField(
+            textEditingController: controller.otpCtrl,
+            hintText: AppStrings.enterOtp,
+            titleText: AppStrings.enterOtp,
           ),
-          const Center(
-            child: Text(
-              AppStrings.forgotPassword,
-              style: f22SemiboldBlack,
-            ),
-          ),
-          Assets.svg.forgotPasswordAmico.svg(height: 300),
-          AppTextField(
-            textEditingController: controller.emailCtrl,
-            hintText: AppStrings.emailHint,
-            titleText: AppStrings.email,
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          Obx(() => Visibility(
-                visible: controller.otpResponse() != null,
-                child: AppTextField(
-                  textEditingController: controller.otpCtrl,
-                  hintText: AppStrings.enterOtp,
-                  titleText: AppStrings.enterOtp,
-                ),
-              )),
-          const SizedBox(
-            height: 20,
-          ),
-          Obx(() => PrimaryButton(
-                onPressed: () {
-                  if (controller.otpResponse() == null) {
-                    if (validateEmail()) controller.sendForgetOtp();
-                  } else {
-                    if (validateOtp()) controller.verifyOtp();
-                  }
-                },
-                text: controller.otpResponse() == null
-                    ? AppStrings.sendOtp
-                    : AppStrings.verifyOtp,
-              )),
-        ],
+        ));
+  }
+
+  AppTextField emailTextfield() {
+    return AppTextField(
+      textEditingController: controller.emailCtrl,
+      hintText: AppStrings.emailHint,
+      titleText: AppStrings.email,
+    );
+  }
+
+  Center headerText() {
+    return const Center(
+      child: Text(
+        AppStrings.forgotPassword,
+        style: f22SemiboldBlack,
       ),
     );
   }

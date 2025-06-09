@@ -16,9 +16,9 @@ class AuthController extends GetxController {
   final apiService = DioClient().apiService;
   TextEditingController userNameCtrl =
       TextEditingController(text: kDebugMode ? "hardoi_kitchen" : null);
-  TextEditingController emailCtrl =
-      TextEditingController(text: kDebugMode ? "vineetkaimau@gmail.com" : null);
-  TextEditingController passwordCtrl = TextEditingController();
+  TextEditingController emailCtrl = TextEditingController();
+  TextEditingController passwordCtrl =
+      TextEditingController(text: kDebugMode ? "hardoi_kitchen" : null);
   TextEditingController newPasswordctrl = TextEditingController();
   TextEditingController confirmPasswordctrl = TextEditingController();
   TextEditingController otpCtrl = TextEditingController();

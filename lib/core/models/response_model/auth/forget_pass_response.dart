@@ -4,10 +4,10 @@
 
 import 'dart:convert';
 
-ForgetPasswordResponse ForgetPasswordResponseFromJson(String str) =>
+ForgetPasswordResponse forgetPasswordResponseFromJson(String str) =>
     ForgetPasswordResponse.fromJson(json.decode(str));
 
-String ForgetPasswordResponseToJson(ForgetPasswordResponse data) =>
+String forgetPasswordResponseToJson(ForgetPasswordResponse data) =>
     json.encode(data.toJson());
 
 class ForgetPasswordResponse {

@@ -8,38 +8,54 @@ class SetNewPasswordWidget extends GetWidget<AuthController> {
     return ListView(
       children: [
         verticalSpace20,
-        const Center(
-          child: Text(
-            AppStrings.setNewPassword,
-            style: f22SemiboldBlack,
-          ),
-        ),
+        headerText(),
         Assets.svg.setNewPassword.svg(height: 300),
-        AppTextField(
-          textEditingController: controller.newPasswordctrl,
-          hintText: AppStrings.password,
-          titleText: AppStrings.newPassword,
-        ),
+        newPassTextfield(),
         const SizedBox(
           height: 20,
         ),
-        AppTextField(
-          textEditingController: controller.confirmPasswordctrl,
-          hintText: AppStrings.confirmPassword,
-          titleText: AppStrings.confirmPassword,
-        ),
+        confirmPassTextfield(),
         const SizedBox(
           height: 20,
         ),
-        PrimaryButton(
-          onPressed: () {
-            if (validateNewPassword()) {
-              controller.forgotPassword();
-            }
-          },
-          text: AppStrings.submit,
-        ),
+        submitButton(),
       ],
+    );
+  }
+
+  PrimaryButton submitButton() {
+    return PrimaryButton(
+      onPressed: () {
+        if (validateNewPassword()) {
+          controller.forgotPassword();
+        }
+      },
+      text: AppStrings.submit,
+    );
+  }
+
+  AppTextField confirmPassTextfield() {
+    return AppTextField(
+      textEditingController: controller.confirmPasswordctrl,
+      hintText: AppStrings.confirmPassword,
+      titleText: AppStrings.confirmPassword,
+    );
+  }
+
+  AppTextField newPassTextfield() {
+    return AppTextField(
+      textEditingController: controller.newPasswordctrl,
+      hintText: AppStrings.password,
+      titleText: AppStrings.newPassword,
+    );
+  }
+
+  Center headerText() {
+    return const Center(
+      child: Text(
+        AppStrings.setNewPassword,
+        style: f22SemiboldBlack,
+      ),
     );
   }
 

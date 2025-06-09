@@ -6,25 +6,23 @@ class LeftLoginBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: ListView(children: [
-        Container(
-          height: Helpers.height,
-          decoration: const BoxDecoration(
-            color: AppColors.primary,
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(
-                height: Helpers.height - 45,
-                child: Image.asset(
-                  Assets.icons.logo.path,
-                ),
-              ),
-            ],
-          ),
+      child: Container(
+        height: Helpers.height,
+        decoration: const BoxDecoration(
+          color: AppColors.primary,
         ),
-      ]),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              height: Helpers.height - 45,
+              child: Image.asset(
+                Assets.icons.logo.path,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
