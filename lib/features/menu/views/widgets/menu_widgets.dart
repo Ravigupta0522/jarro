@@ -1,8 +1,9 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/menu/menu_controller.dart';
 import 'package:vfoods/features/menu/views/widgets/add_menu.dart';
 import 'package:vfoods/features/menu/views/widgets/menu_itemcard_widget.dart';
 
-class MenuWidget extends GetView<MenuController> {
+class MenuWidget extends GetView<AppMenuController> {
   const MenuWidget({super.key});
 
   @override
@@ -75,6 +76,7 @@ class MenuWidget extends GetView<MenuController> {
         horizontalSpace10,
         ActionButtonWidget(
           onPressed: () {
+            controller.getCategoryList();
             Get.to(() => const AddMenuScreen());
           },
           buttonText: AppStrings.addMenu,

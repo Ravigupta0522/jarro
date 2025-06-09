@@ -92,7 +92,12 @@ class AppStrings {
   static const String enterMenuItemDescription =
       'Please enter Menu Item description';
   static const String menuItmeCreatedSuccess = 'MenuItme created successfully';
-
+  static const entermenuName = 'Please enter menu name"';
+  static const enterdescription = 'Please enter description';
+  static const entermenuPrice = 'Please enter description';
+  static const enterCategories = 'Please select a category';
+  static const chooseCategories = 'Choose a category';
+  static const selectCategories = 'Select Category';
   //order Screen
   static const orderheader = 'Order';
 

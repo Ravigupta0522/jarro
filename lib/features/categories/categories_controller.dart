@@ -1,7 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
 import '../../core/models/response_model/category/category_response.dart';
-import '../../services/network/error_handler.dart';
 
 class CategoriesController extends GetxController {
   final apiService = DioClient().apiService;

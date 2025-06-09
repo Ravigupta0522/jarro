@@ -7,7 +7,7 @@ class AddMenuScreen extends GetView<CategoriesController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(body: LayoutBuilder(
-      builder: (context, constraints) {
+      builder: (context, constrainxts) {
         return const AddMenuContent();
       },
     ));

@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
-import '../../../../core/common/widgets/dropdown.dart';
+
 import '../../../../core/models/response_model/category/category_response.dart';
 
 class AddMenuContent extends GetView<AppMenuController> {
@@ -8,34 +8,29 @@ class AddMenuContent extends GetView<AppMenuController> {
 
   @override
   Widget build(BuildContext context) {
-    final categoryController = Get.put(CategoriesController());
-
-    return Obx(() => ListView(children: [
-          if (Helpers.isDesktop) const TopHeaderWidget(),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                topActionButton(),
-                verticalSpace20,
-
-                /// ✅ Add Category Dropdown Here
-                selectCategories(categoryController),
-                verticalSpace10,
-                foodName(),
-                verticalSpace10,
-                foodPrice(),
-                verticalSpace10,
-                foodBio(),
-                verticalSpace10,
-                // AppTextField(titleText: AppStrings.foodImg),
-                verticalSpace20,
-                saveMenu(categoryController),
-              ],
-            ),
-          )
-        ]));
+    return ListView(children: [
+      if (Helpers.isDesktop) const TopHeaderWidget(),
+      Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            topActionButton(),
+            verticalSpace20,
+            selectCategories(),
+            verticalSpace10,
+            foodName(),
+            verticalSpace10,
+            foodPrice(),
+            verticalSpace10,
+            foodBio(),
+            verticalSpace10,
+            verticalSpace20,
+            saveMenu(),
+          ],
+        ),
+      )
+    ]);
   }
 
   Row topActionButton() {
@@ -51,9 +46,8 @@ class AddMenuContent extends GetView<AppMenuController> {
     );
   }
 
-  PrimaryButton saveMenu(CategoriesController categoryController) {
-    return PrimaryButton(
-        onPressed: () => onSave(categoryController), text: AppStrings.save);
+  PrimaryButton saveMenu() {
+    return PrimaryButton(onPressed: () => onSave(), text: AppStrings.save);
   }
 
   AppTextField foodBio() {
@@ -77,49 +71,44 @@ class AddMenuContent extends GetView<AppMenuController> {
     );
   }
 
-  AppDropdown<Category> selectCategories(
-      CategoriesController categoryController) {
-    return AppDropdown<Category>(
-      titleText: "Select Category",
-      items: categoryController.categories, // categories ctrl
-      itemAsString: (cat) => cat.name ?? 'Unnamed',
-      selectedItem:
-          categoryController.selectedCategory.value, // categories select item
-      onChanged: (newCat) {
-        categoryController.selectedCategory.value = newCat;
-      },
-      hintText: "Choose a category",
-      isShowErrorBorder: false,
-      showSuccessBorder: true,
-    );
+  Widget selectCategories() {
+    return Obx(() => AppDropdown<Category>(
+        titleText: AppStrings.selectCategories,
+        items: controller.categories,
+        itemAsString: (cat) => cat.name ?? '',
+        selectedItem: controller.selectedCategory.value,
+        onChanged: (newCat) {
+          controller.selectedCategory.value = newCat;
+        },
+        hintText: AppStrings.chooseCategories));
   }
 
-  void onSave(CategoriesController categoryController) {
-    if (validateMenuForm(categoryController)) {
+  void onSave() {
+    if (validateMenuForm()) {
       isEdit ? controller.editMenuItem() : controller.createMenu();
     }
   }
 
   bool get isEdit => controller.selectedMenu.value != null;
 
-  bool validateMenuForm(CategoriesController categoryController) {
+  bool validateMenuForm() {
     if (controller.menuNameCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar("Please enter menu name");
+      Helpers.showSnackBar(AppStrings.entermenuName);
       return false;
     }
 
     if (controller.descriptionCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar("Please enter description");
+      Helpers.showSnackBar(AppStrings.enterdescription);
       return false;
     }
 
     if (controller.priceCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar("Please enter price");
+      Helpers.showSnackBar(AppStrings.entermenuPrice);
       return false;
     }
 
-    if (categoryController.selectedCategory.value == null) {
-      Helpers.showSnackBar("Please select a category");
+    if (controller.selectedCategory.value == null) {
+      Helpers.showSnackBar(AppStrings.enterCategories);
       return false;
     }
 
