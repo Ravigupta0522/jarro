@@ -13,20 +13,24 @@ String createVerifyOtpResponseToJson(CreateVerifyOtpResponse data) =>
 class CreateVerifyOtpResponse {
   String? message;
   bool? status;
+  String? token;
 
   CreateVerifyOtpResponse({
     this.message,
     this.status,
+    this.token,
   });
 
   factory CreateVerifyOtpResponse.fromJson(Map<String, dynamic> json) =>
       CreateVerifyOtpResponse(
         message: json["message"],
         status: json["status"],
+        token: json["token"],
       );
 
   Map<String, dynamic> toJson() => {
         "message": message,
         "status": status,
+        "token": token,
       };
 }

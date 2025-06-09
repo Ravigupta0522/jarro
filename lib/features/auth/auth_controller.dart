@@ -1,27 +1,32 @@
 import 'package:flutter/foundation.dart';
+import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/models/request_model/auth/forget_request.dart';
+import 'package:vfoods/core/models/request_model/auth/forget_pass_request.dart';
+import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
 import 'package:vfoods/core/models/request_model/auth/login_request.dart';
-import 'package:vfoods/core/models/request_model/auth/verify_password_requset.dart';
-import 'package:vfoods/core/models/response_model/auth/create_forget_response.dart';
+import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
+import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/auth/view/login.dart';
+import 'package:vfoods/features/auth/view/set_new_password.dart';
 import 'package:vfoods/services/network/error_handler.dart';
 import 'package:vfoods/services/socket_service.dart';
 
 class AuthController extends GetxController {
   final apiService = DioClient().apiService;
-  TextEditingController emailCtrl =
-      TextEditingController(text: kDebugMode ? "hardoi_kitchen" : null);
-  TextEditingController otpCtrl =
-      TextEditingController(text: kDebugMode ? "hardoi_kitchen" : null);
   TextEditingController userNameCtrl =
       TextEditingController(text: kDebugMode ? "hardoi_kitchen" : null);
-  TextEditingController passwordCtrl =
-      TextEditingController(text: kDebugMode ? "hardoi_kitchen" : null);
+  TextEditingController emailCtrl =
+      TextEditingController(text: kDebugMode ? "vineetkaimau@gmail.com" : null);
+  TextEditingController passwordCtrl = TextEditingController();
+  TextEditingController newPasswordctrl = TextEditingController();
+  TextEditingController confirmPasswordctrl = TextEditingController();
+  TextEditingController otpCtrl = TextEditingController();
+
   RxBool isPasswordVisible = false.obs;
   Rx<User?> user = Rx<User?>(null);
   Rx<SendeOtpResponse?> otpResponse = Rx<SendeOtpResponse?>(null);
+  String forgotPasswordtoken = '';
 
   @override
   void onReady() {
@@ -121,7 +126,7 @@ class AuthController extends GetxController {
 
       Helpers.dismissLoadingWidget();
       otpResponse(res);
-      Helpers.showSnackBar(res.message!); // Use the message from the API
+      Helpers.showSnackBar(res.message ?? ""); // Use the message from the API
     } catch (e) {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
@@ -134,21 +139,38 @@ class AuthController extends GetxController {
     Helpers.showLoading();
     try {
       var request = CreateVerifyOtpRequest(
+        email: emailCtrl.text.trim(),
         enteredOtp: otpCtrl.text.trim(),
         otpToken: otpResponse()!.otpToken!,
         iv: otpResponse()!.iv!,
       );
       var res = await apiService.createVerifyOtp(request);
       Helpers.dismissLoadingWidget();
-      if (res.status == true) {
-        Helpers.showSnackBar(res.message ?? "OTP verified successfully!");
-        Get.offAll(() => const DashboardScreen());
+      Helpers.showSnackBar(res.message ?? "");
+      forgotPasswordtoken = res.token ?? "";
+      Get.to(() => const SetNewPasswordScreen());
+      resetAllControllers();
+    } catch (e) {
+      Helpers.dismissLoadingWidget();
+      ErrorHandler.handleError(e);
+    }
+  }
 
-        resetAllControllers();
-      } else {
-        ErrorHandler.handleError(
-            res.message ?? "Failed to verify OTP. Please try again.");
-      }
+  void forgotPassword() async {
+    Helpers.hideKeyboard();
+    Helpers.showLoading();
+    try {
+      var request = ForgetPasswordRequest(
+        password: newPasswordctrl.text.trim(),
+        token: forgotPasswordtoken,
+      );
+      var res = await apiService.forgotPassword(request);
+      Helpers.dismissLoadingWidget();
+      Get.dialog(ConfirmationDialog(
+        onConfirm: () => Get.offAll(() => const LoginScreen()),
+        message: '${AppStrings.passwordChangedMessage} ${res.password}',
+        confirmText: AppStrings.ok,
+      ));
     } catch (e) {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
@@ -158,6 +180,8 @@ class AuthController extends GetxController {
   void resetAllControllers() {
     emailCtrl.clear();
     otpCtrl.clear();
+    newPasswordctrl.clear();
+    confirmPasswordctrl.clear();
     otpResponse.value = null;
   }
 
@@ -165,6 +189,8 @@ class AuthController extends GetxController {
   void onClose() {
     emailCtrl.dispose();
     otpCtrl.dispose();
+    newPasswordctrl.dispose();
+    confirmPasswordctrl.dispose();
     super.onClose();
   }
 }
