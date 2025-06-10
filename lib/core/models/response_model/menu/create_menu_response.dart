@@ -4,78 +4,87 @@
 
 import 'dart:convert';
 
-CreateMenuResponse createMenuResponseFromJson(String str) => CreateMenuResponse.fromJson(json.decode(str));
+CreateMenuResponse createMenuResponseFromJson(String str) =>
+    CreateMenuResponse.fromJson(json.decode(str));
 
-String createMenuResponseToJson(CreateMenuResponse data) => json.encode(data.toJson());
+String createMenuResponseToJson(CreateMenuResponse data) =>
+    json.encode(data.toJson());
 
 class CreateMenuResponse {
-    String? message;
-    Restaurant? restaurant;
+  MenuItem? menuItem;
 
-    CreateMenuResponse({
-        this.message,
-        this.restaurant,
-    });
+  CreateMenuResponse({
+    this.menuItem,
+  });
 
-    factory CreateMenuResponse.fromJson(Map<String, dynamic> json) => CreateMenuResponse(
-        message: json["message"],
-        restaurant: json["restaurant"] == null ? null : Restaurant.fromJson(json["restaurant"]),
-    );
+  factory CreateMenuResponse.fromJson(Map<String, dynamic> json) =>
+      CreateMenuResponse(
+        menuItem: json["menuItem"] == null
+            ? null
+            : MenuItem.fromJson(json["menuItem"]),
+      );
 
-    Map<String, dynamic> toJson() => {
-        "message": message,
-        "restaurant": restaurant?.toJson(),
-    };
+  Map<String, dynamic> toJson() => {
+        "menuItem": menuItem?.toJson(),
+      };
 }
 
-class Restaurant {
-    String? name;
-    String? address;
-    String? phone;
-    double? latitude;
-    double? longitude;
-    bool? status;
-    String? id;
-    DateTime? createdAt;
-    DateTime? updatedAt;
-    int? v;
+class MenuItem {
+  String? restaurantId;
+  String? categoryId;
+  String? name;
+  String? description;
+  double? price;
+  List<dynamic>? imageUrls;
+  String? id;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  int? v;
 
-    Restaurant({
-        this.name,
-        this.address,
-        this.phone,
-        this.latitude,
-        this.longitude,
-        this.status,
-        this.id,
-        this.createdAt,
-        this.updatedAt,
-        this.v,
-    });
+  MenuItem({
+    this.restaurantId,
+    this.categoryId,
+    this.name,
+    this.description,
+    this.price,
+    this.imageUrls,
+    this.id,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
+  });
 
-    factory Restaurant.fromJson(Map<String, dynamic> json) => Restaurant(
+  factory MenuItem.fromJson(Map<String, dynamic> json) => MenuItem(
+        restaurantId: json["restaurantId"],
+        categoryId: json["categoryId"],
         name: json["name"],
-        address: json["address"],
-        phone: json["phone"],
-        latitude: json["latitude"]?.toDouble(),
-        longitude: json["longitude"]?.toDouble(),
-        status: json["status"],
+        description: json["description"],
+        price: json["price"]?.toDouble(),
+        imageUrls: json["imageUrls"] == null
+            ? []
+            : List<dynamic>.from(json["imageUrls"]!.map((x) => x)),
         id: json["_id"],
-        createdAt: json["createdAt"] == null ? null : DateTime.parse(json["createdAt"]),
-        updatedAt: json["updatedAt"] == null ? null : DateTime.parse(json["updatedAt"]),
+        createdAt: json["createdAt"] == null
+            ? null
+            : DateTime.parse(json["createdAt"]),
+        updatedAt: json["updatedAt"] == null
+            ? null
+            : DateTime.parse(json["updatedAt"]),
         v: json["__v"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
+        "restaurantId": restaurantId,
+        "categoryId": categoryId,
         "name": name,
-        "address": address,
-        "phone": phone,
-        "latitude": latitude,
-        "longitude": longitude,
-        "status": status,
+        "description": description,
+        "price": price,
+        "imageUrls": imageUrls == null
+            ? []
+            : List<dynamic>.from(imageUrls!.map((x) => x)),
         "_id": id,
         "createdAt": createdAt?.toIso8601String(),
         "updatedAt": updatedAt?.toIso8601String(),
         "__v": v,
-    };
+      };
 }

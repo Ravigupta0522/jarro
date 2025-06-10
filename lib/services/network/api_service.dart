@@ -5,10 +5,10 @@ import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
 import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
 import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
-import 'package:vfoods/core/models/request_model/menu/create_menu.dart';
 import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart';
 import 'package:vfoods/core/models/response_model/auth/verify_otp_response.dart';
+import 'package:vfoods/core/models/request_model/menu/create_menu_request.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
@@ -69,7 +69,7 @@ abstract class ApiService {
   @GET("/api/restaurant/?page=1&limit=30")
   Future<MenuResponse> getMenuList();
 
-  @POST("/api/restaurant/create")
+  @POST("/api/menu/create")
   Future<CreateMenuResponse> createMenu(@Body() CreateMenuRequest request);
 
   @POST("/api/auth/send-otp")
@@ -78,6 +78,7 @@ abstract class ApiService {
   @POST("/api/auth/verify-otp")
   Future<CreateVerifyOtpResponse> createVerifyOtp(
       @Body() CreateVerifyOtpRequest request);
+
   @POST("/api/auth/forgot-password")
   Future<ForgetPasswordResponse> forgotPassword(
       @Body() ForgetPasswordRequest request);
