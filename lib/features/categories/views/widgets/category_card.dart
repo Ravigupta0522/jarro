@@ -1,7 +1,9 @@
 import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/models/response_model/category/category_response.dart';
+
 import 'package:vfoods/features/categories/views/add_categories.dart';
+
+import '../../../../core/models/response_model/category/category_response.dart';
 
 class CategoryCard extends GetWidget<CategoriesController> {
   final Rx<Category> category;

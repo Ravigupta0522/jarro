@@ -1,6 +1,8 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
 
+import '../../../../core/models/response_model/category/category_response.dart';
+
 class AddMenuContent extends GetView<AppMenuController> {
   const AddMenuContent({super.key});
 
@@ -13,41 +15,18 @@ class AddMenuContent extends GetView<AppMenuController> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                const Text(
-                  AppStrings.addMenu,
-                  style: f22SemiboldPrimary,
-                ),
-                const Spacer(),
-                SizedBox(
-                    width: 100,
-                    height: 30,
-                    child: PrimaryButton(
-                        onPressed: () {}, text: AppStrings.import))
-              ],
-            ),
+            topActionButton(),
             verticalSpace20,
-            AppTextField(
-              titleText: AppStrings.menuItemName,
-              textEditingController: controller.menuNameCtrl,
-            ),
+            selectCategories(),
             verticalSpace10,
-            AppTextField(
-              titleText: AppStrings.foodPrize,
-              textEditingController: controller.priceCtrl,
-            ),
+            foodName(),
             verticalSpace10,
-            AppTextField(
-              titleText: AppStrings.foodBio,
-              textEditingController: controller.descriptionCtrl,
-            ),
+            foodPrice(),
             verticalSpace10,
-            AppTextField(
-              titleText: AppStrings.foodImg,
-              //textEditingController: controller.imageUrlCtrl,
-            ),
+            foodBio(),
             verticalSpace10,
+            verticalSpace20,
+            saveMenu(),
             PrimaryButton(
                 onPressed: () {
                   onSave();
@@ -60,10 +39,59 @@ class AddMenuContent extends GetView<AppMenuController> {
     ]);
   }
 
+  Row topActionButton() {
+    return Row(
+      children: [
+        const Text(AppStrings.addMenu, style: f22SemiboldPrimary),
+        const Spacer(),
+        SizedBox(
+            width: 100,
+            height: 30,
+            child: PrimaryButton(onPressed: () {}, text: AppStrings.import))
+      ],
+    );
+  }
+
+  PrimaryButton saveMenu() {
+    return PrimaryButton(onPressed: () => onSave(), text: AppStrings.save);
+  }
+
+  AppTextField foodBio() {
+    return AppTextField(
+      titleText: AppStrings.foodBio,
+      textEditingController: controller.descriptionCtrl,
+    );
+  }
+
+  AppTextField foodPrice() {
+    return AppTextField(
+      titleText: AppStrings.foodPrize,
+      textEditingController: controller.priceCtrl,
+    );
+  }
+
+  AppTextField foodName() {
+    return AppTextField(
+      titleText: AppStrings.menuItemName,
+      textEditingController: controller.menuNameCtrl,
+    );
+  }
+
+  Widget selectCategories() {
+    return Obx(() => AppDropdown<Category>(
+        titleText: AppStrings.selectCategories,
+        items: controller.categories,
+        itemAsString: (cat) => cat.name ?? '',
+        selectedItem: controller.selectedCategory.value,
+        onChanged: (newCat) {
+          controller.selectedCategory.value = newCat;
+        },
+        hintText: AppStrings.chooseCategories));
+  }
+
   void onSave() {
     if (validateMenuForm()) {
       isEdit ? controller.editMenuItem() : controller.createMenu();
-      // controller.createTable();
     }
   }
 
@@ -71,19 +99,25 @@ class AddMenuContent extends GetView<AppMenuController> {
 
   bool validateMenuForm() {
     if (controller.menuNameCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar("Please enter table number");
+      Helpers.showSnackBar(AppStrings.entermenuName);
       return false;
     }
 
     if (controller.descriptionCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar("Please enter table number");
+      Helpers.showSnackBar(AppStrings.enterdescription);
       return false;
     }
 
     if (controller.priceCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar("Please enter table number");
+      Helpers.showSnackBar(AppStrings.entermenuPrice);
       return false;
     }
+
+    if (controller.selectedCategory.value == null) {
+      Helpers.showSnackBar(AppStrings.enterCategories);
+      return false;
+    }
+
     return true;
   }
 }

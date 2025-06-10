@@ -13,6 +13,7 @@ class TableCardWidget extends GetWidget<TablesController> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: 320,
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -51,9 +52,11 @@ class TableCardWidget extends GetWidget<TablesController> {
               ),
             ],
           ),
-          const SizedBox(height: 5),
-          Text("Capacity: ${table.capacity}", style: f14RegularGrey),
-          Text("Location: ${table.location}", style: f14RegularGrey),
+          verticalSpace5,
+          Text("${AppStrings.capacity} ${table.capacity}",
+              style: f14RegularGrey),
+          Text("${AppStrings.location} ${table.location}",
+              style: f14RegularGrey),
           Row(
             children: [
               InkWell(
@@ -62,7 +65,6 @@ class TableCardWidget extends GetWidget<TablesController> {
                   controller.tableNameCtrl.text = table.tableNumber ?? '';
                   controller.locationCtrl.text = table.location ?? '';
                   controller.selectedStatus.value = table.status?.toLowerCase();
-                  // controller.selectedStatus(table.status?.toLowerCase());
                   controller.capacity.value = table.capacity!;
 
                   Get.to(() => const AddTableScreen());
