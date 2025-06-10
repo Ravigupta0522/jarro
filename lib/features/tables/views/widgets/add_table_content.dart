@@ -1,5 +1,3 @@
-import 'package:vfoods/core/common/widgets/dropdown.dart';
-import 'package:vfoods/core/common/widgets/numeric_capacity_picker.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/tables/tables_controller.dart';
 

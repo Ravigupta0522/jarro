@@ -9,8 +9,6 @@ import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/auth/view/login.dart';
 import 'package:vfoods/features/auth/view/set_new_password.dart';
-import 'package:vfoods/services/network/error_handler.dart';
-import 'package:vfoods/services/socket_service.dart';
 
 class AuthController extends GetxController {
   final apiService = DioClient().apiService;

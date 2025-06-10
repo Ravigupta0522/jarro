@@ -95,6 +95,7 @@ class MenuWidget extends GetView<AppMenuController> {
         horizontalSpace10,
         ActionButtonWidget(
           onPressed: () {
+            controller.getCategoryList();
             Get.to(() => const AddMenuScreen());
           },
           buttonText: AppStrings.addMenu,

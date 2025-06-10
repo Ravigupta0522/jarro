@@ -1,7 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/menu/create_menu_request.dart';
+import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
-import 'package:vfoods/services/network/error_handler.dart';
 
 class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
@@ -12,6 +12,8 @@ class AppMenuController extends GetxController {
   TextEditingController priceCtrl = TextEditingController();
   TextEditingController descriptionCtrl = TextEditingController();
   //TextEditingController imageUrlCtrl = TextEditingController();
+  RxList<Category> categories = RxList.empty();
+  Rx<Category?> selectedCategory = Rx<Category?>(null);
 
   @override
   void onReady() {
@@ -35,7 +37,7 @@ class AppMenuController extends GetxController {
     Helpers.hideKeyboard();
     try {
       var request = CreateMenuRequest(
-        categoryId: '65f2a0d6eabc654321098722',
+        categoryId: selectedCategory.value!.id!,
         name: menuNameCtrl.text.trim(),
         description: descriptionCtrl.text.trim(),
         price: double.tryParse(priceCtrl.text) ?? 0.0,
@@ -52,6 +54,16 @@ class AppMenuController extends GetxController {
         Helpers.showSnackBar(AppStrings.menuItmeCreatedSuccess);
       }
     } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void getCategoryList() async {
+    try {
+      var res = await apiService.getCategoryList();
+      categories(res.categories);
+    } catch (e) {
+      loading(false);
       ErrorHandler.handleError(e);
     }
   }
