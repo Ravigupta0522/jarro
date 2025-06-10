@@ -1,53 +1,82 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/auth/view/set_new_password.dart';
 
 class ForgotPasswordWidget extends GetWidget<AuthController> {
   const ForgotPasswordWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Align(
-        alignment: Alignment.bottomCenter,
-        child: SizedBox(
-          height: Helpers.height,
-          child: ListView(
-            children: [
-              const SizedBox(
-                height: 20,
-              ),
-              const Center(
-                child: Text(
-                  AppStrings.forgotPassword,
-                  style: f22SemiboldBlack,
-                ),
-              ),
-              Assets.svg.forgotPasswordAmico.svg(height: 300),
-              const AppTextField(
-                hintText: AppStrings.emailHint,
-                titleText: AppStrings.email,
-              ),
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        verticalSpace20,
+        headerText(),
+        verticalSpace10,
+        Assets.svg.forgotPasswordAmico.svg(height: 300),
+        emailTextfield(),
+        verticalSpace20,
+        otpTextfield(),
+        verticalSpace20,
+        submitbutton(),
+      ],
+    );
+  }
 
-              const SizedBox(
-                height: 20,
-              ),
-              const AppTextField(
-                hintText: AppStrings.enterOtp,
-                titleText: AppStrings.enterOtp,
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              PrimaryButton(
-                onPressed: () {
-                  Get.to(() => const SetNewPasswordScreen());
-                },
-                text: AppStrings.submit,
-              ),
-            ],
+  Obx submitbutton() {
+    return Obx(() => PrimaryButton(
+          onPressed: () {
+            if (controller.otpResponse() == null) {
+              if (validateEmail()) controller.sendForgetOtp();
+            } else {
+              if (validateOtp()) controller.verifyOtp();
+            }
+          },
+          text: controller.otpResponse() == null
+              ? AppStrings.sendOtp
+              : AppStrings.verifyOtp,
+        ));
+  }
+
+  Obx otpTextfield() {
+    return Obx(() => Visibility(
+          visible: controller.otpResponse() != null,
+          child: AppTextField(
+            textEditingController: controller.otpCtrl,
+            hintText: AppStrings.enterOtp,
+            titleText: AppStrings.enterOtp,
           ),
-        ),
+        ));
+  }
+
+  AppTextField emailTextfield() {
+    return AppTextField(
+      textEditingController: controller.emailCtrl,
+      hintText: AppStrings.emailHint,
+      titleText: AppStrings.email,
+    );
+  }
+
+  Center headerText() {
+    return const Center(
+      child: Text(
+        AppStrings.forgotPassword,
+        style: f22SemiboldBlack,
       ),
     );
+  }
+
+  bool validateEmail() {
+    if (controller.emailCtrl.text.isEmpty) {
+      Helpers.showSnackBar(AppStrings.enterEmail);
+      return false;
+    }
+    return true;
+  }
+
+  bool validateOtp() {
+    if (controller.otpCtrl.text.isEmpty) {
+      Helpers.showSnackBar(AppStrings.enteryourOtp);
+      return false;
+    }
+    return true;
   }
 }

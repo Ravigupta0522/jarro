@@ -9,14 +9,11 @@ class ForgotPasswordScreen extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      isShowAppBar: false,
+      leftSideWidget: const LeftForgotPasswordBanner(),
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return Row(
-            children: [
-              if (Helpers.isDesktop) const LeftForgotPasswordBanner(),
-              const ForgotPasswordWidget(),
-            ],
-          );
+          return const ForgotPasswordWidget();
         },
       ),
     );

@@ -2,7 +2,12 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:vfoods/core/common/models/common_response.dart';
 import 'package:vfoods/core/helpers/constants.dart';
+import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
+import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
 import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
+import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
+import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart';
+import 'package:vfoods/core/models/response_model/auth/verify_otp_response.dart';
 import 'package:vfoods/core/models/request_model/menu/create_menu_request.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
@@ -13,7 +18,7 @@ import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/core/models/response_model/table/update_table_response.dart';
-
+import '../../core/models/request_model/auth/forget_pass_request.dart';
 import '../../core/models/request_model/auth/login_request.dart';
 import '../../core/models/request_model/table/create_table_request.dart';
 
@@ -66,4 +71,15 @@ abstract class ApiService {
 
   @POST("/api/menu/create")
   Future<CreateMenuResponse> createMenu(@Body() CreateMenuRequest request);
+
+  @POST("/api/auth/send-otp")
+  Future<SendeOtpResponse> createSendOtp(@Body() SendeOtpRequest request);
+
+  @POST("/api/auth/verify-otp")
+  Future<CreateVerifyOtpResponse> createVerifyOtp(
+      @Body() CreateVerifyOtpRequest request);
+
+  @POST("/api/auth/forgot-password")
+  Future<ForgetPasswordResponse> forgotPassword(
+      @Body() ForgetPasswordRequest request);
 }

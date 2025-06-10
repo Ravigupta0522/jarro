@@ -16,10 +16,21 @@ class AppStrings {
   static const String confirmationMessage = "Are you sure?";
   static const String yes = "Yes";
   static const String no = "No";
+  static const String ok = "OK";
   static const String deleteConfirmMessage = 'Are you sure you want to delete';
+  static const String passwordChangedMessage =
+      'Your Password changed successfully. Please Login with your new password. your new password is ';
 
   // Forgot Password
   static const forgotPassword = 'Forgot Password?';
+  static const String enterEmail = "Enter your email";
+  static const String enteryourOtp = "Enter Your OTP";
+  static const String enterNewPassword = "Please enter New Password";
+  static const String confirmNewPassword = "Please enter Confirm Password";
+  static const String passwordsDoNotMatch = "Password Do Not Match";
+// static const String submit = "Submit";
+  static const String verifyOtp = "Verify OTP";
+  static const String resendOtp = "ResendOTP";
 
   // Dasboard drawer
   static const logo = 'JARRo';
