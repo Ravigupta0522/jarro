@@ -2,7 +2,6 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/menu/create_menu_request.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
-import 'package:vfoods/services/network/error_handler.dart';
 
 class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
@@ -15,6 +14,25 @@ class AppMenuController extends GetxController {
   //TextEditingController imageUrlCtrl = TextEditingController();
   RxList<Category> categories = RxList.empty();
   Rx<Category?> selectedCategory = Rx<Category?>(null);
+
+  @override
+  void onReady() {
+    super.onReady();
+    getMenuList();
+  }
+
+  void getMenuList() async {
+    try {
+      loading(true);
+      var res = await apiService.getMenuList();
+      menuList(res.menuItems);
+      loading(false);
+    } catch (e) {
+      loading(false);
+      ErrorHandler.handleError(e);
+    }
+  }
+
   void createMenu() async {
     Helpers.hideKeyboard();
     try {

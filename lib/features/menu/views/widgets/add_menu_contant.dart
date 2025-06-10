@@ -27,6 +27,12 @@ class AddMenuContent extends GetView<AppMenuController> {
             verticalSpace10,
             verticalSpace20,
             saveMenu(),
+            PrimaryButton(
+                onPressed: () {
+                  onSave();
+                  //controller.createMenu();
+                },
+                text: AppStrings.save)
           ],
         ),
       )
