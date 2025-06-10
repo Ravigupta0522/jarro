@@ -1,7 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/tables/tables_controller.dart';
 import 'package:vfoods/features/tables/views/widgets/table_search_bar_widget.dart';
-
 import 'table_card_widget.dart';
 
 class TablesContent extends GetView<TablesController> {
@@ -15,10 +14,8 @@ class TablesContent extends GetView<TablesController> {
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Column(
             children: [
-              const TableSearchBarWidget(),
-              const SizedBox(
-                height: 10,
-              ),
+              searchBar(),
+              verticalSpace10,
               SizedBox(
                 width: double.infinity,
                 child: Obx(() => controller.loading()
@@ -42,4 +39,6 @@ class TablesContent extends GetView<TablesController> {
       ],
     );
   }
+
+  TableSearchBarWidget searchBar() => const TableSearchBarWidget();
 }

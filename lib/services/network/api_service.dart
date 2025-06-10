@@ -66,7 +66,7 @@ abstract class ApiService {
     @Path("id") String tableId,
   );
 
-  @GET("/api/restaurant/?page=1&limit=30")
+  @GET("/api/menu/")
   Future<MenuResponse> getMenuList();
 
   @POST("/api/menu/create")

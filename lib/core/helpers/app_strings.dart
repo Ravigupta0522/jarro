@@ -88,6 +88,8 @@ class AppStrings {
   static const occupied = 'occupied';
   static const inactive = 'inactive';
   static const reserved = 'reserved';
+  static const capacity = 'Capacity:';
+  static const location = 'Location:';
 
   //Menu Screen
   static const menu = 'Menu';
