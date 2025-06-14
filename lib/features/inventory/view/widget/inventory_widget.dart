@@ -1,5 +1,4 @@
 import 'package:vfoods/core/helpers/exports.dart';
-
 import 'package:vfoods/features/inventory/inventory_controller.dart';
 
 class InventoryWidget extends GetView<InventoryController> {
@@ -13,14 +12,34 @@ class InventoryWidget extends GetView<InventoryController> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             if (Helpers.isDesktop) const TopHeaderWidget(),
-            menuButtons(),
+            Obx(() {
+              if (controller.loading.value) {
+                return const CircularProgressIndicator();
+              }
+
+              final data = controller.inventoryData.value;
+
+              if (data == null) {
+                return const Text('No data available');
+              }
+
+              return menuButtons(
+                totalCategories: data.totalCategories ?? 0,
+                totalItems: data.totalMenuItems ?? 0,
+                totalTables: data.totalTables ?? 0,
+              );
+            }),
           ],
         ),
       ],
     );
   }
 
-  Wrap menuButtons() {
+  Wrap menuButtons({
+    required int totalCategories,
+    required int totalItems,
+    required int totalTables,
+  }) {
     return Wrap(
       spacing: 20,
       runSpacing: 20,
@@ -28,19 +47,19 @@ class InventoryWidget extends GetView<InventoryController> {
       children: [
         DashboardButton(
           iconPath: Assets.svg.categories.path,
-          itemCount: "12",
+          itemCount: "$totalCategories",
           itemName: AppStrings.categories,
           onTap: () {},
         ),
         DashboardButton(
           iconPath: Assets.svg.foodProducts.path,
-          itemCount: "10",
+          itemCount: "$totalItems",
           itemName: AppStrings.inventory,
           onTap: () {},
         ),
         DashboardButton(
           iconPath: Assets.svg.tables.path,
-          itemCount: "10",
+          itemCount: "$totalTables",
           itemName: AppStrings.tables,
           onTap: () {},
         ),

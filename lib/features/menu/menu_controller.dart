@@ -6,8 +6,10 @@ import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart
 class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
   RxBool loading = true.obs;
+  RxString selectedFilePath = ''.obs;
   RxList<MenuItem> menuList = RxList.empty();
   RxList<Category> categories = RxList.empty();
+
   Rx<MenuItem?> selectedMenu = Rx<MenuItem?>(null);
   Rx<Category?> selectedCategory = Rx<Category?>(null);
   TextEditingController menuNameCtrl = TextEditingController();
@@ -85,6 +87,19 @@ class AppMenuController extends GetxController {
         imageUrl: 'https://example.com/margherita.jpg',
       );
       Helpers.showLoading();
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void pickFile() async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.image,
+      );
+      if (result != null && result.files.single.path != null) {
+        selectedFilePath(result.files.single.path!);
+      }
     } catch (e) {
       ErrorHandler.handleError(e);
     }

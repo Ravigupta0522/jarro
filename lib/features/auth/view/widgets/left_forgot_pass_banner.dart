@@ -18,7 +18,7 @@ class LeftForgotPasswordBanner extends GetView<AuthController> {
                 final imageUrl = controller.banners.value?.forgotPassword;
                 return imageUrl != null
                     ? Image.network(imageUrl, fit: BoxFit.contain)
-                    : Helpers.showLoading();
+                    : const CircularProgressIndicator();
               }),
             ),
           ],

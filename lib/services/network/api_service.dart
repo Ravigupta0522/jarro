@@ -13,6 +13,7 @@ import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
 import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
+import 'package:vfoods/core/models/response_model/inventory/inventory_response.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
@@ -86,4 +87,7 @@ abstract class ApiService {
 
   @GET("/api/auth/banners")
   Future<AuthBanerResponse> getBanners();
+
+  @GET("/api/restaurant/inventory/count")
+  Future<GetInventoryResponse> getInventory();
 }

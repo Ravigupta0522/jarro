@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
 
@@ -25,18 +27,48 @@ class AddMenuContent extends GetView<AppMenuController> {
             verticalSpace10,
             foodBio(),
             verticalSpace10,
+            filePickerWidget(),
             verticalSpace20,
             saveMenu(),
-            PrimaryButton(
-                onPressed: () {
-                  onSave();
-                  //controller.createMenu();
-                },
-                text: AppStrings.save)
           ],
         ),
       )
     ]);
+  }
+
+  Widget filePickerWidget() {
+    return Obx(() {
+      final filePath = controller.selectedFilePath.value;
+      final file = File(filePath);
+
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Upload Food Image', style: f16BoldBoldGrey),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              ElevatedButton.icon(
+                onPressed: controller.pickFile,
+                icon: const Icon(Icons.upload_file),
+                label: const Text('Choose Image'),
+              ),
+              const SizedBox(width: 20),
+              if (filePath.isNotEmpty && file.existsSync())
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.file(
+                    file,
+                    width: 100,
+                    height: 100,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+            ],
+          ),
+        ],
+      );
+    });
   }
 
   Row topActionButton() {
