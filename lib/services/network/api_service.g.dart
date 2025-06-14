@@ -504,12 +504,12 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<AuthBannerResponse> getBannerList() async {
+  Future<AuthBanerResponse> getBanners() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<AuthBannerResponse>(Options(
+    final _options = _setStreamType<AuthBanerResponse>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -526,9 +526,9 @@ class _ApiService implements ApiService {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late AuthBannerResponse _value;
+    late AuthBanerResponse _value;
     try {
-      _value = AuthBannerResponse.fromJson(_result.data!);
+      _value = AuthBanerResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

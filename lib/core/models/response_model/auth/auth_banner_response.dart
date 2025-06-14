@@ -1,24 +1,24 @@
 // To parse this JSON data, do
 //
-//     final authBannerResponse = authBannerResponseFromJson(jsonString);
+//     final authBanerResponse = authBanerResponseFromJson(jsonString);
 
 import 'dart:convert';
 
-AuthBannerResponse authBannerResponseFromJson(String str) =>
-    AuthBannerResponse.fromJson(json.decode(str));
+AuthBanerResponse authBanerResponseFromJson(String str) =>
+    AuthBanerResponse.fromJson(json.decode(str));
 
-String authBannerResponseToJson(AuthBannerResponse data) =>
+String authBanerResponseToJson(AuthBanerResponse data) =>
     json.encode(data.toJson());
 
-class AuthBannerResponse {
+class AuthBanerResponse {
   Banners? banners;
 
-  AuthBannerResponse({
+  AuthBanerResponse({
     this.banners,
   });
 
-  factory AuthBannerResponse.fromJson(Map<String, dynamic> json) =>
-      AuthBannerResponse(
+  factory AuthBanerResponse.fromJson(Map<String, dynamic> json) =>
+      AuthBanerResponse(
         banners:
             json["banners"] == null ? null : Banners.fromJson(json["banners"]),
       );

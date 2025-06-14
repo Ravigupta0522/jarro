@@ -85,5 +85,5 @@ abstract class ApiService {
       @Body() ForgetPasswordRequest request);
 
   @GET("/api/auth/banners")
-  Future<AuthBannerResponse> getBannerList();
+  Future<AuthBanerResponse> getBanners();
 }

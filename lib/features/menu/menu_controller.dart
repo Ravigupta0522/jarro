@@ -1,6 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/menu/create_menu_request.dart';
-import 'package:vfoods/core/models/response_model/auth/auth_banner_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
 
@@ -8,36 +7,17 @@ class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
   RxBool loading = true.obs;
   RxList<MenuItem> menuList = RxList.empty();
-  RxList<AuthBannerResponse> bannerList = RxList.empty();
   RxList<Category> categories = RxList.empty();
   Rx<MenuItem?> selectedMenu = Rx<MenuItem?>(null);
   Rx<Category?> selectedCategory = Rx<Category?>(null);
   TextEditingController menuNameCtrl = TextEditingController();
   TextEditingController priceCtrl = TextEditingController();
   TextEditingController descriptionCtrl = TextEditingController();
-  @override
-  void onInit() {
-    super.onInit();
-    getBannerList();
-  }
 
   @override
   void onReady() {
     super.onReady();
     getMenuList();
-  }
-
-  void getBannerList() async {
-    try {
-      loading(true);
-      var res = await apiService.getBannerList();
-      bannerList(res.banners);
-      print(bannerList.toString());
-      loading(false);
-    } catch (e) {
-      loading(false);
-      ErrorHandler.handleError(e);
-    }
   }
 
   void getMenuList() async {
