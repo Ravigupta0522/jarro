@@ -9,7 +9,7 @@ class AppMenuController extends GetxController {
   RxString selectedFilePath = ''.obs;
   RxList<MenuItem> menuList = RxList.empty();
   RxList<Category> categories = RxList.empty();
-
+  RxList<PlatformFile> selectedImages = <PlatformFile>[].obs;
   Rx<MenuItem?> selectedMenu = Rx<MenuItem?>(null);
   Rx<Category?> selectedCategory = Rx<Category?>(null);
   TextEditingController menuNameCtrl = TextEditingController();
