@@ -21,6 +21,7 @@ import 'package:vfoods/core/models/response_model/table/update_table_response.da
 import '../../core/models/request_model/auth/forget_pass_request.dart';
 import '../../core/models/request_model/auth/login_request.dart';
 import '../../core/models/request_model/table/create_table_request.dart';
+import '../../core/models/response_model/auth/auth_banner_response.dart';
 
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
@@ -82,4 +83,7 @@ abstract class ApiService {
   @POST("/api/auth/forgot-password")
   Future<ForgetPasswordResponse> forgotPassword(
       @Body() ForgetPasswordRequest request);
+
+  @GET("/api/auth/banners")
+  Future<AuthBannerResponse> getBannerList();
 }
