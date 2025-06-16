@@ -88,6 +88,6 @@ abstract class ApiService {
   @GET("/api/auth/banners")
   Future<AuthBanerResponse> getBanners();
 
-  @GET("/api/restaurant/inventory/count")
+  @GET("/api/restaurant/inventory/")
   Future<GetInventoryResponse> getInventory();
 }
