@@ -137,7 +137,7 @@ class AppStrings {
       "Connection error. Please check your internet and try again.";
 
   // image
-  static const url =
+  static const foodImageUrl =
       'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?cs=srgb&dl=pexels-chanwalrus-958545.jpg&fm=jpg';
 
   static const String loremIpsum =

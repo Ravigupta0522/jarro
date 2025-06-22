@@ -1,3 +1,4 @@
+import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
 
 import '../../../../core/helpers/exports.dart';
@@ -54,8 +55,11 @@ class MenuItemCard extends StatelessWidget {
       decoration: BoxDecoration(
           color: Colors.grey[300],
           borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
-          image: const DecorationImage(
-              image: NetworkImage(AppStrings.url), fit: BoxFit.cover)),
+          image: DecorationImage(
+              image: NetworkImage(menuItem.imageUrls!.isEmpty
+                  ? AppStrings.foodImageUrl
+                  : '${AppConstants.baseUrl}/${menuItem.imageUrls?.first}'),
+              fit: BoxFit.cover)),
     );
   }
 
