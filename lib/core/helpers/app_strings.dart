@@ -69,7 +69,7 @@ class AppStrings {
   static const addCategories = 'Add Categories';
   static const categoryName = 'Category Name';
   static const import = 'Import';
-  static const dragAndDropText = "Drag & Drop Excel File Here";
+  static const dragAndDropText = "Drag & Drop File Here or Click to select";
   static const importCategoryExcel = "Import Categories Excel File";
   static const importExcelTitle = "Import Excel File";
   static const downloadExcelSample = "Download Sample File";

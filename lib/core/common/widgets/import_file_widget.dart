@@ -1,54 +1,68 @@
 import 'package:vfoods/core/helpers/exports.dart';
 
 // ignore: must_be_immutable
-class ImportExcelDialog extends StatelessWidget {
-  ImportExcelDialog(
+class ImportFileWidget extends StatelessWidget {
+  ImportFileWidget(
       {super.key,
-      required this.onFileSelected,
-      this.title = AppStrings.importExcelTitle});
-  final Function(PlatformFile?) onFileSelected;
+      required this.onConfirm,
+      this.title,
+      this.width,
+      this.height,
+      this.onConfirmText,
+      this.allowedExtensions,
+      this.isFileDetailVisible = true,
+      this.onFileSelect,
+      this.isActionButtonrequired = true});
+  final Function(PlatformFile?) onConfirm;
+  final Function(PlatformFile)? onFileSelect;
 
   RxBool isDragging = false.obs;
+  final bool isFileDetailVisible;
   Rx<PlatformFile?> selectedFile = Rx<PlatformFile?>(null);
-  final String title;
+  final String? title;
+  final double? width;
+  final double? height;
+  final String? onConfirmText;
+  final bool isActionButtonrequired;
+  final List<String>? allowedExtensions;
 
   @override
   Widget build(BuildContext context) {
-    return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        width: Helpers.isDesktop ? 500 : double.infinity,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            headerText(),
-            const SizedBox(height: 10),
-            filePickerBox(),
-            const SizedBox(height: 10),
+    return Container(
+      padding: const EdgeInsets.all(16),
+      width: width ?? (Helpers.isDesktop ? 500 : double.infinity),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          headerText(),
+          verticalSpace10,
+          filePickerBox(),
+          if (isActionButtonrequired) ...[
+            verticalSpace16,
             actionButtons(),
           ],
-        ),
+        ],
       ),
     );
   }
 
-  Text headerText() {
-    return Text(title,
-        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold));
+  Widget headerText() {
+    return title != null
+        ? Text(title!,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold))
+        : const SizedBox.shrink();
   }
 
   InkWell filePickerBox() {
     return InkWell(
       onTap: () async {
-        selectedFile.value = await Helpers.pickSingleFile(allowedExtensions: [
-          "xlsx",
-          "xls",
-        ]);
+        selectedFile.value =
+            await Helpers.pickSingleFile(allowedExtensions: allowedExtensions);
+        if (selectedFile() != null) onFileSelect?.call(selectedFile.value!);
       },
       child: Obx(
         () => Container(
-            height: 300,
+            height: height ?? 300,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: isDragging()
@@ -73,14 +87,20 @@ class ImportExcelDialog extends StatelessWidget {
         String name = detail.files.first.name;
         Uint8List data = await detail.files.first.readAsBytes();
 
-        if (name.endsWith(".xlsx") || name.endsWith(".xls")) {
+        if (allowedExtensions != null &&
+            allowedExtensions!
+                .any((ext) => name.toLowerCase().endsWith('.$ext'))) {
           selectedFile.value = PlatformFile(
-              name: name,
-              size: data.length,
-              bytes: data,
-              path: detail.files.first.path);
+            name: name,
+            size: data.length,
+            bytes: data,
+            path: detail.files.first.path,
+          );
           isDragging.value = false;
-        } else {}
+          if (selectedFile() != null) onFileSelect?.call(selectedFile.value!);
+        } else {
+          // Handle the unsupported extension case
+        }
       },
       onDragEntered: (detail) {
         isDragging.value = true;
@@ -88,8 +108,9 @@ class ImportExcelDialog extends StatelessWidget {
       onDragExited: (detail) {
         isDragging.value = false;
       },
-      child:
-          selectedFile.value == null ? dragAndDropText() : selectedFileDetail(),
+      child: selectedFile.value == null && isFileDetailVisible == false
+          ? dragAndDropText()
+          : selectedFileDetail(),
     );
   }
 
@@ -106,7 +127,10 @@ class ImportExcelDialog extends StatelessWidget {
             color: AppColors.primary,
           ),
           SizedBox(height: 5),
-          Text(AppStrings.dragAndDropText),
+          Text(
+            AppStrings.dragAndDropText,
+            textAlign: TextAlign.center,
+          ),
         ],
       ),
     );
@@ -142,10 +166,10 @@ class ImportExcelDialog extends StatelessWidget {
             onPressed: selectedFile.value != null
                 ? () {
                     Get.back();
-                    onFileSelected(selectedFile.value);
+                    onConfirm(selectedFile.value);
                   }
                 : null,
-            text: AppStrings.import)),
+            text: onConfirmText ?? AppStrings.import)),
       ],
     );
   }

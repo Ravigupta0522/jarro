@@ -1,5 +1,5 @@
 import 'dart:io';
-
+import 'package:vfoods/core/common/widgets/import_file_widget.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
 
@@ -26,9 +26,7 @@ class AddMenuContent extends GetView<AppMenuController> {
             foodPrice(),
             verticalSpace10,
             foodBio(),
-            verticalSpace10,
             filePickerWidget(),
-            verticalSpace20,
             saveMenu(),
           ],
         ),
@@ -37,38 +35,59 @@ class AddMenuContent extends GetView<AppMenuController> {
   }
 
   Widget filePickerWidget() {
-    return Obx(() {
-      final filePath = controller.selectedFilePath.value;
-      final file = File(filePath);
-
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('Upload Food Image', style: f16BoldBoldGrey),
-          const SizedBox(height: 10),
-          Row(
+    return SizedBox(
+      height: 200,
+      width: Get.height * 5,
+      child: Obx(() => Wrap(
+            alignment: WrapAlignment.center,
             children: [
-              ElevatedButton.icon(
-                onPressed: controller.pickFile,
-                icon: const Icon(Icons.upload_file),
-                label: const Text('Choose Image'),
-              ),
-              const SizedBox(width: 20),
-              if (filePath.isNotEmpty && file.existsSync())
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.file(
-                    file,
-                    width: 100,
-                    height: 100,
-                    fit: BoxFit.cover,
+              ImportFileWidget(
+                  onConfirm: (file) {},
+                  onFileSelect: (p0) => controller.selectedImages.add(p0),
+                  title: null,
+                  height: 150,
+                  width: 200,
+                  allowedExtensions: const [".jpg", ".jpeg", ".png"],
+                  isActionButtonrequired: false,
+                  isFileDetailVisible: false),
+              ...controller.selectedImages.map((img) {
+                return Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: UnconstrainedBox(
+                    child: Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Image.file(
+                            File(img.path!),
+                            width: 150,
+                            height: 150,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        Positioned(
+                            right: 0,
+                            child: InkWell(
+                              onTap: () {
+                                controller.selectedImages.remove(img);
+                              },
+                              child: CircleAvatar(
+                                  backgroundColor:
+                                      AppColors.black.withOpacity(.5),
+                                  radius: 15,
+                                  child: const Icon(
+                                    Icons.close,
+                                    color: AppColors.white,
+                                  )),
+                            )),
+                      ],
+                    ),
                   ),
-                ),
+                );
+              }),
             ],
-          ),
-        ],
-      );
-    });
+          )),
+    );
   }
 
   Row topActionButton() {
