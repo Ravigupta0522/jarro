@@ -8,7 +8,6 @@ import 'package:vfoods/core/models/request_model/category/create_category_reques
 import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart';
 import 'package:vfoods/core/models/response_model/auth/verify_otp_response.dart';
-import 'package:vfoods/core/models/request_model/menu/create_menu_request.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
@@ -72,7 +71,14 @@ abstract class ApiService {
   Future<MenuResponse> getMenuList();
 
   @POST("/api/menu/create")
-  Future<CreateMenuResponse> createMenu(@Body() CreateMenuRequest request);
+  @MultiPart()
+  Future<CreateMenuResponse> createMenu(
+    @Part(name: "images") List<MultipartFile> files,
+    @Part(name: "categoryId") String categoryId,
+    @Part(name: "description") String description,
+    @Part(name: "name") String name,
+    @Part(name: "price") double price,
+  );
 
   @POST("/api/auth/send-otp")
   Future<SendeOtpResponse> createSendOtp(@Body() SendeOtpRequest request);

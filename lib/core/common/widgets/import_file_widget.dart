@@ -29,7 +29,7 @@ class ImportFileWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: isActionButtonrequired ? const EdgeInsets.all(16) : null,
       width: width ?? (Helpers.isDesktop ? 500 : double.infinity),
       child: Column(
         mainAxisSize: MainAxisSize.min,

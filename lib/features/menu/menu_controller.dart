@@ -2,6 +2,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/menu/create_menu_request.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+import 'package:dio/dio.dart' as dio;
 
 class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
@@ -37,16 +38,29 @@ class AppMenuController extends GetxController {
   void createMenu() async {
     Helpers.hideKeyboard();
     try {
-      var request = CreateMenuRequest(
-        categoryId: selectedCategory.value!.id!,
-        name: menuNameCtrl.text.trim(),
-        description: descriptionCtrl.text.trim(),
-        price: double.tryParse(priceCtrl.text) ?? 0.0,
-        imageUrl: "https://example.com/margherita.jpg",
-      );
+      // var request = CreateMenuRequest(
+      //   categoryId: selectedCategory.value!.id!,
+      //   name: menuNameCtrl.text.trim(),
+      //   description: descriptionCtrl.text.trim(),
+      //   price: double.tryParse(priceCtrl.text) ?? 0.0,
+      //   imageUrl: "https://example.com/margherita.jpg",
+      // );
       Helpers.showLoading();
-
-      var res = await apiService.createMenu(request);
+      List<dio.MultipartFile> files = await Future.wait(
+        selectedImages.map((img) async {
+          return await dio.MultipartFile.fromFile(
+            img.path!,
+            filename: img.name,
+          );
+        }).toList(),
+      );
+      var res = await apiService.createMenu(
+        files,
+        selectedCategory.value!.id!,
+        descriptionCtrl.text.trim(),
+        menuNameCtrl.text.trim(),
+        double.tryParse(priceCtrl.text) ?? 0.0,
+      );
       Helpers.dismissLoadingWidget();
       if (res.menuItem != null) {
         menuList.add(res.menuItem!);

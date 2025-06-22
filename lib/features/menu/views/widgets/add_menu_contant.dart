@@ -26,7 +26,9 @@ class AddMenuContent extends GetView<AppMenuController> {
             foodPrice(),
             verticalSpace10,
             foodBio(),
+            verticalSpace10,
             filePickerWidget(),
+            verticalSpace10,
             saveMenu(),
           ],
         ),
@@ -36,9 +38,10 @@ class AddMenuContent extends GetView<AppMenuController> {
 
   Widget filePickerWidget() {
     return SizedBox(
-      height: 200,
+      height: 170,
       width: Get.height * 5,
       child: Obx(() => Wrap(
+            spacing: 10,
             alignment: WrapAlignment.center,
             children: [
               ImportFileWidget(
@@ -47,12 +50,12 @@ class AddMenuContent extends GetView<AppMenuController> {
                   title: null,
                   height: 150,
                   width: 200,
-                  allowedExtensions: const [".jpg", ".jpeg", ".png"],
+                  allowedExtensions: const ["jpg", "jpeg", "png"],
                   isActionButtonrequired: false,
                   isFileDetailVisible: false),
               ...controller.selectedImages.map((img) {
                 return Padding(
-                  padding: const EdgeInsets.only(right: 10),
+                  padding: const EdgeInsets.only(right: 10, top: 10),
                   child: UnconstrainedBox(
                     child: Stack(
                       children: [
