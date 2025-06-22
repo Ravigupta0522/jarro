@@ -31,15 +31,10 @@ class AuthController extends GetxController {
   @override
   void onReady() {
     super.onReady();
+    getBanners();
     Future.delayed(const Duration(microseconds: 1), () {
       checkLoginStatus();
     });
-  }
-
-  @override
-  void onInit() {
-    super.onInit();
-    getBanners();
   }
 
   void getBanners() async {
