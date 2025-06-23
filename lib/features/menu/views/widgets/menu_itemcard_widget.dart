@@ -85,7 +85,7 @@ class MenuItemCard extends GetView<AppMenuController> {
         IconButton(
           icon: const Icon(Icons.edit, size: 18),
           onPressed: () {
-            controller.editMenuItem(menuItem);
+            controller.editMenuItem();
           },
         ),
         IconButton(
