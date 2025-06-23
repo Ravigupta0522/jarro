@@ -1,8 +1,11 @@
+import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+import 'package:vfoods/features/menu/menu_controller.dart';
 
+import '../../../../core/common/widgets/confirmation_dialog.dart';
 import '../../../../core/helpers/exports.dart';
 
-class MenuItemCard extends StatelessWidget {
+class MenuItemCard extends GetView<AppMenuController> {
   const MenuItemCard(this.menuItem, {super.key});
   final MenuItem menuItem;
   @override
@@ -54,8 +57,11 @@ class MenuItemCard extends StatelessWidget {
       decoration: BoxDecoration(
           color: Colors.grey[300],
           borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
-          image: const DecorationImage(
-              image: NetworkImage(AppStrings.url), fit: BoxFit.cover)),
+          image: DecorationImage(
+              image: NetworkImage(menuItem.imageUrls!.isEmpty
+                  ? AppStrings.foodImageUrl
+                  : '${AppConstants.baseUrl}/${menuItem.imageUrls?.first}'),
+              fit: BoxFit.cover)),
     );
   }
 
@@ -78,11 +84,20 @@ class MenuItemCard extends StatelessWidget {
       children: [
         IconButton(
           icon: const Icon(Icons.edit, size: 18),
-          onPressed: () {},
+          onPressed: () {
+            controller.editMenuItem();
+          },
         ),
         IconButton(
           icon: const Icon(Icons.delete, size: 18),
-          onPressed: () {},
+          onPressed: () {
+            Get.dialog(
+              ConfirmationDialog(
+                onConfirm: () => controller.deleteMenu(menuItem),
+                message: AppStrings.deleteConfirmMessage,
+              ),
+            );
+          },
         ),
       ],
     );

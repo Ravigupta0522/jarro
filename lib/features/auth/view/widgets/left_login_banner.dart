@@ -1,6 +1,6 @@
 import '../../../../core/helpers/exports.dart';
 
-class LeftLoginBanner extends StatelessWidget {
+class LeftLoginBanner extends GetView<AuthController> {
   const LeftLoginBanner({super.key});
 
   @override
@@ -8,17 +8,18 @@ class LeftLoginBanner extends StatelessWidget {
     return Expanded(
       child: Container(
         height: Helpers.height,
-        decoration: const BoxDecoration(
-          color: AppColors.primary,
-        ),
+        decoration: const BoxDecoration(color: AppColors.white),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
               height: Helpers.height - 45,
-              child: Image.asset(
-                Assets.icons.logo.path,
-              ),
+              child: Obx(() {
+                final imageUrl = controller.banners.value?.login;
+                return imageUrl != null
+                    ? Image.network(imageUrl, fit: BoxFit.contain)
+                    : const CircularProgressIndicator();
+              }),
             ),
           ],
         ),

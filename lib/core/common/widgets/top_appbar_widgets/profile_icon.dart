@@ -1,5 +1,4 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/services/socket_service.dart';
 
 class AppBarProfileIcon extends GetView<SocketService> {
   const AppBarProfileIcon({super.key});

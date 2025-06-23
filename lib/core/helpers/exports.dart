@@ -33,3 +33,4 @@ export '../../services/network/error_handler.dart';
 export '../../../../core/common/widgets/dropdown.dart';
 export 'package:vfoods/services/socket_service.dart';
 export 'package:vfoods/core/common/widgets/numeric_capacity_picker.dart';
+export 'package:vfoods/core/common/widgets/common_pagination_widget.dart';

@@ -1,92 +1,103 @@
-import 'package:vfoods/core/common/models/common_paginated_response.dart';
+import 'package:flutter/material.dart';
+import 'package:vfoods/core/common/theme/colors.dart';
 
-import '../../helpers/exports.dart';
-
-class CommonPaginatedList<T> extends StatefulWidget {
-  final Future<PaginatedResponse<T>> Function(int page) fetchPageData;
-  final Widget Function(T item) itemBuilder;
-
-  const CommonPaginatedList({
+class CommonPaginationWidget extends StatelessWidget {
+  const CommonPaginationWidget({
     super.key,
-    required this.fetchPageData,
-    required this.itemBuilder,
+    required this.totlaPage,
+    required this.currentPage,
+    required this.totlaItem,
+    this.limit = 20,
+    required this.onPageChanged,
   });
+  final int totlaPage;
+  final int currentPage;
+  final int totlaItem;
+  final int limit;
+  final void Function(int page) onPageChanged;
 
-  @override
-  State<CommonPaginatedList<T>> createState() => _CommonPaginatedListState<T>();
-}
+  bool get isFirstPage => currentPage <= 1;
+  bool get isLastPage => currentPage >= totlaPage;
 
-class _CommonPaginatedListState<T> extends State<CommonPaginatedList<T>> {
-  int currentPage = 1;
-  late Future<PaginatedResponse<T>> futureData;
+  List<int> getVisiblePages() {
+    const windowSize = 3; // Number of pages to show around current
+    List<int> pages = [];
 
-  @override
-  void initState() {
-    super.initState();
-    futureData = widget.fetchPageData(currentPage);
-  }
+    pages.add(1);
+    if (currentPage > windowSize) {
+      pages.add(-1); // Ellipsis placeholder
+    }
 
-  void _goToPage(int page) {
-    setState(() {
-      currentPage = page;
-      futureData = widget.fetchPageData(currentPage);
-    });
+    for (int i = currentPage - 1; i <= currentPage + 1; i++) {
+      if (i > 1 && i < totlaPage) {
+        pages.add(i);
+      }
+    }
+
+    if (currentPage < totlaPage - windowSize) {
+      pages.add(-1);
+    }
+
+    if (totlaPage > 1) {
+      pages.add(totlaPage);
+    }
+    return pages.toSet().toList();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<PaginatedResponse<T>>(
-      future: futureData,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        } else if (snapshot.hasError) {
-          return Center(child: Text('Error: ${snapshot.error}'));
-        } else if (!snapshot.hasData || snapshot.data!.items.isEmpty) {
-          return const Center(child: Text('No data found'));
-        }
+    final pages = getVisiblePages();
 
-        final data = snapshot.data!;
-        return Column(
-          children: [
-            Expanded(
-              child: ListView.builder(
-                itemCount: data.items.length,
-                itemBuilder: (context, index) =>
-                    widget.itemBuilder(data.items[index]),
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.arrow_back),
-                  onPressed:
-                      currentPage > 1 ? () => _goToPage(currentPage - 1) : null,
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        vertical: 2,
+        horizontal: 20,
+      ),
+      color: AppColors.transparent,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          IconButton(
+            icon: const Icon(Icons.arrow_back_ios),
+            onPressed:
+                isFirstPage ? null : () => onPageChanged(currentPage - 1),
+          ),
+          ...pages.map((page) {
+            if (page == -1) {
+              return const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 4),
+                child: Text('...'),
+              );
+            }
+            final isSelected = page == currentPage;
+
+            return GestureDetector(
+              onTap: () => onPageChanged(page),
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: isSelected ? AppColors.primary : AppColors.white,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: AppColors.primary),
                 ),
-                for (int i = 1; i <= data.totalPages; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: ElevatedButton(
-                      onPressed: () => _goToPage(i),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                            i == currentPage ? Colors.blue : Colors.grey,
-                      ),
-                      child: Text('$i'),
-                    ),
+                child: Text(
+                  '$page',
+                  style: TextStyle(
+                    color: isSelected ? AppColors.white : AppColors.black,
+                    fontWeight: FontWeight.w500,
                   ),
-                IconButton(
-                  icon: const Icon(Icons.arrow_forward),
-                  onPressed: currentPage < data.totalPages
-                      ? () => _goToPage(currentPage + 1)
-                      : null,
                 ),
-              ],
-            ),
-          ],
-        );
-      },
+              ),
+            );
+          }),
+          IconButton(
+            icon: const Icon(Icons.arrow_forward_ios),
+            onPressed: isLastPage ? null : () => onPageChanged(currentPage + 1),
+          ),
+        ],
+      ),
     );
   }
 }

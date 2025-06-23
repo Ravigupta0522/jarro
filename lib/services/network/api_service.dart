@@ -8,11 +8,11 @@ import 'package:vfoods/core/models/request_model/category/create_category_reques
 import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart';
 import 'package:vfoods/core/models/response_model/auth/verify_otp_response.dart';
-import 'package:vfoods/core/models/request_model/menu/create_menu_request.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
 import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
+import 'package:vfoods/core/models/response_model/inventory/inventory_response.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
@@ -21,6 +21,7 @@ import 'package:vfoods/core/models/response_model/table/update_table_response.da
 import '../../core/models/request_model/auth/forget_pass_request.dart';
 import '../../core/models/request_model/auth/login_request.dart';
 import '../../core/models/request_model/table/create_table_request.dart';
+import '../../core/models/response_model/auth/auth_banner_response.dart';
 
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
@@ -33,7 +34,11 @@ abstract class ApiService {
   Future<LoginResponse> login(@Body() LoginRequest requestModel);
 
   @GET("/api/category")
-  Future<CategoriesResponse> getCategoryList();
+  Future<CategoriesResponse> getCategoryList({
+    @Query("query") String? query,
+    @Query("limit") int? limit,
+    @Query("page") int? page,
+  });
 
   @POST("/api/category/create")
   Future<CreateCategoryResponse> createCategory(
@@ -51,7 +56,10 @@ abstract class ApiService {
   );
 
   @GET("/api/table/")
-  Future<TableResponse> getTableList();
+  Future<TableResponse> getTableList({
+    @Query("limit") int? limit,
+    @Query("page") int? page,
+  });
 
   @POST("/api/table/create")
   Future<CreateTableResponse> createTable(@Body() CreateTableRequest request);
@@ -67,11 +75,25 @@ abstract class ApiService {
   );
 
   @GET("/api/menu/")
-  Future<MenuResponse> getMenuList();
+  Future<MenuResponse> getMenuList({
+    @Query("limit") int? limit,
+    @Query("page") int? page,
+  });
 
   @POST("/api/menu/create")
-  Future<CreateMenuResponse> createMenu(@Body() CreateMenuRequest request);
+  @MultiPart()
+  Future<CreateMenuResponse> createMenu(
+    @Part(name: "images") List<MultipartFile> files,
+    @Part(name: "categoryId") String categoryId,
+    @Part(name: "description") String description,
+    @Part(name: "name") String name,
+    @Part(name: "price") double price,
+  );
 
+  @DELETE("/api/menu/{id}")
+  Future<CommonResponse> deleteMenu(
+    @Path("id") String menuId,
+  );
   @POST("/api/auth/send-otp")
   Future<SendeOtpResponse> createSendOtp(@Body() SendeOtpRequest request);
 
@@ -82,4 +104,10 @@ abstract class ApiService {
   @POST("/api/auth/forgot-password")
   Future<ForgetPasswordResponse> forgotPassword(
       @Body() ForgetPasswordRequest request);
+
+  @GET("/api/auth/banners")
+  Future<AuthBanerResponse> getBanners();
+
+  @GET("/api/restaurant/inventory/")
+  Future<GetInventoryResponse> getInventory();
 }
