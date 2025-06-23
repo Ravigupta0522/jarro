@@ -6,6 +6,10 @@ import 'package:dio/dio.dart' as dio;
 
 class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
+  RxInt totlaItem = 0.obs,
+      totlaPage = 0.obs,
+      currentPage = 1.obs,
+      limit = 20.obs;
   RxBool loading = true.obs;
   RxString selectedFilePath = ''.obs;
   RxList<MenuItem> menuList = RxList.empty();
@@ -26,8 +30,15 @@ class AppMenuController extends GetxController {
   void getMenuList() async {
     try {
       loading(true);
-      var res = await apiService.getMenuList();
+      var res = await apiService.getMenuList(
+        page: currentPage(),
+        limit: limit(),
+      );
       menuList(res.menuItems);
+      totlaItem(res.totalItems);
+      currentPage(res.page);
+      limit(res.limit);
+      totlaPage(res.totalPages);
       loading(false);
     } catch (e) {
       loading(false);

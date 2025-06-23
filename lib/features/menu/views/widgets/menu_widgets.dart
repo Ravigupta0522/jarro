@@ -8,77 +8,61 @@ class MenuWidget extends GetView<AppMenuController> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
+    return Column(
       children: [
         if (Helpers.isDesktop) const TopHeaderWidget(),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              topActionWidget(),
-              verticalSpace10,
-              menuItemList(),
-              // Pagination
-              pagination(),
-            ],
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                topActionWidget(),
+                verticalSpace10,
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: buildMenuList(),
+                    ),
+                  ),
+                ),
+                buildPagination(),
+              ],
+            ),
           ),
         ),
       ],
     );
   }
 
-  Row pagination() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        // Items per page
-        DropdownButton(
-          value: "10 / page",
-          items: ["10 / page", "20 / page", "50 / page"]
-              .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-              .toList(),
-          onChanged: (value) {},
-        ),
-        // Pagination Buttons
-        Row(
-          children: [
-            TextButton(onPressed: () {}, child: const Text("Previous")),
-            ElevatedButton(
-              onPressed: () {
-                controller.getMenuList();
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue,
-                foregroundColor: Colors.white,
-              ),
-              child: const Text("1"),
-            ),
-            TextButton(onPressed: () {}, child: const Text("2")),
-            TextButton(onPressed: () {}, child: const Text("3")),
-            TextButton(onPressed: () {}, child: const Text("Next")),
-          ],
-        ),
-      ],
-    );
+  Widget buildMenuList() {
+    return Obx(() {
+      if (controller.loading()) {
+        return Center(child: Helpers.getLoadingWidget());
+      }
+      return Wrap(
+        alignment:
+            Helpers.isDesktop ? WrapAlignment.start : WrapAlignment.spaceEvenly,
+        runSpacing: 10,
+        children: controller.menuList.map((e) => MenuItemCard(e)).toList(),
+      );
+    });
   }
 
-  Obx menuItemList() {
-    return Obx(() => controller.loading()
-        ? Center(
-            child: Helpers.getLoadingWidget(),
-          )
-        : Wrap(
-            alignment: Helpers.isDesktop
-                ? WrapAlignment.start
-                : WrapAlignment.spaceEvenly,
-            runSpacing: 10,
-            children: controller.menuList
-                .map(
-                  (e) => MenuItemCard(e),
-                )
-                .toList(),
-          ));
+  Widget buildPagination() {
+    return Obx(() {
+      return CommonPaginationWidget(
+        totlaPage: controller.totlaPage(),
+        currentPage: controller.currentPage(),
+        totlaItem: controller.totlaItem(),
+        limit: controller.limit(),
+        onPageChanged: (page) {
+          controller.currentPage(page);
+          controller.getMenuList();
+        },
+      );
+    });
   }
 
   Row topActionWidget() {
