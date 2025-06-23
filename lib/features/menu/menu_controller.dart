@@ -89,7 +89,7 @@ class AppMenuController extends GetxController {
     priceCtrl.clear();
   }
 
-  void editMenuItem() async {
+  void editMenuItem(MenuItem menuItem) async {
     try {
       Helpers.hideKeyboard();
 
@@ -101,6 +101,19 @@ class AppMenuController extends GetxController {
         imageUrl: 'https://example.com/margherita.jpg',
       );
       Helpers.showLoading();
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void deleteMenu(MenuItem menu) async {
+    try {
+      Helpers.showLoading();
+      var res = await apiService.deleteMenu(menu.id!);
+      Helpers.dismissLoadingWidget();
+
+      Helpers.showSnackBar(res.message ?? AppStrings.success);
+      menuList.remove(menu);
     } catch (e) {
       ErrorHandler.handleError(e);
     }

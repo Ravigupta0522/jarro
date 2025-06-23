@@ -80,6 +80,10 @@ abstract class ApiService {
     @Part(name: "price") double price,
   );
 
+  @DELETE("/api/menu/{id}")
+  Future<CommonResponse> deleteMenu(
+    @Path("id") String menuId,
+  );
   @POST("/api/auth/send-otp")
   Future<SendeOtpResponse> createSendOtp(@Body() SendeOtpRequest request);
 
