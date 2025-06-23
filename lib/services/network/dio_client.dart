@@ -62,8 +62,8 @@ class DioClient {
             "❌ API Error (${executionTime.inMilliseconds} ms): ${e.requestOptions.uri}");
         debugPrint("🛑 Status Code: ${e.response?.statusCode}");
         final statusCode = e.response?.statusCode;
-        final errorMsg = e.response?.data?['msg'];
-        if (statusCode == 401 && errorMsg == "Token is not valid") {
+        if (statusCode == 401 &&
+            e.response?.data?['msg'] == "Token is not valid") {
           final newToken = await Get.find<AuthController>().refreshToken();
           if (newToken != null) {
             // Retry the failed request

@@ -8,7 +8,7 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.only(top: 20, left: 20, right: 20),
       margin: const EdgeInsets.only(bottom: 10),
       color: AppColors.white,
       child: Row(

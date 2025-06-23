@@ -85,13 +85,19 @@ class AddCategoryContent extends GetView<CategoriesController> {
             height: 30,
             child: PrimaryButton(
                 onPressed: () {
-                  Get.dialog(ImportFileWidget(
-                    onConfirm: (p0) {},
-                    allowedExtensions: const [
-                      "xlsx",
-                      "xls",
-                    ],
-                    title: AppStrings.importCategoryExcel,
+                  Get.dialog(Dialog(
+                    child: ImportFileWidget(
+                      height: 300,
+                      width: 300,
+                      onConfirm: (p0) {},
+                      allowedExtensions: const [
+                        "xlsx",
+                        "xls",
+                      ],
+                      isActionButtonrequired: true,
+                      isFileDetailVisible: false,
+                      title: AppStrings.importCategoryExcel,
+                    ),
                   ));
                 },
                 text: AppStrings.import)),

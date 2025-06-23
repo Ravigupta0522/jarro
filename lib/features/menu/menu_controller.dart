@@ -87,6 +87,7 @@ class AppMenuController extends GetxController {
     menuNameCtrl.clear();
     descriptionCtrl.clear();
     priceCtrl.clear();
+    selectedImages.clear();
   }
 
   void editMenuItem() async {

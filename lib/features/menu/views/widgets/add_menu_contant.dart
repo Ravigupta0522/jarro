@@ -121,6 +121,7 @@ class AddMenuContent extends GetView<AppMenuController> {
     return AppTextField(
       titleText: AppStrings.foodPrize,
       textEditingController: controller.priceCtrl,
+      keyboardType: TextInputType.number,
     );
   }
 

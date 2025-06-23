@@ -58,9 +58,18 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<CategoriesResponse> getCategoryList() async {
+  Future<CategoriesResponse> getCategoryList({
+    String? query,
+    int? limit,
+    int? page,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'query': query,
+      r'limit': limit,
+      r'page': page,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<CategoriesResponse>(Options(
@@ -196,9 +205,16 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<TableResponse> getTableList() async {
+  Future<TableResponse> getTableList({
+    int? limit,
+    int? page,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'limit': limit,
+      r'page': page,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<TableResponse>(Options(
@@ -333,9 +349,16 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<MenuResponse> getMenuList() async {
+  Future<MenuResponse> getMenuList({
+    int? limit,
+    int? page,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'limit': limit,
+      r'page': page,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<MenuResponse>(Options(

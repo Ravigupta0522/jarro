@@ -154,22 +154,29 @@ class ImportFileWidget extends StatelessWidget {
     );
   }
 
-  Row actionButtons() {
+  Widget actionButtons() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        OutlinedPrimaryButton(
-          onPressed: Get.back,
-          text: AppStrings.cancel,
+        Expanded(
+          child: OutlinedPrimaryButton(
+            onPressed: Get.back,
+            text: AppStrings.cancel,
+          ),
         ),
-        Obx(() => PrimaryButton(
-            onPressed: selectedFile.value != null
-                ? () {
-                    Get.back();
-                    onConfirm(selectedFile.value);
-                  }
-                : null,
-            text: onConfirmText ?? AppStrings.import)),
+        horizontalSpace10,
+        Obx(
+          () => Expanded(
+            child: PrimaryButton(
+                onPressed: selectedFile.value != null
+                    ? () {
+                        Get.back();
+                        onConfirm(selectedFile.value);
+                      }
+                    : null,
+                text: onConfirmText ?? AppStrings.import),
+          ),
+        ),
       ],
     );
   }

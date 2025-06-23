@@ -7,36 +7,67 @@ class CategoriesContent extends GetView<CategoriesController> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
+    return Column(
       children: [
         if (Helpers.isDesktop) const TopHeaderWidget(),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              topActionWidget(),
-              verticalSpace20,
-              SizedBox(
-                width: double.infinity,
-                child: Obx(() => controller.loading()
-                    ? Center(child: Helpers.getLoadingWidget())
-                    : Obx(() {
-                        return Wrap(
-                            alignment: Helpers.isDesktop
-                                ? WrapAlignment.start
-                                : WrapAlignment.spaceEvenly,
-                            runSpacing: 10,
-                            children: controller.categories
-                                .map((e) => CategoryCard(
-                                      category: e,
-                                    ))
-                                .toList());
-                      })),
-              )
-            ],
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                topActionWidget(),
+                verticalSpace20,
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Obx(() => controller.loading()
+                          ? Center(child: Helpers.getLoadingWidget())
+                          : Obx(() {
+                              return Wrap(
+                                  alignment: Helpers.isDesktop
+                                      ? WrapAlignment.start
+                                      : WrapAlignment.spaceEvenly,
+                                  runSpacing: 10,
+                                  children: controller.categories
+                                      .map((e) => CategoryCard(
+                                            category: e,
+                                          ))
+                                      .toList());
+                            })),
+                    ),
+                  ),
+                ),
+                Obx(() => CommonPaginationWidget(
+                      totlaPage: controller.totlaPage(),
+                      currentPage: controller.currentPage(),
+                      totlaItem: controller.totlaItem(),
+                      limit: controller.limit(),
+                      onPageChanged: (page) {
+                        controller.currentPage(page);
+                        controller.getCategoryList();
+                      },
+                    )),
+              ],
+            ),
           ),
-        ),
+        )
+        /*  Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          child: Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                topActionWidget(),
+                verticalSpace20,
+                Spacer(),
+            
+              
+              ],
+            ),
+          ),
+        ),*/
       ],
     );
   }

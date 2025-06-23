@@ -34,7 +34,11 @@ abstract class ApiService {
   Future<LoginResponse> login(@Body() LoginRequest requestModel);
 
   @GET("/api/category")
-  Future<CategoriesResponse> getCategoryList();
+  Future<CategoriesResponse> getCategoryList({
+    @Query("query") String? query,
+    @Query("limit") int? limit,
+    @Query("page") int? page,
+  });
 
   @POST("/api/category/create")
   Future<CreateCategoryResponse> createCategory(
@@ -52,7 +56,10 @@ abstract class ApiService {
   );
 
   @GET("/api/table/")
-  Future<TableResponse> getTableList();
+  Future<TableResponse> getTableList({
+    @Query("limit") int? limit,
+    @Query("page") int? page,
+  });
 
   @POST("/api/table/create")
   Future<CreateTableResponse> createTable(@Body() CreateTableRequest request);
@@ -68,7 +75,10 @@ abstract class ApiService {
   );
 
   @GET("/api/menu/")
-  Future<MenuResponse> getMenuList();
+  Future<MenuResponse> getMenuList({
+    @Query("limit") int? limit,
+    @Query("page") int? page,
+  });
 
   @POST("/api/menu/create")
   @MultiPart()
