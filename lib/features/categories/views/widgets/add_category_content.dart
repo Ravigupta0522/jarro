@@ -1,4 +1,4 @@
-import 'package:vfoods/core/common/widgets/import_excel_dialog.dart';
+import 'package:vfoods/core/common/widgets/import_file_widget.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
 class AddCategoryContent extends GetView<CategoriesController> {
@@ -85,9 +85,19 @@ class AddCategoryContent extends GetView<CategoriesController> {
             height: 30,
             child: PrimaryButton(
                 onPressed: () {
-                  Get.dialog(ImportExcelDialog(
-                    onFileSelected: (p0) {},
-                    title: AppStrings.importCategoryExcel,
+                  Get.dialog(Dialog(
+                    child: ImportFileWidget(
+                      height: 300,
+                      width: 300,
+                      onConfirm: (p0) {},
+                      allowedExtensions: const [
+                        "xlsx",
+                        "xls",
+                      ],
+                      isActionButtonrequired: true,
+                      isFileDetailVisible: false,
+                      title: AppStrings.importCategoryExcel,
+                    ),
                   ));
                 },
                 text: AppStrings.import)),

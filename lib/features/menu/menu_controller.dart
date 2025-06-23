@@ -1,19 +1,21 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/models/request_model/menu/create_menu_request.dart';
+
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+import 'package:dio/dio.dart' as dio;
 
 class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
-  RxList<MenuItem> menuList = RxList.empty();
-  Rx<MenuItem?> selectedMenu = Rx<MenuItem?>(null);
   RxBool loading = true.obs;
+  RxString selectedFilePath = ''.obs;
+  RxList<MenuItem> menuList = RxList.empty();
+  RxList<Category> categories = RxList.empty();
+  RxList<PlatformFile> selectedImages = <PlatformFile>[].obs;
+  Rx<MenuItem?> selectedMenu = Rx<MenuItem?>(null);
+  Rx<Category?> selectedCategory = Rx<Category?>(null);
   TextEditingController menuNameCtrl = TextEditingController();
   TextEditingController priceCtrl = TextEditingController();
   TextEditingController descriptionCtrl = TextEditingController();
-  //TextEditingController imageUrlCtrl = TextEditingController();
-  RxList<Category> categories = RxList.empty();
-  Rx<Category?> selectedCategory = Rx<Category?>(null);
 
   @override
   void onReady() {
@@ -36,16 +38,29 @@ class AppMenuController extends GetxController {
   void createMenu() async {
     Helpers.hideKeyboard();
     try {
-      var request = CreateMenuRequest(
-        categoryId: selectedCategory.value!.id!,
-        name: menuNameCtrl.text.trim(),
-        description: descriptionCtrl.text.trim(),
-        price: double.tryParse(priceCtrl.text) ?? 0.0,
-        imageUrl: "https://example.com/margherita.jpg",
-      );
+      // var request = CreateMenuRequest(
+      //   categoryId: selectedCategory.value!.id!,
+      //   name: menuNameCtrl.text.trim(),
+      //   description: descriptionCtrl.text.trim(),
+      //   price: double.tryParse(priceCtrl.text) ?? 0.0,
+      //   imageUrl: "https://example.com/margherita.jpg",
+      // );
       Helpers.showLoading();
-
-      var res = await apiService.createMenu(request);
+      List<dio.MultipartFile> files = await Future.wait(
+        selectedImages.map((img) async {
+          return await dio.MultipartFile.fromFile(
+            img.path!,
+            filename: img.name,
+          );
+        }).toList(),
+      );
+      var res = await apiService.createMenu(
+        files,
+        selectedCategory.value!.id!,
+        descriptionCtrl.text.trim(),
+        menuNameCtrl.text.trim(),
+        double.tryParse(priceCtrl.text) ?? 0.0,
+      );
       Helpers.dismissLoadingWidget();
       if (res.menuItem != null) {
         menuList.add(res.menuItem!);
@@ -72,20 +87,40 @@ class AppMenuController extends GetxController {
     menuNameCtrl.clear();
     descriptionCtrl.clear();
     priceCtrl.clear();
+    selectedImages.clear();
   }
 
   void editMenuItem() async {
     try {
       Helpers.hideKeyboard();
 
-      var request = CreateMenuRequest(
-        name: menuNameCtrl.text.trim(),
-        description: descriptionCtrl.text.trim(),
-        price: double.tryParse(priceCtrl.text) ?? 0.0,
-        categoryId: '65f2a0d6eabc654321098722',
-        imageUrl: 'https://example.com/margherita.jpg',
-      );
       Helpers.showLoading();
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void deleteMenu(MenuItem menu) async {
+    try {
+      Helpers.showLoading();
+      var res = await apiService.deleteMenu(menu.id!);
+      Helpers.dismissLoadingWidget();
+
+      Helpers.showSnackBar(res.message ?? AppStrings.success);
+      menuList.remove(menu);
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void pickFile() async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.image,
+      );
+      if (result != null && result.files.single.path != null) {
+        selectedFilePath(result.files.single.path!);
+      }
     } catch (e) {
       ErrorHandler.handleError(e);
     }

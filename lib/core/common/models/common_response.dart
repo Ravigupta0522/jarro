@@ -11,16 +11,20 @@ String commonResponseToJson(CommonResponse data) => json.encode(data.toJson());
 
 class CommonResponse {
   String? message;
+  bool? status;
 
   CommonResponse({
     this.message,
+    this.status,
   });
 
   factory CommonResponse.fromJson(Map<String, dynamic> json) => CommonResponse(
         message: json["message"],
+        status: json["status"],
       );
 
   Map<String, dynamic> toJson() => {
         "message": message,
+        "status": status,
       };
 }

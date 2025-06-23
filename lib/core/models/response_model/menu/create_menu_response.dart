@@ -35,7 +35,7 @@ class MenuItem {
   String? name;
   String? description;
   double? price;
-  List<dynamic>? imageUrls;
+  List<String>? imageUrls;
   String? id;
   DateTime? createdAt;
   DateTime? updatedAt;
@@ -61,8 +61,8 @@ class MenuItem {
         description: json["description"],
         price: json["price"]?.toDouble(),
         imageUrls: json["imageUrls"] == null
-            ? []
-            : List<dynamic>.from(json["imageUrls"]!.map((x) => x)),
+            ? [] as List<String>
+            : List<String>.from(json["imageUrls"]!.map((x) => x)),
         id: json["_id"],
         createdAt: json["createdAt"] == null
             ? null

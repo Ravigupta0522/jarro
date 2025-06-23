@@ -19,8 +19,8 @@ class CategoryCard extends GetWidget<CategoriesController> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.primary)),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppColors.enableBorderColor)),
       child: Row(
         children: [
           Expanded(

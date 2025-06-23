@@ -10,6 +10,8 @@ import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/auth/view/login.dart';
 import 'package:vfoods/features/auth/view/set_new_password.dart';
 
+import '../../core/models/response_model/auth/auth_banner_response.dart';
+
 class AuthController extends GetxController {
   final apiService = DioClient().apiService;
   TextEditingController userNameCtrl =
@@ -20,18 +22,31 @@ class AuthController extends GetxController {
   TextEditingController newPasswordctrl = TextEditingController();
   TextEditingController confirmPasswordctrl = TextEditingController();
   TextEditingController otpCtrl = TextEditingController();
-
   RxBool isPasswordVisible = false.obs;
   Rx<User?> user = Rx<User?>(null);
   Rx<SendeOtpResponse?> otpResponse = Rx<SendeOtpResponse?>(null);
+  Rx<Banners?> banners = Rx<Banners?>(null);
   String forgotPasswordtoken = '';
-
+  RxBool loading = true.obs;
   @override
   void onReady() {
     super.onReady();
+    getBanners();
     Future.delayed(const Duration(microseconds: 1), () {
       checkLoginStatus();
     });
+  }
+
+  void getBanners() async {
+    try {
+      loading(true);
+      var res = await apiService.getBanners();
+      banners(res.banners);
+      loading(false);
+    } catch (e) {
+      loading(false);
+      ErrorHandler.handleError(e);
+    }
   }
 
   void checkLoginStatus({bool isFirstTime = false}) {

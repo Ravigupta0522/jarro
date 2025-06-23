@@ -1,6 +1,6 @@
 import '../../../../core/helpers/exports.dart';
 
-class LeftForgotPasswordBanner extends StatelessWidget {
+class LeftForgotPasswordBanner extends GetView<AuthController> {
   const LeftForgotPasswordBanner({super.key});
 
   @override
@@ -13,8 +13,13 @@ class LeftForgotPasswordBanner extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
-              height: Helpers.height - 40,
-              child: Image.asset(Assets.icons.forgotPasswordBanner.path),
+              height: Helpers.height - 45,
+              child: Obx(() {
+                final imageUrl = controller.banners.value?.forgotPassword;
+                return imageUrl != null
+                    ? Image.network(imageUrl, fit: BoxFit.contain)
+                    : const CircularProgressIndicator();
+              }),
             ),
           ],
         ),

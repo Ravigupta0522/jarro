@@ -7,6 +7,10 @@ class CategoriesController extends GetxController {
   RxList<Category> categories = RxList.empty();
   Rx<Category?> selectedCategory = Rx<Category?>(null);
   RxBool loading = true.obs;
+  RxInt totlaItem = 0.obs,
+      totlaPage = 0.obs,
+      currentPage = 1.obs,
+      limit = 20.obs;
   TextEditingController categoryNameController = TextEditingController();
   @override
   void onReady() {
@@ -14,15 +18,25 @@ class CategoriesController extends GetxController {
     getCategoryList();
   }
 
-  void getCategoryList() async {
+  Future<List<Category>> getCategoryList() async {
     try {
       loading(true);
-      var res = await apiService.getCategoryList();
+      var res = await apiService.getCategoryList(
+        // query: '',
+        page: currentPage(),
+        limit: limit(),
+      );
       categories(res.categories);
+      totlaItem(res.totalCategories);
+      currentPage(res.page);
+      limit(res.limit);
+      totlaPage(res.totalPages);
       loading(false);
+      return categories;
     } catch (e) {
       loading(false);
       ErrorHandler.handleError(e);
+      return [];
     }
   }
 

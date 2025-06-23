@@ -69,7 +69,7 @@ class AppStrings {
   static const addCategories = 'Add Categories';
   static const categoryName = 'Category Name';
   static const import = 'Import';
-  static const dragAndDropText = "Drag & Drop Excel File Here";
+  static const dragAndDropText = "Drag & Drop File Here or Click to select";
   static const importCategoryExcel = "Import Categories Excel File";
   static const importExcelTitle = "Import Excel File";
   static const downloadExcelSample = "Download Sample File";
@@ -137,7 +137,7 @@ class AppStrings {
       "Connection error. Please check your internet and try again.";
 
   // image
-  static const url =
+  static const foodImageUrl =
       'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?cs=srgb&dl=pexels-chanwalrus-958545.jpg&fm=jpg';
 
   static const String loremIpsum =

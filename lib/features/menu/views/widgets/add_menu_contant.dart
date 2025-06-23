@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'package:vfoods/core/common/widgets/import_file_widget.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
 
@@ -25,18 +27,70 @@ class AddMenuContent extends GetView<AppMenuController> {
             verticalSpace10,
             foodBio(),
             verticalSpace10,
-            verticalSpace20,
+            filePickerWidget(),
+            verticalSpace10,
             saveMenu(),
-            PrimaryButton(
-                onPressed: () {
-                  onSave();
-                  //controller.createMenu();
-                },
-                text: AppStrings.save)
           ],
         ),
       )
     ]);
+  }
+
+  Widget filePickerWidget() {
+    return SizedBox(
+      height: 170,
+      width: Get.height * 5,
+      child: Obx(() => Wrap(
+            spacing: 10,
+            alignment: WrapAlignment.center,
+            children: [
+              ImportFileWidget(
+                  onConfirm: (file) {},
+                  onFileSelect: (p0) => controller.selectedImages.add(p0),
+                  title: null,
+                  height: 150,
+                  width: 200,
+                  allowedExtensions: const ["jpg", "jpeg", "png"],
+                  isActionButtonrequired: false,
+                  isFileDetailVisible: false),
+              ...controller.selectedImages.map((img) {
+                return Padding(
+                  padding: const EdgeInsets.only(right: 10, top: 10),
+                  child: UnconstrainedBox(
+                    child: Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Image.file(
+                            File(img.path!),
+                            width: 150,
+                            height: 150,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        Positioned(
+                            right: 0,
+                            child: InkWell(
+                              onTap: () {
+                                controller.selectedImages.remove(img);
+                              },
+                              child: CircleAvatar(
+                                  backgroundColor:
+                                      AppColors.black.withOpacity(.5),
+                                  radius: 15,
+                                  child: const Icon(
+                                    Icons.close,
+                                    color: AppColors.white,
+                                  )),
+                            )),
+                      ],
+                    ),
+                  ),
+                );
+              }),
+            ],
+          )),
+    );
   }
 
   Row topActionButton() {
@@ -67,6 +121,7 @@ class AddMenuContent extends GetView<AppMenuController> {
     return AppTextField(
       titleText: AppStrings.foodPrize,
       textEditingController: controller.priceCtrl,
+      keyboardType: TextInputType.number,
     );
   }
 
