@@ -35,31 +35,27 @@ class AuthController extends GetxController {
   void onReady() {
     super.onReady();
     getBanners();
-    Future.delayed(const Duration(seconds: 1), init);
+    Future.delayed(const Duration(seconds: 1), checkForQueryParameters);
   }
 
-  init() {
-    checkAppMode();
-    checkForQueryParameters();
-  }
+  // checkAppMode() {
+  //   isUserMode = const String.fromEnvironment('IS_ADMIN') == 'false';
+  //   if (isUserMode) {
+  //     Get.to(() => const MenuListScreen());
+  //   } else {
+  //     checkLoginStatus();
+  //   }
+  // }
 
-  checkAppMode() {
-    isUserMode = const String.fromEnvironment('IS_ADMIN') == 'false';
-    if (isUserMode) {
-      Get.to(() => const MenuListScreen());
+  void checkForQueryParameters() {
+    if (Get.find<DashboardController>().prmData != null) {
+      Get.offAll(() => const MenuListScreen());
+      Helpers.showSnackBar(
+          "found data : ${Get.find<DashboardController>().prmData}",
+          duration: 5);
     } else {
       checkLoginStatus();
     }
-  }
-
-  bool checkForQueryParameters() {
-    // Helpers.showSnackBar(
-    //     "found data : ${Get.find<DashboardController>().prmData}");
-    if (Get.find<DashboardController>().prmData != null) {
-      Get.to(() => const MenuListScreen());
-      return true;
-    }
-    return false;
   }
 
   void getBanners() async {

@@ -1,13 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:vfoods/core/helpers/exports.dart';
 
-class MenuListScreen extends StatelessWidget {
+class MenuListScreen extends GetView<DashboardController> {
   const MenuListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("user app"),
+        title: const Text("User app"),
+      ),
+      body: Center(
+        child: Text("user app found qr data ${controller.prmData}"),
       ),
     );
   }

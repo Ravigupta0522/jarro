@@ -11,8 +11,9 @@ class Helpers {
   static double get height => Get.height;
   static double get width => Get.width;
 
-  static showSnackBar(String message) {
+  static showSnackBar(String message, {int duration = 3}) {
     Get.rawSnackbar(
+      duration: Duration(seconds: duration),
       message: message.isNotEmpty ? message : AppStrings.someThingWentWrong,
       snackPosition: isDesktop ? SnackPosition.TOP : SnackPosition.BOTTOM,
       maxWidth: isDesktop ? width * .5 : width,

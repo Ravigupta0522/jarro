@@ -4,14 +4,11 @@ class DashboardController extends GetxController {
   Rx<HomeScreenType> selectedScreen =
       Rx<HomeScreenType>(HomeScreenType.dashboard);
   final AuthController authController = Get.find<AuthController>();
-  var prmData;
-  bool isUserMode = false;
+  String? prmData;
 
   @override
   void onInit() {
-    prmData = Uri.base.queryParameters['id'];
-    isUserMode = const String.fromEnvironment('IS_ADMIN') == 'false';
-    print("env: ${const String.fromEnvironment('IS_ADMIN')}");
+    prmData = Uri.base.queryParameters['data'];
     initializeController();
 
     super.onInit();
