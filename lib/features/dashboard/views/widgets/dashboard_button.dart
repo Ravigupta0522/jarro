@@ -15,32 +15,35 @@ class DashboardButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 100,
-      width: 200,
-      padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(
-            Radius.circular(10),
-          ),
-          border: Border.all(color: AppColors.primary, width: 3.0)),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          SvgPicture.asset(
-            iconPath,
-            width: 40,
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(itemCount, style: f15RegularBlack),
-              Text(itemName, style: f16BoldBoldGrey)
-            ],
-          )
-        ],
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        height: 100,
+        width: 200,
+        padding: const EdgeInsets.all(15),
+        decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(
+              Radius.circular(10),
+            ),
+            border: Border.all(color: AppColors.primary, width: 3.0)),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              iconPath,
+              width: 40,
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(itemCount, style: f15RegularBlack),
+                Text(itemName, style: f16BoldBoldGrey)
+              ],
+            )
+          ],
+        ),
       ),
     );
   }

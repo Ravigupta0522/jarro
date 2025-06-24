@@ -18,7 +18,11 @@ class LeftLoginBanner extends GetView<AuthController> {
                 final imageUrl = controller.banners.value?.login;
                 return imageUrl != null
                     ? Image.network(imageUrl, fit: BoxFit.contain)
-                    : const CircularProgressIndicator();
+                    : UnconstrainedBox(
+                        child: Center(
+                          child: Helpers.getLoadingWidget(),
+                        ),
+                      );
               }),
             ),
           ],
