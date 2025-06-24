@@ -78,7 +78,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                 iconRow(
                   isSelected:
                       controller.selectedScreen() == HomeScreenType.menu,
-                  Assets.svg.home.path,
+                  Assets.svg.foodProducts.path,
                   AppStrings.menu,
                   () {
                     controller.selectedScreen(HomeScreenType.menu);

@@ -49,19 +49,19 @@ class InventoryWidget extends GetView<InventoryController> {
           iconPath: Assets.svg.categories.path,
           itemCount: "$totalCategories",
           itemName: AppStrings.categories,
-          onTap: () {},
+          onTap: controller.onCategoryTapped,
         ),
         DashboardButton(
           iconPath: Assets.svg.foodProducts.path,
           itemCount: "$totalItems",
-          itemName: AppStrings.inventory,
-          onTap: () {},
+          itemName: AppStrings.menu,
+          onTap: controller.onMenuTapped,
         ),
         DashboardButton(
           iconPath: Assets.svg.tables.path,
           itemCount: "$totalTables",
           itemName: AppStrings.tables,
-          onTap: () {},
+          onTap: controller.onTableTapped,
         ),
       ],
     );
