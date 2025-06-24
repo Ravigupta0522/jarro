@@ -9,6 +9,7 @@ import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/auth/view/login.dart';
 import 'package:vfoods/features/auth/view/set_new_password.dart';
+import 'package:vfoods/features/user_features/menu_list/menu_list_screen.dart';
 
 import '../../core/models/response_model/auth/auth_banner_response.dart';
 
@@ -28,13 +29,37 @@ class AuthController extends GetxController {
   Rx<Banners?> banners = Rx<Banners?>(null);
   String forgotPasswordtoken = '';
   RxBool loading = true.obs;
+  bool isUserMode = false;
+
   @override
   void onReady() {
     super.onReady();
     getBanners();
-    Future.delayed(const Duration(microseconds: 1), () {
+    Future.delayed(const Duration(seconds: 1), init);
+  }
+
+  init() {
+    checkAppMode();
+    checkForQueryParameters();
+  }
+
+  checkAppMode() {
+    isUserMode = const String.fromEnvironment('IS_ADMIN') == 'false';
+    if (isUserMode) {
+      Get.to(() => const MenuListScreen());
+    } else {
       checkLoginStatus();
-    });
+    }
+  }
+
+  bool checkForQueryParameters() {
+    // Helpers.showSnackBar(
+    //     "found data : ${Get.find<DashboardController>().prmData}");
+    if (Get.find<DashboardController>().prmData != null) {
+      Get.to(() => const MenuListScreen());
+      return true;
+    }
+    return false;
   }
 
   void getBanners() async {
