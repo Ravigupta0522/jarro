@@ -8,8 +8,12 @@ class UserOrderController extends GetxController {
   final apiService = DioClient().apiService;
 
   RxList<Table> tableList = RxList.empty();
-  Rx<Table?> selectedOrder =
-      Rx<Table?>(null); // Renamed for clarity to avoid conflict with RxList
+
+  Rx<Table?> selectedOrder = Rx<Table?>(null);
+
+  RxString message = ''.obs;
+
+  Rx<Restaurant?> restaurant = Rx<Restaurant?>(null);
 
   RxBool loading = true.obs;
 
@@ -26,6 +30,11 @@ class UserOrderController extends GetxController {
       var res = await apiService.getOrderResponse(); // Call the API service
 
       selectedOrder(res.table);
+
+      message(res.message ?? ''); // Use empty string if message is null
+
+      restaurant(res.table?.restaurant);
+
       if (res.table != null && !tableList.contains(res.table)) {
         tableList.add(res.table!);
       }
@@ -36,9 +45,10 @@ class UserOrderController extends GetxController {
     }
   }
 
-  /// Clears the current selected order and the list.
   void clearOrderData() {
     selectedOrder.value = null;
     tableList.clear();
+    message.value = '';
+    restaurant.value = null;
   }
 }
