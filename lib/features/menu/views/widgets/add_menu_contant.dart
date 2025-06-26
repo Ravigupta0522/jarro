@@ -101,7 +101,24 @@ class AddMenuContent extends GetView<AppMenuController> {
         SizedBox(
             width: 100,
             height: 30,
-            child: PrimaryButton(onPressed: () {}, text: AppStrings.import))
+            child: PrimaryButton(
+                onPressed: () {
+                  Get.dialog(Dialog(
+                    child: ImportFileWidget(
+                      height: 300,
+                      width: 300,
+                      onConfirm: (p0) {},
+                      allowedExtensions: const [
+                        "xlsx",
+                        "xls",
+                      ],
+                      isActionButtonrequired: true,
+                      isFileDetailVisible: false,
+                      title: AppStrings.importMenuExcel,
+                    ),
+                  ));
+                },
+                text: AppStrings.import))
       ],
     );
   }
