@@ -171,63 +171,6 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<CreateMenuResponse> createMenu(
-    List<MultipartFile> files,
-    String categoryId,
-    String description,
-    String name,
-    double price,
-  ) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = FormData();
-    _data.files.addAll(files.map((i) => MapEntry('images', i)));
-    _data.fields.add(MapEntry(
-      'categoryId',
-      categoryId,
-    ));
-    _data.fields.add(MapEntry(
-      'description',
-      description,
-    ));
-    _data.fields.add(MapEntry(
-      'name',
-      name,
-    ));
-    _data.fields.add(MapEntry(
-      'price',
-      price.toString(),
-    ));
-    final _options = _setStreamType<CreateMenuResponse>(Options(
-      method: 'POST',
-      headers: _headers,
-      extra: _extra,
-      contentType: 'multipart/form-data',
-    )
-        .compose(
-          _dio.options,
-          '/api/menu/create',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late CreateMenuResponse _value;
-    try {
-      _value = CreateMenuResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
   Future<UpdateCategoryResponse> updateCategory(
     String categoryId,
     CreateCategoryRequest request,

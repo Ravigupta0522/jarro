@@ -6,12 +6,13 @@ class DashboardController extends GetxController {
       Rx<HomeScreenType>(HomeScreenType.dashboard);
   final AuthController authController = Get.find<AuthController>();
   String? prmData = '322023439939408761575399';
+  // String? prmData = '322023439939408761575399';
 
   @override
   void onInit() {
-    // if (!kDebugMode) {
-    //   prmData = Uri.base.queryParameters['data'];
-    // }
+    if (!kDebugMode) {
+      prmData = Uri.base.queryParameters['data'];
+    }
     initializeController();
 
     super.onInit();
