@@ -4,25 +4,23 @@
 
 import 'dart:convert';
 
-UserOrderResponse userOrderResponseFromJson(String str) =>
-    UserOrderResponse.fromJson(json.decode(str));
+QrInfoResponse qrInfoResponseFromJson(String str) =>
+    QrInfoResponse.fromJson(json.decode(str));
 
-String userOrderResponseToJson(UserOrderResponse data) =>
-    json.encode(data.toJson());
+String qrInfoResponseToJson(QrInfoResponse data) => json.encode(data.toJson());
 
-class UserOrderResponse {
+class QrInfoResponse {
   String? message;
-  Table? table;
+  TableInfo? table;
 
-  UserOrderResponse({
+  QrInfoResponse({
     this.message,
     this.table,
   });
 
-  factory UserOrderResponse.fromJson(Map<String, dynamic> json) =>
-      UserOrderResponse(
+  factory QrInfoResponse.fromJson(Map<String, dynamic> json) => QrInfoResponse(
         message: json["message"],
-        table: json["table"] == null ? null : Table.fromJson(json["table"]),
+        table: json["table"] == null ? null : TableInfo.fromJson(json["table"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -31,7 +29,7 @@ class UserOrderResponse {
       };
 }
 
-class Table {
+class TableInfo {
   String? id;
   String? tableNumber;
   String? qrCode;
@@ -41,9 +39,9 @@ class Table {
   DateTime? createdAt;
   DateTime? updatedAt;
   int? v;
-  Restaurant? restaurant;
+  RestaurantInfo? restaurant;
 
-  Table({
+  TableInfo({
     this.id,
     this.tableNumber,
     this.qrCode,
@@ -56,7 +54,7 @@ class Table {
     this.restaurant,
   });
 
-  factory Table.fromJson(Map<String, dynamic> json) => Table(
+  factory TableInfo.fromJson(Map<String, dynamic> json) => TableInfo(
         id: json["_id"],
         tableNumber: json["tableNumber"],
         qrCode: json["qrCode"],
@@ -72,7 +70,7 @@ class Table {
         v: json["__v"],
         restaurant: json["restaurant"] == null
             ? null
-            : Restaurant.fromJson(json["restaurant"]),
+            : RestaurantInfo.fromJson(json["restaurant"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -89,7 +87,7 @@ class Table {
       };
 }
 
-class Restaurant {
+class RestaurantInfo {
   String? id;
   String? name;
   String? address;
@@ -102,7 +100,7 @@ class Restaurant {
   DateTime? updatedAt;
   int? v;
 
-  Restaurant({
+  RestaurantInfo({
     this.id,
     this.name,
     this.address,
@@ -116,7 +114,7 @@ class Restaurant {
     this.v,
   });
 
-  factory Restaurant.fromJson(Map<String, dynamic> json) => Restaurant(
+  factory RestaurantInfo.fromJson(Map<String, dynamic> json) => RestaurantInfo(
         id: json["_id"],
         name: json["name"],
         address: json["address"],

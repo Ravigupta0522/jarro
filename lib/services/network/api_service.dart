@@ -112,6 +112,8 @@ abstract class ApiService {
   @GET("/api/restaurant/inventory/")
   Future<GetInventoryResponse> getInventory();
 
-  @GET("/api/user/qr-info/322023439939408761575399")
-  Future<UserOrderResponse> getOrderResponse();
+  @GET("/api/user/qr-info/{id}")
+  Future<QrInfoResponse> getTableInfo(
+    @Path("id") String id,
+  );
 }
