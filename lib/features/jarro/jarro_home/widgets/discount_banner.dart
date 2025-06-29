@@ -10,20 +10,21 @@ class DiscountBanner extends StatelessWidget {
       width: double.infinity,
       margin: const EdgeInsets.symmetric(vertical: 16),
       decoration: BoxDecoration(
+        color: AppColors.primary,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Stack(
         children: [
           // Background Image
-          ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Image.asset(
-              Assets.icons.background.path,
-              width: double.infinity,
-              height: double.infinity,
-              fit: BoxFit.cover,
-            ),
-          ),
+          // ClipRRect(
+          //   borderRadius: BorderRadius.circular(24),
+          //   child: Image.asset(
+          //     Assets.icons.background.path,
+          //     width: double.infinity,
+          //     height: double.infinity,
+          //     fit: BoxFit.cover,
+          //   ),
+          // ),
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),

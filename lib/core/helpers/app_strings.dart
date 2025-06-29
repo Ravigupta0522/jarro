@@ -111,6 +111,12 @@ class AppStrings {
   static const enterCategories = 'Please select a category';
   static const chooseCategories = 'Choose a category';
   static const selectCategories = 'Select Category';
+
+  //Jarro home screen
+  static const all = 'All';
+  static const hamburger = 'Hamburger';
+  static const pizza = 'Pizza';
+
   //order Screen
   static const orderheader = 'Order';
 

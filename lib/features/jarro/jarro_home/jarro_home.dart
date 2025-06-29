@@ -2,7 +2,6 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/promo_card_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
 import 'package:vfoods/features/jarro/user_order_controller.dart';
-
 import 'widgets/discount_banner.dart';
 
 class JarroHomeScreen extends GetView<UserOrderController> {
@@ -30,7 +29,90 @@ class JarroHomeScreen extends GetView<UserOrderController> {
             promoFoodItem(),
             verticalSpace20,
             sectionTitle("Recommended For You", true),
-            filterChips(),
+            verticalSpace10,
+            Builder(builder: (context) {
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                        width: 60,
+                        height: 40,
+                        child: PrimaryButton(
+                          onPressed: () {},
+                          text: AppStrings.all,
+                        )),
+                    horizontalSpace10,
+                    SizedBox(
+                        width: 100,
+                        height: 40,
+                        child: PrimaryButton(
+                            onPressed: () {}, text: AppStrings.hamburger)),
+                    horizontalSpace10,
+                    SizedBox(
+                        width: 70,
+                        height: 40,
+                        child: PrimaryButton(
+                            onPressed: () {}, text: AppStrings.pizza)),
+                    horizontalSpace10,
+                    SizedBox(
+                        width: 100,
+                        height: 40,
+                        child: PrimaryButton(
+                            onPressed: () {}, text: AppStrings.hamburger)),
+                    horizontalSpace10,
+                    SizedBox(
+                        width: 70,
+                        height: 40,
+                        child: PrimaryButton(
+                            onPressed: () {}, text: AppStrings.pizza)),
+                    horizontalSpace10,
+                    SizedBox(
+                        width: 100,
+                        height: 40,
+                        child: PrimaryButton(
+                            onPressed: () {}, text: AppStrings.hamburger)),
+                    horizontalSpace10,
+                    SizedBox(
+                        width: 70,
+                        height: 40,
+                        child: PrimaryButton(
+                            onPressed: () {}, text: AppStrings.pizza)),
+                    horizontalSpace10,
+                    SizedBox(
+                        width: 100,
+                        height: 40,
+                        child: PrimaryButton(
+                            onPressed: () {}, text: AppStrings.hamburger)),
+                    horizontalSpace10,
+                    SizedBox(
+                        width: 70,
+                        height: 40,
+                        child: PrimaryButton(
+                            onPressed: () {}, text: AppStrings.pizza)),
+                    horizontalSpace10,
+                    SizedBox(
+                        width: 100,
+                        height: 40,
+                        child: PrimaryButton(
+                            onPressed: () {}, text: AppStrings.hamburger)),
+                    horizontalSpace10,
+                    SizedBox(
+                        width: 70,
+                        height: 40,
+                        child: PrimaryButton(
+                            onPressed: () {}, text: AppStrings.pizza)),
+                    horizontalSpace10,
+                    SizedBox(
+                        width: 100,
+                        height: 40,
+                        child: PrimaryButton(
+                            onPressed: () {}, text: AppStrings.hamburger)),
+                  ],
+                ),
+              );
+            }),
             verticalSpace10,
             RecommendedFoodCard(
               image: Assets.icons.pizza.path,
@@ -167,7 +249,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Welcome", style: f16SemiBoldGrey),
+            Text("Welcome", style: f20RegularGrey),
           ],
         ),
         const Spacer(),
@@ -176,7 +258,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
             Icons.notifications_none,
             color: AppColors.primary,
           ),
-          verticalSpace10,
+          horizontalSpace10,
           const Icon(
             Icons.shopping_cart_outlined,
             color: AppColors.primary,
@@ -242,29 +324,6 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                     decoration: TextDecoration.lineThrough, fontSize: 12))
           ],
         ),
-      ),
-    );
-  }
-
-  Widget filterChips() {
-    return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 10),
-      child: Wrap(
-        spacing: 8,
-        children: [
-          FilterChip(
-              label: Text(
-                "All",
-                style: TextStyle(color: Colors.white),
-              ),
-              selectedColor: AppColors.primary,
-              selected: true,
-              onSelected: null),
-          FilterChip(
-              label: Text("Hamburger"), selected: false, onSelected: null),
-          FilterChip(label: Text("Pizza"), selected: false, onSelected: null),
-          FilterChip(label: Text("Drink"), selected: false, onSelected: null),
-        ],
       ),
     );
   }
