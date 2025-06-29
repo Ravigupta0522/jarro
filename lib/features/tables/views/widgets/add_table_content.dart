@@ -35,7 +35,7 @@ class AddTableContent extends GetView<TablesController> {
                                 "xlsx",
                                 "xls",
                               ],
-                              isActionButtonrequired: true,
+                              isActionButtonRequired: true,
                               isFileDetailVisible: false,
                               title: AppStrings.importTablesExcel,
                             ),

@@ -51,7 +51,7 @@ class AddMenuContent extends GetView<AppMenuController> {
                   height: 150,
                   width: 200,
                   allowedExtensions: const ["jpg", "jpeg", "png"],
-                  isActionButtonrequired: false,
+                  isActionButtonRequired: false,
                   isFileDetailVisible: false),
               ...controller.selectedImages.map((img) {
                 return Padding(
@@ -112,7 +112,7 @@ class AddMenuContent extends GetView<AppMenuController> {
                         "xlsx",
                         "xls",
                       ],
-                      isActionButtonrequired: true,
+                      isActionButtonRequired: true,
                       isFileDetailVisible: false,
                       title: AppStrings.importMenuExcel,
                     ),

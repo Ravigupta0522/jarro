@@ -89,12 +89,12 @@ class AddCategoryContent extends GetView<CategoriesController> {
                     child: ImportFileWidget(
                       height: 300,
                       width: 300,
-                      onConfirm: (p0) {},
+                      onConfirm: (PlatformFile? p0) {},
                       allowedExtensions: const [
                         "xlsx",
                         "xls",
                       ],
-                      isActionButtonrequired: true,
+                      isActionButtonRequired: true,
                       isFileDetailVisible: false,
                       title: AppStrings.importCategoryExcel,
                     ),
