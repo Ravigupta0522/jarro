@@ -18,6 +18,7 @@ import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/core/models/response_model/table/update_table_response.dart';
+import 'package:vfoods/core/models/response_model/user_order/user_order_response.dart';
 import '../../core/models/request_model/auth/forget_pass_request.dart';
 import '../../core/models/request_model/auth/login_request.dart';
 import '../../core/models/request_model/table/create_table_request.dart';
@@ -110,4 +111,9 @@ abstract class ApiService {
 
   @GET("/api/restaurant/inventory/")
   Future<GetInventoryResponse> getInventory();
+
+  @GET("/api/user/qr-info/{id}")
+  Future<QrInfoResponse> getTableInfo(
+    @Path("id") String id,
+  );
 }
