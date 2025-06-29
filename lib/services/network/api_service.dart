@@ -45,6 +45,12 @@ abstract class ApiService {
   Future<CreateCategoryResponse> createCategory(
       @Body() CreateCategoryRequest request);
 
+  @POST("/api/category/bulk-upload")
+  @MultiPart()
+  Future<CreateMenuResponse> insertBulkCategories(
+    @Part(name: "file") List<MultipartFile> files,
+  );
+
   @PUT("/api/category/{id}")
   Future<UpdateCategoryResponse> updateCategory(
     @Path("id") String categoryId,

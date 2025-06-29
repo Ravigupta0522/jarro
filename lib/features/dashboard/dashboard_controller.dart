@@ -9,9 +9,9 @@ class DashboardController extends GetxController {
 
   @override
   void onInit() {
-    if (!kDebugMode) {
-      prmData = Uri.base.queryParameters['data'];
-    }
+    // if (!kDebugMode) {
+    //   prmData = Uri.base.queryParameters['data'];
+    // }
     initializeController();
 
     super.onInit();
