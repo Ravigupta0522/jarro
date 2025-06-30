@@ -12,7 +12,7 @@ class ImportFileWidget extends StatelessWidget {
       this.allowedExtensions,
       this.isFileDetailVisible = true,
       this.onFileSelect,
-      this.isActionButtonrequired = true});
+      this.isActionButtonRequired = true});
   final Function(PlatformFile?) onConfirm;
   final Function(PlatformFile)? onFileSelect;
 
@@ -23,13 +23,13 @@ class ImportFileWidget extends StatelessWidget {
   final double? width;
   final double? height;
   final String? onConfirmText;
-  final bool isActionButtonrequired;
+  final bool isActionButtonRequired;
   final List<String>? allowedExtensions;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: isActionButtonrequired ? const EdgeInsets.all(16) : null,
+      padding: isActionButtonRequired ? const EdgeInsets.all(16) : null,
       width: width ?? (Helpers.isDesktop ? 500 : double.infinity),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -37,7 +37,7 @@ class ImportFileWidget extends StatelessWidget {
           headerText(),
           verticalSpace10,
           filePickerBox(),
-          if (isActionButtonrequired) ...[
+          if (isActionButtonRequired) ...[
             verticalSpace16,
             actionButtons(),
           ],

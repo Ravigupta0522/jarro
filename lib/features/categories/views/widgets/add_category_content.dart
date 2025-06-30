@@ -99,7 +99,7 @@ class AddCategoryContent extends GetView<CategoriesController> {
                         "xlsx",
                         "xls",
                       ],
-                      isActionButtonrequired: true,
+                      isActionButtonRequired: true,
                       isFileDetailVisible: false,
                       title: AppStrings.importCategoryExcel,
                     ),

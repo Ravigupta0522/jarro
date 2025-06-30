@@ -9,8 +9,8 @@ class CategoriesController extends GetxController {
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
   Rx<Category?> selectedCategory = Rx<Category?>(null);
   RxBool loading = true.obs;
-  RxInt totlaItem = 0.obs,
-      totlaPage = 0.obs,
+  RxInt totalItem = 0.obs,
+      totalPage = 0.obs,
       currentPage = 1.obs,
       limit = 20.obs;
   TextEditingController categoryNameController = TextEditingController();
@@ -29,10 +29,10 @@ class CategoriesController extends GetxController {
         limit: limit(),
       );
       categories(res.categories);
-      totlaItem(res.totalCategories);
+      totalItem(res.totalCategories);
       currentPage(res.page);
       limit(res.limit);
-      totlaPage(res.totalPages);
+      totalPage(res.totalPages);
       loading(false);
       return categories;
     } catch (e) {

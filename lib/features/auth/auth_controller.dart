@@ -10,6 +10,7 @@ import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/auth/view/login.dart';
 import 'package:vfoods/features/auth/view/set_new_password.dart';
 import 'package:vfoods/features/user_features/menu_list/menu_list_screen.dart';
+import 'package:vfoods/features/user_features/user_order_controller.dart';
 
 import '../../core/models/response_model/auth/auth_banner_response.dart';
 
@@ -49,10 +50,8 @@ class AuthController extends GetxController {
 
   void checkForQueryParameters() {
     if (Get.find<DashboardController>().prmData != null) {
-      Get.offAll(() => const MenuListScreen());
-      Helpers.showSnackBar(
-          "found data : ${Get.find<DashboardController>().prmData}",
-          duration: 5);
+      Get.offAll(() => const MenuListScreen(),
+          binding: BindingsBuilder.put(() => UserOrderController()));
     } else {
       checkLoginStatus();
     }
