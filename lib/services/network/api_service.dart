@@ -10,6 +10,7 @@ import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart
 import 'package:vfoods/core/models/response_model/auth/verify_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
+import 'package:vfoods/core/models/response_model/category/create_category_bulk_upload_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
 import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
 import 'package:vfoods/core/models/response_model/inventory/inventory_response.dart';
@@ -43,6 +44,12 @@ abstract class ApiService {
   @POST("/api/category/create")
   Future<CreateCategoryResponse> createCategory(
       @Body() CreateCategoryRequest request);
+
+  @POST("/api/category/bulk-upload")
+  @MultiPart()
+  Future<CreateCategoryBulkUploadResponse> createCategoryBulkUpload(
+    @Part(name: "file") List<MultipartFile> file,
+  );
 
   @PUT("/api/category/{id}")
   Future<UpdateCategoryResponse> updateCategory(

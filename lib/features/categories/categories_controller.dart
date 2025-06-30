@@ -1,10 +1,12 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
 import '../../core/models/response_model/category/category_response.dart';
+import 'package:dio/dio.dart' as dio;
 
 class CategoriesController extends GetxController {
   final apiService = DioClient().apiService;
   RxList<Category> categories = RxList.empty();
+  RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
   Rx<Category?> selectedCategory = Rx<Category?>(null);
   RxBool loading = true.obs;
   RxInt totlaItem = 0.obs,
@@ -105,6 +107,31 @@ class CategoriesController extends GetxController {
         Get.back();
         Helpers.showSnackBar(AppStrings.categoryUpdatedSuccess);
       }
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void createCategoryBulkUpload() async {
+    Helpers.hideKeyboard();
+    try {
+      Helpers.showLoading();
+      List<dio.MultipartFile> file = await Future.wait(
+        selectedFiles.map((file) async {
+          return await dio.MultipartFile.fromFile(
+            file.path!,
+            filename: file.name,
+          );
+        }).toList(),
+      );
+      var res = await apiService.createCategoryBulkUpload(
+        file,
+      );
+      Helpers.dismissLoadingWidget();
+      Get.back();
+      selectedFiles.clear();
+      Helpers.showSnackBar(res.message ?? "");
+      getCategoryList();
     } catch (e) {
       ErrorHandler.handleError(e);
     }
