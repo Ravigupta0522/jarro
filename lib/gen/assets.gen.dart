@@ -15,6 +15,13 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/background.jpg
+  AssetGenImage get background =>
+      const AssetGenImage('assets/icons/background.jpg');
+
+  /// File path: assets/icons/burger.jpg
+  AssetGenImage get burger => const AssetGenImage('assets/icons/burger.jpg');
+
   /// File path: assets/icons/forgot_password-banner.webp
   AssetGenImage get forgotPasswordBanner =>
       const AssetGenImage('assets/icons/forgot_password-banner.webp');
@@ -22,8 +29,15 @@ class $AssetsIconsGen {
   /// File path: assets/icons/logo.png
   AssetGenImage get logo => const AssetGenImage('assets/icons/logo.png');
 
+  /// File path: assets/icons/pizza.jpg
+  AssetGenImage get pizza => const AssetGenImage('assets/icons/pizza.jpg');
+
+  /// File path: assets/icons/user.jpg
+  AssetGenImage get user => const AssetGenImage('assets/icons/user.jpg');
+
   /// List of all assets
-  List<AssetGenImage> get values => [forgotPasswordBanner, logo];
+  List<AssetGenImage> get values =>
+      [background, burger, forgotPasswordBanner, logo, pizza, user];
 }
 
 class $AssetsSvgGen {
@@ -39,6 +53,9 @@ class $AssetsSvgGen {
 
   /// File path: assets/svg/add_order.svg
   SvgGenImage get addOrder => const SvgGenImage('assets/svg/add_order.svg');
+
+  /// File path: assets/svg/bell.svg
+  SvgGenImage get bell => const SvgGenImage('assets/svg/bell.svg');
 
   /// File path: assets/svg/categories.svg
   SvgGenImage get categories => const SvgGenImage('assets/svg/categories.svg');
@@ -70,6 +87,9 @@ class $AssetsSvgGen {
   SvgGenImage get setNewPassword =>
       const SvgGenImage('assets/svg/set new password.svg');
 
+  /// File path: assets/svg/shop_bag.svg
+  SvgGenImage get shopBag => const SvgGenImage('assets/svg/shop_bag.svg');
+
   /// File path: assets/svg/tables.svg
   SvgGenImage get tables => const SvgGenImage('assets/svg/tables.svg');
 
@@ -78,6 +98,7 @@ class $AssetsSvgGen {
         forgotPasswordAmico,
         mailSentRafiki,
         addOrder,
+        bell,
         categories,
         clock,
         food,
@@ -87,6 +108,7 @@ class $AssetsSvgGen {
         notification,
         profile,
         setNewPassword,
+        shopBag,
         tables
       ];
 }

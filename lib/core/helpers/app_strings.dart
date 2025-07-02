@@ -101,10 +101,11 @@ class AppStrings {
   static const foodBio = 'Food Bio';
   static const foodImg = 'Food Image';
   static const foodStatus = 'Food Status(eg:available or not)';
-  static const searchMenu = 'Search Categories...';
+  static const searchMenu = 'Search Menu...';
   static const String enterMenuItemName = 'Please enter Menu Item name';
   static const String enterMenuItemDescription =
       'Please enter Menu Item description';
+  static const String menuItmeCreatedSuccess = 'MenuItem created successfully';
   static const importMenuExcel = "Import Menu Excel File";
   static const String menuItmeCreatedSuccess = 'MenuItme created successfully';
   static const entermenuName = 'Please enter menu name"';
@@ -113,6 +114,12 @@ class AppStrings {
   static const enterCategories = 'Please select a category';
   static const chooseCategories = 'Choose a category';
   static const selectCategories = 'Select Category';
+
+  //Jarro home screen
+  static const all = 'All';
+  static const hamburger = 'Hamburger';
+  static const pizza = 'Pizza';
+
   //order Screen
   static const orderheader = 'Order';
 
