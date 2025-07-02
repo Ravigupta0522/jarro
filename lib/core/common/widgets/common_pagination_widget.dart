@@ -4,20 +4,20 @@ import 'package:vfoods/core/common/theme/colors.dart';
 class CommonPaginationWidget extends StatelessWidget {
   const CommonPaginationWidget({
     super.key,
-    required this.totlaPage,
+    required this.totalPage,
     required this.currentPage,
-    required this.totlaItem,
+    required this.totalItem,
     this.limit = 20,
     required this.onPageChanged,
   });
-  final int totlaPage;
+  final int totalPage;
   final int currentPage;
-  final int totlaItem;
+  final int totalItem;
   final int limit;
   final void Function(int page) onPageChanged;
 
   bool get isFirstPage => currentPage <= 1;
-  bool get isLastPage => currentPage >= totlaPage;
+  bool get isLastPage => currentPage >= totalPage;
 
   List<int> getVisiblePages() {
     const windowSize = 3; // Number of pages to show around current
@@ -29,17 +29,17 @@ class CommonPaginationWidget extends StatelessWidget {
     }
 
     for (int i = currentPage - 1; i <= currentPage + 1; i++) {
-      if (i > 1 && i < totlaPage) {
+      if (i > 1 && i < totalPage) {
         pages.add(i);
       }
     }
 
-    if (currentPage < totlaPage - windowSize) {
+    if (currentPage < totalPage - windowSize) {
       pages.add(-1);
     }
 
-    if (totlaPage > 1) {
-      pages.add(totlaPage);
+    if (totalPage > 1) {
+      pages.add(totalPage);
     }
     return pages.toSet().toList();
   }
