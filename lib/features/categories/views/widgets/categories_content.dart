@@ -40,9 +40,9 @@ class CategoriesContent extends GetView<CategoriesController> {
                   ),
                 ),
                 Obx(() => CommonPaginationWidget(
-                      totlaPage: controller.totlaPage(),
+                      totalPage: controller.totalPage(),
                       currentPage: controller.currentPage(),
-                      totlaItem: controller.totlaItem(),
+                      totalItem: controller.totalItem(),
                       limit: controller.limit(),
                       onPageChanged: (page) {
                         controller.currentPage(page);

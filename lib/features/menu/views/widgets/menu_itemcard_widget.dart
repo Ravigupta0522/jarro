@@ -6,7 +6,7 @@ import '../../../../core/common/widgets/confirmation_dialog.dart';
 import '../../../../core/helpers/exports.dart';
 
 class MenuItemCard extends GetView<AppMenuController> {
-  const MenuItemCard(this.menuItem, {super.key});
+  const   MenuItemCard(this.menuItem, {super.key});
   final MenuItem menuItem;
   @override
   Widget build(BuildContext context) {

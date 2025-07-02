@@ -10,6 +10,7 @@ import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart
 import 'package:vfoods/core/models/response_model/auth/verify_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
+import 'package:vfoods/core/models/response_model/category/create_category_bulk_upload_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
 import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
 import 'package:vfoods/core/models/response_model/inventory/inventory_response.dart';
@@ -18,6 +19,7 @@ import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/core/models/response_model/table/update_table_response.dart';
+import 'package:vfoods/core/models/response_model/user_order/user_order_response.dart';
 import '../../core/models/request_model/auth/forget_pass_request.dart';
 import '../../core/models/request_model/auth/login_request.dart';
 import '../../core/models/request_model/table/create_table_request.dart';
@@ -43,6 +45,12 @@ abstract class ApiService {
   @POST("/api/category/create")
   Future<CreateCategoryResponse> createCategory(
       @Body() CreateCategoryRequest request);
+
+  @POST("/api/category/bulk-upload")
+  @MultiPart()
+  Future<CreateCategoryBulkUploadResponse> createCategoryBulkUpload(
+    @Part(name: "file") List<MultipartFile> file,
+  );
 
   @PUT("/api/category/{id}")
   Future<UpdateCategoryResponse> updateCategory(
@@ -110,4 +118,9 @@ abstract class ApiService {
 
   @GET("/api/restaurant/inventory/")
   Future<GetInventoryResponse> getInventory();
+
+  @GET("/api/user/qr-info/{id}")
+  Future<QrInfoResponse> getTableInfo(
+    @Path("id") String id,
+  );
 }
