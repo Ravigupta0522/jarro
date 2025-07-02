@@ -135,14 +135,14 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<CreateMenuResponse> insertBulkCategories(
-      List<MultipartFile> files) async {
+  Future<CreateCategoryBulkUploadResponse> createCategoryBulkUpload(
+      List<MultipartFile> file) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = FormData();
-    _data.files.addAll(files.map((i) => MapEntry('file', i)));
-    final _options = _setStreamType<CreateMenuResponse>(Options(
+    _data.files.addAll(file.map((i) => MapEntry('file', i)));
+    final _options = _setStreamType<CreateCategoryBulkUploadResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -160,9 +160,9 @@ class _ApiService implements ApiService {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late CreateMenuResponse _value;
+    late CreateCategoryBulkUploadResponse _value;
     try {
-      _value = CreateMenuResponse.fromJson(_result.data!);
+      _value = CreateCategoryBulkUploadResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

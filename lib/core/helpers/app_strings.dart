@@ -90,6 +90,7 @@ class AppStrings {
   static const reserved = 'reserved';
   static const capacity = 'Capacity:';
   static const location = 'Location:';
+  static const importTablesExcel = "Import Tables Excel File";
 
   //Menu Screen
   static const menu = 'Menu';
@@ -105,6 +106,8 @@ class AppStrings {
   static const String enterMenuItemDescription =
       'Please enter Menu Item description';
   static const String menuItmeCreatedSuccess = 'MenuItem created successfully';
+  static const importMenuExcel = "Import Menu Excel File";
+  static const String menuItmeCreatedSuccess = 'MenuItme created successfully';
   static const entermenuName = 'Please enter menu name"';
   static const enterdescription = 'Please enter description';
   static const entermenuPrice = 'Please enter description';
