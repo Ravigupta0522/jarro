@@ -6,8 +6,8 @@ import 'package:dio/dio.dart' as dio;
 
 class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
-  RxInt totlaItem = 0.obs,
-      totlaPage = 0.obs,
+  RxInt totalItem = 0.obs,
+      totalPage = 0.obs,
       currentPage = 1.obs,
       limit = 20.obs;
   RxBool loading = true.obs;
@@ -35,10 +35,10 @@ class AppMenuController extends GetxController {
         limit: limit(),
       );
       menuList(res.menuItems);
-      totlaItem(res.totalItems);
+      totalItem(res.totalItems);
       currentPage(res.page);
       limit(res.limit);
-      totlaPage(res.totalPages);
+      totalPage(res.totalPages);
       loading(false);
     } catch (e) {
       loading(false);
@@ -49,13 +49,6 @@ class AppMenuController extends GetxController {
   void createMenu() async {
     Helpers.hideKeyboard();
     try {
-      // var request = CreateMenuRequest(
-      //   categoryId: selectedCategory.value!.id!,
-      //   name: menuNameCtrl.text.trim(),
-      //   description: descriptionCtrl.text.trim(),
-      //   price: double.tryParse(priceCtrl.text) ?? 0.0,
-      //   imageUrl: "https://example.com/margherita.jpg",
-      // );
       Helpers.showLoading();
       List<dio.MultipartFile> files = await Future.wait(
         selectedImages.map((img) async {
