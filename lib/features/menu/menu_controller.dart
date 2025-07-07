@@ -14,6 +14,7 @@ class AppMenuController extends GetxController {
   RxString selectedFilePath = ''.obs;
   RxList<MenuItem> menuList = RxList.empty();
   RxList<Category> categories = RxList.empty();
+  RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
   RxList<PlatformFile> selectedImages = <PlatformFile>[].obs;
   Rx<MenuItem?> selectedMenu = Rx<MenuItem?>(null);
   Rx<Category?> selectedCategory = Rx<Category?>(null);
@@ -125,6 +126,31 @@ class AppMenuController extends GetxController {
       if (result != null && result.files.single.path != null) {
         selectedFilePath(result.files.single.path!);
       }
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void createMenuBulkUpload() async {
+    Helpers.hideKeyboard();
+    try {
+      Helpers.showLoading();
+      List<dio.MultipartFile> file = await Future.wait(
+        selectedFiles.map((file) async {
+          return await dio.MultipartFile.fromFile(
+            file.path!,
+            filename: file.name,
+          );
+        }).toList(),
+      );
+      var res = await apiService.createMenuBulkUpload(
+        file,
+      );
+      Helpers.dismissLoadingWidget();
+      Get.back();
+      selectedFiles.clear();
+      Helpers.showSnackBar(res.message ?? "");
+      getMenuList();
     } catch (e) {
       ErrorHandler.handleError(e);
     }

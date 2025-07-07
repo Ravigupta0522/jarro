@@ -107,7 +107,12 @@ class AddMenuContent extends GetView<AppMenuController> {
                     child: ImportFileWidget(
                       height: 300,
                       width: 300,
-                      onConfirm: (p0) {},
+                      onConfirm: (p0) {
+                        if (p0 != null) {
+                          controller.selectedFiles.add(p0);
+                          controller.createMenuBulkUpload();
+                        }
+                      },
                       allowedExtensions: const [
                         "xlsx",
                         "xls",
