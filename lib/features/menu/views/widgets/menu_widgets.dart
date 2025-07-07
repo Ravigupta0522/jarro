@@ -53,9 +53,9 @@ class MenuWidget extends GetView<AppMenuController> {
   Widget buildPagination() {
     return Obx(() {
       return CommonPaginationWidget(
-        totlaPage: controller.totlaPage(),
+        totalPage: controller.totalPage(),
         currentPage: controller.currentPage(),
-        totlaItem: controller.totlaItem(),
+        totalItem: controller.totalItem(),
         limit: controller.limit(),
         onPageChanged: (page) {
           controller.currentPage(page);
