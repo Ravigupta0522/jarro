@@ -11,6 +11,17 @@ class Helpers {
   static double get height => Get.height;
   static double get width => Get.width;
 
+  static bool get isRequiredPlatformForExcelUpload {
+    final context = Get.context;
+    if (context == null) return true; // Fallback if context is unavailable
+
+    final isAndroid = GetPlatform.isAndroid;
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+
+    return !(isAndroid && isLandscape);
+  }
+
   static showSnackBar(String message, {int duration = 3}) {
     Get.rawSnackbar(
       duration: Duration(seconds: duration),

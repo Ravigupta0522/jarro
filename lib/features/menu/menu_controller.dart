@@ -3,6 +3,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
 import 'package:dio/dio.dart' as dio;
+import 'package:vfoods/features/menu/views/widgets/add_menu.dart';
 
 class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
@@ -95,14 +96,13 @@ class AppMenuController extends GetxController {
     selectedImages.clear();
   }
 
-  void editMenuItem() async {
-    try {
-      Helpers.hideKeyboard();
-
-      Helpers.showLoading();
-    } catch (e) {
-      ErrorHandler.handleError(e);
-    }
+  void onEditMenuTap() async {
+    menuNameCtrl.text = selectedMenu()!.name!;
+    priceCtrl.text = selectedMenu()!.price.toString();
+    descriptionCtrl.text = selectedMenu()!.description ?? "";
+    selectedCategory.value =
+        categories.firstWhereOrNull((e) => e.id == selectedMenu()!.categoryId);
+    Get.to(const AddMenuScreen());
   }
 
   void deleteMenu(MenuItem menu) async {

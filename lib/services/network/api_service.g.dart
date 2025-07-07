@@ -135,14 +135,14 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<CreateCategoryBulkUploadResponse> createCategoryBulkUpload(
+  Future<BulkUploadResponse> createCategoryBulkUpload(
       List<MultipartFile> file) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = FormData();
     _data.files.addAll(file.map((i) => MapEntry('file', i)));
-    final _options = _setStreamType<CreateCategoryBulkUploadResponse>(Options(
+    final _options = _setStreamType<BulkUploadResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -160,9 +160,9 @@ class _ApiService implements ApiService {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late CreateCategoryBulkUploadResponse _value;
+    late BulkUploadResponse _value;
     try {
-      _value = CreateCategoryBulkUploadResponse.fromJson(_result.data!);
+      _value = BulkUploadResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -307,6 +307,42 @@ class _ApiService implements ApiService {
     late CreateTableResponse _value;
     try {
       _value = CreateTableResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<BulkUploadResponse> createTableBulkUpload(
+      List<MultipartFile> file) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = FormData();
+    _data.files.addAll(file.map((i) => MapEntry('file', i)));
+    final _options = _setStreamType<BulkUploadResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+      contentType: 'multipart/form-data',
+    )
+        .compose(
+          _dio.options,
+          '/api/category/bulk-upload',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BulkUploadResponse _value;
+    try {
+      _value = BulkUploadResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -482,14 +518,14 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<CreateMenuBulkUploadResponse> createMenuBulkUpload(
+  Future<BulkUploadResponse> createMenuBulkUpload(
       List<MultipartFile> file) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = FormData();
     _data.files.addAll(file.map((i) => MapEntry('file', i)));
-    final _options = _setStreamType<CreateMenuBulkUploadResponse>(Options(
+    final _options = _setStreamType<BulkUploadResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -507,9 +543,9 @@ class _ApiService implements ApiService {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late CreateMenuBulkUploadResponse _value;
+    late BulkUploadResponse _value;
     try {
-      _value = CreateMenuBulkUploadResponse.fromJson(_result.data!);
+      _value = BulkUploadResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

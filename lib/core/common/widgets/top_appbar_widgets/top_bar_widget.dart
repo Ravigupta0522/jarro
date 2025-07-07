@@ -61,6 +61,12 @@ class TopHeaderWidget extends GetWidget<DashboardController> {
       case HomeScreenType.tables:
         text = AppStrings.tables;
         break;
+      case HomeScreenType.menu:
+        text = AppStrings.menu;
+        break;
+      case HomeScreenType.order:
+        text = AppStrings.orderheader;
+        break;
       // TODO:(ATIN) add other screen conditions
       default:
         text = "Not Defined";

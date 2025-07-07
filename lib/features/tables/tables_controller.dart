@@ -11,7 +11,7 @@ class TablesController extends GetxController {
   RxBool loading = true.obs;
   TextEditingController tableNameCtrl = TextEditingController();
   TextEditingController locationCtrl = TextEditingController();
-  Rx<String?> selectedStatus = Rx<String?>(null);
+  Rx<String?> selectedStatus = Rx<String?>(AppStrings.available);
   RxList<String> statusList = [
     AppStrings.available,
     AppStrings.inactive,
@@ -117,25 +117,28 @@ class TablesController extends GetxController {
     }
   }
 
-// void createTableBulkUpload() async{
-//   Helpers.hideKeyboard();
-//   try{
-// Helpers.showLoading();
-// List<dio.MultipartFile> File = await Future.wait(
-//   selectedFiles.map((file) async{
-//     return await dio.MultipartFile.fromFile(file.path!,
-//     filename: file.name,);
-//   }).toList(),
-// );
-// var res = await apiService.createTableBulkUpload(file,
-// );
-// Helpers.dismissLoadingWidget();
-// Get.back();
-// selectedFiles.clear();
-// Helpers.showSnackBar(res.message ?? "");
-// getTableList();
-//   }catch(e){
-//     ErrorHandler.handleError(e);
-//   }
-// }
+  void createTableBulkUpload() async {
+    Helpers.hideKeyboard();
+    try {
+      Helpers.showLoading();
+      List<dio.MultipartFile> file = await Future.wait(
+        selectedFiles.map((file) async {
+          return await dio.MultipartFile.fromFile(
+            file.path!,
+            filename: file.name,
+          );
+        }).toList(),
+      );
+      var res = await apiService.createTableBulkUpload(
+        file,
+      );
+      Helpers.dismissLoadingWidget();
+      Get.back();
+      selectedFiles.clear();
+      Helpers.showSnackBar(res.message ?? "");
+      getTableList();
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
 }

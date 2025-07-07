@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/constants.dart';
+import 'package:vfoods/core/helpers/extentions.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
 
@@ -6,7 +7,7 @@ import '../../../../core/common/widgets/confirmation_dialog.dart';
 import '../../../../core/helpers/exports.dart';
 
 class MenuItemCard extends GetView<AppMenuController> {
-  const   MenuItemCard(this.menuItem, {super.key});
+  const MenuItemCard(this.menuItem, {super.key});
   final MenuItem menuItem;
   @override
   Widget build(BuildContext context) {
@@ -40,7 +41,7 @@ class MenuItemCard extends GetView<AppMenuController> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     itemStatus(),
-                    editDeletebutton(),
+                    editDeleteButton(),
                   ],
                 ),
               ],
@@ -79,13 +80,14 @@ class MenuItemCard extends GetView<AppMenuController> {
     );
   }
 
-  Row editDeletebutton() {
+  Row editDeleteButton() {
     return Row(
       children: [
         IconButton(
           icon: const Icon(Icons.edit, size: 18),
           onPressed: () {
-            controller.editMenuItem();
+            controller.selectedMenu(menuItem);
+            controller.onEditMenuTap();
           },
         ),
         IconButton(
@@ -114,7 +116,7 @@ class MenuItemCard extends GetView<AppMenuController> {
       children: [
         Text(menuItem.name.toString(),
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-        Text("\$${menuItem.price}",
+        Text("${AppConstants.currency}${menuItem.price?.toINRCurrency()}",
             style: const TextStyle(fontSize: 16, color: Colors.blue)),
       ],
     );

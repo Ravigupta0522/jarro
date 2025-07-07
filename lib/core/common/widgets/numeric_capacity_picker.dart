@@ -9,6 +9,7 @@ class NumericCapacityPicker extends StatefulWidget {
   final int minValue;
   final int maxValue;
   final String? label;
+  final bool isRequired;
   final ValueChanged<int> onChanged;
 
   const NumericCapacityPicker({
@@ -17,6 +18,7 @@ class NumericCapacityPicker extends StatefulWidget {
     this.minValue = 1,
     this.maxValue = 20,
     this.label,
+    this.isRequired = false,
     required this.onChanged,
   });
 
@@ -47,71 +49,83 @@ class _NumericCapacityPickerState extends State<NumericCapacityPicker> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (widget.label != null) Text(widget.label!, style: f14SemiboldGrey),
-        verticalSpace10,
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CircleAvatar(
-              backgroundColor: AppColors.primary,
-              child: IconButton(
-                icon: const Icon(
-                  Icons.remove,
-                  color: AppColors.white,
+    return UnconstrainedBox(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (widget.label != null)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(widget.label!, style: f14SemiboldGrey),
+                if (widget.isRequired) ...[
+                  horizontalSpace5,
+                  const Text('*', style: f14BoldRed),
+                ]
+              ],
+            ),
+          verticalSpace10,
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircleAvatar(
+                backgroundColor: AppColors.primary,
+                child: IconButton(
+                  icon: const Icon(
+                    Icons.remove,
+                    color: AppColors.white,
+                  ),
+                  onPressed: () => _updateValue(_value - 1),
                 ),
-                onPressed: () => _updateValue(_value - 1),
               ),
-            ),
-            horizontalSpace10,
-            SizedBox(
-              width: 100,
-              child: TextFormField(
-                controller: _controller,
-                keyboardType: TextInputType.number,
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                ],
-                style: f14SemiboldBlack,
-                textAlign: TextAlign.center,
-                onChanged: (text) {
-                  final newValue = int.tryParse(text);
-                  if (newValue != null) {
-                    _updateValue(newValue);
-                  }
-                },
-                decoration: InputDecoration(
-                    focusColor: AppColors.white,
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: const BorderSide(color: AppColors.primary),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    filled: true,
-                    fillColor: AppColors.textBackgroundColor,
-                    enabledBorder: OutlineInputBorder(
-                      borderSide:
-                          const BorderSide(color: AppColors.enableBorderColor),
-                      borderRadius: BorderRadius.circular(4),
-                    )),
-                textInputAction: TextInputAction.next,
-              ),
-            ),
-            horizontalSpace10,
-            CircleAvatar(
-              backgroundColor: AppColors.primary,
-              child: IconButton(
-                icon: const Icon(
-                  Icons.add,
-                  color: AppColors.white,
+              horizontalSpace10,
+              SizedBox(
+                width: 100,
+                child: TextFormField(
+                  controller: _controller,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                  ],
+                  style: f14SemiboldBlack,
+                  textAlign: TextAlign.center,
+                  onChanged: (text) {
+                    final newValue = int.tryParse(text);
+                    if (newValue != null) {
+                      _updateValue(newValue);
+                    }
+                  },
+                  decoration: InputDecoration(
+                      focusColor: AppColors.white,
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: const BorderSide(color: AppColors.primary),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      filled: true,
+                      fillColor: AppColors.textBackgroundColor,
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: const BorderSide(
+                            color: AppColors.enableBorderColor),
+                        borderRadius: BorderRadius.circular(4),
+                      )),
+                  textInputAction: TextInputAction.next,
                 ),
-                onPressed: () => _updateValue(_value + 1),
               ),
-            ),
-          ],
-        ),
-      ],
+              horizontalSpace10,
+              CircleAvatar(
+                backgroundColor: AppColors.primary,
+                child: IconButton(
+                  icon: const Icon(
+                    Icons.add,
+                    color: AppColors.white,
+                  ),
+                  onPressed: () => _updateValue(_value + 1),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

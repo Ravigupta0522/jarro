@@ -78,11 +78,9 @@ class AppStrings {
   static const String categoryUpdatedSuccess = 'Category updated successfully';
 
   //Tables Screen
-  static const tableheader = 'Tables';
+  static const tableHeader = 'Tables';
   static const addTables = 'Add Tables';
   static const tableName = 'Table Name';
-  static const tableCapacity = 'Capacity';
-  static const tableLocation = 'Location';
   static const tableStatus = 'Status';
   static const available = 'available';
   static const occupied = 'occupied';
@@ -107,9 +105,9 @@ class AppStrings {
       'Please enter Menu Item description';
   static const String menuItmeCreatedSuccess = 'MenuItem created successfully';
   static const importMenuExcel = "Import Menu Excel File";
-  static const entermenuName = 'Please enter menu name"';
-  static const enterdescription = 'Please enter description';
-  static const entermenuPrice = 'Please enter description';
+  static const enterMenuName = 'Please enter menu name"';
+  static const enterDescription = 'Please enter description';
+  static const enterMenuPrice = 'Please enter description';
   static const enterCategories = 'Please select a category';
   static const chooseCategories = 'Choose a category';
   static const selectCategories = 'Select Category';

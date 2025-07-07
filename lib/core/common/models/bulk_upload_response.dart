@@ -1,30 +1,30 @@
 // To parse this JSON data, do
 //
-//     final createMenuBulkUploadResponse = createMenuBulkUploadResponseFromJson(jsonString);
+//     final createCategoryBulkUploadResponse = createCategoryBulkUploadResponseFromJson(jsonString);
 
 import 'dart:convert';
 
-CreateMenuBulkUploadResponse createMenuBulkUploadResponseFromJson(String str) =>
-    CreateMenuBulkUploadResponse.fromJson(json.decode(str));
+BulkUploadResponse bulkUploadResponseFromJson(String str) =>
+    BulkUploadResponse.fromJson(json.decode(str));
 
-String createMenuBulkUploadResponseToJson(CreateMenuBulkUploadResponse data) =>
+String bulkUploadResponseToJson(BulkUploadResponse data) =>
     json.encode(data.toJson());
 
-class CreateMenuBulkUploadResponse {
+class BulkUploadResponse {
   String? message;
   int? total;
   int? insertedCount;
   int? failedCount;
 
-  CreateMenuBulkUploadResponse({
+  BulkUploadResponse({
     this.message,
     this.total,
     this.insertedCount,
     this.failedCount,
   });
 
-  factory CreateMenuBulkUploadResponse.fromJson(Map<String, dynamic> json) =>
-      CreateMenuBulkUploadResponse(
+  factory BulkUploadResponse.fromJson(Map<String, dynamic> json) =>
+      BulkUploadResponse(
         message: json["message"],
         total: json["total"],
         insertedCount: json["insertedCount"],
