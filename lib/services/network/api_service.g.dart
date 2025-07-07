@@ -587,13 +587,13 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<SendeOtpResponse> createSendOtp(SendeOtpRequest request) async {
+  Future<SendOtpResponse> createSendOtp(SendeOtpRequest request) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(request.toJson());
-    final _options = _setStreamType<SendeOtpResponse>(Options(
+    final _options = _setStreamType<SendOtpResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -610,9 +610,9 @@ class _ApiService implements ApiService {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late SendeOtpResponse _value;
+    late SendOtpResponse _value;
     try {
-      _value = SendeOtpResponse.fromJson(_result.data!);
+      _value = SendOtpResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

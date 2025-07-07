@@ -17,18 +17,18 @@ import '../../core/models/response_model/auth/auth_banner_response.dart';
 class AuthController extends GetxController {
   final apiService = DioClient().apiService;
   TextEditingController userNameCtrl =
-      TextEditingController(text: kDebugMode ? "hardoi_kitchen" : null);
+      TextEditingController(text: "hardoi_kitchen");
   TextEditingController emailCtrl = TextEditingController();
   TextEditingController passwordCtrl =
-      TextEditingController(text: kDebugMode ? "hardoi_kitchen" : null);
-  TextEditingController newPasswordctrl = TextEditingController();
-  TextEditingController confirmPasswordctrl = TextEditingController();
+      TextEditingController(text: "hardoi_kitchen");
+  TextEditingController newPasswordCtrl = TextEditingController();
+  TextEditingController confirmPasswordCtrl = TextEditingController();
   TextEditingController otpCtrl = TextEditingController();
   RxBool isPasswordVisible = false.obs;
   Rx<User?> user = Rx<User?>(null);
-  Rx<SendeOtpResponse?> otpResponse = Rx<SendeOtpResponse?>(null);
+  Rx<SendOtpResponse?> otpResponse = Rx<SendOtpResponse?>(null);
   Rx<Banners?> banners = Rx<Banners?>(null);
-  String forgotPasswordtoken = '';
+  String forgotPasswordToken = '';
   RxBool loading = true.obs;
   bool isUserMode = false;
 
@@ -180,7 +180,7 @@ class AuthController extends GetxController {
       var res = await apiService.createVerifyOtp(request);
       Helpers.dismissLoadingWidget();
       Helpers.showSnackBar(res.message ?? "");
-      forgotPasswordtoken = res.token ?? "";
+      forgotPasswordToken = res.token ?? "";
       Get.to(() => const SetNewPasswordScreen());
       resetAllControllers();
     } catch (e) {
@@ -194,8 +194,8 @@ class AuthController extends GetxController {
     Helpers.showLoading();
     try {
       var request = ForgetPasswordRequest(
-        password: newPasswordctrl.text.trim(),
-        token: forgotPasswordtoken,
+        password: newPasswordCtrl.text.trim(),
+        token: forgotPasswordToken,
       );
       var res = await apiService.forgotPassword(request);
       Helpers.dismissLoadingWidget();
@@ -213,8 +213,8 @@ class AuthController extends GetxController {
   void resetAllControllers() {
     emailCtrl.clear();
     otpCtrl.clear();
-    newPasswordctrl.clear();
-    confirmPasswordctrl.clear();
+    newPasswordCtrl.clear();
+    confirmPasswordCtrl.clear();
     otpResponse.value = null;
   }
 
@@ -222,8 +222,8 @@ class AuthController extends GetxController {
   void onClose() {
     emailCtrl.dispose();
     otpCtrl.dispose();
-    newPasswordctrl.dispose();
-    confirmPasswordctrl.dispose();
+    newPasswordCtrl.dispose();
+    confirmPasswordCtrl.dispose();
     super.onClose();
   }
 }

@@ -4,25 +4,25 @@
 
 import 'dart:convert';
 
-SendeOtpResponse createSendeOtpResponseFromJson(String str) =>
-    SendeOtpResponse.fromJson(json.decode(str));
+SendOtpResponse createSendeOtpResponseFromJson(String str) =>
+    SendOtpResponse.fromJson(json.decode(str));
 
-String createSendeOtpResponseToJson(SendeOtpResponse data) =>
+String createSendeOtpResponseToJson(SendOtpResponse data) =>
     json.encode(data.toJson());
 
-class SendeOtpResponse {
+class SendOtpResponse {
   String? message;
   String? otpToken;
   String? iv;
 
-  SendeOtpResponse({
+  SendOtpResponse({
     this.message,
     this.otpToken,
     this.iv,
   });
 
-  factory SendeOtpResponse.fromJson(Map<String, dynamic> json) =>
-      SendeOtpResponse(
+  factory SendOtpResponse.fromJson(Map<String, dynamic> json) =>
+      SendOtpResponse(
         message: json["message"],
         otpToken: json["otpToken"],
         iv: json["iv"],
