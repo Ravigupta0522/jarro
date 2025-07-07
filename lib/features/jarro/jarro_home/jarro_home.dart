@@ -1,4 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/card_widgets.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/notification_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/promo_card_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
 import 'package:vfoods/features/jarro/user_order_controller.dart';
@@ -20,7 +22,8 @@ class JarroHomeScreen extends GetView<UserOrderController> {
             searchBar(),
             verticalSpace20,
             seeOffersText(),
-            const DiscountBanner(),
+            verticalSpace10,
+            const DiscountBannerSlider(),
             const SizedBox(height: 20),
             CategoriesMenu(),
             verticalSpace20,
@@ -254,14 +257,23 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         ),
         const Spacer(),
         Row(children: [
-          const Icon(
-            Icons.notifications_none,
-            color: AppColors.primary,
-          ),
+          IconButton(
+              onPressed: () {
+                Get.to(() => const NotificationScreen());
+              },
+              color: AppColors.primary,
+              icon: const Icon(
+                Icons.notifications_none,
+              )),
           horizontalSpace10,
-          const Icon(
-            Icons.shopping_cart_outlined,
-            color: AppColors.primary,
+          IconButton(
+            onPressed: () {
+              Get.to(() => const MyCartScreen());
+            },
+            icon: const Icon(
+              Icons.shopping_cart_outlined,
+              color: AppColors.primary,
+            ),
           )
         ])
       ],
