@@ -6,7 +6,7 @@ class UserOrderController extends GetxController {
   final DashboardController dashboardController = Get.find();
 
   Rx<QrInfoResponse?> qrInfoResponse = Rx<QrInfoResponse?>(null);
-
+  RxInt capacity = 1.obs;
   RxBool loading = true.obs;
 
   @override

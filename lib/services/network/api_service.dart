@@ -10,7 +10,7 @@ import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart
 import 'package:vfoods/core/models/response_model/auth/verify_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
-import 'package:vfoods/core/models/response_model/category/create_category_bulk_upload_response.dart';
+import 'package:vfoods/core/common/models/bulk_upload_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
 import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
 import 'package:vfoods/core/models/response_model/inventory/inventory_response.dart';
@@ -48,7 +48,7 @@ abstract class ApiService {
 
   @POST("/api/category/bulk-upload")
   @MultiPart()
-  Future<CreateCategoryBulkUploadResponse> createCategoryBulkUpload(
+  Future<BulkUploadResponse> createCategoryBulkUpload(
     @Part(name: "file") List<MultipartFile> file,
   );
 
@@ -71,6 +71,12 @@ abstract class ApiService {
 
   @POST("/api/table/create")
   Future<CreateTableResponse> createTable(@Body() CreateTableRequest request);
+
+  @POST("/api/category/bulk-upload")
+  @MultiPart()
+  Future<BulkUploadResponse> createTableBulkUpload(
+    @Part(name: "file") List<MultipartFile> file,
+  );
 
   @PUT("/api/table/{id}")
   Future<UpdateTableResponse> updateTable(
@@ -96,6 +102,12 @@ abstract class ApiService {
     @Part(name: "description") String description,
     @Part(name: "name") String name,
     @Part(name: "price") double price,
+  );
+
+  @POST("/api/menu/bulk-upload")
+  @MultiPart()
+  Future<BulkUploadResponse> createMenuBulkUpload(
+    @Part(name: "file") List<MultipartFile> file,
   );
 
   @DELETE("/api/menu/{id}")

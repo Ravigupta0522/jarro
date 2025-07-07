@@ -85,7 +85,8 @@ class AppDropdown<T> extends StatelessWidget {
         items: items.map((item) {
           return DropdownMenuItem<T>(
             value: item,
-            child: Text(itemAsString(item), style: style ?? f14SemiboldBlack),
+            child: Text(itemAsString(item).toUpperCase(),
+                style: style ?? f14SemiboldBlack),
           );
         }).toList(),
         onChanged: readOnly

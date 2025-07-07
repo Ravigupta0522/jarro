@@ -3,6 +3,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
 import 'package:dio/dio.dart' as dio;
+import 'package:vfoods/features/menu/views/widgets/add_menu.dart';
 
 class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
@@ -14,6 +15,7 @@ class AppMenuController extends GetxController {
   RxString selectedFilePath = ''.obs;
   RxList<MenuItem> menuList = RxList.empty();
   RxList<Category> categories = RxList.empty();
+  RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
   RxList<PlatformFile> selectedImages = <PlatformFile>[].obs;
   Rx<MenuItem?> selectedMenu = Rx<MenuItem?>(null);
   Rx<Category?> selectedCategory = Rx<Category?>(null);
@@ -94,14 +96,13 @@ class AppMenuController extends GetxController {
     selectedImages.clear();
   }
 
-  void editMenuItem() async {
-    try {
-      Helpers.hideKeyboard();
-
-      Helpers.showLoading();
-    } catch (e) {
-      ErrorHandler.handleError(e);
-    }
+  void onEditMenuTap() async {
+    menuNameCtrl.text = selectedMenu()!.name!;
+    priceCtrl.text = selectedMenu()!.price.toString();
+    descriptionCtrl.text = selectedMenu()!.description ?? "";
+    selectedCategory.value =
+        categories.firstWhereOrNull((e) => e.id == selectedMenu()!.categoryId);
+    Get.to(const AddMenuScreen());
   }
 
   void deleteMenu(MenuItem menu) async {
@@ -125,6 +126,31 @@ class AppMenuController extends GetxController {
       if (result != null && result.files.single.path != null) {
         selectedFilePath(result.files.single.path!);
       }
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void createMenuBulkUpload() async {
+    Helpers.hideKeyboard();
+    try {
+      Helpers.showLoading();
+      List<dio.MultipartFile> file = await Future.wait(
+        selectedFiles.map((file) async {
+          return await dio.MultipartFile.fromFile(
+            file.path!,
+            filename: file.name,
+          );
+        }).toList(),
+      );
+      var res = await apiService.createMenuBulkUpload(
+        file,
+      );
+      Helpers.dismissLoadingWidget();
+      Get.back();
+      selectedFiles.clear();
+      Helpers.showSnackBar(res.message ?? "");
+      getMenuList();
     } catch (e) {
       ErrorHandler.handleError(e);
     }

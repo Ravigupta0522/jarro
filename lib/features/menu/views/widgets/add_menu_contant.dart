@@ -107,7 +107,12 @@ class AddMenuContent extends GetView<AppMenuController> {
                     child: ImportFileWidget(
                       height: 300,
                       width: 300,
-                      onConfirm: (p0) {},
+                      onConfirm: (p0) {
+                        if (p0 != null) {
+                          controller.selectedFiles.add(p0);
+                          controller.createMenuBulkUpload();
+                        }
+                      },
                       allowedExtensions: const [
                         "xlsx",
                         "xls",
@@ -163,7 +168,7 @@ class AddMenuContent extends GetView<AppMenuController> {
 
   void onSave() {
     if (validateMenuForm()) {
-      isEdit ? controller.editMenuItem() : controller.createMenu();
+      isEdit ? controller.onEditMenuTap() : controller.createMenu();
     }
   }
 
@@ -171,17 +176,17 @@ class AddMenuContent extends GetView<AppMenuController> {
 
   bool validateMenuForm() {
     if (controller.menuNameCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.entermenuName);
+      Helpers.showSnackBar(AppStrings.enterMenuName);
       return false;
     }
 
     if (controller.descriptionCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterdescription);
+      Helpers.showSnackBar(AppStrings.enterDescription);
       return false;
     }
 
     if (controller.priceCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.entermenuPrice);
+      Helpers.showSnackBar(AppStrings.enterMenuPrice);
       return false;
     }
 

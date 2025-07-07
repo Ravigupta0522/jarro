@@ -21,27 +21,7 @@ class AddTableContent extends GetView<TablesController> {
                   style: f22SemiboldPrimary,
                 ),
                 const Spacer(),
-                SizedBox(
-                    width: 100,
-                    height: 30,
-                    child: PrimaryButton(
-                        onPressed: () {
-                          Get.dialog(Dialog(
-                            child: ImportFileWidget(
-                              height: 300,
-                              width: 300,
-                              onConfirm: (p0) {},
-                              allowedExtensions: const [
-                                "xlsx",
-                                "xls",
-                              ],
-                              isActionButtonRequired: true,
-                              isFileDetailVisible: false,
-                              title: AppStrings.importTablesExcel,
-                            ),
-                          ));
-                        },
-                        text: AppStrings.import))
+                _importButton()
               ],
             ),
             verticalSpace20,
@@ -53,53 +33,103 @@ class AddTableContent extends GetView<TablesController> {
               spacing: 20,
               runSpacing: 20,
               children: [
-                AppTextField(
-                  titleText: AppStrings.tableName,
-                  autoFocus: true,
-                  textInputAction: TextInputAction.next,
-                  hintText: AppStrings.tableName,
-                  textEditingController: controller.tableNameCtrl,
-                ),
+                _tableName(),
                 verticalSpace10,
-                Obx(() => NumericCapacityPicker(
-                      initialValue: controller.capacity.value,
-                      onChanged: (int value) {
-                        controller.capacity(value);
-                      },
-                      label: AppStrings.tableCapacity,
-                    )),
+                _capacity(),
                 verticalSpace10,
-                AppTextField(
-                  titleText: AppStrings.tableLocation,
-                  isRequired: false,
-                  autoFocus: true,
-                  textInputAction: TextInputAction.next,
-                  hintText: AppStrings.tableName,
-                  textEditingController: controller.locationCtrl,
-                ),
-                Obx(() => AppDropdown<String>(
-                      titleText: AppStrings.tableStatus,
-                      hintText: AppStrings.tableStatus,
-                      items: controller.statusList,
-                      enableSearch: false,
-                      selectedItem: controller.selectedStatus.value,
-                      itemAsString: (e) => e,
-                      onChanged: (val) {
-                        controller.selectedStatus(val);
-                      },
-                    )),
+                _location(),
+                _status(),
                 verticalSpace10,
-                PrimaryButton(
-                    onPressed: () {
-                      onSave();
-                    },
-                    text: AppStrings.save)
+                _onSaveButton()
               ],
             )
           ],
         ),
       )
     ]);
+  }
+
+  PrimaryButton _onSaveButton() {
+    return PrimaryButton(
+        onPressed: () {
+          onSave();
+        },
+        text: AppStrings.save);
+  }
+
+  Obx _status() {
+    return Obx(() => AppDropdown<String>(
+          titleText: AppStrings.tableStatus,
+          hintText: AppStrings.tableStatus,
+          items: controller.statusList,
+          enableSearch: false,
+          selectedItem: controller.selectedStatus.value,
+          itemAsString: (e) => e,
+          onChanged: (val) {
+            controller.selectedStatus(val);
+          },
+        ));
+  }
+
+  AppTextField _location() {
+    return AppTextField(
+      titleText: AppStrings.location,
+      isRequired: false,
+      autoFocus: true,
+      textInputAction: TextInputAction.next,
+      hintText: AppStrings.tableName,
+      textEditingController: controller.locationCtrl,
+    );
+  }
+
+  Obx _capacity() {
+    return Obx(() => NumericCapacityPicker(
+          initialValue: controller.capacity.value,
+          onChanged: (int value) {
+            controller.capacity(value);
+          },
+          isRequired: true,
+          label: AppStrings.capacity,
+        ));
+  }
+
+  AppTextField _tableName() {
+    return AppTextField(
+      titleText: AppStrings.tableName,
+      autoFocus: true,
+      textInputAction: TextInputAction.next,
+      hintText: AppStrings.tableName,
+      textEditingController: controller.tableNameCtrl,
+    );
+  }
+
+  SizedBox _importButton() {
+    return SizedBox(
+        width: 100,
+        height: 30,
+        child: PrimaryButton(
+            onPressed: () {
+              if (Helpers.isRequiredPlatformForExcelUpload) {
+                Get.dialog(Dialog(
+                  child: ImportFileWidget(
+                    height: 300,
+                    width: 300,
+                    onConfirm: (p0) {
+                      if (p0 != null) {
+                        controller.selectedFiles.add(p0);
+                        controller.createTableBulkUpload();
+                      }
+                    },
+                    allowedExtensions: const [
+                      "xlsx",
+                      "xls",
+                    ],
+                    title: AppStrings.importTablesExcel,
+                  ),
+                ));
+              }
+            },
+            text: AppStrings.import));
   }
 
   void onSave() {

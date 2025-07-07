@@ -4,30 +4,27 @@
 
 import 'dart:convert';
 
-CreateCategoryBulkUploadResponse createCategoryBulkUploadResponseFromJson(
-        String str) =>
-    CreateCategoryBulkUploadResponse.fromJson(json.decode(str));
+BulkUploadResponse bulkUploadResponseFromJson(String str) =>
+    BulkUploadResponse.fromJson(json.decode(str));
 
-String createCategoryBulkUploadResponseToJson(
-        CreateCategoryBulkUploadResponse data) =>
+String bulkUploadResponseToJson(BulkUploadResponse data) =>
     json.encode(data.toJson());
 
-class CreateCategoryBulkUploadResponse {
+class BulkUploadResponse {
   String? message;
   int? total;
   int? insertedCount;
   int? failedCount;
 
-  CreateCategoryBulkUploadResponse({
+  BulkUploadResponse({
     this.message,
     this.total,
     this.insertedCount,
     this.failedCount,
   });
 
-  factory CreateCategoryBulkUploadResponse.fromJson(
-          Map<String, dynamic> json) =>
-      CreateCategoryBulkUploadResponse(
+  factory BulkUploadResponse.fromJson(Map<String, dynamic> json) =>
+      BulkUploadResponse(
         message: json["message"],
         total: json["total"],
         insertedCount: json["insertedCount"],

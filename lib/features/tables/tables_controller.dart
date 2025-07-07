@@ -1,15 +1,17 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
+import 'package:dio/dio.dart' as dio;
 
 class TablesController extends GetxController {
   final apiService = DioClient().apiService;
   RxList<TableModel> tableList = RxList.empty();
+  RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
   Rx<TableModel?> selectedTable = Rx<TableModel?>(null);
   RxBool loading = true.obs;
   TextEditingController tableNameCtrl = TextEditingController();
   TextEditingController locationCtrl = TextEditingController();
-  Rx<String?> selectedStatus = Rx<String?>(null);
+  Rx<String?> selectedStatus = Rx<String?>(AppStrings.available);
   RxList<String> statusList = [
     AppStrings.available,
     AppStrings.inactive,
@@ -110,6 +112,31 @@ class TablesController extends GetxController {
         Get.back();
         Helpers.showSnackBar(AppStrings.categoryUpdatedSuccess);
       }
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void createTableBulkUpload() async {
+    Helpers.hideKeyboard();
+    try {
+      Helpers.showLoading();
+      List<dio.MultipartFile> file = await Future.wait(
+        selectedFiles.map((file) async {
+          return await dio.MultipartFile.fromFile(
+            file.path!,
+            filename: file.name,
+          );
+        }).toList(),
+      );
+      var res = await apiService.createTableBulkUpload(
+        file,
+      );
+      Helpers.dismissLoadingWidget();
+      Get.back();
+      selectedFiles.clear();
+      Helpers.showSnackBar(res.message ?? "");
+      getTableList();
     } catch (e) {
       ErrorHandler.handleError(e);
     }
