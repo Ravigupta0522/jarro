@@ -75,12 +75,14 @@ class CategoriesContent extends GetView<CategoriesController> {
   Row topActionWidget() {
     return Row(
       children: [
-        const Expanded(
+        Expanded(
           child: AppTextField(
+            textEditingController: controller.searchController,
             hintText: AppStrings.categoryTextfield,
             hintStyle: f14RegularLightGrey,
             suffixIcon: Icons.search,
             suffixIconColor: Colors.grey,
+            onTextChanged: controller.onSearchChanged,
           ),
         ),
         horizontalSpace10,
