@@ -12,6 +12,8 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      isUserApp: true,
+      isShowAppBar: false,
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(15),
         child: Column(
