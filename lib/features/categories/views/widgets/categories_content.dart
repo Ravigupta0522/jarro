@@ -53,21 +53,6 @@ class CategoriesContent extends GetView<CategoriesController> {
             ),
           ),
         )
-        /*  Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                topActionWidget(),
-                verticalSpace20,
-                Spacer(),
-            
-              
-              ],
-            ),
-          ),
-        ),*/
       ],
     );
   }
@@ -77,12 +62,11 @@ class CategoriesContent extends GetView<CategoriesController> {
       children: [
         Expanded(
           child: AppTextField(
-            textEditingController: controller.searchController,
             hintText: AppStrings.categoryTextfield,
             hintStyle: f14RegularLightGrey,
             suffixIcon: Icons.search,
             suffixIconColor: Colors.grey,
-            onTextChanged: controller.onSearchChanged,
+            onTextChanged: controller.onSearch,
           ),
         ),
         horizontalSpace10,

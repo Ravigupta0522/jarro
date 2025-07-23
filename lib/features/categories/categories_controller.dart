@@ -14,7 +14,6 @@ class CategoriesController extends GetxController {
       currentPage = 1.obs,
       limit = 20.obs;
   TextEditingController categoryNameController = TextEditingController();
-  TextEditingController searchController = TextEditingController();
   RxString searchQuery = ''.obs;
 
   @override
@@ -45,10 +44,12 @@ class CategoriesController extends GetxController {
     }
   }
 
-  void onSearchChanged(String value) {
+  void onSearch(String value) {
     searchQuery(value);
-    currentPage(1); // Reset to first page
-    getCategoryList();
+    currentPage(1);
+    if (searchQuery().length > 2 || searchQuery().isEmpty) {
+      getCategoryList();
+    }
   }
 
   void createCategory() async {
