@@ -5,7 +5,7 @@ class DashboardController extends GetxController {
   Rx<HomeScreenType> selectedScreen =
       Rx<HomeScreenType>(HomeScreenType.dashboard);
   final AuthController authController = Get.find<AuthController>();
-  String? prmData = '322023439939408761575399';
+  String? prmData = '747157090561874529127951';
   // String? prmData;
 
   @override
