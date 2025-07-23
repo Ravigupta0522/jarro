@@ -44,34 +44,37 @@ class CategoryCard extends GetWidget<CategoriesController> {
               ],
             ),
           ),
-          Column(
-            children: [
-              InkWell(
-                onTap: () {
-                  controller.selectedCategory(category.value);
-                  controller.categoryNameController.text = category.value.name!;
-                  Get.to(() => const AddCategoriesScreen());
-                },
-                child: const Icon(
-                  Icons.edit,
-                  color: AppColors.primary,
+          if (category.value.restaurantId != null)
+            Column(
+              children: [
+                InkWell(
+                  onTap: () {
+                    controller.selectedCategory(category.value);
+                    controller.categoryNameController.text =
+                        category.value.name!;
+                    Get.to(() => const AddCategoriesScreen());
+                  },
+                  child: const Icon(
+                    Icons.edit,
+                    color: AppColors.primary,
+                  ),
                 ),
-              ),
-              verticalSpace10,
-              InkWell(
-                onTap: () {
-                  Get.dialog(ConfirmationDialog(
-                    onConfirm: () => controller.deleteCategory(category.value),
-                    message: AppStrings.deleteConfirmMessage,
-                  ));
-                },
-                child: const Icon(
-                  Icons.delete,
-                  color: AppColors.red,
+                verticalSpace10,
+                InkWell(
+                  onTap: () {
+                    Get.dialog(ConfirmationDialog(
+                      onConfirm: () =>
+                          controller.deleteCategory(category.value),
+                      message: AppStrings.deleteConfirmMessage,
+                    ));
+                  },
+                  child: const Icon(
+                    Icons.delete,
+                    color: AppColors.red,
+                  ),
                 ),
-              ),
-            ],
-          )
+              ],
+            )
         ],
       ),
     );
