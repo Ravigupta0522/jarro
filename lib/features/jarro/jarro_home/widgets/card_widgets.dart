@@ -7,6 +7,7 @@ class MyCartScreen extends GetView<UserOrderController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      isUserApp: true,
       appBar: AppBar(
         title: const Text("My Cart"),
         leading: const BackButton(),

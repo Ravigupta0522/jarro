@@ -14,19 +14,21 @@ class CategoriesController extends GetxController {
       currentPage = 1.obs,
       limit = 20.obs;
   TextEditingController categoryNameController = TextEditingController();
+  RxString searchQuery = ''.obs;
+
   @override
   void onReady() {
     super.onReady();
-    getCategoryList();
+    getCategoryList(); // initial fetch
   }
 
-  Future<List<Category>> getCategoryList() async {
+  Future<List<Category>> getCategoryList({String? query}) async {
     try {
       loading(true);
       var res = await apiService.getCategoryList(
-        // query: '',
         page: currentPage(),
         limit: limit(),
+        query: query ?? searchQuery.value,
       );
       categories(res.categories);
       totalItem(res.totalCategories);
@@ -39,6 +41,14 @@ class CategoriesController extends GetxController {
       loading(false);
       ErrorHandler.handleError(e);
       return [];
+    }
+  }
+
+  void onSearch(String value) {
+    searchQuery(value);
+    currentPage(1);
+    if (searchQuery().length > 2 || searchQuery().isEmpty) {
+      getCategoryList();
     }
   }
 
