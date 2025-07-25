@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/SearchCuisine_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/card_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/notification_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/promo_card_widgets.dart';
@@ -238,12 +239,27 @@ class JarroHomeScreen extends GetView<UserOrderController> {
     );
   }
 
-  AppTextField searchBar() {
-    return const AppTextField(
-      hintText: 'What are you craving?',
-      prefixIcon: Icons.search,
+  Widget searchBar() {
+    return InkWell(
+      onTap: () {
+        Get.to(() => const SearchCuisineScreen()); // GetX navigation
+      },
+      child: const IgnorePointer(
+        ignoring: true, // Disable typing in the field
+        child: AppTextField(
+          hintText: 'What are you craving?',
+          prefixIcon: Icons.search,
+        ),
+      ),
     );
   }
+
+  // AppTextField searchBar() {
+  //   return const AppTextField(
+  //     hintText: 'What are you craving?',
+  //     prefixIcon: Icons.search,
+  //   );
+  // }
 
   Row appBarRow() {
     return Row(
