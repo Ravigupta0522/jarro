@@ -5,6 +5,7 @@ import 'package:vfoods/features/jarro/jarro_home/widgets/notification_widgets.da
 import 'package:vfoods/features/jarro/jarro_home/widgets/promo_card_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_see_all_widgets.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/special_offers_widgets.dart';
 import 'package:vfoods/features/jarro/user_order_controller.dart';
 import 'widgets/discount_banner.dart';
 
@@ -229,12 +230,20 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   }
 
   Row seeOffersText() {
-    return const Row(
+    return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text("Special Offers",
+        const Text("Special Offers",
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        Text("See All", style: TextStyle(color: AppColors.primary))
+        TextButton(
+          onPressed: () {
+            Get.to(SpecialOffersScreen());
+          },
+          child: const Text(
+            "See All",
+            style: TextStyle(color: AppColors.primary),
+          ),
+        ),
       ],
     );
   }
