@@ -4,7 +4,7 @@ import 'package:vfoods/features/jarro/jarro_home/widgets/card_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/notification_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/promo_card_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
-import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_see_all_widgets.dart';
+import 'package:vfoods/features/jarro/Recommended/views/recommended_see_all_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/special_offers_widgets.dart';
 import 'package:vfoods/features/jarro/user_order_controller.dart';
 import 'widgets/discount_banner.dart';
