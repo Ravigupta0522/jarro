@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:vfoods/features/jarro/Recommended/views/burger_item.dart';
+import 'package:vfoods/features/jarro/Recommended/views/burger/burger_item.dart';
 
-import '../../../../core/common/widgets/sizebox.dart';
-import '../../../../gen/assets.gen.dart';
+import '../../../../../core/common/widgets/sizebox.dart';
+import '../../../../../gen/assets.gen.dart';
 
-class HamburgerScreen extends StatelessWidget {
-  const HamburgerScreen({super.key});
+class PizzaScreen extends StatelessWidget {
+  const PizzaScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        title: const Text("Pizza"),
+        leading: const BackButton(),
+        actions: const [
+          Padding(padding: EdgeInsets.all(8), child: Icon(Icons.more_vert))
+        ],
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -36,8 +42,8 @@ class HamburgerScreen extends StatelessWidget {
                 ),
                 verticalSpace10,
                 BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Smokehouse',
+                  image: Assets.icons.pizza.path,
+                  title: 'Pizza Toss Pizzeria',
                   distance: "1.2 km |",
                   rating: '4.9',
                   reviews: '(2.3k)',
@@ -47,8 +53,8 @@ class HamburgerScreen extends StatelessWidget {
                 ),
                 verticalSpace10,
                 BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Backyard Burger',
+                  image: Assets.icons.pizza.path,
+                  title: 'Slice of Heaven',
                   distance: "1.2 km |",
                   rating: '4.9',
                   reviews: '(2.3k)',
@@ -57,8 +63,8 @@ class HamburgerScreen extends StatelessWidget {
                 ),
                 verticalSpace10,
                 BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
+                  image: Assets.icons.pizza.path,
+                  title: 'Golden Globe Pizza',
                   distance: "1.2 km |",
                   rating: '4.9',
                   reviews: '(2.3k)',
@@ -67,8 +73,8 @@ class HamburgerScreen extends StatelessWidget {
                 ),
                 verticalSpace10,
                 BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
+                  image: Assets.icons.pizza.path,
+                  title: 'Tower of Pizza',
                   distance: "1.2 km |",
                   rating: '4.9',
                   reviews: '(2.3k)',
@@ -77,8 +83,8 @@ class HamburgerScreen extends StatelessWidget {
                 ),
                 verticalSpace10,
                 BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
+                  image: Assets.icons.pizza.path,
+                  title: 'Slice of Italy Pizza',
                   distance: "1.2 km |",
                   rating: '4.9',
                   reviews: '(2.3k)',
@@ -87,8 +93,8 @@ class HamburgerScreen extends StatelessWidget {
                 ),
                 verticalSpace10,
                 BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
+                  image: Assets.icons.pizza.path,
+                  title: 'Tower of Pizza',
                   distance: "1.2 km |",
                   rating: '4.9',
                   reviews: '(2.3k)',
@@ -97,8 +103,8 @@ class HamburgerScreen extends StatelessWidget {
                 ),
                 verticalSpace10,
                 BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
+                  image: Assets.icons.pizza.path,
+                  title: 'Tower of Pizza',
                   distance: "1.2 km |",
                   rating: '4.9',
                   reviews: '(2.3k)',
@@ -107,8 +113,8 @@ class HamburgerScreen extends StatelessWidget {
                 ),
                 verticalSpace10,
                 BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
+                  image: Assets.icons.pizza.path,
+                  title: 'Tower of Pizza',
                   distance: "1.2 km |",
                   rating: '4.9',
                   reviews: '(2.3k)',

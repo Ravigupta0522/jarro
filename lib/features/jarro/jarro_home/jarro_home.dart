@@ -1,10 +1,12 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/jarro/Recommended/views/burger/hamburger_widgets.dart';
+import 'package:vfoods/features/jarro/Recommended/views/pizza/pizza_widget.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/SearchCuisine_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/card_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/notification_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/promo_card_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
-import 'package:vfoods/features/jarro/Recommended/views/recommended_see_all_widgets.dart';
+import 'package:vfoods/features/jarro/Recommended/views/burger/recommended_see_all_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/special_offers_widgets.dart';
 import 'package:vfoods/features/jarro/user_order_controller.dart';
 import 'widgets/discount_banner.dart';
@@ -56,13 +58,19 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                         width: 100,
                         height: 40,
                         child: PrimaryButton(
-                            onPressed: () {}, text: AppStrings.hamburger)),
+                            onPressed: () {
+                              Get.to(Get.to(HamburgerScreen()));
+                            },
+                            text: AppStrings.hamburger)),
                     horizontalSpace10,
                     SizedBox(
                         width: 70,
                         height: 40,
                         child: PrimaryButton(
-                            onPressed: () {}, text: AppStrings.pizza)),
+                            onPressed: () {
+                              Get.to(PizzaScreen());
+                            },
+                            text: AppStrings.pizza)),
                     horizontalSpace10,
                     SizedBox(
                         width: 100,

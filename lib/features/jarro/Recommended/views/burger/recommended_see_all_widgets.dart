@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:vfoods/features/jarro/Recommended/views/hamburger_widgets.dart';
+import 'package:vfoods/features/jarro/Recommended/views/burger/hamburger_widgets.dart';
+import 'package:vfoods/features/jarro/Recommended/views/pizza/pizza_widget.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
 
-import '../../../../core/common/widgets/buttons.dart';
-import '../../../../core/common/widgets/scaffold.dart';
-import '../../../../core/common/widgets/sizebox.dart';
-import '../../../../core/helpers/app_strings.dart';
-import '../../../../gen/assets.gen.dart';
+import '../../../../../core/common/widgets/buttons.dart';
+import '../../../../../core/common/widgets/scaffold.dart';
+import '../../../../../core/common/widgets/sizebox.dart';
+import '../../../../../core/helpers/app_strings.dart';
+import '../../../../../gen/assets.gen.dart';
 
 class RecommendedSeeAllScreen extends StatelessWidget {
   const RecommendedSeeAllScreen({super.key});
@@ -53,7 +54,10 @@ class RecommendedSeeAllScreen extends StatelessWidget {
                       width: 70,
                       height: 40,
                       child: PrimaryButton(
-                          onPressed: () {}, text: AppStrings.pizza)),
+                          onPressed: () {
+                            Get.to(PizzaScreen());
+                          },
+                          text: AppStrings.pizza)),
                   horizontalSpace10,
                   SizedBox(
                       width: 100,
