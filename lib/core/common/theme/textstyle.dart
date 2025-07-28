@@ -14,6 +14,9 @@ const fwsemibold = TextStyle(fontWeight: semiBold);
 
 const f10RegularBlack = AppTextStyle(10, regular, AppColors.black);
 const f10RegularWhite = AppTextStyle(10, regular, AppColors.white);
+
+const f10boldWhite = AppTextStyle(10, bold, AppColors.white);
+
 const f10RegularGrey = AppTextStyle(10, regular, AppColors.grey);
 
 const f12SemiboldBlack = AppTextStyle(12, semiBold, AppColors.black);
@@ -53,8 +56,11 @@ const f16RegularWhite = AppTextStyle(16, regular, AppColors.white);
 const f16SemiBoldGrey = AppTextStyle(16, semiBold, AppColors.grey);
 const f16BoldBoldGrey = AppTextStyle(16, bold, AppColors.grey);
 const f16BoldBoldWhite = AppTextStyle(16, bold, AppColors.white);
+const f16BoldBlack = AppTextStyle(16, bold, AppColors.black);
+
 const f16SemiBoldWhite = AppTextStyle(16, semiBold, AppColors.white);
 const f16RegularBlack = AppTextStyle(16, regular, AppColors.black);
+
 const f16RegularRed = AppTextStyle(16, regular, AppColors.red);
 
 const f24ExtraboldPrimary =

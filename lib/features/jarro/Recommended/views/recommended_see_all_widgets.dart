@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:vfoods/features/jarro/Recommended/views/hamburger_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
 
 import '../../../../core/common/widgets/buttons.dart';
@@ -42,7 +44,10 @@ class RecommendedSeeAllScreen extends StatelessWidget {
                       width: 100,
                       height: 40,
                       child: PrimaryButton(
-                          onPressed: () {}, text: AppStrings.hamburger)),
+                          onPressed: () {
+                            Get.to(HamburgerScreen());
+                          },
+                          text: AppStrings.hamburger)),
                   horizontalSpace10,
                   SizedBox(
                       width: 70,
