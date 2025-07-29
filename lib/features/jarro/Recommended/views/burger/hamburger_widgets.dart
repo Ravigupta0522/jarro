@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:vfoods/features/jarro/Recommended/views/burger/burger_item.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/desert_foodItem_card.dart';
 
-import '../../../../../core/common/widgets/sizebox.dart';
 import '../../../../../gen/assets.gen.dart';
+//import '../../../../gen/assets.gen.dart';
 
 class HamburgerScreen extends StatelessWidget {
   const HamburgerScreen({super.key});
@@ -10,6 +10,7 @@ class HamburgerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF9F9F9),
       appBar: AppBar(
         title: const Text("Humburger"),
         leading: const BackButton(),
@@ -17,136 +18,107 @@ class HamburgerScreen extends StatelessWidget {
           Padding(padding: EdgeInsets.all(8), child: Icon(Icons.more_vert))
         ],
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
+      body: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  Wrap(
+                    spacing: 10,
                     children: [
-                      Wrap(
-                        spacing: 10,
-                        children: [
-                          _chipButton("Filter", Icons.filter_list),
-                          _chipButton("Sort", Icons.sort),
-                          _chipButton("Promo", null),
-                          _chipButton("Self Pick", null),
-                        ],
-                      ),
+                      _chipButton("Filter", Icons.filter_list),
+                      _chipButton("Sort", Icons.sort),
+                      _chipButton("Promo", null),
+                      _chipButton("Self Pick", null),
                     ],
                   ),
-                ),
-                verticalSpace10,
-                BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Smokehouse',
-                  distance: "1.2 km |",
-                  rating: '4.9',
-                  reviews: '(2.3k)',
-                  price: '\$2.00',
-                  isFavorite: true,
-                  isPromo: true,
-                ),
-                verticalSpace10,
-                BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Backyard Burger',
-                  distance: "1.2 km |",
-                  rating: '4.9',
-                  reviews: '(2.3k)',
-                  price: '\$2.00',
-                  isFavorite: true,
-                ),
-                verticalSpace10,
-                BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
-                  distance: "1.2 km |",
-                  rating: '4.9',
-                  reviews: '(2.3k)',
-                  price: '\$2.00',
-                  isFavorite: true,
-                ),
-                verticalSpace10,
-                BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
-                  distance: "1.2 km |",
-                  rating: '4.9',
-                  reviews: '(2.3k)',
-                  price: '\$2.00',
-                  isFavorite: true,
-                ),
-                verticalSpace10,
-                BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
-                  distance: "1.2 km |",
-                  rating: '4.9',
-                  reviews: '(2.3k)',
-                  price: '\$2.00',
-                  isFavorite: true,
-                ),
-                verticalSpace10,
-                BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
-                  distance: "1.2 km |",
-                  rating: '4.9',
-                  reviews: '(2.3k)',
-                  price: '\$2.00',
-                  isFavorite: true,
-                ),
-                verticalSpace10,
-                BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
-                  distance: "1.2 km |",
-                  rating: '4.9',
-                  reviews: '(2.3k)',
-                  price: '\$2.00',
-                  isFavorite: true,
-                ),
-                verticalSpace10,
-                BurgerItemCard(
-                  image: Assets.icons.burger.path,
-                  title: 'Burger Basement',
-                  distance: "1.2 km |",
-                  rating: '4.9',
-                  reviews: '(2.3k)',
-                  price: '\$2.00',
-                  isFavorite: true,
-                ),
-              ],
+                ],
+              ),
             ),
+            //FilterChipsRow(),
           ),
-        ),
+          const Expanded(child: FoodList()),
+        ],
       ),
     );
   }
 }
 
-class FilterChipWidget extends StatelessWidget {
-  final String label;
-  const FilterChipWidget({super.key, required this.label});
+class FoodList extends StatelessWidget {
+  const FoodList({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        side: const BorderSide(color: Colors.green),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-        foregroundColor: Colors.green,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    final items = [
+      FoodItem(
+        image: Assets.icons.burger.path,
+        title: 'Burger Smokhouse',
+        distance: '1.4 km |',
+        rating: '4.8',
+        reviews: '(2.8k)',
+        price: '\$1.50',
+        promo: true,
+        liked: false,
       ),
-      onPressed: () {},
-      child: Text(label),
+      FoodItem(
+        image: Assets.icons.burger.path,
+        title: 'Backyard Burgers',
+        distance: '1.4 km |',
+        rating: '4.8',
+        reviews: '(2.8k)',
+        price: '\$8.50',
+        promo: false,
+        liked: true,
+      ),
+      FoodItem(
+        image: Assets.icons.burger.path,
+        title: 'Burger Basement',
+        distance: '1.4 km |',
+        rating: '4.8',
+        reviews: '(2.8k)',
+        price: '\$5.00',
+        promo: false,
+        liked: false,
+      ),
+      FoodItem(
+        image: Assets.icons.burger.path,
+        title: 'Beefcakes Burger',
+        distance: '1.4 km |',
+        rating: '4.8',
+        reviews: '(2.8k)',
+        price: '\$2.00',
+        promo: false,
+        liked: false,
+      ),
+      FoodItem(
+        image: Assets.icons.burger.path,
+        title: 'Toasty Buns Burgers',
+        distance: '1.4 km |',
+        rating: '4.8',
+        reviews: '(2.8k)',
+        price: '\$6.00',
+        promo: false,
+        liked: false,
+      ),
+      FoodItem(
+        image: Assets.icons.burger.path,
+        title: 'Beefcakes Burger',
+        distance: '2.0 km',
+        rating: '4.6',
+        reviews: '(1.8k)',
+        price: '\$2.00',
+        promo: true,
+        liked: false,
+      ),
+    ];
+
+    return ListView.builder(
+      itemCount: items.length,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      itemBuilder: (_, index) => FoodCard(item: items[index]),
     );
   }
 }
