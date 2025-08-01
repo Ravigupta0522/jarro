@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vfoods/features/jarro/jarro_home/widgets/desert_foodItem_card.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
 
 import '../../../../../gen/assets.gen.dart';
 //import '../../../../gen/assets.gen.dart';
@@ -52,73 +52,17 @@ class FoodList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = [
-      FoodItem(
-        image: Assets.icons.burger.path,
-        title: 'Burger Smokhouse',
-        distance: '1.4 km |',
-        rating: '4.8',
-        reviews: '(2.8k)',
-        price: '\$1.50',
-        promo: true,
-        liked: false,
-      ),
-      FoodItem(
-        image: Assets.icons.burger.path,
-        title: 'Backyard Burgers',
-        distance: '1.4 km |',
-        rating: '4.8',
-        reviews: '(2.8k)',
-        price: '\$8.50',
-        promo: false,
-        liked: true,
-      ),
-      FoodItem(
-        image: Assets.icons.burger.path,
-        title: 'Burger Basement',
-        distance: '1.4 km |',
-        rating: '4.8',
-        reviews: '(2.8k)',
-        price: '\$5.00',
-        promo: false,
-        liked: false,
-      ),
-      FoodItem(
-        image: Assets.icons.burger.path,
-        title: 'Beefcakes Burger',
-        distance: '1.4 km |',
-        rating: '4.8',
-        reviews: '(2.8k)',
-        price: '\$2.00',
-        promo: false,
-        liked: false,
-      ),
-      FoodItem(
-        image: Assets.icons.burger.path,
-        title: 'Toasty Buns Burgers',
-        distance: '1.4 km |',
-        rating: '4.8',
-        reviews: '(2.8k)',
-        price: '\$6.00',
-        promo: false,
-        liked: false,
-      ),
-      FoodItem(
-        image: Assets.icons.burger.path,
-        title: 'Beefcakes Burger',
-        distance: '2.0 km',
-        rating: '4.6',
-        reviews: '(1.8k)',
-        price: '\$2.00',
-        promo: true,
-        liked: false,
-      ),
-    ];
-
     return ListView.builder(
-      itemCount: items.length,
+      itemCount: 5,
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      itemBuilder: (_, index) => FoodCard(item: items[index]),
+      itemBuilder: (_, index) => RecommendedFoodCard(
+        image: Assets.icons.pizza.path,
+        title: 'Vegetarian Noodles',
+        rating: '4.9',
+        reviews: '(2.3k)',
+        price: '\$2.00',
+        isFavorite: true,
+      ),
     );
   }
 }
