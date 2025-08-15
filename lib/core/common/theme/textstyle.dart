@@ -63,6 +63,8 @@ const f16RegularBlack = AppTextStyle(16, regular, AppColors.black);
 
 const f16RegularRed = AppTextStyle(16, regular, AppColors.red);
 
+const f18BoldBlack = AppTextStyle(18, bold, AppColors.black);
+
 const f24ExtraboldPrimary =
     AppTextStyle(24, extraBold, AppColors.primaryAmazon);
 
@@ -73,6 +75,10 @@ const f22SemiboldPrimary = AppTextStyle(22, semiBold, AppColors.primary);
 
 const f26BoldWhite = AppTextStyle(26, bold, AppColors.white);
 const f26BoldBlack = AppTextStyle(26, bold, AppColors.black);
+
+const f40BoldBlack = AppTextStyle(40, bold, AppColors.black);
+
+const f48BoldBlack = AppTextStyle(40, bold, AppColors.black);
 
 const f14SemiBoldLinkPrimary = AppTextStyle(14, semiBold, AppColors.primary,
     decoration: TextDecoration.underline);

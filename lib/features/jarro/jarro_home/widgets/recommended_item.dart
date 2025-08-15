@@ -1,4 +1,4 @@
-import 'package:vfoods/features/jarro/jarro_home/widgets/food_details_widgets.dart';
+import 'package:vfoods/features/jarro/food_details/views/food_details_widgets.dart';
 
 import '../../../../core/helpers/exports.dart';
 
