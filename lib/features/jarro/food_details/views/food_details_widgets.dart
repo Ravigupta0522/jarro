@@ -65,8 +65,8 @@ class FoodDetailsScreen extends StatelessWidget {
                     // Title + Arrow
                     InkWell(
                       onTap: () {
-                        Get.to(() => FoodDetailInfoScreen());
-                        // Get.to(FoodDetailInfoScreen());
+                        //Get.to(() => FoodDetailInfoScreen());
+                        Get.to(FoodDetailInfoScreen());
                       },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -87,8 +87,8 @@ class FoodDetailsScreen extends StatelessWidget {
                     // Rating
                     InkWell(
                       onTap: () {
-                        Get.to(() => RatingsReviewsPage());
-                        //Get.to(RatingsReviewsPage());
+                        //Get.to(() => RatingsReviewsPage());
+                        Get.to(RatingsReviewsPage());
                       },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -125,9 +125,8 @@ class FoodDetailsScreen extends StatelessWidget {
                     // Offers available
                     InkWell(
                       onTap: () {
-                        Get.to(() => OffersPage());
-
-                        // Get.to(OffersPage());
+                        // Get.to(() => OffersPage());
+                        Get.to(OffersPage());
                       },
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,

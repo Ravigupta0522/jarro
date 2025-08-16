@@ -356,30 +356,30 @@ class JarroHomeScreen extends GetView<UserOrderController> {
     );
   }
 
-  Widget promoCard(String name, String distance, double rating, String price,
-      String oldPrice) {
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      margin: const EdgeInsets.only(top: 12),
-      child: ListTile(
-        leading: ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: Container(width: 60, height: 60, color: Colors.green[100]),
-        ),
-        title: Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
-        subtitle: Text("⭐ $rating"),
-        trailing: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(price,
-                style: const TextStyle(
-                    color: Colors.green, fontWeight: FontWeight.bold)),
-            Text(oldPrice,
-                style: const TextStyle(
-                    decoration: TextDecoration.lineThrough, fontSize: 12))
-          ],
-        ),
-      ),
-    );
-  }
+//   Widget promoCard(String name, String distance, double rating, String price,
+//       String oldPrice) {
+//     return Card(
+//       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+//       margin: const EdgeInsets.only(top: 12),
+//       child: ListTile(
+//         leading: ClipRRect(
+//           borderRadius: BorderRadius.circular(8),
+//           child: Container(width: 60, height: 60, color: Colors.green[100]),
+//         ),
+//         title: Text(name, style: const TextStyle(fontWeight: FontWeight.bold)),
+//         subtitle: Text("⭐ $rating"),
+//         trailing: Column(
+//           mainAxisAlignment: MainAxisAlignment.center,
+//           children: [
+//             Text(price,
+//                 style: const TextStyle(
+//                     color: Colors.green, fontWeight: FontWeight.bold)),
+//             Text(oldPrice,
+//                 style: const TextStyle(
+//                     decoration: TextDecoration.lineThrough, fontSize: 12))
+//           ],
+//         ),
+//       ),
+//     );
+//   }
 }
