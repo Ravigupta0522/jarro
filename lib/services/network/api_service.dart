@@ -115,7 +115,7 @@ abstract class ApiService {
     @Path("id") String menuId,
   );
   @POST("/api/auth/send-otp")
-  Future<SendeOtpResponse> createSendOtp(@Body() SendeOtpRequest request);
+  Future<SendOtpResponse> createSendOtp(@Body() SendeOtpRequest request);
 
   @POST("/api/auth/verify-otp")
   Future<CreateVerifyOtpResponse> createVerifyOtp(
