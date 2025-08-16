@@ -68,13 +68,12 @@ class OordrSammry extends StatelessWidget {
                       verticalSpace5,
                       const Icon(Icons.star, size: 14, color: Colors.orange),
                       verticalSpace5,
-                      Text(rating, style: const TextStyle(fontSize: 12)),
+                      Text(rating, style: f12RegularBlack),
                       verticalSpace5,
-                      Text(reviews,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          )),
+                      Text(
+                        reviews,
+                        style: f12RegularGrey,
+                      ),
                     ],
                   ),
                   verticalSpace5,

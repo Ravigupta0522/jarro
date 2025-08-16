@@ -69,6 +69,7 @@ const f24ExtraboldPrimary =
     AppTextStyle(24, extraBold, AppColors.primaryAmazon);
 
 const f20RegularGrey = AppTextStyle(20, regular, AppColors.grey);
+const f20BoldBlack = AppTextStyle(20, bold, AppColors.black);
 
 const f22SemiboldBlack = AppTextStyle(22, semiBold, AppColors.black);
 const f22SemiboldPrimary = AppTextStyle(22, semiBold, AppColors.primary);

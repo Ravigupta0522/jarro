@@ -59,11 +59,10 @@ class _SaladUIState extends State<SaladUI> {
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
-                //crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     'Mixed Vegetable Salad',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    style: f20BoldBlack,
                   ),
                   SizedBox(height: 8),
                   Text(

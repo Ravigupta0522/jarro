@@ -31,7 +31,7 @@ class _CheckoutUIState extends State<CheckoutUI> {
                 children: [
                   Text(
                     'Order Summary',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: f16BoldBlack,
                   ),
                   OutlinedButton(
                     onPressed: () {},
@@ -84,14 +84,14 @@ Widget priceRow(String title, String value, {bool bold = false}) {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title,
-            style: TextStyle(
-              fontWeight: bold ? FontWeight.bold : FontWeight.normal,
-            )),
-        Text(value,
-            style: TextStyle(
-              fontWeight: bold ? FontWeight.bold : FontWeight.normal,
-            )),
+        Text(
+          title,
+          style: f12BoldBlack,
+        ),
+        Text(
+          value,
+          style: f12BoldBlack,
+        ),
       ],
     ),
   );
