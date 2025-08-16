@@ -36,7 +36,7 @@ class SetNewPasswordWidget extends GetWidget<AuthController> {
 
   AppTextField confirmPassTextfield() {
     return AppTextField(
-      textEditingController: controller.confirmPasswordctrl,
+      textEditingController: controller.confirmPasswordCtrl,
       hintText: AppStrings.confirmPassword,
       titleText: AppStrings.confirmPassword,
     );
@@ -44,7 +44,7 @@ class SetNewPasswordWidget extends GetWidget<AuthController> {
 
   AppTextField newPassTextfield() {
     return AppTextField(
-      textEditingController: controller.newPasswordctrl,
+      textEditingController: controller.newPasswordCtrl,
       hintText: AppStrings.password,
       titleText: AppStrings.newPassword,
     );
@@ -61,27 +61,27 @@ class SetNewPasswordWidget extends GetWidget<AuthController> {
 
   bool validateNewPassword() {
     // Check if new password is empty
-    if (controller.newPasswordctrl.text.trim().isEmpty) {
+    if (controller.newPasswordCtrl.text.trim().isEmpty) {
       Helpers.showSnackBar(AppStrings.enterNewPassword);
       return false;
     }
 
     // Check if confirm password is empty
-    if (controller.confirmPasswordctrl.text.trim().isEmpty) {
+    if (controller.confirmPasswordCtrl.text.trim().isEmpty) {
       Helpers.showSnackBar(AppStrings.confirmNewPassword);
       return false;
     }
 
     // Check new password length
-    if (controller.newPasswordctrl.text.trim().length < 6) {
+    if (controller.newPasswordCtrl.text.trim().length < 6) {
       // Adjust minimum length as needed
       Helpers.showSnackBar(AppStrings.passwordLengthError);
       return false;
     }
 
     // Check if new password and confirm password match
-    if (controller.newPasswordctrl.text.trim() !=
-        controller.confirmPasswordctrl.text.trim()) {
+    if (controller.newPasswordCtrl.text.trim() !=
+        controller.confirmPasswordCtrl.text.trim()) {
       Helpers.showSnackBar(AppStrings.passwordsDoNotMatch);
       return false;
     }
