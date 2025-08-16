@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:vfoods/core/common/widgets/buttons.dart';
 import 'package:vfoods/features/jarro/food_details/views/food_detailInfo_widgets.dart';
 import 'package:vfoods/features/jarro/food_details/views/offer_available_widgets.dart';
 import 'package:vfoods/features/jarro/food_details/views/rating_reviews_widgets.dart';
@@ -8,6 +9,7 @@ import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
 
 import '../../../../core/common/widgets/sizebox.dart';
 import '../../../../gen/assets.gen.dart';
+import '../../add_cart/views/cheakout_widgets.dart';
 
 class FoodDetailsScreen extends StatelessWidget {
   const FoodDetailsScreen({super.key});
@@ -142,7 +144,13 @@ class FoodDetailsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    // const SizedBox(height: 24),
+                    verticalSpace20,
+                    PrimaryButton(
+                      onPressed: () {
+                        Get.to(CheckoutUI());
+                      },
+                      text: 'Add to Basket - \$${(12.0).toStringAsFixed(2)}',
+                    ),
                     verticalSpace10,
                     verticalSpace10,
                     verticalSpace10,

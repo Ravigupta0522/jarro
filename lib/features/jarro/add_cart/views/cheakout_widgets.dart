@@ -34,7 +34,9 @@ class _CheckoutUIState extends State<CheckoutUI> {
                     style: f16BoldBlack,
                   ),
                   OutlinedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Get.close(2);
+                    },
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(color: Colors.green),
                       shape: RoundedRectangleBorder(
