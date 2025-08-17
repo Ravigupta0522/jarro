@@ -118,39 +118,33 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                 ),
               );
             }),
-            verticalSpace10,
-            RecommendedFoodCard(
-              image: Assets.icons.pizza.path,
-              title: 'Vegetarian Noodles',
-              rating: '4.9',
-              reviews: '(2.3k)',
-              price: '\$2.00',
-              isFavorite: true,
-            ),
-            RecommendedFoodCard(
-              image: Assets.icons.pizza.path,
-              title: 'Vegetarian Noodles',
-              rating: '4.9',
-              reviews: '(2.3k)',
-              price: '\$2.00',
-              isFavorite: true,
-            ),
-            RecommendedFoodCard(
-              image: Assets.icons.pizza.path,
-              title: 'Vegetarian Noodles',
-              rating: '4.9',
-              reviews: '(2.3k)',
-              price: '\$2.00',
-              isFavorite: true,
-            ),
-            RecommendedFoodCard(
-              image: Assets.icons.pizza.path,
-              title: 'Vegetarian Noodles',
-              rating: '4.9',
-              reviews: '(2.3k)',
-              price: '\$2.00',
-              isFavorite: true,
-            ),
+            Obx(() {
+              if (controller.loading.value) {
+                return const Center(child: CircularProgressIndicator());
+              }
+
+              if (controller.menuList.isEmpty) {
+                return const Center(child: Text("No items found"));
+              }
+
+              return ListView.builder(
+                itemCount: controller.menuList.length,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  final item = controller.menuList[index];
+
+                  return RecommendedFoodCard(
+                    image: Assets.icons.pizza.path,
+                    title: item.name.toString(),
+                    price: "₹${item.price}",
+                    rating: "4.5",
+                    reviews: '100',
+                    isFavorite: false,
+                  );
+                },
+              );
+            })
           ],
         ),
       ),
