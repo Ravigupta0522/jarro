@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro/add_cart/views/order_summry_widgets.dart';
+import 'package:vfoods/features/jarro/add_cart/views/successful_dialogbox.dart';
 
 class CheckoutUI extends StatefulWidget {
   @override
@@ -35,7 +36,7 @@ class _CheckoutUIState extends State<CheckoutUI> {
                   ),
                   OutlinedButton(
                     onPressed: () {
-                      Get.close(2);
+                      Get.close(3);
                     },
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(color: Colors.green),
@@ -67,7 +68,7 @@ class _CheckoutUIState extends State<CheckoutUI> {
               priceRow("Total", "\$26.00", bold: true),
               PrimaryButton(
                 onPressed: () {
-                  Get.to(CheckoutUI());
+                  Get.dialog(SuccessfulOrdrDialogbox());
                 },
                 text: 'Place Order - \$${(26.0 * quantity).toStringAsFixed(2)}',
               )

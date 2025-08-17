@@ -1,12 +1,12 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro/add_cart/views/cheakout_widgets.dart';
 
-class SaladUI extends StatefulWidget {
+class AddCartScreen extends StatefulWidget {
   @override
-  _SaladUIState createState() => _SaladUIState();
+  _AddCartScreenState createState() => _AddCartScreenState();
 }
 
-class _SaladUIState extends State<SaladUI> {
+class _AddCartScreenState extends State<AddCartScreen> {
   int quantity = 1;
 
   void increaseQuantity() => setState(() => quantity++);

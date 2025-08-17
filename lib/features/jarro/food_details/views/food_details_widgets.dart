@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vfoods/core/common/widgets/buttons.dart';
+import 'package:vfoods/features/jarro/add_cart/views/add_cart.dart';
 import 'package:vfoods/features/jarro/food_details/views/food_detailInfo_widgets.dart';
 import 'package:vfoods/features/jarro/food_details/views/offer_available_widgets.dart';
 import 'package:vfoods/features/jarro/food_details/views/rating_reviews_widgets.dart';
@@ -9,7 +10,6 @@ import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
 
 import '../../../../core/common/widgets/sizebox.dart';
 import '../../../../gen/assets.gen.dart';
-import '../../add_cart/views/cheakout_widgets.dart';
 
 class FoodDetailsScreen extends StatelessWidget {
   const FoodDetailsScreen({super.key});
@@ -67,7 +67,6 @@ class FoodDetailsScreen extends StatelessWidget {
                     // Title + Arrow
                     InkWell(
                       onTap: () {
-                        //Get.to(() => FoodDetailInfoScreen());
                         Get.to(FoodDetailInfoScreen());
                       },
                       child: Row(
@@ -89,7 +88,6 @@ class FoodDetailsScreen extends StatelessWidget {
                     // Rating
                     InkWell(
                       onTap: () {
-                        //Get.to(() => RatingsReviewsPage());
                         Get.to(RatingsReviewsPage());
                       },
                       child: Row(
@@ -127,7 +125,6 @@ class FoodDetailsScreen extends StatelessWidget {
                     // Offers available
                     InkWell(
                       onTap: () {
-                        // Get.to(() => OffersPage());
                         Get.to(OffersPage());
                       },
                       child: const Row(
@@ -147,9 +144,9 @@ class FoodDetailsScreen extends StatelessWidget {
                     verticalSpace20,
                     PrimaryButton(
                       onPressed: () {
-                        Get.to(CheckoutUI());
+                        Get.to(AddCartScreen());
                       },
-                      text: 'Add to Basket - \$${(12.0).toStringAsFixed(2)}',
+                      text: 'Order Now',
                     ),
                     verticalSpace10,
                     verticalSpace10,
