@@ -1,5 +1,4 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/jarro/add_cart/views/add_cart.dart';
 import 'package:vfoods/features/jarro/food_details/views/food_details_widgets.dart';
 
 class PromoFoodCard extends StatelessWidget {
