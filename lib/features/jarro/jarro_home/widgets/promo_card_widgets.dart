@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/jarro/food_details/views/food_details_widgets.dart';
 
 class PromoFoodCard extends StatelessWidget {
   final String image;
@@ -24,88 +25,93 @@ class PromoFoodCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 200,
-      margin: const EdgeInsets.all(5),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.3),
-            blurRadius: 10,
-            offset: const Offset(0, 5),
-          )
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Stack(
-            children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(20),
-                  topRight: Radius.circular(20),
-                ),
-                child: Image.asset(image,
-                    width: double.infinity, height: 150, fit: BoxFit.cover),
-              ),
-              Positioned(
-                top: 10,
-                left: 10,
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(tag, style: f12SemiboldWhite),
-                ),
-              ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    return InkWell(
+      onTap: () {
+        Get.to(FoodDetailsScreen());
+      },
+      child: Container(
+        width: 200,
+        margin: const EdgeInsets.all(5),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.3),
+              blurRadius: 10,
+              offset: const Offset(0, 5),
+            )
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Stack(
               children: [
-                Text(title,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.bold, fontSize: 16)),
-                horizontalSpace10,
-                Row(
-                  children: [
-                    verticalSpace5,
-                    const Icon(Icons.star, color: AppColors.orange, size: 14),
-                    horizontalSpace5,
-                    Text(rating, style: const TextStyle(fontSize: 12)),
-                    verticalSpace5,
-                    Text(reviews, style: f10RegularGrey)
-                  ],
+                ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(20),
+                    topRight: Radius.circular(20),
+                  ),
+                  child: Image.asset(image,
+                      width: double.infinity, height: 150, fit: BoxFit.cover),
                 ),
-                verticalSpace10,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Text(price,
-                            style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.primary)),
-                        verticalSpace5,
-                      ],
+                Positioned(
+                  top: 10,
+                  left: 10,
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(8),
                     ),
-                    const Icon(Icons.favorite_border, color: AppColors.red)
-                  ],
-                )
+                    child: Text(tag, style: f12SemiboldWhite),
+                  ),
+                ),
               ],
             ),
-          )
-        ],
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 16)),
+                  horizontalSpace10,
+                  Row(
+                    children: [
+                      verticalSpace5,
+                      const Icon(Icons.star, color: AppColors.orange, size: 14),
+                      horizontalSpace5,
+                      Text(rating, style: const TextStyle(fontSize: 12)),
+                      verticalSpace5,
+                      Text(reviews, style: f10RegularGrey)
+                    ],
+                  ),
+                  verticalSpace10,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Text(price,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.primary)),
+                          verticalSpace5,
+                        ],
+                      ),
+                      const Icon(Icons.favorite_border, color: AppColors.red)
+                    ],
+                  )
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
