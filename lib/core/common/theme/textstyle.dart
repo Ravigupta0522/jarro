@@ -14,6 +14,9 @@ const fwsemibold = TextStyle(fontWeight: semiBold);
 
 const f10RegularBlack = AppTextStyle(10, regular, AppColors.black);
 const f10RegularWhite = AppTextStyle(10, regular, AppColors.white);
+
+const f10boldWhite = AppTextStyle(10, bold, AppColors.white);
+
 const f10RegularGrey = AppTextStyle(10, regular, AppColors.grey);
 
 const f12SemiboldBlack = AppTextStyle(12, semiBold, AppColors.black);
@@ -53,20 +56,31 @@ const f16RegularWhite = AppTextStyle(16, regular, AppColors.white);
 const f16SemiBoldGrey = AppTextStyle(16, semiBold, AppColors.grey);
 const f16BoldBoldGrey = AppTextStyle(16, bold, AppColors.grey);
 const f16BoldBoldWhite = AppTextStyle(16, bold, AppColors.white);
+const f16BoldBlack = AppTextStyle(16, bold, AppColors.black);
+
 const f16SemiBoldWhite = AppTextStyle(16, semiBold, AppColors.white);
 const f16RegularBlack = AppTextStyle(16, regular, AppColors.black);
+
 const f16RegularRed = AppTextStyle(16, regular, AppColors.red);
+
+const f18BoldBlack = AppTextStyle(18, bold, AppColors.black);
+const f18BoldGreen = AppTextStyle(18, bold, AppColors.green);
 
 const f24ExtraboldPrimary =
     AppTextStyle(24, extraBold, AppColors.primaryAmazon);
 
 const f20RegularGrey = AppTextStyle(20, regular, AppColors.grey);
+const f20BoldBlack = AppTextStyle(20, bold, AppColors.black);
 
 const f22SemiboldBlack = AppTextStyle(22, semiBold, AppColors.black);
 const f22SemiboldPrimary = AppTextStyle(22, semiBold, AppColors.primary);
 
 const f26BoldWhite = AppTextStyle(26, bold, AppColors.white);
 const f26BoldBlack = AppTextStyle(26, bold, AppColors.black);
+
+const f40BoldBlack = AppTextStyle(40, bold, AppColors.black);
+
+const f48BoldBlack = AppTextStyle(40, bold, AppColors.black);
 
 const f14SemiBoldLinkPrimary = AppTextStyle(14, semiBold, AppColors.primary,
     decoration: TextDecoration.underline);
