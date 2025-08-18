@@ -63,7 +63,6 @@ class _CheckoutUIState extends State<CheckoutUI> {
               buildOptionTile(Icons.local_offer, 'Get Discounts'),
               // Price details
               priceRow("Subtotal", "\$24.00"),
-              priceRow("Delivery Fee", "\$2.00"),
               const Divider(),
               priceRow("Total", "\$26.00", bold: true),
               PrimaryButton(
