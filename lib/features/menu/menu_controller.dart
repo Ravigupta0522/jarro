@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:vfoods/core/helpers/exports.dart';
 
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
@@ -27,6 +29,7 @@ class AppMenuController extends GetxController {
   void onReady() {
     super.onReady();
     getMenuList();
+    getCategoryList();
   }
 
   void getMenuList() async {
@@ -100,9 +103,54 @@ class AppMenuController extends GetxController {
     menuNameCtrl.text = selectedMenu()!.name!;
     priceCtrl.text = selectedMenu()!.price.toString();
     descriptionCtrl.text = selectedMenu()!.description ?? "";
+
     selectedCategory.value =
         categories.firstWhereOrNull((e) => e.id == selectedMenu()!.categoryId);
     Get.to(const AddMenuScreen());
+  }
+
+  void updateMenu() async {
+    Helpers.hideKeyboard();
+    try {
+      Helpers.showLoading();
+      List<dio.MultipartFile> files = [];
+      if (selectedImages.isNotEmpty) {
+        files = await Future.wait(
+          selectedImages.map((img) async {
+            return await dio.MultipartFile.fromFile(
+              img.path!,
+              filename: img.name,
+            );
+          }).toList(),
+        );
+      }
+      var res = await apiService.updateMenu(
+        selectedMenu.value!.id!,
+        files,
+        selectedCategory.value!.id!,
+        descriptionCtrl.text.trim(),
+        menuNameCtrl.text.trim(),
+        double.tryParse(priceCtrl.text) ?? 0,
+      );
+
+      Helpers.dismissLoadingWidget();
+
+      if (res.menuItem != null) {
+        var index = menuList.indexWhere((m) => m.id == selectedMenu.value!.id);
+        if (index != -1) {
+          menuList[index] = res.menuItem!;
+          menuList.refresh();
+        }
+
+        resetController();
+        Get.back();
+        Helpers.showSnackBar(AppStrings.menuItemUpdatedSuccess);
+        log("Menu item updated: ${res.menuItem.name}");
+      }
+    } catch (e) {
+      Helpers.dismissLoadingWidget();
+      ErrorHandler.handleError(e);
+    }
   }
 
   void deleteMenu(MenuItem menu) async {

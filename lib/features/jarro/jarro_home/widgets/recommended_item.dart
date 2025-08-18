@@ -1,8 +1,12 @@
+
+import 'package:vfoods/features/jarro/user_order_controller.dart';
+
 import 'package:vfoods/features/jarro/food_details/views/food_details_widgets.dart';
+
 
 import '../../../../core/helpers/exports.dart';
 
-class RecommendedFoodCard extends StatelessWidget {
+class RecommendedFoodCard extends GetView<UserOrderController> {
   final String image;
   final String title;
   final String price;
