@@ -1,7 +1,8 @@
+import 'package:vfoods/features/menu/menu_controller.dart';
 import 'package:vfoods/features/menu/views/widgets/menu_widgets.dart';
 import '../../../core/helpers/exports.dart';
 
-class MenuScreen extends GetView<MenuController> {
+class MenuScreen extends GetView<AppMenuController> {
   const MenuScreen({super.key});
 
   @override

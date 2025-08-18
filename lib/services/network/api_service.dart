@@ -106,6 +106,17 @@ abstract class ApiService {
     @Part(name: "price") double price,
   );
 
+  @PUT("/api/menu/{id}")
+  @MultiPart()
+  Future<CreateMenuResponse> updateMenu(
+    @Path("id") String menuId,
+    @Part(name: "images") List<MultipartFile> files,
+    @Part(name: "categoryId") String categoryId,
+    @Part(name: "description") String description,
+    @Part(name: "name") String name,
+    @Part(name: "price") double price,
+  );
+
   @POST("/api/menu/bulk-upload")
   @MultiPart()
   Future<BulkUploadResponse> createMenuBulkUpload(
