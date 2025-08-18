@@ -96,7 +96,13 @@ class AddMenuContent extends GetView<AppMenuController> {
   Row topActionButton() {
     return Row(
       children: [
-        const Text(AppStrings.addMenu, style: f22SemiboldPrimary),
+        Text(
+          (controller.selectedMenu.value != null &&
+                  controller.selectedMenu.value!.id != null)
+              ? AppStrings.updateMenu
+              : AppStrings.addMenu,
+          style: f22SemiboldPrimary,
+        ),
         const Spacer(),
         SizedBox(
             width: 100,
@@ -129,7 +135,14 @@ class AddMenuContent extends GetView<AppMenuController> {
   }
 
   PrimaryButton saveMenu() {
-    return PrimaryButton(onPressed: () => onSave(), text: AppStrings.save);
+    // agar selectedMenu null hai ya id empty hai → Create
+    final isUpdate = controller.selectedMenu.value != null &&
+        controller.selectedMenu.value!.id != null;
+
+    return PrimaryButton(
+      onPressed: () => onSave(),
+      text: isUpdate ? AppStrings.update : AppStrings.save,
+    );
   }
 
   AppTextField foodBio() {
@@ -168,7 +181,7 @@ class AddMenuContent extends GetView<AppMenuController> {
 
   void onSave() {
     if (validateMenuForm()) {
-      isEdit ? controller.onEditMenuTap() : controller.createMenu();
+      isEdit ? controller.updateMenu() : controller.createMenu();
     }
   }
 

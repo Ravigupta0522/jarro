@@ -11,80 +11,82 @@ String createMenuResponseToJson(CreateMenuResponse data) =>
     json.encode(data.toJson());
 
 class CreateMenuResponse {
-  MenuItem? menuItem;
+  String message;
+  MenuItem menuItem;
 
   CreateMenuResponse({
-    this.menuItem,
+    required this.message,
+    required this.menuItem,
   });
 
   factory CreateMenuResponse.fromJson(Map<String, dynamic> json) =>
       CreateMenuResponse(
-        menuItem: json["menuItem"] == null
-            ? null
-            : MenuItem.fromJson(json["menuItem"]),
+        message: json["message"],
+        menuItem: MenuItem.fromJson(json["menuItem"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "menuItem": menuItem?.toJson(),
+        "message": message,
+        "menuItem": menuItem.toJson(),
       };
 }
 
 class MenuItem {
-  String? restaurantId;
-  String? categoryId;
-  String? name;
-  String? description;
-  double? price;
-  List<String>? imageUrls;
-  String? id;
-  DateTime? createdAt;
-  DateTime? updatedAt;
-  int? v;
+  String id;
+  String restaurantId;
+  String categoryId;
+  String name;
+  String description;
+  double price;
+  List<dynamic> imageUrls;
+  bool isAvailable;
+  DateTime createdAt;
+  DateTime updatedAt;
+  int v;
+  List<dynamic> reviews;
 
   MenuItem({
-    this.restaurantId,
-    this.categoryId,
-    this.name,
-    this.description,
-    this.price,
-    this.imageUrls,
-    this.id,
-    this.createdAt,
-    this.updatedAt,
-    this.v,
+    required this.id,
+    required this.restaurantId,
+    required this.categoryId,
+    required this.name,
+    required this.description,
+    required this.price,
+    required this.imageUrls,
+    required this.isAvailable,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.v,
+    required this.reviews,
   });
 
   factory MenuItem.fromJson(Map<String, dynamic> json) => MenuItem(
+        id: json["_id"],
         restaurantId: json["restaurantId"],
         categoryId: json["categoryId"],
         name: json["name"],
         description: json["description"],
         price: json["price"]?.toDouble(),
-        imageUrls: json["imageUrls"] == null
-            ? [] as List<String>
-            : List<String>.from(json["imageUrls"]!.map((x) => x)),
-        id: json["_id"],
-        createdAt: json["createdAt"] == null
-            ? null
-            : DateTime.parse(json["createdAt"]),
-        updatedAt: json["updatedAt"] == null
-            ? null
-            : DateTime.parse(json["updatedAt"]),
+        imageUrls: List<dynamic>.from(json["imageUrls"].map((x) => x)),
+        isAvailable: json["isAvailable"],
+        createdAt: DateTime.parse(json["createdAt"]),
+        updatedAt: DateTime.parse(json["updatedAt"]),
         v: json["__v"],
+        reviews: List<dynamic>.from(json["reviews"].map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {
+        "_id": id,
         "restaurantId": restaurantId,
         "categoryId": categoryId,
         "name": name,
         "description": description,
         "price": price,
-        "imageUrls": imageUrls == null
-            ? []
-            : List<dynamic>.from(imageUrls!.map((x) => x)),
-        "_id": id,
-        "createdAt": createdAt?.toIso8601String(),
-        "updatedAt": updatedAt?.toIso8601String(),
+        "imageUrls": List<dynamic>.from(imageUrls.map((x) => x)),
+        "isAvailable": isAvailable,
+        "createdAt": createdAt.toIso8601String(),
+        "updatedAt": updatedAt.toIso8601String(),
         "__v": v,
+        "reviews": List<dynamic>.from(reviews.map((x) => x)),
       };
 }

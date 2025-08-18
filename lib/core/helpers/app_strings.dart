@@ -51,6 +51,7 @@ class AppStrings {
   static const enterOtp = "Enter OTP";
   static const submit = "Submit";
   static const save = "Save";
+  static const update = "Update";
 
   // Set New Password
   static const newPassword = "New Password";
@@ -93,6 +94,7 @@ class AppStrings {
   //Menu Screen
   static const menu = 'Menu';
   static const addMenu = 'Add Menu Item';
+  static const updateMenu = "Update Menu Item";
   static const menuItemName = 'Food Name';
   static const foodPrize = 'Price';
   static const foodType = 'Food Type (eg; Sweets, veg, non-veg)';
@@ -104,6 +106,7 @@ class AppStrings {
   static const String enterMenuItemDescription =
       'Please enter Menu Item description';
   static const String menuItmeCreatedSuccess = 'MenuItem created successfully';
+  static const String menuItemUpdatedSuccess = 'MenuItem updated successfully';
   static const importMenuExcel = "Import Menu Excel File";
   static const enterMenuName = 'Please enter menu name"';
   static const enterDescription = 'Please enter description';

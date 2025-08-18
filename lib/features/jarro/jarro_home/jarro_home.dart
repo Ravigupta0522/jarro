@@ -1,8 +1,13 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/jarro/Recommended/views/burger/hamburger_widgets.dart';
+import 'package:vfoods/features/jarro/Recommended/views/pizza/pizza_widget.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/SearchCuisine_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/card_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/notification_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/promo_card_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
+import 'package:vfoods/features/jarro/Recommended/views/burger/recommended_see_all_widgets.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/special_offers_widgets.dart';
 import 'package:vfoods/features/jarro/user_order_controller.dart';
 import 'widgets/discount_banner.dart';
 
@@ -29,9 +34,9 @@ class JarroHomeScreen extends GetView<UserOrderController> {
             const SizedBox(height: 20),
             CategoriesMenu(),
             verticalSpace20,
-            discountHeaderText(),
-            verticalSpace10,
-            promoFoodItem(),
+            // discountHeaderText(),
+            // verticalSpace10,
+            // promoFoodItem(),
             verticalSpace20,
             sectionTitle("Recommended For You", true),
             verticalSpace10,
@@ -53,13 +58,19 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                         width: 100,
                         height: 40,
                         child: PrimaryButton(
-                            onPressed: () {}, text: AppStrings.hamburger)),
+                            onPressed: () {
+                              Get.to(Get.to(HamburgerScreen()));
+                            },
+                            text: AppStrings.hamburger)),
                     horizontalSpace10,
                     SizedBox(
                         width: 70,
                         height: 40,
                         child: PrimaryButton(
-                            onPressed: () {}, text: AppStrings.pizza)),
+                            onPressed: () {
+                              Get.to(PizzaScreen());
+                            },
+                            text: AppStrings.pizza)),
                     horizontalSpace10,
                     SizedBox(
                         width: 100,
@@ -118,39 +129,33 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                 ),
               );
             }),
-            verticalSpace10,
-            RecommendedFoodCard(
-              image: Assets.icons.pizza.path,
-              title: 'Vegetarian Noodles',
-              rating: '4.9',
-              reviews: '(2.3k)',
-              price: '\$2.00',
-              isFavorite: true,
-            ),
-            RecommendedFoodCard(
-              image: Assets.icons.pizza.path,
-              title: 'Vegetarian Noodles',
-              rating: '4.9',
-              reviews: '(2.3k)',
-              price: '\$2.00',
-              isFavorite: true,
-            ),
-            RecommendedFoodCard(
-              image: Assets.icons.pizza.path,
-              title: 'Vegetarian Noodles',
-              rating: '4.9',
-              reviews: '(2.3k)',
-              price: '\$2.00',
-              isFavorite: true,
-            ),
-            RecommendedFoodCard(
-              image: Assets.icons.pizza.path,
-              title: 'Vegetarian Noodles',
-              rating: '4.9',
-              reviews: '(2.3k)',
-              price: '\$2.00',
-              isFavorite: true,
-            ),
+            Obx(() {
+              if (controller.loading.value) {
+                return const Center(child: CircularProgressIndicator());
+              }
+
+              if (controller.menuList.isEmpty) {
+                return const Center(child: Text("No items found"));
+              }
+
+              return ListView.builder(
+                itemCount: controller.menuList.length,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  final item = controller.menuList[index];
+
+                  return RecommendedFoodCard(
+                    image: Assets.icons.pizza.path,
+                    title: item.name.toString(),
+                    price: "₹${item.price}",
+                    rating: "4.5",
+                    reviews: '100',
+                    isFavorite: false,
+                  );
+                },
+              );
+            })
           ],
         ),
       ),
@@ -227,22 +232,45 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   }
 
   Row seeOffersText() {
-    return const Row(
+    return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text("Special Offers",
+        const Text("Special Offers",
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        Text("See All", style: TextStyle(color: AppColors.primary))
+        TextButton(
+          onPressed: () {
+            Get.to(SpecialOffersScreen());
+          },
+          child: const Text(
+            "See All",
+            style: TextStyle(color: AppColors.primary),
+          ),
+        ),
       ],
     );
   }
 
-  AppTextField searchBar() {
-    return const AppTextField(
-      hintText: 'What are you craving?',
-      prefixIcon: Icons.search,
+  Widget searchBar() {
+    return InkWell(
+      onTap: () {
+        Get.to(() => const SearchCuisineScreen()); // GetX navigation
+      },
+      child: const IgnorePointer(
+        ignoring: true, // Disable typing in the field
+        child: AppTextField(
+          hintText: 'What are you craving?',
+          prefixIcon: Icons.search,
+        ),
+      ),
     );
   }
+
+  // AppTextField searchBar() {
+  //   return const AppTextField(
+  //     hintText: 'What are you craving?',
+  //     prefixIcon: Icons.search,
+  //   );
+  // }
 
   Row appBarRow() {
     return Row(
@@ -310,7 +338,15 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         Text(title,
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
         if (showAll)
-          const Text("See All", style: TextStyle(color: Colors.green))
+          TextButton(
+            onPressed: () {
+              Get.to(RecommendedSeeAllScreen());
+            },
+            child: Text(
+              "See All",
+              style: TextStyle(color: Colors.green),
+            ),
+          )
       ],
     );
   }
