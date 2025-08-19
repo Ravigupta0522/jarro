@@ -1,44 +1,54 @@
-// To parse this JSON data, do
-//
-//     final createUserGetMenuRespose = createUserGetMenuResposeFromJson(jsonString);
-
+// ===================== UserMenuResponse =====================
 import 'dart:convert';
 
-UserMenuRespose createUserGetMenuResposeFromJson(String str) =>
-    UserMenuRespose.fromJson(json.decode(str));
+import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 
-String createUserGetMenuResposeToJson(UserMenuRespose data) =>
+UserMenuResponse createUserGetMenuResponseFromJson(String str) =>
+    UserMenuResponse.fromJson(json.decode(str));
+
+String createUserGetMenuResponseToJson(UserMenuResponse data) =>
     json.encode(data.toJson());
 
-class UserMenuRespose {
+class UserMenuResponse {
+  List<MenuItem>? menuItems;
+  List<CategoryList>? categories;
   Pagination? pagination;
 
-  UserMenuRespose({
+  UserMenuResponse({
+    this.menuItems,
+    this.categories,
     this.pagination,
   });
 
-  factory UserMenuRespose.fromJson(Map<String, dynamic> json) =>
-      UserMenuRespose(
+  factory UserMenuResponse.fromJson(Map<String, dynamic> json) =>
+      UserMenuResponse(
+        menuItems: json["data"] == null
+            ? []
+            : List<MenuItem>.from(
+                json["data"].map((x) => MenuItem.fromJson(x))),
+        categories: json["categories"] == null
+            ? []
+            : List<CategoryList>.from(
+                json["categories"].map((x) => CategoryList.fromJson(x))),
         pagination: json["pagination"] == null
             ? null
             : Pagination.fromJson(json["pagination"]),
       );
 
   Map<String, dynamic> toJson() => {
+        "data": menuItems?.map((x) => x.toJson()).toList(),
+        "categories": categories?.map((x) => x.toJson()).toList(),
         "pagination": pagination?.toJson(),
       };
 }
 
+// ===================== Category & Pagination =====================
 class CategoryList {
   String? id;
   String? name;
   String? imageUrl;
 
-  CategoryList({
-    this.id,
-    this.name,
-    this.imageUrl,
-  });
+  CategoryList({this.id, this.name, this.imageUrl});
 
   factory CategoryList.fromJson(Map<String, dynamic> json) => CategoryList(
         id: json["_id"],
@@ -53,62 +63,13 @@ class CategoryList {
       };
 }
 
-class MenuItem {
-  String? id;
-  String? name;
-  String? description;
-  double? price;
-  List<String>? imageUrls;
-  bool? isAvailable;
-  int? preparationTime;
-
-  MenuItem({
-    this.id,
-    this.name,
-    this.description,
-    this.price,
-    this.imageUrls,
-    this.isAvailable,
-    this.preparationTime,
-  });
-
-  factory MenuItem.fromJson(Map<String, dynamic> json) => MenuItem(
-        id: json["_id"],
-        name: json["name"],
-        description: json["description"],
-        price: json["price"]?.toDouble(),
-        imageUrls: json["imageUrls"] == null
-            ? []
-            : List<String>.from(json["imageUrls"]!.map((x) => x)),
-        isAvailable: json["isAvailable"],
-        preparationTime: json["preparationTime"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "_id": id,
-        "name": name,
-        "description": description,
-        "price": price,
-        "imageUrls": imageUrls == null
-            ? []
-            : List<dynamic>.from(imageUrls!.map((x) => x)),
-        "isAvailable": isAvailable,
-        "preparationTime": preparationTime,
-      };
-}
-
 class Pagination {
   int? total;
   int? page;
   int? limit;
   int? totalPages;
 
-  Pagination({
-    this.total,
-    this.page,
-    this.limit,
-    this.totalPages,
-  });
+  Pagination({this.total, this.page, this.limit, this.totalPages});
 
   factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
         total: json["total"],

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vfoods/features/jarro/Recommended/views/burger/hamburger_widgets.dart';
 import 'package:vfoods/features/jarro/Recommended/views/pizza/pizza_widget.dart';
-import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/common_food_card.dart';
 
 import '../../../../../core/common/widgets/buttons.dart';
 import '../../../../../core/common/widgets/scaffold.dart';
@@ -116,7 +116,7 @@ class RecommendedSeeAllScreen extends StatelessWidget {
               ),
             ),
             verticalSpace10,
-            RecommendedFoodCard(
+            RowFoodCard(
               image: Assets.icons.pizza.path,
               title: 'Vegetarian Noodles',
               rating: '4.9',
@@ -125,7 +125,7 @@ class RecommendedSeeAllScreen extends StatelessWidget {
               isFavorite: true,
             ),
             //verticalSpace10,
-            RecommendedFoodCard(
+            RowFoodCard(
               image: Assets.icons.pizza.path,
               title: 'Vegetarian Noodles',
               rating: '4.9',
@@ -134,7 +134,7 @@ class RecommendedSeeAllScreen extends StatelessWidget {
               isFavorite: true,
             ),
             //verticalSpace10,
-            RecommendedFoodCard(
+            RowFoodCard(
               image: Assets.icons.pizza.path,
               title: 'Vegetarian Noodles',
               rating: '4.9',
@@ -143,7 +143,7 @@ class RecommendedSeeAllScreen extends StatelessWidget {
               isFavorite: true,
             ),
             //verticalSpace10,
-            RecommendedFoodCard(
+            RowFoodCard(
               image: Assets.icons.pizza.path,
               title: 'Vegetarian Noodles',
               rating: '4.9',
@@ -152,7 +152,7 @@ class RecommendedSeeAllScreen extends StatelessWidget {
               isFavorite: true,
             ),
             //verticalSpace10,
-            RecommendedFoodCard(
+            RowFoodCard(
               image: Assets.icons.pizza.path,
               title: 'Vegetarian Noodles',
               rating: '4.9',
@@ -161,7 +161,7 @@ class RecommendedSeeAllScreen extends StatelessWidget {
               isFavorite: true,
             ),
             //verticalSpace10,
-            RecommendedFoodCard(
+            RowFoodCard(
               image: Assets.icons.pizza.path,
               title: 'Vegetarian Noodles',
               rating: '4.9',
@@ -170,7 +170,7 @@ class RecommendedSeeAllScreen extends StatelessWidget {
               isFavorite: true,
             ),
             //verticalSpace10,
-            RecommendedFoodCard(
+            RowFoodCard(
               image: Assets.icons.pizza.path,
               title: 'Vegetarian Noodles',
               rating: '4.9',
@@ -179,7 +179,7 @@ class RecommendedSeeAllScreen extends StatelessWidget {
               isFavorite: true,
             ),
             //verticalSpace10,
-            RecommendedFoodCard(
+            RowFoodCard(
               image: Assets.icons.pizza.path,
               title: 'Vegetarian Noodles',
               rating: '4.9',

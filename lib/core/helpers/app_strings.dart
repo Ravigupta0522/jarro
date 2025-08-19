@@ -119,6 +119,8 @@ class AppStrings {
   static const all = 'All';
   static const hamburger = 'Hamburger';
   static const pizza = 'Pizza';
+  static const add = 'Add';
+  static const seemore = "See More";
 
   //order Screen
   static const orderheader = 'Order';
