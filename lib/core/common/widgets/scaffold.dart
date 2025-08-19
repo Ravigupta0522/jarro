@@ -1,3 +1,4 @@
+import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_top_bar.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
 class AppScaffold extends StatelessWidget {
@@ -23,38 +24,34 @@ class AppScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        appBar: appBar ??
-            (Helpers.isMobile && isShowAppBar && !isUserApp
-                ? AppBar(
-                    title: const TopHeaderWidget(),
-                  )
-                : isUserApp
-                    ? AppBar()
-                    : null),
-        drawer: Helpers.isMobile
-            ? drawer ??
-                (!isUserApp
-                    ? const Drawer(
-                        child: LeftMenuDrawer(),
-                      )
-                    : null)
-            : null,
-        backgroundColor: backgroundColor,
-        body: GestureDetector(
-          onTap: () => Helpers.hideKeyboard(),
-          child: Row(
-            children: [
-              (Helpers.isDesktop)
-                  ? leftSideWidget ?? const LeftMenuDrawer()
-                  : const SizedBox.shrink(),
-              Expanded(child: body),
-            ],
-          ),
+    return Scaffold(
+      appBar: appBar ??
+          (Helpers.isMobile && isShowAppBar
+              ? AppBar(
+                  title: isUserApp
+                      ? const UserHeaderWidget()
+                      : const AdminHeaderWidget(),
+                )
+              : null),
+      drawer: Helpers.isMobile && isUserApp == false
+          ? drawer ??
+              (const Drawer(
+                child: LeftMenuDrawer(),
+              ))
+          : null,
+      backgroundColor: backgroundColor,
+      body: GestureDetector(
+        onTap: () => Helpers.hideKeyboard(),
+        child: Row(
+          children: [
+            (Helpers.isDesktop)
+                ? leftSideWidget ?? const LeftMenuDrawer()
+                : const SizedBox.shrink(),
+            Expanded(child: body),
+          ],
         ),
-        floatingActionButton: floatingActionButton,
       ),
+      floatingActionButton: floatingActionButton,
     );
   }
 }

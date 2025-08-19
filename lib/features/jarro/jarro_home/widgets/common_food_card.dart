@@ -1,33 +1,14 @@
 import 'package:vfoods/core/common/widgets/item_counter_button.dart';
+import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/jarro/food_details/views/food_details_widgets.dart';
-import 'package:vfoods/features/jarro/user_order_controller.dart';
+import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 
 class RowFoodCard extends GetView<UserOrderController> {
-  final String? id;
-  final String image;
-  final String title;
-  final String? price;
-  final String? rating;
-  final String? description;
-  final String? preparationTime;
-  final String? reviews;
-  final bool? isFavorite;
-  final bool? isPromo;
+  final MenuItem menuItem;
 
-  const RowFoodCard({
-    super.key,
-    required this.image,
-    required this.title,
-    this.description,
-    this.preparationTime,
-    this.price,
-    this.rating,
-    this.reviews,
-    this.isFavorite,
-    this.id,
-    this.isPromo = false,
-  });
+  const RowFoodCard({super.key, required this.menuItem});
 
   @override
   Widget build(BuildContext context) {
@@ -57,20 +38,22 @@ class RowFoodCard extends GetView<UserOrderController> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        "🟩 ",
-                        style: TextStyle(fontSize: 10),
-                      ),
+                      // const Text(
+                      //   "🟩 ",
+                      //   style: TextStyle(fontSize: 10),
+                      // ),
                       verticalSpace5,
-                      Text(title, style: f16BoldBlack),
+                      Text(menuItem.name!, style: f16BoldBlack),
                       verticalSpace10,
-                      Text(price!, style: f14BoldBlack),
+                      Text(menuItem.price!.toStringAsFixed(2),
+                          style: f14BoldBlack),
                       verticalSpace5,
-                      Text("🕒 $preparationTime", style: f12RegularGrey),
+                      Text("🕒 ${menuItem.preparationTime}",
+                          style: f12RegularGrey),
                       verticalSpace10,
-                      if (description != null)
+                      if (menuItem.description != null)
                         ExpandableTextWidget(
-                          text: description!,
+                          text: menuItem.description!,
                           trimLines: 2,
                         ),
                     ],
@@ -79,39 +62,46 @@ class RowFoodCard extends GetView<UserOrderController> {
 
                 ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  child: Image.asset(
-                    image,
-                    width: 130,
-                    height: 130,
-                    fit: BoxFit.cover,
-                  ),
+                  child: menuItem.imageUrls!.isEmpty
+                      ? Image.asset(
+                          Assets.icons.pizza.path,
+                          width: 130,
+                          height: 130,
+                          fit: BoxFit.cover,
+                        )
+                      : Image.network(
+                          menuItem.imageUrls!.first,
+                          width: 130,
+                          height: 130,
+                          fit: BoxFit.cover,
+                        ),
                 ),
               ],
             ),
           ),
-          Positioned(
-            top: 125,
-            left: 260,
-            child: Obx(() {
-              int quantity = controller.getQuantity(title);
-              if (quantity == 0) {
-                return SizedBox(
-                  width: 70,
-                  height: 40,
-                  child: PrimaryButton(
-                    onPressed: () => controller.incrementQuantity(title),
-                    text: AppStrings.add,
-                  ),
-                );
-              } else {
-                return ItemCounterButton(
-                  quantity: quantity,
-                  onIncrement: () => controller.incrementQuantity(title),
-                  onDecrement: () => controller.decrementQuantity(title),
-                );
-              }
-            }),
-          )
+          // Positioned(
+          //   top: 125,
+          //   left: 260,
+          //   child: Obx(() {
+          //     int quantity = controller.getQuantity(menuItem.title);
+          //     if (quantity == 0) {
+          //       return SizedBox(
+          //         width: 70,
+          //         height: 40,
+          //         child: PrimaryButton(
+          //           onPressed: () => controller.incrementQuantity(title),
+          //           text: AppStrings.add,
+          //         ),
+          //       );
+          //     } else {
+          //       return ItemCounterButton(
+          //         quantity: quantity,
+          //         onIncrement: () => controller.incrementQuantity(title),
+          //         onDecrement: () => controller.decrementQuantity(title),
+          //       );
+          //     }
+          //   }),
+          // )
         ],
       ),
     );
