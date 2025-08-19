@@ -14,7 +14,7 @@ class PrimaryButton extends RoundedButton {
     super.width,
     super.key,
   }) : super(
-          height: 48,
+          height: 4,
         );
 }
 
