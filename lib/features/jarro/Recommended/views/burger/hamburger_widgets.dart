@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vfoods/features/jarro/jarro_home/widgets/recommended_item.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/common_food_card.dart';
 
 import '../../../../../gen/assets.gen.dart';
 //import '../../../../gen/assets.gen.dart';
@@ -55,7 +55,7 @@ class FoodList extends StatelessWidget {
     return ListView.builder(
       itemCount: 5,
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      itemBuilder: (_, index) => RecommendedFoodCard(
+      itemBuilder: (_, index) => RowFoodCard(
         image: Assets.icons.pizza.path,
         title: 'Vegetarian Noodles',
         rating: '4.9',

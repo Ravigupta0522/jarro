@@ -27,7 +27,7 @@ class PromoFoodCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        Get.to(FoodDetailsScreen());
+        // Get.to(FoodDetailsScreen());
       },
       child: Container(
         width: 200,
@@ -104,7 +104,7 @@ class PromoFoodCard extends StatelessWidget {
                           verticalSpace5,
                         ],
                       ),
-                      const Icon(Icons.favorite_border, color: AppColors.red)
+                      // const Icon(Icons.favorite_border, color: AppColors.red)
                     ],
                   )
                 ],

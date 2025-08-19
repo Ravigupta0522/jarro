@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
-import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 
 class JarroHomeController extends GetxController {
   final apiService = DioClient().apiService;
