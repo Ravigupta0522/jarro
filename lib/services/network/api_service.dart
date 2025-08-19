@@ -5,7 +5,7 @@ import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
 import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
 import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
-import 'package:vfoods/core/models/request_model/users/user_get_menu_request.dart';
+import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart';
 import 'package:vfoods/core/models/response_model/auth/verify_otp_response.dart';
@@ -15,7 +15,7 @@ import 'package:vfoods/core/common/models/bulk_upload_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
 import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
 import 'package:vfoods/core/models/response_model/inventory/inventory_response.dart';
-import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
@@ -150,5 +150,10 @@ abstract class ApiService {
   );
 
   @POST("/api/user/get-menu")
-  Future<UserMenuRespose> createUserGetMenu(@Body() UserMenuRequest request);
+  Future<UserMenuResponse> userGetMenu(@Body() UserMenuRequest request);
+
+  @GET("/api/user/get-menu-details/{id}")
+  Future<MenuItem> getMenuDetails(
+    @Path("id") String id,
+  );
 }

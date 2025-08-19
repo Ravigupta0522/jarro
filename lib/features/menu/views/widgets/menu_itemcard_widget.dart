@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/extentions.dart';
-import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
 
 import '../../../../core/common/widgets/confirmation_dialog.dart';

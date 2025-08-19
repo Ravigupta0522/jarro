@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
 
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
-import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:vfoods/features/menu/views/widgets/add_menu.dart';
 
@@ -24,7 +24,8 @@ class AppMenuController extends GetxController {
   TextEditingController menuNameCtrl = TextEditingController();
   TextEditingController priceCtrl = TextEditingController();
   TextEditingController descriptionCtrl = TextEditingController();
-
+  RxBool isEditMode = false.obs;
+  RxString screenTitle = AppStrings.addMenu.obs;
   @override
   void onReady() {
     super.onReady();
@@ -100,6 +101,8 @@ class AppMenuController extends GetxController {
   }
 
   void onEditMenuTap() async {
+    isEditMode(true);
+    screenTitle(AppStrings.updateMenu);
     menuNameCtrl.text = selectedMenu()!.name!;
     priceCtrl.text = selectedMenu()!.price.toString();
     descriptionCtrl.text = selectedMenu()!.description ?? "";

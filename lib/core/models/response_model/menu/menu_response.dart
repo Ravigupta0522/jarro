@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 
 MenuResponse menuResponseFromJson(String str) =>
     MenuResponse.fromJson(json.decode(str));

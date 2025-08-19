@@ -848,13 +848,13 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<UserMenuRespose> createUserGetMenu(UserMenuRequest request) async {
+  Future<UserMenuResponse> userGetMenu(UserMenuRequest request) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(request.toJson());
-    final _options = _setStreamType<UserMenuRespose>(Options(
+    final _options = _setStreamType<UserMenuResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -871,9 +871,42 @@ class _ApiService implements ApiService {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late UserMenuRespose _value;
+    late UserMenuResponse _value;
     try {
-      _value = UserMenuRespose.fromJson(_result.data!);
+      _value = UserMenuResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<MenuItem> getMenuDetails(String id) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<MenuItem>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          '/api/user/get-menu-details/${id}',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late MenuItem _value;
+    try {
+      _value = MenuItem.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

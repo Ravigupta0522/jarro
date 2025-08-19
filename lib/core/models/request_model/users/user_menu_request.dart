@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final createUserGetMenuRequest = createUserGetMenuRequestFromJson(jsonString);
-
 import 'dart:convert';
 
 UserMenuRequest createUserGetMenuRequestFromJson(String str) =>
@@ -12,29 +8,29 @@ String createUserGetMenuRequestToJson(UserMenuRequest data) =>
 
 class UserMenuRequest {
   String restaurantId;
-  String categoryId;
-  bool isAvailable;
-  int minPrice;
-  int maxPrice;
-  String sortBy;
-  String sortOrder;
-  int page;
-  int limit;
-  String query;
-  bool isCategoryListRequired;
+  String? categoryId;
+  bool? isAvailable;
+  int? minPrice;
+  int? maxPrice;
+  String? sortBy;
+  String? sortOrder;
+  int? page;
+  int? limit;
+  String? query;
+  bool? isCategoryListRequired;
 
   UserMenuRequest({
     required this.restaurantId,
-    required this.categoryId,
-    required this.isAvailable,
-    required this.minPrice,
-    required this.maxPrice,
-    required this.sortBy,
-    required this.sortOrder,
-    required this.page,
-    required this.limit,
-    required this.query,
-    required this.isCategoryListRequired,
+    this.categoryId,
+    this.isAvailable,
+    this.minPrice,
+    this.maxPrice,
+    this.sortBy,
+    this.sortOrder,
+    this.page,
+    this.limit,
+    this.query,
+    this.isCategoryListRequired,
   });
 
   factory UserMenuRequest.fromJson(Map<String, dynamic> json) =>
@@ -54,15 +50,16 @@ class UserMenuRequest {
 
   Map<String, dynamic> toJson() => {
         "restaurantId": restaurantId,
-        "categoryId": categoryId,
-        "isAvailable": isAvailable,
-        "minPrice": minPrice,
-        "maxPrice": maxPrice,
-        "sortBy": sortBy,
-        "sortOrder": sortOrder,
-        "page": page,
-        "limit": limit,
-        "query": query,
-        "isCategoryListRequired": isCategoryListRequired,
+        if (categoryId != null) "categoryId": categoryId,
+        if (isAvailable != null) "isAvailable": isAvailable,
+        if (minPrice != null) "minPrice": minPrice,
+        if (maxPrice != null) "maxPrice": maxPrice,
+        if (sortBy != null) "sortBy": sortBy,
+        if (sortOrder != null) "sortOrder": sortOrder,
+        if (page != null) "page": page,
+        if (limit != null) "limit": limit,
+        if (query != null) "query": query,
+        if (isCategoryListRequired != null)
+          "isCategoryListRequired": isCategoryListRequired,
       };
 }

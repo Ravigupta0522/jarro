@@ -1,7 +1,8 @@
 import 'dart:developer';
 
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/models/response_model/menu/create_menu_response.dart';
+import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
+import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_order_response.dart';
 
 class UserOrderController extends GetxController {
@@ -10,6 +11,7 @@ class UserOrderController extends GetxController {
 
   Rx<QrInfoResponse?> qrInfoResponse = Rx<QrInfoResponse?>(null);
   RxList<MenuItem> menuList = RxList.empty();
+  Rxn<MenuItem> menuDetails = Rxn<MenuItem>();
   RxInt capacity = 1.obs;
   RxBool loading = true.obs;
 
@@ -18,18 +20,25 @@ class UserOrderController extends GetxController {
     super.onReady();
     getOrderResponse();
     getMenuList();
+    getMenuDetails();
   }
 
   void getMenuList() async {
     try {
       loading(true);
-      var res = await apiService.getMenuList();
-      menuList(res.menuItems);
-      log("✅ Menu list fetched successfully. Total items: ${menuList.length}");
-      loading(false);
+      var res = await apiService.userGetMenu(
+        UserMenuRequest(
+          restaurantId: '67ccd3ce0ecd779af0229be9',
+          isCategoryListRequired: false, // categories nahi chahiye
+        ),
+      );
+
+      menuList.assignAll(res.menuItems ?? []);
+      log("✅ Menu list fetched: ${menuList.length} items");
     } catch (e) {
+      log("❌ Error fetching menu list: $e");
+    } finally {
       loading(false);
-      ErrorHandler.handleError(e);
     }
   }
 
@@ -41,6 +50,19 @@ class UserOrderController extends GetxController {
       qrInfoResponse(res);
     } catch (e) {
       loading(false);
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void getMenuDetails() async {
+    try {
+      loading(true);
+      var res = await apiService.getMenuDetails('68a2b9d35f93265e6817ecf5');
+      menuDetails(res);
+      loading(false);
+    } catch (e, stack) {
+      loading(false);
+      log("❌ Error fetching menu details: $e", stackTrace: stack);
       ErrorHandler.handleError(e);
     }
   }
