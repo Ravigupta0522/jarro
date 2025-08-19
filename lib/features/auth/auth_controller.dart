@@ -49,8 +49,6 @@ class AuthController extends GetxController {
 
   void checkForQueryParameters() {
     if (Get.find<DashboardController>().prmData != null) {
-      // Get.offAll(() => const DashboardScreen(),
-      //     binding: BindingsBuilder.put(() => DashboardController()));
       Get.offAll(() => const JarroHomeScreen(),
           binding: BindingsBuilder.put(() => UserOrderController()));
     } else {
