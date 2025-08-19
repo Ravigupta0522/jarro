@@ -11,7 +11,7 @@ class AddMenuContent extends GetView<AppMenuController> {
   @override
   Widget build(BuildContext context) {
     return ListView(children: [
-      if (Helpers.isDesktop) const TopHeaderWidget(),
+      if (Helpers.isDesktop) const AdminHeaderWidget(),
       Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

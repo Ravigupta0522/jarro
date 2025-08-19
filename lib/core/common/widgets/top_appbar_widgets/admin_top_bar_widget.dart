@@ -2,8 +2,8 @@ import 'package:vfoods/core/common/widgets/top_appbar_widgets/profile_icon.dart'
 
 import '../../../helpers/exports.dart';
 
-class TopHeaderWidget extends GetWidget<DashboardController> {
-  const TopHeaderWidget({super.key});
+class AdminHeaderWidget extends GetWidget<DashboardController> {
+  const AdminHeaderWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

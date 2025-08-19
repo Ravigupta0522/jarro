@@ -10,7 +10,7 @@ class MenuWidget extends GetView<AppMenuController> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        if (Helpers.isDesktop) const TopHeaderWidget(),
+        if (Helpers.isDesktop) const AdminHeaderWidget(),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),

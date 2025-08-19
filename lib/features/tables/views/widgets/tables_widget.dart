@@ -9,7 +9,7 @@ class TablesContent extends GetView<TablesController> {
   Widget build(BuildContext context) {
     return ListView(
       children: [
-        if (Helpers.isDesktop) const TopHeaderWidget(),
+        if (Helpers.isDesktop) const AdminHeaderWidget(),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18),
           child: Column(

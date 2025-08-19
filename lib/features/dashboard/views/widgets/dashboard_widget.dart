@@ -11,7 +11,7 @@ class DashboardWidget extends GetView<DashboardController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (Helpers.isDesktop) const TopHeaderWidget(),
+            if (Helpers.isDesktop) const AdminHeaderWidget(),
             const SizedBox(
               height: 30,
             ),

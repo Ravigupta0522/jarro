@@ -9,7 +9,7 @@ import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/auth/view/login.dart';
 import 'package:vfoods/features/auth/view/set_new_password.dart';
 import 'package:vfoods/features/jarro/jarro_home/jarro_home.dart';
-import 'package:vfoods/features/jarro/user_order_controller.dart';
+import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 
 import '../../core/models/response_model/auth/auth_banner_response.dart';
 

@@ -11,7 +11,7 @@ class InventoryWidget extends GetView<InventoryController> {
         Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            if (Helpers.isDesktop) const TopHeaderWidget(),
+            if (Helpers.isDesktop) const AdminHeaderWidget(),
             Obx(() {
               if (controller.loading.value) {
                 return const CircularProgressIndicator();

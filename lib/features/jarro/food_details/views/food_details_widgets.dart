@@ -1,5 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/jarro/user_order_controller.dart';
+import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 
 class FoodDetailBottomSheet extends GetView<UserOrderController> {
   const FoodDetailBottomSheet({super.key});
