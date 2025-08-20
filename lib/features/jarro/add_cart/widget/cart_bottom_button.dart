@@ -11,20 +11,19 @@ class CartBottomButton extends GetView<UserOrderController> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
+      if (controller.menuCartList.isNotEmpty) {
+        final totalItems = controller.menuCartList.fold<int>(
+          0,
+          (sum, item) => sum + (item.quantity),
+        );
+
+        return ItemInCartButton(totalItems: totalItems);
+      }
       if (Get.find<OrderHistoryController>().orderHistory.isNotEmpty) {
         return const PreparingButton();
       }
 
-      if (controller.menuCartList.isEmpty) {
-        return const SizedBox.shrink();
-      }
-
-      final totalItems = controller.menuCartList.fold<int>(
-        0,
-        (sum, item) => sum + (item.quantity),
-      );
-
-      return ItemInCartButton(totalItems: totalItems);
+      return const SizedBox.shrink();
     });
   }
 }
