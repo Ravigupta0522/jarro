@@ -21,7 +21,8 @@ import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/core/models/response_model/table/update_table_response.dart';
-import 'package:vfoods/core/models/response_model/user/user_menu_response.dart';
+import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
+import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/place_order_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
 import '../../core/models/request_model/auth/forget_pass_request.dart';
@@ -161,4 +162,11 @@ abstract class ApiService {
 
   @POST("/api/user/place-order")
   Future<PlaceOrderResponse> placeOrder(@Body() PlaceOrderRequest request);
+
+  @GET("/api/user/orders")
+  Future<OrderHistoryResponse> getUserOrders({
+    @Query("userId") String? userId,
+    @Query("status") String? status,
+    @Query("mobile") String? mobile,
+  });
 }

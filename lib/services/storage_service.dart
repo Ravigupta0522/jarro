@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get_storage/get_storage.dart';
 
 class StorageService {
@@ -17,11 +19,17 @@ class StorageService {
   void setUserInfo(List<String> userInfo) {
     storage.write(_userFullNameKey, userInfo[0]);
     storage.write(_userMobileKey, userInfo[1]);
+    log("User Info Saved: $userInfo");
   }
 
   String? get userFullName => storage.read(_userFullNameKey) as String?;
 
   String? get userMobile => storage.read(_userMobileKey) as String?;
+
+  void clearUserInfo() {
+    storage.remove(_userFullNameKey);
+    storage.remove(_userMobileKey);
+  }
 
   List<String>? get credentials {
     final result = storage.read(_credentialsKey);

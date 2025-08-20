@@ -1,5 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/jarro/add_cart/views/add_cart.dart';
+import 'package:vfoods/features/jarro/add_cart/views/my_cart.dart';
 import 'package:vfoods/features/jarro/add_cart/widget/cart_bottom_button.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/common_food_card.dart';
@@ -11,28 +11,34 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   Widget build(BuildContext context) {
     return AppScaffold(
       isUserApp: true,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            verticalSpace20,
-            _categoriesMenu(),
-            verticalSpace20,
-            // _sectionTitle("Recommended For You", true),
-            verticalSpace10,
-            // _recommendedButtons(),
-            ElevatedButton(
-                onPressed: (() {
-                  Get.to(() => const CartScreen());
-                }),
-                child: const Text("See All")),
-            verticalSpace10,
-            _recommendedList(),
-          ],
-        ),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  verticalSpace20,
+                  _categoriesMenu(),
+                  verticalSpace20,
+                  // _sectionTitle("Recommended For You", true),
+                  verticalSpace10,
+                  // _recommendedButtons(),
+                  ElevatedButton(
+                      onPressed: (() {
+                        Get.to(() => const CartScreen());
+                      }),
+                      child: const Text("See All")),
+                  verticalSpace10,
+                  _recommendedList(),
+                ],
+              ),
+            ),
+          ),
+          const CartBottomButton(),
+        ],
       ),
-      bottomNavigationBar: const CartBottomBar(),
     );
   }
 

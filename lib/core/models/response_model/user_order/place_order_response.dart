@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
+
 PlaceOrderResponse placeOrderResponseFromJson(String str) =>
     PlaceOrderResponse.fromJson(json.decode(str));
 
@@ -35,7 +37,7 @@ class PlaceOrderResponse {
 
 class OrderResponse {
   String? orderNumber;
-  User? user;
+  UserInfo? user;
   String? restaurantId;
   String? tableId;
   List<Item>? items;
@@ -66,7 +68,7 @@ class OrderResponse {
 
   factory OrderResponse.fromJson(Map<String, dynamic> json) => OrderResponse(
         orderNumber: json["orderNumber"],
-        user: json["user"] == null ? null : User.fromJson(json["user"]),
+        user: json["user"] == null ? null : UserInfo.fromJson(json["user"]),
         restaurantId: json["restaurantId"],
         tableId: json["tableId"],
         items: json["items"] == null
@@ -150,14 +152,12 @@ class Charges {
 class Item {
   String? menuItemId;
   int? quantity;
-  String? specialInstructions;
   double? priceAtOrderTime;
   String? id;
 
   Item({
     this.menuItemId,
     this.quantity,
-    this.specialInstructions,
     this.priceAtOrderTime,
     this.id,
   });
@@ -165,7 +165,6 @@ class Item {
   factory Item.fromJson(Map<String, dynamic> json) => Item(
         menuItemId: json["menuItemId"],
         quantity: json["quantity"],
-        specialInstructions: json["specialInstructions"],
         priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
         id: json["_id"],
       );
@@ -173,7 +172,6 @@ class Item {
   Map<String, dynamic> toJson() => {
         "menuItemId": menuItemId,
         "quantity": quantity,
-        "specialInstructions": specialInstructions,
         "priceAtOrderTime": priceAtOrderTime,
         "_id": id,
       };
@@ -238,25 +236,5 @@ class TimeStamp {
         "cancelledAt": cancelledAt,
         "_id": id,
         "orderedAt": orderedAt?.toIso8601String(),
-      };
-}
-
-class User {
-  String? name;
-  String? mobile;
-
-  User({
-    this.name,
-    this.mobile,
-  });
-
-  factory User.fromJson(Map<String, dynamic> json) => User(
-        name: json["name"],
-        mobile: json["mobile"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "name": name,
-        "mobile": mobile,
       };
 }
