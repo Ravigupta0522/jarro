@@ -27,13 +27,13 @@ class CartScreen extends GetView<UserOrderController> {
           separatorBuilder: (_, __) => verticalSpace10,
           itemBuilder: (context, index) {
             final menuItem = controller.menuCartList[index];
-            final itemTotal = (menuItem.price ?? 0) * (menuItem.quantity ?? 0);
+            final itemTotal = (menuItem.price ?? 0) * (menuItem.quantity);
 
             return Container(
               decoration: BoxDecoration(
                 color: AppColors.white,
                 borderRadius: BorderRadius.circular(8),
-                boxShadow: [
+                boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
                     blurRadius: 6,
@@ -41,72 +41,69 @@ class CartScreen extends GetView<UserOrderController> {
                   ),
                 ],
               ),
-              child: Container(
-                child: Padding(
-                  padding:
-                      const EdgeInsets.only(top: 10, bottom: 10, right: 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          // left side
+              child: Padding(
+                padding: const EdgeInsets.only(top: 10, bottom: 10, right: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        // left side
 
-                          Row(
-                            // mainAxisAlignment: MainAxisAlignment.start
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(4.0),
-                                child: Text("🟢", style: f14BoldBlack),
-                              ),
-                              horizontalSpace10,
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(menuItem.name!, style: f16BoldBlack),
-                                  verticalSpace5,
-                                  Text(
-                                    "🕒 ${menuItem.preparationTime} min",
-                                    style: f12RegularGrey,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
+                        Row(
+                          // mainAxisAlignment: MainAxisAlignment.start
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Padding(
+                              padding: EdgeInsets.all(4.0),
+                              child: Text("🟢", style: f14BoldBlack),
+                            ),
+                            horizontalSpace10,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(menuItem.name!, style: f16BoldBlack),
+                                verticalSpace5,
+                                Text(
+                                  "🕒 ${menuItem.preparationTime} min",
+                                  style: f12RegularGrey,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
 
-                          // right side counter
-                          SizedBox(
-                            width: 90,
-                            height: 30,
-                            child: ItemCounterButton(
-                              quantity: menuItem.quantity,
-                              onIncrement: (qty) {
+                        // right side counter
+                        SizedBox(
+                          width: 90,
+                          height: 30,
+                          child: ItemCounterButton(
+                            quantity: menuItem.quantity,
+                            onIncrement: (qty) {
+                              menuItem.quantity = qty;
+                              controller.menuCartList.refresh();
+                            },
+                            onDecrement: (qty) {
+                              if (qty == 0) {
+                                controller.menuCartList.remove(menuItem);
+                              } else {
                                 menuItem.quantity = qty;
                                 controller.menuCartList.refresh();
-                              },
-                              onDecrement: (qty) {
-                                if (qty == 0) {
-                                  controller.menuCartList.remove(menuItem);
-                                } else {
-                                  menuItem.quantity = qty;
-                                  controller.menuCartList.refresh();
-                                }
-                              },
-                            ),
+                              }
+                            },
                           ),
-                        ],
-                      ),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Text(
-                          "₹${itemTotal.toStringAsFixed(2)}",
-                          style: f14BoldBlack,
                         ),
+                      ],
+                    ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        "₹${itemTotal.toStringAsFixed(2)}",
+                        style: f14BoldBlack,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             );
@@ -117,9 +114,9 @@ class CartScreen extends GetView<UserOrderController> {
       // bottom total summary
       bottomNavigationBar: Obx(() {
         final totalItems = controller.menuCartList
-            .fold<int>(0, (sum, item) => sum + (item.quantity ?? 0));
+            .fold<int>(0, (sum, item) => sum + (item.quantity));
         final totalPrice = controller.menuCartList.fold<double>(
-            0, (sum, item) => sum + (item.price ?? 0) * (item.quantity ?? 0));
+            0, (sum, item) => sum + (item.price ?? 0) * (item.quantity));
 
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

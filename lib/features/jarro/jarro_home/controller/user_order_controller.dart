@@ -3,7 +3,8 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
-import 'package:vfoods/core/models/response_model/user/user_menu_response.dart';
+import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
+import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/order_history_controller.dart';
 
@@ -108,7 +109,8 @@ class UserOrderController extends GetxController {
       if (res != null) {
         log("✅ Order placed successfully: ");
       }
-      orderHistoryController.orderHistory.add(res.order!);
+      orderHistoryController.orderHistory
+          .add(OrderHistory.fromJson(res.order!.toJson()));
     } catch (e, stack) {
       log("❌ Error placing order: $e", stackTrace: stack);
       ErrorHandler.handleError(e);
