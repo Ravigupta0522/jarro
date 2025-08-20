@@ -3,7 +3,6 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
-import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/order_history_controller.dart';
@@ -25,9 +24,8 @@ class UserOrderController extends GetxController {
   void onReady() {
     super.onReady();
     getQrResponse();
-
-    userMobileController.text = StorageService().userFullName ?? "";
-    userNameController.text = StorageService().userMobile ?? "";
+    userMobileController.text = StorageService().userMobile ?? "";
+    userNameController.text = StorageService().userFullName ?? "";
   }
 
   void onQuantityChanged(int quantity, int index) {
@@ -37,6 +35,7 @@ class UserOrderController extends GetxController {
       menuList[index].quantity = quantity;
     }
     menuList.refresh();
+    menuCartList.refresh();
   }
 
   Future<void> getMenuList() async {
@@ -76,24 +75,22 @@ class UserOrderController extends GetxController {
   void getMenuDetails() async {
     try {
       loading(true);
-      var res = await apiService.getMenuDetails('68a2b9d35f93265e6817ecf5');
+      var res = await apiService.getMenuDetails(menuDetails.value!.id!);
       menuDetails(res);
       loading(false);
-    } catch (e, stack) {
+    } catch (e) {
       loading(false);
-      log("❌ Error fetching menu details: $e", stackTrace: stack);
       ErrorHandler.handleError(e);
     }
   }
 
   void placeOrder() async {
     try {
+      Helpers.showLoading();
       var request = PlaceOrderRequest(
         user: UserInfo(
-          // name: userNameController.text.trim(),
-          // mobile: userMobileController.text.trim(),
-          name: "Vineet",
-          mobile: "9876543210",
+          name: userNameController.text.trim(),
+          mobile: userMobileController.text.trim(),
         ),
         restaurantId: qrInfoResponse.value?.table?.restaurant?.id,
         tableId: qrInfoResponse.value?.table?.id,
@@ -105,14 +102,18 @@ class UserOrderController extends GetxController {
             .toList(),
         specialInstructions: null,
       );
-      var res = await apiService.placeOrder(request);
-      if (res != null) {
-        log("✅ Order placed successfully: ");
-      }
-      orderHistoryController.orderHistory
-          .add(OrderHistory.fromJson(res.order!.toJson()));
-    } catch (e, stack) {
-      log("❌ Error placing order: $e", stackTrace: stack);
+      await apiService.placeOrder(request);
+      Helpers.dismissLoadingWidget();
+      Get.back();
+      menuCartList.clear();
+      menuList.forEach((item) {
+        item.quantity = 0; // Reset quantity after order
+      });
+      menuList.refresh();
+      orderHistoryController.getOrderHistory();
+    } catch (e) {
+      Helpers.dismissLoadingWidget();
+
       ErrorHandler.handleError(e);
     }
   }
