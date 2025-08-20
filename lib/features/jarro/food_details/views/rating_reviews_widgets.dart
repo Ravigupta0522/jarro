@@ -18,15 +18,15 @@ class RatingsReviewsPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Divider(),
+            const Divider(),
             verticalSpace10,
             _buildRatingSummary(),
             verticalSpace10,
-            Divider(),
+            const Divider(),
             verticalSpace10,
             _buildFilterButtons(),
             verticalSpace10,
-            Divider(),
+            const Divider(),
             verticalSpace10,
             _buildReview(
               name: 'Charolette Hanlin',
@@ -62,8 +62,8 @@ class RatingsReviewsPage extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Column(
-          children: const [
+        const Column(
+          children: [
             Text(
               '4.8',
               style: f48BoldBlack,

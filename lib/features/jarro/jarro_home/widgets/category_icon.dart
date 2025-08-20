@@ -10,10 +10,10 @@ class CategoryIconWidget extends StatelessWidget {
         CircleAvatar(
           radius: 30,
           backgroundColor: Colors.grey[200],
-          backgroundImage: NetworkImage("https://example.com/image.jpg"),
+          backgroundImage: const NetworkImage("https://example.com/image.jpg"),
         ),
         verticalSpace5,
-        Text("label", style: f12RegularBlack),
+        const Text("label", style: f12RegularBlack),
       ],
     );
   }

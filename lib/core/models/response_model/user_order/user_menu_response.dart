@@ -11,7 +11,7 @@ String createUserGetMenuResponseToJson(UserMenuResponse data) =>
 
 class UserMenuResponse {
   List<MenuItem>? menuItems;
-  List<CategoryList>? categories;
+  List<FoodCategory>? categories;
   Pagination? pagination;
 
   UserMenuResponse({
@@ -28,8 +28,8 @@ class UserMenuResponse {
                 json["data"].map((x) => MenuItem.fromJson(x))),
         categories: json["categories"] == null
             ? []
-            : List<CategoryList>.from(
-                json["categories"].map((x) => CategoryList.fromJson(x))),
+            : List<FoodCategory>.from(
+                json["categories"].map((x) => FoodCategory.fromJson(x))),
         pagination: json["pagination"] == null
             ? null
             : Pagination.fromJson(json["pagination"]),
@@ -43,14 +43,14 @@ class UserMenuResponse {
 }
 
 // ===================== Category & Pagination =====================
-class CategoryList {
+class FoodCategory {
   String? id;
   String? name;
   String? imageUrl;
 
-  CategoryList({this.id, this.name, this.imageUrl});
+  FoodCategory({this.id, this.name, this.imageUrl});
 
-  factory CategoryList.fromJson(Map<String, dynamic> json) => CategoryList(
+  factory FoodCategory.fromJson(Map<String, dynamic> json) => FoodCategory(
         id: json["_id"],
         name: json["name"],
         imageUrl: json["imageUrl"],

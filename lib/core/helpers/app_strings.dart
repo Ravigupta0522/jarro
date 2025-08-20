@@ -10,6 +10,7 @@ class AppStrings {
   static const email = "Email Address";
   static const String enterUsername = 'Please enter username';
   static const String enterPassword = 'Please enter password';
+  static const String enterMobileNumber = 'Please enter mobile number';
   static const String passwordLengthError =
       'Password length should be more than 6 digits';
   static const String confirmationTitle = "Confirmation";
@@ -121,6 +122,8 @@ class AppStrings {
   static const pizza = 'Pizza';
   static const add = 'Add';
   static const seemore = "See More";
+  static const showLess = "Show Less";
+  static const placeOrder = "Place Order";
 
   //order Screen
   static const orderheader = 'Order';

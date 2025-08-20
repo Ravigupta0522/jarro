@@ -21,6 +21,6 @@ class DashboardController extends GetxController {
   }
 
   initializeController() {
-    Get.put(SocketService(), permanent: true);
+    if (prmData == null) Get.put(SocketService(), permanent: true);
   }
 }
