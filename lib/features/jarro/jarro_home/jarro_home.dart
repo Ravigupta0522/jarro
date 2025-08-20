@@ -16,11 +16,6 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // _searchBar(),
-            // verticalSpace20,
-            // _specialOffersHeader(),
-            // verticalSpace10,
-            // const DiscountBannerSlider(),
             verticalSpace20,
             _categoriesMenu(),
             verticalSpace20,
@@ -40,20 +35,6 @@ class JarroHomeScreen extends GetView<UserOrderController> {
       bottomNavigationBar: const CartBottomBar(),
     );
   }
-
-  // /// ---------------- SEARCH ----------------
-  // Widget _searchBar() {
-  //   return InkWell(
-  //     onTap: () => Get.to(() => const SearchCuisineScreen()),
-  //     child: const IgnorePointer(
-  //       ignoring: true,
-  //       child: AppTextField(
-  //         hintText: 'What are you craving?',
-  //         prefixIcon: Icons.search,
-  //       ),
-  //     ),
-  //   );
-  // }
 
   /// ---------------- CATEGORIES ----------------
   Wrap _categoriesMenu() {

@@ -140,7 +140,9 @@ class CartScreen extends GetView<UserOrderController> {
                   style: f16BoldBlack),
               // PrimaryButton(onPressed: () {}, text: "Place Order")
               RoundedButton(
-                onPressed: () {},
+                onPressed: () {
+                  controller.placeOrder();
+                },
                 text: AppStrings.placeOrder,
                 width: 200,
                 height: 50,

@@ -15,12 +15,14 @@ class PlaceOrderRequest {
   String? restaurantId;
   String? tableId;
   List<OrderItem>? items;
+  String? specialInstructions;
 
   PlaceOrderRequest({
     this.user,
     this.restaurantId,
     this.tableId,
     this.items,
+    this.specialInstructions,
   });
 
   factory PlaceOrderRequest.fromJson(Map<String, dynamic> json) =>
@@ -32,6 +34,7 @@ class PlaceOrderRequest {
             ? []
             : List<OrderItem>.from(
                 json["items"]!.map((x) => OrderItem.fromJson(x))),
+        specialInstructions: json["specialInstructions"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -41,52 +44,45 @@ class PlaceOrderRequest {
         "items": items == null
             ? []
             : List<dynamic>.from(items!.map((x) => x.toJson())),
+        "specialInstructions": specialInstructions,
       };
 }
 
 class OrderItem {
   String? menuItemId;
   int? quantity;
-  String? specialInstructions;
 
   OrderItem({
     this.menuItemId,
     this.quantity,
-    this.specialInstructions,
   });
 
   factory OrderItem.fromJson(Map<String, dynamic> json) => OrderItem(
         menuItemId: json["menuItemId"],
         quantity: json["quantity"],
-        specialInstructions: json["specialInstructions"],
       );
 
   Map<String, dynamic> toJson() => {
         "menuItemId": menuItemId,
         "quantity": quantity,
-        "specialInstructions": specialInstructions,
       };
 }
 
 class UserInfo {
-  dynamic userId;
   String? name;
   String? mobile;
 
   UserInfo({
-    this.userId,
     this.name,
     this.mobile,
   });
 
   factory UserInfo.fromJson(Map<String, dynamic> json) => UserInfo(
-        userId: json["userId"],
         name: json["name"],
         mobile: json["mobile"],
       );
 
   Map<String, dynamic> toJson() => {
-        "userId": userId,
         "name": name,
         "mobile": mobile,
       };

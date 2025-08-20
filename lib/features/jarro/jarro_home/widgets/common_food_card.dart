@@ -16,6 +16,7 @@ class RowFoodCard extends GetView<UserOrderController> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
+        controller.menuDetails.value = menuItem;
         showModalBottomSheet(
           context: context,
           isScrollControlled: true,

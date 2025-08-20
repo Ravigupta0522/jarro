@@ -915,20 +915,20 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<dynamic> createOrder(PlaceOrderRequest request) async {
+  Future<PlaceOrderResponse> placeOrder(PlaceOrderRequest request) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(request.toJson());
-    final _options = _setStreamType<dynamic>(Options(
+    final _options = _setStreamType<PlaceOrderResponse>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
     )
         .compose(
           _dio.options,
-          '/api/orders/create',
+          '/api/user/place-order',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -937,8 +937,14 @@ class _ApiService implements ApiService {
           _dio.options.baseUrl,
           baseUrl,
         )));
-    final _result = await _dio.fetch(_options);
-    final _value = _result.data;
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PlaceOrderResponse _value;
+    try {
+      _value = PlaceOrderResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
     return _value;
   }
 
