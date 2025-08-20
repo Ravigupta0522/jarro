@@ -25,11 +25,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                   // _sectionTitle("Recommended For You", true),
                   verticalSpace10,
                   // _recommendedButtons(),
-                  ElevatedButton(
-                      onPressed: (() {
-                        Get.to(() => const CartScreen());
-                      }),
-                      child: const Text("See All")),
+
                   verticalSpace10,
                   _recommendedList(),
                 ],
