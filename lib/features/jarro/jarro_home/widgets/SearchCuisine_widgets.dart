@@ -148,7 +148,7 @@
 //     return OutlinedButton(
 //       style: OutlinedButton.styleFrom(
 //         foregroundColor: AppColors.primary,
-//         side: BorderSide(color: AppColors.primary),
+//         side: const BorderSide(color: AppColors.primary),
 //         shape: RoundedRectangleBorder(
 //           borderRadius: BorderRadius.circular(20),
 //         ),

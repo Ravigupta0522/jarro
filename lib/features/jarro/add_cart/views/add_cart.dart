@@ -1,114 +1,159 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/jarro/add_cart/views/cheakout_widgets.dart';
+import 'package:vfoods/core/common/widgets/item_counter_button.dart';
+import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 
-class AddCartScreen extends StatefulWidget {
-  @override
-  _AddCartScreenState createState() => _AddCartScreenState();
-}
-
-class _AddCartScreenState extends State<AddCartScreen> {
-  int quantity = 1;
-
-  void increaseQuantity() => setState(() => quantity++);
-  void decreaseQuantity() {
-    if (quantity > 1) setState(() => quantity--);
-  }
+class CartScreen extends GetView<UserOrderController> {
+  const CartScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          //mainAxisSize: MainAxisSize.min,
-          children: [
-            Stack(
-              children: [
-                Image.asset(
-                  Assets.icons.burger.path, // Replace with your image
-                  width: double.infinity,
-                  height: 350,
-                  fit: BoxFit.cover,
-                ),
-                const Positioned(
-                  top: 16,
-                  left: 16,
-                  child: CircleAvatar(
-                    backgroundColor: Colors.white,
-                    child: BackButton(),
-                  ),
-                ),
-                const Positioned(
-                  top: 16,
-                  right: 60,
-                  child: CircleAvatar(
-                    backgroundColor: Colors.white,
-                    child: Icon(Icons.favorite_border),
-                  ),
-                ),
-                const Positioned(
-                  top: 16,
-                  right: 16,
-                  child: CircleAvatar(
-                    backgroundColor: Colors.white,
-                    child: Icon(Icons.share),
-                  ),
-                ),
-              ],
+    return AppScaffold(
+      isUserApp: true,
+      // isShowAppBar: false,
+
+      body: Obx(() {
+        if (controller.menuCartList.isEmpty) {
+          return const Center(
+            child: Text(
+              "Your basket is empty 🛒",
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
             ),
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                children: [
-                  Text(
-                    'Mixed Vegetable Salad',
-                    style: f20BoldBlack,
+          );
+        }
+
+        return ListView.separated(
+          padding: const EdgeInsets.all(10),
+          itemCount: controller.menuCartList.length,
+          separatorBuilder: (_, __) => verticalSpace10,
+          itemBuilder: (context, index) {
+            final menuItem = controller.menuCartList[index];
+            final itemTotal = (menuItem.price ?? 0) * (menuItem.quantity ?? 0);
+
+            return Container(
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(8),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 6,
+                    offset: Offset(0, 2),
                   ),
-                  SizedBox(height: 8),
-                  Text(
-                    'This vegetable salad is a healthy and delicious summer salad made with fresh raw veggies, avocado, nuts, seeds, herbs and feta in a light ...',
-                    style: TextStyle(color: Colors.grey[600]),
-                  ),
-                  SizedBox(height: 16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                ],
+              ),
+              child: Container(
+                child: Padding(
+                  padding:
+                      const EdgeInsets.only(top: 10, bottom: 10, right: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      IconButton(
-                        onPressed: decreaseQuantity,
-                        icon: Icon(Icons.remove_circle_outline),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          // left side
+
+                          Row(
+                            // mainAxisAlignment: MainAxisAlignment.start
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.all(4.0),
+                                child: Text("🟢", style: f14BoldBlack),
+                              ),
+                              horizontalSpace10,
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(menuItem.name!, style: f16BoldBlack),
+                                  verticalSpace5,
+                                  Text(
+                                    "🕒 ${menuItem.preparationTime} min",
+                                    style: f12RegularGrey,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+
+                          // right side counter
+                          SizedBox(
+                            width: 90,
+                            height: 30,
+                            child: ItemCounterButton(
+                              quantity: menuItem.quantity,
+                              onIncrement: (qty) {
+                                menuItem.quantity = qty;
+                                controller.menuCartList.refresh();
+                              },
+                              onDecrement: (qty) {
+                                if (qty == 0) {
+                                  controller.menuCartList.remove(menuItem);
+                                } else {
+                                  menuItem.quantity = qty;
+                                  controller.menuCartList.refresh();
+                                }
+                              },
+                            ),
+                          ),
+                        ],
                       ),
-                      Text('$quantity', style: TextStyle(fontSize: 18)),
-                      IconButton(
-                        onPressed: increaseQuantity,
-                        icon: Icon(Icons.add_circle_outline),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          "₹${itemTotal.toStringAsFixed(2)}",
+                          style: f14BoldBlack,
+                        ),
                       ),
                     ],
                   ),
-                  SizedBox(height: 16),
-                  TextField(
-                    decoration: InputDecoration(
-                      hintText: 'Note to Restaurant (optional)',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      contentPadding: EdgeInsets.all(8),
-                    ),
-                    maxLines: 2,
-                  ),
-                  SizedBox(height: 16),
-                  PrimaryButton(
-                    onPressed: () {
-                      Get.to(CheckoutUI());
-                    },
-                    text:
-                        'Add to Basket - \$${(12.0 * quantity).toStringAsFixed(2)}',
-                  )
-                ],
+                ),
               ),
-            ),
-          ],
-        ),
-      ),
+            );
+          },
+        );
+      }),
+
+      // bottom total summary
+      bottomNavigationBar: Obx(() {
+        final totalItems = controller.menuCartList
+            .fold<int>(0, (sum, item) => sum + (item.quantity ?? 0));
+        final totalPrice = controller.menuCartList.fold<double>(
+            0, (sum, item) => sum + (item.price ?? 0) * (item.quantity ?? 0));
+
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: const BoxDecoration(
+            color: AppColors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 6,
+                offset: Offset(0, -2),
+              )
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("₹${totalPrice.toStringAsFixed(2)}\n$totalItems items",
+                  style: f16BoldBlack),
+              // PrimaryButton(onPressed: () {}, text: "Place Order")
+              RoundedButton(
+                onPressed: () {
+                  controller.placeOrder();
+                },
+                text: AppStrings.placeOrder,
+                width: 200,
+                height: 50,
+                backgroundColor: AppColors.primary,
+                foregroundColor: AppColors.white,
+                rightIcon: Icons.arrow_forward_ios_outlined,
+              )
+            ],
+          ),
+        );
+      }),
     );
   }
 }

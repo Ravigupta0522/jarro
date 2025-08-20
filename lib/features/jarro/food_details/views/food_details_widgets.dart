@@ -86,8 +86,8 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                         ),
                         onPressed: () {
                           Get.back();
-                          controller.incrementQuantity(
-                              controller.menuDetails.value!.name!);
+                          // controller.incrementQuantity(
+                          //     controller.menuDetails.value!.name!);
                         },
                         child: const Text(
                           AppStrings.add,

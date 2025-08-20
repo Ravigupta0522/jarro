@@ -17,24 +17,25 @@ class MenuItem {
   int? preparationTime;
   int? reviewCount;
   int? averageRating;
+  int quantity;
 
-  MenuItem({
-    this.id,
-    this.restaurantId,
-    this.categoryId,
-    this.name,
-    this.description,
-    this.price,
-    this.imageUrls,
-    this.isAvailable,
-    this.createdAt,
-    this.updatedAt,
-    this.v,
-    this.reviews,
-    this.preparationTime,
-    this.reviewCount,
-    this.averageRating,
-  });
+  MenuItem(
+      {this.id,
+      this.restaurantId,
+      this.categoryId,
+      this.name,
+      this.description,
+      this.price,
+      this.imageUrls,
+      this.isAvailable,
+      this.createdAt,
+      this.updatedAt,
+      this.v,
+      this.reviews,
+      this.preparationTime,
+      this.reviewCount,
+      this.averageRating,
+      this.quantity = 0});
 
   factory MenuItem.fromJson(Map<String, dynamic> json) => MenuItem(
         id: json["_id"],

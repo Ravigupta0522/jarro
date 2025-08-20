@@ -1,0 +1,89 @@
+// To parse this JSON data, do
+//
+//     final placeOrderRequest = placeOrderRequestFromJson(jsonString);
+
+import 'dart:convert';
+
+PlaceOrderRequest placeOrderRequestFromJson(String str) =>
+    PlaceOrderRequest.fromJson(json.decode(str));
+
+String placeOrderRequestToJson(PlaceOrderRequest data) =>
+    json.encode(data.toJson());
+
+class PlaceOrderRequest {
+  UserInfo? user;
+  String? restaurantId;
+  String? tableId;
+  List<OrderItem>? items;
+  String? specialInstructions;
+
+  PlaceOrderRequest({
+    this.user,
+    this.restaurantId,
+    this.tableId,
+    this.items,
+    this.specialInstructions,
+  });
+
+  factory PlaceOrderRequest.fromJson(Map<String, dynamic> json) =>
+      PlaceOrderRequest(
+        user: json["user"] == null ? null : UserInfo.fromJson(json["user"]),
+        restaurantId: json["restaurantId"],
+        tableId: json["tableId"],
+        items: json["items"] == null
+            ? []
+            : List<OrderItem>.from(
+                json["items"]!.map((x) => OrderItem.fromJson(x))),
+        specialInstructions: json["specialInstructions"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "user": user?.toJson(),
+        "restaurantId": restaurantId,
+        "tableId": tableId,
+        "items": items == null
+            ? []
+            : List<dynamic>.from(items!.map((x) => x.toJson())),
+        "specialInstructions": specialInstructions,
+      };
+}
+
+class OrderItem {
+  String? menuItemId;
+  int? quantity;
+
+  OrderItem({
+    this.menuItemId,
+    this.quantity,
+  });
+
+  factory OrderItem.fromJson(Map<String, dynamic> json) => OrderItem(
+        menuItemId: json["menuItemId"],
+        quantity: json["quantity"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "menuItemId": menuItemId,
+        "quantity": quantity,
+      };
+}
+
+class UserInfo {
+  String? name;
+  String? mobile;
+
+  UserInfo({
+    this.name,
+    this.mobile,
+  });
+
+  factory UserInfo.fromJson(Map<String, dynamic> json) => UserInfo(
+        name: json["name"],
+        mobile: json["mobile"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "mobile": mobile,
+      };
+}

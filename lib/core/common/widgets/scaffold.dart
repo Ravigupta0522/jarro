@@ -9,6 +9,7 @@ class AppScaffold extends StatelessWidget {
     this.drawer,
     this.backgroundColor,
     this.floatingActionButton,
+    this.bottomNavigationBar,
     this.leftSideWidget,
     this.isUserApp = false,
     this.isShowAppBar = true,
@@ -19,6 +20,7 @@ class AppScaffold extends StatelessWidget {
   final Widget? drawer;
   final Color? backgroundColor;
   final Widget? floatingActionButton;
+  final Widget? bottomNavigationBar;
   final bool isShowAppBar;
   final bool isUserApp;
 
@@ -52,6 +54,7 @@ class AppScaffold extends StatelessWidget {
         ),
       ),
       floatingActionButton: floatingActionButton,
+      bottomNavigationBar: bottomNavigationBar,
     );
   }
 }

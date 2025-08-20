@@ -1,56 +1,55 @@
 import 'dart:developer';
-
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
-import 'package:vfoods/core/models/response_model/user_order/user_order_response.dart';
+import 'package:vfoods/core/models/response_model/user/user_menu_response.dart';
+import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
+import 'package:vfoods/features/jarro/jarro_home/controller/order_history_controller.dart';
 
 class UserOrderController extends GetxController {
   final apiService = DioClient().apiService;
   final DashboardController dashboardController = Get.find();
   Rx<QrInfoResponse?> qrInfoResponse = Rx<QrInfoResponse?>(null);
   RxList<MenuItem> menuList = RxList.empty();
+  RxList<MenuItem> menuCartList = RxList.empty();
+  RxList<FoodCategory> foodCategoryList = RxList.empty();
   Rxn<MenuItem> menuDetails = Rxn<MenuItem>();
   RxBool loading = true.obs;
-  RxMap<String, int> itemQuantities = <String, int>{}.obs;
-
-  void incrementQuantity(String itemKey) {
-    if (itemQuantities.containsKey(itemKey)) {
-      itemQuantities[itemKey] = itemQuantities[itemKey]! + 1;
-    } else {
-      itemQuantities[itemKey] = 1;
-    }
-  }
-
-  void decrementQuantity(String itemKey) {
-    if (itemQuantities.containsKey(itemKey) && itemQuantities[itemKey]! > 0) {
-      itemQuantities[itemKey] = itemQuantities[itemKey]! - 1;
-    }
-  }
-
-  int getQuantity(String itemKey) {
-    return itemQuantities[itemKey] ?? 0;
-  }
-
+  TextEditingController userNameController = TextEditingController();
+  TextEditingController userMobileController = TextEditingController();
+  final orderHistoryController =
+      Get.put(OrderHistoryController(), permanent: true);
   @override
   void onReady() {
     super.onReady();
-    getOrderResponse();
-    getMenuList();
-    getMenuDetails();
+    getQrResponse();
+
+    userMobileController.text = StorageService().userFullName ?? "";
+    userNameController.text = StorageService().userMobile ?? "";
   }
 
-  void getMenuList() async {
+  void onQuantityChanged(int quantity, int index) {
+    if (quantity <= 0) {
+      menuCartList.remove(menuList[index]);
+    } else {
+      menuList[index].quantity = quantity;
+    }
+    menuList.refresh();
+  }
+
+  Future<void> getMenuList() async {
     try {
       loading(true);
       var res = await apiService.userGetMenu(
         UserMenuRequest(
-          restaurantId: '67ccd3ce0ecd779af0229be9',
-          isCategoryListRequired: false, // categories nahi chahiye
+          restaurantId: qrInfoResponse.value!.table!.restaurant!.id!,
+          isCategoryListRequired: true, // categories nahi chahiye
         ),
       );
 
       menuList.assignAll(res.menuItems ?? []);
+      foodCategoryList.value = res.categories ?? [];
       log("✅ Menu list fetched: ${menuList.length} items");
     } catch (e) {
       log("❌ Error fetching menu list: $e");
@@ -59,12 +58,14 @@ class UserOrderController extends GetxController {
     }
   }
 
-  void getOrderResponse() async {
+  void getQrResponse() async {
     try {
       loading(true);
       var res = await apiService.getTableInfo(dashboardController.prmData!);
       loading(false);
       qrInfoResponse(res);
+      await getMenuList();
+      await orderHistoryController.getOrderHistory();
     } catch (e) {
       loading(false);
       ErrorHandler.handleError(e);
@@ -80,6 +81,36 @@ class UserOrderController extends GetxController {
     } catch (e, stack) {
       loading(false);
       log("❌ Error fetching menu details: $e", stackTrace: stack);
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void placeOrder() async {
+    try {
+      var request = PlaceOrderRequest(
+        user: UserInfo(
+          // name: userNameController.text.trim(),
+          // mobile: userMobileController.text.trim(),
+          name: "Vineet",
+          mobile: "9876543210",
+        ),
+        restaurantId: qrInfoResponse.value?.table?.restaurant?.id,
+        tableId: qrInfoResponse.value?.table?.id,
+        items: menuCartList
+            .map((item) => OrderItem(
+                  menuItemId: item.id,
+                  quantity: item.quantity,
+                ))
+            .toList(),
+        specialInstructions: null,
+      );
+      var res = await apiService.placeOrder(request);
+      if (res != null) {
+        log("✅ Order placed successfully: ");
+      }
+      orderHistoryController.orderHistory.add(res.order!);
+    } catch (e, stack) {
+      log("❌ Error placing order: $e", stackTrace: stack);
       ErrorHandler.handleError(e);
     }
   }
