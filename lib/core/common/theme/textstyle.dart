@@ -25,6 +25,7 @@ const f12SemiboldWhite = AppTextStyle(12, semiBold, AppColors.white);
 const f12BoldBlack = AppTextStyle(12, bold, AppColors.black);
 const f12BoldWhite = AppTextStyle(12, bold, AppColors.white);
 const f12RegularBlack = AppTextStyle(12, regular, AppColors.black);
+const f12RegularWhite = AppTextStyle(12, regular, AppColors.white);
 const f12RegularGrey = AppTextStyle(12, regular, AppColors.grey);
 
 const f13RegularGrey = AppTextStyle(13, regular, AppColors.grey);
@@ -64,6 +65,7 @@ const f16RegularBlack = AppTextStyle(16, regular, AppColors.black);
 const f16RegularRed = AppTextStyle(16, regular, AppColors.red);
 
 const f18BoldBlack = AppTextStyle(18, bold, AppColors.black);
+const f18BoldWhite = AppTextStyle(18, bold, AppColors.white);
 const f18BoldGreen = AppTextStyle(18, bold, AppColors.green);
 
 const f24ExtraboldPrimary =

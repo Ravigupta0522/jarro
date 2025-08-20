@@ -1,8 +1,8 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/jarro/add_cart/views/add_cart.dart';
+import 'package:vfoods/features/jarro/add_cart/widget/cart_bottom_button.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/common_food_card.dart';
-import 'package:vfoods/features/jarro/jarro_home/widgets/special_offers_widgets.dart';
-import 'widgets/discount_banner.dart';
 
 class JarroHomeScreen extends GetView<UserOrderController> {
   const JarroHomeScreen({super.key});
@@ -27,11 +27,17 @@ class JarroHomeScreen extends GetView<UserOrderController> {
             // _sectionTitle("Recommended For You", true),
             verticalSpace10,
             // _recommendedButtons(),
+            ElevatedButton(
+                onPressed: (() {
+                  Get.to(() => const CartScreen());
+                }),
+                child: const Text("See All")),
             verticalSpace10,
-            _recommendedList()
+            _recommendedList(),
           ],
         ),
       ),
+      bottomNavigationBar: const CartBottomBar(),
     );
   }
 
@@ -48,26 +54,6 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   //     ),
   //   );
   // }
-
-  /// ---------------- SPECIAL OFFERS ----------------
-  Row _specialOffersHeader() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        const Text(
-          "Special Offers",
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-        ),
-        TextButton(
-          onPressed: () => Get.to(() => const SpecialOffersScreen()),
-          child: const Text(
-            "See All",
-            style: TextStyle(color: AppColors.primary),
-          ),
-        ),
-      ],
-    );
-  }
 
   /// ---------------- CATEGORIES ----------------
   Wrap _categoriesMenu() {
@@ -95,54 +81,6 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         verticalSpace5,
         Text(label, style: const TextStyle(fontSize: 12)),
       ],
-    );
-  }
-
-  /// ---------------- SECTION TITLE ----------------
-  // Widget _sectionTitle(String title, bool showAll) {
-  //   return Row(
-  //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //     children: [
-  //       Text(title,
-  //           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-  //       if (showAll)
-  //         TextButton(
-  //           onPressed: () => Get.to(() => RecommendedSeeAllScreen()),
-  //           child: const Text(
-  //             "See All",
-  //             style: TextStyle(color: Colors.green),
-  //           ),
-  //         )
-  //     ],
-  //   );
-  // }
-
-  /// ---------------- RECOMMENDED BUTTONS ----------------
-  // Widget _recommendedButtons() {
-  //   return SingleChildScrollView(
-  //     scrollDirection: Axis.horizontal,
-  //     child: Row(
-  //       children: [
-  //         _recommendButton(AppStrings.all, () {}),
-  //         horizontalSpace10,
-  //         _recommendButton(AppStrings.hamburger,
-  //             () => Get.to(() => const HamburgerScreen())),
-  //         horizontalSpace10,
-  //         _recommendButton(
-  //             AppStrings.pizza, () => Get.to(() => const PizzaScreen())),
-  //       ],
-  //     ),
-  //   );
-  // }
-
-  Widget _recommendButton(String text, VoidCallback onTap) {
-    return SizedBox(
-      width: 100,
-      height: 40,
-      child: PrimaryButton(
-        onPressed: onTap,
-        text: text,
-      ),
     );
   }
 

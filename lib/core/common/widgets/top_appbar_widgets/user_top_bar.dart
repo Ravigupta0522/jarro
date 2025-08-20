@@ -1,4 +1,3 @@
-import 'package:vfoods/features/jarro/jarro_home/widgets/card_widgets.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/notification_widgets.dart';
 
 import '../../../helpers/exports.dart';
