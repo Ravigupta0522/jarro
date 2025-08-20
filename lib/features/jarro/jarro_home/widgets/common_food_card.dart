@@ -1,5 +1,4 @@
 import 'package:vfoods/core/common/widgets/item_counter_button.dart';
-import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/jarro/food_details/views/food_details_widgets.dart';
@@ -7,8 +6,10 @@ import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controlle
 
 class RowFoodCard extends GetView<UserOrderController> {
   final MenuItem menuItem;
+  final Function(int)? onQuantityChanged;
 
-  const RowFoodCard({super.key, required this.menuItem});
+  const RowFoodCard(
+      {super.key, required this.menuItem, this.onQuantityChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -51,11 +52,11 @@ class RowFoodCard extends GetView<UserOrderController> {
                       Text("🕒 ${menuItem.preparationTime}",
                           style: f12RegularGrey),
                       verticalSpace10,
-                      if (menuItem.description != null)
-                        ExpandableTextWidget(
-                          text: menuItem.description!,
-                          trimLines: 2,
-                        ),
+                      // if (menuItem.description != null).  todo use readore
+                      //   ExpandableTextWidget(
+                      //     text: menuItem.description!,
+                      //     trimLines: 2,
+                      //   ),
                     ],
                   ),
                 ),
@@ -79,91 +80,96 @@ class RowFoodCard extends GetView<UserOrderController> {
               ],
             ),
           ),
-          // Positioned(
-          //   top: 125,
-          //   left: 260,
-          //   child: Obx(() {
-          //     int quantity = controller.getQuantity(menuItem.title);
-          //     if (quantity == 0) {
-          //       return SizedBox(
-          //         width: 70,
-          //         height: 40,
-          //         child: PrimaryButton(
-          //           onPressed: () => controller.incrementQuantity(title),
-          //           text: AppStrings.add,
-          //         ),
-          //       );
-          //     } else {
-          //       return ItemCounterButton(
-          //         quantity: quantity,
-          //         onIncrement: () => controller.incrementQuantity(title),
-          //         onDecrement: () => controller.decrementQuantity(title),
-          //       );
-          //     }
-          //   }),
-          // )
+          Positioned(
+            bottom: 10,
+            right: 30,
+            child: Obx(() {
+              if (!controller.menuCartList.contains(menuItem)) {
+                return SizedBox(
+                  width: 70,
+                  height: 40,
+                  child: PrimaryButton(
+                    onPressed: () {
+                      menuItem.quantity = 1; // Set initial quantity to 1
+                      controller.menuCartList.add(menuItem);
+                    },
+                    text: AppStrings.add,
+                  ),
+                );
+              }
+              return ItemCounterButton(
+                quantity: menuItem.quantity,
+                onIncrement: (quantity) {
+                  onQuantityChanged?.call(quantity);
+                },
+                onDecrement: (quantity) {
+                  onQuantityChanged?.call(quantity);
+                },
+              );
+            }),
+          )
         ],
       ),
     );
   }
 }
 
-/// Expandable Text Widget
-class ExpandableTextWidget extends StatefulWidget {
-  final String text;
-  final int trimLines;
+// /// Expandable Text Widget
+// class ExpandableTextWidget extends StatefulWidget {
+//   final String text;
+//   final int trimLines;
 
-  const ExpandableTextWidget({
-    super.key,
-    required this.text,
-    this.trimLines = 2,
-  });
+//   const ExpandableTextWidget({
+//     super.key,
+//     required this.text,
+//     this.trimLines = 2,
+//   });
 
-  @override
-  State<ExpandableTextWidget> createState() => _ExpandableTextWidgetState();
-}
+//   @override
+//   State<ExpandableTextWidget> createState() => _ExpandableTextWidgetState();
+// }
 
-class _ExpandableTextWidgetState extends State<ExpandableTextWidget> {
-  bool isExpanded = false;
+// class _ExpandableTextWidgetState extends State<ExpandableTextWidget> {
+//   bool isExpanded = false;
 
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, size) {
-        final span = TextSpan(text: widget.text);
-        final tp = TextPainter(
-          text: span,
-          maxLines: widget.trimLines,
-          textDirection: TextDirection.ltr,
-        );
-        tp.layout(maxWidth: size.maxWidth);
-        final isOverflow = tp.didExceedMaxLines;
+//   @override
+//   Widget build(BuildContext context) {
+//     return LayoutBuilder(
+//       builder: (context, size) {
+//         final span = TextSpan(text: widget.text);
+//         final tp = TextPainter(
+//           text: span,
+//           maxLines: widget.trimLines,
+//           textDirection: TextDirection.ltr,
+//         );
+//         tp.layout(maxWidth: size.maxWidth);
+//         final isOverflow = tp.didExceedMaxLines;
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(widget.text,
-                maxLines: isExpanded ? null : widget.trimLines,
-                overflow:
-                    isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
-                style: f14RegularGrey),
-            if (isOverflow)
-              GestureDetector(
-                onTap: () => setState(() => isExpanded = !isExpanded),
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 2),
-                  child: Text(
-                    isExpanded ? "See Less" : "See More",
-                    style: const TextStyle(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        );
-      },
-    );
-  }
-}
+//         return Column(
+//           crossAxisAlignment: CrossAxisAlignment.start,
+//           children: [
+//             Text(widget.text,
+//                 maxLines: isExpanded ? null : widget.trimLines,
+//                 overflow:
+//                     isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
+//                 style: f14RegularGrey),
+//             if (isOverflow)
+//               GestureDetector(
+//                 onTap: () => setState(() => isExpanded = !isExpanded),
+//                 child: Padding(
+//                   padding: const EdgeInsets.only(top: 2),
+//                   child: Text(
+//                     isExpanded ? "See Less" : "See More",
+//                     style: const TextStyle(
+//                       color: AppColors.primary,
+//                       fontWeight: FontWeight.bold,
+//                     ),
+//                   ),
+//                 ),
+//               ),
+//           ],
+//         );
+//       },
+//     );
+//   }
+// }

@@ -10,27 +10,9 @@ class UserOrderController extends GetxController {
   final DashboardController dashboardController = Get.find();
   Rx<QrInfoResponse?> qrInfoResponse = Rx<QrInfoResponse?>(null);
   RxList<MenuItem> menuList = RxList.empty();
+  RxList<MenuItem> menuCartList = RxList.empty();
   Rxn<MenuItem> menuDetails = Rxn<MenuItem>();
   RxBool loading = true.obs;
-  RxMap<String, int> itemQuantities = <String, int>{}.obs;
-
-  void incrementQuantity(String itemKey) {
-    if (itemQuantities.containsKey(itemKey)) {
-      itemQuantities[itemKey] = itemQuantities[itemKey]! + 1;
-    } else {
-      itemQuantities[itemKey] = 1;
-    }
-  }
-
-  void decrementQuantity(String itemKey) {
-    if (itemQuantities.containsKey(itemKey) && itemQuantities[itemKey]! > 0) {
-      itemQuantities[itemKey] = itemQuantities[itemKey]! - 1;
-    }
-  }
-
-  int getQuantity(String itemKey) {
-    return itemQuantities[itemKey] ?? 0;
-  }
 
   @override
   void onReady() {
@@ -38,6 +20,15 @@ class UserOrderController extends GetxController {
     getOrderResponse();
     getMenuList();
     getMenuDetails();
+  }
+
+  void onQuantityChanged(int quantity, int index) {
+    if (quantity <= 0) {
+      menuCartList.remove(menuList[index]);
+    } else {
+      menuList[index].quantity = quantity;
+    }
+    menuList.refresh();
   }
 
   void getMenuList() async {

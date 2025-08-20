@@ -32,11 +32,11 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
                   icon: const Icon(Icons.notifications_none),
                 ),
                 horizontalSpace10,
-                IconButton(
-                  onPressed: () => Get.to(() => const MyCartScreen()),
-                  icon: const Icon(Icons.shopping_cart_outlined,
-                      color: AppColors.primary),
-                ),
+                // IconButton(
+                //   onPressed: () => Get.to(() => const MyCartScreen()),
+                //   icon: const Icon(Icons.shopping_cart_outlined,
+                //       color: AppColors.primary),
+                // ),
               ],
             )
           ],

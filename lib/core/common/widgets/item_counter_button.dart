@@ -2,8 +2,8 @@ import 'package:vfoods/core/helpers/exports.dart';
 
 class ItemCounterButton extends StatelessWidget {
   final int quantity;
-  final VoidCallback onIncrement;
-  final VoidCallback onDecrement;
+  final Function(int) onIncrement;
+  final Function(int) onDecrement;
 
   const ItemCounterButton({
     super.key,
@@ -15,6 +15,7 @@ class ItemCounterButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: 100,
       padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
       decoration: BoxDecoration(
         color: const Color.fromARGB(255, 222, 241, 246),
@@ -23,11 +24,12 @@ class ItemCounterButton extends StatelessWidget {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           InkWell(
-            onTap: onDecrement,
+            onTap: () => onDecrement(quantity - 1),
             child: const Padding(
-              padding: EdgeInsets.all(4),
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               child: Text(
                 '–',
                 style: TextStyle(
@@ -38,7 +40,6 @@ class ItemCounterButton extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 12),
           Text(
             '$quantity',
             style: const TextStyle(
@@ -47,11 +48,10 @@ class ItemCounterButton extends StatelessWidget {
               color: Colors.black87,
             ),
           ),
-          const SizedBox(width: 12),
           InkWell(
-            onTap: onIncrement,
+            onTap: () => onIncrement(quantity + 1),
             child: const Padding(
-              padding: EdgeInsets.all(4),
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               child: Text(
                 '+',
                 style: TextStyle(

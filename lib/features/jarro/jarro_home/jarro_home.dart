@@ -17,10 +17,10 @@ class JarroHomeScreen extends GetView<UserOrderController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // _searchBar(),
-            verticalSpace20,
-            _specialOffersHeader(),
-            verticalSpace10,
-            const DiscountBannerSlider(),
+            // verticalSpace20,
+            // _specialOffersHeader(),
+            // verticalSpace10,
+            // const DiscountBannerSlider(),
             verticalSpace20,
             _categoriesMenu(),
             verticalSpace20,
@@ -166,6 +166,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
 
           return RowFoodCard(
             menuItem: item,
+            onQuantityChanged: (p0) => controller.onQuantityChanged(p0, index),
           );
         },
       );
