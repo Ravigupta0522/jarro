@@ -1,4 +1,3 @@
-import 'package:vfoods/core/helpers/extentions.dart';
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
 
@@ -34,13 +33,41 @@ class OrderTable extends GetView<AdminOrderController> {
               child: DataTable(
                 columnSpacing: constraints.maxWidth > 600 ? 16 : 8,
                 columns: const [
-                  DataColumn(label: Text("ORDER ID")),
-                  DataColumn(label: Text("CUSTOMER")),
-                  DataColumn(label: Text("ITEMS")),
-                  DataColumn(label: Text("TOTAL")),
-                  DataColumn(label: Text("STATUS")),
-                  DataColumn(label: Text("TIME")),
-                  DataColumn(label: Text("ACTIONS")),
+                  DataColumn(
+                      label: Text(
+                    AppStrings.orderId,
+                    style: f16BoldBlack,
+                  )),
+                  DataColumn(
+                      label: Text(
+                    AppStrings.customer,
+                    style: f16BoldBlack,
+                  )),
+                  DataColumn(
+                      label: Text(
+                    AppStrings.items,
+                    style: f16BoldBlack,
+                  )),
+                  DataColumn(
+                      label: Text(
+                    AppStrings.total,
+                    style: f16BoldBlack,
+                  )),
+                  DataColumn(
+                      label: Text(
+                    AppStrings.status,
+                    style: f16BoldBlack,
+                  )),
+                  DataColumn(
+                      label: Text(
+                    AppStrings.time,
+                    style: f16BoldBlack,
+                  )),
+                  DataColumn(
+                      label: Text(
+                    AppStrings.actions,
+                    style: f16BoldBlack,
+                  )),
                 ],
                 rows: controller.orders.map((order) {
                   return buildRow(
@@ -57,12 +84,17 @@ class OrderTable extends GetView<AdminOrderController> {
 
   DataRow buildRow({required AdminOrder order}) {
     return DataRow(cells: [
-      DataCell(Text(order.id ?? "-",
-          style: const TextStyle(fontWeight: FontWeight.bold))),
-      DataCell(Text("${order.user?.name ?? ""} (${order.user?.mobile ?? ""})")),
+      DataCell(Text(
+        order.orderNumber ?? "-",
+        style: f14RegularGrey,
+      )),
+      DataCell(Text("${order.user?.name ?? ""} (${order.user?.mobile ?? ""})",
+          style: f14BoldGrey)),
       DataCell(Text(order.items?.length.toString() ?? "0")),
-      DataCell(Text("₹${order.charges?.grandTotal?.toStringAsFixed(2) ?? "0"}",
-          style: const TextStyle(fontWeight: FontWeight.bold))),
+      DataCell(Text(
+        "₹${order.charges?.grandTotal?.toStringAsFixed(2) ?? "0"}",
+        style: f14RegularGrey,
+      )),
       DataCell(Container(
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
         decoration: BoxDecoration(
@@ -89,24 +121,9 @@ class OrderTable extends GetView<AdminOrderController> {
               }
             },
           ),
-          const SizedBox(width: 8),
-          InkWell(
-            onTap: () {
-              // 🔍 TODO: Navigate to order detail screen
-            },
-            child: const Text("View", style: TextStyle(color: AppColors.blue)),
-          ),
+          TextButton(onPressed: () {}, child: const Text(AppStrings.view))
         ],
       )),
     ]);
-  }
-}
-
-class OrderTableRow extends StatelessWidget {
-  const OrderTableRow({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Placeholder();
   }
 }

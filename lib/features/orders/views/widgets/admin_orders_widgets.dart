@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
 import 'package:vfoods/features/orders/views/widgets/order_card_widget.dart';
 import 'package:vfoods/features/orders/views/widgets/order_search_bar_widget.dart';
@@ -11,58 +12,87 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            orderMenuCard(),
-            verticalSpace20,
-            const OrderSearchBarWidget(), //search bar
-            verticalSpace20,
-            const OrderTable(), // table
-            verticalSpace16,
-            // const PaginationControls(), // pagination
-            PrimaryButton(
-                onPressed: () {
-                  controller.fetchOrders();
-                },
-                text: "Load More")
-          ],
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // ✅ Fixed Top Section
+          Obx(() {
+            final counts = controller.orderCounts.value;
+
+            if (counts == null) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            return orderMenuCard(counts);
+          }),
+          verticalSpace20,
+          const OrderSearchBarWidget(),
+          verticalSpace20,
+
+          const Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  OrderTable(), // table
+                  SizedBox(height: 16),
+                  // PaginationControls() // optional
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  Wrap orderMenuCard() {
-    return Wrap(
-      spacing: 20,
-      runSpacing: 20,
-      alignment: WrapAlignment.start,
-      children: [
-        OrderCard(
-          title: OrderStatus.pending.label,
-          count: "23",
-          icon: Icons.access_time,
-          color: Colors.purple.shade100,
-        ),
-        OrderCard(
-          title: OrderStatus.preparing.label,
-          count: "15",
-          icon: Icons.remove_circle_outline,
-          color: Colors.yellow.shade100,
-        ),
-        OrderCard(
-          title: OrderStatus.completed.label,
-          count: "42",
-          icon: Icons.check_circle_outline,
-          color: Colors.green.shade100,
-        ),
-        OrderCard(
-          title: OrderStatus.cancelled.label,
-          count: "7",
-          icon: Icons.cancel_outlined,
-          color: Colors.red.shade100,
-        ),
-      ],
+  Widget orderMenuCard(Counts counts) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          OrderCard(
+            title: OrderStatus.pending.label,
+            count: counts.pending.toString(),
+            icon: Icons.access_time,
+            color: Colors.purple.shade100,
+          ),
+          const SizedBox(width: 16),
+          OrderCard(
+            title: OrderStatus.preparing.label,
+            count: counts.preparing.toString(),
+            icon: Icons.remove_circle_outline,
+            color: Colors.yellow.shade100,
+          ),
+          const SizedBox(width: 16),
+          OrderCard(
+            title: OrderStatus.ready.label,
+            count: counts.ready.toString(),
+            icon: Icons.local_dining_outlined,
+            color: Colors.orange.shade100,
+          ),
+          const SizedBox(width: 16),
+          OrderCard(
+            title: OrderStatus.delivered.label,
+            count: counts.delivered.toString(),
+            icon: Icons.delivery_dining,
+            color: Colors.blue.shade100,
+          ),
+          const SizedBox(width: 16),
+          OrderCard(
+            title: OrderStatus.completed.label,
+            count: counts.completed.toString(),
+            icon: Icons.check_circle_outline,
+            color: Colors.green.shade100,
+          ),
+          const SizedBox(width: 16),
+          OrderCard(
+            title: OrderStatus.cancelled.label,
+            count: counts.cancelled.toString(),
+            icon: Icons.cancel_outlined,
+            color: Colors.red.shade100,
+          ),
+        ],
+      ),
     );
   }
 }
