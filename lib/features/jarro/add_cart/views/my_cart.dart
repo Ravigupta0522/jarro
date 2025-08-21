@@ -140,11 +140,6 @@ class CartScreen extends GetView<UserOrderController> {
               // PrimaryButton(onPressed: () {}, text: "Place Order")
               RoundedButton(
                 onPressed: () {
-                  if (controller.userMobileController.text.isNotEmpty &&
-                      controller.userNameController.text.isNotEmpty) {
-                    controller.placeOrder();
-                    return;
-                  }
                   Get.dialog(
                     AlertDialog(
                       title: const Text(
@@ -166,6 +161,7 @@ class CartScreen extends GetView<UserOrderController> {
                                 controller.userMobileController,
                             hintText: 'Enter your mobile number',
                             titleText: 'Mobile Number',
+                            keyboardType: TextInputType.phone,
                           ),
                           verticalSpace20,
                           Row(

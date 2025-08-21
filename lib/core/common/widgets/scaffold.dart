@@ -35,12 +35,13 @@ class AppScaffold extends StatelessWidget {
                       : const AdminHeaderWidget(),
                 )
               : null),
-      drawer: Helpers.isMobile && isUserApp == false
-          ? drawer ??
-              (const Drawer(
-                child: LeftMenuDrawer(),
-              ))
-          : null,
+      drawer:
+          Helpers.isMobile && Get.find<DashboardController>().prmData == null
+              ? drawer ??
+                  (const Drawer(
+                    child: LeftMenuDrawer(),
+                  ))
+              : null,
       backgroundColor: backgroundColor,
       body: GestureDetector(
         onTap: () => Helpers.hideKeyboard(),

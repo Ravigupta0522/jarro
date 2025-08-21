@@ -8,20 +8,19 @@ class OrderHistoryController extends GetxController {
 
   @override
   void onReady() {
-    // userMobile = StorageService().userMobile;
-    userMobile = '9876543210';
     getOrderHistory();
     super.onReady();
   }
 
   Future<void> getOrderHistory() async {
-    // try {
-    if (userMobile == null) return;
-    var res =
-        await apiService.getUserOrders(mobile: userMobile, status: 'pending');
-    orderHistory.assignAll(res.orders ?? []);
-    // } catch (e) {
-    //   ErrorHandler.handleError(e);
-    // }
+    userMobile = StorageService().userMobile;
+    try {
+      if (userMobile == null) return;
+      var res =
+          await apiService.getUserOrders(mobile: userMobile, status: 'pending');
+      orderHistory.assignAll(res.orders ?? []);
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
   }
 }
