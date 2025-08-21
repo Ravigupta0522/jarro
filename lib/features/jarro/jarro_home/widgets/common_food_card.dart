@@ -2,7 +2,7 @@ import 'package:readmore/readmore.dart';
 import 'package:vfoods/core/common/widgets/item_counter_button.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
-import 'package:vfoods/features/jarro/food_details/views/food_details_widgets.dart';
+import 'package:vfoods/features/jarro/food_details/views/food_details_bottomsheet.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 
 class RowFoodCard extends GetView<UserOrderController> {
