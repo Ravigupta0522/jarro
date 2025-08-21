@@ -44,13 +44,13 @@ class UserOrderController extends GetxController {
       var res = await apiService.userGetMenu(
         UserMenuRequest(
           restaurantId: qrInfoResponse.value!.table!.restaurant!.id!,
-          isCategoryListRequired: true, // categories nahi chahiye
+          isCategoryListRequired: true,
         ),
       );
 
       menuList.assignAll(res.menuItems ?? []);
       foodCategoryList.value = res.categories ?? [];
-      log("✅ Menu list fetched: ${menuList.length} items");
+      log("✅ Menu list fetched");
     } catch (e) {
       log("❌ Error fetching menu list: $e");
     } finally {
