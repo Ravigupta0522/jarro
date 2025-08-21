@@ -71,7 +71,7 @@ class AdminOrderController extends GetxController {
 
   Future<void> fetchOrderStatusCount() async {
     try {
-      final res = await apiService.getOrdersCount('67ccd3ce0ecd779af0229be9');
+      final res = await apiService.getOrdersCount();
       orderCounts.value = res.counts;
     } catch (e) {
       log("❌ Exception fetching status counts: $e");

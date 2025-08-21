@@ -1,6 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
+import 'package:vfoods/features/orders/views/widgets/new_order_dialog_widget.dart';
 import 'package:vfoods/features/orders/views/widgets/order_card_widget.dart';
 import 'package:vfoods/features/orders/views/widgets/order_search_bar_widget.dart';
 import 'package:vfoods/features/orders/views/widgets/order_table_widget.dart';
@@ -40,6 +41,12 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
               ),
             ),
           ),
+
+          PrimaryButton(
+              onPressed: () {
+                showNewOrderDialog();
+              },
+              text: "popup")
         ],
       ),
     );
@@ -95,4 +102,10 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
       ),
     );
   }
+}
+
+void showNewOrderDialog() {
+  Get.dialog(
+    const NewOrderDialogWidget(),
+  );
 }

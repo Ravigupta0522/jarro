@@ -187,7 +187,5 @@ abstract class ApiService {
   );
 
   @GET("/api/orders/count")
-  Future<OrderCountResponse> getOrdersCount(
-    @Query("restaurantId") String restaurantId,
-  );
+  Future<OrderCountResponse> getOrdersCount();
 }

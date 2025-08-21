@@ -1072,9 +1072,9 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<OrderCountResponse> getOrdersCount(String restaurantId) async {
+  Future<OrderCountResponse> getOrdersCount() async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'restaurantId': restaurantId};
+    final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<OrderCountResponse>(Options(
