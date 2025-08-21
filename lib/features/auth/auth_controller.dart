@@ -4,12 +4,16 @@ import 'package:vfoods/core/models/request_model/auth/forget_pass_request.dart';
 import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
 import 'package:vfoods/core/models/request_model/auth/login_request.dart';
 import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
+import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/auth/view/login.dart';
 import 'package:vfoods/features/auth/view/set_new_password.dart';
+import 'package:vfoods/features/inventory/inventory_controller.dart';
 import 'package:vfoods/features/jarro/jarro_home/jarro_home.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
+import 'package:vfoods/features/menu/menu_controller.dart';
+import 'package:vfoods/features/orders/admin_order_controller.dart';
 
 import '../../core/models/response_model/auth/auth_banner_response.dart';
 
@@ -75,9 +79,14 @@ class AuthController extends GetxController {
       if (!isFirstTime) {
         signIn(isLoggedInUser: true);
       }
-
+      initializeAdminControllers();
       Get.offAll(() => const DashboardScreen());
     }
+  }
+
+  void initializeAdminControllers() {
+    Get.put(AdminOrderController(), permanent: true);
+    Get.put(AppMenuController(), permanent: true);
   }
 
   void signIn({bool isLoggedInUser = false}) async {

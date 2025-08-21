@@ -1,7 +1,10 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/response_model/user_order/socket_order_model.dart';
+import 'package:vfoods/features/orders/admin_order_controller.dart';
 
 class NewOrderDialogWidget extends StatelessWidget {
-  const NewOrderDialogWidget({super.key});
+  const NewOrderDialogWidget({super.key, required this.order});
+  final SocketOrderModel order;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +45,8 @@ class NewOrderDialogWidget extends StatelessWidget {
 
                         // 📝 Title
                         Text(
-                          "New Order Request",
+                          order.message ?? "New Order",
+                          textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -50,19 +54,7 @@ class NewOrderDialogWidget extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 10),
-
-                        // 🧾 Order Details
-                        Text(
-                          "Order ID: ORD34242\nCustomer: FLANE\nTable: 3",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.grey.shade700,
-                          ),
-                        ),
                         const SizedBox(height: 15),
-
-                        // 📦 Expandable Product List
                         ExpansionTile(
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -70,29 +62,24 @@ class NewOrderDialogWidget extends StatelessWidget {
                           collapsedBackgroundColor: Colors.grey.shade100,
                           backgroundColor: Colors.grey.shade50,
                           title: Text(
-                            "View Products (4)",
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                              "View Products (${order.items?.length ?? 0})",
+                              style: f16BoldBoldGrey),
                           children: [
                             ListView.separated(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
-                              itemCount: 4,
+                              itemCount: order.items?.length ?? 0,
                               separatorBuilder: (_, __) =>
                                   const Divider(height: 1),
                               itemBuilder: (context, index) {
+                                var item = order.items![index];
                                 return ListTile(
                                   dense: true,
-                                  title: Text("Product ${index + 1}"),
-                                  subtitle: const Text("Qty: 2"),
-                                  trailing: const Text(
-                                    "₹60",
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                  title: Text(item.name ?? "Unknown"),
+                                  subtitle: Text("Qty: ${item.quantity ?? 0}"),
+                                  trailing: Text(
+                                    "₹${item.priceAtOrderTime ?? 0}",
+                                    style: f12BoldBlack,
                                   ),
                                 );
                               },
@@ -106,21 +93,15 @@ class NewOrderDialogWidget extends StatelessWidget {
                               child: Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
-                                children: const [
-                                  Text(
+                                children: [
+                                  const Text(
                                     "Total",
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                    style: f16BoldBlack,
                                   ),
                                   Text(
-                                    "₹200",
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.green,
-                                    ),
+                                    "₹${order.totalAmount ?? 0}",
+                                    style: f16BoldBlack.copyWith(
+                                        color: AppColors.green),
                                   ),
                                 ],
                               ),
@@ -141,7 +122,11 @@ class NewOrderDialogWidget extends StatelessWidget {
                       flex: 2,
                       child: PrimaryButton(
                         backgroundColor: AppColors.green,
-                        onPressed: () {},
+                        onPressed: () {
+                          Get.back();
+                          Get.find<AdminOrderController>().updateOrderStatus(
+                              order.orderId!, OrderStatus.preparing);
+                        },
                         text: "Accept",
                       ),
                     ),
@@ -150,7 +135,11 @@ class NewOrderDialogWidget extends StatelessWidget {
                       flex: 1,
                       child: PrimaryButton(
                         backgroundColor: AppColors.red,
-                        onPressed: () {},
+                        onPressed: () {
+                          Get.back();
+                          Get.find<AdminOrderController>().updateOrderStatus(
+                              order.orderId!, OrderStatus.cancelled);
+                        },
                         text: "Reject",
                       ),
                     ),

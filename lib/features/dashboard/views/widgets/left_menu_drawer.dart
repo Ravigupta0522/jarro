@@ -83,9 +83,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.menu,
                   () {
                     controller.selectedScreen(HomeScreenType.menu);
-                    Get.offAll(() => const MenuScreen(),
-                        binding:
-                            BindingsBuilder.put(() => AppMenuController()));
+                    Get.offAll(() => const MenuScreen());
                   },
                 ),
                 iconRow(
@@ -95,9 +93,10 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.orderheader,
                   () {
                     controller.selectedScreen(HomeScreenType.order);
-                    Get.offAll(() => const OrdersScreen(),
-                        binding:
-                            BindingsBuilder.put(() => AdminOrderController()));
+                    Get.find<AdminOrderController>().selectedStatus = null;
+                    Get.find<AdminOrderController>()
+                        .fetchOrders(loading: false);
+                    Get.offAll(() => const OrdersScreen());
                   },
                 ),
                 iconRow(

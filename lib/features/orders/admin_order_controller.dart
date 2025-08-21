@@ -23,9 +23,9 @@ class AdminOrderController extends GetxController {
     fetchOrderStatusCount();
   }
 
-  Future<void> fetchOrders() async {
+  Future<void> fetchOrders({bool loading = true}) async {
     try {
-      isLoading.value = true;
+      if (loading) isLoading.value = true;
       final res = await apiService.getAdminOrders(
         status: selectedStatus?.stringValue,
         page: currentPage,

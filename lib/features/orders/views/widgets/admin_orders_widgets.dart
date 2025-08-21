@@ -41,12 +41,6 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
               ),
             ),
           ),
-
-          PrimaryButton(
-              onPressed: () {
-                showNewOrderDialog();
-              },
-              text: "popup")
         ],
       ),
     );
@@ -102,10 +96,4 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
       ),
     );
   }
-}
-
-void showNewOrderDialog() {
-  Get.dialog(
-    const NewOrderDialogWidget(),
-  );
 }
