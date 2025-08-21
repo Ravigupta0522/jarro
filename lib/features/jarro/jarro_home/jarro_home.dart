@@ -1,5 +1,4 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/jarro/add_cart/views/my_cart.dart';
 import 'package:vfoods/features/jarro/add_cart/widget/cart_bottom_button.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/common_food_card.dart';
@@ -25,11 +24,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                   // _sectionTitle("Recommended For You", true),
                   verticalSpace10,
                   // _recommendedButtons(),
-                  ElevatedButton(
-                      onPressed: (() {
-                        Get.to(() => const CartScreen());
-                      }),
-                      child: const Text("See All")),
+
                   verticalSpace10,
                   _recommendedList(),
                 ],

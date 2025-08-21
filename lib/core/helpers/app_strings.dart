@@ -1,6 +1,7 @@
 class AppStrings {
 // Common
   static const String success = "Success";
+  static const String view = "View";
   // Login Screen
   static const password = 'Password';
   static const userName = 'UserName';
@@ -127,6 +128,13 @@ class AppStrings {
 
   //order Screen
   static const orderheader = 'Order';
+  static const orderId = 'Order ID';
+  static const customer = 'Customer';
+  static const items = 'Items';
+  static const total = 'Total';
+  static const status = 'Status';
+  static const time = 'Time';
+  static const actions = 'Actions';
 
   //analytics screen
   static const analyticsheader = 'Analytics';
