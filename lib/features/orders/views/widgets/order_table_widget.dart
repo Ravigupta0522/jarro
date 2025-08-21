@@ -1,5 +1,6 @@
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
+import 'package:vfoods/features/orders/views/widgets/admin_order_details.dart';
 
 import '../../../../core/helpers/exports.dart';
 
@@ -121,7 +122,13 @@ class OrderTable extends GetView<AdminOrderController> {
               }
             },
           ),
-          TextButton(onPressed: () {}, child: const Text(AppStrings.view))
+          TextButton(
+              onPressed: () {
+                Get.to(() => AdminOrderDetails(
+                      order: order,
+                    ));
+              },
+              child: const Text(AppStrings.view))
         ],
       )),
     ]);

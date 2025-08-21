@@ -20,98 +20,103 @@ class CartScreen extends GetView<UserOrderController> {
         backgroundColor: AppColors.primary,
       ),
 
-      body: Obx(() {
-        if (controller.menuCartList.isEmpty) {
-          return const Center(
-            child: Text(
-              "Your basket is empty 🛒",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-            ),
-          );
-        }
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Obx(() {
+            if (controller.menuCartList.isEmpty) {
+              return const Center(
+                child: Text(
+                  "Your basket is empty 🛒",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                ),
+              );
+            }
 
-        return Container(
-          margin: const EdgeInsets.all(10),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black12,
-                blurRadius: 8,
-                offset: Offset(0, 3),
+            return Container(
+              margin: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 8,
+                    offset: Offset(0, 3),
+                  ),
+                ],
               ),
-            ],
-          ),
-          child: ListView.separated(
-            physics:
-                const NeverScrollableScrollPhysics(), // let outer scroll handle it
-            shrinkWrap: true,
-            itemCount: controller.menuCartList.length,
-            separatorBuilder: (_, __) => verticalSpace10,
-            itemBuilder: (context, index) {
-              final menuItem = controller.menuCartList[index];
-              final itemTotal = (menuItem.price ?? 0) * menuItem.quantity;
+              child: ListView.separated(
+                physics:
+                    const NeverScrollableScrollPhysics(), // let outer scroll handle it
+                shrinkWrap: true,
+                itemCount: controller.menuCartList.length,
+                separatorBuilder: (_, __) => verticalSpace10,
+                itemBuilder: (context, index) {
+                  final menuItem = controller.menuCartList[index];
+                  final itemTotal = (menuItem.price ?? 0) * menuItem.quantity;
 
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 15),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Left: Item name + prep time
-                    Row(
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 15),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text("🟢", style: f14BoldBlack),
-                        horizontalSpace10,
-                        Column(
+                        // Left: Item name + prep time
+                        Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(menuItem.name!, style: f16BoldBlack),
+                            const Text("🟢", style: f14BoldBlack),
+                            horizontalSpace10,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(menuItem.name!, style: f16BoldBlack),
+                                verticalSpace5,
+                                Text("🕒 ${menuItem.preparationTime} min",
+                                    style: f12RegularGrey),
+                              ],
+                            ),
+                          ],
+                        ),
+
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            SizedBox(
+                              width: 90,
+                              height: 30,
+                              child: ItemCounterButton(
+                                quantity: menuItem.quantity,
+                                onIncrement: (qty) {
+                                  menuItem.quantity = qty;
+                                  controller.menuCartList.refresh();
+                                },
+                                onDecrement: (qty) {
+                                  if (qty == 0) {
+                                    controller.menuCartList.remove(menuItem);
+                                  } else {
+                                    menuItem.quantity = qty;
+                                    controller.menuCartList.refresh();
+                                  }
+                                },
+                              ),
+                            ),
                             verticalSpace5,
-                            Text("🕒 ${menuItem.preparationTime} min",
-                                style: f12RegularGrey),
+                            Text("₹${itemTotal.toStringAsFixed(2)}",
+                                style: f14BoldBlack),
                           ],
                         ),
                       ],
                     ),
-
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        SizedBox(
-                          width: 90,
-                          height: 30,
-                          child: ItemCounterButton(
-                            quantity: menuItem.quantity,
-                            onIncrement: (qty) {
-                              menuItem.quantity = qty;
-                              controller.menuCartList.refresh();
-                            },
-                            onDecrement: (qty) {
-                              if (qty == 0) {
-                                controller.menuCartList.remove(menuItem);
-                              } else {
-                                menuItem.quantity = qty;
-                                controller.menuCartList.refresh();
-                              }
-                            },
-                          ),
-                        ),
-                        verticalSpace5,
-                        Text("₹${itemTotal.toStringAsFixed(2)}",
-                            style: f14BoldBlack),
-                      ],
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
-        );
-      }),
+                  );
+                },
+              ),
+            );
+          }),
+        ],
+      ),
 
       // bottom total summary
       bottomNavigationBar: Obx(() {
