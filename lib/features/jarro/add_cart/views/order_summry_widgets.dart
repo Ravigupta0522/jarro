@@ -86,7 +86,7 @@ class OordrSammry extends StatelessWidget {
               isFavorite ? Icons.favorite : Icons.favorite_border,
               color: Colors.pink,
             ),
-            Column(
+            const Column(
               children: [
                 Text('1x', style: TextStyle(color: Colors.green)),
                 Icon(Icons.edit, color: Colors.green, size: 18),
