@@ -47,11 +47,13 @@ class OrderTable extends StatelessWidget {
       String status, String time) {
     return DataRow(cells: [
       DataCell(
-          Text(orderId, style: const TextStyle(fontWeight: FontWeight.bold))),
+        Text(orderId, style: f14BoldBlack),
+      ),
       DataCell(Text(customer)),
       DataCell(Text(items)),
       DataCell(
-          Text(total, style: const TextStyle(fontWeight: FontWeight.bold))),
+        Text(total, style: f14BoldBlack),
+      ),
       DataCell(Container(
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
         decoration: BoxDecoration(
@@ -76,7 +78,10 @@ class OrderTable extends StatelessWidget {
           const SizedBox(width: 8),
           InkWell(
             onTap: () {},
-            child: const Text("View", style: TextStyle(color: AppColors.blue)),
+            child: const Text(
+              "View",
+              style: TextStyle(color: AppColors.blue),
+            ),
           ),
         ],
       )),
