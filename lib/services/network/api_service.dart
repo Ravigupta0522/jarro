@@ -109,6 +109,8 @@ abstract class ApiService {
     @Part(name: "description") String description,
     @Part(name: "name") String name,
     @Part(name: "price") double price,
+    @Part(name: "preparationTime") int preparationTime,
+    @Part(name: "isAvailable") bool isAvailable,
   );
 
   @PUT("/api/menu/{id}")
@@ -120,6 +122,8 @@ abstract class ApiService {
     @Part(name: "description") String description,
     @Part(name: "name") String name,
     @Part(name: "price") double price,
+    @Part(name: "preparationTime") int preparationTime,
+    @Part(name: "isAvailable") bool isAvailable,
   );
 
   @POST("/api/menu/bulk-upload")

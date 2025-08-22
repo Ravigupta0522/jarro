@@ -59,6 +59,7 @@ const f16SemiBoldGrey = AppTextStyle(16, semiBold, AppColors.grey);
 const f16BoldBoldGrey = AppTextStyle(16, bold, AppColors.grey);
 const f16BoldBoldWhite = AppTextStyle(16, bold, AppColors.white);
 const f16BoldBlack = AppTextStyle(16, bold, AppColors.black);
+const f16BoldPrimary = AppTextStyle(16, bold, AppColors.primary);
 
 const f16SemiBoldWhite = AppTextStyle(16, semiBold, AppColors.white);
 const f16RegularBlack = AppTextStyle(16, regular, AppColors.black);

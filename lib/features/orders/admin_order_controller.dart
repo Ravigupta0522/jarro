@@ -40,13 +40,11 @@ class AdminOrderController extends GetxController {
         limit: limit.value,
       );
 
-      if (res.success == true) {
-        orders.assignAll(res.data ?? []);
-        log("✅ Admin Orders Fetched: ${orders.length}");
-      } else {
-        errorMessage.value = res.message ?? "Something went wrong";
-        log("⚠️ API Error: ${errorMessage.value}");
-      }
+      orders.assignAll(res.data ?? []);
+      totalItem(res.pagination?.totalOrders ?? 0);
+      currentPage(res.pagination?.page ?? 1);
+      limit(res.pagination?.limit ?? 20);
+      totalPage(res.pagination?.totalPages ?? 1);
     } catch (e) {
       errorMessage.value = e.toString();
       log("❌ Exception fetching admin orders: $e");
