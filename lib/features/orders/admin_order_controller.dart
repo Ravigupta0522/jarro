@@ -13,9 +13,10 @@ class AdminOrderController extends GetxController {
   List<OrderStatus> statusList = OrderStatus.values.toList();
   final Rx<Counts?> orderCounts = Rx<Counts?>(null);
 
-  int currentPage = 1;
-  final int limit = 20;
-
+  RxInt totalItem = 0.obs,
+      totalPage = 0.obs,
+      currentPage = 1.obs,
+      limit = 20.obs;
   @override
   void onReady() {
     super.onReady();
@@ -28,8 +29,8 @@ class AdminOrderController extends GetxController {
       if (loading) isLoading.value = true;
       final res = await apiService.getAdminOrders(
         status: selectedStatus?.stringValue,
-        page: currentPage,
-        limit: limit,
+        page: currentPage.value,
+        limit: limit.value,
       );
 
       if (res.success == true) {

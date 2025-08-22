@@ -10,37 +10,56 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Obx(() {
-            final counts = controller.orderCounts.value;
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Obx(() {
+                final counts = controller.orderCounts.value;
 
-            if (counts == null) {
-              return const Center(child: CircularProgressIndicator());
-            }
+                if (counts == null) {
+                  return const Center(child: CircularProgressIndicator());
+                }
 
-            return orderMenuCard(counts);
-          }),
-          verticalSpace20,
-          const OrderSearchBarWidget(),
-          verticalSpace20,
-          const Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  OrderTable(), // table
-                  SizedBox(height: 16),
-                  // PaginationControls() // optional
-                ],
+                return orderMenuCard(counts);
+              }),
+              verticalSpace20,
+              const OrderSearchBarWidget(),
+              verticalSpace20,
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const OrderTable(),
+                      verticalSpace20,
+                    ],
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
+      bottomNavigationBar: buildPagination(),
     );
+  }
+
+  Widget buildPagination() {
+    return Obx(() {
+      return CommonPaginationWidget(
+        totalPage: controller.totalPage(),
+        currentPage: controller.currentPage(),
+        totalItem: controller.totalItem(),
+        limit: controller.limit(),
+        onPageChanged: (page) {
+          controller.currentPage(page);
+          controller.fetchOrders();
+        },
+      );
+    });
   }
 
   Widget orderMenuCard(Counts counts) {
