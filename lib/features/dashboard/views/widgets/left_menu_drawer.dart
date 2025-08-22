@@ -27,9 +27,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 logo(),
-                const SizedBox(
-                  height: 15,
-                ),
+                verticalSpace15,
                 iconRow(
                   isSelected:
                       controller.selectedScreen() == HomeScreenType.dashboard,
@@ -118,10 +116,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   Padding logo() {
     return const Padding(
       padding: EdgeInsets.only(left: 15, top: 10),
-      child: Text(
-        AppStrings.logo,
-        style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-      ),
+      child: Text(AppStrings.logo, style: f30BoldBlack),
     );
   }
 
@@ -144,9 +139,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                     ? const ColorFilter.mode(AppColors.white, BlendMode.srcIn)
                     : null,
               ),
-              const SizedBox(
-                width: 10,
-              ),
+              horizontalSpace10,
               Expanded(
                 child: Text(
                   text,

@@ -32,8 +32,7 @@ class TableCardWidget extends GetWidget<TablesController> {
             children: [
               Text(
                 table.tableNumber ?? "",
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style: f16BoldBlack,
               ),
               const Spacer(),
               Container(
@@ -43,12 +42,11 @@ class TableCardWidget extends GetWidget<TablesController> {
                   // color: statusColor.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text(
-                  table.status ?? "",
-                  style: const TextStyle(
-                      // color: statusColor,
-                      fontWeight: FontWeight.bold),
-                ),
+                child: Text(table.status ?? "", style: f14BoldBlack
+                    //  const TextStyle(
+                    //     // color: statusColor,
+                    //     fontWeight: FontWeight.bold),
+                    ),
               ),
             ],
           ),
