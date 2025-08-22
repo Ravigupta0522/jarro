@@ -53,7 +53,6 @@ class SpecialOffersScreen extends StatelessWidget {
     ];
 
     return AppScaffold(
-      isUserApp: true,
       appBar: AppBar(
         title: const Text("Special Offers"),
         leading: const BackButton(),

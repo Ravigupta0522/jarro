@@ -8,7 +8,6 @@ class CartScreen extends GetView<UserOrderController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      isUserApp: true,
       isShowAppBar: false,
       appBar: AppBar(
         iconTheme: const IconThemeData(color: AppColors.white),
@@ -16,14 +15,16 @@ class CartScreen extends GetView<UserOrderController> {
         centerTitle: true,
         backgroundColor: AppColors.primary,
       ),
-      body: Column(
+      body: ListView(
         children: [
           Obx(() {
             if (controller.menuCartList.isEmpty) {
-              return const Center(
-                child: Text(
-                  AppStrings.yourBasketEmpty,
-                  style: f16BoldBlack,
+              return const Expanded(
+                child: Center(
+                  child: Text(
+                    AppStrings.yourBasketEmpty,
+                    style: f16BoldBlack,
+                  ),
                 ),
               );
             }
@@ -46,14 +47,17 @@ class CartScreen extends GetView<UserOrderController> {
                 children: [
                   buildCartItems(),
                   verticalSpace5,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      const Icon(Icons.add, color: AppColors.primary),
-                      horizontalSpace5,
-                      const Text(AppStrings.addmoreitem,
-                          style: f14RegularBlack),
-                    ],
+                  GestureDetector(
+                    onTap: () => Get.back(),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.add, color: AppColors.primary),
+                        horizontalSpace5,
+                        const Text(AppStrings.addmoreitem,
+                            style: f14RegularBlack),
+                      ],
+                    ),
                   ),
                   verticalSpace20,
                   buildInstructionsSection(),
@@ -105,7 +109,7 @@ class CartScreen extends GetView<UserOrderController> {
                 children: [
                   SizedBox(
                     width: 90,
-                    height: 30,
+                    height: 35,
                     child: ItemCounterButton(
                       quantity: menuItem.quantity,
                       onIncrement: (qty) {
@@ -134,77 +138,48 @@ class CartScreen extends GetView<UserOrderController> {
   }
 
   Widget buildInstructionsSection() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Obx(() {
-          if (controller.instructionText.value.isEmpty) {
-            return SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
+    return Obx(() {
+      controller.updateUI.value;
+      if (controller.instructionCntr.text.trim().isEmpty) {
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              buildOutlinedButton(AppStrings.addNote, Icons.note_add_outlined,
+                  _openInstructionBottomSheet),
+            ],
+          ),
+        );
+      }
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.notes, size: 20),
+          horizontalSpace5,
+          Expanded(
+            child: GestureDetector(
+              onTap: () {
+                _openInstructionBottomSheet();
+              },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  buildOutlinedButton(AppStrings.addNote,
-                      Icons.note_add_outlined, _openInstructionBottomSheet),
-                  horizontalSpace10,
-                  buildOutlinedButton(
-                      "Don't send cutlery", Icons.note_add_outlined, () {}),
-                  horizontalSpace10,
+                  const Text(AppStrings.noteForRestaurant,
+                      style: f14RegularBlack),
+                  verticalSpace5,
+                  Text(
+                    controller.instructionCntr.text,
+                    style: f14RegularGrey,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ],
               ),
-            );
-          } else {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.notes, size: 20),
-                    horizontalSpace5,
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(AppStrings.noteForRestaurant,
-                              style: f14RegularBlack),
-                          verticalSpace5,
-                          GestureDetector(
-                            onTap: () {
-                              controller.instructionCntr.text =
-                                  controller.instructionText.value;
-                              _openInstructionBottomSheet();
-                            },
-                            child: Text(
-                              controller.instructionText.value,
-                              style: f14RegularGrey,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                verticalSpace20,
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      buildOutlinedButton(
-                          "Button One", Icons.note_add_outlined, () {}),
-                      horizontalSpace10,
-                      buildOutlinedButton(
-                          "Button Two", Icons.note_add_outlined, () {}),
-                    ],
-                  ),
-                ),
-              ],
-            );
-          }
-        }),
-      ],
-    );
+            ),
+          ),
+        ],
+      );
+    });
   }
 
   /// Bottom summary / total
@@ -231,6 +206,10 @@ class CartScreen extends GetView<UserOrderController> {
                 style: f16BoldBlack),
             RoundedButton(
               onPressed: () {
+                if (controller.menuCartList.isEmpty) {
+                  Helpers.showSnackBar(AppStrings.yourBasketEmpty);
+                  return;
+                }
                 Get.dialog(
                   AlertDialog(
                     title: const Text(AppStrings.enterYourDetails,
@@ -242,6 +221,7 @@ class CartScreen extends GetView<UserOrderController> {
                           textEditingController: controller.userNameController,
                           hintText: AppStrings.userName,
                           titleText: AppStrings.name,
+                          textCapitalization: TextCapitalization.words,
                         ),
                         verticalSpace20,
                         AppTextField(
@@ -250,6 +230,7 @@ class CartScreen extends GetView<UserOrderController> {
                           hintText: AppStrings.mobileNumber,
                           titleText: AppStrings.mobileNumber,
                           keyboardType: TextInputType.phone,
+                          textMaxLength: 10,
                         ),
                         verticalSpace20,
                         Row(
@@ -324,9 +305,8 @@ class CartScreen extends GetView<UserOrderController> {
                   child: PrimaryButton(
                     text: AppStrings.save,
                     onPressed: () {
-                      controller.instructionText.value =
-                          controller.instructionCntr.text.trim();
                       Get.back();
+                      controller.updateUI.toggle();
                     },
                   ),
                 ),
@@ -335,8 +315,8 @@ class CartScreen extends GetView<UserOrderController> {
                   child: OutlinedPrimaryButton(
                     text: AppStrings.clear,
                     onPressed: () {
-                      controller.instructionText.value = '';
                       controller.instructionCntr.clear();
+                      controller.updateUI.toggle();
                       Get.back();
                     },
                   ),

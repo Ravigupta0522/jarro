@@ -9,7 +9,6 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      isUserApp: true,
       body: Column(
         children: [
           Expanded(

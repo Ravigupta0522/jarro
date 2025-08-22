@@ -22,8 +22,7 @@ class UserOrderController extends GetxController {
       Get.put(OrderHistoryController(), permanent: true);
 
   TextEditingController instructionCntr = TextEditingController();
-  var showNoteField = false.obs; // controls bottom sheet visibility
-  var instructionText = ''.obs; // stores user instruction
+  RxBool updateUI = false.obs;
 
   @override
   void onReady() {
@@ -105,7 +104,7 @@ class UserOrderController extends GetxController {
                   quantity: item.quantity,
                 ))
             .toList(),
-        specialInstructions: null,
+        specialInstructions: instructionCntr.text.trim(),
       );
       await apiService.placeOrder(request);
       Helpers.dismissLoadingWidget();

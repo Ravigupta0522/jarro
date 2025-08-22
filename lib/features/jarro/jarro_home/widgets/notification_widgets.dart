@@ -6,7 +6,6 @@ class NotificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      isUserApp: true,
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: const [
