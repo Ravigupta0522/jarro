@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/jarro/add_cart/views/prepration_details.dart';
 import 'package:vfoods/features/jarro/add_cart/views/my_cart.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
@@ -93,7 +94,32 @@ class PreparingButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Get.to(const CartScreen()),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => UserOrderDetails(
+            status: "Completed",
+            subTotal: 500,
+            serviceCharge: 50,
+            tableCharge: 20,
+            grandTotal: 570,
+            specialInstructions: "Less spicy",
+            items: [
+              {
+                'name': 'Paneer Butter Masala',
+                'quantity': 2,
+                'price': 150,
+              },
+              {
+                'name': 'Garlic Naan',
+                'quantity': 3,
+                'price': 50,
+                'image': '',
+              },
+            ],
+          ),
+        ),
+      ),
       child: Container(
         height: 60,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),

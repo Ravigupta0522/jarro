@@ -37,6 +37,7 @@ class AppTextField extends StatefulWidget {
   final TextStyle? style;
   final TextInputAction? textInputAction;
   final bool isRequired;
+  final int? maxLines;
 
   const AppTextField({
     super.key,
@@ -76,6 +77,7 @@ class AppTextField extends StatefulWidget {
     this.errorStyle,
     this.style,
     this.textInputAction,
+    this.maxLines,
   });
 
   @override
@@ -129,6 +131,7 @@ class _AppTextFieldState extends State<AppTextField> {
         onEditingComplete: widget.onEditComplete,
         enableSuggestions: widget.enableSuggestions,
         readOnly: widget.readOnly,
+        maxLines: widget.maxLines ?? 1,
       ),
     );
   }
