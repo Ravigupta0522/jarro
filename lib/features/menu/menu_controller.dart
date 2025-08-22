@@ -14,6 +14,7 @@ class AppMenuController extends GetxController {
       currentPage = 1.obs,
       limit = 20.obs;
   RxBool loading = true.obs;
+  RxBool isAvailable = false.obs;
   RxString selectedFilePath = ''.obs;
   RxList<MenuItem> menuList = RxList.empty();
   RxList<Category> categories = RxList.empty();
@@ -23,6 +24,7 @@ class AppMenuController extends GetxController {
   Rx<Category?> selectedCategory = Rx<Category?>(null);
   TextEditingController menuNameCtrl = TextEditingController();
   TextEditingController priceCtrl = TextEditingController();
+  TextEditingController preparationTimeCtrl = TextEditingController();
   TextEditingController descriptionCtrl = TextEditingController();
   RxBool isEditMode = false.obs;
   RxString screenTitle = AppStrings.addMenu.obs;
@@ -65,12 +67,14 @@ class AppMenuController extends GetxController {
         }).toList(),
       );
       var res = await apiService.createMenu(
-        files,
-        selectedCategory.value!.id!,
-        descriptionCtrl.text.trim(),
-        menuNameCtrl.text.trim(),
-        double.tryParse(priceCtrl.text) ?? 0.0,
-      );
+          files,
+          selectedCategory.value!.id!,
+          menuNameCtrl.text.trim(),
+          descriptionCtrl.text.trim(),
+          double.tryParse(priceCtrl.text) ?? 0.0,
+          int.tryParse(preparationTimeCtrl.text) ?? 0,
+          isAvailable.value);
+
       Helpers.dismissLoadingWidget();
       menuList.add(res.menuItem);
       resetController();
@@ -96,6 +100,8 @@ class AppMenuController extends GetxController {
     descriptionCtrl.clear();
     priceCtrl.clear();
     selectedImages.clear();
+    preparationTimeCtrl.clear();
+    isAvailable.value = false;
   }
 
   void onEditMenuTap() async {
@@ -104,6 +110,8 @@ class AppMenuController extends GetxController {
     menuNameCtrl.text = selectedMenu()!.name!;
     priceCtrl.text = selectedMenu()!.price.toString();
     descriptionCtrl.text = selectedMenu()!.description ?? "";
+    isAvailable.value = selectedMenu()!.isAvailable ?? false;
+    preparationTimeCtrl.text = selectedMenu()!.preparationTime.toString();
 
     selectedCategory.value =
         categories.firstWhereOrNull((e) => e.id == selectedMenu()!.categoryId);
@@ -132,6 +140,8 @@ class AppMenuController extends GetxController {
         descriptionCtrl.text.trim(),
         menuNameCtrl.text.trim(),
         double.tryParse(priceCtrl.text) ?? 0,
+        int.tryParse(preparationTimeCtrl.text) ?? 0,
+        isAvailable.value,
       );
 
       Helpers.dismissLoadingWidget();

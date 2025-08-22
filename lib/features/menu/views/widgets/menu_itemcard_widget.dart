@@ -1,3 +1,4 @@
+import 'package:readmore/readmore.dart';
 import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
@@ -11,7 +12,7 @@ class MenuItemCard extends GetView<AppMenuController> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 250,
+      width: 270,
       margin: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -32,6 +33,18 @@ class MenuItemCard extends GetView<AppMenuController> {
                 namePriceRow(),
                 verticalSpace5,
                 description(),
+                verticalSpace10,
+                Row(
+                  children: [
+                    Icon(Icons.timer, size: 14, color: Colors.grey[600]),
+                    horizontalSpace5,
+                    Text(
+                      "${menuItem.preparationTime} min",
+                      style: f14RegularGrey,
+                    ),
+                  ],
+                ),
+                verticalSpace5,
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -61,19 +74,23 @@ class MenuItemCard extends GetView<AppMenuController> {
     );
   }
 
-  Container itemStatus() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: menuItem.v.toString() == '0'
-            ? Colors.green[100]
-            : Colors.orange[100],
-        borderRadius: BorderRadius.circular(5),
-      ),
-      child: const Text(
-        AppStrings.available,
-        style: f14RegularBlack,
-      ),
+  Row itemStatus() {
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: menuItem.v.toString() == '0'
+                ? Colors.green[100]
+                : Colors.orange[100],
+            borderRadius: BorderRadius.circular(5),
+          ),
+          child: const Text(
+            AppStrings.available,
+            style: f14RegularBlack,
+          ),
+        ),
+      ],
     );
   }
 
@@ -102,20 +119,66 @@ class MenuItemCard extends GetView<AppMenuController> {
     );
   }
 
-  Text description() {
-    return Text(menuItem.description.toString(),
-        maxLines: 2, overflow: TextOverflow.ellipsis);
+  Widget description() {
+    return ReadMoreText(
+      menuItem.description.toString(),
+      trimLines: 2,
+      colorClickableText: AppColors.primary,
+      trimMode: TrimMode.Line,
+      trimCollapsedText: AppStrings.seemore,
+      trimExpandedText: AppStrings.showLess,
+      style: f14RegularGrey,
+      moreStyle: f14RegularGrey,
+      lessStyle: f14RegularGrey,
+    );
   }
 
   Row namePriceRow() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(menuItem.name.toString(),
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-        Text("${AppConstants.currency}${menuItem.price?.toINRCurrency()}",
-            style: const TextStyle(fontSize: 16, color: Colors.blue)),
+        Expanded(
+          child: ExpandableNameText(
+              text: menuItem.name.toString(), style: f16BoldBlack),
+        ),
+        horizontalSpace10,
+        Text(
+          "${menuItem.price?.toINRCurrency()}",
+          style: f16BoldPrimary,
+        ),
       ],
+    );
+  }
+}
+
+class ExpandableNameText extends StatefulWidget {
+  final String text;
+  final TextStyle? style;
+
+  const ExpandableNameText({
+    super.key,
+    required this.text,
+    this.style,
+  });
+
+  @override
+  State<ExpandableNameText> createState() => _ExpandableNameTextState();
+}
+
+class _ExpandableNameTextState extends State<ExpandableNameText> {
+  bool isExpanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          isExpanded = !isExpanded;
+        });
+      },
+      child: Text(widget.text,
+          maxLines: isExpanded ? null : 1,
+          overflow: isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
+          style: widget.style ?? f16BoldBlack),
     );
   }
 }

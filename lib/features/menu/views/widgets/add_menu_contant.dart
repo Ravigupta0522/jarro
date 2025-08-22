@@ -19,11 +19,28 @@ class AddMenuContent extends GetView<AppMenuController> {
           children: [
             topActionButton(),
             verticalSpace20,
+            Container(
+              width: Helpers.isDesktop ? 400 : double.infinity,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Available'),
+                  Obx(
+                    () => Switch(
+                        value: controller.isAvailable.value,
+                        onChanged: controller.isAvailable.call),
+                  ),
+                ],
+              ),
+            ),
+            verticalSpace10,
             selectCategories(),
             verticalSpace10,
             foodName(),
             verticalSpace10,
             foodPrice(),
+            verticalSpace10,
+            foodPreparation(),
             verticalSpace10,
             foodBio(),
             verticalSpace10,
@@ -162,6 +179,14 @@ class AddMenuContent extends GetView<AppMenuController> {
     );
   }
 
+  AppTextField foodPreparation() {
+    return AppTextField(
+      titleText: AppStrings.foodPreparation,
+      textEditingController: controller.preparationTimeCtrl,
+      keyboardType: TextInputType.number,
+    );
+  }
+
   AppTextField foodName() {
     return AppTextField(
       titleText: AppStrings.menuItemName,
@@ -202,6 +227,10 @@ class AddMenuContent extends GetView<AppMenuController> {
 
     if (controller.priceCtrl.text.trim().isEmpty) {
       Helpers.showSnackBar(AppStrings.enterMenuPrice);
+      return false;
+    }
+    if (controller.preparationTimeCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar(AppStrings.enterMenuPreparationTime);
       return false;
     }
 

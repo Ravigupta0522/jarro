@@ -467,6 +467,8 @@ class _ApiService implements ApiService {
     String description,
     String name,
     double price,
+    int preparationTime,
+    bool isAvailable,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -488,6 +490,14 @@ class _ApiService implements ApiService {
     _data.fields.add(MapEntry(
       'price',
       price.toString(),
+    ));
+    _data.fields.add(MapEntry(
+      'preparationTime',
+      preparationTime.toString(),
+    ));
+    _data.fields.add(MapEntry(
+      'isAvailable',
+      isAvailable.toString(),
     ));
     final _options = _setStreamType<CreateMenuResponse>(Options(
       method: 'POST',
@@ -525,6 +535,8 @@ class _ApiService implements ApiService {
     String description,
     String name,
     double price,
+    int preparationTime,
+    bool isAvailable,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -546,6 +558,14 @@ class _ApiService implements ApiService {
     _data.fields.add(MapEntry(
       'price',
       price.toString(),
+    ));
+    _data.fields.add(MapEntry(
+      'preparationTime',
+      preparationTime.toString(),
+    ));
+    _data.fields.add(MapEntry(
+      'isAvailable',
+      isAvailable.toString(),
     ));
     final _options = _setStreamType<CreateMenuResponse>(Options(
       method: 'PUT',

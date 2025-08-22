@@ -99,6 +99,7 @@ class AppStrings {
   static const updateMenu = "Update Menu Item";
   static const menuItemName = 'Food Name';
   static const foodPrize = 'Price';
+  static const foodPreparation = 'Preparation Time';
   static const foodType = 'Food Type (eg; Sweets, veg, non-veg)';
   static const foodBio = 'Food Bio';
   static const foodImg = 'Food Image';
@@ -112,7 +113,8 @@ class AppStrings {
   static const importMenuExcel = "Import Menu Excel File";
   static const enterMenuName = 'Please enter menu name"';
   static const enterDescription = 'Please enter description';
-  static const enterMenuPrice = 'Please enter description';
+  static const enterMenuPrice = 'Please enter menu price';
+  static const enterMenuPreparationTime = 'Please enter menu preparation time';
   static const enterCategories = 'Please select a category';
   static const chooseCategories = 'Choose a category';
   static const selectCategories = 'Select Category';
