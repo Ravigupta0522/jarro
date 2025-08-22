@@ -3,8 +3,8 @@ import 'package:vfoods/features/menu/menu_controller.dart';
 import 'package:vfoods/features/menu/views/widgets/add_menu.dart';
 import 'package:vfoods/features/menu/views/widgets/menu_itemcard_widget.dart';
 
-class MenuWidget extends GetView<AppMenuController> {
-  const MenuWidget({super.key});
+class AdminMenuWidget extends GetView<AppMenuController> {
+  const AdminMenuWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
