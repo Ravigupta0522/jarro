@@ -15,11 +15,11 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
           children: [
             const Text("Overview of your restaurant's performance",
                 style: f16RegularGrey),
-            const SizedBox(height: 16),
+            verticalSpace16,
             _buildMetricsCard(),
-            const SizedBox(height: 20),
+            verticalSpace20,
             _buildChartsSection(),
-            const SizedBox(height: 20),
+            verticalSpace20,
             _buildTopSellingItemsTable(),
           ],
         ),
@@ -64,9 +64,9 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(title, style: f10RegularWhite),
-              const SizedBox(height: 10),
+              verticalSpace10,
               Text(value, style: f12SemiboldWhite),
-              const SizedBox(height: 5),
+              verticalSpace5,
               Text(change,
                   style: TextStyle(
                       fontSize: 10,
@@ -84,7 +84,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
     return Row(
       children: [
         Expanded(child: _buildChartCard("Revenue Overview")),
-        const SizedBox(width: 16),
+        horizontalSpace16,
         Expanded(child: _buildChartCard("Orders Timeline")),
       ],
     );
@@ -100,8 +100,10 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Center(
-        child: Text("$title Placeholder",
-            style: TextStyle(color: Colors.grey[500])),
+        child: Text(
+          "$title Placeholder",
+          style: f14RegularLightGrey,
+        ),
       ),
     );
   }
@@ -117,15 +119,17 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Top Selling Items",
-              style: TextStyle(color: Colors.white, fontSize: 18)),
-          const SizedBox(height: 12),
+          const Text(
+            "Top Selling Items",
+            style: f18RegularWhite,
+          ),
+          verticalSpace10,
           Table(
             columnWidths: const {
-              0: FlexColumnWidth(2),
-              1: FlexColumnWidth(2),
-              2: FlexColumnWidth(1),
-              3: FlexColumnWidth(1),
+              0: FlexColumnWidth(1.7),
+              1: FlexColumnWidth(1.7),
+              2: FlexColumnWidth(1.5),
+              3: FlexColumnWidth(1.5),
             },
             border: TableBorder.symmetric(
               inside: BorderSide(color: Colors.grey.shade700, width: 0.5),
@@ -150,17 +154,21 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
       ),
       children: const [
         Padding(
-            padding: EdgeInsets.all(8),
-            child: Text("ITEM NAME", style: TextStyle(color: Colors.white))),
+          padding: EdgeInsets.all(8),
+          child: Text("ITEM NAME", style: f12RegularWhite),
+        ),
         Padding(
-            padding: EdgeInsets.all(8),
-            child: Text("CATEGORY", style: TextStyle(color: Colors.white))),
+          padding: EdgeInsets.all(8),
+          child: Text("CATEGORY", style: f12RegularWhite),
+        ),
         Padding(
-            padding: EdgeInsets.all(8),
-            child: Text("ORDERS", style: TextStyle(color: Colors.white))),
+          padding: EdgeInsets.all(8),
+          child: Text("ORDERS", style: f12RegularWhite),
+        ),
         Padding(
-            padding: EdgeInsets.all(8),
-            child: Text("REVENUE", style: TextStyle(color: Colors.white))),
+          padding: EdgeInsets.all(8),
+          child: Text("REVENUE", style: f12RegularWhite),
+        ),
       ],
     );
   }
@@ -175,19 +183,33 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
       ),
       children: [
         Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(item, style: const TextStyle(color: Colors.white70))),
+          padding: const EdgeInsets.all(8),
+          child: Text(
+            item,
+            style: f14RegularLightGrey,
+          ),
+        ),
         Padding(
-            padding: const EdgeInsets.all(8),
-            child:
-                Text(category, style: const TextStyle(color: Colors.white70))),
+          padding: const EdgeInsets.all(8),
+          child: Text(
+            category,
+            style: f14RegularLightGrey,
+          ),
+        ),
         Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(orders, style: const TextStyle(color: Colors.white70))),
+          padding: const EdgeInsets.all(8),
+          child: Text(
+            orders,
+            style: f14RegularLightGrey,
+          ),
+        ),
         Padding(
-            padding: const EdgeInsets.all(8),
-            child:
-                Text(revenue, style: const TextStyle(color: Colors.white70))),
+          padding: const EdgeInsets.all(8),
+          child: Text(
+            revenue,
+            style: f14RegularLightGrey,
+          ),
+        ),
       ],
     );
   }

@@ -37,16 +37,18 @@ class OrderCard extends StatelessWidget {
               backgroundColor: color,
               child: Icon(icon, color: Colors.black54),
             ),
-            const SizedBox(width: 12),
+            horizontalSpace12,
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
-                    style:
-                        const TextStyle(fontSize: 14, color: Colors.black54)),
-                Text(count,
-                    style: const TextStyle(
-                        fontSize: 20, fontWeight: FontWeight.bold)),
+                Text(
+                  title,
+                  style: f14RegularGrey,
+                ),
+                Text(
+                  count,
+                  style: f20BoldBlack,
+                ),
               ],
             ),
           ],

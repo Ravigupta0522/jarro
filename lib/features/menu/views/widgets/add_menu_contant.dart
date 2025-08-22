@@ -109,25 +109,27 @@ class AddMenuContent extends GetView<AppMenuController> {
             height: 30,
             child: PrimaryButton(
                 onPressed: () {
-                  Get.dialog(Dialog(
-                    child: ImportFileWidget(
-                      height: 300,
-                      width: 300,
-                      onConfirm: (p0) {
-                        if (p0 != null) {
-                          controller.selectedFiles.add(p0);
-                          controller.createMenuBulkUpload();
-                        }
-                      },
-                      allowedExtensions: const [
-                        "xlsx",
-                        "xls",
-                      ],
-                      isActionButtonRequired: true,
-                      isFileDetailVisible: false,
-                      title: AppStrings.importMenuExcel,
+                  Get.dialog(
+                    Dialog(
+                      child: ImportFileWidget(
+                        height: 300,
+                        width: 300,
+                        onConfirm: (p0) {
+                          if (p0 != null) {
+                            controller.selectedFiles.add(p0);
+                            controller.createMenuBulkUpload();
+                          }
+                        },
+                        allowedExtensions: const [
+                          "xlsx",
+                          "xls",
+                        ],
+                        isActionButtonRequired: true,
+                        isFileDetailVisible: false,
+                        title: AppStrings.importMenuExcel,
+                      ),
                     ),
-                  ));
+                  );
                 },
                 text: AppStrings.import))
       ],
