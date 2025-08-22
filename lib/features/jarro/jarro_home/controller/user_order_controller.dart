@@ -106,9 +106,9 @@ class UserOrderController extends GetxController {
       Helpers.dismissLoadingWidget();
       Get.back();
       menuCartList.clear();
-      for (var item in menuList) {
+      menuList.forEach((item) {
         item.quantity = 0; // Reset quantity after order
-      }
+      });
       menuList.refresh();
       orderHistoryController.getOrderHistory();
     } catch (e) {

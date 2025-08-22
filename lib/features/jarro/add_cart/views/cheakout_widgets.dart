@@ -1,10 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro/add_cart/views/order_summry_widgets.dart';
 import 'package:vfoods/features/jarro/add_cart/views/successful_dialogbox.dart';
 
 class CheckoutUI extends StatefulWidget {
-  const CheckoutUI({super.key});
-
   @override
   State<CheckoutUI> createState() => _CheckoutUIState();
 }
@@ -31,7 +30,7 @@ class _CheckoutUIState extends State<CheckoutUI> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     'Order Summary',
                     style: f16BoldBlack,
                   ),
@@ -40,16 +39,16 @@ class _CheckoutUIState extends State<CheckoutUI> {
                       Get.close(3);
                     },
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Colors.green),
+                      side: BorderSide(color: Colors.green),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20)),
                     ),
-                    child: const Text('Add Items',
+                    child: Text('Add Items',
                         style: TextStyle(color: Colors.green)),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               const SizedBox(
                 height: 250,
                 child: Row(
@@ -68,7 +67,7 @@ class _CheckoutUIState extends State<CheckoutUI> {
               priceRow("Total", "\$26.00", bold: true),
               PrimaryButton(
                 onPressed: () {
-                  Get.dialog(const SuccessfulOrdrDialogbox());
+                  Get.dialog(SuccessfulOrdrDialogbox());
                 },
                 text: 'Place Order - \$${(26.0 * quantity).toStringAsFixed(2)}',
               )
@@ -138,7 +137,7 @@ Widget buildOptionTile(IconData icon, String title) {
     child: ListTile(
       leading: Icon(icon, color: Colors.green),
       title: Text(title),
-      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+      trailing: Icon(Icons.arrow_forward_ios, size: 16),
     ),
   );
 }

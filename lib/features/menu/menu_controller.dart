@@ -72,10 +72,12 @@ class AppMenuController extends GetxController {
         double.tryParse(priceCtrl.text) ?? 0.0,
       );
       Helpers.dismissLoadingWidget();
-      menuList.add(res.menuItem);
-      resetController();
-      Get.back();
-      Helpers.showSnackBar(AppStrings.menuItmeCreatedSuccess);
+      if (res.menuItem != null) {
+        menuList.add(res.menuItem!);
+        resetController();
+        Get.back();
+        Helpers.showSnackBar(AppStrings.menuItmeCreatedSuccess);
+      }
     } catch (e) {
       ErrorHandler.handleError(e);
     }
@@ -136,16 +138,18 @@ class AppMenuController extends GetxController {
 
       Helpers.dismissLoadingWidget();
 
-      var index = menuList.indexWhere((m) => m.id == selectedMenu.value!.id);
-      if (index != -1) {
-        menuList[index] = res.menuItem;
-        menuList.refresh();
-      }
+      if (res.menuItem != null) {
+        var index = menuList.indexWhere((m) => m.id == selectedMenu.value!.id);
+        if (index != -1) {
+          menuList[index] = res.menuItem!;
+          menuList.refresh();
+        }
 
-      resetController();
-      Get.back();
-      Helpers.showSnackBar(AppStrings.menuItemUpdatedSuccess);
-      log("Menu item updated: ${res.menuItem.name}");
+        resetController();
+        Get.back();
+        Helpers.showSnackBar(AppStrings.menuItemUpdatedSuccess);
+        log("Menu item updated: ${res.menuItem.name}");
+      }
     } catch (e) {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
