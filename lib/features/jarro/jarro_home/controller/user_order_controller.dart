@@ -20,6 +20,11 @@ class UserOrderController extends GetxController {
   TextEditingController userMobileController = TextEditingController();
   final orderHistoryController =
       Get.put(OrderHistoryController(), permanent: true);
+
+  TextEditingController instructionCntr = TextEditingController();
+  var showNoteField = false.obs; // controls bottom sheet visibility
+  var instructionText = ''.obs; // stores user instruction
+
   @override
   void onReady() {
     super.onReady();
