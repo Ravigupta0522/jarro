@@ -17,6 +17,10 @@ class AdminOrderController extends GetxController {
       totalPage = 0.obs,
       currentPage = 1.obs,
       limit = 20.obs;
+  RxString searchQuery = "".obs;
+  RxString selectedStatusFilter = "All Status".obs;
+  RxString selectedDateFilter = "Today".obs;
+
   @override
   void onReady() {
     super.onReady();
@@ -28,7 +32,10 @@ class AdminOrderController extends GetxController {
     try {
       if (loading) isLoading.value = true;
       final res = await apiService.getAdminOrders(
-        status: selectedStatus?.stringValue,
+        status: selectedStatus?.stringValue ??
+            (selectedStatusFilter.value == "All Status"
+                ? null
+                : selectedStatusFilter.value.toLowerCase()),
         page: currentPage.value,
         limit: limit.value,
       );
