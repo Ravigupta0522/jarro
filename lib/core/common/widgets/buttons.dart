@@ -185,3 +185,68 @@ class OutlinedPrimaryButton extends RoundedButton {
     return onPressed == null ? AppColors.disabledButtonTextColor : borderColor;
   }
 }
+
+class OutlinedActionButton extends StatelessWidget {
+  final String label;
+  final IconData? icon;
+  final VoidCallback onPressed;
+  final Color textColor;
+  final Color borderColor;
+  final EdgeInsetsGeometry padding;
+  final double borderRadius;
+  final double? height; // optional height
+  final double? width; // optional width
+
+  const OutlinedActionButton({
+    super.key,
+    required this.label,
+    this.icon,
+    required this.onPressed,
+    this.textColor = AppColors.grey,
+    this.borderColor = AppColors.grey,
+    this.padding = const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    this.borderRadius = 8,
+    this.height,
+    this.width,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Widget button = OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        side: BorderSide(color: borderColor, width: 0.5),
+        padding: padding,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(borderRadius),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, color: textColor, size: 15),
+            horizontalSpace5
+          ],
+          Flexible(
+            child: Text(
+              label,
+              style: f14RegularGrey,
+              overflow: TextOverflow.visible,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (height != null || width != null) {
+      button = SizedBox(
+        height: height,
+        width: width,
+        child: button,
+      );
+    }
+
+    return button;
+  }
+}

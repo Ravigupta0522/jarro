@@ -1,7 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
-import 'package:vfoods/features/orders/views/widgets/new_order_dialog_widget.dart';
 import 'package:vfoods/features/orders/views/widgets/order_card_widget.dart';
 import 'package:vfoods/features/orders/views/widgets/order_search_bar_widget.dart';
 import 'package:vfoods/features/orders/views/widgets/order_table_widget.dart';
@@ -16,7 +15,6 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ✅ Fixed Top Section
           Obx(() {
             final counts = controller.orderCounts.value;
 
@@ -29,7 +27,6 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
           verticalSpace20,
           const OrderSearchBarWidget(),
           verticalSpace20,
-
           const Expanded(
             child: SingleChildScrollView(
               child: Column(
