@@ -73,19 +73,21 @@ class AddCategoryContent extends GetView<CategoriesController> {
           ),
         ),
         SizedBox(
-            width: 150,
-            height: 30,
-            child: PrimaryButton(
-              onPressed: () {},
-              text: AppStrings.downloadExcelSample,
-            )),
+          width: 150,
+          height: 30,
+          child: PrimaryButton(
+            onPressed: () {},
+            text: AppStrings.downloadExcelSample,
+          ),
+        ),
         horizontalSpace10,
         SizedBox(
-            width: 100,
-            height: 30,
-            child: PrimaryButton(
-                onPressed: () {
-                  Get.dialog(Dialog(
+          width: 100,
+          height: 30,
+          child: PrimaryButton(
+              onPressed: () {
+                Get.dialog(
+                  Dialog(
                     child: ImportFileWidget(
                       height: 300,
                       width: 300,
@@ -103,9 +105,11 @@ class AddCategoryContent extends GetView<CategoriesController> {
                       isFileDetailVisible: false,
                       title: AppStrings.importCategoryExcel,
                     ),
-                  ));
-                },
-                text: AppStrings.import)),
+                  ),
+                );
+              },
+              text: AppStrings.import),
+        ),
       ],
     );
   }

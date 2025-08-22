@@ -30,13 +30,9 @@ class MenuItemCard extends GetView<AppMenuController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Name & Price
                 namePriceRow(),
-
                 verticalSpace5,
                 description(),
-
-                // Status & Actions
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -75,8 +71,10 @@ class MenuItemCard extends GetView<AppMenuController> {
             : Colors.orange[100],
         borderRadius: BorderRadius.circular(5),
       ),
-      child: const Text(AppStrings.available,
-          style: TextStyle(color: Colors.black87)),
+      child: const Text(
+        AppStrings.available,
+        style: f14RegularBlack,
+      ),
     );
   }
 

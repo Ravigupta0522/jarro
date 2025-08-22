@@ -11,23 +11,15 @@ class LoginContent extends GetWidget<AuthController> {
       child: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const SizedBox(
-            height: 20,
-          ),
+          verticalSpace20,
           titleText(),
           Assets.svg.loginGirl.svg(height: 300),
           userName(),
-          const SizedBox(
-            height: 10,
-          ),
+          verticalSpace10,
           password(),
-          const SizedBox(
-            height: 10,
-          ),
+          verticalSpace10,
           forgotPassword(),
-          const SizedBox(
-            height: 30,
-          ),
+          verticalSpace30,
           signInButton(),
         ],
       ),

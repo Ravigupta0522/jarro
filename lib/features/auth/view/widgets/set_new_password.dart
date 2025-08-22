@@ -11,13 +11,9 @@ class SetNewPasswordWidget extends GetWidget<AuthController> {
         headerText(),
         Assets.svg.setNewPassword.svg(height: 300),
         newPassTextfield(),
-        const SizedBox(
-          height: 20,
-        ),
+        verticalSpace20,
         confirmPassTextfield(),
-        const SizedBox(
-          height: 20,
-        ),
+        verticalSpace20,
         submitButton(),
       ],
     );
