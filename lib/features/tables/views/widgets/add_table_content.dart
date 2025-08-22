@@ -135,7 +135,6 @@ class AddTableContent extends GetView<TablesController> {
   void onSave() {
     if (validateTableForm()) {
       isEdit ? controller.editTable() : controller.createTable();
-      // controller.createTable();
     }
   }
 
