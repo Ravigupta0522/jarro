@@ -148,6 +148,7 @@ class AppStrings {
   static const orderheader = 'Order';
   static const orderId = 'Order ID';
   static const customer = 'Customer';
+  static const table = 'Table';
   static const items = 'Items';
   static const total = 'Total';
   static const status = 'Status';
