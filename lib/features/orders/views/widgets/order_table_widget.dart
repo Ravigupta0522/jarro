@@ -46,6 +46,11 @@ class OrderTable extends GetView<AdminOrderController> {
                   )),
                   DataColumn(
                       label: Text(
+                    AppStrings.table,
+                    style: f16BoldBlack,
+                  )),
+                  DataColumn(
+                      label: Text(
                     AppStrings.items,
                     style: f16BoldBlack,
                   )),
@@ -91,6 +96,8 @@ class OrderTable extends GetView<AdminOrderController> {
       )),
       DataCell(Text("${order.user?.name ?? ""} (${order.user?.mobile ?? ""})",
           style: f14BoldGrey)),
+      DataCell(
+          Text("${order.tableId?.tableNumber ?? ""} ", style: f14BoldGrey)),
       DataCell(Text(order.items?.length.toString() ?? "0")),
       DataCell(Text(
         "₹${order.charges?.grandTotal?.toStringAsFixed(2) ?? "0"}",
