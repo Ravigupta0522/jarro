@@ -1,6 +1,5 @@
 import 'package:vfoods/features/categories/views/categories.dart';
 import 'package:vfoods/features/inventory/inventory_controller.dart';
-import 'package:vfoods/features/menu/menu_controller.dart';
 import 'package:vfoods/features/menu/views/menu.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
 import 'package:vfoods/features/orders/views/orders.dart';
@@ -22,92 +21,95 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
         )
       ]),
       width: 200,
-      child: Obx(() => SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                logo(),
-                verticalSpace15,
-                iconRow(
-                  isSelected:
-                      controller.selectedScreen() == HomeScreenType.dashboard,
-                  Assets.svg.home.path,
-                  AppStrings.dashboard,
-                  () {
-                    controller.selectedScreen(HomeScreenType.dashboard);
-                    Get.offAll(() => const DashboardScreen());
-                  },
-                ),
-                iconRow(
-                  isSelected:
-                      controller.selectedScreen() == HomeScreenType.inventory,
-                  Assets.svg.home.path,
-                  AppStrings.inventory,
-                  () {
-                    controller.selectedScreen(HomeScreenType.inventory);
-                    Get.offAll(() => const InventoryScreen(),
-                        binding:
-                            BindingsBuilder.put(() => InventoryController()));
-                  },
-                ),
-                iconRow(
-                  isSelected:
-                      controller.selectedScreen() == HomeScreenType.categories,
-                  Assets.svg.categories.path,
-                  AppStrings.categories,
-                  () {
-                    controller.selectedScreen(HomeScreenType.categories);
-                    Get.offAll(() => const CategoriesScreen(),
-                        binding:
-                            BindingsBuilder.put(() => CategoriesController()));
-                  },
-                  size: 24,
-                ),
-                iconRow(
-                  isSelected:
-                      controller.selectedScreen() == HomeScreenType.tables,
-                  Assets.svg.tables.path,
-                  AppStrings.tableHeader,
-                  () {
-                    controller.selectedScreen(HomeScreenType.tables);
-                    Get.offAll(() => const TablesScreen(),
-                        binding: BindingsBuilder.put(() => TablesController()));
-                  },
-                ),
-                iconRow(
-                  isSelected:
-                      controller.selectedScreen() == HomeScreenType.menu,
-                  Assets.svg.foodProducts.path,
-                  AppStrings.menu,
-                  () {
-                    controller.selectedScreen(HomeScreenType.menu);
-                    Get.offAll(() => const MenuScreen());
-                  },
-                ),
-                iconRow(
-                  isSelected:
-                      controller.selectedScreen() == HomeScreenType.order,
-                  Assets.svg.addOrder.path,
-                  AppStrings.orderheader,
-                  () {
-                    controller.selectedScreen(HomeScreenType.order);
-                    Get.find<AdminOrderController>().selectedStatus = null;
-                    Get.find<AdminOrderController>()
-                        .fetchOrders(loading: false);
-                    Get.offAll(() => const OrdersScreen());
-                  },
-                ),
-                iconRow(
-                  isSelected:
-                      controller.selectedScreen() == HomeScreenType.analytics,
-                  Assets.svg.home.path,
-                  AppStrings.analyticsheader,
-                  () {
-                    controller.selectedScreen(HomeScreenType.analytics);
-                    Get.offAll(() => const AnalyticsScreen());
-                  },
-                ),
-              ],
+      child: Obx(() => SafeArea(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  logo(),
+                  verticalSpace15,
+                  iconRow(
+                    isSelected:
+                        controller.selectedScreen() == HomeScreenType.dashboard,
+                    Assets.svg.home.path,
+                    AppStrings.dashboard,
+                    () {
+                      controller.selectedScreen(HomeScreenType.dashboard);
+                      Get.offAll(() => const DashboardScreen());
+                    },
+                  ),
+                  iconRow(
+                    isSelected:
+                        controller.selectedScreen() == HomeScreenType.inventory,
+                    Assets.svg.home.path,
+                    AppStrings.inventory,
+                    () {
+                      controller.selectedScreen(HomeScreenType.inventory);
+                      Get.offAll(() => const InventoryScreen(),
+                          binding:
+                              BindingsBuilder.put(() => InventoryController()));
+                    },
+                  ),
+                  iconRow(
+                    isSelected: controller.selectedScreen() ==
+                        HomeScreenType.categories,
+                    Assets.svg.categories.path,
+                    AppStrings.categories,
+                    () {
+                      controller.selectedScreen(HomeScreenType.categories);
+                      Get.offAll(() => const CategoriesScreen(),
+                          binding: BindingsBuilder.put(
+                              () => CategoriesController()));
+                    },
+                    size: 24,
+                  ),
+                  iconRow(
+                    isSelected:
+                        controller.selectedScreen() == HomeScreenType.tables,
+                    Assets.svg.tables.path,
+                    AppStrings.tableHeader,
+                    () {
+                      controller.selectedScreen(HomeScreenType.tables);
+                      Get.offAll(() => const TablesScreen(),
+                          binding:
+                              BindingsBuilder.put(() => TablesController()));
+                    },
+                  ),
+                  iconRow(
+                    isSelected:
+                        controller.selectedScreen() == HomeScreenType.menu,
+                    Assets.svg.foodProducts.path,
+                    AppStrings.menu,
+                    () {
+                      controller.selectedScreen(HomeScreenType.menu);
+                      Get.offAll(() => const MenuScreen());
+                    },
+                  ),
+                  iconRow(
+                    isSelected:
+                        controller.selectedScreen() == HomeScreenType.order,
+                    Assets.svg.addOrder.path,
+                    AppStrings.orderheader,
+                    () {
+                      controller.selectedScreen(HomeScreenType.order);
+                      Get.find<AdminOrderController>().selectedStatus = null;
+                      Get.find<AdminOrderController>()
+                          .fetchOrders(loading: false);
+                      Get.offAll(() => const OrdersScreen());
+                    },
+                  ),
+                  iconRow(
+                    isSelected:
+                        controller.selectedScreen() == HomeScreenType.analytics,
+                    Assets.svg.home.path,
+                    AppStrings.analyticsheader,
+                    () {
+                      controller.selectedScreen(HomeScreenType.analytics);
+                      Get.offAll(() => const AnalyticsScreen());
+                    },
+                  ),
+                ],
+              ),
             ),
           )),
     );
