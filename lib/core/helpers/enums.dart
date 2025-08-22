@@ -9,3 +9,12 @@ enum HomeScreenType {
 }
 
 enum UserRole { admin, manager, user }
+
+enum OrderStatus {
+  pending,
+  preparing,
+  ready,
+  delivered,
+  cancelled,
+  completed,
+}

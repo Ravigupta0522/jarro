@@ -20,6 +20,11 @@ class UserOrderController extends GetxController {
   TextEditingController userMobileController = TextEditingController();
   final orderHistoryController =
       Get.put(OrderHistoryController(), permanent: true);
+
+  TextEditingController instructionCntr = TextEditingController();
+  var showNoteField = false.obs; // controls bottom sheet visibility
+  var instructionText = ''.obs; // stores user instruction
+
   @override
   void onReady() {
     super.onReady();
@@ -44,13 +49,13 @@ class UserOrderController extends GetxController {
       var res = await apiService.userGetMenu(
         UserMenuRequest(
           restaurantId: qrInfoResponse.value!.table!.restaurant!.id!,
-          isCategoryListRequired: true, // categories nahi chahiye
+          isCategoryListRequired: true,
         ),
       );
 
       menuList.assignAll(res.menuItems ?? []);
       foodCategoryList.value = res.categories ?? [];
-      log("✅ Menu list fetched: ${menuList.length} items");
+      log("✅ Menu list fetched");
     } catch (e) {
       log("❌ Error fetching menu list: $e");
     } finally {
@@ -106,9 +111,9 @@ class UserOrderController extends GetxController {
       Helpers.dismissLoadingWidget();
       Get.back();
       menuCartList.clear();
-      menuList.forEach((item) {
-        item.quantity = 0; // Reset quantity after order
-      });
+      for (var item in menuList) {
+        item.quantity = 0;
+      }
       menuList.refresh();
       orderHistoryController.getOrderHistory();
     } catch (e) {

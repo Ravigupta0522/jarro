@@ -1,5 +1,4 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/helpers/extentions.dart';
 
 class AppDropdown<T> extends StatelessWidget {
   final String? titleText;

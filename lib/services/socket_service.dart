@@ -4,6 +4,9 @@ import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 // ignore: library_prefixes
 import 'package:socket_io_client/socket_io_client.dart' as IO;
+import 'package:vfoods/core/models/response_model/user_order/socket_order_model.dart';
+import 'package:vfoods/features/orders/admin_order_controller.dart';
+import 'package:vfoods/features/orders/views/widgets/new_order_dialog_widget.dart';
 
 class SocketService extends GetxService {
   static SocketService get instance => Get.find<SocketService>();
@@ -38,9 +41,7 @@ class SocketService extends GetxService {
       isConnected.value = false;
       log('disconnected from socket');
     });
-    socket.onAny((e, d) {
-      log('event: $e, data: $d');
-    });
+    socket.onAny(handleEvent);
   }
 
   void connect() async {
@@ -55,11 +56,20 @@ class SocketService extends GetxService {
     socket.emit(event, data);
   }
 
-  void on(String event, Function(dynamic) callback) {
-    socket.on(event, callback);
-  }
-
   void off(String event) {
     socket.off(event);
+  }
+
+  void handleEvent(String event, dynamic data) {
+    log('event: $event, data: $data type ${data.runtimeType}');
+    switch (event) {
+      case 'newOrder':
+        Get.find<AdminOrderController>().selectedStatus = null;
+        Get.find<AdminOrderController>().fetchOrders();
+        SocketOrderModel order = SocketOrderModel.fromJson(data);
+        Get.dialog(NewOrderDialogWidget(order: order));
+        break;
+      default:
+    }
   }
 }

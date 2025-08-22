@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:vfoods/core/common/widgets/loading_dialog.dart';
 import 'exports.dart';
@@ -89,5 +90,85 @@ class Helpers {
   static hideKeyboard() {
     Get.closeCurrentSnackbar();
     FocusManager.instance.primaryFocus!.unfocus();
+  }
+
+  static String format(dynamic date, {String pattern = "d MMM yyyy, h:mm a"}) {
+    DateTime? dt;
+
+    // Handle null
+    if (date == null) return "-";
+
+    // If input is String
+    if (date is String) {
+      try {
+        dt = DateTime.parse(date).toLocal();
+      } catch (_) {
+        return date; // return original if parsing fails
+      }
+    }
+
+    // If input is DateTime
+    else if (date is DateTime) {
+      dt = date.toLocal();
+    }
+
+    // If unsupported type
+    else {
+      return date.toString();
+    }
+
+    return DateFormat(pattern).format(dt);
+  }
+
+  static String timeAgo(dynamic date) {
+    DateTime? dt;
+
+    // null check
+    if (date == null) return "-";
+
+    // Parse if string
+    if (date is String) {
+      try {
+        dt = DateTime.parse(date).toLocal();
+      } catch (_) {
+        return date; // return original if parse fails
+      }
+    } else if (date is DateTime) {
+      dt = date.toLocal();
+    } else {
+      return date.toString();
+    }
+
+    final now = DateTime.now();
+    final diff = now.difference(dt);
+
+    if (diff.inSeconds < 60) {
+      return "${diff.inSeconds} sec ago";
+    } else if (diff.inMinutes < 60) {
+      return "${diff.inMinutes} min${diff.inMinutes > 1 ? 's' : ''} ago";
+    } else if (diff.inHours < 24) {
+      return "${diff.inHours} hour${diff.inHours > 1 ? 's' : ''} ago";
+    } else if (diff.inDays == 0) {
+      return "Today";
+    } else if (diff.inDays == 1) {
+      return "Yesterday";
+    } else if (diff.inDays < 7) {
+      return "${diff.inDays} days ago";
+    } else if (diff.inDays < 14) {
+      return "Last week";
+    } else if (diff.inDays < 30) {
+      final weeks = (diff.inDays / 7).floor();
+      return "$weeks week${weeks > 1 ? 's' : ''} ago";
+    } else if (diff.inDays < 60) {
+      return "Last month";
+    } else if (diff.inDays < 365) {
+      final months = (diff.inDays / 30).floor();
+      return "$months month${months > 1 ? 's' : ''} ago";
+    } else if (diff.inDays < 730) {
+      return "Last year";
+    } else {
+      final years = (diff.inDays / 365).floor();
+      return "$years year${years > 1 ? 's' : ''} ago";
+    }
   }
 }

@@ -2,6 +2,7 @@ import 'package:vfoods/features/categories/views/categories.dart';
 import 'package:vfoods/features/inventory/inventory_controller.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
 import 'package:vfoods/features/menu/views/menu.dart';
+import 'package:vfoods/features/orders/admin_order_controller.dart';
 import 'package:vfoods/features/orders/views/orders.dart';
 import 'package:vfoods/features/tables/tables_controller.dart';
 import 'package:vfoods/features/tables/views/tables.dart';
@@ -80,9 +81,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.menu,
                   () {
                     controller.selectedScreen(HomeScreenType.menu);
-                    Get.offAll(() => const MenuScreen(),
-                        binding:
-                            BindingsBuilder.put(() => AppMenuController()));
+                    Get.offAll(() => const MenuScreen());
                   },
                 ),
                 iconRow(
@@ -92,6 +91,9 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   AppStrings.orderheader,
                   () {
                     controller.selectedScreen(HomeScreenType.order);
+                    Get.find<AdminOrderController>().selectedStatus = null;
+                    Get.find<AdminOrderController>()
+                        .fetchOrders(loading: false);
                     Get.offAll(() => const OrdersScreen());
                   },
                 ),

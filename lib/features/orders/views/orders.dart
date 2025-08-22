@@ -1,8 +1,8 @@
-import 'package:vfoods/features/orders/order_controller.dart';
-import 'package:vfoods/features/orders/views/widgets/orders_widgets.dart';
+import 'package:vfoods/features/orders/admin_order_controller.dart';
+import 'package:vfoods/features/orders/views/widgets/admin_orders_widgets.dart';
 import '../../../core/helpers/exports.dart';
 
-class OrdersScreen extends GetView<OrderController> {
+class OrdersScreen extends GetView<AdminOrderController> {
   const OrdersScreen({super.key});
 
   @override
@@ -10,7 +10,7 @@ class OrdersScreen extends GetView<OrderController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const OrdersWidgets();
+          return const AdminOrdersWidgets();
         },
       ),
     );
