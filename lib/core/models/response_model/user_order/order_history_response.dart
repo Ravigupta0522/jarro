@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:vfoods/core/helpers/enums.dart';
+import 'package:vfoods/core/helpers/extentions.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
 
 OrderHistoryResponse orderHistoryResponseFromJson(String str) =>
@@ -60,7 +62,7 @@ class OrderHistory {
   String? specialInstructions;
   Charges? charges;
   Payment? payment;
-  String? status;
+  OrderStatus? status;
   TimeStamp? timeStamp;
   DateTime? createdAt;
   DateTime? updatedAt;
@@ -99,7 +101,7 @@ class OrderHistory {
             json["charges"] == null ? null : Charges.fromJson(json["charges"]),
         payment:
             json["payment"] == null ? null : Payment.fromJson(json["payment"]),
-        status: json["status"],
+        status: OrderStatusX.fromString(json["status"]),
         timeStamp: json["timeStamp"] == null
             ? null
             : TimeStamp.fromJson(json["timeStamp"]),
