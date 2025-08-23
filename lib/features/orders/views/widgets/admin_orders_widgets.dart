@@ -27,23 +27,29 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
                 return orderMenuCard(counts);
               }),
               verticalSpace20,
-              const OrderSearchBarWidget(),
+              searchBar(),
               verticalSpace20,
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      const OrderTable(),
-                      verticalSpace20,
-                    ],
-                  ),
-                ),
-              ),
+              table(),
             ],
           ),
         ),
       ),
       bottomNavigationBar: buildPagination(),
+    );
+  }
+
+  OrderSearchBarWidget searchBar() => const OrderSearchBarWidget();
+
+  Expanded table() {
+    return Expanded(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            const OrderTable(),
+            verticalSpace20,
+          ],
+        ),
+      ),
     );
   }
 
