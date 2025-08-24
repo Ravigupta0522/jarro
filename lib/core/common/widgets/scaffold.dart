@@ -1,4 +1,4 @@
-import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_top_bar.dart';
+import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_appbar.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
 class AppScaffold extends StatelessWidget {
