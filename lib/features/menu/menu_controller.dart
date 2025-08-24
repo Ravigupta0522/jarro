@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:vfoods/core/helpers/exports.dart';
@@ -18,12 +19,12 @@ class AppMenuController extends GetxController {
   RxString selectedFilePath = ''.obs;
   RxList<MenuItem> menuList = RxList.empty();
   RxList<Category> categories = RxList.empty();
+  RxList<MenuVariants> variants = RxList<MenuVariants>([MenuVariants()]);
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
   RxList<PlatformFile> selectedImages = <PlatformFile>[].obs;
   Rx<MenuItem?> selectedMenu = Rx<MenuItem?>(null);
   Rx<Category?> selectedCategory = Rx<Category?>(null);
   TextEditingController menuNameCtrl = TextEditingController();
-  TextEditingController priceCtrl = TextEditingController();
   TextEditingController preparationTimeCtrl = TextEditingController();
   TextEditingController descriptionCtrl = TextEditingController();
   RxBool isEditMode = false.obs;
@@ -67,13 +68,14 @@ class AppMenuController extends GetxController {
         }).toList(),
       );
       var res = await apiService.createMenu(
-          files,
-          selectedCategory.value!.id!,
-          menuNameCtrl.text.trim(),
-          descriptionCtrl.text.trim(),
-          double.tryParse(priceCtrl.text) ?? 0.0,
-          int.tryParse(preparationTimeCtrl.text) ?? 0,
-          isAvailable.value);
+        files,
+        selectedCategory.value!.id!,
+        menuNameCtrl.text.trim(),
+        descriptionCtrl.text.trim(),
+        int.tryParse(preparationTimeCtrl.text) ?? 0,
+        isAvailable.value,
+        jsonEncode(variants.map((e) => e.toJson()).toList()),
+      );
 
       Helpers.dismissLoadingWidget();
       menuList.add(res.menuItem);
@@ -98,7 +100,7 @@ class AppMenuController extends GetxController {
   void resetController() {
     menuNameCtrl.clear();
     descriptionCtrl.clear();
-    priceCtrl.clear();
+
     selectedImages.clear();
     preparationTimeCtrl.clear();
     isAvailable.value = false;
@@ -108,7 +110,6 @@ class AppMenuController extends GetxController {
     isEditMode(true);
     screenTitle(AppStrings.updateMenu);
     menuNameCtrl.text = selectedMenu()!.name!;
-    priceCtrl.text = selectedMenu()!.price.toString();
     descriptionCtrl.text = selectedMenu()!.description ?? "";
     isAvailable.value = selectedMenu()!.isAvailable ?? false;
     preparationTimeCtrl.text = selectedMenu()!.preparationTime.toString();
@@ -139,7 +140,6 @@ class AppMenuController extends GetxController {
         selectedCategory.value!.id!,
         descriptionCtrl.text.trim(),
         menuNameCtrl.text.trim(),
-        double.tryParse(priceCtrl.text) ?? 0,
         int.tryParse(preparationTimeCtrl.text) ?? 0,
         isAvailable.value,
       );

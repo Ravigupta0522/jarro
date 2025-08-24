@@ -42,15 +42,17 @@ class AppScaffold extends StatelessWidget {
               ))
           : null,
       backgroundColor: backgroundColor,
-      body: GestureDetector(
-        onTap: () => Helpers.hideKeyboard(),
-        child: Row(
-          children: [
-            (Helpers.isDesktop && !isUserApp)
-                ? leftSideWidget ?? const LeftMenuDrawer()
-                : const SizedBox.shrink(),
-            Expanded(child: body),
-          ],
+      body: SafeArea(
+        child: GestureDetector(
+          onTap: () => Helpers.hideKeyboard(),
+          child: Row(
+            children: [
+              (Helpers.isDesktop && !isUserApp)
+                  ? leftSideWidget ?? const LeftMenuDrawer()
+                  : const SizedBox.shrink(),
+              Expanded(child: body),
+            ],
+          ),
         ),
       ),
       floatingActionButton: floatingActionButton,

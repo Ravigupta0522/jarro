@@ -108,9 +108,9 @@ abstract class ApiService {
     @Part(name: "categoryId") String categoryId,
     @Part(name: "description") String description,
     @Part(name: "name") String name,
-    @Part(name: "price") double price,
     @Part(name: "preparationTime") int preparationTime,
     @Part(name: "isAvailable") bool isAvailable,
+    @Part(name: "variants") String variantsJson,
   );
 
   @PUT("/api/menu/{id}")
@@ -121,7 +121,6 @@ abstract class ApiService {
     @Part(name: "categoryId") String categoryId,
     @Part(name: "description") String description,
     @Part(name: "name") String name,
-    @Part(name: "price") double price,
     @Part(name: "preparationTime") int preparationTime,
     @Part(name: "isAvailable") bool isAvailable,
   );

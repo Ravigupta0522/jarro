@@ -8,7 +8,6 @@ class DashboardScreen extends GetView<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      appBar: AppBar(),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return const DashboardWidget();
