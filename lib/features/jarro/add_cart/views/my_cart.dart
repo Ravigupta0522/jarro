@@ -78,8 +78,6 @@ class CartScreen extends GetView<UserOrderController> {
       separatorBuilder: (_, __) => verticalSpace10,
       itemBuilder: (context, index) {
         final menuItem = controller.menuCartList[index];
-        final itemTotal = (menuItem.price ?? 0) * menuItem.quantity;
-
         // Safely get variant info
         final variant =
             menuItem.variants != null && menuItem.variants!.isNotEmpty

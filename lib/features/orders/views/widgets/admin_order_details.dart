@@ -197,7 +197,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   }
 
   Widget buildOrderProgress(String status) {
-    int _getStatusIndex() {
+    int getStatusIndex() {
       switch (status) {
         case "pending":
           return 0;
@@ -212,7 +212,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       }
     }
 
-    final currentIndex = _getStatusIndex();
+    final currentIndex = getStatusIndex();
     final steps = ["Pending", "Preparing", "Ready", "Delivered"];
 
     return Container(
@@ -338,19 +338,6 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
           Text(value, style: isBold ? f14SemiboldBlack : f14RegularGrey),
         ],
       ),
-    );
-  }
-
-  Widget _statusStep(String title, bool active) {
-    return Column(
-      children: [
-        CircleAvatar(
-          radius: 8,
-          backgroundColor: active ? AppColors.primary : Colors.grey.shade300,
-        ),
-        verticalSpace5,
-        Text(title, style: f13RegularGrey),
-      ],
     );
   }
 }
