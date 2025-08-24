@@ -124,6 +124,24 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                             ],
                           ),
                         ),
+                        verticalSpace10,
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.grey.shade300),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text("Special Instructions",
+                                  style: f14BoldBlack),
+                              verticalSpace10,
+                              Text("-> ${specialInstructions.toString()}")
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   ),
