@@ -12,9 +12,6 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
         color: AppColors.transparent,
         child: Row(
           children: [
-            const CircleAvatar(
-              backgroundImage: AssetImage('assets/icons/user.jpg'),
-            ),
             horizontalSpace10,
             const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,12 +27,6 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
                   color: AppColors.primary,
                   icon: const Icon(Icons.notifications_none),
                 ),
-                horizontalSpace10,
-                // IconButton(
-                //   onPressed: () => Get.to(() => const MyCartScreen()),
-                //   icon: const Icon(Icons.shopping_cart_outlined,
-                //       color: AppColors.primary),
-                // ),
               ],
             )
           ],

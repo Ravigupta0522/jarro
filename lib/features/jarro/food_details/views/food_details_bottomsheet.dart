@@ -44,7 +44,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                   top: 16,
                   right: 16,
                   child: Container(
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       color: Colors.black26,
                       shape: BoxShape.circle,
                     ),
@@ -108,6 +108,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                               onPressed: () {
                                 menu.quantity = 1;
                                 controller.menuCartList.add(menu);
+                                Get.back();
                               },
                               text: AppStrings.add,
                             ),

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro/add_cart/views/prepration_details.dart';
 import 'package:vfoods/features/jarro/add_cart/views/my_cart.dart';
@@ -18,10 +20,11 @@ class CartBottomButton extends GetView<UserOrderController> {
           (sum, item) => sum + (item.quantity),
         );
 
-        return ItemInCartButton(totalItems: totalItems);
+        return ItemAddedInCartButton(totalItems: totalItems);
       }
       if (Get.find<OrderHistoryController>().orderHistory.isNotEmpty) {
-        return const PreparingButton();
+        log(Get.find<OrderHistoryController>().orderHistory.length.toString());
+        return const OrderStatusBottomButton();
       }
 
       return const SizedBox.shrink();
@@ -29,8 +32,9 @@ class CartBottomButton extends GetView<UserOrderController> {
   }
 }
 
-class ItemInCartButton extends StatelessWidget {
-  const ItemInCartButton({
+// Button shown when items are added to the cart
+class ItemAddedInCartButton extends StatelessWidget {
+  const ItemAddedInCartButton({
     super.key,
     required this.totalItems,
   });
@@ -86,8 +90,64 @@ class ItemInCartButton extends StatelessWidget {
   }
 }
 
-class PreparingButton extends StatelessWidget {
-  const PreparingButton({
+// Button shown when the order is pending
+class OrderPendingButton extends StatelessWidget {
+  const OrderPendingButton({
+    super.key,
+    required this.totalItems,
+  });
+
+  final int totalItems;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 60,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+      decoration: const BoxDecoration(
+        color: AppColors.green,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 6,
+            offset: Offset(0, -2),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                " $totalItems items added",
+                style: f16BoldBoldWhite,
+              ),
+              // verticalSpace5,
+              horizontalSpace5,
+              const CircleAvatar(
+                radius: 8,
+                backgroundColor: AppColors.white,
+                child: Icon(
+                  Icons.arrow_forward,
+                  size: 13,
+                  color: AppColors.primary,
+                ),
+              )
+            ],
+          ),
+          verticalSpace5,
+          const Text("Woohoo! Item added, let’s get this feast started 🍽️",
+              style: f12RegularWhite),
+        ],
+      ),
+    );
+  }
+}
+
+// Button shown when the order is being prepared
+class OrderStatusBottomButton extends StatelessWidget {
+  const OrderStatusBottomButton({
     super.key,
   });
 
@@ -97,7 +157,7 @@ class PreparingButton extends StatelessWidget {
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => UserOrderDetails(
+          builder: (_) => const UserOrderDetails(
             status: "Completed",
             subTotal: 500,
             serviceCharge: 50,
@@ -138,10 +198,7 @@ class PreparingButton extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text(
-                  " Preparing your order...",
-                  style: f16BoldBoldWhite,
-                ),
+                titleWidget,
                 // verticalSpace5,
                 horizontalSpace5,
                 const CircleAvatar(
@@ -156,11 +213,28 @@ class PreparingButton extends StatelessWidget {
               ],
             ),
             verticalSpace5,
-            const Text("Woohoo! Item added, let’s get this feast started 🍽️",
+            const Text("Cooking in progress… yummy vibes loading 😋",
                 style: f12RegularWhite),
           ],
         ),
       ),
     );
+  }
+
+  Widget get titleWidget {
+    return Obx(() {
+      switch (Get.find<OrderHistoryController>().getFirstActiveOrderStatus) {
+        case OrderStatus.pending:
+          return const Text("Order Pending", style: f16BoldBoldWhite);
+        case OrderStatus.preparing:
+          return const Text("Order Preparing", style: f16BoldBoldWhite);
+        case OrderStatus.ready:
+          return const Text("Order Ready", style: f16BoldBoldWhite);
+        case OrderStatus.delivered:
+          return const Text("Order Delivered", style: f16BoldBoldWhite);
+        default:
+          return const Text("Unknown Status", style: f16BoldBoldWhite);
+      }
+    });
   }
 }

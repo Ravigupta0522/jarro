@@ -13,11 +13,12 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         children: [
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(15),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  verticalSpace20,
                   _categoriesMenu(),
                   verticalSpace20,
                   // _sectionTitle("Recommended For You", true),

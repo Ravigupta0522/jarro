@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="600" viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+  <text x="600" y="300"
+        text-anchor="middle"
+        dominant-baseline="central"
+        font-family="Georgia, 'Times New Roman', Times, serif"
+        font-size="260"
+        font-weight="700"
+        fill="#0E2A35"
+        letter-spacing="0.5">
+    Jarro
+  </text>
+</svg>

@@ -15,7 +15,6 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
     final specialInstructions = order.specialInstructions ?? "-";
 
     return AppScaffold(
-      isUserApp: false,
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(15.0),

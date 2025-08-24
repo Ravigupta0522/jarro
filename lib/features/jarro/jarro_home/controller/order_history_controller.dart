@@ -41,6 +41,7 @@ class OrderHistoryController extends GetxController {
       final orders = res.orders ?? [];
       if (orders.isEmpty) {
         _timer?.cancel();
+        orderHistory.clear();
         return;
       }
       orderHistory.assignAll(orders);
@@ -70,6 +71,25 @@ class OrderHistoryController extends GetxController {
     } catch (e) {
       ErrorHandler.handleError(e);
     }
+  }
+
+  OrderStatus? get getFirstActiveOrderStatus {
+    // allowed active statuses
+    final activeStatuses = {
+      OrderStatus.pending,
+      OrderStatus.preparing,
+      OrderStatus.ready,
+    };
+
+    for (final order in orderHistory) {
+      if (activeStatuses.contains(order.status)) {
+        return order.status; // return first matching status
+      }
+    }
+
+    // if no active order found → clear list
+    orderHistory.clear();
+    return null;
   }
 
   bool handleOrderStatusDialog(OrderHistory order) {
