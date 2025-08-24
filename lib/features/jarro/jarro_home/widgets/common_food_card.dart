@@ -21,7 +21,7 @@ class RowFoodCard extends GetView<UserOrderController> {
           context: context,
           isScrollControlled: true,
           backgroundColor: Colors.transparent,
-          builder: (_) => const FoodDetailBottomSheet(),
+          builder: (_) => FoodDetailBottomSheet(menuItem),
         );
       },
       child: Container(

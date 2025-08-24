@@ -22,7 +22,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                 children: [
                   _categoryList(),
                   verticalSpace10,
-                  _recommendedList(),
+                  menuList(),
                 ],
               ),
             ),
@@ -46,7 +46,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
       }
 
       return SizedBox(
-        height: 100, // 👈 Circle + Text ke liye fixed height
+        height: 100,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           itemCount: controller.foodCategoryList.length,
@@ -63,7 +63,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
 
   Widget _categoryIcon(FoodCategory category) {
     return SizedBox(
-      width: 60,
+      width: 70,
       child: Column(
         children: [
           CircleAvatar(
@@ -72,9 +72,10 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                 category.imageUrl != null && category.imageUrl!.isNotEmpty
                     ? Colors.transparent
                     : Colors.grey[200],
-            backgroundImage: category.imageUrl != null
-                ? NetworkImage(category.imageUrl!)
-                : AssetImage(Assets.icons.burger.path) as ImageProvider,
+            backgroundImage:
+                (category.imageUrl != null && category.imageUrl!.isNotEmpty)
+                    ? NetworkImage(category.imageUrl!)
+                    : AssetImage(Assets.icons.burger.path) as ImageProvider,
           ),
           verticalSpace5,
           Text(
@@ -87,8 +88,8 @@ class JarroHomeScreen extends GetView<UserOrderController> {
     );
   }
 
-  /// ---------------- RECOMMENDED LIST ----------------
-  Widget _recommendedList() {
+  /// ---------------- Menu LIST ----------------
+  Widget menuList() {
     return Obx(() {
       if (controller.loading.value) {
         return const Center(child: CircularProgressIndicator());

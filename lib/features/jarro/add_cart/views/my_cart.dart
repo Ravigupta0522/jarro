@@ -19,12 +19,10 @@ class CartScreen extends GetView<UserOrderController> {
         children: [
           Obx(() {
             if (controller.menuCartList.isEmpty) {
-              return const Expanded(
-                child: Center(
-                  child: Text(
-                    AppStrings.yourBasketEmpty,
-                    style: f16BoldBlack,
-                  ),
+              return const Center(
+                child: Text(
+                  AppStrings.yourBasketEmpty,
+                  style: f16BoldBlack,
                 ),
               );
             }
@@ -82,6 +80,15 @@ class CartScreen extends GetView<UserOrderController> {
         final menuItem = controller.menuCartList[index];
         final itemTotal = (menuItem.price ?? 0) * menuItem.quantity;
 
+        // Safely get variant info
+        final variant =
+            menuItem.variants != null && menuItem.variants!.isNotEmpty
+                ? menuItem.variants!.first
+                : null;
+        final variantText = variant != null
+            ? " (${variant.label} ${variant.quantityDesc})"
+            : "";
+
         return Padding(
           padding: const EdgeInsets.only(bottom: 15),
           child: Row(
@@ -96,7 +103,7 @@ class CartScreen extends GetView<UserOrderController> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(menuItem.name!, style: f16BoldBlack),
+                      Text(menuItem.name ?? '', style: f16BoldBlack),
                       verticalSpace5,
                       Text("🕒 ${menuItem.preparationTime} min",
                           style: f12RegularGrey),
@@ -127,7 +134,10 @@ class CartScreen extends GetView<UserOrderController> {
                     ),
                   ),
                   verticalSpace5,
-                  Text("₹${itemTotal.toStringAsFixed(2)}", style: f14BoldBlack),
+                  Text(
+                    "₹${(variant?.price ?? menuItem.price ?? 0).toStringAsFixed(2)}$variantText",
+                    style: f14BoldBlack,
+                  ),
                 ],
               ),
             ],
@@ -141,14 +151,12 @@ class CartScreen extends GetView<UserOrderController> {
     return Obx(() {
       controller.updateUI.value;
       if (controller.instructionCntr.text.trim().isEmpty) {
-        return SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              buildOutlinedButton(AppStrings.addNote, Icons.note_add_outlined,
-                  _openInstructionBottomSheet),
-            ],
-          ),
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            buildOutlinedButton(AppStrings.addNote, Icons.note_add_outlined,
+                _openInstructionBottomSheet),
+          ],
         );
       }
       return Row(
@@ -187,8 +195,14 @@ class CartScreen extends GetView<UserOrderController> {
     return Obx(() {
       final totalItems = controller.menuCartList
           .fold<int>(0, (sum, item) => sum + item.quantity);
-      final totalPrice = controller.menuCartList.fold<double>(
-          0, (sum, item) => sum + (item.price ?? 0) * item.quantity);
+
+      final totalPrice = controller.menuCartList.fold<double>(0, (sum, item) {
+        final variantPrice =
+            (item.variants != null && item.variants!.isNotEmpty)
+                ? item.variants!.first.price ?? 0
+                : item.price ?? 0;
+        return sum + variantPrice * item.quantity;
+      });
 
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
