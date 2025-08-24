@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/features/jarro/add_cart/widget/cart_bottom_button.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro/jarro_home/widgets/common_food_card.dart';
@@ -19,14 +20,9 @@ class JarroHomeScreen extends GetView<UserOrderController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _categoriesMenu(),
-                  verticalSpace20,
-                  // _sectionTitle("Recommended For You", true),
+                  _categoryList(),
                   verticalSpace10,
-                  // _recommendedButtons(),
-
-                  verticalSpace10,
-                  _recommendedList(),
+                  menuList(),
                 ],
               ),
             ),
@@ -38,36 +34,62 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   }
 
   /// ---------------- CATEGORIES ----------------
-  Wrap _categoriesMenu() {
-    return Wrap(
-      spacing: 15,
-      runSpacing: 20,
-      children: [
-        _categoryIcon("Hambur.."),
-        _categoryIcon("Pizza"),
-        _categoryIcon("More"),
-        _categoryIcon("Drinks"),
-        _categoryIcon("Dessert"),
-      ],
-    );
-  }
 
-  Widget _categoryIcon(String label) {
-    return Column(
-      children: [
-        CircleAvatar(
-          radius: 30,
-          backgroundColor: Colors.grey[200],
-          backgroundImage: AssetImage(Assets.icons.burger.path),
+  Widget _categoryList() {
+    return Obx(() {
+      if (controller.loading.value) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      if (controller.foodCategoryList.isEmpty) {
+        return const Center(child: Text("No items found"));
+      }
+
+      return SizedBox(
+        height: 100,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          itemCount: controller.foodCategoryList.length,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          separatorBuilder: (_, __) => const SizedBox(width: 12),
+          itemBuilder: (context, index) {
+            final item = controller.foodCategoryList[index];
+            return _categoryIcon(item);
+          },
         ),
-        verticalSpace5,
-        Text(label, style: const TextStyle(fontSize: 12)),
-      ],
+      );
+    });
+  }
+
+  Widget _categoryIcon(FoodCategory category) {
+    return SizedBox(
+      width: 70,
+      child: Column(
+        children: [
+          CircleAvatar(
+            radius: 19,
+            backgroundColor:
+                category.imageUrl != null && category.imageUrl!.isNotEmpty
+                    ? Colors.transparent
+                    : Colors.grey[200],
+            backgroundImage:
+                (category.imageUrl != null && category.imageUrl!.isNotEmpty)
+                    ? NetworkImage(category.imageUrl!)
+                    : AssetImage(Assets.icons.burger.path) as ImageProvider,
+          ),
+          verticalSpace5,
+          Text(
+            category.name ?? '',
+            style: f12RegularBlack,
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
     );
   }
 
-  /// ---------------- RECOMMENDED LIST ----------------
-  Widget _recommendedList() {
+  /// ---------------- Menu LIST ----------------
+  Widget menuList() {
     return Obx(() {
       if (controller.loading.value) {
         return const Center(child: CircularProgressIndicator());

@@ -183,9 +183,9 @@ class OrderStatusBottomButton extends StatelessWidget {
       child: Container(
         height: 60,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-        decoration: const BoxDecoration(
-          color: AppColors.green,
-          boxShadow: [
+        decoration: BoxDecoration(
+          color: statusColor, // Background color based on order status
+          boxShadow: const [
             BoxShadow(
               color: Colors.black12,
               blurRadius: 6,
@@ -198,8 +198,7 @@ class OrderStatusBottomButton extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                titleWidget,
-                // verticalSpace5,
+                titleWidget, // Title widget displaying order status
                 horizontalSpace5,
                 const CircleAvatar(
                   radius: 8,
@@ -213,12 +212,44 @@ class OrderStatusBottomButton extends StatelessWidget {
               ],
             ),
             verticalSpace5,
-            const Text("Cooking in progress… yummy vibes loading 😋",
-                style: f12RegularWhite),
+
+            messageWidget, // Message widget displaying order status
           ],
         ),
       ),
     );
+  }
+
+  Widget get messageWidget {
+    return Obx(() {
+      switch (Get.find<OrderHistoryController>().getFirstActiveOrderStatus) {
+        case OrderStatus.pending:
+          return const Text(
+            "Hang tight… your feast is about to begin 🍴",
+            style: f12RegularWhite,
+          );
+        case OrderStatus.preparing:
+          return const Text(
+            "Cooking in progress… yummy vibes loading 😋",
+            style: f12RegularWhite,
+          );
+        case OrderStatus.ready:
+          return const Text(
+            "All set! Your food is ready to serve 🔥",
+            style: f12RegularWhite,
+          );
+        case OrderStatus.delivered:
+          return const Text(
+            "Bon appétit! Order delivered 🍕",
+            style: f12RegularWhite,
+          );
+        default:
+          return const Text(
+            "Waiting for updates on your order ⏳",
+            style: f12RegularWhite,
+          );
+      }
+    });
   }
 
   Widget get titleWidget {
@@ -236,5 +267,24 @@ class OrderStatusBottomButton extends StatelessWidget {
           return const Text("Unknown Status", style: f16BoldBoldWhite);
       }
     });
+  }
+
+  Color get statusColor {
+    switch (Get.find<OrderHistoryController>().getFirstActiveOrderStatus) {
+      case OrderStatus.pending:
+        return Colors.orange; // pending = orange
+      case OrderStatus.preparing:
+        return Colors.blue; // preparing = blue
+      case OrderStatus.ready:
+        return Colors.green; // ready = green
+      case OrderStatus.delivered:
+        return Colors.purple; // delivered = purple
+      case OrderStatus.cancelled:
+        return Colors.red; // cancelled = red
+      case OrderStatus.completed:
+        return Colors.teal; // completed = teal
+      default:
+        return Colors.grey; // unknown = grey
+    }
   }
 }

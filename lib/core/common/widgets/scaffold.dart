@@ -1,6 +1,7 @@
-import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_top_bar.dart';
+import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_appbar.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
+// ignore: must_be_immutable
 class AppScaffold extends StatelessWidget {
   AppScaffold({
     super.key,

@@ -15,11 +15,12 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
     final specialInstructions = order.specialInstructions ?? "-";
 
     return AppScaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(15.0),
-          child: Column(
+      body: Padding(
+        padding: const EdgeInsets.all(15.0),
+        child: ListView(children: [
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text("Order ID: ${order.orderNumber ?? "-"}",
                   style: f18BoldBlack),
@@ -173,33 +174,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                           ),
                         ),
                         verticalSpace10,
-                        Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Colors.grey.shade300),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text("Order Progress", style: f16BoldBlack),
-                              verticalSpace20,
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  _statusStep(
-                                      "Pending", order.status == "pending"),
-                                  _statusStep(
-                                      "Preparing", order.status == "preparing"),
-                                  _statusStep("Ready", order.status == "ready"),
-                                  _statusStep(
-                                      "Delivered", order.status == "completed"),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
+                        // buildOrderProgress(order.status)
                       ],
                     ),
                   ),
@@ -213,36 +188,143 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
               verticalSpace30,
 
               // Bottom Action Buttons
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Expanded(
-                    child: PrimaryButton(
-                      onPressed: () {},
-                      text: "Generate Invoice",
-                    ),
-                  ),
-                  horizontalSpace16,
-                  Expanded(
-                    child: OutlinedPrimaryButton(
-                      onPressed: () {},
-                      text: "Generate & Share",
-                    ),
-                  ),
-                  horizontalSpace16,
-                  Expanded(
-                    child: PrimaryButton(
-                      onPressed: () {},
-                      text: "Generate & Print",
-                      backgroundColor: AppColors.green,
-                    ),
-                  ),
-                ],
-              )
+              buttons(),
             ],
           ),
-        ),
+        ]),
       ),
+    );
+  }
+
+  Widget buildOrderProgress(String status) {
+    int getStatusIndex() {
+      switch (status) {
+        case "pending":
+          return 0;
+        case "preparing":
+          return 1;
+        case "ready":
+          return 2;
+        case "completed":
+          return 3;
+        default:
+          return 0;
+      }
+    }
+
+    final currentIndex = getStatusIndex();
+    final steps = ["Pending", "Preparing", "Ready", "Delivered"];
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey.shade300),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text("Order Progress", style: f16BoldBlack),
+          verticalSpace20,
+
+          // Stepper UI
+          Stack(
+            alignment: Alignment.center,
+            children: [
+              // Grey line (background)
+              Row(
+                children: List.generate(
+                  steps.length - 1,
+                  (index) => Expanded(
+                    child: Container(
+                      height: 4,
+                      color: Colors.grey.shade300,
+                    ),
+                  ),
+                ),
+              ),
+
+              // Green line (progress)
+              Row(
+                children: List.generate(
+                  steps.length - 1,
+                  (index) => Expanded(
+                    child: Container(
+                      height: 4,
+                      color: index < currentIndex
+                          ? Colors.green
+                          : Colors.grey.shade300,
+                    ),
+                  ),
+                ),
+              ),
+
+              // Steps (circle + text)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: List.generate(
+                  steps.length,
+                  (index) => Column(
+                    children: [
+                      CircleAvatar(
+                        radius: 12,
+                        backgroundColor: index <= currentIndex
+                            ? Colors.green
+                            : Colors.grey.shade400,
+                        child: const Icon(
+                          Icons.check,
+                          size: 14,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        steps[index],
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: index <= currentIndex
+                              ? Colors.green
+                              : Colors.grey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Row buttons() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        Expanded(
+          child: PrimaryButton(
+            onPressed: () {},
+            text: "Generate Invoice",
+          ),
+        ),
+        horizontalSpace16,
+        Expanded(
+          child: OutlinedPrimaryButton(
+            onPressed: () {},
+            text: "Generate & Share",
+          ),
+        ),
+        horizontalSpace16,
+        Expanded(
+          child: PrimaryButton(
+            onPressed: () {},
+            text: "Generate & Print",
+            backgroundColor: AppColors.green,
+          ),
+        ),
+      ],
     );
   }
 
@@ -256,19 +338,6 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
           Text(value, style: isBold ? f14SemiboldBlack : f14RegularGrey),
         ],
       ),
-    );
-  }
-
-  Widget _statusStep(String title, bool active) {
-    return Column(
-      children: [
-        CircleAvatar(
-          radius: 8,
-          backgroundColor: active ? AppColors.primary : Colors.grey.shade300,
-        ),
-        verticalSpace5,
-        Text(title, style: f13RegularGrey),
-      ],
     );
   }
 }

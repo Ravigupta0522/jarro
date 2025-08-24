@@ -56,6 +56,7 @@ class OrderHistory {
   String? id;
   String? orderNumber;
   UserInfo? user;
+  String? parentOrderId;
   RestaurantId? restaurantId;
   String? tableId;
   List<Item>? items;
@@ -72,6 +73,7 @@ class OrderHistory {
     this.id,
     this.orderNumber,
     this.user,
+    this.parentOrderId,
     this.restaurantId,
     this.tableId,
     this.items,
@@ -89,6 +91,7 @@ class OrderHistory {
         id: json["_id"],
         orderNumber: json["orderNumber"],
         user: json["user"] == null ? null : UserInfo.fromJson(json["user"]),
+        parentOrderId: json["parentOrderId"],
         restaurantId: json["restaurantId"] == null
             ? null
             : RestaurantId.fromJson(json["restaurantId"]),
@@ -118,6 +121,7 @@ class OrderHistory {
         "_id": id,
         "orderNumber": orderNumber,
         "user": user?.toJson(),
+        "parentOrderId": parentOrderId,
         "restaurantId": restaurantId?.toJson(),
         "tableId": tableId,
         "items": items == null
