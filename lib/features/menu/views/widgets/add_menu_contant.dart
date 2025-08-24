@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:vfoods/core/common/widgets/import_file_widget.dart';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
 
 import '../../../../core/models/response_model/category/category_response.dart';
@@ -19,34 +20,104 @@ class AddMenuContent extends GetView<AppMenuController> {
           children: [
             topActionButton(),
             verticalSpace20,
-            Container(
-              width: Helpers.isDesktop ? 400 : double.infinity,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('Available'),
-                  Obx(
-                    () => Switch(
-                        value: controller.isAvailable.value,
-                        onChanged: controller.isAvailable.call),
-                  ),
-                ],
-              ),
-            ),
-            verticalSpace10,
-            selectCategories(),
-            verticalSpace10,
-            foodName(),
-            verticalSpace10,
-            foodPrice(),
-            verticalSpace10,
-            foodPreparation(),
-            verticalSpace10,
-            foodBio(),
-            verticalSpace10,
-            filePickerWidget(),
-            verticalSpace10,
-            saveMenu(),
+            Wrap(
+              alignment: Helpers.isDesktop
+                  ? WrapAlignment.start
+                  : WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.end,
+              spacing: 20,
+              runSpacing: 20,
+              children: [
+                selectCategories(),
+                verticalSpace10,
+                foodName(),
+                verticalSpace10,
+                // foodPrice(),
+
+                // verticalSpace10,
+                foodPreparation(),
+                verticalSpace10,
+                foodBio(),
+                verticalSpace10,
+                Obx(() => ListView.builder(
+                    itemCount: controller.variants.length,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (bc, i) => Container(
+                          decoration: BoxDecoration(
+                              border: Border.all(
+                                  color: AppColors.enableBorderColor),
+                              borderRadius: BorderRadius.circular(8)),
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Wrap(
+                              alignment: WrapAlignment.start,
+                              spacing: 10,
+                              children: [
+                                AppTextField(
+                                  textEditingController: TextEditingController(
+                                    text: controller.variants[i].label,
+                                  ),
+                                  titleText: 'Variant Label',
+                                  onTextChanged: (p0) {
+                                    controller.variants[i].label = p0;
+                                  },
+                                  textCapitalization: TextCapitalization.words,
+                                  hintText: 'e.g.  Quarter, Half, Full',
+                                ),
+                                AppTextField(
+                                  textEditingController: TextEditingController(
+                                    text: controller.variants[i].quantityDesc,
+                                  ),
+                                  titleText: 'Variant Quantity Description',
+                                  hintText: 'e.g. 250ml, 2PC, 250g',
+                                  onTextChanged: (p0) {
+                                    controller.variants[i].quantityDesc = p0;
+                                  },
+                                  textCapitalization: TextCapitalization.words,
+                                ),
+                                AppTextField(
+                                  textEditingController: TextEditingController(
+                                    text: controller.variants[i].price
+                                        ?.toString(),
+                                  ),
+                                  titleText: 'Variant Price',
+                                  hintText: 'e.g. 99.9 , 250.0',
+                                  onTextChanged: (p0) {
+                                    controller.variants[i].price =
+                                        double.tryParse(p0);
+                                  },
+                                  keyboardType: TextInputType.number,
+                                ),
+                                if (i == controller.variants.length - 1) ...[
+                                  GestureDetector(
+                                    onTap: () =>
+                                        controller.variants.add(MenuVariants()),
+                                    child: const CircleAvatar(
+                                      radius: 30,
+                                      child: Icon(Icons.add),
+                                    ),
+                                  ),
+                                  if (i > 0)
+                                    GestureDetector(
+                                      onTap: () =>
+                                          controller.variants.removeLast(),
+                                      child: const CircleAvatar(
+                                        radius: 30,
+                                        child: Icon(Icons.remove),
+                                      ),
+                                    ),
+                                ]
+                              ],
+                            ),
+                          ),
+                        ))),
+                verticalSpace10,
+                filePickerWidget(),
+                verticalSpace10,
+                saveMenu(),
+              ],
+            )
           ],
         ),
       )
@@ -172,9 +243,9 @@ class AddMenuContent extends GetView<AppMenuController> {
   }
 
   AppTextField foodPrice() {
-    return AppTextField(
+    return const AppTextField(
       titleText: AppStrings.foodPrize,
-      textEditingController: controller.priceCtrl,
+      // textEditingController: controller.priceCtrl,
       keyboardType: TextInputType.number,
     );
   }
@@ -225,10 +296,6 @@ class AddMenuContent extends GetView<AppMenuController> {
       return false;
     }
 
-    if (controller.priceCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterMenuPrice);
-      return false;
-    }
     if (controller.preparationTimeCtrl.text.trim().isEmpty) {
       Helpers.showSnackBar(AppStrings.enterMenuPreparationTime);
       return false;

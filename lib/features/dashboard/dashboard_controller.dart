@@ -13,7 +13,7 @@ class DashboardController extends GetxController {
       prmData = Uri.base.queryParameters['data'];
     } else {
       // comment this line to open admin panel
-      prmData = '747157090561874529127951';
+      // prmData = '747157090561874529127951';
     }
     initializeController();
 

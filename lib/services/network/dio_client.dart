@@ -1,7 +1,11 @@
 // ignore_for_file: avoid_print
 
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
+import 'package:dio/dio.dart' as dio;
 import 'package:vfoods/core/helpers/exports.dart';
+
 // Import the ErrorHandler class
 
 class DioClient {
@@ -34,7 +38,25 @@ class DioClient {
             '====================================================================');
         debugPrint("🚀 API Request: ${options.method} ${options.uri}");
         debugPrint("🔀 Headers: ${options.headers}");
-        debugPrint("📦 Data: ${options.data}");
+        if (options.data is dio.FormData) {
+          final formData = options.data as dio.FormData;
+
+          // Extract fields
+          final fields = {
+            for (final entry in formData.fields) entry.key: entry.value,
+          };
+
+          // Extract files
+          final files = {
+            for (final entry in formData.files)
+              entry.key: entry.value.filename ?? "unknown file"
+          };
+
+          log("📦 FormData Fields: $fields");
+          log("📂 FormData Files: $files");
+        } else {
+          log("📦 Data: ${options.data}");
+        }
 
         handler.next(options);
       },

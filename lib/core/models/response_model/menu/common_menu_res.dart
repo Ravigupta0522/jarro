@@ -7,12 +7,13 @@ class MenuItem {
   String? categoryId;
   String? name;
   String? description;
-  double? price;
+  List<MenuVariants>? variants;
   List<String>? imageUrls;
   bool? isAvailable;
   DateTime? createdAt;
   DateTime? updatedAt;
   int? v;
+  double? price;
   List<dynamic>? reviews;
   int? preparationTime;
   int? reviewCount;
@@ -25,7 +26,7 @@ class MenuItem {
       this.categoryId,
       this.name,
       this.description,
-      this.price,
+      this.variants,
       this.imageUrls,
       this.isAvailable,
       this.createdAt,
@@ -43,7 +44,10 @@ class MenuItem {
         categoryId: json["categoryId"],
         name: json["name"],
         description: json["description"],
-        price: json["price"]?.toDouble(),
+        variants: json["variants"] == null
+            ? []
+            : List<MenuVariants>.from(
+                json["variants"].map((x) => MenuVariants.fromJson(x))),
         imageUrls: json["imageUrls"] == null
             ? []
             : List<String>.from(json["imageUrls"].map((x) => x.toString())),
@@ -67,7 +71,9 @@ class MenuItem {
         "categoryId": categoryId,
         "name": name,
         "description": description,
-        "price": price,
+        "variants": variants == null
+            ? []
+            : List<dynamic>.from(variants!.map((x) => x.toJson())),
         "imageUrls": imageUrls,
         "isAvailable": isAvailable,
         "createdAt": createdAt?.toIso8601String(),
@@ -105,5 +111,29 @@ class CreateMenuResponse {
   Map<String, dynamic> toJson() => {
         "message": message,
         "menuItem": menuItem.toJson(),
+      };
+}
+
+class MenuVariants {
+  String? label;
+  String? quantityDesc;
+  double? price;
+
+  MenuVariants({
+    this.label,
+    this.quantityDesc,
+    this.price,
+  });
+
+  factory MenuVariants.fromJson(Map<String, dynamic> json) => MenuVariants(
+        label: json["label"],
+        quantityDesc: json["quantityDesc"],
+        price: json["price"]?.toDouble(),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "label": label,
+        "quantityDesc": quantityDesc,
+        "price": price,
       };
 }
