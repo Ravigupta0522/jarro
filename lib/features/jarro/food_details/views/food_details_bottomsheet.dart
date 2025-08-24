@@ -1,15 +1,18 @@
 import 'package:vfoods/core/common/widgets/item_counter_button.dart';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 
 class FoodDetailBottomSheet extends GetView<UserOrderController> {
-  const FoodDetailBottomSheet({super.key});
+  final MenuItem menuItem;
+  const FoodDetailBottomSheet(this.menuItem, {super.key});
 
   @override
   Widget build(BuildContext context) {
-    final menu = controller.menuDetails.value!;
+    final menu = menuItem;
 
     return Container(
+      height: MediaQuery.of(context).size.height * 0.6,
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -18,27 +21,29 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Stack for Image + Close Icon
             Stack(
               children: [
                 // Food Image
-                ClipRRect(
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(20)),
-                  child: menu.imageUrls == null || menu.imageUrls!.isEmpty
-                      ? Image.asset(
-                          Assets.icons.burger.path,
-                          width: double.infinity,
-                          height: 250,
-                          fit: BoxFit.cover,
-                        )
-                      : Image.network(
-                          menu.imageUrls!.first,
-                          width: double.infinity,
-                          height: 250,
-                          fit: BoxFit.cover,
-                        ),
+                SizedBox(
+                  child: ClipRRect(
+                    borderRadius:
+                        const BorderRadius.vertical(top: Radius.circular(20)),
+                    child: menu.imageUrls == null || menu.imageUrls!.isEmpty
+                        ? Image.asset(
+                            Assets.icons.burger.path,
+                            width: double.infinity,
+                            height: MediaQuery.of(context).size.height * 0.35,
+                            fit: BoxFit.cover,
+                          )
+                        : Image.network(
+                            menu.imageUrls!.first,
+                            width: double.infinity,
+                            height: MediaQuery.of(context).size.height * 0.35,
+                            fit: BoxFit.cover,
+                          ),
+                  ),
                 ),
+
                 // Close Icon on top
                 Positioned(
                   top: 16,
@@ -63,16 +68,6 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Title + Time
-                  Row(
-                    children: [
-                      const Icon(Icons.timer, size: 16, color: Colors.orange),
-                      const SizedBox(width: 4),
-                      Text("${menu.preparationTime} min"),
-                    ],
-                  ),
-                  verticalSpace10,
-
                   Text(
                     menu.name ?? '',
                     style: const TextStyle(
@@ -81,11 +76,18 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                   const SizedBox(height: 6),
 
                   Text(
-                    "₹${menu.price?.toStringAsFixed(2) ?? '0'}",
-                    style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.w600),
-                  ),
+                      "₹ ${menuItem.variants!.first.price!.toStringAsFixed(2)} (${menuItem.variants!.first.label} ${menuItem.variants!.first.quantityDesc})",
+                      style: f14BoldBlack),
 
+                  verticalSpace5,
+                  // Title + Time
+                  Row(
+                    children: [
+                      const Icon(Icons.timer, size: 16, color: Colors.orange),
+                      const SizedBox(width: 4),
+                      Text("${menu.preparationTime} min"),
+                    ],
+                  ),
                   verticalSpace10,
 
                   Text(

@@ -14,6 +14,7 @@ class PlaceOrderRequest {
   UserInfo? user;
   String? restaurantId;
   String? tableId;
+  String? parentOrderId;
   List<OrderItem>? items;
   String? specialInstructions;
 
@@ -22,6 +23,7 @@ class PlaceOrderRequest {
     this.restaurantId,
     this.tableId,
     this.items,
+    this.parentOrderId,
     this.specialInstructions,
   });
 
@@ -30,6 +32,7 @@ class PlaceOrderRequest {
         user: json["user"] == null ? null : UserInfo.fromJson(json["user"]),
         restaurantId: json["restaurantId"],
         tableId: json["tableId"],
+        parentOrderId: json["parentOrderId"],
         items: json["items"] == null
             ? []
             : List<OrderItem>.from(
@@ -41,6 +44,7 @@ class PlaceOrderRequest {
         "user": user?.toJson(),
         "restaurantId": restaurantId,
         "tableId": tableId,
+        "parentOrderId": parentOrderId,
         "items": items == null
             ? []
             : List<dynamic>.from(items!.map((x) => x.toJson())),

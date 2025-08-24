@@ -40,6 +40,7 @@ const f14BoldWhite = AppTextStyle(14, bold, AppColors.white);
 const f14SemiboldGrey = AppTextStyle(14, semiBold, AppColors.grey);
 const f14SemiBoldWhite = AppTextStyle(14, semiBold, AppColors.white);
 const f14BoldBlack = AppTextStyle(14, bold, AppColors.black);
+const f14BoldPrimary = AppTextStyle(14, bold, AppColors.primary);
 const f14RegularGrey = AppTextStyle(14, regular, AppColors.grey);
 const f14BoldGrey = AppTextStyle(14, bold, AppColors.grey);
 const f14RegularLightGrey = AppTextStyle(14, regular, AppColors.lightGrey);

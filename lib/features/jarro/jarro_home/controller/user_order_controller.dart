@@ -16,6 +16,7 @@ class UserOrderController extends GetxController {
   RxList<FoodCategory> foodCategoryList = RxList.empty();
   Rxn<MenuItem> menuDetails = Rxn<MenuItem>();
   RxBool loading = true.obs;
+  bool isCategoryListRequired = false;
   TextEditingController userNameController = TextEditingController();
   TextEditingController userMobileController = TextEditingController();
   final orderHistoryController =
@@ -48,13 +49,14 @@ class UserOrderController extends GetxController {
       var res = await apiService.userGetMenu(
         UserMenuRequest(
           restaurantId: qrInfoResponse.value!.table!.restaurant!.id!,
-          isCategoryListRequired: true,
+          isCategoryListRequired: isCategoryListRequired,
         ),
       );
 
       menuList.assignAll(res.menuItems ?? []);
-      foodCategoryList.value = res.categories ?? [];
-      log("✅ Menu list fetched");
+      log("✅ Menu list fetched ${menuList.length} items");
+      foodCategoryList.assignAll(res.categories ?? []);
+      log("✅ Food category list fetched ${foodCategoryList.length} items");
     } catch (e) {
       log("❌ Error fetching menu list: $e");
     } finally {
@@ -68,6 +70,7 @@ class UserOrderController extends GetxController {
       var res = await apiService.getTableInfo(dashboardController.prmData!);
       loading(false);
       qrInfoResponse(res);
+      isCategoryListRequired = true;
       await getMenuList();
       await orderHistoryController.getOrderHistory();
     } catch (e) {

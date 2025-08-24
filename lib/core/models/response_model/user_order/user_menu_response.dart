@@ -26,10 +26,10 @@ class UserMenuResponse {
             ? []
             : List<MenuItem>.from(
                 json["data"].map((x) => MenuItem.fromJson(x))),
-        categories: json["categories"] == null
+        categories: json["categoryList"] == null
             ? []
             : List<FoodCategory>.from(
-                json["categories"].map((x) => FoodCategory.fromJson(x))),
+                json["categoryList"].map((x) => FoodCategory.fromJson(x))),
         pagination: json["pagination"] == null
             ? null
             : Pagination.fromJson(json["pagination"]),
@@ -37,7 +37,7 @@ class UserMenuResponse {
 
   Map<String, dynamic> toJson() => {
         "data": menuItems?.map((x) => x.toJson()).toList(),
-        "categories": categories?.map((x) => x.toJson()).toList(),
+        "categoryList": categories?.map((x) => x.toJson()).toList(),
         "pagination": pagination?.toJson(),
       };
 }

@@ -21,7 +21,7 @@ class RowFoodCard extends GetView<UserOrderController> {
           context: context,
           isScrollControlled: true,
           backgroundColor: Colors.transparent,
-          builder: (_) => const FoodDetailBottomSheet(),
+          builder: (_) => FoodDetailBottomSheet(menuItem),
         );
       },
       child: Container(
@@ -39,20 +39,8 @@ class RowFoodCard extends GetView<UserOrderController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      const Text("🟩 ", style: f10RegularBlack),
-                      horizontalSpace5,
-                      Text("🕒 ${menuItem.preparationTime} min",
-                          style: f12RegularGrey),
-                    ],
-                  ),
+                  Text(menuItem.name!.capitalize!, style: f16BoldBlack),
                   verticalSpace5,
-                  Text(menuItem.name!, style: f16BoldBlack),
-                  verticalSpace10,
-                  Text("₹ ${menuItem.price!.toStringAsFixed(2)}",
-                      style: f14BoldBlack),
-                  verticalSpace10,
                   ReadMoreText(
                     menuItem.description ?? '',
                     trimMode: TrimMode.Line,
@@ -75,6 +63,13 @@ class RowFoodCard extends GetView<UserOrderController> {
                       color: Colors.black54,
                     ),
                   ),
+                  Text(
+                      "₹ ${menuItem.variants!.first.price!.toStringAsFixed(2)} (${menuItem.variants!.first.label} ${menuItem.variants!.first.quantityDesc})",
+                      style: f14BoldBlack),
+                  verticalSpace5,
+                  Text("🕒 ${menuItem.preparationTime} min",
+                      style: f12RegularGrey),
+                  verticalSpace10,
                 ],
               ),
             ),
