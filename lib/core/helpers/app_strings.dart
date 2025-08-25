@@ -159,6 +159,7 @@ class AppStrings {
 
   //analytics screen
   static const analyticsheader = 'Analytics';
+  static const profileHeader = 'Profile';
 
   //error handler
   static const String someThingWentWrong =

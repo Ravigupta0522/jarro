@@ -5,7 +5,8 @@ enum HomeScreenType {
   tables,
   menu,
   order,
-  analytics
+  analytics,
+  profile
 }
 
 enum UserRole { admin, manager, user }

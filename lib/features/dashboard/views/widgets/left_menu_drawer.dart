@@ -108,6 +108,16 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                       Get.offAll(() => const AnalyticsScreen());
                     },
                   ),
+                  // iconRow(
+                  //   isSelected:
+                  //       controller.selectedScreen() == HomeScreenType.profile,
+                  //   Assets.svg.home.path,
+                  //   AppStrings.profileHeader,
+                  //   () {
+                  //     controller.selectedScreen(HomeScreenType.profile);
+                  //     Get.offAll(() => const OrdersScreen());
+                  //   },
+                  // ),
                 ],
               ),
             ),
