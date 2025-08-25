@@ -10,7 +10,7 @@ class OrdersScreen extends GetView<AdminOrderController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const AdminOrdersWidgets();
+          return const AdminOrdersScreen();
         },
       ),
     );

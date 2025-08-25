@@ -302,8 +302,8 @@ class OrderStatusProgress extends StatelessWidget {
                           radius: 16,
                           backgroundColor:
                               isActive ? Colors.green : Colors.grey.shade400,
-                          child:
-                              Icon(Icons.check, color: Colors.white, size: 16),
+                          child: const Icon(Icons.check,
+                              color: Colors.white, size: 16),
                         ),
                         const SizedBox(height: 4),
                         Text(

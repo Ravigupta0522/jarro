@@ -5,8 +5,8 @@ import 'package:vfoods/features/orders/views/widgets/order_card_widget.dart';
 import 'package:vfoods/features/orders/views/widgets/order_search_bar_widget.dart';
 import 'package:vfoods/features/orders/views/widgets/order_table_widget.dart';
 
-class AdminOrdersWidgets extends GetView<AdminOrderController> {
-  const AdminOrdersWidgets({super.key});
+class AdminOrdersScreen extends GetView<AdminOrderController> {
+  const AdminOrdersScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

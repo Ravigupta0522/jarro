@@ -7,6 +7,10 @@ class AnalyticsController extends GetxController {
   final apiService = DioClient().apiService;
   final RxBool isLoading = false.obs;
   Rx<GetInvoicesResponce?> invoicesResponse = Rx<GetInvoicesResponce?>(null);
+  RxInt totalItem = 0.obs,
+      totalPage = 0.obs,
+      currentPage = 1.obs,
+      limit = 20.obs;
 
   @override
   void onInit() {
