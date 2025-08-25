@@ -73,6 +73,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/home.svg
   SvgGenImage get home => const SvgGenImage('assets/svg/home.svg');
 
+  /// File path: assets/svg/jarro.svg
+  SvgGenImage get jarro => const SvgGenImage('assets/svg/jarro.svg');
+
   /// File path: assets/svg/login_girl.svg
   SvgGenImage get loginGirl => const SvgGenImage('assets/svg/login_girl.svg');
 
@@ -104,6 +107,7 @@ class $AssetsSvgGen {
         food,
         foodProducts,
         home,
+        jarro,
         loginGirl,
         notification,
         profile,
