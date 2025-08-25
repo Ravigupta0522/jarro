@@ -1,3 +1,4 @@
+import 'package:vfoods/features/analytics/analytics_controller.dart';
 import 'package:vfoods/features/categories/views/categories.dart';
 import 'package:vfoods/features/inventory/inventory_controller.dart';
 import 'package:vfoods/features/menu/views/menu.dart';
@@ -105,19 +106,11 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                     AppStrings.analyticsheader,
                     () {
                       controller.selectedScreen(HomeScreenType.analytics);
-                      Get.offAll(() => const AnalyticsScreen());
+                      Get.offAll(() => const AnalyticsScreen(),
+                          binding:
+                              BindingsBuilder.put(() => AnalyticsController()));
                     },
                   ),
-                  // iconRow(
-                  //   isSelected:
-                  //       controller.selectedScreen() == HomeScreenType.profile,
-                  //   Assets.svg.home.path,
-                  //   AppStrings.profileHeader,
-                  //   () {
-                  //     controller.selectedScreen(HomeScreenType.profile);
-                  //     Get.offAll(() => const OrdersScreen());
-                  //   },
-                  // ),
                 ],
               ),
             ),

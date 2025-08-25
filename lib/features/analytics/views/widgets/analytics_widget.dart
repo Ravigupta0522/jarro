@@ -9,44 +9,79 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: ListView(children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      child: Obx(() {
+        if (controller.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        final invoices = controller.invoicesResponse.value?.data ?? [];
+        final allItems = invoices.expand((inv) => inv.items ?? []).toList();
+
+        final totalRevenue = allItems.fold<double>(
+          0,
+          (sum, item) =>
+              sum +
+              ((item.total ??
+                      ((item.priceAtOrderTime ?? 0) * (item.quantity ?? 1)))
+                  .toDouble()),
+        );
+
+        final totalOrders = allItems.length;
+        final avgOrderValue =
+            totalOrders > 0 ? (totalRevenue / totalOrders).toDouble() : 0.0;
+
+        return ListView(
           children: [
-            const Text("Overview of your restaurant's performance",
-                style: f16RegularGrey),
-            verticalSpace16,
-            _buildMetricsCard(),
-            verticalSpace20,
-            _buildChartsSection(),
-            verticalSpace20,
-            _buildTopSellingItemsTable(),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(AppStrings.overviewTitle, style: f16RegularGrey),
+                verticalSpace16,
+                _buildMetricsCard(
+                    totalRevenue, totalOrders, avgOrderValue, invoices.length),
+                // verticalSpace20,
+                // _buildChartsSection(),
+                verticalSpace20,
+                _buildTopSellingItemsTable(allItems),
+              ],
+            ),
           ],
-        ),
-      ]),
+        );
+      }),
     );
   }
 
-  /// 📌 Metrics Grid (Total Revenue, Orders, etc.)
-  Wrap _buildMetricsCard() {
+  Wrap _buildMetricsCard(double totalRevenue, int totalOrders,
+      double avgOrderValue, int activeTables) {
     return Wrap(
       spacing: 20,
       runSpacing: 20,
       alignment: WrapAlignment.start,
       children: [
-        _buildMetricCard("Total Revenue", "\$24,563", "+12.5% from last month",
-            Colors.green, LucideIcons.dollarSign),
-        _buildMetricCard("Total Orders", "1,483", "+8.2% from last month",
-            Colors.blue, LucideIcons.lock),
-        _buildMetricCard("Average Order Value", "\$16.54",
-            "-2.3% from last month", Colors.purple, LucideIcons.calculator),
-        _buildMetricCard("Active Tables", "12/15", "80% occupancy",
-            Colors.orange, LucideIcons.users),
+        _buildMetricCard(
+            AppStrings.totalRevenue,
+            "\$${totalRevenue.toStringAsFixed(2)}",
+            AppStrings.fromLastMonth,
+            Colors.green,
+            LucideIcons.dollarSign),
+        _buildMetricCard(AppStrings.totalOrders, "$totalOrders",
+            AppStrings.fromLastMonth, Colors.blue, LucideIcons.lock),
+        _buildMetricCard(
+            AppStrings.avgOrderValue,
+            "\$${avgOrderValue.toStringAsFixed(2)}",
+            "- ${AppStrings.fromLastMonth}",
+            Colors.purple,
+            LucideIcons.calculator),
+        _buildMetricCard(
+            AppStrings.activeTables,
+            "$activeTables",
+            "$activeTables ${AppStrings.tablesServed}",
+            Colors.orange,
+            LucideIcons.users),
       ],
     );
   }
 
-  /// 📌 Single Metric Card
   Widget _buildMetricCard(
       String title, String value, String change, Color color, IconData icon) {
     return Container(
@@ -79,18 +114,16 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
     );
   }
 
-  /// 📌 Revenue Overview & Orders Timeline Section
-  Widget _buildChartsSection() {
-    return Row(
-      children: [
-        Expanded(child: _buildChartCard("Revenue Overview")),
-        horizontalSpace16,
-        Expanded(child: _buildChartCard("Orders Timeline")),
-      ],
-    );
-  }
+  // Widget _buildChartsSection() {
+  //   return Row(
+  //     children: [
+  //       Expanded(child: _buildChartCard(AppStrings.revenueOverview)),
+  //       horizontalSpace16,
+  //       Expanded(child: _buildChartCard(AppStrings.ordersTimeline)),
+  //     ],
+  //   );
+  // }
 
-  /// 📌 Single Chart Placeholder Card
   Widget _buildChartCard(String title) {
     return Container(
       height: 200,
@@ -100,16 +133,37 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Center(
-        child: Text(
-          "$title Placeholder",
-          style: f14RegularLightGrey,
-        ),
+        child: Text("$title ${AppStrings.placeholder}",
+            style: f14RegularLightGrey),
       ),
     );
   }
 
-  /// 📌 Top Selling Items Table
-  Widget _buildTopSellingItemsTable() {
+  Widget _buildTopSellingItemsTable(List<dynamic> items) {
+    final Map<String, Map<String, dynamic>> itemMap = {};
+    for (var item in items) {
+      final name = item.name ?? "Unknown";
+      final category = item.variantLabel ?? "Others";
+      final totalPrice =
+          (item.total ?? ((item.priceAtOrderTime ?? 0) * (item.quantity ?? 1)))
+              .toDouble();
+
+      if (itemMap.containsKey(name)) {
+        itemMap[name]!['orders'] += item.quantity ?? 1;
+        itemMap[name]!['revenue'] += totalPrice;
+      } else {
+        itemMap[name] = {
+          'category': category,
+          'orders': item.quantity ?? 1,
+          'revenue': totalPrice,
+        };
+      }
+    }
+
+    final sortedItems = itemMap.entries.toList()
+      ..sort((a, b) =>
+          (b.value['orders'] as int).compareTo(a.value['orders'] as int));
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -119,10 +173,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            "Top Selling Items",
-            style: f18RegularWhite,
-          ),
+          const Text(AppStrings.topSellingItems, style: f18RegularWhite),
           verticalSpace10,
           Table(
             columnWidths: const {
@@ -136,9 +187,11 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
             ),
             children: [
               _buildTableHeaderRow(),
-              _buildTableRow("Margherita Pizza", "Pizza", "245", "\$2,940"),
-              _buildTableRow("Caesar Salad", "Salads", "187", "\$1,496"),
-              _buildTableRow("Chicken Wings", "Appetizers", "156", "\$1,248"),
+              ...sortedItems.map((e) => _buildTableRow(
+                  e.key,
+                  e.value['category'],
+                  e.value['orders'].toString(),
+                  "\$${(e.value['revenue'] as double).toStringAsFixed(2)}")),
             ],
           ),
         ],
@@ -146,7 +199,6 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
     );
   }
 
-  /// 📌 Table Header Row
   TableRow _buildTableHeaderRow() {
     return TableRow(
       decoration: BoxDecoration(
@@ -155,25 +207,24 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
       children: const [
         Padding(
           padding: EdgeInsets.all(8),
-          child: Text("ITEM NAME", style: f12RegularWhite),
+          child: Text(AppStrings.itemName, style: f12RegularWhite),
         ),
         Padding(
           padding: EdgeInsets.all(8),
-          child: Text("CATEGORY", style: f12RegularWhite),
+          child: Text(AppStrings.variantCategory, style: f12RegularWhite),
         ),
         Padding(
           padding: EdgeInsets.all(8),
-          child: Text("ORDERS", style: f12RegularWhite),
+          child: Text(AppStrings.orders, style: f12RegularWhite),
         ),
         Padding(
           padding: EdgeInsets.all(8),
-          child: Text("REVENUE", style: f12RegularWhite),
+          child: Text(AppStrings.revenue, style: f12RegularWhite),
         ),
       ],
     );
   }
 
-  /// 📌 Single Table Row
   TableRow _buildTableRow(
       String item, String category, String orders, String revenue) {
     return TableRow(
@@ -184,31 +235,19 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
       children: [
         Padding(
           padding: const EdgeInsets.all(8),
-          child: Text(
-            item,
-            style: f14RegularLightGrey,
-          ),
+          child: Text(item, style: f14RegularLightGrey),
         ),
         Padding(
           padding: const EdgeInsets.all(8),
-          child: Text(
-            category,
-            style: f14RegularLightGrey,
-          ),
+          child: Text(category, style: f14RegularLightGrey),
         ),
         Padding(
           padding: const EdgeInsets.all(8),
-          child: Text(
-            orders,
-            style: f14RegularLightGrey,
-          ),
+          child: Text(orders, style: f14RegularLightGrey),
         ),
         Padding(
           padding: const EdgeInsets.all(8),
-          child: Text(
-            revenue,
-            style: f14RegularLightGrey,
-          ),
+          child: Text(revenue, style: f14RegularLightGrey),
         ),
       ],
     );
