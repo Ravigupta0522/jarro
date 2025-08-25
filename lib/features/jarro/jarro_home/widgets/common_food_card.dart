@@ -1,7 +1,10 @@
+import 'dart:developer';
+
 import 'package:readmore/readmore.dart';
 import 'package:vfoods/core/common/widgets/item_counter_button.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
+import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/features/jarro/food_details/views/food_details_bottomsheet.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 
@@ -106,15 +109,68 @@ class RowFoodCard extends GetView<UserOrderController> {
                       child: PrimaryButton(
                         backgroundColor: AppColors.green,
                         onPressed: () {
-                          menuItem.quantity = 1;
-                          controller.menuCartList.add(menuItem);
+                          controller.menuCartList.add(CartMenuItem(
+                            id: menuItem.id,
+                            name: menuItem.name,
+                            description: menuItem.description,
+                            variant: menuItem.variants!.first,
+                            imageUrls: menuItem.imageUrls,
+                            quantity: 1,
+                          ));
+
+                          Get.bottomSheet(Container(
+                            color: AppColors.white,
+                            child: Column(
+                              children: [
+                                Expanded(
+                                  child: Obx(() {
+                                    controller.updateUI.value;
+                                    return ListView.builder(
+                                        itemCount: menuItem.variants!.length,
+                                        itemBuilder: (bc, i) {
+                                          var item = menuItem.variants![i];
+                                          log(item.toJson().toString());
+                                          return ListTile(
+                                            title: Text(item.label!),
+                                            subtitle: Text(
+                                                "₹ ${item.price!.toStringAsFixed(2)}"),
+                                            trailing: Radio<MenuVariants>(
+                                              value: item,
+                                              groupValue: controller
+                                                  .menuCartList
+                                                  .firstWhere((cartItem) =>
+                                                      cartItem.id ==
+                                                      menuItem.id)
+                                                  .variant,
+                                              onChanged: (value) {
+                                                if (value == null) return;
+                                                controller.menuCartList
+                                                    .firstWhere((cartItem) =>
+                                                        cartItem.id ==
+                                                        menuItem.id)
+                                                    .variant = value;
+                                                controller.menuCartList
+                                                    .refresh();
+                                                controller.updateUI.toggle();
+                                                Get.back();
+                                              },
+                                            ),
+                                          );
+                                        });
+                                  }),
+                                )
+                              ],
+                            ),
+                          ));
                         },
                         text: AppStrings.add,
                       ),
                     );
                   }
                   return ItemCounterButton(
-                    quantity: menuItem.quantity,
+                    quantity: controller.menuCartList
+                        .firstWhere((item) => item.id == menuItem.id)
+                        .quantity,
                     onIncrement: (quantity) {
                       onQuantityChanged?.call(quantity);
                     },

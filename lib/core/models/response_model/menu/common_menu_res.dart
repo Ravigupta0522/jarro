@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:vfoods/core/helpers/exports.dart';
+
 // ===================== Common MenuItem =====================
 class MenuItem {
   String? id;
@@ -13,30 +15,28 @@ class MenuItem {
   DateTime? createdAt;
   DateTime? updatedAt;
   int? v;
-  double? price;
   List<dynamic>? reviews;
   int? preparationTime;
   int? reviewCount;
   int? averageRating;
-  int quantity;
 
-  MenuItem(
-      {this.id,
-      this.restaurantId,
-      this.categoryId,
-      this.name,
-      this.description,
-      this.variants,
-      this.imageUrls,
-      this.isAvailable,
-      this.createdAt,
-      this.updatedAt,
-      this.v,
-      this.reviews,
-      this.preparationTime,
-      this.reviewCount,
-      this.averageRating,
-      this.quantity = 0});
+  MenuItem({
+    this.id,
+    this.restaurantId,
+    this.categoryId,
+    this.name,
+    this.description,
+    this.variants,
+    this.imageUrls,
+    this.isAvailable,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
+    this.reviews,
+    this.preparationTime,
+    this.reviewCount,
+    this.averageRating,
+  });
 
   factory MenuItem.fromJson(Map<String, dynamic> json) => MenuItem(
         id: json["_id"],

@@ -222,10 +222,10 @@ class CartScreen extends GetView<UserOrderController> {
           .fold<int>(0, (sum, item) => sum + item.quantity);
 
       final totalPrice = controller.menuCartList.fold<double>(0, (sum, item) {
-        final variantPrice =
-            (item.variants != null && item.variants!.isNotEmpty)
-                ? item.variants!.first.price ?? 0
-                : item.price ?? 0;
+        final variantPrice = 0;
+        // (item.variants != null && item.variants!.isNotEmpty)
+        //     ? item.variants!.first.price ?? 0
+        //     : item.price ?? 0;
         return sum + variantPrice * item.quantity;
       });
 

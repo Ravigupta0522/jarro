@@ -108,8 +108,6 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                             child: PrimaryButton(
                               backgroundColor: AppColors.green,
                               onPressed: () {
-                                menu.quantity = 1;
-                                controller.menuCartList.add(menu);
                                 Get.back();
                               },
                               text: AppStrings.add,
@@ -117,15 +115,22 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                           );
                         }
                         return ItemCounterButton(
-                          quantity: menu.quantity,
+                          quantity: controller.menuCartList
+                              .firstWhere((item) => item.id == menu.id)
+                              .quantity,
                           onIncrement: (quantity) {
-                            menu.quantity = quantity;
+                            controller.menuCartList
+                                .firstWhere((item) => item.id == menu.id)
+                                .quantity = quantity;
                           },
                           onDecrement: (quantity) {
                             if (quantity == 0) {
-                              controller.menuCartList.remove(menu);
+                              controller.menuCartList
+                                  .removeWhere((item) => item.id == menu.id);
                             } else {
-                              menu.quantity = quantity;
+                              controller.menuCartList
+                                  .firstWhere((item) => item.id == menu.id)
+                                  .quantity = quantity;
                             }
                           },
                         );
