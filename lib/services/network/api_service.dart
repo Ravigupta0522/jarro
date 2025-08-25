@@ -8,6 +8,7 @@ import 'package:vfoods/core/models/request_model/category/create_category_reques
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
+import 'package:vfoods/core/models/response_model/admin_order/get_invoice_res.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart';
@@ -191,4 +192,12 @@ abstract class ApiService {
 
   @GET("/api/orders/count")
   Future<OrderCountResponse> getOrdersCount();
+
+  @GET("/api/invoices")
+  Future<GetInvoicesResponce> getInvoices({
+    @Query("userName") String? userName,
+    @Query("userMobile") String? userMobile,
+    @Query("page") int? page,
+    @Query("limit") int? limit,
+  });
 }

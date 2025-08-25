@@ -9,154 +9,183 @@ class CartScreen extends GetView<UserOrderController> {
   Widget build(BuildContext context) {
     return AppScaffold(
       isShowAppBar: false,
-      appBar: AppBar(
-        iconTheme: const IconThemeData(color: AppColors.white),
-        title: const Text(AppStrings.myCart, style: f18BoldWhite),
-        centerTitle: true,
-        backgroundColor: AppColors.primary,
-      ),
-      body: ListView(
-        children: [
-          Obx(() {
-            if (controller.menuCartList.isEmpty) {
-              return const Center(
-                child: Text(
-                  AppStrings.yourBasketEmpty,
-                  style: f16BoldBlack,
-                ),
-              );
-            }
-
-            return Container(
-              margin: const EdgeInsets.all(10),
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 8,
-                    offset: Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  buildCartItems(),
-                  verticalSpace5,
-                  GestureDetector(
-                    onTap: () => Get.back(),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        const Icon(Icons.add, color: AppColors.primary),
-                        horizontalSpace5,
-                        const Text(AppStrings.addmoreitem,
-                            style: f14RegularBlack),
-                      ],
-                    ),
-                  ),
-                  verticalSpace20,
-                  buildInstructionsSection(),
-                ],
-              ),
-            );
-          }),
-        ],
-      ),
-      bottomNavigationBar: buildBottomSummary(),
+      appBar: _buildAppBar(),
+      body: _cartBody(),
+      bottomNavigationBar: _bottomSummary(),
     );
   }
 
-  /// Cart Items List
-  Widget buildCartItems() {
+  // ------------------- App Bar -------------------
+  AppBar _buildAppBar() {
+    return AppBar(
+      iconTheme: const IconThemeData(color: AppColors.white),
+      title: const Align(
+        alignment: Alignment.topLeft,
+        child: Text(AppStrings.myCart, style: f18BoldWhite),
+      ),
+      centerTitle: true,
+      backgroundColor: AppColors.primary,
+    );
+  }
+
+  // ------------------- Cart Body -------------------
+  Widget _cartBody() {
+    return ListView(
+      children: [
+        Obx(() {
+          if (controller.menuCartList.isEmpty) {
+            return const Center(
+              child: Text(
+                AppStrings.yourBasketEmpty,
+                style: f16BoldBlack,
+              ),
+            );
+          }
+
+          return Container(
+            margin: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: const [
+                BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 8,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
+            child: Column(
+              children: [
+                _cartItemsList(),
+                verticalSpace5,
+                _addMoreItemRow(),
+                verticalSpace20,
+                _addInstructionsButton(),
+              ],
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  // ------------------- Cart Items List -------------------
+  Widget _cartItemsList() {
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: controller.menuCartList.length,
       separatorBuilder: (_, __) => verticalSpace10,
       itemBuilder: (context, index) {
-        final menuItem = controller.menuCartList[index];
-        // Safely get variant info
-        final variant =
-            menuItem.variants != null && menuItem.variants!.isNotEmpty
-                ? menuItem.variants!.first
-                : null;
-        final variantText = variant != null
-            ? " (${variant.label} ${variant.quantityDesc})"
-            : "";
-
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 15),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text("🟢", style: f14BoldBlack),
-                  horizontalSpace10,
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(menuItem.name ?? '', style: f16BoldBlack),
-                      verticalSpace5,
-                      Text("🕒 ${menuItem.preparationTime} min",
-                          style: f12RegularGrey),
-                    ],
-                  ),
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  SizedBox(
-                    width: 90,
-                    height: 35,
-                    child: ItemCounterButton(
-                      quantity: menuItem.quantity,
-                      onIncrement: (qty) {
-                        menuItem.quantity = qty;
-                        controller.menuCartList.refresh();
-                      },
-                      onDecrement: (qty) {
-                        if (qty == 0) {
-                          controller.menuCartList.remove(menuItem);
-                        } else {
-                          menuItem.quantity = qty;
-                          controller.menuCartList.refresh();
-                        }
-                      },
-                    ),
-                  ),
-                  verticalSpace5,
-                  Text(
-                    "₹${(variant?.price ?? menuItem.price ?? 0).toStringAsFixed(2)}$variantText",
-                    style: f14BoldBlack,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
+        return _cartItem(controller.menuCartList[index]);
       },
     );
   }
 
-  Widget buildInstructionsSection() {
+  Widget _cartItem(menuItem) {
+    final variant = menuItem.variants != null && menuItem.variants!.isNotEmpty
+        ? menuItem.variants!.first
+        : null;
+    final variantText =
+        variant != null ? " (${variant.label} ${variant.quantityDesc})" : "";
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 15),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _cartItemInfo(menuItem),
+          _cartItemActions(menuItem, variant, variantText),
+        ],
+      ),
+    );
+  }
+
+  Widget _cartItemInfo(menuItem) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text("🟢", style: f14BoldBlack),
+        horizontalSpace10,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(menuItem.name ?? '', style: f16BoldBlack),
+            verticalSpace5,
+            Text("🕒 ${menuItem.preparationTime} min", style: f12RegularGrey),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _cartItemActions(menuItem, variant, String variantText) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        SizedBox(
+          width: 90,
+          height: 35,
+          child: ItemCounterButton(
+            quantity: menuItem.quantity,
+            onIncrement: (qty) {
+              menuItem.quantity = qty;
+              controller.menuCartList.refresh();
+            },
+            onDecrement: (qty) {
+              if (qty == 0) {
+                controller.menuCartList.remove(menuItem);
+              } else {
+                menuItem.quantity = qty;
+                controller.menuCartList.refresh();
+              }
+            },
+          ),
+        ),
+        verticalSpace5,
+        Text(
+          "₹${(variant?.price ?? menuItem.price ?? 0).toStringAsFixed(2)}$variantText",
+          style: f14BoldBlack,
+        ),
+      ],
+    );
+  }
+
+  // ------------------- Add More Item Row -------------------
+  Widget _addMoreItemRow() {
+    return GestureDetector(
+      onTap: () => Get.back(),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          const Icon(Icons.add, color: AppColors.primary),
+          horizontalSpace5,
+          const Text(AppStrings.addmoreitem, style: f14RegularBlack),
+        ],
+      ),
+    );
+  }
+
+  // ------------------- Add Instructions Button -------------------
+  Widget _addInstructionsButton() {
     return Obx(() {
       controller.updateUI.value;
       if (controller.instructionCntr.text.trim().isEmpty) {
         return Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            buildOutlinedButton(AppStrings.addNote, Icons.note_add_outlined,
-                _openInstructionBottomSheet),
+            OutlinedActionButton(
+              label: AppStrings.addNote,
+              icon: Icons.note_add_outlined,
+              onPressed: _instructionBottomSheet,
+            ),
           ],
         );
       }
+
       return Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -164,9 +193,7 @@ class CartScreen extends GetView<UserOrderController> {
           horizontalSpace5,
           Expanded(
             child: GestureDetector(
-              onTap: () {
-                _openInstructionBottomSheet();
-              },
+              onTap: _instructionBottomSheet,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -188,8 +215,8 @@ class CartScreen extends GetView<UserOrderController> {
     });
   }
 
-  /// Bottom summary / total
-  Widget buildBottomSummary() {
+  // ------------------- Bottom Summary -------------------
+  Widget _bottomSummary() {
     return Obx(() {
       final totalItems = controller.menuCartList
           .fold<int>(0, (sum, item) => sum + item.quantity);
@@ -216,82 +243,81 @@ class CartScreen extends GetView<UserOrderController> {
           children: [
             Text("₹${totalPrice.toStringAsFixed(2)}\n$totalItems items",
                 style: f16BoldBlack),
-            RoundedButton(
-              onPressed: () {
-                if (controller.menuCartList.isEmpty) {
-                  Helpers.showSnackBar(AppStrings.yourBasketEmpty);
-                  return;
-                }
-                Get.dialog(
-                  AlertDialog(
-                    title: const Text(AppStrings.enterYourDetails,
-                        style: f20BoldBlack),
-                    content: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AppTextField(
-                          textEditingController: controller.userNameController,
-                          hintText: AppStrings.userName,
-                          titleText: AppStrings.name,
-                          textCapitalization: TextCapitalization.words,
-                        ),
-                        verticalSpace20,
-                        AppTextField(
-                          textEditingController:
-                              controller.userMobileController,
-                          hintText: AppStrings.mobileNumber,
-                          titleText: AppStrings.mobileNumber,
-                          keyboardType: TextInputType.phone,
-                          textMaxLength: 10,
-                        ),
-                        verticalSpace20,
-                        Row(
-                          children: [
-                            Expanded(
-                              child: SizedBox(
-                                height: 50,
-                                child: PrimaryButton(
-                                  onPressed: () {
-                                    StorageService().setUserInfo([
-                                      controller.userNameController.text.trim(),
-                                      controller.userMobileController.text
-                                          .trim()
-                                    ]);
-                                    Get.back();
-                                    controller.placeOrder();
-                                  },
-                                  text: AppStrings.confirm,
-                                ),
-                              ),
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ),
-                );
-              },
-              text: AppStrings.placeOrder,
-              width: 200,
-              height: 50,
-              backgroundColor: AppColors.primary,
-              foregroundColor: AppColors.white,
-              rightIcon: Icons.arrow_forward_ios_outlined,
-            )
+            _placeOrderButton(),
           ],
         ),
       );
     });
   }
 
-  /// Helper: Outlined Button
-  Widget buildOutlinedButton(
-      String label, IconData icon, VoidCallback onPressed) {
-    return OutlinedActionButton(label: label, icon: icon, onPressed: onPressed);
+  Widget _placeOrderButton() {
+    return RoundedButton(
+      onPressed: () {
+        if (controller.menuCartList.isEmpty) {
+          Helpers.showSnackBar(AppStrings.yourBasketEmpty);
+          return;
+        }
+        _showUserDetailsDialog();
+      },
+      text: AppStrings.placeOrder,
+      width: 200,
+      height: 50,
+      backgroundColor: AppColors.primary,
+      foregroundColor: AppColors.white,
+      rightIcon: Icons.arrow_forward_ios_outlined,
+    );
   }
 
-  /// Open bottom sheet for instructions
-  void _openInstructionBottomSheet() {
+  void _showUserDetailsDialog() {
+    Get.dialog(
+      AlertDialog(
+        title: const Text(AppStrings.enterYourDetails, style: f20BoldBlack),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppTextField(
+              textEditingController: controller.userNameController,
+              hintText: AppStrings.userName,
+              titleText: AppStrings.name,
+              textCapitalization: TextCapitalization.words,
+            ),
+            verticalSpace20,
+            AppTextField(
+              textEditingController: controller.userMobileController,
+              hintText: AppStrings.mobileNumber,
+              titleText: AppStrings.mobileNumber,
+              keyboardType: TextInputType.phone,
+              textMaxLength: 10,
+            ),
+            verticalSpace20,
+            Row(
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    height: 50,
+                    child: PrimaryButton(
+                      onPressed: () {
+                        StorageService().setUserInfo([
+                          controller.userNameController.text.trim(),
+                          controller.userMobileController.text.trim()
+                        ]);
+                        Get.back();
+                        controller.placeOrder();
+                      },
+                      text: AppStrings.confirm,
+                    ),
+                  ),
+                ),
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ------------------- Bottom Sheet for Instructions -------------------
+  void _instructionBottomSheet() {
     Get.bottomSheet(
       Container(
         padding: const EdgeInsets.all(16),

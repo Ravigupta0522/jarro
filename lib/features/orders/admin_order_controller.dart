@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
 
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
+import 'package:vfoods/core/models/response_model/admin_order/get_invoice_res.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 
 class AdminOrderController extends GetxController {
@@ -12,7 +13,7 @@ class AdminOrderController extends GetxController {
   OrderStatus? selectedStatus;
   List<OrderStatus> statusList = OrderStatus.values.toList();
   final Rx<Counts?> orderCounts = Rx<Counts?>(null);
-
+  Rx<GetInvoicesResponce?> invoicesResponse = Rx<GetInvoicesResponce?>(null);
   RxInt totalItem = 0.obs,
       totalPage = 0.obs,
       currentPage = 1.obs,
@@ -26,6 +27,7 @@ class AdminOrderController extends GetxController {
     super.onReady();
     fetchOrders();
     fetchOrderStatusCount();
+    // fetchInvoice();
   }
 
   Future<void> fetchOrders({bool loading = true}) async {
@@ -48,6 +50,30 @@ class AdminOrderController extends GetxController {
     } catch (e) {
       errorMessage.value = e.toString();
       log("❌ Exception fetching admin orders: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> fetchInvoice({
+    String? userName,
+    String? userMobile,
+    int page = 1,
+    int limit = 10,
+  }) async {
+    try {
+      isLoading.value = true;
+
+      final response = await apiService.getInvoices(
+        userName: userName,
+        userMobile: userMobile,
+        page: page,
+        limit: limit,
+      );
+      invoicesResponse.value = response;
+      log("Fetched invoices item: ${response.data?.first.items?.length}");
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
     } finally {
       isLoading.value = false;
     }
