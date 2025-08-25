@@ -159,6 +159,22 @@ class AppStrings {
 
   //analytics screen
   static const analyticsheader = 'Analytics';
+  static const profileHeader = 'Profile';
+  static const overviewTitle = "Overview of your restaurant's performance";
+  static const totalRevenue = "Total Revenue";
+  static const totalOrders = "Total Orders";
+  static const avgOrderValue = "Average Order Value";
+  static const activeTables = "Active Tables";
+  static const fromLastMonth = "+ from last month";
+  static const tablesServed = "tables served";
+  static const revenueOverview = "Revenue Overview";
+  static const ordersTimeline = "Orders Timeline";
+  static const topSellingItems = "Top Selling Items";
+  static const itemName = "ITEM NAME";
+  static const variantCategory = "VARIANT / CATEGORY";
+  static const orders = "ORDERS";
+  static const revenue = "REVENUE";
+  static const placeholder = "Placeholder";
 
   //error handler
   static const String someThingWentWrong =
