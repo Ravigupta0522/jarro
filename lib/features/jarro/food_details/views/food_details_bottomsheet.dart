@@ -2,6 +2,7 @@ import 'package:vfoods/core/common/widgets/item_counter_button.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/common_food_card.dart';
 
 class FoodDetailBottomSheet extends GetView<UserOrderController> {
   final MenuItem menuItem;
@@ -100,41 +101,9 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Obx(() {
-                        if (!controller.menuCartList.contains(menu)) {
-                          return SizedBox(
-                            width: 120,
-                            height: 45,
-                            child: PrimaryButton(
-                              backgroundColor: AppColors.green,
-                              onPressed: () {
-                                Get.back();
-                              },
-                              text: AppStrings.add,
-                            ),
-                          );
-                        }
-                        return ItemCounterButton(
-                          quantity: controller.menuCartList
-                              .firstWhere((item) => item.id == menu.id)
-                              .quantity,
-                          onIncrement: (quantity) {
-                            controller.menuCartList
-                                .firstWhere((item) => item.id == menu.id)
-                                .quantity = quantity;
-                          },
-                          onDecrement: (quantity) {
-                            if (quantity == 0) {
-                              controller.menuCartList
-                                  .removeWhere((item) => item.id == menu.id);
-                            } else {
-                              controller.menuCartList
-                                  .firstWhere((item) => item.id == menu.id)
-                                  .quantity = quantity;
-                            }
-                          },
-                        );
-                      }),
+                      AddItemButtonWidget(
+                        menuItem: menu,
+                      ),
                     ],
                   ),
                 ],

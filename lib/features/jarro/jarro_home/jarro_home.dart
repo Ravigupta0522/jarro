@@ -108,7 +108,8 @@ class JarroHomeScreen extends GetView<UserOrderController> {
 
           return RowFoodCard(
             menuItem: item,
-            onQuantityChanged: (p0) => controller.onQuantityChanged(p0, index),
+            // onQuantityChanged: (p0) =>
+            //     controller.onQuantityChanged(p0, item.id!),
           );
         },
       );

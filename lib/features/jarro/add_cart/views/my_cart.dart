@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/common/widgets/item_counter_button.dart';
+import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 
 class CartScreen extends GetView<UserOrderController> {
@@ -84,13 +85,7 @@ class CartScreen extends GetView<UserOrderController> {
     );
   }
 
-  Widget _cartItem(menuItem) {
-    final variant = menuItem.variants != null && menuItem.variants!.isNotEmpty
-        ? menuItem.variants!.first
-        : null;
-    final variantText =
-        variant != null ? " (${variant.label} ${variant.quantityDesc})" : "";
-
+  Widget _cartItem(CartMenuItem menuItem) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 15),
       child: Row(
@@ -98,13 +93,13 @@ class CartScreen extends GetView<UserOrderController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _cartItemInfo(menuItem),
-          _cartItemActions(menuItem, variant, variantText),
+          _cartItemActions(menuItem),
         ],
       ),
     );
   }
 
-  Widget _cartItemInfo(menuItem) {
+  Widget _cartItemInfo(CartMenuItem menuItem) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -116,13 +111,19 @@ class CartScreen extends GetView<UserOrderController> {
             Text(menuItem.name ?? '', style: f16BoldBlack),
             verticalSpace5,
             Text("🕒 ${menuItem.preparationTime} min", style: f12RegularGrey),
+            Text(
+              '${menuItem.variant?.label} ${menuItem.variant?.quantityDesc}',
+              style: f12BoldBlack,
+            )
           ],
         ),
       ],
     );
   }
 
-  Widget _cartItemActions(menuItem, variant, String variantText) {
+  Widget _cartItemActions(
+    menuItem,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -147,7 +148,7 @@ class CartScreen extends GetView<UserOrderController> {
         ),
         verticalSpace5,
         Text(
-          "₹${(variant?.price ?? menuItem.price ?? 0).toStringAsFixed(2)}$variantText",
+          "₹${((menuItem.price ?? 0) * (menuItem.quantity ?? 1)).toStringAsFixed(2)}",
           style: f14BoldBlack,
         ),
       ],
@@ -218,15 +219,8 @@ class CartScreen extends GetView<UserOrderController> {
   // ------------------- Bottom Summary -------------------
   Widget _bottomSummary() {
     return Obx(() {
-      final totalItems = controller.menuCartList
-          .fold<int>(0, (sum, item) => sum + item.quantity);
-
       final totalPrice = controller.menuCartList.fold<double>(0, (sum, item) {
-        final variantPrice = 0;
-        // (item.variants != null && item.variants!.isNotEmpty)
-        //     ? item.variants!.first.price ?? 0
-        //     : item.price ?? 0;
-        return sum + variantPrice * item.quantity;
+        return sum + (item.price * item.quantity);
       });
 
       return Container(
@@ -241,7 +235,8 @@ class CartScreen extends GetView<UserOrderController> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text("₹${totalPrice.toStringAsFixed(2)}\n$totalItems items",
+            Text(
+                "₹${totalPrice.toStringAsFixed(2)}\n${controller.menuCartList.length} item(s)",
                 style: f16BoldBlack),
             _placeOrderButton(),
           ],
@@ -271,13 +266,17 @@ class CartScreen extends GetView<UserOrderController> {
   void _showUserDetailsDialog() {
     Get.dialog(
       AlertDialog(
-        title: const Text(AppStrings.enterYourDetails, style: f20BoldBlack),
+        title: Text(
+            controller.userNameController.text.isNotEmpty
+                ? AppStrings.confirmYourDetails
+                : AppStrings.enterYourDetails,
+            style: f20BoldBlack),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             AppTextField(
               textEditingController: controller.userNameController,
-              hintText: AppStrings.userName,
+              hintText: AppStrings.name,
               titleText: AppStrings.name,
               textCapitalization: TextCapitalization.words,
             ),

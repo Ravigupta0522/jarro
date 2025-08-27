@@ -136,6 +136,7 @@ class AppStrings {
   static const buttonOne = 'Button One';
   static const buttonTwo = 'Button Two';
   static const enterYourDetails = 'Enter your Details';
+  static const confirmYourDetails = 'Confirm your Details';
   static const name = 'Name';
   static const mobileNumber = 'Mobile Number';
   static const confirm = 'Confirm';

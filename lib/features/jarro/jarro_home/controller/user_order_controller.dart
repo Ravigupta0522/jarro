@@ -7,6 +7,7 @@ import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/order_history_controller.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/select_variant_bottom_sheet.dart';
 
 class UserOrderController extends GetxController {
   final apiService = DioClient().apiService;
@@ -34,11 +35,11 @@ class UserOrderController extends GetxController {
     userNameController.text = StorageService().userFullName ?? "";
   }
 
-  void onQuantityChanged(int quantity, int index) {
+  void onQuantityChanged(int quantity, String id) {
     if (quantity <= 0) {
-      menuCartList.remove(menuCartList[index]);
+      menuCartList.removeWhere((item) => item.id == id);
     } else {
-      menuCartList[index].quantity = quantity;
+      menuCartList.firstWhere((item) => item.id == id).quantity = quantity;
     }
     menuCartList.refresh();
   }
@@ -105,6 +106,7 @@ class UserOrderController extends GetxController {
             .map((item) => OrderItem(
                   menuItemId: item.id,
                   quantity: item.quantity,
+                  variantLabel: item.variant?.label,
                 ))
             .toList(),
         specialInstructions: instructionCntr.text.trim(),
@@ -122,12 +124,28 @@ class UserOrderController extends GetxController {
     }
   }
 
-  void variantSelectionChanged(MenuItem item, MenuVariants variant) {
-    item.variants?.forEach((v) => v.isSelected.value = false);
-    variant.isSelected.value = true;
-    menuCartList.refresh();
-    updateUI.value = !updateUI.value;
-    print(
-        "Selected variant: ${variant.label}, isSelected: ${variant.isSelected.value}");
+  void onAddPressed(MenuItem menuItem) {
+    menuCartList.add(CartMenuItem(
+      id: menuItem.id,
+      name: menuItem.name,
+      description: menuItem.description,
+      imageUrls: menuItem.imageUrls,
+      quantity: 1,
+      price: menuItem.variants!.first.price!,
+      preparationTime: menuItem.preparationTime!,
+    ));
+
+    Get.bottomSheet(Container(
+      color: AppColors.white,
+      child: SelectItemVariantBottomSheetWidget(
+        menuItem: menuItem,
+      ),
+    ));
+  }
+
+  RxBool isQuantitySelected(MenuItem menuItem) {
+    return (menuCartList.firstWhereOrNull((item) => item.id == menuItem.id) !=
+            null)
+        .obs;
   }
 }

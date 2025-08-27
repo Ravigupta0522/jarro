@@ -10,10 +10,12 @@ import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controlle
 
 class RowFoodCard extends GetView<UserOrderController> {
   final MenuItem menuItem;
-  final Function(int)? onQuantityChanged;
+  // final Function(int)? onQuantityChanged;
 
-  const RowFoodCard(
-      {super.key, required this.menuItem, this.onQuantityChanged});
+  const RowFoodCard({
+    super.key,
+    required this.menuItem,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -101,89 +103,50 @@ class RowFoodCard extends GetView<UserOrderController> {
               Positioned(
                 bottom: -15,
                 right: 13,
-                child: Obx(() {
-                  if (!controller.menuCartList.contains(menuItem)) {
-                    return SizedBox(
-                      width: 100,
-                      height: 40,
-                      child: PrimaryButton(
-                        backgroundColor: AppColors.green,
-                        onPressed: () {
-                          controller.menuCartList.add(CartMenuItem(
-                            id: menuItem.id,
-                            name: menuItem.name,
-                            description: menuItem.description,
-                            variant: menuItem.variants!.first,
-                            imageUrls: menuItem.imageUrls,
-                            quantity: 1,
-                          ));
-
-                          Get.bottomSheet(Container(
-                            color: AppColors.white,
-                            child: Column(
-                              children: [
-                                Expanded(
-                                  child: Obx(() {
-                                    controller.updateUI.value;
-                                    return ListView.builder(
-                                        itemCount: menuItem.variants!.length,
-                                        itemBuilder: (bc, i) {
-                                          var item = menuItem.variants![i];
-                                          log(item.toJson().toString());
-                                          return ListTile(
-                                            title: Text(item.label!),
-                                            subtitle: Text(
-                                                "₹ ${item.price!.toStringAsFixed(2)}"),
-                                            trailing: Radio<MenuVariants>(
-                                              value: item,
-                                              groupValue: controller
-                                                  .menuCartList
-                                                  .firstWhere((cartItem) =>
-                                                      cartItem.id ==
-                                                      menuItem.id)
-                                                  .variant,
-                                              onChanged: (value) {
-                                                if (value == null) return;
-                                                controller.menuCartList
-                                                    .firstWhere((cartItem) =>
-                                                        cartItem.id ==
-                                                        menuItem.id)
-                                                    .variant = value;
-                                                controller.menuCartList
-                                                    .refresh();
-                                                controller.updateUI.toggle();
-                                                Get.back();
-                                              },
-                                            ),
-                                          );
-                                        });
-                                  }),
-                                )
-                              ],
-                            ),
-                          ));
-                        },
-                        text: AppStrings.add,
-                      ),
-                    );
-                  }
-                  return ItemCounterButton(
-                    quantity: controller.menuCartList
-                        .firstWhere((item) => item.id == menuItem.id)
-                        .quantity,
-                    onIncrement: (quantity) {
-                      onQuantityChanged?.call(quantity);
-                    },
-                    onDecrement: (quantity) {
-                      onQuantityChanged?.call(quantity);
-                    },
-                  );
-                }),
+                child: AddItemButtonWidget(
+                  menuItem: menuItem,
+                ),
               )
             ]),
           ],
         ),
       ),
     );
+  }
+}
+
+class AddItemButtonWidget extends StatelessWidget {
+  AddItemButtonWidget({super.key, required this.menuItem});
+  final controller = Get.find<UserOrderController>();
+  final MenuItem menuItem;
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      if (!controller.isQuantitySelected(menuItem).value) {
+        return SizedBox(
+          width: 100,
+          height: 40,
+          child: PrimaryButton(
+            backgroundColor: AppColors.green,
+            onPressed: () {
+              controller.onAddPressed(menuItem);
+            },
+            text: AppStrings.add,
+          ),
+        );
+      }
+      return ItemCounterButton(
+        quantity: controller.menuCartList
+            .firstWhere((item) => item.id == menuItem.id)
+            .quantity,
+        onIncrement: (quantity) {
+          controller.onQuantityChanged(quantity, menuItem.id!);
+        },
+        onDecrement: (quantity) {
+          controller.onQuantityChanged(quantity, menuItem.id!);
+        },
+      );
+    });
   }
 }
