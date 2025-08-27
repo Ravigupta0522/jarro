@@ -3,16 +3,18 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
+import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/order_history_controller.dart';
+import 'package:vfoods/features/jarro/jarro_home/widgets/select_variant_bottom_sheet.dart';
 
 class UserOrderController extends GetxController {
   final apiService = DioClient().apiService;
   final DashboardController dashboardController = Get.find();
   Rx<QrInfoResponse?> qrInfoResponse = Rx<QrInfoResponse?>(null);
   RxList<MenuItem> menuList = RxList.empty();
-  RxList<MenuItem> menuCartList = RxList.empty();
+  RxList<CartMenuItem> menuCartList = RxList.empty();
   RxList<FoodCategory> foodCategoryList = RxList.empty();
   Rxn<MenuItem> menuDetails = Rxn<MenuItem>();
   RxBool loading = true.obs;
@@ -33,13 +35,12 @@ class UserOrderController extends GetxController {
     userNameController.text = StorageService().userFullName ?? "";
   }
 
-  void onQuantityChanged(int quantity, int index) {
+  void onQuantityChanged(int quantity, String id) {
     if (quantity <= 0) {
-      menuCartList.remove(menuList[index]);
+      menuCartList.removeWhere((item) => item.id == id);
     } else {
-      menuList[index].quantity = quantity;
+      menuCartList.firstWhere((item) => item.id == id).quantity = quantity;
     }
-    menuList.refresh();
     menuCartList.refresh();
   }
 
@@ -105,6 +106,7 @@ class UserOrderController extends GetxController {
             .map((item) => OrderItem(
                   menuItemId: item.id,
                   quantity: item.quantity,
+                  variantLabel: item.variant?.label,
                 ))
             .toList(),
         specialInstructions: instructionCntr.text.trim(),
@@ -113,9 +115,6 @@ class UserOrderController extends GetxController {
       Helpers.dismissLoadingWidget();
       Get.back();
       menuCartList.clear();
-      for (var item in menuList) {
-        item.quantity = 0;
-      }
       menuList.refresh();
       orderHistoryController.startOrderPolling();
     } catch (e) {
@@ -123,5 +122,30 @@ class UserOrderController extends GetxController {
 
       ErrorHandler.handleError(e);
     }
+  }
+
+  void onAddPressed(MenuItem menuItem) {
+    menuCartList.add(CartMenuItem(
+      id: menuItem.id,
+      name: menuItem.name,
+      description: menuItem.description,
+      imageUrls: menuItem.imageUrls,
+      quantity: 1,
+      price: menuItem.variants!.first.price!,
+      preparationTime: menuItem.preparationTime!,
+    ));
+
+    Get.bottomSheet(Container(
+      color: AppColors.white,
+      child: SelectItemVariantBottomSheetWidget(
+        menuItem: menuItem,
+      ),
+    ));
+  }
+
+  RxBool isQuantitySelected(MenuItem menuItem) {
+    return (menuCartList.firstWhereOrNull((item) => item.id == menuItem.id) !=
+            null)
+        .obs;
   }
 }
