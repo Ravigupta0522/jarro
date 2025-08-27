@@ -131,9 +131,8 @@ class OrderTable extends GetView<AdminOrderController> {
           ),
           TextButton(
               onPressed: () {
-                Get.to(() => AdminOrderDetailsWidget(
-                      order: order,
-                    ));
+                controller.selectedOrder.value = order;
+                Get.to(() => AdminOrderDetailsWidget());
               },
               child: const Text(AppStrings.view))
         ],

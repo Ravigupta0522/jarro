@@ -7,6 +7,7 @@ import 'package:vfoods/core/models/response_model/admin_order/order_count_respon
 class AdminOrderController extends GetxController {
   final apiService = DioClient().apiService;
   final RxList<AdminOrder> orders = <AdminOrder>[].obs;
+  final Rx<AdminOrder?> selectedOrder = Rx<AdminOrder?>(null);
   final RxBool isLoading = false.obs;
   final RxString errorMessage = "".obs;
   OrderStatus? selectedStatus;
@@ -63,7 +64,9 @@ class AdminOrderController extends GetxController {
         final index = orders.indexWhere((o) => o.id == orderId);
         if (index != -1) {
           orders[index].status = newStatus;
+          selectedOrder.value = orders[index];
           orders.refresh();
+          selectedOrder.refresh();
           log("✅ Order status updated: $orderId to ${newStatus.stringValue}");
           await fetchOrderStatusCount();
         }
