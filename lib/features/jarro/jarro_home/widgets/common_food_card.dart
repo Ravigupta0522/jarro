@@ -1,16 +1,21 @@
+import 'dart:developer';
+
 import 'package:readmore/readmore.dart';
 import 'package:vfoods/core/common/widgets/item_counter_button.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
+import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/features/jarro/food_details/views/food_details_bottomsheet.dart';
 import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
 
 class RowFoodCard extends GetView<UserOrderController> {
   final MenuItem menuItem;
-  final Function(int)? onQuantityChanged;
+  // final Function(int)? onQuantityChanged;
 
-  const RowFoodCard(
-      {super.key, required this.menuItem, this.onQuantityChanged});
+  const RowFoodCard({
+    super.key,
+    required this.menuItem,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -98,36 +103,50 @@ class RowFoodCard extends GetView<UserOrderController> {
               Positioned(
                 bottom: -15,
                 right: 13,
-                child: Obx(() {
-                  if (!controller.menuCartList.contains(menuItem)) {
-                    return SizedBox(
-                      width: 100,
-                      height: 40,
-                      child: PrimaryButton(
-                        backgroundColor: AppColors.green,
-                        onPressed: () {
-                          menuItem.quantity = 1;
-                          controller.menuCartList.add(menuItem);
-                        },
-                        text: AppStrings.add,
-                      ),
-                    );
-                  }
-                  return ItemCounterButton(
-                    quantity: menuItem.quantity,
-                    onIncrement: (quantity) {
-                      onQuantityChanged?.call(quantity);
-                    },
-                    onDecrement: (quantity) {
-                      onQuantityChanged?.call(quantity);
-                    },
-                  );
-                }),
+                child: AddItemButtonWidget(
+                  menuItem: menuItem,
+                ),
               )
             ]),
           ],
         ),
       ),
     );
+  }
+}
+
+class AddItemButtonWidget extends StatelessWidget {
+  AddItemButtonWidget({super.key, required this.menuItem});
+  final controller = Get.find<UserOrderController>();
+  final MenuItem menuItem;
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      if (!controller.isQuantitySelected(menuItem).value) {
+        return SizedBox(
+          width: 100,
+          height: 40,
+          child: PrimaryButton(
+            backgroundColor: AppColors.green,
+            onPressed: () {
+              controller.onAddPressed(menuItem);
+            },
+            text: AppStrings.add,
+          ),
+        );
+      }
+      return ItemCounterButton(
+        quantity: controller.menuCartList
+            .firstWhere((item) => item.id == menuItem.id)
+            .quantity,
+        onIncrement: (quantity) {
+          controller.onQuantityChanged(quantity, menuItem.id!);
+        },
+        onDecrement: (quantity) {
+          controller.onQuantityChanged(quantity, menuItem.id!);
+        },
+      );
+    });
   }
 }
