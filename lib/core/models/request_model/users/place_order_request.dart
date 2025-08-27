@@ -54,21 +54,25 @@ class PlaceOrderRequest {
 
 class OrderItem {
   String? menuItemId;
+  String? variantLabel;
   int? quantity;
 
   OrderItem({
     this.menuItemId,
+    this.variantLabel,
     this.quantity,
   });
 
   factory OrderItem.fromJson(Map<String, dynamic> json) => OrderItem(
         menuItemId: json["menuItemId"],
+        variantLabel: json["variantLabel"],
         quantity: json["quantity"],
       );
 
   Map<String, dynamic> toJson() => {
         "menuItemId": menuItemId,
         "quantity": quantity,
+        "variantLabel": variantLabel,
       };
 }
 

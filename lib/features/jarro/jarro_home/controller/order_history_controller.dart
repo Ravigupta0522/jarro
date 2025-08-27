@@ -12,7 +12,7 @@ class OrderHistoryController extends GetxController {
 
   @override
   void onReady() {
-    startOrderPolling();
+    getOrderHistory();
     super.onReady();
   }
 
@@ -24,7 +24,6 @@ class OrderHistoryController extends GetxController {
 
   void startOrderPolling() {
     // Immediately fetch once
-    getOrderHistory();
 
     _timer = Timer.periodic(const Duration(seconds: 5), (_) {
       getOrderHistory();
