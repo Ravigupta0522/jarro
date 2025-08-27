@@ -17,37 +17,30 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              buildTopOrderStatusButtons(),
+              Obx(() {
+                final counts = controller.orderCounts.value;
+
+                if (counts == null) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                return orderMenuCard(counts);
+              }),
               verticalSpace20,
-              buildOrderSearchBar(),
+              searchBar(),
               verticalSpace20,
-              buildOrderTable(),
+              table(),
             ],
           ),
         ),
       ),
-      bottomNavigationBar: buildPaginationWidget(),
+      bottomNavigationBar: buildPagination(),
     );
   }
 
-  ///  method for Order Search Bar
-  OrderSearchBarWidget buildOrderSearchBar() => const OrderSearchBarWidget();
+  OrderSearchBarWidget searchBar() => const OrderSearchBarWidget();
 
-  ///  method for Top Order Status Buttons
-  Widget buildTopOrderStatusButtons() {
-    return Obx(() {
-      final counts = controller.orderCounts.value;
-
-      if (counts == null) {
-        return const Center(child: CircularProgressIndicator());
-      }
-
-      return buildOrderStatusRow(counts);
-    });
-  }
-
-  ///  method for Order Table
-  Expanded buildOrderTable() {
+  Expanded table() {
     return Expanded(
       child: SingleChildScrollView(
         child: Column(
@@ -60,8 +53,7 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
     );
   }
 
-  ///  method for Pagination Widget
-  Widget buildPaginationWidget() {
+  Widget buildPagination() {
     return Obx(() {
       return CommonPaginationWidget(
         totalPage: controller.totalPage(),
@@ -76,48 +68,47 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
     });
   }
 
-  ///  method for horizontal order status cards
-  Widget buildOrderStatusRow(Counts counts) {
+  Widget orderMenuCard(Counts counts) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
-          buildOrderStatusCard(
+          OrderCard(
             title: OrderStatus.pending.label,
             count: counts.pending.toString(),
             icon: Icons.access_time,
             color: Colors.purple.shade100,
           ),
           const SizedBox(width: 16),
-          buildOrderStatusCard(
+          OrderCard(
             title: OrderStatus.preparing.label,
             count: counts.preparing.toString(),
             icon: Icons.remove_circle_outline,
             color: Colors.yellow.shade100,
           ),
           const SizedBox(width: 16),
-          buildOrderStatusCard(
+          OrderCard(
             title: OrderStatus.ready.label,
             count: counts.ready.toString(),
             icon: Icons.local_dining_outlined,
             color: Colors.orange.shade100,
           ),
           const SizedBox(width: 16),
-          buildOrderStatusCard(
+          OrderCard(
             title: OrderStatus.delivered.label,
             count: counts.delivered.toString(),
             icon: Icons.delivery_dining,
             color: Colors.blue.shade100,
           ),
           const SizedBox(width: 16),
-          buildOrderStatusCard(
+          OrderCard(
             title: OrderStatus.completed.label,
             count: counts.completed.toString(),
             icon: Icons.check_circle_outline,
             color: Colors.green.shade100,
           ),
           const SizedBox(width: 16),
-          buildOrderStatusCard(
+          OrderCard(
             title: OrderStatus.cancelled.label,
             count: counts.cancelled.toString(),
             icon: Icons.cancel_outlined,
@@ -125,21 +116,6 @@ class AdminOrdersWidgets extends GetView<AdminOrderController> {
           ),
         ],
       ),
-    );
-  }
-
-  /// method for individual order status card
-  Widget buildOrderStatusCard({
-    required String title,
-    required String count,
-    required IconData icon,
-    required Color color,
-  }) {
-    return OrderCard(
-      title: title,
-      count: count,
-      icon: icon,
-      color: color,
     );
   }
 }
