@@ -106,16 +106,34 @@ class AppMenuController extends GetxController {
     isAvailable.value = false;
   }
 
-  void onEditMenuTap() async {
+  void onEditMenuTap() {
     isEditMode(true);
     screenTitle(AppStrings.updateMenu);
-    menuNameCtrl.text = selectedMenu()!.name!;
-    descriptionCtrl.text = selectedMenu()!.description ?? "";
-    isAvailable.value = selectedMenu()!.isAvailable ?? false;
-    preparationTimeCtrl.text = selectedMenu()!.preparationTime.toString();
 
-    selectedCategory.value =
-        categories.firstWhereOrNull((e) => e.id == selectedMenu()!.categoryId);
+    menuNameCtrl.text = selectedMenu()!.name ?? '';
+    descriptionCtrl.text = selectedMenu()!.description ?? '';
+    isAvailable.value = selectedMenu()!.isAvailable ?? false;
+    preparationTimeCtrl.text =
+        (selectedMenu()!.preparationTime ?? 0).toString();
+
+    selectedCategory.value = categories.firstWhereOrNull(
+      (e) => e.id == selectedMenu()!.categoryId,
+    );
+
+    // ✅ Only map fields that exist on MenuVariants
+    if ((selectedMenu.value?.variants ?? []).isNotEmpty) {
+      variants.assignAll(
+        selectedMenu.value!.variants!.map((v) => MenuVariants(
+              label: v.label,
+              quantityDesc: v.quantityDesc,
+              price: v.price,
+            )),
+      );
+    } else {
+      variants.assignAll([MenuVariants()]);
+    }
+    variants.refresh();
+
     Get.to(const AddMenuScreen());
   }
 
@@ -142,6 +160,7 @@ class AppMenuController extends GetxController {
         menuNameCtrl.text.trim(),
         int.tryParse(preparationTimeCtrl.text) ?? 0,
         isAvailable.value,
+        jsonEncode(variants.map((e) => e.toJson()).toList()),
       );
 
       Helpers.dismissLoadingWidget();

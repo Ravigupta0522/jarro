@@ -158,6 +158,23 @@ class AppStrings {
   static const time = 'Time';
   static const actions = 'Actions';
 
+  //order details
+
+  static const orderProgress = "Order Progress";
+  static const customerInfo = "Customer Info";
+  static const specialInstructions = "Special Instructions";
+  static const orderItems = "Order Items";
+  static const item = "Item";
+  static const quantity = "Qty";
+  static const subtotal = "Subtotal";
+  static const charges = "Charges";
+  static const tax = "Tax";
+  static const discount = "Discount";
+  static const grandTotal = "Grand Total";
+  static const generateInvoice = "Generate Invoice";
+  static const generateShare = "Generate & Share";
+  static const generatePrint = "Generate & Print";
+
   //analytics screen
   static const analyticsheader = 'Analytics';
   static const profileHeader = 'Profile';

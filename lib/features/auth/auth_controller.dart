@@ -8,8 +8,8 @@ import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/auth/view/login.dart';
 import 'package:vfoods/features/auth/view/set_new_password.dart';
-import 'package:vfoods/features/jarro/jarro_home/jarro_home.dart';
-import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/menu/menu_controller.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
 

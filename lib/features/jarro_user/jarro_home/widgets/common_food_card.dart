@@ -1,12 +1,9 @@
-import 'dart:developer';
-
 import 'package:readmore/readmore.dart';
 import 'package:vfoods/core/common/widgets/item_counter_button.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
-import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
-import 'package:vfoods/features/jarro/food_details/views/food_details_bottomsheet.dart';
-import 'package:vfoods/features/jarro/jarro_home/controller/user_order_controller.dart';
+import 'package:vfoods/features/jarro_user/food_details/views/food_details_bottomsheet.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 
 class RowFoodCard extends GetView<UserOrderController> {
   final MenuItem menuItem;
