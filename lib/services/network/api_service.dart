@@ -5,9 +5,11 @@ import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
 import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
 import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
+import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart';
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
+import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/get_invoice_res.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
@@ -124,6 +126,7 @@ abstract class ApiService {
     @Part(name: "name") String name,
     @Part(name: "preparationTime") int preparationTime,
     @Part(name: "isAvailable") bool isAvailable,
+    @Part(name: "variants") String variantsJson,
   );
 
   @POST("/api/menu/bulk-upload")
@@ -200,4 +203,9 @@ abstract class ApiService {
     @Query("page") int? page,
     @Query("limit") int? limit,
   });
+
+  @POST("/api/invoices/create")
+  Future<CreateInvoicesResponse> createInvoice(
+    @Body() CreateInvoicesRequest request,
+  );
 }

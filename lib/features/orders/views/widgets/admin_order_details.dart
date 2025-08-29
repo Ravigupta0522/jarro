@@ -1,11 +1,9 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
+import 'package:vfoods/features/invoice/create_invoice.dart';
 
 class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
-  final AdminOrder order;
-
-  const AdminOrderDetailsWidget({super.key, required this.order});
+  const AdminOrderDetailsWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,15 +12,33 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
         padding: const EdgeInsets.all(15.0),
         child: ListView(
           children: [
-            Text("Order ID: ${order.orderNumber ?? "-"}", style: f18BoldBlack),
-            Text(order.timeStamp.toString(), style: f14RegularGrey),
+            _buildOrderHeader(),
             verticalSpace20,
             _buildCustomerAndCharges(),
             verticalSpace30,
-            buttons(),
+            _buildActionButtons(),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildOrderHeader() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Order ID: ${controller.selectedOrder.value?.orderNumber ?? "-"}",
+          style: f18BoldBlack,
+        ),
+        Text(
+          Helpers.format(
+            controller.selectedOrder.value?.timeStamp?.orderedAt,
+            pattern: "dd MMM yyyy, hh:mm a",
+          ),
+          style: f14RegularGrey,
+        ),
+      ],
     );
   }
 
@@ -50,37 +66,22 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   }
 
   Widget _buildCustomerInfo() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.grey400),
-        borderRadius: BorderRadius.circular(12),
-      ),
+    final user = controller.selectedOrder.value?.user;
+    return _cardWrapper(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text("Customer Info", style: f16BoldBlack),
           verticalSpace10,
-          Text(order.user?.name ?? "-", style: f14SemiboldBlack),
-          Text(order.user?.mobile ?? "-", style: f14RegularGrey),
-          Text("Table: ${order.tableId?.tableNumber ?? '-'}",
-              style: f14RegularGrey),
+          Text(user?.name ?? "-", style: f14SemiboldBlack),
+          Text(user?.mobile ?? "-", style: f14RegularGrey),
         ],
       ),
     );
   }
 
   Widget _buildOrderItems() {
-    final items = order.items ?? [];
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade300),
-        borderRadius: BorderRadius.circular(12),
-      ),
+    return _cardWrapper(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -92,8 +93,8 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
               1: FlexColumnWidth(1),
               2: FlexColumnWidth(1),
             },
-            border: TableBorder.symmetric(
-              inside: BorderSide(color: Colors.grey.shade300),
+            border: const TableBorder.symmetric(
+              inside: BorderSide(color: AppColors.grey300),
             ),
             children: [
               const TableRow(
@@ -103,24 +104,15 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                   Text("Subtotal", style: f14SemiboldBlack),
                 ],
               ),
-              ...items.map((item) {
+              ...controller.selectedOrder.value!.items!.map((item) {
                 final name = item.menuItemId?.name ?? "-";
                 final qty = item.quantity ?? 0;
                 final price = item.priceAtOrderTime ?? 0;
                 return TableRow(
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(name, style: f14RegularGrey),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text("$qty", style: f14RegularGrey),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text("₹${qty * price}", style: f14RegularGrey),
-                    ),
+                    _tableCell(name),
+                    _tableCell("$qty"),
+                    _tableCell("₹${qty * price}"),
                   ],
                 );
               }),
@@ -132,38 +124,27 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   }
 
   Widget _buildSpecialInstructions() {
-    final specialInstructions = order.specialInstructions ?? "-";
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade300),
-        borderRadius: BorderRadius.circular(12),
-      ),
+    final instructions =
+        controller.selectedOrder.value?.specialInstructions ?? "-";
+    return _cardWrapper(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text("Special Instructions", style: f14BoldBlack),
           verticalSpace10,
-          Text("-> $specialInstructions"),
+          Text("-> $instructions", style: f14RegularGrey),
         ],
       ),
     );
   }
 
   Widget _buildChargesWithProgress() {
-    final charges = order.charges;
+    final charges = controller.selectedOrder.value?.charges;
     final totalAmount = charges?.grandTotal ?? 0;
 
     return Column(
       children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey.shade300),
-            borderRadius: BorderRadius.circular(12),
-          ),
+        _cardWrapper(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -178,23 +159,20 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
           ),
         ),
         verticalSpace10,
-        OrderStatusProgress(
-          currentStatus: order.status ?? OrderStatus.pending,
-          onStatusTap: (status) {
-            controller.updateOrderStatus(order.id!, status);
-          },
-        ),
+        OrderStatusProgress(),
       ],
     );
   }
 
-  Row buttons() {
+  Widget _buildActionButtons() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         Expanded(
           child: PrimaryButton(
-            onPressed: () {},
+            onPressed: () {
+              Get.to(() => const CreateInvoiceScreen());
+            },
             text: "Generate Invoice",
           ),
         ),
@@ -217,6 +195,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
     );
   }
 
+  /// ----------------- Helpers -----------------
   Widget _chargeRow(String title, String value, {bool isBold = false}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -229,17 +208,31 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       ),
     );
   }
+
+  Widget _tableCell(String text) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Text(text, style: f14RegularGrey),
+    );
+  }
+
+  Widget _cardWrapper({required Widget child}) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.grey300),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: child,
+    );
+  }
 }
 
 class OrderStatusProgress extends StatelessWidget {
-  final OrderStatus currentStatus;
-  final Function(OrderStatus) onStatusTap;
+  final AdminOrderController controller = Get.find<AdminOrderController>();
 
-  const OrderStatusProgress({
-    super.key,
-    required this.currentStatus,
-    required this.onStatusTap,
-  });
+  OrderStatusProgress({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -250,13 +243,11 @@ class OrderStatusProgress extends StatelessWidget {
       OrderStatus.delivered,
     ];
 
-    final currentIndex = steps.indexOf(currentStatus);
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: AppColors.grey300),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -271,7 +262,7 @@ class OrderStatusProgress extends StatelessWidget {
                 children: List.generate(
                   steps.length - 1,
                   (index) => Expanded(
-                    child: Container(height: 4, color: Colors.grey.shade300),
+                    child: Container(height: 4, color: AppColors.grey300),
                   ),
                 ),
               ),
@@ -281,9 +272,13 @@ class OrderStatusProgress extends StatelessWidget {
                   (index) => Expanded(
                     child: Container(
                       height: 4,
-                      color: index < currentIndex
-                          ? Colors.green
-                          : Colors.grey.shade300,
+                      color: index <
+                              steps.indexOf(
+                                controller.selectedOrder.value?.status ??
+                                    OrderStatus.pending,
+                              )
+                          ? AppColors.green
+                          : AppColors.grey300,
                     ),
                   ),
                 ),
@@ -292,26 +287,34 @@ class OrderStatusProgress extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: steps.map((step) {
                   final index = steps.indexOf(step);
-                  final isActive = index <= currentIndex;
+                  final isActive = index <=
+                      steps.indexOf(
+                        controller.selectedOrder.value?.status ??
+                            OrderStatus.pending,
+                      );
 
                   return GestureDetector(
-                    onTap: () => onStatusTap(step),
+                    onTap: () => controller.updateOrderStatus(
+                      controller.selectedOrder.value?.id ?? "",
+                      step,
+                    ),
                     child: Column(
                       children: [
                         CircleAvatar(
                           radius: 16,
                           backgroundColor:
-                              isActive ? Colors.green : Colors.grey.shade400,
-                          child:
-                              Icon(Icons.check, color: Colors.white, size: 16),
+                              isActive ? AppColors.green : AppColors.grey400,
+                          child: const Icon(Icons.check,
+                              color: Colors.white, size: 16),
                         ),
-                        const SizedBox(height: 4),
+                        verticalSpace5,
                         Text(
                           step.label,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
-                            color: isActive ? Colors.green : Colors.grey,
+                            color:
+                                isActive ? AppColors.green : AppColors.grey400,
                           ),
                         ),
                       ],

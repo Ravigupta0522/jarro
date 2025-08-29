@@ -536,6 +536,7 @@ class _ApiService implements ApiService {
     String name,
     int preparationTime,
     bool isAvailable,
+    String variantsJson,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -561,6 +562,10 @@ class _ApiService implements ApiService {
     _data.fields.add(MapEntry(
       'isAvailable',
       isAvailable.toString(),
+    ));
+    _data.fields.add(MapEntry(
+      'variants',
+      variantsJson,
     ));
     final _options = _setStreamType<CreateMenuResponse>(Options(
       method: 'PUT',
@@ -1156,6 +1161,41 @@ class _ApiService implements ApiService {
     late GetInvoicesResponce _value;
     try {
       _value = GetInvoicesResponce.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<CreateInvoicesResponse> createInvoice(
+      CreateInvoicesRequest request) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(request.toJson());
+    final _options = _setStreamType<CreateInvoicesResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          '/api/invoices/create',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late CreateInvoicesResponse _value;
+    try {
+      _value = CreateInvoicesResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

@@ -6,8 +6,8 @@ import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
-import 'package:vfoods/features/jarro/jarro_home/controller/order_history_controller.dart';
-import 'package:vfoods/features/jarro/jarro_home/widgets/select_variant_bottom_sheet.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bottom_sheet.dart';
 
 class UserOrderController extends GetxController {
   final apiService = DioClient().apiService;
@@ -17,10 +17,13 @@ class UserOrderController extends GetxController {
   RxList<CartMenuItem> menuCartList = RxList.empty();
   RxList<FoodCategory> foodCategoryList = RxList.empty();
   Rxn<MenuItem> menuDetails = Rxn<MenuItem>();
+  RxString searchQuery = ''.obs;
+
   RxBool loading = true.obs;
   bool isCategoryListRequired = false;
   TextEditingController userNameController = TextEditingController();
   TextEditingController userMobileController = TextEditingController();
+  TextEditingController searchController = TextEditingController();
   final orderHistoryController =
       Get.put(OrderHistoryController(), permanent: true);
 
@@ -51,6 +54,7 @@ class UserOrderController extends GetxController {
         UserMenuRequest(
           restaurantId: qrInfoResponse.value!.table!.restaurant!.id!,
           isCategoryListRequired: isCategoryListRequired,
+          query: searchQuery.value.isEmpty ? null : searchQuery.value,
         ),
       );
 
@@ -147,5 +151,13 @@ class UserOrderController extends GetxController {
     return (menuCartList.firstWhereOrNull((item) => item.id == menuItem.id) !=
             null)
         .obs;
+  }
+
+  void onSearch(String value) {
+    searchQuery(value);
+
+    if (value.isEmpty || (value.length >= 3 && loading.value == false)) {
+      getMenuList();
+    }
   }
 }
