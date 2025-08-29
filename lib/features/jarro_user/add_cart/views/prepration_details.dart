@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:vfoods/core/common/widgets/sizebox.dart';
+import 'package:vfoods/core/helpers/exports.dart';
 
 class UserOrderDetails extends StatelessWidget {
   final String status;
@@ -24,115 +23,170 @@ class UserOrderDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.grey.shade100,
       appBar: AppBar(
-        title: const Text("Order Details"),
-        leading: const BackButton(),
+        elevation: 0,
+        backgroundColor: Colors.deepOrange,
+        foregroundColor: Colors.white,
+        title: const Text("Prepration Details"),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 12),
-
-            // List of items
+            // --- Order Status Banner ---
             Container(
-              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 6,
-                    offset: Offset(0, 2),
-                  ),
-                ],
+                gradient: LinearGradient(
+                  colors: [Colors.deepOrange, Colors.orange.shade400],
+                ),
+                borderRadius: BorderRadius.circular(14),
               ),
-              child: ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: items.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 12),
-                itemBuilder: (_, index) {
-                  final item = items[index];
-                  final name = item['name'] ?? "-";
-                  final quantity = item['quantity'] ?? 0;
-                  final price = item['price'] ?? 0;
-                  final totalPrice = price * quantity;
-
-                  return Row(
-                    children: [
-                      // Food image
-                      ClipRRect(
-                        borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(12),
-                            bottomLeft: Radius.circular(12)),
-                        child: Container(
-                          width: 80,
-                          height: 80,
-                          color: Colors.grey[200],
-                          child: const Icon(
-                            Icons.fastfood,
-                            size: 40,
-                            color: Colors.grey,
-                          ),
-                        ),
+              child: Row(
+                children: [
+                  const Icon(Icons.receipt_long, color: Colors.white, size: 28),
+                  horizontalSpace15,
+                  Expanded(
+                    child: Text(
+                      "Your order is currently: $status",
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
                       ),
-                      horizontalSpace15,
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                name,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.bold, fontSize: 16),
-                              ),
-                              const SizedBox(height: 6),
-                              Text('Quantity: $quantity'),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '₹$totalPrice',
-                        style: const TextStyle(
-                            fontWeight: FontWeight.bold, fontSize: 16),
-                      ),
-                    ],
-                  );
-                },
+                    ),
+                  )
+                ],
               ),
             ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
 
-            // Special instructions
+            // --- Ordered Items ---
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    "Ordered Items",
+                    style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87),
+                  ),
+                  const SizedBox(height: 12),
+                  ListView.separated(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: items.length,
+                    separatorBuilder: (_, __) =>
+                        Divider(color: Colors.grey.shade300),
+                    itemBuilder: (_, index) {
+                      final item = items[index];
+                      final name = item['name'] ?? "-";
+                      final quantity = item['quantity'] ?? 0;
+                      final price = item['price'] ?? 0;
+                      final totalPrice = price * quantity;
+
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: Container(
+                              width: 60,
+                              height: 60,
+                              color: Colors.grey[200],
+                              child: const Icon(Icons.fastfood,
+                                  size: 30, color: Colors.grey),
+                            ),
+                          ),
+                          horizontalSpace15,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  name,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 16),
+                                ),
+                                const SizedBox(height: 4),
+                                Text("Qty: $quantity",
+                                    style:
+                                        TextStyle(color: Colors.grey.shade600)),
+                              ],
+                            ),
+                          ),
+                          Text(
+                            "₹$totalPrice",
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 16),
+                          )
+                        ],
+                      );
+                    },
+                  )
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // --- Special Instructions ---
             if (specialInstructions.isNotEmpty)
               Container(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: Colors.orange.shade50,
-                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.yellow.shade50,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: Colors.yellow.shade200),
                 ),
-                child: Text(
-                  "Special Instructions: $specialInstructions",
-                  style: const TextStyle(fontSize: 14),
+                child: Row(
+                  children: [
+                    const Icon(Icons.notes, color: Colors.orange),
+                    horizontalSpace15,
+                    Expanded(
+                      child: Text(
+                        specialInstructions,
+                        style: const TextStyle(fontSize: 15),
+                      ),
+                    )
+                  ],
                 ),
               ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
 
-            // Price Details
+            // --- Price Summary ---
             Container(
-              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.orange.shade50,
-                borderRadius: BorderRadius.circular(12),
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
               ),
               child: Column(
                 children: [
@@ -142,25 +196,8 @@ class UserOrderDetails extends StatelessWidget {
                   if (tableCharge > 0)
                     buildPriceRow("Table Charge", "₹$tableCharge"),
                   const Divider(),
-                  buildPriceRow("Total", "₹$grandTotal", bold: true),
+                  buildPriceRow("Grand Total", "₹$grandTotal", bold: true),
                 ],
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            // Order Status
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-              decoration: BoxDecoration(
-                color: Colors.blue.shade50,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                "Order Status: $status",
-                style:
-                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
             ),
           ],
@@ -175,16 +212,18 @@ class UserOrderDetails extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: TextStyle(
-                fontWeight: bold ? FontWeight.bold : FontWeight.normal),
-          ),
-          Text(
-            value,
-            style: TextStyle(
-                fontWeight: bold ? FontWeight.bold : FontWeight.normal),
-          ),
+          Text(title,
+              style: TextStyle(
+                fontSize: 15,
+                color: Colors.black87,
+                fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
+              )),
+          Text(value,
+              style: TextStyle(
+                fontSize: 15,
+                color: bold ? Colors.deepOrange : Colors.black87,
+                fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
+              )),
         ],
       ),
     );
