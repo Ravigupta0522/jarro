@@ -68,28 +68,34 @@ class AdminMenuWidget extends GetView<AppMenuController> {
   Row topActionWidget() {
     return Row(
       children: [
-        const Expanded(
-          child: AppTextField(
-            hintText: AppStrings.searchMenu,
-            hintStyle: f14RegularLightGrey,
-            suffixIcon: Icons.search,
-            suffixIconColor: Colors.grey,
-          ),
-        ),
+        searchBar(),
         horizontalSpace10,
         ActionButtonWidget(
           onPressed: () {
-            controller.getCategoryList();
-            controller.isEditMode(false);
-            controller.screenTitle(AppStrings.addMenu);
-            controller.resetController();
-            controller.selectedMenu.value = null;
-            controller.selectedCategory.value = null;
+            // controller.getCategoryList();
+            // controller.isEditMode(false);
+            // controller.screenTitle(AppStrings.addMenu);
+            // controller.resetController();
+            // controller.selectedMenu.value = null;
+            // controller.selectedCategory.value = null;
             Get.to(() => const AddMenuScreen());
           },
           buttonText: AppStrings.addMenu,
         ),
       ],
+    );
+  }
+
+  Expanded searchBar() {
+    return Expanded(
+      child: AppTextField(
+        readOnly: true,
+        onTap: () {},
+        hintText: AppStrings.searchMenu,
+        hintStyle: f14RegularLightGrey,
+        suffixIcon: Icons.search,
+        suffixIconColor: Colors.grey,
+      ),
     );
   }
 }

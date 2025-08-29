@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
@@ -229,6 +230,23 @@ class AppMenuController extends GetxController {
       getMenuList();
     } catch (e) {
       ErrorHandler.handleError(e);
+    }
+  }
+
+  Future<void> searchMenu(String query, dynamic qrInfoResponse) async {
+    try {
+      loading(true);
+      var res = await apiService.userGetMenu(
+        UserMenuRequest(
+          restaurantId: qrInfoResponse.value!.table!.restaurant!.id!,
+          query: query,
+        ),
+      );
+      menuList.assignAll(res.menuItems ?? []);
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    } finally {
+      loading(false);
     }
   }
 }

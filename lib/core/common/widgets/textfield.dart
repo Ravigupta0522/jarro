@@ -38,6 +38,7 @@ class AppTextField extends StatefulWidget {
   final TextInputAction? textInputAction;
   final bool isRequired;
   final int? maxLines;
+  final GestureTapCallback? onTap;
 
   const AppTextField({
     super.key,
@@ -78,6 +79,7 @@ class AppTextField extends StatefulWidget {
     this.style,
     this.textInputAction,
     this.maxLines,
+    this.onTap,
   });
 
   @override
@@ -110,6 +112,7 @@ class _AppTextFieldState extends State<AppTextField> {
       label: widget.semanticLabel,
       value: widget.semanticLabel,
       child: TextFormField(
+        onTap: widget.onTap,
         textInputAction: widget.textInputAction,
         controller: widget.textEditingController,
         onChanged: widget.onTextChanged,
@@ -145,6 +148,7 @@ class _AppTextFieldState extends State<AppTextField> {
       fillColor: widget.fillColor,
       filled: true,
       enabledBorder: _enabledBorder(),
+      disabledBorder: _enabledBorder(),
       errorText: _errorText(),
       errorStyle: widget.errorStyle,
       hintText: widget.hintText,

@@ -194,6 +194,18 @@ class AppStrings {
   static const revenue = "REVENUE";
   static const placeholder = "Placeholder";
 
+//User search
+  static const String filter = "Filter";
+  static const String sort = "Sort";
+  static const String hightolow = "High to Low";
+  static const String lowtohigh = "Low to High";
+  static const String promo = "Promo";
+  static const String noMenuFound = "No menu items found";
+  static const String applied = "applied";
+  static const availableOptions = "Available Options";
+  static const description = "Description";
+  static const preparationTime = "Preparation Time";
+
   //error handler
   static const String someThingWentWrong =
       "Something went wrong. Please try again.";

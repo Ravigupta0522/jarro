@@ -3,6 +3,8 @@ import 'package:vfoods/core/models/response_model/user_order/user_menu_response.
 import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/common_food_card.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
+import 'package:vfoods/features/menu/menu_controller.dart';
 
 class JarroHomeScreen extends GetView<UserOrderController> {
   const JarroHomeScreen({super.key});
@@ -12,17 +14,15 @@ class JarroHomeScreen extends GetView<UserOrderController> {
     return AppScaffold(
       body: Column(
         children: [
+          _buildSearchBar(),
+          verticalSpace15,
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _categoryList(),
-                  verticalSpace10,
-                  menuList(),
+                  _buildCategoryList(),
+                  _buildMenuList(),
                 ],
               ),
             ),
@@ -33,14 +33,32 @@ class JarroHomeScreen extends GetView<UserOrderController> {
     );
   }
 
-  /// ---------------- CATEGORIES ----------------
+  /// ---------------- SEARCH BAR ----------------
+  Widget _buildSearchBar() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      child: AppTextField(
+        readOnly: true,
+        onTap: () => Get.to(
+          () => const SearchMenuScreen(),
+          binding: BindingsBuilder(() {
+            Get.put(AppMenuController());
+          }),
+        ),
+        hintText: AppStrings.searchMenu,
+        hintStyle: f14RegularLightGrey,
+        suffixIcon: Icons.search,
+        suffixIconColor: Colors.grey,
+      ),
+    );
+  }
 
-  Widget _categoryList() {
+  /// ---------------- CATEGORIES ----------------
+  Widget _buildCategoryList() {
     return Obx(() {
       if (controller.loading.value) {
         return const Center(child: CircularProgressIndicator());
       }
-
       if (controller.foodCategoryList.isEmpty) {
         return const Center(child: Text("No items found"));
       }
@@ -53,15 +71,15 @@ class JarroHomeScreen extends GetView<UserOrderController> {
           padding: const EdgeInsets.symmetric(horizontal: 8),
           separatorBuilder: (_, __) => const SizedBox(width: 12),
           itemBuilder: (context, index) {
-            final item = controller.foodCategoryList[index];
-            return _categoryIcon(item);
+            final category = controller.foodCategoryList[index];
+            return _buildCategoryItem(category);
           },
         ),
       );
     });
   }
 
-  Widget _categoryIcon(FoodCategory category) {
+  Widget _buildCategoryItem(FoodCategory category) {
     return SizedBox(
       width: 70,
       child: Column(
@@ -88,30 +106,27 @@ class JarroHomeScreen extends GetView<UserOrderController> {
     );
   }
 
-  /// ---------------- Menu LIST ----------------
-  Widget menuList() {
+  /// ---------------- MENU LIST ----------------
+  Widget _buildMenuList() {
     return Obx(() {
       if (controller.loading.value) {
         return const Center(child: CircularProgressIndicator());
       }
-
       if (controller.menuList.isEmpty) {
         return const Center(child: Text("No items found"));
       }
 
-      return ListView.builder(
-        itemCount: controller.menuList.length,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemBuilder: (context, index) {
-          final item = controller.menuList[index];
-
-          return RowFoodCard(
-            menuItem: item,
-            // onQuantityChanged: (p0) =>
-            //     controller.onQuantityChanged(p0, item.id!),
-          );
-        },
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10.0),
+        child: ListView.builder(
+          itemCount: controller.menuList.length,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemBuilder: (context, index) {
+            final menuItem = controller.menuList[index];
+            return RowFoodCard(menuItem: menuItem);
+          },
+        ),
       );
     });
   }

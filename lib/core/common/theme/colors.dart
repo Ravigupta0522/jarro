@@ -27,6 +27,7 @@ class AppColors {
   static const sliderBorderGreen = Color(0xFF008A55);
   static const limeGreen = Color(0xFF36d011);
   static const green = Color(0xFF2e7d32);
+  static const yellow = Color(0xFFFFEB3B);
   static const flashGreen = Color.fromRGBO(46, 125, 50, 1);
   static const orange = Color.fromRGBO(206, 58, 30, 1);
   static const lightOrange = Color.fromRGBO(206, 58, 13, 1);
