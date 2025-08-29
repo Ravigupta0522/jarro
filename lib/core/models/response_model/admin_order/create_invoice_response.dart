@@ -1,0 +1,263 @@
+// To parse this JSON data, do
+//
+//     final createInvoicesResponse = createInvoicesResponseFromJson(jsonString);
+
+import 'dart:convert';
+
+CreateInvoicesResponse createInvoicesResponseFromJson(String str) =>
+    CreateInvoicesResponse.fromJson(json.decode(str));
+
+String createInvoicesResponseToJson(CreateInvoicesResponse data) =>
+    json.encode(data.toJson());
+
+class CreateInvoicesResponse {
+  String? message;
+  Invoice? invoice;
+
+  CreateInvoicesResponse({
+    this.message,
+    this.invoice,
+  });
+
+  factory CreateInvoicesResponse.fromJson(Map<String, dynamic> json) =>
+      CreateInvoicesResponse(
+        message: json["message"],
+        invoice:
+            json["invoice"] == null ? null : Invoice.fromJson(json["invoice"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "message": message,
+        "invoice": invoice?.toJson(),
+      };
+}
+
+class Invoice {
+  String? parentOrderId;
+  String? restaurantId;
+  String? tableId;
+  User? user;
+  List<Item>? items;
+  Charges? charges;
+  Payment? payment;
+  String? id;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  int? v;
+
+  Invoice({
+    this.parentOrderId,
+    this.restaurantId,
+    this.tableId,
+    this.user,
+    this.items,
+    this.charges,
+    this.payment,
+    this.id,
+    this.createdAt,
+    this.updatedAt,
+    this.v,
+  });
+
+  factory Invoice.fromJson(Map<String, dynamic> json) => Invoice(
+        parentOrderId: json["parentOrderId"],
+        restaurantId: json["restaurantId"],
+        tableId: json["tableId"],
+        user: json["user"] == null ? null : User.fromJson(json["user"]),
+        items: json["items"] == null
+            ? []
+            : List<Item>.from(json["items"]!.map((x) => Item.fromJson(x))),
+        charges:
+            json["charges"] == null ? null : Charges.fromJson(json["charges"]),
+        payment:
+            json["payment"] == null ? null : Payment.fromJson(json["payment"]),
+        id: json["_id"],
+        createdAt: json["createdAt"] == null
+            ? null
+            : DateTime.parse(json["createdAt"]),
+        updatedAt: json["updatedAt"] == null
+            ? null
+            : DateTime.parse(json["updatedAt"]),
+        v: json["__v"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "parentOrderId": parentOrderId,
+        "restaurantId": restaurantId,
+        "tableId": tableId,
+        "user": user?.toJson(),
+        "items": items == null
+            ? []
+            : List<dynamic>.from(items!.map((x) => x.toJson())),
+        "charges": charges?.toJson(),
+        "payment": payment?.toJson(),
+        "_id": id,
+        "createdAt": createdAt?.toIso8601String(),
+        "updatedAt": updatedAt?.toIso8601String(),
+        "__v": v,
+      };
+}
+
+class Charges {
+  int? subTotal;
+  List<Tax>? taxes;
+  int? serviceCharge;
+  int? tableCharge;
+  int? discount;
+  double? grandTotal;
+
+  Charges({
+    this.subTotal,
+    this.taxes,
+    this.serviceCharge,
+    this.tableCharge,
+    this.discount,
+    this.grandTotal,
+  });
+
+  factory Charges.fromJson(Map<String, dynamic> json) => Charges(
+        subTotal: json["subTotal"],
+        taxes: json["taxes"] == null
+            ? []
+            : List<Tax>.from(json["taxes"]!.map((x) => Tax.fromJson(x))),
+        serviceCharge: json["serviceCharge"],
+        tableCharge: json["tableCharge"],
+        discount: json["discount"],
+        grandTotal: json["grandTotal"]?.toDouble(),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "subTotal": subTotal,
+        "taxes": taxes == null
+            ? []
+            : List<dynamic>.from(taxes!.map((x) => x.toJson())),
+        "serviceCharge": serviceCharge,
+        "tableCharge": tableCharge,
+        "discount": discount,
+        "grandTotal": grandTotal,
+      };
+}
+
+class Tax {
+  String? name;
+  int? percentage;
+  double? amount;
+  String? id;
+
+  Tax({
+    this.name,
+    this.percentage,
+    this.amount,
+    this.id,
+  });
+
+  factory Tax.fromJson(Map<String, dynamic> json) => Tax(
+        name: json["name"],
+        percentage: json["percentage"],
+        amount: json["amount"]?.toDouble(),
+        id: json["_id"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "percentage": percentage,
+        "amount": amount,
+        "_id": id,
+      };
+}
+
+class Item {
+  String? orderId;
+  String? menuItemId;
+  String? name;
+  String? variantLabel;
+  int? quantity;
+  int? priceAtOrderTime;
+  int? total;
+
+  Item({
+    this.orderId,
+    this.menuItemId,
+    this.name,
+    this.variantLabel,
+    this.quantity,
+    this.priceAtOrderTime,
+    this.total,
+  });
+
+  factory Item.fromJson(Map<String, dynamic> json) => Item(
+        orderId: json["orderId"],
+        menuItemId: json["menuItemId"],
+        name: json["name"],
+        variantLabel: json["variantLabel"],
+        quantity: json["quantity"],
+        priceAtOrderTime: json["priceAtOrderTime"],
+        total: json["total"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "orderId": orderId,
+        "menuItemId": menuItemId,
+        "name": name,
+        "variantLabel": variantLabel,
+        "quantity": quantity,
+        "priceAtOrderTime": priceAtOrderTime,
+        "total": total,
+      };
+}
+
+class Payment {
+  String? method;
+  String? status;
+  String? transactionId;
+  int? paidAmount;
+  dynamic paidAt;
+
+  Payment({
+    this.method,
+    this.status,
+    this.transactionId,
+    this.paidAmount,
+    this.paidAt,
+  });
+
+  factory Payment.fromJson(Map<String, dynamic> json) => Payment(
+        method: json["method"],
+        status: json["status"],
+        transactionId: json["transactionId"],
+        paidAmount: json["paidAmount"],
+        paidAt: json["paidAt"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "method": method,
+        "status": status,
+        "transactionId": transactionId,
+        "paidAmount": paidAmount,
+        "paidAt": paidAt,
+      };
+}
+
+class User {
+  String? userId;
+  String? name;
+  String? mobile;
+
+  User({
+    this.userId,
+    this.name,
+    this.mobile,
+  });
+
+  factory User.fromJson(Map<String, dynamic> json) => User(
+        userId: json["userId"],
+        name: json["name"],
+        mobile: json["mobile"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "userId": userId,
+        "name": name,
+        "mobile": mobile,
+      };
+}

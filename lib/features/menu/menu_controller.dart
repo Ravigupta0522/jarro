@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
@@ -106,16 +107,34 @@ class AppMenuController extends GetxController {
     isAvailable.value = false;
   }
 
-  void onEditMenuTap() async {
+  void onEditMenuTap() {
     isEditMode(true);
     screenTitle(AppStrings.updateMenu);
-    menuNameCtrl.text = selectedMenu()!.name!;
-    descriptionCtrl.text = selectedMenu()!.description ?? "";
-    isAvailable.value = selectedMenu()!.isAvailable ?? false;
-    preparationTimeCtrl.text = selectedMenu()!.preparationTime.toString();
 
-    selectedCategory.value =
-        categories.firstWhereOrNull((e) => e.id == selectedMenu()!.categoryId);
+    menuNameCtrl.text = selectedMenu()!.name ?? '';
+    descriptionCtrl.text = selectedMenu()!.description ?? '';
+    isAvailable.value = selectedMenu()!.isAvailable ?? false;
+    preparationTimeCtrl.text =
+        (selectedMenu()!.preparationTime ?? 0).toString();
+
+    selectedCategory.value = categories.firstWhereOrNull(
+      (e) => e.id == selectedMenu()!.categoryId,
+    );
+
+    // ✅ Only map fields that exist on MenuVariants
+    if ((selectedMenu.value?.variants ?? []).isNotEmpty) {
+      variants.assignAll(
+        selectedMenu.value!.variants!.map((v) => MenuVariants(
+              label: v.label,
+              quantityDesc: v.quantityDesc,
+              price: v.price,
+            )),
+      );
+    } else {
+      variants.assignAll([MenuVariants()]);
+    }
+    variants.refresh();
+
     Get.to(const AddMenuScreen());
   }
 
@@ -142,6 +161,7 @@ class AppMenuController extends GetxController {
         menuNameCtrl.text.trim(),
         int.tryParse(preparationTimeCtrl.text) ?? 0,
         isAvailable.value,
+        jsonEncode(variants.map((e) => e.toJson()).toList()),
       );
 
       Helpers.dismissLoadingWidget();
@@ -210,6 +230,23 @@ class AppMenuController extends GetxController {
       getMenuList();
     } catch (e) {
       ErrorHandler.handleError(e);
+    }
+  }
+
+  Future<void> searchMenu(String query, dynamic qrInfoResponse) async {
+    try {
+      loading(true);
+      var res = await apiService.userGetMenu(
+        UserMenuRequest(
+          restaurantId: qrInfoResponse.value!.table!.restaurant!.id!,
+          query: query,
+        ),
+      );
+      menuList.assignAll(res.menuItems ?? []);
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    } finally {
+      loading(false);
     }
   }
 }

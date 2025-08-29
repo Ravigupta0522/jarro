@@ -67,7 +67,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
       case HomeScreenType.order:
         text = AppStrings.orderheader;
         break;
-      // TODO:(ATIN) add other screen conditions
+
       default:
         text = "Not Defined";
     }

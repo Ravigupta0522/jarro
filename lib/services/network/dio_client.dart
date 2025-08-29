@@ -65,11 +65,9 @@ class DioClient {
         DateTime endTime = DateTime.now();
         Duration executionTime = endTime.difference(startTime);
 
-        debugPrint(
-            '====================================================================');
-        debugPrint(
-            "✅ API Response (${executionTime.inMilliseconds} ms):${response.requestOptions.method} ${response.statusCode}   ${response.requestOptions.uri}");
-        debugPrint("📥 Data: ${response.data}");
+        log('====================================================================');
+        log("✅ API Response (${executionTime.inMilliseconds} ms):${response.requestOptions.method} ${response.statusCode}   ${response.requestOptions.uri}");
+        log("📥 Data: ${response.data}");
         handler.next(response);
       },
       onError: (DioException e, handler) async {

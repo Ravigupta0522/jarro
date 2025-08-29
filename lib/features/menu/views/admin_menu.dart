@@ -1,9 +1,9 @@
 import 'package:vfoods/features/menu/menu_controller.dart';
-import 'package:vfoods/features/menu/views/widgets/menu_widgets.dart';
+import 'package:vfoods/features/menu/views/widgets/admin_menu_widgets.dart';
 import '../../../core/helpers/exports.dart';
 
-class MenuScreen extends GetView<AppMenuController> {
-  const MenuScreen({super.key});
+class AdminMenuScreen extends GetView<AppMenuController> {
+  const AdminMenuScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -2,16 +2,19 @@ import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
 
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
+import 'package:vfoods/core/models/response_model/admin_order/get_invoice_res.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 
 class AdminOrderController extends GetxController {
   final apiService = DioClient().apiService;
   final RxList<AdminOrder> orders = <AdminOrder>[].obs;
+  final Rx<AdminOrder?> selectedOrder = Rx<AdminOrder?>(null);
   final RxBool isLoading = false.obs;
   final RxString errorMessage = "".obs;
   OrderStatus? selectedStatus;
   List<OrderStatus> statusList = OrderStatus.values.toList();
   final Rx<Counts?> orderCounts = Rx<Counts?>(null);
+  Rx<GetInvoicesResponce?> invoiceResponse = Rx<GetInvoicesResponce?>(null);
 
   RxInt totalItem = 0.obs,
       totalPage = 0.obs,
@@ -63,7 +66,9 @@ class AdminOrderController extends GetxController {
         final index = orders.indexWhere((o) => o.id == orderId);
         if (index != -1) {
           orders[index].status = newStatus;
+          selectedOrder.value = orders[index];
           orders.refresh();
+          selectedOrder.refresh();
           log("✅ Order status updated: $orderId to ${newStatus.stringValue}");
           await fetchOrderStatusCount();
         }

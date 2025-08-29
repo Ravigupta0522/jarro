@@ -152,75 +152,68 @@ class MenuItemCard extends GetView<AppMenuController> {
                   title: Text(menuItem.name ?? '', style: f16BoldPrimary),
                   content: SingleChildScrollView(
                     child: Column(
-                      children: controller.menuList
-                          .where((item) =>
-                              item.variants != null &&
-                              item.variants!.isNotEmpty)
-                          .map((menuItem) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Table header
-                            Container(
-                              color: Colors.grey.shade200,
-                              padding: const EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 4),
-                              child: const Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                      flex: 3,
-                                      child: Text("Label",
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.bold))),
-                                  Expanded(
-                                      flex: 3,
-                                      child: Text("Quantity",
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.bold))),
-                                  Expanded(
-                                      flex: 2,
-                                      child: Text("Price",
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.bold))),
-                                ],
-                              ),
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Table header
+                        Container(
+                          color: Colors.grey.shade200,
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 8, horizontal: 4),
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                  flex: 3,
+                                  child: Text("Label",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.bold))),
+                              Expanded(
+                                  flex: 3,
+                                  child: Text("Quantity",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.bold))),
+                              Expanded(
+                                  flex: 2,
+                                  child: Text("Price",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.bold))),
+                            ],
+                          ),
+                        ),
+                        const Divider(height: 1, thickness: 1),
+
+                        // ✅ Only selected menuItem ka variants
+                        ...?menuItem.variants?.map((variant) {
+                          return Container(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 8, horizontal: 4),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                    flex: 3,
+                                    child: Text(
+                                      variant.label.toString(),
+                                      style: f14RegularGrey,
+                                    )),
+                                Expanded(
+                                    flex: 3,
+                                    child: Text(
+                                      variant.quantityDesc.toString(),
+                                      style: f14RegularGrey,
+                                    )),
+                                Expanded(
+                                    flex: 2,
+                                    child: Text(
+                                      variant.price?.toINRCurrency() ?? "-",
+                                      style: f14RegularGrey,
+                                    )),
+                              ],
                             ),
-                            const Divider(height: 1, thickness: 1),
-                            // Table rows
-                            ...menuItem.variants!.map((variant) {
-                              return Container(
-                                padding: const EdgeInsets.symmetric(
-                                    vertical: 8, horizontal: 4),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                        flex: 3,
-                                        child: Text(
-                                          variant.label.toString(),
-                                          style: f14RegularGrey,
-                                        )),
-                                    Expanded(
-                                        flex: 3,
-                                        child: Text(
-                                          variant.quantityDesc.toString(),
-                                          style: f14RegularGrey,
-                                        )),
-                                    Expanded(
-                                        flex: 2,
-                                        child: Text(
-                                          variant.price?.toINRCurrency() ?? "-",
-                                          style: f14RegularGrey,
-                                        )),
-                                  ],
-                                ),
-                              );
-                            }),
-                            const SizedBox(height: 20),
-                          ],
-                        );
-                      }).toList(),
+                          );
+                        }),
+
+                        const SizedBox(height: 20),
+                      ],
                     ),
                   ),
                   actions: [
