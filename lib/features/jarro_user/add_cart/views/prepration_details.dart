@@ -1,23 +1,9 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 
-class UserOrderDetails extends StatelessWidget {
-  final String status;
-  final List<Map<String, dynamic>> items;
-  final double subTotal;
-  final double serviceCharge;
-  final double tableCharge;
-  final double grandTotal;
-  final String specialInstructions;
-
+class UserOrderDetails extends GetView<OrderHistoryController> {
   const UserOrderDetails({
     super.key,
-    required this.status,
-    required this.items,
-    this.subTotal = 0,
-    this.serviceCharge = 0,
-    this.tableCharge = 0,
-    this.grandTotal = 0,
-    this.specialInstructions = "",
   });
 
   @override
@@ -48,10 +34,10 @@ class UserOrderDetails extends StatelessWidget {
                 children: [
                   const Icon(Icons.receipt_long, color: Colors.white, size: 28),
                   horizontalSpace15,
-                  Expanded(
+                  const Expanded(
                     child: Text(
-                      "Your order is currently: $status",
-                      style: const TextStyle(
+                      "Your order is currently: pending",
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: Colors.white,
@@ -92,15 +78,15 @@ class UserOrderDetails extends StatelessWidget {
                   ListView.separated(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: items.length,
+                    itemCount: 2,
                     separatorBuilder: (_, __) =>
                         Divider(color: Colors.grey.shade300),
                     itemBuilder: (_, index) {
-                      final item = items[index];
-                      final name = item['name'] ?? "-";
-                      final quantity = item['quantity'] ?? 0;
-                      final price = item['price'] ?? 0;
-                      final totalPrice = price * quantity;
+                      // final item = items[index];
+                      // final name = item['name'] ?? "-";
+                      // final quantity = item['quantity'] ?? 0;
+                      // final price = item['price'] ?? 0;
+                      // final totalPrice = price * quantity;
 
                       return Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,20 +107,20 @@ class UserOrderDetails extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  name,
+                                  "name",
                                   style: const TextStyle(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 16),
                                 ),
                                 const SizedBox(height: 4),
-                                Text("Qty: $quantity",
+                                Text("Qty: 23423",
                                     style:
                                         TextStyle(color: Colors.grey.shade600)),
                               ],
                             ),
                           ),
                           Text(
-                            "₹$totalPrice",
+                            "₹23",
                             style: const TextStyle(
                                 fontWeight: FontWeight.bold, fontSize: 16),
                           )
@@ -149,28 +135,28 @@ class UserOrderDetails extends StatelessWidget {
             const SizedBox(height: 20),
 
             // --- Special Instructions ---
-            if (specialInstructions.isNotEmpty)
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: Colors.yellow.shade50,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: Colors.yellow.shade200),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.notes, color: Colors.orange),
-                    horizontalSpace15,
-                    Expanded(
-                      child: Text(
-                        specialInstructions,
-                        style: const TextStyle(fontSize: 15),
-                      ),
-                    )
-                  ],
-                ),
+            // if (specialInstructions.isNotEmpty)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.yellow.shade50,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: Colors.yellow.shade200),
               ),
+              child: Row(
+                children: [
+                  const Icon(Icons.notes, color: Colors.orange),
+                  horizontalSpace15,
+                  Expanded(
+                    child: Text(
+                      "specialInstructions",
+                      style: const TextStyle(fontSize: 15),
+                    ),
+                  )
+                ],
+              ),
+            ),
 
             const SizedBox(height: 20),
 
@@ -190,13 +176,11 @@ class UserOrderDetails extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  buildPriceRow("Subtotal", "₹$subTotal"),
-                  if (serviceCharge > 0)
-                    buildPriceRow("Service Charge", "₹$serviceCharge"),
-                  if (tableCharge > 0)
-                    buildPriceRow("Table Charge", "₹$tableCharge"),
+                  buildPriceRow("Subtotal", "₹24524525"),
+                  buildPriceRow("Service Charge", "₹23"),
+                  buildPriceRow("Table Charge", "₹23"),
                   const Divider(),
-                  buildPriceRow("Grand Total", "₹$grandTotal", bold: true),
+                  buildPriceRow("Grand Total", "₹4545", bold: true),
                 ],
               ),
             ),

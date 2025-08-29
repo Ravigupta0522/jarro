@@ -157,27 +157,7 @@ class OrderStatusBottomButton extends StatelessWidget {
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (_) => const UserOrderDetails(
-            status: "Completed",
-            subTotal: 500,
-            serviceCharge: 50,
-            tableCharge: 20,
-            grandTotal: 570,
-            specialInstructions: "Less spicy",
-            items: [
-              {
-                'name': 'Paneer Butter Masala',
-                'quantity': 2,
-                'price': 150,
-              },
-              {
-                'name': 'Garlic Naan',
-                'quantity': 3,
-                'price': 50,
-                'image': '',
-              },
-            ],
-          ),
+          builder: (_) => const UserOrderDetails(),
         ),
       ),
       child: Container(
