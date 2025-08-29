@@ -1,5 +1,4 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/invoice/controller/invoice_controller.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
 import 'package:vfoods/features/invoice/create_invoice.dart';
 
@@ -172,7 +171,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
         Expanded(
           child: PrimaryButton(
             onPressed: () {
-              Get.to(() => CreateInvoiceScreen());
+              Get.to(() => const CreateInvoiceScreen());
             },
             text: "Generate Invoice",
           ),

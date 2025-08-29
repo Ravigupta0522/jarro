@@ -103,7 +103,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         verticalSpace10,
-        Text("Available Options", style: f16RegularBlack),
+        const Text("Available Options", style: f16RegularBlack),
         verticalSpace5,
         Column(
           children: menuItem.variants!.map((variant) {
@@ -153,7 +153,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         verticalSpace15,
-        Text("Description", style: f16RegularBlack),
+        const Text("Description", style: f16RegularBlack),
         verticalSpace5,
         Text(
           menuItem.description!,

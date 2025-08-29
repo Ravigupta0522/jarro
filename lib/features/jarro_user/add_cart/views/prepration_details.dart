@@ -106,9 +106,9 @@ class UserOrderDetails extends GetView<OrderHistoryController> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                const Text(
                                   "name",
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontWeight: FontWeight.w600,
                                       fontSize: 16),
                                 ),
@@ -119,9 +119,9 @@ class UserOrderDetails extends GetView<OrderHistoryController> {
                               ],
                             ),
                           ),
-                          Text(
+                          const Text(
                             "₹23",
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontWeight: FontWeight.bold, fontSize: 16),
                           )
                         ],
@@ -148,10 +148,10 @@ class UserOrderDetails extends GetView<OrderHistoryController> {
                 children: [
                   const Icon(Icons.notes, color: Colors.orange),
                   horizontalSpace15,
-                  Expanded(
+                  const Expanded(
                     child: Text(
                       "specialInstructions",
-                      style: const TextStyle(fontSize: 15),
+                      style: TextStyle(fontSize: 15),
                     ),
                   )
                 ],

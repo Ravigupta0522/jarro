@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 
-class CreateInvoiceScreen extends StatelessWidget {
+class CreateInvoiceScreen extends StatefulWidget {
+  const CreateInvoiceScreen({super.key});
+
+  @override
+  State<CreateInvoiceScreen> createState() => _CreateInvoiceScreenState();
+}
+
+class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
   @override
   Widget build(BuildContext context) {
     final items = [
@@ -32,12 +39,12 @@ class CreateInvoiceScreen extends StatelessWidget {
     };
 
     return Scaffold(
-      backgroundColor: Color(0xFFF0F2F5),
+      backgroundColor: const Color(0xFFF0F2F5),
       body: Center(
         child: SingleChildScrollView(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           child: Container(
-            padding: EdgeInsets.all(24),
+            padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
@@ -45,7 +52,7 @@ class CreateInvoiceScreen extends StatelessWidget {
                 BoxShadow(
                     color: Colors.grey.withOpacity(0.1),
                     blurRadius: 10,
-                    offset: Offset(0, 3))
+                    offset: const Offset(0, 3))
               ],
             ),
             child: Column(
@@ -55,28 +62,28 @@ class CreateInvoiceScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('New Invoice',
+                    const Text('New Invoice',
                         style: TextStyle(
                             fontSize: 28, fontWeight: FontWeight.bold)),
                     TextButton.icon(
                       onPressed: () {},
-                      icon: Icon(Icons.settings),
-                      label: Text('Customize'),
+                      icon: const Icon(Icons.settings),
+                      label: const Text('Customize'),
                       style: TextButton.styleFrom(
                         backgroundColor: Colors.grey[100],
                         foregroundColor: Colors.black54,
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 12),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8)),
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
 
                 // Client & Table
-                Row(
+                const Row(
                   children: [
                     Expanded(
                         child: _CustomTextField(
@@ -87,13 +94,13 @@ class CreateInvoiceScreen extends StatelessWidget {
                             labelText: 'Table*', hintText: 'Table 7')),
                   ],
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
 
-                _CustomTextField(
+                const _CustomTextField(
                     labelText: 'Invoice ID*', hintText: 'INV-02971'),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
 
-                Row(
+                const Row(
                   children: [
                     Expanded(
                         child: _CustomTextField(
@@ -104,15 +111,15 @@ class CreateInvoiceScreen extends StatelessWidget {
                             labelText: 'Payment Due*', hintText: '10 Days')),
                   ],
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
 
-                _CustomTextField(
+                const _CustomTextField(
                     labelText: 'Subject', hintText: 'Dinner Order'),
 
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
 
                 // Table header
-                Row(
+                const Row(
                   children: [
                     Expanded(
                         flex: 2,
@@ -143,7 +150,7 @@ class CreateInvoiceScreen extends StatelessWidget {
                                     TextStyle(fontWeight: FontWeight.bold)))),
                   ],
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: 16),
 
                 // Invoice items
                 Column(
@@ -155,27 +162,27 @@ class CreateInvoiceScreen extends StatelessWidget {
                           Expanded(
                               flex: 2,
                               child: _CustomTextField(hintText: item['name']!)),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Expanded(
                               flex: 2,
                               child:
                                   _CustomTextField(hintText: item['variant']!)),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Expanded(
                               flex: 1,
                               child: _CustomTextField(hintText: item['qty']!)),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Expanded(
                               flex: 1,
                               child:
                                   _CustomTextField(hintText: item['price']!)),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Expanded(
                               flex: 1,
                               child: Align(
                                   alignment: Alignment.centerRight,
                                   child: Text('₹${item['total']}',
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           fontWeight: FontWeight.bold)))),
                         ],
                       ),
@@ -183,23 +190,23 @@ class CreateInvoiceScreen extends StatelessWidget {
                   }).toList(),
                 ),
 
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
 
                 // Action buttons
                 Row(
                   children: [
                     ElevatedButton.icon(
                         onPressed: () {},
-                        icon: Icon(Icons.add),
-                        label: Text('Add Item')),
-                    SizedBox(width: 16),
+                        icon: const Icon(Icons.add),
+                        label: const Text('Add Item')),
+                    const SizedBox(width: 16),
                     ElevatedButton.icon(
                         onPressed: () {},
-                        icon: Icon(Icons.add),
-                        label: Text('Add Expenses')),
+                        icon: const Icon(Icons.add),
+                        label: const Text('Add Expenses')),
                   ],
                 ),
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
 
                 // Summary
                 Align(
@@ -214,18 +221,18 @@ class CreateInvoiceScreen extends StatelessWidget {
                       //     .toList(),
                       // Text('Service Charge: ₹${charges['serviceCharge']}'),
                       // Text('Discount: -₹${charges['discount']}'),
-                      Divider(),
+                      const Divider(),
                       Text('Grand Total: ₹${charges['grandTotal']}',
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontWeight: FontWeight.bold, fontSize: 18)),
                     ],
                   ),
                 ),
 
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
 
                 // Notes
-                _CustomTextField(
+                const _CustomTextField(
                     labelText: 'Notes', hintText: 'Add a note...', maxLines: 4),
               ],
             ),
@@ -241,7 +248,7 @@ class _CustomTextField extends StatelessWidget {
   final String? hintText;
   final int maxLines;
 
-  _CustomTextField({this.labelText, this.hintText, this.maxLines = 1});
+  const _CustomTextField({this.labelText, this.hintText, this.maxLines = 1});
 
   @override
   Widget build(BuildContext context) {
@@ -249,8 +256,8 @@ class _CustomTextField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (labelText != null)
-          Text(labelText!, style: TextStyle(fontWeight: FontWeight.bold)),
-        SizedBox(height: 4),
+          Text(labelText!, style: const TextStyle(fontWeight: FontWeight.bold)),
+        const SizedBox(height: 4),
         TextField(
           maxLines: maxLines,
           decoration: InputDecoration(
@@ -260,7 +267,8 @@ class _CustomTextField extends StatelessWidget {
             border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
                 borderSide: BorderSide.none),
-            contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           ),
         ),
       ],
