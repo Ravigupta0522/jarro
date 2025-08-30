@@ -22,54 +22,81 @@ class CartScreen extends GetView<UserOrderController> {
       iconTheme: const IconThemeData(color: AppColors.white),
       title: const Align(
         alignment: Alignment.topLeft,
-        child: Text(AppStrings.myCart, style: f18BoldWhite),
+        child: Text(AppStrings.myCart, style: f20BoldWhite),
       ),
-      centerTitle: true,
-      backgroundColor: AppColors.primary,
+      centerTitle: false,
+      backgroundColor: AppColors.green,
+      elevation: 4,
+      shadowColor: Colors.black26,
     );
   }
 
   // ------------------- Cart Body -------------------
   Widget _cartBody() {
-    return ListView(
-      children: [
-        Obx(() {
-          if (controller.menuCartList.isEmpty) {
-            return const Center(
-              child: Text(
-                AppStrings.yourBasketEmpty,
-                style: f16BoldBlack,
-              ),
-            );
-          }
+    return Obx(() {
+      if (controller.menuCartList.isEmpty) {
+        return SizedBox(
+          height: Get.height -
+              kToolbarHeight -
+              100, // screen height minus appbar+padding
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min, // important: content height
+              mainAxisAlignment: MainAxisAlignment.center, // center vertically
+              children: [
+                const Icon(Icons.shopping_cart_outlined,
+                    size: 80, color: AppColors.grey400),
+                verticalSpace20,
+                const Text(
+                  AppStrings.yourBasketEmpty,
+                  style: f16BoldBoldGrey,
+                ),
+                verticalSpace10,
+                TextButton(
+                  onPressed: () {
+                    Get.back();
+                  },
+                  child: Text(
+                    AppStrings.addSomeItems,
+                    style: f14RegularGrey,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
 
-          return Container(
-            margin: const EdgeInsets.all(10),
-            padding: const EdgeInsets.all(10),
+      return ListView(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: AppColors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: const [
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
                 BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 8,
-                  offset: Offset(0, 3),
+                  color: Colors.black.withOpacity(0.08),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
             child: Column(
               children: [
                 _cartItemsList(),
-                verticalSpace5,
+                verticalSpace10,
                 _addMoreItemRow(),
-                verticalSpace20,
+                verticalSpace10,
                 _addInstructionsButton(),
               ],
             ),
-          );
-        }),
-      ],
-    );
+          ),
+        ],
+      );
+    });
   }
 
   // ------------------- Cart Items List -------------------
@@ -78,7 +105,7 @@ class CartScreen extends GetView<UserOrderController> {
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: controller.menuCartList.length,
-      separatorBuilder: (_, __) => verticalSpace10,
+      separatorBuilder: (_, __) => verticalSpace15,
       itemBuilder: (context, index) {
         return _cartItem(controller.menuCartList[index]);
       },
@@ -86,11 +113,14 @@ class CartScreen extends GetView<UserOrderController> {
   }
 
   Widget _cartItem(CartMenuItem menuItem) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 15),
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        // color: AppColors.grey300,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _cartItemInfo(menuItem),
           _cartItemActions(menuItem),
@@ -100,30 +130,23 @@ class CartScreen extends GetView<UserOrderController> {
   }
 
   Widget _cartItemInfo(CartMenuItem menuItem) {
-    return Row(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text("🟢", style: f14BoldBlack),
-        horizontalSpace10,
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(menuItem.name ?? '', style: f16BoldBlack),
-            verticalSpace5,
-            Text("🕒 ${menuItem.preparationTime} min", style: f12RegularGrey),
-            Text(
-              '${menuItem.variant?.label} ${menuItem.variant?.quantityDesc}',
-              style: f12BoldBlack,
-            )
-          ],
-        ),
+        Text(menuItem.name ?? '', style: f16BoldBlack),
+        verticalSpace5,
+        Text("🕒 ${menuItem.preparationTime} min", style: f14RegularGrey),
+        verticalSpace5,
+        if (menuItem.variant != null)
+          Text(
+            '${menuItem.variant?.label} ${menuItem.variant?.quantityDesc}',
+            style: f14BoldBlack,
+          ),
       ],
     );
   }
 
-  Widget _cartItemActions(
-    menuItem,
-  ) {
+  Widget _cartItemActions(CartMenuItem menuItem) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -148,7 +171,7 @@ class CartScreen extends GetView<UserOrderController> {
         ),
         verticalSpace5,
         Text(
-          "₹${((menuItem.price ?? 0) * (menuItem.quantity ?? 1)).toStringAsFixed(2)}",
+          "₹${((menuItem.price) * (menuItem.quantity)).toStringAsFixed(2)}",
           style: f14BoldBlack,
         ),
       ],
@@ -162,9 +185,17 @@ class CartScreen extends GetView<UserOrderController> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          const Icon(Icons.add, color: AppColors.primary),
+          Container(
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              color: AppColors.green.withOpacity(0.15),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: const Icon(Icons.add, color: AppColors.green),
+          ),
           horizontalSpace5,
-          const Text(AppStrings.addmoreitem, style: f14RegularBlack),
+          Text(AppStrings.addMoreItems,
+              style: f14BoldBlack.copyWith(color: AppColors.green)),
         ],
       ),
     );
@@ -187,31 +218,29 @@ class CartScreen extends GetView<UserOrderController> {
         );
       }
 
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Icon(Icons.notes, size: 20),
-          horizontalSpace5,
-          Expanded(
-            child: GestureDetector(
-              onTap: _instructionBottomSheet,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(AppStrings.noteForRestaurant,
-                      style: f14RegularBlack),
-                  verticalSpace5,
-                  Text(
-                    controller.instructionCntr.text,
-                    style: f14RegularGrey,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
-            ),
+      return GestureDetector(
+        onTap: _instructionBottomSheet,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
           ),
-        ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(AppStrings.noteForRestaurant,
+                  style: f14BoldBlack.copyWith(color: AppColors.black60)),
+              verticalSpace5,
+              Text(
+                controller.instructionCntr.text,
+                style: f14RegularGrey,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ),
       );
     });
   }
@@ -229,15 +258,17 @@ class CartScreen extends GetView<UserOrderController> {
           color: AppColors.white,
           boxShadow: [
             BoxShadow(
-                color: Colors.black12, blurRadius: 6, offset: Offset(0, -2))
+                color: Colors.black12, blurRadius: 8, offset: Offset(0, -3))
           ],
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-                "₹${totalPrice.toStringAsFixed(2)}\n${controller.menuCartList.length} item(s)",
-                style: f16BoldBlack),
+              "₹${totalPrice.toStringAsFixed(2)} • ${controller.menuCartList.length} item(s)",
+              style: f16BoldBlack,
+            ),
             _placeOrderButton(),
           ],
         ),
@@ -255,9 +286,9 @@ class CartScreen extends GetView<UserOrderController> {
         _showUserDetailsDialog();
       },
       text: AppStrings.placeOrder,
-      width: 200,
+      width: 180,
       height: 50,
-      backgroundColor: AppColors.primary,
+      backgroundColor: AppColors.green,
       foregroundColor: AppColors.white,
       rightIcon: Icons.arrow_forward_ios_outlined,
     );
@@ -339,22 +370,24 @@ class CartScreen extends GetView<UserOrderController> {
             Row(
               children: [
                 Expanded(
-                  child: PrimaryButton(
-                    text: AppStrings.save,
-                    onPressed: () {
-                      Get.back();
-                      controller.updateUI.toggle();
-                    },
-                  ),
-                ),
-                horizontalSpace10,
-                Expanded(
                   child: OutlinedPrimaryButton(
+                    borderColor: AppColors.green,
                     text: AppStrings.clear,
                     onPressed: () {
                       controller.instructionCntr.clear();
                       controller.updateUI.toggle();
                       Get.back();
+                    },
+                  ),
+                ),
+                horizontalSpace10,
+                Expanded(
+                  child: PrimaryButton(
+                    backgroundColor: AppColors.green,
+                    text: AppStrings.save,
+                    onPressed: () {
+                      Get.back();
+                      controller.updateUI.toggle();
                     },
                   ),
                 ),

@@ -143,7 +143,8 @@ class AppStrings {
   static const addInstructions = 'Add Instructions';
   static const writeInstructions = 'Write your instructions here';
   static const instructions = 'Instructions';
-  static const addmoreitem = 'Add more items';
+  static const addMoreItems = 'Add more items';
+  static const addSomeItems = 'Add some items';
 
   static const clear = 'Clear';
 
