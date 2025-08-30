@@ -98,7 +98,7 @@ class RowFoodCard extends GetView<UserOrderController> {
     if (menuItem.preparationTime == null) return const SizedBox();
     return Row(
       children: [
-        Icon(Icons.access_time, size: 16, color: AppColors.orange),
+        const Icon(Icons.access_time, size: 16, color: AppColors.orange),
         horizontalSpace5,
         Text(
           "${menuItem.preparationTime} min",
