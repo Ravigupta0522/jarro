@@ -203,10 +203,11 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
   void _showUserDetailsDialog() {
     Get.dialog(
+      // ignore: deprecated_member_use
       WillPopScope(
         onWillPop: () async {
-          Get.back(); // Close dialog only
-          return false; // Don't pop screen
+          Get.back();
+          return false;
         },
         child: AlertDialog(
           shape:
