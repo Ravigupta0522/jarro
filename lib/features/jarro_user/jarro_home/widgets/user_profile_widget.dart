@@ -215,7 +215,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           title: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(AppStrings.enterYourDetails, style: f20BoldBlack),
+              const Text(AppStrings.enterYourDetails, style: f20BoldBlack),
               GestureDetector(
                 onTap: () => Get.back(), // Only close dialog
                 child: const Icon(Icons.close, color: AppColors.grey),

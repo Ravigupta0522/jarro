@@ -1,277 +1,356 @@
-import 'package:flutter/material.dart';
+import 'dart:developer';
 
-class CreateInvoiceScreen extends StatefulWidget {
+import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/invoice/controller/invoice_controller.dart';
+import 'package:vfoods/features/orders/admin_order_controller.dart';
+
+class CreateInvoiceScreen extends GetView<InvoiceController> {
   const CreateInvoiceScreen({super.key});
 
   @override
-  State<CreateInvoiceScreen> createState() => _CreateInvoiceScreenState();
-}
-
-class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
-  @override
   Widget build(BuildContext context) {
-    final items = [
-      {
-        'name': 'Burger',
-        'variant': 'Chicken & Cheese',
-        'qty': '2',
-        'price': '250',
-        'total': '500'
-      },
-      {
-        'name': 'Pizza',
-        'variant': 'Pepperoni',
-        'qty': '1',
-        'price': '500',
-        'total': '500'
-      },
-    ];
+    final adminOrderCtrl = Get.find<AdminOrderController>();
+    final order = adminOrderCtrl.selectedOrder.value;
 
-    final charges = {
-      'subTotal': '1000',
-      'serviceCharge': '100',
-      'discount': '50',
-      'taxes': [
-        {'name': 'CGST', 'percentage': 5, 'amount': '50'},
-        {'name': 'SGST', 'percentage': 5, 'amount': '50'},
-      ],
-      'grandTotal': '1150',
-    };
+    if (order == null) {
+      return AppScaffold(
+        body: const Center(child: Text(AppStrings.noOrderSelected)),
+      );
+    }
+
+    controller.initControllers(order);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF0F2F5),
-      body: Center(
-        child: SingleChildScrollView(
+      backgroundColor: Colors.grey.shade100,
+      body: Obx(
+        () => SingleChildScrollView(
           padding: const EdgeInsets.all(16),
-          child: Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                    color: Colors.grey.withOpacity(0.1),
-                    blurRadius: 10,
-                    offset: const Offset(0, 3))
-              ],
+          child: Card(
+            elevation: 2,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Header
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: AbsorbPointer(
+                absorbing: controller.loading.value,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('New Invoice',
-                        style: TextStyle(
-                            fontSize: 28, fontWeight: FontWeight.bold)),
-                    TextButton.icon(
-                      onPressed: () {},
-                      icon: const Icon(Icons.settings),
-                      label: const Text('Customize'),
-                      style: TextButton.styleFrom(
-                        backgroundColor: Colors.grey[100],
-                        foregroundColor: Colors.black54,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 12),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8)),
-                      ),
-                    ),
+                    // 🔹 Header Section
+                    _buildHeader(),
+
+                    // 🔹 Invoice & Order Info
+                    _buildOrderInfo(order),
+
+                    verticalSpace12,
+
+                    // 🔹 User TextFields
+                    _buildUserFields(),
+
+                    verticalSpace10,
+
+                    // 🔹 Table Info
+                    _buildTableFields(order),
+
+                    verticalSpace12,
+
+                    // 🔹 Items List
+                    _buildItemHeader(),
+                    _buildItemList(order),
+
+                    verticalSpace20,
+
+                    // 🔹 Charges Section
+                    _buildCharges(order),
+
+                    verticalSpace20,
+
+                    // 🔹 Create Button
+                    _buildCreateInvoiceButton(order),
                   ],
                 ),
-                const SizedBox(height: 24),
-
-                // Client & Table
-                const Row(
-                  children: [
-                    Expanded(
-                        child: _CustomTextField(
-                            labelText: 'Client*', hintText: 'John Doe')),
-                    SizedBox(width: 16),
-                    Expanded(
-                        child: _CustomTextField(
-                            labelText: 'Table*', hintText: 'Table 7')),
-                  ],
-                ),
-                const SizedBox(height: 16),
-
-                const _CustomTextField(
-                    labelText: 'Invoice ID*', hintText: 'INV-02971'),
-                const SizedBox(height: 16),
-
-                const Row(
-                  children: [
-                    Expanded(
-                        child: _CustomTextField(
-                            labelText: 'Issue Date*', hintText: '27/08/2025')),
-                    SizedBox(width: 16),
-                    Expanded(
-                        child: _CustomTextField(
-                            labelText: 'Payment Due*', hintText: '10 Days')),
-                  ],
-                ),
-                const SizedBox(height: 16),
-
-                const _CustomTextField(
-                    labelText: 'Subject', hintText: 'Dinner Order'),
-
-                const SizedBox(height: 24),
-
-                // Table header
-                const Row(
-                  children: [
-                    Expanded(
-                        flex: 2,
-                        child: Text('Item Name',
-                            style: TextStyle(fontWeight: FontWeight.bold))),
-                    SizedBox(width: 8),
-                    Expanded(
-                        flex: 2,
-                        child: Text('Variant',
-                            style: TextStyle(fontWeight: FontWeight.bold))),
-                    SizedBox(width: 8),
-                    Expanded(
-                        flex: 1,
-                        child: Text('Qty',
-                            style: TextStyle(fontWeight: FontWeight.bold))),
-                    SizedBox(width: 8),
-                    Expanded(
-                        flex: 1,
-                        child: Text('Price',
-                            style: TextStyle(fontWeight: FontWeight.bold))),
-                    SizedBox(width: 8),
-                    Expanded(
-                        flex: 1,
-                        child: Align(
-                            alignment: Alignment.centerRight,
-                            child: Text('Total',
-                                style:
-                                    TextStyle(fontWeight: FontWeight.bold)))),
-                  ],
-                ),
-                const SizedBox(height: 16),
-
-                // Invoice items
-                Column(
-                  children: items.map((item) {
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: Row(
-                        children: [
-                          Expanded(
-                              flex: 2,
-                              child: _CustomTextField(hintText: item['name']!)),
-                          const SizedBox(width: 8),
-                          Expanded(
-                              flex: 2,
-                              child:
-                                  _CustomTextField(hintText: item['variant']!)),
-                          const SizedBox(width: 8),
-                          Expanded(
-                              flex: 1,
-                              child: _CustomTextField(hintText: item['qty']!)),
-                          const SizedBox(width: 8),
-                          Expanded(
-                              flex: 1,
-                              child:
-                                  _CustomTextField(hintText: item['price']!)),
-                          const SizedBox(width: 8),
-                          Expanded(
-                              flex: 1,
-                              child: Align(
-                                  alignment: Alignment.centerRight,
-                                  child: Text('₹${item['total']}',
-                                      style: const TextStyle(
-                                          fontWeight: FontWeight.bold)))),
-                        ],
-                      ),
-                    );
-                  }).toList(),
-                ),
-
-                const SizedBox(height: 24),
-
-                // Action buttons
-                Row(
-                  children: [
-                    ElevatedButton.icon(
-                        onPressed: () {},
-                        icon: const Icon(Icons.add),
-                        label: const Text('Add Item')),
-                    const SizedBox(width: 16),
-                    ElevatedButton.icon(
-                        onPressed: () {},
-                        icon: const Icon(Icons.add),
-                        label: const Text('Add Expenses')),
-                  ],
-                ),
-                const SizedBox(height: 24),
-
-                // Summary
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text('Subtotal: ₹${charges['subTotal']}'),
-                      // ...charges['taxes']
-                      //     .map<Widget>((tax) => Text(
-                      //         '${tax['name']} (${tax['percentage']}%): ₹${tax['amount']}'))
-                      //     .toList(),
-                      // Text('Service Charge: ₹${charges['serviceCharge']}'),
-                      // Text('Discount: -₹${charges['discount']}'),
-                      const Divider(),
-                      Text('Grand Total: ₹${charges['grandTotal']}',
-                          style: const TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 18)),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(height: 24),
-
-                // Notes
-                const _CustomTextField(
-                    labelText: 'Notes', hintText: 'Add a note...', maxLines: 4),
-              ],
+              ),
             ),
           ),
         ),
       ),
     );
   }
-}
 
-class _CustomTextField extends StatelessWidget {
-  final String? labelText;
-  final String? hintText;
-  final int maxLines;
-
-  const _CustomTextField({this.labelText, this.hintText, this.maxLines = 1});
-
-  @override
-  Widget build(BuildContext context) {
+  // 🔹 Header Section
+  Widget _buildHeader() {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (labelText != null)
-          Text(labelText!, style: const TextStyle(fontWeight: FontWeight.bold)),
-        const SizedBox(height: 4),
-        TextField(
-          maxLines: maxLines,
-          decoration: InputDecoration(
-            hintText: hintText,
-            fillColor: Colors.grey[100],
-            filled: true,
-            border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide.none),
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        const Center(
+          child: Column(
+            children: [
+              Text(AppStrings.restaurantName, style: f20BoldBlack),
+              SizedBox(height: 4),
+              Text(AppStrings.taxInvoice, style: f16BoldBoldGrey),
+            ],
+          ),
+        ),
+        Text(
+            "${AppStrings.date}: ${DateTime.now().toLocal().toString().split(' ')[0]}"),
+        const Divider(thickness: 1.2),
+      ],
+    );
+  }
+
+  // 🔹 Invoice & Order Info
+  Widget _buildOrderInfo(order) {
+    return Row(
+      children: [
+        Expanded(
+          child: AppTextField(
+            textEditingController:
+                TextEditingController(text: order.orderNumber ?? ''),
+            titleText: AppStrings.orderNo,
+            readOnly: true,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: AppTextField(
+            textEditingController: TextEditingController(
+                text: "INV-${order.id?.substring(0, 5) ?? ''}"),
+            titleText: AppStrings.invoiceId,
+            readOnly: true,
           ),
         ),
       ],
+    );
+  }
+
+  // 🔹 User TextFields
+  Widget _buildUserFields() {
+    return Row(
+      children: [
+        Expanded(
+          child: AppTextField(
+            textEditingController: controller.userNameCtrl,
+            titleText: AppStrings.customerName,
+          ),
+        ),
+        horizontalSpace12,
+        Expanded(
+          child: AppTextField(
+            textEditingController: controller.userMobileCtrl,
+            titleText: AppStrings.mobile,
+            keyboardType: TextInputType.phone,
+          ),
+        ),
+      ],
+    );
+  }
+
+  // 🔹 Table Info
+  Widget _buildTableFields(order) {
+    return Row(
+      children: [
+        Expanded(
+          child: AppTextField(
+            textEditingController: TextEditingController(
+              text: order.tableId?.tableNumber ?? "T01",
+            ),
+            titleText: AppStrings.tableNumber,
+            readOnly: true,
+          ),
+        ),
+        horizontalSpace12,
+        Expanded(
+          child: AppTextField(
+            textEditingController: TextEditingController(
+              text: order.tableId?.tableNumber ?? "T01",
+            ),
+            titleText: AppStrings.tableNumber,
+            readOnly: true,
+          ),
+        ),
+      ],
+    );
+  }
+
+  // 🔹 Item Header
+  Widget _buildItemHeader() {
+    return Container(
+      color: Colors.grey.shade200,
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+      child: const Row(
+        children: [
+          Expanded(
+              flex: 3,
+              child: Text(AppStrings.name,
+                  style: TextStyle(fontWeight: FontWeight.bold))),
+          Expanded(
+              flex: 2,
+              child: Text(AppStrings.variant,
+                  style: TextStyle(fontWeight: FontWeight.bold))),
+          Expanded(
+              flex: 1,
+              child: Text(AppStrings.qty,
+                  style: TextStyle(fontWeight: FontWeight.bold))),
+          Expanded(
+              flex: 1,
+              child: Text(AppStrings.price,
+                  style: TextStyle(fontWeight: FontWeight.bold))),
+          Expanded(
+              flex: 1,
+              child: Text(AppStrings.total,
+                  style: TextStyle(fontWeight: FontWeight.bold))),
+        ],
+      ),
+    );
+  }
+
+  // 🔹 Items List
+  Widget _buildItemList(order) {
+    return ListView.builder(
+      itemCount: order.items?.length ?? 0,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemBuilder: (context, index) {
+        final item = order.items![index];
+        final qty = item.quantity ?? 1;
+        final price = item.priceAtOrderTime ?? 0;
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: AppTextField(
+                  textEditingController: TextEditingController(
+                    text: item.menuItemId?.name ?? '',
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                flex: 2,
+                child: AppTextField(
+                  textEditingController: TextEditingController(
+                    text: item.variantLabel ?? '',
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                flex: 1,
+                child: AppTextField(
+                  textEditingController: TextEditingController(
+                    text: qty.toString(),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                flex: 1,
+                child: AppTextField(
+                  textEditingController: TextEditingController(
+                    text: price.toString(),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                flex: 1,
+                child: AppTextField(
+                  textEditingController: TextEditingController(
+                    text: (qty * price).toString(),
+                  ),
+                  readOnly: true,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  // 🔹 Charges Section
+  Widget _buildCharges(order) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _sectionTitle(AppStrings.chargesSummary),
+        _chargeRow(AppStrings.subTotal, "₹${order.charges?.subTotal ?? 0}"),
+        ...?order.charges?.taxes?.map(
+          (t) => _chargeRow("${t.name} (${t.percentage}%)", "₹${t.amount}"),
+        ),
+        _chargeRow(
+            AppStrings.serviceCharge, "₹${order.charges?.serviceCharge ?? 0}"),
+        _chargeRow(
+            AppStrings.tableCharge, "₹${order.charges?.tableCharge ?? 0}"),
+        _chargeRow(AppStrings.discount, "-₹${order.charges?.discount ?? 0}"),
+        const Divider(thickness: 1.2),
+        _chargeRow(AppStrings.grandTotal, "₹${order.charges?.grandTotal ?? 0}",
+            bold: true),
+      ],
+    );
+  }
+
+  // 🔹 Create Invoice Button
+  // Widget _buildCreateInvoiceButton(order) {
+  //   return SizedBox(
+  //     width: double.infinity,
+  //     height: 48,
+  //     child: ElevatedButton.icon(
+  //       style: ElevatedButton.styleFrom(
+  //         backgroundColor: AppColors.primary,
+  //         shape:
+  //             RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+  //       ),
+  //       onPressed: () => controller.handleCreateInvoice(order),
+  //       icon: const Icon(Icons.receipt, color: AppColors.white),
+  //       label: Obx(
+  //         () => controller.loading.value
+  //             ? const SizedBox(
+  //                 height: 20,
+  //                 width: 20,
+  //                 child: CircularProgressIndicator(
+  //                     strokeWidth: 2, color: AppColors.white),
+  //               )
+  //             : const Text(AppStrings.createInvoice, style: f16RegularWhite),
+  //       ),
+  //     ),
+  //   );
+  // }
+// 🔹 Create Invoice Button
+  Widget _buildCreateInvoiceButton(order) {
+    return PrimaryButton(
+      onPressed: () => {
+        log("Create Invoice Button Pressed"),
+        controller.handleCreateInvoice(order),
+      },
+      text: AppStrings.createInvoice,
+    );
+  }
+
+  // 🔹 Helpers
+  Widget _sectionTitle(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Text(title, style: f16BoldPrimary),
+    );
+  }
+
+  Widget _chargeRow(String label, String value, {bool bold = false}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label,
+              style: TextStyle(
+                  fontWeight: bold ? FontWeight.bold : FontWeight.normal)),
+          Text(value,
+              style: TextStyle(
+                  fontWeight: bold ? FontWeight.bold : FontWeight.normal)),
+        ],
+      ),
     );
   }
 }

@@ -70,6 +70,7 @@ const f16RegularRed = AppTextStyle(16, regular, AppColors.red);
 
 const f18RegularWhite = AppTextStyle(18, regular, AppColors.white);
 const f18BoldBlack = AppTextStyle(18, bold, AppColors.black);
+const f18BoldPrimary = AppTextStyle(18, bold, AppColors.primary);
 const f18BoldWhite = AppTextStyle(18, bold, AppColors.white);
 const f18BoldGreen = AppTextStyle(18, bold, AppColors.green);
 

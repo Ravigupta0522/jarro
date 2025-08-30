@@ -56,7 +56,7 @@ class CartScreen extends GetView<UserOrderController> {
                   onPressed: () {
                     Get.back();
                   },
-                  child: Text(
+                  child: const Text(
                     AppStrings.addSomeItems,
                     style: f14RegularGrey,
                     textAlign: TextAlign.center,

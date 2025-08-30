@@ -207,6 +207,30 @@ class AppStrings {
   static const description = "Description";
   static const preparationTime = "Preparation Time";
 
+  //Invoice Screen
+  static const noOrderSelected = "No order selected";
+  static const createInvoice = "Create Invoice";
+  static const restaurantName = "vFoods Restaurant";
+  static const taxInvoice = "Tax Invoice";
+  static const date = "Date";
+  static const orderNo = "Order No.";
+  static const invoiceId = "Invoice ID";
+  static const customerName = "Name";
+  static const mobile = "Mobile";
+  static const tableNumber = "Table Number";
+  static const variant = "Variant";
+  static const qty = "Qty";
+  static const price = "Price";
+  static const chargesSummary = "Charges Summary";
+  static const subTotal = "Subtotal";
+  static const serviceCharge = "Service Charge";
+  static const tableCharge = "Table Charge";
+  static const paymentInfo = "Payment Info";
+  static const method = "Method";
+  static const txnId = "Txn ID";
+  static const paidAmount = "Paid Amount";
+  static const notes = "Notes";
+
   //error handler
   static const String someThingWentWrong =
       "Something went wrong. Please try again.";

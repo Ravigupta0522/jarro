@@ -77,10 +77,12 @@ class OrderItem {
 }
 
 class UserInfo {
+  String? userId;
   String? name;
   String? mobile;
 
   UserInfo({
+    this.userId,
     this.name,
     this.mobile,
   });
@@ -88,10 +90,12 @@ class UserInfo {
   factory UserInfo.fromJson(Map<String, dynamic> json) => UserInfo(
         name: json["name"],
         mobile: json["mobile"],
+        userId: json["userId"],
       );
 
   Map<String, dynamic> toJson() => {
         "name": name,
         "mobile": mobile,
+        "userId": userId,
       };
 }

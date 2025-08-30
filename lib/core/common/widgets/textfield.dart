@@ -21,6 +21,7 @@ class AppTextField extends StatefulWidget {
   final bool? enabled;
   final String titleText;
   final String? hintText;
+  final String? labelText;
   final TextStyle hintStyle;
   final String? semanticLabel;
   final bool isShowErrorBorder;
@@ -63,6 +64,7 @@ class AppTextField extends StatefulWidget {
     this.enabled,
     this.titleText = '',
     this.hintText,
+    this.labelText,
     this.isShowErrorBorder = false,
     this.autocorrect = true,
     this.semanticLabel = 'InputText',
@@ -152,6 +154,7 @@ class _AppTextFieldState extends State<AppTextField> {
       errorText: _errorText(),
       errorStyle: widget.errorStyle,
       hintText: widget.hintText,
+      labelText: widget.labelText,
       hintStyle: widget.hintStyle,
       errorMaxLines: 2,
     );

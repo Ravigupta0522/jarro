@@ -112,14 +112,14 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: f10RegularBlack),
+              Text(title, style: f14BoldBlack),
               verticalSpace10,
               Text(value, style: f12SemiboldBlack),
               verticalSpace5,
               Text(
                 change,
                 style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 11,
                   color: change.contains("+") ? Colors.green : Colors.red,
                 ),
               ),

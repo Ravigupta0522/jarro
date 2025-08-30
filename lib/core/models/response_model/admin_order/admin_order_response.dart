@@ -178,12 +178,14 @@ class Item {
   int? quantity;
   double? priceAtOrderTime;
   String? id;
+  String? variantLabel;
 
   Item({
     this.menuItemId,
     this.quantity,
     this.priceAtOrderTime,
     this.id,
+    this.variantLabel,
   });
 
   factory Item.fromJson(Map<String, dynamic> json) => Item(
@@ -193,6 +195,7 @@ class Item {
         quantity: json["quantity"],
         priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
         id: json["_id"],
+        variantLabel: json["variantLabel"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -200,6 +203,7 @@ class Item {
         "quantity": quantity,
         "priceAtOrderTime": priceAtOrderTime,
         "_id": id,
+        "variantLabel": variantLabel,
       };
 }
 

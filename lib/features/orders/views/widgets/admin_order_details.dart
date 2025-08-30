@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/invoice/controller/invoice_controller.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
 import 'package:vfoods/features/invoice/create_invoice.dart';
 
@@ -29,7 +30,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       children: [
         Text(
           "Order ID: ${controller.selectedOrder.value?.orderNumber ?? "-"}",
-          style: f18BoldBlack,
+          style: f18BoldPrimary,
         ),
         Text(
           Helpers.format(
@@ -71,9 +72,10 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Customer Info", style: f16BoldBlack),
-          verticalSpace10,
+          const Text("Customer Info", style: f16BoldPrimary),
+          verticalSpace5,
           Text(user?.name ?? "-", style: f14SemiboldBlack),
+          verticalSpace5,
           Text(user?.mobile ?? "-", style: f14RegularGrey),
         ],
       ),
@@ -85,7 +87,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Order Items", style: f16BoldBlack),
+          const Text("Order Items", style: f16BoldPrimary),
           verticalSpace10,
           Table(
             columnWidths: const {
@@ -130,7 +132,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Special Instructions", style: f14BoldBlack),
+          const Text("Special Instructions", style: f14BoldPrimary),
           verticalSpace10,
           Text("-> $instructions", style: f14RegularGrey),
         ],
@@ -148,7 +150,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text("Charges", style: f16BoldBlack),
+              const Text("Charges", style: f16BoldPrimary),
               verticalSpace10,
               _chargeRow("Subtotal", "₹${charges?.subTotal ?? 0}"),
               _chargeRow("Tax", "₹${charges?.taxes ?? 0}"),
@@ -171,7 +173,8 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
         Expanded(
           child: PrimaryButton(
             onPressed: () {
-              Get.to(() => const CreateInvoiceScreen());
+              Get.to(() => const CreateInvoiceScreen(),
+                  binding: BindingsBuilder.put(() => InvoiceController()));
             },
             text: "Generate Invoice",
           ),
@@ -253,7 +256,7 @@ class OrderStatusProgress extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Order Progress", style: f16BoldBlack),
+          const Text("Order Progress", style: f16BoldPrimary),
           verticalSpace10,
           Stack(
             alignment: Alignment.center,
