@@ -210,6 +210,7 @@ class AppStrings {
   //Invoice Screen
   static const noOrderSelected = "No order selected";
   static const createInvoice = "Create Invoice";
+  static const printInvoice = "Print Invoice";
   static const restaurantName = "vFoods Restaurant";
   static const taxInvoice = "Tax Invoice";
   static const date = "Date";

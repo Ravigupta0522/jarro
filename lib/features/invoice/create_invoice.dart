@@ -64,10 +64,15 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
                     // 🔹 Charges Section
                     _buildCharges(order),
 
-                    verticalSpace20,
-
+                    Divider(
+                      thickness: 1.2,
+                      color: Colors.grey.shade300,
+                    ),
+                    verticalSpace30,
                     // 🔹 Create Button
-                    _buildCreateInvoiceButton(order),
+                    Align(
+                        alignment: Alignment.center,
+                        child: _buildCreateInvoiceButton(order)),
                   ],
                 ),
               ),
@@ -325,7 +330,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
         log("Create Invoice Button Pressed"),
         controller.handleCreateInvoice(order),
       },
-      text: AppStrings.createInvoice,
+      text: AppStrings.printInvoice,
     );
   }
 
