@@ -20,7 +20,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
 
     controller.initControllers(order);
 
-    return Scaffold(
+    return AppScaffold(
       backgroundColor: Colors.grey.shade100,
       body: Obx(
         () => SingleChildScrollView(
