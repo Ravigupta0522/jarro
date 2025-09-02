@@ -157,6 +157,8 @@ class _AppTextFieldState extends State<AppTextField> {
       labelText: widget.labelText,
       hintStyle: widget.hintStyle,
       errorMaxLines: 2,
+      isDense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
     );
   }
 

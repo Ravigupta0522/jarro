@@ -1,83 +1,83 @@
 import 'dart:developer';
-
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/invoice/controller/invoice_controller.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
 
-class CreateInvoiceScreen extends GetView<InvoiceController> {
+class CreateInvoiceScreen extends StatefulWidget {
   const CreateInvoiceScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final adminOrderCtrl = Get.find<AdminOrderController>();
+  State<CreateInvoiceScreen> createState() => _CreateInvoiceScreenState();
+}
+
+class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
+  final controller = Get.find<InvoiceController>();
+  final adminOrderCtrl = Get.find<AdminOrderController>();
+
+  @override
+  void initState() {
+    super.initState();
     final order = adminOrderCtrl.selectedOrder.value;
-
-    if (order == null) {
-      return AppScaffold(
-        body: const Center(child: Text(AppStrings.noOrderSelected)),
-      );
+    if (order != null) {
+      controller.initControllers(order);
     }
+  }
 
-    controller.initControllers(order);
-
+  @override
+  Widget build(BuildContext context) {
+    final order = adminOrderCtrl.selectedOrder.value;
     return AppScaffold(
       backgroundColor: Colors.grey.shade100,
-      body: Obx(
-        () => SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Card(
-            elevation: 2,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: AbsorbPointer(
-                absorbing: controller.loading.value,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // 🔹 Header Section
-                    _buildHeader(),
-
-                    // 🔹 Invoice & Order Info
-                    _buildOrderInfo(order),
-
-                    verticalSpace12,
-
-                    // 🔹 User TextFields
-                    _buildUserFields(),
-
-                    verticalSpace10,
-
-                    // 🔹 Table Info
-                    _buildTableFields(order),
-
-                    verticalSpace12,
-
-                    // 🔹 Items List
-                    _buildItemHeader(),
-                    _buildItemList(order),
-
-                    verticalSpace20,
-
-                    // 🔹 Charges Section
-                    _buildCharges(order),
-
-                    Divider(
-                      thickness: 1.2,
-                      color: Colors.grey.shade300,
+      body: SingleChildScrollView(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isDesktop = constraints.maxWidth > 900;
+            return Center(
+              child: SizedBox(
+                width: isDesktop ? 600 : double.infinity,
+                child: Card(
+                  elevation: 2,
+                  shape: const RoundedRectangleBorder(
+                    side: BorderSide(
+                      color: Colors.black54,
+                      width: 0.5,
                     ),
-                    verticalSpace30,
-                    // 🔹 Create Button
-                    Align(
-                        alignment: Alignment.center,
-                        child: _buildCreateInvoiceButton(order)),
-                  ],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Obx(() => AbsorbPointer(
+                          absorbing: controller.loading.value,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _buildHeader(),
+                              _buildOrderInfo(order),
+                              verticalSpace12,
+                              _buildUserFields(),
+                              verticalSpace10,
+                              _buildTableFields(order),
+                              verticalSpace12,
+                              _buildItemHeader(),
+                              _buildItemList(order),
+                              verticalSpace20,
+                              _buildCharges(order),
+                              Divider(
+                                thickness: 1.2,
+                                color: Colors.grey.shade300,
+                              ),
+                              verticalSpace30,
+                              Align(
+                                alignment: Alignment.center,
+                                child: _buildCreateInvoiceButton(order),
+                              ),
+                            ],
+                          ),
+                        )),
+                  ),
                 ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );
@@ -87,12 +87,12 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
   Widget _buildHeader() {
     return Column(
       children: [
-        const Center(
+        Center(
           child: Column(
             children: [
-              Text(AppStrings.restaurantName, style: f20BoldBlack),
-              SizedBox(height: 4),
-              Text(AppStrings.taxInvoice, style: f16BoldBoldGrey),
+              const Text(AppStrings.restaurantName, style: f20BoldBlack),
+              verticalSpace5,
+              const Text(AppStrings.taxInvoice, style: f16BoldBoldGrey),
             ],
           ),
         ),
@@ -115,7 +115,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
             readOnly: true,
           ),
         ),
-        const SizedBox(width: 12),
+        horizontalSpace12,
         Expanded(
           child: AppTextField(
             textEditingController: TextEditingController(
@@ -231,7 +231,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
+              horizontalSpace5,
               Expanded(
                 flex: 2,
                 child: AppTextField(
@@ -240,7 +240,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
+              horizontalSpace5,
               Expanded(
                 flex: 1,
                 child: AppTextField(
@@ -249,7 +249,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
+              horizontalSpace5,
               Expanded(
                 flex: 1,
                 child: AppTextField(
@@ -258,7 +258,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
+              horizontalSpace5,
               Expanded(
                 flex: 1,
                 child: AppTextField(
@@ -298,40 +298,16 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
   }
 
   // 🔹 Create Invoice Button
-  // Widget _buildCreateInvoiceButton(order) {
-  //   return SizedBox(
-  //     width: double.infinity,
-  //     height: 48,
-  //     child: ElevatedButton.icon(
-  //       style: ElevatedButton.styleFrom(
-  //         backgroundColor: AppColors.primary,
-  //         shape:
-  //             RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-  //       ),
-  //       onPressed: () => controller.handleCreateInvoice(order),
-  //       icon: const Icon(Icons.receipt, color: AppColors.white),
-  //       label: Obx(
-  //         () => controller.loading.value
-  //             ? const SizedBox(
-  //                 height: 20,
-  //                 width: 20,
-  //                 child: CircularProgressIndicator(
-  //                     strokeWidth: 2, color: AppColors.white),
-  //               )
-  //             : const Text(AppStrings.createInvoice, style: f16RegularWhite),
-  //       ),
-  //     ),
-  //   );
-  // }
-// 🔹 Create Invoice Button
   Widget _buildCreateInvoiceButton(order) {
-    return PrimaryButton(
-      onPressed: () => {
-        log("Create Invoice Button Pressed"),
-        controller.handleCreateInvoice(order),
-      },
-      text: AppStrings.printInvoice,
-    );
+    return Obx(() => PrimaryButton(
+          onPressed: () {
+            log("Create Invoice Button Pressed");
+            controller.handleCreateInvoice(order);
+          },
+          text: controller.loading.value
+              ? "Processing..."
+              : AppStrings.printInvoice,
+        ));
   }
 
   // 🔹 Helpers
