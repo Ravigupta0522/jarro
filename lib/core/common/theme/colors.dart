@@ -50,9 +50,14 @@ class AppColors {
   static const textBackgroundColor = Color.fromRGBO(248, 250, 255, 1);
   static const checkboxBorderColor = Color.fromARGB(255, 73, 4, 157);
   static const darkBlueButtonColor = Color.fromRGBO(0, 97, 121, 1);
-
   static Color shimmerBarColor = Colors.black.withOpacity(0.04);
   static const black54 = Colors.black54;
+
+  static const Color accentBlue = Color(0xFF2196F3);
+  static const Color accentOrange = Color(0xFFFF9800);
+  static const Color accentPurple = Color(0xFF9C27B0);
+
+  static const Color cardBg = Color(0xFFF9FAFB); // light background
 
   // Amazon colors
   static const primaryAmazon = Color.fromRGBO(1, 97, 121, 1);

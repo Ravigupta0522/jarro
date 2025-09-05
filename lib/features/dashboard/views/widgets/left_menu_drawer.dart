@@ -4,6 +4,8 @@ import 'package:vfoods/features/inventory/inventory_controller.dart';
 import 'package:vfoods/features/menu/views/admin_menu.dart';
 import 'package:vfoods/features/orders/admin_order_controller.dart';
 import 'package:vfoods/features/orders/views/orders.dart';
+import 'package:vfoods/features/subscription/controller/subscription_controller.dart';
+import 'package:vfoods/features/subscription/subscription.dart';
 import 'package:vfoods/features/tables/tables_controller.dart';
 import 'package:vfoods/features/tables/views/tables.dart';
 import '../../../../core/helpers/exports.dart';
@@ -97,6 +99,18 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                       Get.find<AdminOrderController>()
                           .fetchOrders(loading: false);
                       Get.offAll(() => const OrdersScreen());
+                    },
+                  ),
+                  iconRow(
+                    isSelected: controller.selectedScreen() ==
+                        HomeScreenType.subscription,
+                    Assets.svg.addOrder.path,
+                    AppStrings.subscriptionheader,
+                    () {
+                      controller.selectedScreen(HomeScreenType.subscription);
+                      Get.offAll(() => const SubscriptionScreen(),
+                          binding: BindingsBuilder.put(
+                              () => SubscriptionController()));
                     },
                   ),
                   iconRow(
