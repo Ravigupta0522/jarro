@@ -13,9 +13,7 @@ class MenuItem {
   DateTime? createdAt;
   DateTime? updatedAt;
   int? v;
-  List<dynamic>? reviews;
   int? preparationTime;
-  int? reviewCount;
   int? averageRating;
 
   MenuItem({
@@ -30,9 +28,7 @@ class MenuItem {
     this.createdAt,
     this.updatedAt,
     this.v,
-    this.reviews,
     this.preparationTime,
-    this.reviewCount,
     this.averageRating,
   });
 
@@ -57,9 +53,7 @@ class MenuItem {
             ? DateTime.parse(json["updatedAt"])
             : null,
         v: json["__v"],
-        reviews: json["reviews"] ?? [],
         preparationTime: json["preparationTime"],
-        reviewCount: json["reviewCount"],
         averageRating: json["averageRating"],
       );
 
@@ -77,9 +71,7 @@ class MenuItem {
         "createdAt": createdAt?.toIso8601String(),
         "updatedAt": updatedAt?.toIso8601String(),
         "__v": v,
-        "reviews": reviews,
         "preparationTime": preparationTime,
-        "reviewCount": reviewCount,
         "averageRating": averageRating,
       };
 }

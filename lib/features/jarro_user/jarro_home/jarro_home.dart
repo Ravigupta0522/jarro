@@ -4,7 +4,9 @@ import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.da
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/common_food_card.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
-import 'package:vfoods/features/menu/menu_controller.dart';
+import 'package:vfoods/features/admin/menu/menu_controller.dart';
+import 'package:vfoods/features/jarro_user/scanner/scanner.dart';
+import 'package:vfoods/features/jarro_user/scanner/scanner_controller.dart';
 
 class JarroHomeScreen extends GetView<UserOrderController> {
   const JarroHomeScreen({super.key});
@@ -29,6 +31,15 @@ class JarroHomeScreen extends GetView<UserOrderController> {
           ),
           const CartBottomButton(),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Get.to(() => const QrScannerScreen(), binding: BindingsBuilder(() {
+            Get.put(ScannerController());
+          }));
+        },
+        backgroundColor: AppColors.primary,
+        child: const Icon(Icons.qr_code_scanner, color: Colors.white),
       ),
     );
   }

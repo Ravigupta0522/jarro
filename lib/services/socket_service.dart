@@ -5,8 +5,8 @@ import 'package:vfoods/core/helpers/exports.dart';
 // ignore: library_prefixes
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:vfoods/core/models/response_model/user_order/socket_order_model.dart';
-import 'package:vfoods/features/orders/admin_order_controller.dart';
-import 'package:vfoods/features/orders/views/widgets/new_order_dialog_widget.dart';
+import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/views/widgets/new_order_dialog_widget.dart';
 
 class SocketService extends GetxService {
   static SocketService get instance => Get.find<SocketService>();
