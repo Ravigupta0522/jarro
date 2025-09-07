@@ -6,6 +6,9 @@ class AddCategoryContent extends GetView<CategoriesController> {
 
   @override
   Widget build(BuildContext context) {
+    final isUpdate =
+        controller.selectedCategory.value != null; // condition for update/add
+
     return ListView(children: [
       if (Helpers.isDesktop) const AdminHeaderWidget(),
       Padding(
@@ -14,7 +17,7 @@ class AddCategoryContent extends GetView<CategoriesController> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            topActionButtons(),
+            topActionButtons(isUpdate),
             verticalSpace20,
             Wrap(
               alignment: WrapAlignment.center,
@@ -28,7 +31,7 @@ class AddCategoryContent extends GetView<CategoriesController> {
                   keyboardType: TextInputType.text,
                   textInputAction: TextInputAction.next,
                   textInputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9]'))
+                    FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9 ]'))
                   ],
                   onEditComplete: onSave,
                   hintText: AppStrings.categoryName,
@@ -36,7 +39,7 @@ class AddCategoryContent extends GetView<CategoriesController> {
                 ),
                 PrimaryButton(
                   onPressed: onSave,
-                  text: AppStrings.save,
+                  text: isUpdate ? AppStrings.update : AppStrings.add,
                 )
               ],
             ),
@@ -63,12 +66,12 @@ class AddCategoryContent extends GetView<CategoriesController> {
     return true;
   }
 
-  Row topActionButtons() {
+  Row topActionButtons(bool isUpdate) {
     return Row(
       children: [
-        const Expanded(
+        Expanded(
           child: Text(
-            AppStrings.addCategories,
+            isUpdate ? AppStrings.update : AppStrings.add,
             style: f22SemiboldPrimary,
           ),
         ),
