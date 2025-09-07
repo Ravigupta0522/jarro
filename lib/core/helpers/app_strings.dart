@@ -208,6 +208,22 @@ class AppStrings {
   static const revenue = "REVENUE";
   static const placeholder = "Placeholder";
 
+// subscription screen
+  static const subscriptionHeader = 'Subscription';
+  static const chooseyoursubscription = "Choose Your Subscription";
+  static const subscriptionSubHeader =
+      "Select a plan that suits your restaurant needs.";
+  static const currentSubscription = "Your Current Subscription";
+  static const start = "Start Date";
+  static const end = "End Date";
+  static const renewUpgradeButton = "Renew / Upgrade";
+  static const active = "ACTIVE";
+  static const expired = "Expired";
+  static const unknownPlan = "Unknown Plan";
+
+  static const noHiddenCharges = "No hidden charges";
+  static const support247 = "24/7 Support";
+  static const easyCancellation = "Easy cancellation";
 //User search
   static const String filter = "Filter";
   static const String sort = "Sort";

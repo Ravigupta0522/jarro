@@ -55,6 +55,14 @@ class AppColors {
   static Color shimmerBarColor = Colors.black.withOpacity(0.04);
   static const black54 = Colors.black54;
 
+  static const accentPurple = Color(0xFF7F3DFF);
+  static const accentBlue = Color(0xFF00AEEF);
+  static const accentOrange = Color(0xFFFF6F00);
+
+  static const dangerRed = Color(0xFFFF3B30);
+  static const successGreen = Color(0xFF28A745);
+
+  static const cardBg = Color(0xFFF5F5F5);
   // Amazon colors
   static const primaryAmazon = Color.fromRGBO(1, 97, 121, 1);
   static const lightGreyAmazon = Color.fromRGBO(158, 158, 158, 1);

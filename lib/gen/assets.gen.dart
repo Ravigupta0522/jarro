@@ -54,6 +54,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/add_order.svg
   SvgGenImage get addOrder => const SvgGenImage('assets/svg/add_order.svg');
 
+  /// File path: assets/svg/analytices.svg
+  SvgGenImage get analytices => const SvgGenImage('assets/svg/analytices.svg');
+
   /// File path: assets/svg/bell.svg
   SvgGenImage get bell => const SvgGenImage('assets/svg/bell.svg');
 
@@ -73,6 +76,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/home.svg
   SvgGenImage get home => const SvgGenImage('assets/svg/home.svg');
 
+  /// File path: assets/svg/inventory.svg
+  SvgGenImage get inventory => const SvgGenImage('assets/svg/inventory.svg');
+
   /// File path: assets/svg/jarro.svg
   SvgGenImage get jarro => const SvgGenImage('assets/svg/jarro.svg');
 
@@ -82,6 +88,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/notification.svg
   SvgGenImage get notification =>
       const SvgGenImage('assets/svg/notification.svg');
+
+  /// File path: assets/svg/order.svg
+  SvgGenImage get order => const SvgGenImage('assets/svg/order.svg');
 
   /// File path: assets/svg/profile.svg
   SvgGenImage get profile => const SvgGenImage('assets/svg/profile.svg');
@@ -93,6 +102,10 @@ class $AssetsSvgGen {
   /// File path: assets/svg/shop_bag.svg
   SvgGenImage get shopBag => const SvgGenImage('assets/svg/shop_bag.svg');
 
+  /// File path: assets/svg/subscription.svg
+  SvgGenImage get subscription =>
+      const SvgGenImage('assets/svg/subscription.svg');
+
   /// File path: assets/svg/tables.svg
   SvgGenImage get tables => const SvgGenImage('assets/svg/tables.svg');
 
@@ -101,18 +114,22 @@ class $AssetsSvgGen {
         forgotPasswordAmico,
         mailSentRafiki,
         addOrder,
+        analytices,
         bell,
         categories,
         clock,
         food,
         foodProducts,
         home,
+        inventory,
         jarro,
         loginGirl,
         notification,
+        order,
         profile,
         setNewPassword,
         shopBag,
+        subscription,
         tables
       ];
 }
