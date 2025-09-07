@@ -30,6 +30,7 @@ class AppStrings {
   static const String enterNewPassword = "Please enter New Password";
   static const String confirmNewPassword = "Please enter Confirm Password";
   static const String passwordsDoNotMatch = "Password Do Not Match";
+
 // static const String submit = "Submit";
   static const String verifyOtp = "Verify OTP";
   static const String resendOtp = "ResendOTP";
@@ -118,6 +119,18 @@ class AppStrings {
   static const enterCategories = 'Please select a category';
   static const chooseCategories = 'Choose a category';
   static const selectCategories = 'Select Category';
+
+//admin profile
+  static const adminProfile = "Admin Profile";
+  static const logout = "Logout";
+  static const noUserFound = "No User Found";
+
+  static const restaurantId = "Restaurant ID";
+  static const createdAt = "Created At";
+  static const taxes = "Taxes";
+  static const igst = "IGST";
+  static const sgst = "SGST";
+  static const hello = "Hello";
 
   //Jarro home screen
   static const all = 'All';

@@ -1,8 +1,9 @@
+import 'package:vfoods/features/analytics/analytics_controller.dart';
 import 'package:vfoods/features/analytics/views/widgets/analytics_widget.dart';
-import 'package:vfoods/features/tables/tables_controller.dart';
+
 import '../../../core/helpers/exports.dart';
 
-class AnalyticsScreen extends GetView<TablesController> {
+class AnalyticsScreen extends GetView<AnalyticsController> {
   const AnalyticsScreen({super.key});
 
   @override
