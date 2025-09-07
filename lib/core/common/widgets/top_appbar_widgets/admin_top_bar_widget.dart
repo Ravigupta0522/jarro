@@ -17,24 +17,15 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                 getHeaderText(),
                 style: f16BoldBoldGrey,
               )),
-          Expanded(
+          const Expanded(
               child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              const Icon(
+              Icon(
                 Icons.notifications,
                 color: AppColors.primary,
               ),
-              const AppBarProfileIcon(),
-              InkWell(
-                onTap: () {
-                  Get.find<AuthController>().logOut();
-                },
-                child: const Icon(
-                  Icons.logout,
-                  color: AppColors.primary,
-                ),
-              ),
+              AppBarProfileIcon(),
             ],
           ))
         ],

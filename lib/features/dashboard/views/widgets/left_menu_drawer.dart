@@ -1,7 +1,9 @@
+import 'package:vfoods/features/admin_profile/admin_profile_widget.dart';
 import 'package:vfoods/features/analytics/analytics_controller.dart';
 import 'package:vfoods/features/categories/views/categories.dart';
 import 'package:vfoods/features/inventory/inventory_controller.dart';
 import 'package:vfoods/features/menu/views/admin_menu.dart';
+
 import 'package:vfoods/features/orders/admin_order_controller.dart';
 import 'package:vfoods/features/orders/views/orders.dart';
 import 'package:vfoods/features/subscription/controller/subscription_controller.dart';
@@ -14,16 +16,25 @@ import '../../../analytics/views/analytics.dart';
 class LeftMenuDrawer extends GetWidget<DashboardController> {
   const LeftMenuDrawer({super.key});
 
+  bool isMobile(BuildContext context) {
+    return MediaQuery.of(context).size.width < 600; // <600px = Mobile
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
       height: Helpers.height,
-      decoration: const BoxDecoration(color: AppColors.white, boxShadow: [
-        BoxShadow(
-          color: AppColors.black,
-        )
-      ]),
       width: 200,
+      decoration: const BoxDecoration(
+        color: AppColors.white,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.black33,
+            blurRadius: 5,
+            offset: Offset(0, 2),
+          )
+        ],
+      ),
       child: Obx(() => SafeArea(
             child: SingleChildScrollView(
               child: Column(
@@ -132,15 +143,26 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
     );
   }
 
-  Padding logo() {
-    return const Padding(
-      padding: EdgeInsets.only(left: 15, top: 10),
-      child: Text(AppStrings.logo, style: f30BoldBlack),
+  InkWell logo() {
+    return InkWell(
+      onTap: () {
+        controller.selectedScreen(HomeScreenType.dashboard);
+        Get.offAll(() => const DashboardScreen());
+      },
+      child: const Padding(
+        padding: EdgeInsets.only(left: 15, top: 10),
+        child: Text(AppStrings.logo, style: f30BoldBlack),
+      ),
     );
   }
 
-  Widget iconRow(String icon, String text, Function() onTap,
-      {bool isSelected = false, double size = 30}) {
+  Widget iconRow(
+    String icon,
+    String text,
+    Function() onTap, {
+    bool isSelected = false,
+    double size = 30,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: InkWell(
