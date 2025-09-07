@@ -16,6 +16,7 @@ class AppColors {
   static const lightGreyLight = Color.fromRGBO(245, 245, 245, 1);
   static const accountTextColor = Color(0xFF333333);
   static const grey = Color(0xFF616161);
+  static const grey100 = Color(0xFFf5f5f5);
   static const grey300 = Color(0xFFE0E0E0);
   static const grey400 = Color(0xFFCCCCCC);
   static const darkerGrey = Color(0xFF999999);
