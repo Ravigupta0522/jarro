@@ -55,7 +55,6 @@ dependencies:
   intl: ^0.20.2
   deepcopy: ^1.1.2
   readmore: ^3.0.0
-  mobile_scanner: ^6.0.10
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -5,7 +5,6 @@ enum HomeScreenType {
   tables,
   menu,
   order,
-  subscription,
   analytics,
   profile
 }
