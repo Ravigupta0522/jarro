@@ -172,9 +172,6 @@ class AppStrings {
   static const time = 'Time';
   static const actions = 'Actions';
 
-  //subscription screen
-  static const subscriptionheader = 'Subscription';
-
   //order details
 
   static const orderProgress = "Order Progress";

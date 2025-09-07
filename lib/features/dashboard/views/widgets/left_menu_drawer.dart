@@ -6,8 +6,6 @@ import 'package:vfoods/features/menu/views/admin_menu.dart';
 
 import 'package:vfoods/features/orders/admin_order_controller.dart';
 import 'package:vfoods/features/orders/views/orders.dart';
-import 'package:vfoods/features/subscription/controller/subscription_controller.dart';
-import 'package:vfoods/features/subscription/subscription.dart';
 import 'package:vfoods/features/tables/tables_controller.dart';
 import 'package:vfoods/features/tables/views/tables.dart';
 import '../../../../core/helpers/exports.dart';
@@ -36,108 +34,137 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
         ],
       ),
       child: Obx(() => SafeArea(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  logo(),
-                  verticalSpace15,
-                  iconRow(
-                    isSelected:
-                        controller.selectedScreen() == HomeScreenType.dashboard,
-                    Assets.svg.home.path,
-                    AppStrings.dashboard,
-                    () {
-                      controller.selectedScreen(HomeScreenType.dashboard);
-                      Get.offAll(() => const DashboardScreen());
-                    },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Top logo
+                logo(),
+                verticalSpace10,
+
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        iconRow(
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.dashboard,
+                          Assets.svg.home.path,
+                          AppStrings.dashboard,
+                          () {
+                            controller.selectedScreen(HomeScreenType.dashboard);
+                            Get.offAll(() => const DashboardScreen());
+                          },
+                        ),
+                        iconRow(
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.inventory,
+                          Assets.svg.home.path,
+                          AppStrings.inventory,
+                          () {
+                            controller.selectedScreen(HomeScreenType.inventory);
+                            Get.offAll(() => const InventoryScreen(),
+                                binding: BindingsBuilder.put(
+                                    () => InventoryController()));
+                          },
+                        ),
+                        iconRow(
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.categories,
+                          Assets.svg.categories.path,
+                          AppStrings.categories,
+                          () {
+                            controller
+                                .selectedScreen(HomeScreenType.categories);
+                            Get.offAll(() => const CategoriesScreen(),
+                                binding: BindingsBuilder.put(
+                                    () => CategoriesController()));
+                          },
+                          size: 24,
+                        ),
+                        iconRow(
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.tables,
+                          Assets.svg.tables.path,
+                          AppStrings.tableHeader,
+                          () {
+                            controller.selectedScreen(HomeScreenType.tables);
+                            Get.offAll(() => const TablesScreen(),
+                                binding: BindingsBuilder.put(
+                                    () => TablesController()));
+                          },
+                        ),
+                        iconRow(
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.menu,
+                          Assets.svg.foodProducts.path,
+                          AppStrings.menu,
+                          () {
+                            controller.selectedScreen(HomeScreenType.menu);
+                            Get.offAll(() => const AdminMenuScreen());
+                          },
+                        ),
+                        iconRow(
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.order,
+                          Assets.svg.addOrder.path,
+                          AppStrings.orderheader,
+                          () {
+                            controller.selectedScreen(HomeScreenType.order);
+                            Get.find<AdminOrderController>().selectedStatus =
+                                null;
+                            Get.find<AdminOrderController>()
+                                .fetchOrders(loading: false);
+                            Get.offAll(() => const OrdersScreen());
+                          },
+                        ),
+                        iconRow(
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.analytics,
+                          Assets.svg.home.path,
+                          AppStrings.analyticsheader,
+                          () {
+                            controller.selectedScreen(HomeScreenType.analytics);
+                            Get.offAll(() => const AnalyticsScreen(),
+                                binding: BindingsBuilder.put(
+                                    () => AnalyticsController()));
+                          },
+                        ),
+                        iconRow(
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.profile,
+                          Assets.svg.profile.path,
+                          AppStrings.adminProfile,
+                          () {
+                            controller.selectedScreen(HomeScreenType.profile);
+                            Get.offAll(() => const AdminProfileWidget(),
+                                binding: BindingsBuilder.put(
+                                    () => AuthController()));
+                          },
+                        ),
+                      ],
+                    ),
                   ),
-                  iconRow(
-                    isSelected:
-                        controller.selectedScreen() == HomeScreenType.inventory,
-                    Assets.svg.home.path,
-                    AppStrings.inventory,
-                    () {
-                      controller.selectedScreen(HomeScreenType.inventory);
-                      Get.offAll(() => const InventoryScreen(),
-                          binding:
-                              BindingsBuilder.put(() => InventoryController()));
+                ),
+
+                SizedBox(
+                  width: double.infinity,
+                  // margin: const EdgeInsets.symmetric(vertical: 10),
+                  child: RoundedButton(
+                    onPressed: () {
+                      AuthController().logOut();
                     },
+                    text: "   Logout",
+                    buttonTextStyle: f16BoldBoldWhite,
+                    height: 50,
+                    backgroundColor: AppColors.green,
+                    foregroundColor: AppColors.white,
+                    prefix: const Icon(Icons.logout, color: AppColors.white),
+                    borderRadius: 0,
+                    width: double.infinity,
                   ),
-                  iconRow(
-                    isSelected: controller.selectedScreen() ==
-                        HomeScreenType.categories,
-                    Assets.svg.categories.path,
-                    AppStrings.categories,
-                    () {
-                      controller.selectedScreen(HomeScreenType.categories);
-                      Get.offAll(() => const CategoriesScreen(),
-                          binding: BindingsBuilder.put(
-                              () => CategoriesController()));
-                    },
-                    size: 24,
-                  ),
-                  iconRow(
-                    isSelected:
-                        controller.selectedScreen() == HomeScreenType.tables,
-                    Assets.svg.tables.path,
-                    AppStrings.tableHeader,
-                    () {
-                      controller.selectedScreen(HomeScreenType.tables);
-                      Get.offAll(() => const TablesScreen(),
-                          binding:
-                              BindingsBuilder.put(() => TablesController()));
-                    },
-                  ),
-                  iconRow(
-                    isSelected:
-                        controller.selectedScreen() == HomeScreenType.menu,
-                    Assets.svg.foodProducts.path,
-                    AppStrings.menu,
-                    () {
-                      controller.selectedScreen(HomeScreenType.menu);
-                      Get.offAll(() => const AdminMenuScreen());
-                    },
-                  ),
-                  iconRow(
-                    isSelected:
-                        controller.selectedScreen() == HomeScreenType.order,
-                    Assets.svg.addOrder.path,
-                    AppStrings.orderheader,
-                    () {
-                      controller.selectedScreen(HomeScreenType.order);
-                      Get.find<AdminOrderController>().selectedStatus = null;
-                      Get.find<AdminOrderController>()
-                          .fetchOrders(loading: false);
-                      Get.offAll(() => const OrdersScreen());
-                    },
-                  ),
-                  iconRow(
-                    isSelected: controller.selectedScreen() ==
-                        HomeScreenType.subscription,
-                    Assets.svg.addOrder.path,
-                    AppStrings.subscriptionheader,
-                    () {
-                      controller.selectedScreen(HomeScreenType.subscription);
-                      Get.offAll(() => const SubscriptionScreen(),
-                          binding: BindingsBuilder.put(
-                              () => SubscriptionController()));
-                    },
-                  ),
-                  iconRow(
-                    isSelected:
-                        controller.selectedScreen() == HomeScreenType.analytics,
-                    Assets.svg.home.path,
-                    AppStrings.analyticsheader,
-                    () {
-                      controller.selectedScreen(HomeScreenType.analytics);
-                      Get.offAll(() => const AnalyticsScreen(),
-                          binding:
-                              BindingsBuilder.put(() => AnalyticsController()));
-                    },
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           )),
     );
