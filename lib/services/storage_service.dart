@@ -2,11 +2,14 @@ import 'dart:developer';
 
 import 'package:get_storage/get_storage.dart';
 
+import '../core/models/response_model/auth/login_response.dart';
+
 class StorageService {
   final String _accessTokenKey = '_accessTokenKey';
   final String _credentialsKey = '_credentialsKey';
   final String _userMobileKey = '_userMobile';
   final String _userFullNameKey = '_userFullName';
+  final String _subscriptionKey = '_subscriptionKey';
   final storage = GetStorage();
 
   String? get accessToken => storage.read(_accessTokenKey) as String?;
@@ -29,6 +32,24 @@ class StorageService {
   void clearUserInfo() {
     storage.remove(_userFullNameKey);
     storage.remove(_userMobileKey);
+  }
+
+  void setSubscription(Subscription subscription) {
+    storage.write(_subscriptionKey, subscription.toJson());
+    log("Subscription Saved: ${subscription.toJson()}");
+  }
+
+  /// Get subscription object
+  Subscription? get subscription {
+    final data = storage.read(_subscriptionKey);
+    if (data == null) return null;
+    return Subscription.fromJson(Map<String, dynamic>.from(data));
+  }
+
+  /// Clear subscription data
+  void clearSubscription() {
+    storage.remove(_subscriptionKey);
+    log("Subscription Cleared");
   }
 
   List<String>? get credentials {
