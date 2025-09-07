@@ -23,10 +23,11 @@ class ScannerController extends GetxController {
     if (barcodes.isNotEmpty) {
       final code = barcodes.first.rawValue ?? "No data";
 
-      // Vibrate the phone
       HapticFeedback.vibrate();
 
-      // Show bottom message
+      logHighlighted("📌 QR Code Scanned: $code");
+
+      Get.back(result: code);
       Get.snackbar(
         "Scan Successful",
         "QR Code detected",
@@ -34,14 +35,10 @@ class ScannerController extends GetxController {
         backgroundColor: Colors.green.withOpacity(0.8),
         colorText: Colors.white,
         margin: const EdgeInsets.all(16),
-        duration: const Duration(seconds: 2),
+        duration: const Duration(seconds: 1),
       );
 
-      logHighlighted("📌 QR Code Scanned: $code");
-
-      await Future.delayed(const Duration(milliseconds: 800));
-
-      Get.back(result: code);
+      await Future.delayed(const Duration(milliseconds: 300));
     }
 
     _isProcessing = false;
