@@ -8,7 +8,7 @@ class AppStrings {
   static const signIn = "Sign In";
   static const cancel = "Cancel";
   static const welcomeSignin = "Welcome to JARRo";
-  static const email = "Email Address";
+  static const email = "Email";
   static const String enterUsername = 'Please enter username';
   static const String enterPassword = 'Please enter password';
   static const String enterMobileNumber = 'Please enter mobile number';

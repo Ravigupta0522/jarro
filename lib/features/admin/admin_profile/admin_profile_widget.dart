@@ -75,16 +75,28 @@ class AdminProfileWidget extends GetView<AuthController> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                _infoRow(Icons.email, AppStrings.email,
-                                    user.email ?? ""),
-                                _infoRow(Icons.phone, AppStrings.mobile,
-                                    user.mobile ?? ""),
-                                _infoRow(
-                                    Icons.business,
-                                    AppStrings.restaurantId,
-                                    user.restaurantId ?? ""),
-                                _infoRow(Icons.calendar_today,
-                                    AppStrings.createdAt, createdAt),
+                                SizedBox(
+                                  width: contentWidth,
+                                  child: _infoRow(Icons.email, AppStrings.email,
+                                      user.email ?? ""),
+                                ),
+                                SizedBox(
+                                  width: contentWidth,
+                                  child: _infoRow(Icons.phone,
+                                      AppStrings.mobile, user.mobile ?? ""),
+                                ),
+                                SizedBox(
+                                  width: contentWidth,
+                                  child: _infoRow(
+                                      Icons.business,
+                                      AppStrings.restaurantId,
+                                      user.restaurantId ?? ""),
+                                ),
+                                SizedBox(
+                                  width: contentWidth,
+                                  child: _infoRow(Icons.calendar_today,
+                                      AppStrings.createdAt, createdAt),
+                                ),
                                 verticalSpace15,
                                 const Text(AppStrings.taxes,
                                     style: f18BoldBlack),
@@ -209,17 +221,27 @@ class AdminProfileWidget extends GetView<AuthController> {
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(icon, color: AppColors.green, size: 20),
             horizontalSpace10,
-            Text(
-              "$title:",
-              style: f14BoldBlack,
-            ),
-            horizontalSpace10,
-            Text(
-              value,
-              style: f14RegularBlack,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "$title:",
+                    style: f14BoldBlack,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    value,
+                    style: f14RegularBlack,
+                    overflow: TextOverflow.visible,
+                    softWrap: true,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
