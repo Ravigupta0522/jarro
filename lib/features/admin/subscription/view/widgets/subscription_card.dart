@@ -1,5 +1,3 @@
-// ignore: unnecessary_import
-import 'package:flutter/material.dart';
 import '../../../../../core/helpers/exports.dart';
 
 class SubscriptionCardScreen extends StatelessWidget {
@@ -9,11 +7,13 @@ class SubscriptionCardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final isWide = MediaQuery.of(context).size.width > 900;
 
+    const String activePlan = "Yearly Unlimited Plan";
+
     return Column(
       children: [
         _buildHeader(),
         verticalSpace30,
-        _buildPricingCards(context, isWide),
+        _buildPricingCards(context, isWide, activePlan),
         verticalSpace30,
         _buildFooterNotes(),
       ],
@@ -39,39 +39,45 @@ class SubscriptionCardScreen extends StatelessWidget {
     );
   }
 
-  /// PRICING CARDS (manual)
-  Widget _buildPricingCards(BuildContext context, bool isWide) {
+  /// PRICING CARDS
+  Widget _buildPricingCards(
+      BuildContext context, bool isWide, String activePlan) {
     final plans = [
-      const PricingCard(
+      PricingCard(
         title: "Yearly Unlimited Plan",
         originalPrice: "₹4,999/year",
         discountedPrice: "₹2,999/yr",
-        badge: "Best Value",
-        isHighlighted: false,
-        features: [
+        badge: activePlan == "Yearly Unlimited Plan" ? "Active" : "Best Value",
+        isActive: activePlan == "Yearly Unlimited Plan",
+        features: const [
           "Unlimited tables",
           "Unlimited menu items & categories",
           "QR ordering system",
           "Billing management system (manual billing)",
         ],
-        excludedFeatures: [
+        excludedFeatures: const [
           "No SMS API",
           "No WhatsApp API",
         ],
-        buttonText: "Get Started — Yearly",
+        buttonText: activePlan == "Yearly Unlimited Plan"
+            ? "" // active hai → button chhup jaayega
+            : "Upgrade",
       ),
-      const PricingCard(
+      PricingCard(
         title: "Pay-as-you-go Plan",
         originalPrice: "₹999 top-up",
         discountedPrice: "₹1/order",
-        badge: "Most Flexible",
-        features: [
+        badge: activePlan == "Pay-as-you-go Plan" ? "Active" : "Most Flexible",
+        isActive: activePlan == "Pay-as-you-go Plan",
+        features: const [
           "All Yearly features",
           "Billing management system (manual billing)",
           "SMS & WhatsApp API",
           "CRM & loyalty integration",
         ],
-        buttonText: "Get Started — Pay-as-you-go",
+        buttonText: activePlan == "Pay-as-you-go Plan"
+            ? "" // active hai → button chhup jaayega
+            : "Upgrade",
       ),
     ];
 
@@ -137,7 +143,7 @@ class FooterNote extends StatelessWidget {
   }
 }
 
-/// PricingCard Widget (manual, unchanged)
+/// PricingCard Widget
 class PricingCard extends StatelessWidget {
   final String title;
   final String originalPrice;
@@ -147,6 +153,7 @@ class PricingCard extends StatelessWidget {
   final List<String>? excludedFeatures;
   final String buttonText;
   final bool isHighlighted;
+  final bool isActive;
   final VoidCallback? onTap;
 
   const PricingCard({
@@ -159,6 +166,7 @@ class PricingCard extends StatelessWidget {
     this.excludedFeatures,
     required this.buttonText,
     this.isHighlighted = false,
+    this.isActive = false,
     this.onTap,
   });
 
@@ -169,21 +177,11 @@ class PricingCard extends StatelessWidget {
       curve: Curves.easeInOut,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: isHighlighted
-            ? LinearGradient(
-                colors: [
-                  AppColors.accentBlue.withOpacity(0.1),
-                  AppColors.cardBg,
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              )
-            : null,
         color: AppColors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: isHighlighted ? AppColors.accentBlue : Colors.grey.shade200,
-          width: isHighlighted ? 2 : 1,
+          color: isActive ? AppColors.successGreen : Colors.grey.shade200,
+          width: isActive ? 2 : 1,
         ),
         boxShadow: [
           BoxShadow(
@@ -210,14 +208,16 @@ class PricingCard extends StatelessWidget {
           ..._buildFeatures(),
           if (excludedFeatures != null && excludedFeatures!.isNotEmpty)
             ..._buildExcludedFeatures(),
-          verticalSpace20,
-          SizedBox(
-            width: double.infinity,
-            child: PrimaryButton(
-              text: buttonText,
-              onPressed: onTap ?? () {},
+          if (buttonText.isNotEmpty) ...[
+            verticalSpace20,
+            SizedBox(
+              width: double.infinity,
+              child: PrimaryButton(
+                text: buttonText,
+                onPressed: onTap ?? () {},
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -230,9 +230,7 @@ class PricingCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [AppColors.accentBlue, AppColors.accentPurple],
-          ),
+          color: isActive ? AppColors.successGreen : AppColors.accentBlue,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(

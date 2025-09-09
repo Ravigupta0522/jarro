@@ -110,23 +110,27 @@ class AddTableContent extends GetView<TablesController> {
         child: PrimaryButton(
             onPressed: () {
               if (Helpers.isRequiredPlatformForExcelUpload) {
-                Get.dialog(Dialog(
-                  child: ImportFileWidget(
-                    height: 300,
-                    width: 300,
-                    onConfirm: (p0) {
-                      if (p0 != null) {
-                        controller.selectedFiles.add(p0);
-                        controller.createTableBulkUpload();
-                      }
-                    },
-                    allowedExtensions: const [
-                      "xlsx",
-                      "xls",
-                    ],
-                    title: AppStrings.importTablesExcel,
+                Get.dialog(
+                  Dialog(
+                    child: ImportFileWidget(
+                      height: 300,
+                      width: 300,
+                      onConfirm: (p0) {
+                        if (p0 != null) {
+                          controller.selectedFiles.add(p0);
+                          controller.createTableBulkUpload();
+                        }
+                      },
+                      allowedExtensions: const [
+                        "xlsx",
+                        "xls",
+                      ],
+                      isActionButtonRequired: true,
+                      isFileDetailVisible: false,
+                      title: AppStrings.importTablesExcel,
+                    ),
                   ),
-                ));
+                );
               }
             },
             text: AppStrings.import));

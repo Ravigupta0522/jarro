@@ -74,23 +74,28 @@ class MenuItemCard extends GetView<AppMenuController> {
     );
   }
 
-  Row itemStatus() {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: BoxDecoration(
-            color: menuItem.v.toString() == '0'
-                ? Colors.green[100]
-                : Colors.orange[100],
-            borderRadius: BorderRadius.circular(5),
+  Widget itemStatus() {
+    return GestureDetector(
+      onTap: () {
+        controller.toggleAvailability(menuItem);
+      },
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: menuItem.isAvailable == true
+                  ? Colors.green[100]
+                  : Colors.orange[100],
+              borderRadius: BorderRadius.circular(5),
+            ),
+            child: const Text(
+              AppStrings.available,
+              style: f14RegularBlack,
+            ),
           ),
-          child: const Text(
-            AppStrings.available,
-            style: f14RegularBlack,
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

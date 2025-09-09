@@ -208,4 +208,10 @@ abstract class ApiService {
   Future<CreateInvoicesResponse> createInvoice(
     @Body() CreateInvoicesRequest request,
   );
+
+  @PATCH("/api/menu/{menuId}/availability")
+  Future<CommonResponse> updateMenuAvailability(
+    @Path("menuId") String menuId,
+    @Body() Map<String, dynamic> body,
+  );
 }

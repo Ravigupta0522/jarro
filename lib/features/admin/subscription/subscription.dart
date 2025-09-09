@@ -1,4 +1,4 @@
-import 'package:vfoods/features/admin/subscription/view/subscription_widget.dart';
+import 'package:vfoods/features/admin/subscription/view/widgets/subscription_card.dart';
 import '../../../../core/helpers/exports.dart';
 
 class SubscriptionScreen extends GetView<AuthController> {
@@ -9,7 +9,7 @@ class SubscriptionScreen extends GetView<AuthController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const SubscriptionWidget();
+          return const SubscriptionCardScreen();
         },
       ),
     );
