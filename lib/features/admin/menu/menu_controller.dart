@@ -107,6 +107,28 @@ class AppMenuController extends GetxController {
     isAvailable.value = false;
   }
 
+  Future<void> toggleAvailability(MenuItem menu) async {
+    final newStatus = !(menu.isAvailable ?? false);
+
+    menu.isAvailable = newStatus;
+    menuList.refresh();
+
+    try {
+      await apiService.updateMenuAvailability(
+        menu.id!,
+        {"isAvailable": newStatus},
+      );
+
+      Helpers.showSnackBar(
+        newStatus ? "Marked as Available" : "Marked as Not Available",
+      );
+    } catch (e) {
+      menu.isAvailable = !newStatus;
+      menuList.refresh();
+      ErrorHandler.handleError(e);
+    }
+  }
+
   void onEditMenuTap() {
     isEditMode(true);
     screenTitle(AppStrings.updateMenu);

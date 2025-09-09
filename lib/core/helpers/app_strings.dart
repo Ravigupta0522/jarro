@@ -112,6 +112,8 @@ class AppStrings {
   static const String menuItmeCreatedSuccess = 'MenuItem created successfully';
   static const String menuItemUpdatedSuccess = 'MenuItem updated successfully';
   static const importMenuExcel = "Import Menu Excel File";
+  static const importTableExcel = "Import Table Excel File";
+
   static const enterMenuName = 'Please enter menu name"';
   static const enterDescription = 'Please enter description';
   static const enterMenuPrice = 'Please enter menu price';
