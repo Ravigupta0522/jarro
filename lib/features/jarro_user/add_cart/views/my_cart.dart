@@ -49,7 +49,7 @@ class CartScreen extends GetView<UserOrderController> {
                 verticalSpace20,
                 const Text(
                   AppStrings.yourBasketEmpty,
-                  style: f16BoldBoldGrey,
+                  style: f16BoldGrey,
                 ),
                 verticalSpace10,
                 TextButton(
@@ -297,14 +297,34 @@ class CartScreen extends GetView<UserOrderController> {
   void _showUserDetailsDialog() {
     Get.dialog(
       AlertDialog(
-        title: Text(
-            controller.userNameController.text.isNotEmpty
-                ? AppStrings.confirmYourDetails
-                : AppStrings.enterYourDetails,
-            style: f20BoldBlack),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            // 💬 Info note at top
+            const Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: "Please enter your ",
+                  ),
+                  TextSpan(
+                    text: "WhatsApp number",
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: AppColors.primary),
+                  ),
+                  TextSpan(
+                    text: " to receive your bill.\n",
+                  ),
+                  TextSpan(
+                    text:
+                        'We don’t store or share it — it will be used only for this order.',
+                  ),
+                ],
+              ),
+              textAlign: TextAlign.center,
+              style: f14RegularGrey,
+            ),
+            verticalSpace20,
             AppTextField(
               textEditingController: controller.userNameController,
               hintText: AppStrings.name,
@@ -314,8 +334,8 @@ class CartScreen extends GetView<UserOrderController> {
             verticalSpace20,
             AppTextField(
               textEditingController: controller.userMobileController,
-              hintText: AppStrings.mobileNumber,
-              titleText: AppStrings.mobileNumber,
+              hintText: "WhatsApp Number",
+              titleText: "WhatsApp Number",
               keyboardType: TextInputType.phone,
               textMaxLength: 10,
             ),
@@ -339,7 +359,7 @@ class CartScreen extends GetView<UserOrderController> {
                   ),
                 ),
               ],
-            )
+            ),
           ],
         ),
       ),

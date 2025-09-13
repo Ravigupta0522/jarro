@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   static const black = Colors.black;
+  static const black87 = Colors.black87;
   static const white = Colors.white;
   static const brandPurple = Color(0xFF8154F2);
+  static const black12 = Color.fromRGBO(12, 12, 12, 1);
   static const black33 = Color.fromRGBO(33, 33, 33, 1);
   static const black60 = Color(0x99000000);
   static const black90 = Color(0xE6000000);
@@ -17,9 +19,11 @@ class AppColors {
   static const accountTextColor = Color(0xFF333333);
   static const grey = Color(0xFF616161);
   static const grey100 = Color(0xFFf5f5f5);
+  static const grey200 = Color(0xFFeeeeee);
   static const grey300 = Color(0xFFE0E0E0);
   static const grey400 = Color(0xFFCCCCCC);
   static const darkerGrey = Color(0xFF999999);
+  static const greyLight = Color(0xFFF5F5F5);
   static const grey600 = Color(0xFF7F7F7F);
   static const grey800 = Color(0xFF3C3C3C);
   static const greyTourBackground = Color(0xFFA4A6AA);

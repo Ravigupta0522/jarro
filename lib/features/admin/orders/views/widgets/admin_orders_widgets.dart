@@ -27,7 +27,7 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
                 return orderMenuCard(counts);
               }),
               verticalSpace20,
-              searchBar(),
+              OrderSearchBarWidget(),
               verticalSpace20,
               table(),
             ],
@@ -37,8 +37,6 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
       bottomNavigationBar: buildPagination(),
     );
   }
-
-  OrderSearchBarWidget searchBar() => const OrderSearchBarWidget();
 
   Expanded table() {
     return Expanded(
@@ -99,13 +97,6 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
             count: counts.delivered.toString(),
             icon: Icons.delivery_dining,
             color: Colors.blue.shade100,
-          ),
-          const SizedBox(width: 16),
-          OrderCard(
-            title: OrderStatus.completed.label,
-            count: counts.completed.toString(),
-            icon: Icons.check_circle_outline,
-            color: Colors.green.shade100,
           ),
           const SizedBox(width: 16),
           OrderCard(

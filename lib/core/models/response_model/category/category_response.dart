@@ -50,26 +50,29 @@ class CategoriesResponse {
 
 class Category {
   String? id;
-  String? restaurantId;
   String? name;
   DateTime? createdAt;
   DateTime? updatedAt;
   int? v;
+  String? imageUrl;
+  bool? isActive;
   int? menuItemCount;
+  String? restaurantId;
 
   Category({
     this.id,
-    this.restaurantId,
     this.name,
     this.createdAt,
     this.updatedAt,
-    this.menuItemCount,
     this.v,
+    this.imageUrl,
+    this.isActive,
+    this.menuItemCount,
+    this.restaurantId,
   });
 
   factory Category.fromJson(Map<String, dynamic> json) => Category(
         id: json["_id"],
-        restaurantId: json["restaurantId"],
         name: json["name"],
         createdAt: json["createdAt"] == null
             ? null
@@ -78,16 +81,21 @@ class Category {
             ? null
             : DateTime.parse(json["updatedAt"]),
         v: json["__v"],
+        imageUrl: json["imageUrl"],
+        isActive: json["isActive"],
         menuItemCount: json["menuItemCount"],
+        restaurantId: json["restaurantId"],
       );
 
   Map<String, dynamic> toJson() => {
         "_id": id,
-        "restaurantId": restaurantId,
         "name": name,
         "createdAt": createdAt?.toIso8601String(),
         "updatedAt": updatedAt?.toIso8601String(),
         "__v": v,
+        "imageUrl": imageUrl,
+        "isActive": isActive,
         "menuItemCount": menuItemCount,
+        "restaurantId": restaurantId,
       };
 }

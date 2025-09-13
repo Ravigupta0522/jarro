@@ -225,7 +225,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
               Expanded(
                 child: Text(
                   text,
-                  style: isSelected ? f16SemiBoldWhite : f16BoldBoldGrey,
+                  style: isSelected ? f16SemiBoldWhite : f16BoldGrey,
                 ),
               )
             ],
