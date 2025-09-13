@@ -261,8 +261,6 @@ class OrderStatusBottomButton extends StatelessWidget {
         return Colors.purple; // delivered = purple
       case OrderStatus.cancelled:
         return Colors.red; // cancelled = red
-      case OrderStatus.completed:
-        return Colors.teal; // completed = teal
       default:
         return Colors.grey; // unknown = grey
     }
