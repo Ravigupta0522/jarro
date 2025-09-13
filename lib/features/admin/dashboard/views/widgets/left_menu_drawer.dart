@@ -1,9 +1,7 @@
 import 'package:vfoods/features/admin/admin_profile/admin_profile_widget.dart';
 import 'package:vfoods/features/admin/analytics/analytics_controller.dart';
 import 'package:vfoods/features/admin/categories/views/categories.dart';
-import 'package:vfoods/features/admin/inventory/inventory_controller.dart';
 import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
-
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/orders.dart';
 import 'package:vfoods/features/admin/subscription/subscription.dart';
@@ -55,18 +53,6 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           () {
                             controller.selectedScreen(HomeScreenType.dashboard);
                             Get.offAll(() => const AdminDashboardScreen());
-                          },
-                        ),
-                        iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.inventory,
-                          Assets.svg.inventory.path,
-                          AppStrings.inventory,
-                          () {
-                            controller.selectedScreen(HomeScreenType.inventory);
-                            Get.offAll(() => const InventoryScreen(),
-                                binding: BindingsBuilder.put(
-                                    () => InventoryController()));
                           },
                         ),
                         iconRow(
