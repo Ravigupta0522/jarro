@@ -63,7 +63,7 @@ class NewOrderDialogWidget extends StatelessWidget {
                           backgroundColor: Colors.grey.shade50,
                           title: Text(
                               "View Products (${order.items?.length ?? 0})",
-                              style: f16BoldBoldGrey),
+                              style: f16BoldGrey),
                           children: [
                             ListView.separated(
                               shrinkWrap: true,

@@ -35,8 +35,6 @@ extension OrderStatusX on OrderStatus {
         return "delivered";
       case OrderStatus.cancelled:
         return "cancelled";
-      case OrderStatus.completed:
-        return "completed";
     }
   }
 
@@ -53,8 +51,6 @@ extension OrderStatusX on OrderStatus {
         return "Delivered";
       case OrderStatus.cancelled:
         return "Cancelled";
-      case OrderStatus.completed:
-        return "Completed";
     }
   }
 
@@ -71,8 +67,6 @@ extension OrderStatusX on OrderStatus {
         return Colors.green;
       case OrderStatus.cancelled:
         return Colors.red;
-      case OrderStatus.completed:
-        return Colors.teal;
     }
   }
 

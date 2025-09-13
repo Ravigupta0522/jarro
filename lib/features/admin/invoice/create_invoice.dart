@@ -92,7 +92,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
             children: [
               const Text(AppStrings.restaurantName, style: f20BoldBlack),
               verticalSpace5,
-              const Text(AppStrings.taxInvoice, style: f16BoldBoldGrey),
+              const Text(AppStrings.taxInvoice, style: f16BoldGrey),
             ],
           ),
         ),

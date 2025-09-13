@@ -87,6 +87,7 @@ class AppStrings {
   static const tableName = 'Table Name';
   static const tableStatus = 'Status';
   static const available = 'available';
+  static const unavailable = 'unavailable';
   static const occupied = 'occupied';
   static const inactive = 'inactive';
   static const reserved = 'reserved';
@@ -100,7 +101,7 @@ class AppStrings {
   static const updateMenu = "Update Menu Item";
   static const menuItemName = 'Food Name';
   static const foodPrize = 'Price';
-  static const foodPreparation = 'Preparation Time';
+  static const foodPreparation = 'Preparation Time In Minutes';
   static const foodType = 'Food Type (eg; Sweets, veg, non-veg)';
   static const foodBio = 'Food Bio';
   static const foodImg = 'Food Image';
@@ -121,6 +122,7 @@ class AppStrings {
   static const enterCategories = 'Please select a category';
   static const chooseCategories = 'Choose a category';
   static const selectCategories = 'Select Category';
+  static const noMenuItemFound = "No menu items found";
 
 //admin profile
   static const adminProfile = "Admin Profile";

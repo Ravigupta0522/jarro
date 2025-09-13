@@ -15,7 +15,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
         children: [
           Obx(() => Text(
                 getHeaderText(),
-                style: f16BoldBoldGrey,
+                style: f16BoldGrey,
               )),
           const Expanded(
               child: Row(

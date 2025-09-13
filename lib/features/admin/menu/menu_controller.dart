@@ -26,15 +26,20 @@ class AppMenuController extends GetxController {
   Rx<MenuItem?> selectedMenu = Rx<MenuItem?>(null);
   Rx<Category?> selectedCategory = Rx<Category?>(null);
   TextEditingController menuNameCtrl = TextEditingController();
-  TextEditingController preparationTimeCtrl = TextEditingController();
+  TextEditingController preparationTimeCtrl = TextEditingController(text: "30");
   TextEditingController descriptionCtrl = TextEditingController();
   RxBool isEditMode = false.obs;
   RxString screenTitle = AppStrings.addMenu.obs;
+  Rx<Category?> filterCategory = Rx<Category?>(null);
+  Rx<String> filterAvailability = 'All'.obs; // All, Available, Unavailable
+  RxList<MenuItem> filteredMenuList = RxList<MenuItem>();
+
   @override
   void onReady() {
     super.onReady();
     getMenuList();
     getCategoryList();
+    filteredMenuList.assignAll(menuList);
   }
 
   void getMenuList() async {
@@ -269,6 +274,23 @@ class AppMenuController extends GetxController {
       ErrorHandler.handleError(e);
     } finally {
       loading(false);
+    }
+  }
+
+  void applyFilters() {
+    if (filterCategory.value == null && filterAvailability.value == 'All') {
+      filteredMenuList.clear(); // No filter applied
+    } else {
+      filteredMenuList.value = menuList.where((menu) {
+        final categoryMatch = filterCategory.value == null ||
+            menu.categoryId == filterCategory.value!.id;
+        final availabilityMatch = filterAvailability.value == 'All' ||
+            (filterAvailability.value == 'Available' &&
+                (menu.isAvailable ?? false)) ||
+            (filterAvailability.value == 'Unavailable' &&
+                !(menu.isAvailable ?? false));
+        return categoryMatch && availabilityMatch;
+      }).toList();
     }
   }
 }

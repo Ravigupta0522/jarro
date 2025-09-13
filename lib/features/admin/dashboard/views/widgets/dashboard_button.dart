@@ -39,7 +39,7 @@ class DashboardButton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(itemCount, style: f15RegularBlack),
-                Text(itemName, style: f16BoldBoldGrey)
+                Text(itemName, style: f16BoldGrey)
               ],
             )
           ],
