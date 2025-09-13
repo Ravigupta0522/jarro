@@ -35,3 +35,5 @@ export 'package:vfoods/services/socket_service.dart';
 export 'package:vfoods/core/common/widgets/numeric_capacity_picker.dart';
 export 'package:vfoods/core/common/widgets/common_pagination_widget.dart';
 export 'package:vfoods/core/helpers/extentions.dart';
+
+export 'package:flutter/foundation.dart' hide Category;

@@ -3,7 +3,7 @@ import 'package:vfoods/core/models/request_model/table/create_table_request.dart
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:dio/dio.dart' as dio;
 
-class TablesController extends GetxController {
+class AdminTablesController extends GetxController {
   final apiService = DioClient().apiService;
   RxList<TableModel> tableList = RxList.empty();
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
@@ -19,7 +19,8 @@ class TablesController extends GetxController {
     AppStrings.reserved,
   ].obs;
   RxInt capacity = 1.obs;
-
+  RxList<TableModel> filteredTableList = RxList.empty();
+  var searchQuery = ''.obs;
   @override
   void onReady() {
     super.onReady();
@@ -31,11 +32,31 @@ class TablesController extends GetxController {
       loading(true);
       var res = await apiService.getTableList();
       tableList(res.tables);
+      filteredTableList.assignAll(tableList);
       loading(false);
     } catch (e) {
       loading(false);
       ErrorHandler.handleError(e);
     }
+  }
+
+  void filterTables(String query) {
+    final search = query.toLowerCase().trim(); // lowercase + trim spaces
+
+    if (search.isEmpty) {
+      filteredTableList.assignAll(tableList);
+    } else {
+      filteredTableList.assignAll(tableList.where((table) {
+        final tableNumber = table.tableNumber?.toLowerCase().trim() ?? '';
+        final location = table.location?.toLowerCase().trim() ?? '';
+        return tableNumber.contains(search) || location.contains(search);
+      }).toList());
+    }
+
+    // Debug print to see exactly what's filtered
+    print("Search Query: $search");
+    print(
+        "Filtered Tables: ${filteredTableList.map((e) => e.tableNumber).toList()}");
   }
 
   void createTable() async {

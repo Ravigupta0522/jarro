@@ -2,8 +2,8 @@ import 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_widget.d
 
 import '../../../../core/helpers/exports.dart';
 
-class DashboardScreen extends GetView<DashboardController> {
-  const DashboardScreen({super.key});
+class AdminDashboardScreen extends GetView<DashboardController> {
+  const AdminDashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

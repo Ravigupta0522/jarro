@@ -40,6 +40,8 @@ const f12RegularWhite = AppTextStyle(12, regular, AppColors.white);
 const f12RegularGrey = AppTextStyle(12, regular, AppColors.grey);
 
 const f12SemiboldBlack = AppTextStyle(12, semiBold, AppColors.black);
+
+const f12SemiboldBlack54 = AppTextStyle(12, semiBold, AppColors.black54);
 const f12SemiboldGrey = AppTextStyle(12, semiBold, AppColors.grey);
 const f12SemiboldWhite = AppTextStyle(12, semiBold, AppColors.white);
 
