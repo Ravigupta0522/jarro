@@ -1,8 +1,8 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/tables/tables_controller.dart';
+import 'package:vfoods/features/admin/tables/admin_tables_controller.dart';
 import 'package:vfoods/features/admin/tables/views/widgets/add_table_content.dart';
 
-class AddTableScreen extends GetView<TablesController> {
+class AddTableScreen extends GetView<AdminTablesController> {
   const AddTableScreen({super.key});
 
   @override

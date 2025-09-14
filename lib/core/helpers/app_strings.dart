@@ -124,6 +124,15 @@ class AppStrings {
   static const selectCategories = 'Select Category';
   static const noMenuItemFound = "No menu items found";
 
+//add menu content
+  static const String foodImage = "Food Image";
+  static const String chooseFile = "Choose File";
+  static const String noFileChosen = "No file chosen";
+  static const String uploadGuidelines =
+      'You can upload "jpg", "jpeg", "png" files. Max file size 5MB.';
+  static const String xlsx = "xlsx";
+  static const String xls = "xls";
+
 //admin profile
   static const adminProfile = "Admin Profile";
   static const logout = "Logout";

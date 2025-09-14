@@ -3,11 +3,11 @@ import 'dart:developer';
 
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
-
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:vfoods/features/admin/menu/views/widgets/add_menu.dart';
+import 'package:http_parser/http_parser.dart';
 
 class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
@@ -39,7 +39,6 @@ class AppMenuController extends GetxController {
     super.onReady();
     getMenuList();
     getCategoryList();
-    filteredMenuList.assignAll(menuList);
   }
 
   void getMenuList() async {
@@ -49,11 +48,14 @@ class AppMenuController extends GetxController {
         page: currentPage(),
         limit: limit(),
       );
-      menuList(res.menuItems);
+
+      menuList(res.menuItems ?? []);
+      filteredMenuList.assignAll(res.menuItems ?? []);
       totalItem(res.totalItems);
       currentPage(res.page);
       limit(res.limit);
       totalPage(res.totalPages);
+      applyFilters();
       loading(false);
     } catch (e) {
       loading(false);
@@ -61,18 +63,31 @@ class AppMenuController extends GetxController {
     }
   }
 
+  Future<dio.MultipartFile> toMultipartFile(PlatformFile file) async {
+    if (kIsWeb) {
+      return dio.MultipartFile.fromBytes(
+        file.bytes!,
+        filename: file.name,
+        contentType: MediaType('image', 'jpeg'),
+      );
+    } else {
+      return await dio.MultipartFile.fromFile(
+        file.path!,
+        filename: file.name,
+        contentType: MediaType('image', 'jpeg'),
+      );
+    }
+  }
+
   void createMenu() async {
     Helpers.hideKeyboard();
     try {
       Helpers.showLoading();
+
       List<dio.MultipartFile> files = await Future.wait(
-        selectedImages.map((img) async {
-          return await dio.MultipartFile.fromFile(
-            img.path!,
-            filename: img.name,
-          );
-        }).toList(),
+        selectedImages.map((img) => toMultipartFile(img)).toList(),
       );
+
       var res = await apiService.createMenu(
         files,
         selectedCategory.value!.id!,
@@ -88,6 +103,68 @@ class AppMenuController extends GetxController {
       resetController();
       Get.back();
       Helpers.showSnackBar(AppStrings.menuItmeCreatedSuccess);
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void updateMenu() async {
+    Helpers.hideKeyboard();
+    try {
+      Helpers.showLoading();
+
+      List<dio.MultipartFile> files = [];
+      if (selectedImages.isNotEmpty) {
+        files = await Future.wait(
+          selectedImages.map((img) => toMultipartFile(img)).toList(),
+        );
+      }
+
+      var res = await apiService.updateMenu(
+        selectedMenu.value!.id!,
+        files,
+        selectedCategory.value!.id!,
+        descriptionCtrl.text.trim(),
+        menuNameCtrl.text.trim(),
+        int.tryParse(preparationTimeCtrl.text) ?? 0,
+        isAvailable.value,
+        jsonEncode(variants.map((e) => e.toJson()).toList()),
+      );
+
+      Helpers.dismissLoadingWidget();
+
+      var index = menuList.indexWhere((m) => m.id == selectedMenu.value!.id);
+      if (index != -1) {
+        menuList[index] = res.menuItem;
+        menuList.refresh();
+      }
+
+      resetController();
+      Get.back();
+      Helpers.showSnackBar(AppStrings.menuItemUpdatedSuccess);
+      log("Menu item updated: ${res.menuItem.name}");
+    } catch (e) {
+      Helpers.dismissLoadingWidget();
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void createMenuBulkUpload() async {
+    Helpers.hideKeyboard();
+    try {
+      Helpers.showLoading();
+
+      List<dio.MultipartFile> file = await Future.wait(
+        selectedFiles.map((f) => toMultipartFile(f)).toList(),
+      );
+
+      var res = await apiService.createMenuBulkUpload(file);
+
+      Helpers.dismissLoadingWidget();
+      Get.back();
+      selectedFiles.clear();
+      Helpers.showSnackBar(res.message ?? "");
+      getMenuList();
     } catch (e) {
       ErrorHandler.handleError(e);
     }
@@ -165,50 +242,6 @@ class AppMenuController extends GetxController {
     Get.to(const AddMenuScreen());
   }
 
-  void updateMenu() async {
-    Helpers.hideKeyboard();
-    try {
-      Helpers.showLoading();
-      List<dio.MultipartFile> files = [];
-      if (selectedImages.isNotEmpty) {
-        files = await Future.wait(
-          selectedImages.map((img) async {
-            return await dio.MultipartFile.fromFile(
-              img.path!,
-              filename: img.name,
-            );
-          }).toList(),
-        );
-      }
-      var res = await apiService.updateMenu(
-        selectedMenu.value!.id!,
-        files,
-        selectedCategory.value!.id!,
-        descriptionCtrl.text.trim(),
-        menuNameCtrl.text.trim(),
-        int.tryParse(preparationTimeCtrl.text) ?? 0,
-        isAvailable.value,
-        jsonEncode(variants.map((e) => e.toJson()).toList()),
-      );
-
-      Helpers.dismissLoadingWidget();
-
-      var index = menuList.indexWhere((m) => m.id == selectedMenu.value!.id);
-      if (index != -1) {
-        menuList[index] = res.menuItem;
-        menuList.refresh();
-      }
-
-      resetController();
-      Get.back();
-      Helpers.showSnackBar(AppStrings.menuItemUpdatedSuccess);
-      log("Menu item updated: ${res.menuItem.name}");
-    } catch (e) {
-      Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
-    }
-  }
-
   void deleteMenu(MenuItem menu) async {
     try {
       Helpers.showLoading();
@@ -235,31 +268,6 @@ class AppMenuController extends GetxController {
     }
   }
 
-  void createMenuBulkUpload() async {
-    Helpers.hideKeyboard();
-    try {
-      Helpers.showLoading();
-      List<dio.MultipartFile> file = await Future.wait(
-        selectedFiles.map((file) async {
-          return await dio.MultipartFile.fromFile(
-            file.path!,
-            filename: file.name,
-          );
-        }).toList(),
-      );
-      var res = await apiService.createMenuBulkUpload(
-        file,
-      );
-      Helpers.dismissLoadingWidget();
-      Get.back();
-      selectedFiles.clear();
-      Helpers.showSnackBar(res.message ?? "");
-      getMenuList();
-    } catch (e) {
-      ErrorHandler.handleError(e);
-    }
-  }
-
   Future<void> searchMenu(String query, dynamic qrInfoResponse) async {
     try {
       loading(true);
@@ -278,19 +286,22 @@ class AppMenuController extends GetxController {
   }
 
   void applyFilters() {
-    if (filterCategory.value == null && filterAvailability.value == 'All') {
-      filteredMenuList.clear(); // No filter applied
-    } else {
-      filteredMenuList.value = menuList.where((menu) {
-        final categoryMatch = filterCategory.value == null ||
-            menu.categoryId == filterCategory.value!.id;
-        final availabilityMatch = filterAvailability.value == 'All' ||
-            (filterAvailability.value == 'Available' &&
-                (menu.isAvailable ?? false)) ||
-            (filterAvailability.value == 'Unavailable' &&
-                !(menu.isAvailable ?? false));
-        return categoryMatch && availabilityMatch;
-      }).toList();
+    List<MenuItem> tempList = List.from(menuList);
+
+    if (filterCategory.value != null) {
+      tempList = tempList
+          .where((menu) => menu.categoryId == filterCategory.value!.id)
+          .toList();
     }
+
+    // Filter by availability if not "All"
+    if (filterAvailability.value == AppStrings.available) {
+      tempList = tempList.where((menu) => menu.isAvailable == true).toList();
+    } else if (filterAvailability.value == AppStrings.unavailable) {
+      tempList = tempList.where((menu) => menu.isAvailable == false).toList();
+    }
+
+    // Update the filtered list
+    filteredMenuList.assignAll(tempList);
   }
 }

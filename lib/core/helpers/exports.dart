@@ -17,10 +17,8 @@ export "package:vfoods/core/common/theme/colors.dart";
 export 'package:vfoods/gen/assets.gen.dart';
 export '../../core/helpers/enums.dart';
 export 'package:vfoods/features/admin/dashboard/dashboard_controller.dart';
-export 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_button.dart';
 export 'package:vfoods/core/common/widgets/top_appbar_widgets/admin_top_bar_widget.dart';
-export 'package:vfoods/features/admin/dashboard/views/dashboard.dart';
-export 'package:vfoods/features/admin/inventory/view/inventory.dart';
+export 'package:vfoods/features/admin/dashboard/views/admin_dashboard.dart';
 export 'package:vfoods/features/admin/dashboard/views/widgets/left_menu_drawer.dart';
 export 'package:vfoods/core/common/widgets/action_button_widget.dart';
 export 'package:vfoods/features/admin/categories/categories_controller.dart';
@@ -35,3 +33,5 @@ export 'package:vfoods/services/socket_service.dart';
 export 'package:vfoods/core/common/widgets/numeric_capacity_picker.dart';
 export 'package:vfoods/core/common/widgets/common_pagination_widget.dart';
 export 'package:vfoods/core/helpers/extentions.dart';
+
+export 'package:flutter/foundation.dart' hide Category;

@@ -1,19 +1,24 @@
-import 'package:flutter/foundation.dart';
 import 'package:vfoods/core/helpers/exports.dart';
+
+import '../../../core/models/response_model/inventory/inventory_response.dart';
 
 class DashboardController extends GetxController {
   Rx<HomeScreenType> selectedScreen =
       Rx<HomeScreenType>(HomeScreenType.dashboard);
   final AuthController authController = Get.find<AuthController>();
+  final apiService = DioClient().apiService;
+  Rx<GetInventoryResponse?> inventoryData = Rx<GetInventoryResponse?>(null);
+  RxBool loading = true.obs;
   String? prmData;
 
   @override
   void onInit() {
+    fetchInventory();
     if (!kDebugMode) {
       prmData = Uri.base.queryParameters['data'];
     } else {
       // comment this line to open admin panel
-      prmData = '747157090561874529127951';
+      // prmData = '747157090561874529127951';
     }
     initializeController();
 
@@ -22,5 +27,17 @@ class DashboardController extends GetxController {
 
   initializeController() {
     if (prmData == null) Get.put(SocketService(), permanent: true);
+  }
+
+  void fetchInventory() async {
+    try {
+      loading(true);
+      final response = await apiService.getInventory();
+      inventoryData(response);
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    } finally {
+      loading(false);
+    }
   }
 }
