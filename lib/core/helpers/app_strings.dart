@@ -94,6 +94,7 @@ class AppStrings {
   static const capacity = 'Capacity:';
   static const location = 'Location:';
   static const importTablesExcel = "Import Tables Excel File";
+  static const String tableUpdatedSuccess = 'Table updated successfully';
 
   //Menu Screen
   static const menu = 'Menu';
