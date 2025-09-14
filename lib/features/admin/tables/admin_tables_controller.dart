@@ -114,7 +114,7 @@ class AdminTablesController extends GetxController {
 
       var request = CreateTableRequest(
         tableNumber: tableNameCtrl.text.trim(),
-        qrCode: null,
+        qrCode: selectedTable.value?.qrCode,
         location: locationCtrl.text.trim(),
         status: selectedStatus.value ?? AppStrings.available,
         capacity: capacity.value,
@@ -123,15 +123,27 @@ class AdminTablesController extends GetxController {
 
       var res = await apiService.updateTable(selectedTable.value!.id!, request);
       Helpers.dismissLoadingWidget();
+
       if (res.table != null) {
         var index = tableList
             .indexWhere((element) => element.id == selectedTable.value!.id);
 
-        tableList[index] = res.table!;
+        if (index != -1) {
+          tableList[index] = res.table!;
+          tableList.refresh(); // <-- ye line add kar do, UI update ho jaayega
+        }
+
+        // Agar filtered list use ho rahi hai search ke liye
+        var filteredIndex = filteredTableList
+            .indexWhere((element) => element.id == selectedTable.value!.id);
+        if (filteredIndex != -1) {
+          filteredTableList[filteredIndex] = res.table!;
+          filteredTableList.refresh(); // <-- filtered list ke liye bhi refresh
+        }
 
         resetController();
         Get.back();
-        Helpers.showSnackBar(AppStrings.categoryUpdatedSuccess);
+        Helpers.showSnackBar(AppStrings.tableUpdatedSuccess);
       }
     } catch (e) {
       ErrorHandler.handleError(e);

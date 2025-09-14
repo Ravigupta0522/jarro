@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/common_food_card.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
 
 class SearchMenuScreen extends GetView<UserOrderController> {
   const SearchMenuScreen({super.key});
@@ -77,7 +77,7 @@ class SearchMenuScreen extends GetView<UserOrderController> {
                     itemCount: controller.menuList.length,
                     itemBuilder: (context, index) {
                       final item = controller.menuList[index];
-                      return RowFoodCard(menuItem: item);
+                      return UserFoodCard(menuItem: item);
                     },
                   );
                 }),

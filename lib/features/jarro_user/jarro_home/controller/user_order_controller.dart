@@ -29,7 +29,7 @@ class UserOrderController extends GetxController {
 
   TextEditingController instructionCntr = TextEditingController();
   RxBool updateUI = false.obs;
-
+  RxSet<String> itemAddedOnce = <String>{}.obs;
   @override
   void onReady() {
     super.onReady();

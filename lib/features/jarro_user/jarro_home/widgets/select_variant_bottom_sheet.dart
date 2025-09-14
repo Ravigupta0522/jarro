@@ -26,18 +26,7 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Top drag indicator
-            Container(
-              width: 40,
-              height: 4,
-              margin: const EdgeInsets.only(bottom: 16),
-              decoration: BoxDecoration(
-                color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-
-            // Item image and title
+            // Item image, title, and close button
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -69,6 +58,10 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
+                GestureDetector(
+                  onTap: () => Get.back(),
+                  child: const Icon(Icons.close, size: 24),
+                ),
               ],
             ),
 
@@ -77,73 +70,82 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
             // Section header
             const Align(
               alignment: Alignment.centerLeft,
-              child: Text(
-                'Size',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+              child: Text('Quantity', style: f16BoldBlack),
             ),
             const Align(
               alignment: Alignment.centerLeft,
-              child: Text(
-                'Required • Select any 1 option',
-                style: TextStyle(
-                  color: Colors.grey,
-                  fontSize: 13,
-                ),
-              ),
+              child: Text('Select any 1', style: f13RegularGrey),
             ),
 
-            const SizedBox(height: 12),
+            verticalSpace15,
 
             // Variant options
-            Obx(() {
-              controller.updateUI.value; // triggers UI update
+            Container(
+              padding: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey.shade300),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Obx(() {
+                controller.updateUI.value;
 
-              final selectedCartItem = controller.menuCartList.firstWhere(
-                (item) => item.id == menuItem.id,
-              );
+                final selectedCartItem = controller.menuCartList.firstWhere(
+                  (item) => item.id == menuItem.id,
+                );
 
-              return Column(
-                children: menuItem.variants!.map((variant) {
-                  final isSelected = selectedCartItem.variant == variant;
+                return Column(
+                  children: menuItem.variants!.map((variant) {
+                    final isSelected = selectedCartItem.variant == variant;
 
-                  return ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    tileColor: isSelected
-                        ? Colors.green.withOpacity(0.08)
-                        : Colors.transparent,
-                    leading: Radio<MenuVariants>(
-                      value: variant,
-                      groupValue: selectedCartItem.variant,
-                      activeColor: Colors.green,
-                      onChanged: (value) {
-                        if (value != null) {
-                          _onVariantSelected(selectedCartItem, value);
-                        }
+                    return GestureDetector(
+                      onTap: () {
+                        _onVariantSelected(selectedCartItem, variant);
                       },
-                    ),
-                    title: Text(
-                      variant.label ?? '',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 12),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? Colors.green.withOpacity(0.08)
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                variant.label ?? '',
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              "₹${variant.price!.toStringAsFixed(0)}",
+                              style: const TextStyle(fontSize: 15),
+                            ),
+                            const SizedBox(width: 8),
+                            // Radio button on the right
+                            Radio<MenuVariants>(
+                              value: variant,
+                              groupValue: selectedCartItem.variant,
+                              activeColor: Colors.green,
+                              onChanged: (value) {
+                                if (value != null) {
+                                  _onVariantSelected(selectedCartItem, value);
+                                }
+                              },
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    trailing: Text(
-                      "₹${variant.price!.toStringAsFixed(0)}",
-                      style: const TextStyle(fontSize: 15),
-                    ),
-                    onTap: () => _onVariantSelected(selectedCartItem, variant),
-                  );
-                }).toList(),
-              );
-            }),
+                    );
+                  }).toList(),
+                );
+              }),
+            ),
           ],
         ),
       ),
@@ -155,6 +157,6 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
     menuItem.price = variant.price!;
     controller.menuCartList.refresh();
     controller.updateUI.toggle();
-    Get.back();
+    Get.close(1);
   }
 }

@@ -15,6 +15,9 @@ SizedBox get verticalSpace10 => const SizedBox(
 SizedBox get verticalSpace12 => const SizedBox(
       height: 12,
     );
+SizedBox get verticalSpace6 => const SizedBox(
+      height: 6,
+    );
 SizedBox get verticalSpace5 => const SizedBox(
       height: 5,
     );
@@ -42,6 +45,12 @@ SizedBox get horizontalSpace15 => const SizedBox(
     );
 SizedBox get horizontalSpace5 => const SizedBox(
       width: 5,
+    );
+SizedBox get horizontalSpace6 => const SizedBox(
+      width: 6,
+    );
+SizedBox get horizontalSpace4 => const SizedBox(
+      width: 4,
     );
 SizedBox get horizontalSpace8 => const SizedBox(
       width: 8,
