@@ -166,7 +166,7 @@ class UserFoodCard extends GetView<UserOrderController> {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: AppColors.primary,
+              color: AppColors.black87,
             ),
           ),
       ],

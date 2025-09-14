@@ -160,35 +160,4 @@ class UserOrderController extends GetxController {
       getMenuList();
     }
   }
-
-  void onAddPressedWithVariant({
-    required MenuItem menuItem,
-    required MenuItemVariant variant,
-    required int quantity,
-  }) {
-    // Check if item+variant already exists in cart
-    final existingIndex = menuCartList.indexWhere(
-      (item) =>
-          item.id == menuItem.id && item.selectedVariant?.id == variant.id,
-    );
-
-    if (existingIndex != -1) {
-      // Increment quantity if already in cart
-      menuCartList[existingIndex].quantity += quantity;
-      menuCartList.refresh();
-    } else {
-      // Add new item to cart with selected variant
-      final cartItem = MenuItem(
-        id: menuItem.id,
-        name: menuItem.name,
-        imageUrls: menuItem.imageUrls,
-        description: menuItem.description,
-        preparationTime: menuItem.preparationTime,
-        price: variant.price,
-        selectedVariant: variant,
-        quantity: quantity,
-      );
-      menuCartList.add(cartItem);
-    }
-  }
 }
