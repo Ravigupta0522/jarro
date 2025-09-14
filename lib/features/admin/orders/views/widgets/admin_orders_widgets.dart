@@ -11,28 +11,30 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Obx(() {
-                final counts = controller.orderCounts.value;
+      body: Column(
+        children: [
+          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Obx(() {
+                  final counts = controller.orderCounts.value;
 
-                if (counts == null) {
-                  return const Center(child: CircularProgressIndicator());
-                }
+                  if (counts == null) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
 
-                return orderMenuCard(counts);
-              }),
-              verticalSpace20,
-              OrderSearchBarWidget(),
-              verticalSpace20,
-              table(),
-            ],
+                  return orderMenuCard(counts);
+                }),
+                verticalSpace20,
+                OrderSearchBarWidget(),
+                verticalSpace20,
+                table(),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
       bottomNavigationBar: buildPagination(),
     );

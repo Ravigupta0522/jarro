@@ -8,45 +8,44 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Obx(() {
-          if (controller.isLoading.value) {
-            return const Center(child: CircularProgressIndicator());
-          }
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
 
-          // 🔹 Fetch invoices and flatten all items
-          final invoices = controller.invoicesResponse.value?.data ?? [];
-          final allItems = invoices.expand((inv) => inv.items ?? []).toList();
+        final invoices = controller.invoicesResponse.value?.data ?? [];
+        final allItems = invoices.expand((inv) => inv.items ?? []).toList();
+        final totalRevenue = _calculateTotalRevenue(allItems);
+        final totalOrders = allItems.length;
+        final avgOrderValue =
+            totalOrders > 0 ? (totalRevenue / totalOrders).toDouble() : 0.0;
 
-          // 🔹 Calculate analytics values
-          final totalRevenue = _calculateTotalRevenue(allItems);
-          final totalOrders = allItems.length;
-          final avgOrderValue =
-              totalOrders > 0 ? (totalRevenue / totalOrders).toDouble() : 0.0;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (Helpers.isDesktop) const AdminHeaderWidget(),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // 🔹 Analytics Metrics (cards)
+                    _buildMetricsCard(totalRevenue, totalOrders, avgOrderValue,
+                        invoices.length),
+                    verticalSpace20,
 
-          return ListView(
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(AppStrings.overviewTitle, style: f16RegularGrey),
-                  verticalSpace16,
+                    // 🔹 Top Selling Items Table
+                    _buildTopSellingItemsTable(allItems),
 
-                  // 🔹 Analytics Metrics (cards)
-                  _buildMetricsCard(totalRevenue, totalOrders, avgOrderValue,
-                      invoices.length),
-
-                  verticalSpace20,
-
-                  // 🔹 Top Selling Items Table
-                  _buildTopSellingItemsTable(allItems),
-                ],
+                    verticalSpace20,
+                  ],
+                ),
               ),
-            ],
-          );
-        }),
-      ),
+            ),
+          ],
+        );
+      }),
 
       // 🔹 Pagination
       bottomNavigationBar: buildPagination(),
