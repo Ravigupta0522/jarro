@@ -79,7 +79,7 @@ class AuthController extends GetxController {
         signIn(isLoggedInUser: true);
       }
       initializeAdminControllers();
-      Get.offAll(() => const DashboardScreen());
+      Get.offAll(() => const AdminDashboardScreen());
     }
   }
 

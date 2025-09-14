@@ -1,14 +1,12 @@
 import 'package:vfoods/features/admin/admin_profile/admin_profile_widget.dart';
 import 'package:vfoods/features/admin/analytics/analytics_controller.dart';
 import 'package:vfoods/features/admin/categories/views/categories.dart';
-import 'package:vfoods/features/admin/inventory/inventory_controller.dart';
 import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
-
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/orders.dart';
 import 'package:vfoods/features/admin/subscription/subscription.dart';
-import 'package:vfoods/features/admin/tables/tables_controller.dart';
-import 'package:vfoods/features/admin/tables/views/tables.dart';
+import 'package:vfoods/features/admin/tables/admin_tables_controller.dart';
+import 'package:vfoods/features/admin/tables/views/admin_tables.dart';
 import '../../../../../core/helpers/exports.dart';
 import '../../../analytics/views/analytics.dart';
 
@@ -54,19 +52,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           AppStrings.dashboard,
                           () {
                             controller.selectedScreen(HomeScreenType.dashboard);
-                            Get.offAll(() => const DashboardScreen());
-                          },
-                        ),
-                        iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.inventory,
-                          Assets.svg.inventory.path,
-                          AppStrings.inventory,
-                          () {
-                            controller.selectedScreen(HomeScreenType.inventory);
-                            Get.offAll(() => const InventoryScreen(),
-                                binding: BindingsBuilder.put(
-                                    () => InventoryController()));
+                            Get.offAll(() => const AdminDashboardScreen());
                           },
                         ),
                         iconRow(
@@ -90,9 +76,9 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           AppStrings.tableHeader,
                           () {
                             controller.selectedScreen(HomeScreenType.tables);
-                            Get.offAll(() => const TablesScreen(),
+                            Get.offAll(() => const AdminTablesScreen(),
                                 binding: BindingsBuilder.put(
-                                    () => TablesController()));
+                                    () => AdminTablesController()));
                           },
                         ),
                         iconRow(
@@ -169,7 +155,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                       AuthController().logOut();
                     },
                     text: "   Logout",
-                    buttonTextStyle: f16BoldBoldWhite,
+                    buttonTextStyle: f16BoldWhite,
                     height: 50,
                     backgroundColor: AppColors.green,
                     foregroundColor: AppColors.white,
@@ -188,7 +174,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
     return InkWell(
       onTap: () {
         controller.selectedScreen(HomeScreenType.dashboard);
-        Get.offAll(() => const DashboardScreen());
+        Get.offAll(() => const AdminDashboardScreen());
       },
       child: const Padding(
         padding: EdgeInsets.only(left: 15, top: 10),

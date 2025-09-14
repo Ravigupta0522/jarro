@@ -65,7 +65,7 @@ class ItemAddedInCartButton extends StatelessWidget {
               children: [
                 Text(
                   " $totalItems items added",
-                  style: f16BoldBoldWhite,
+                  style: f16BoldWhite,
                 ),
                 // verticalSpace5,
                 horizontalSpace5,
@@ -121,7 +121,7 @@ class OrderPendingButton extends StatelessWidget {
             children: [
               Text(
                 " $totalItems items added",
-                style: f16BoldBoldWhite,
+                style: f16BoldWhite,
               ),
               // verticalSpace5,
               horizontalSpace5,
@@ -236,15 +236,15 @@ class OrderStatusBottomButton extends StatelessWidget {
     return Obx(() {
       switch (Get.find<OrderHistoryController>().getFirstActiveOrderStatus) {
         case OrderStatus.pending:
-          return const Text("Order Pending", style: f16BoldBoldWhite);
+          return const Text("Order Pending", style: f16BoldWhite);
         case OrderStatus.preparing:
-          return const Text("Order Preparing", style: f16BoldBoldWhite);
+          return const Text("Order Preparing", style: f16BoldWhite);
         case OrderStatus.ready:
-          return const Text("Order Ready", style: f16BoldBoldWhite);
+          return const Text("Order Ready", style: f16BoldWhite);
         case OrderStatus.delivered:
-          return const Text("Order Delivered", style: f16BoldBoldWhite);
+          return const Text("Order Delivered", style: f16BoldWhite);
         default:
-          return const Text("Unknown Status", style: f16BoldBoldWhite);
+          return const Text("Unknown Status", style: f16BoldWhite);
       }
     });
   }
