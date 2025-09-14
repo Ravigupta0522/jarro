@@ -29,7 +29,7 @@ class UserOrderController extends GetxController {
 
   TextEditingController instructionCntr = TextEditingController();
   RxBool updateUI = false.obs;
-
+  RxSet<String> itemAddedOnce = <String>{}.obs;
   @override
   void onReady() {
     super.onReady();
@@ -158,6 +158,37 @@ class UserOrderController extends GetxController {
 
     if (value.isEmpty || (value.length >= 3 && loading.value == false)) {
       getMenuList();
+    }
+  }
+
+  void onAddPressedWithVariant({
+    required MenuItem menuItem,
+    required MenuItemVariant variant,
+    required int quantity,
+  }) {
+    // Check if item+variant already exists in cart
+    final existingIndex = menuCartList.indexWhere(
+      (item) =>
+          item.id == menuItem.id && item.selectedVariant?.id == variant.id,
+    );
+
+    if (existingIndex != -1) {
+      // Increment quantity if already in cart
+      menuCartList[existingIndex].quantity += quantity;
+      menuCartList.refresh();
+    } else {
+      // Add new item to cart with selected variant
+      final cartItem = MenuItem(
+        id: menuItem.id,
+        name: menuItem.name,
+        imageUrls: menuItem.imageUrls,
+        description: menuItem.description,
+        preparationTime: menuItem.preparationTime,
+        price: variant.price,
+        selectedVariant: variant,
+        quantity: quantity,
+      );
+      menuCartList.add(cartItem);
     }
   }
 }
