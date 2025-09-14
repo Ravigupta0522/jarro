@@ -26,7 +26,7 @@ class LoadingDialog extends StatelessWidget {
                 ),
                 Text(
                   text,
-                  style: f16BoldBoldWhite,
+                  style: f16BoldWhite,
                   textAlign: TextAlign.center,
                 ),
               ],

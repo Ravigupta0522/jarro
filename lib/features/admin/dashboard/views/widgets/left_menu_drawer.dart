@@ -155,7 +155,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                       AuthController().logOut();
                     },
                     text: "   Logout",
-                    buttonTextStyle: f16BoldBoldWhite,
+                    buttonTextStyle: f16BoldWhite,
                     height: 50,
                     backgroundColor: AppColors.green,
                     foregroundColor: AppColors.white,

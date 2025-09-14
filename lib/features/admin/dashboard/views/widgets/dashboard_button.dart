@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import '../../../../../core/helpers/exports.dart';
 
 class DashboardButton extends StatelessWidget {
@@ -7,25 +8,28 @@ class DashboardButton extends StatelessWidget {
     required this.itemCount,
     required this.itemName,
     required this.onTap,
+    this.width = 200,
   });
+
   final String iconPath;
   final String itemCount;
   final String itemName;
   final Function() onTap;
+  final double? width; // optional width
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
+      borderRadius: const BorderRadius.all(Radius.circular(10)),
       child: Container(
+        width: width ?? 150, // ✅ set width here
         height: 100,
-        width: 200,
         padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(
-              Radius.circular(10),
-            ),
-            border: Border.all(color: AppColors.primary, width: 3.0)),
+          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          border: Border.all(color: AppColors.primary, width: 3.0),
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -33,15 +37,31 @@ class DashboardButton extends StatelessWidget {
             SvgPicture.asset(
               iconPath,
               width: 40,
+              height: 40,
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(itemCount, style: f15RegularBlack),
-                Text(itemName, style: f16BoldGrey)
-              ],
-            )
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AutoSizeText(
+                    itemCount,
+                    style: f15RegularBlack,
+                    maxLines: 1,
+                    minFontSize: 10,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  AutoSizeText(
+                    itemName,
+                    style: f16BoldGrey,
+                    maxLines: 1,
+                    minFontSize: 8,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.right,
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

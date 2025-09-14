@@ -62,7 +62,6 @@ dependencies:
   mobile_scanner: ^6.0.10
   auto_size_text: ^3.0.0
   dropdown_search: ^6.0.2
-  fl_chart: ^0.71.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
