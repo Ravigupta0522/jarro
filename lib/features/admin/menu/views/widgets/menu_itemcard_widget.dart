@@ -25,7 +25,7 @@ class MenuItemCard extends GetView<AppMenuController> {
   Widget build(BuildContext context) {
     return Container(
       width: 270,
-      margin: const EdgeInsets.all(10),
+      margin: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(10),
@@ -77,7 +77,7 @@ class MenuItemCard extends GetView<AppMenuController> {
 
   Container img() {
     return Container(
-      height: 120,
+      height: 150,
       decoration: BoxDecoration(
         color: AppColors.greyLight,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
@@ -131,14 +131,14 @@ class MenuItemCard extends GetView<AppMenuController> {
     return Row(
       children: [
         IconButton(
-          icon: const Icon(Icons.edit, size: 18, color: AppColors.primary),
+          icon: const Icon(Icons.edit, size: 25, color: AppColors.primary),
           onPressed: () {
             controller.selectedMenu(menuItem);
             controller.onEditMenuTap();
           },
         ),
         IconButton(
-          icon: const Icon(Icons.delete, size: 18, color: AppColors.red),
+          icon: const Icon(Icons.delete, size: 25, color: AppColors.red),
           onPressed: () {
             Get.dialog(
               ConfirmationDialog(

@@ -193,7 +193,9 @@ class AdminMenuWidget extends GetView<AppMenuController> {
       final screenWidth = Get.width;
       const horizontalPadding = 36.0;
       const spacing = 8.0;
-      int cardCount = Helpers.isDesktop ? 3 : 2;
+      int cardCount = (screenWidth / 280).floor();
+      cardCount = cardCount > 0 ? cardCount : 1;
+
       final cardWidth =
           ((screenWidth - horizontalPadding - (spacing * (cardCount - 1))) /
                   cardCount)
@@ -219,7 +221,7 @@ class AdminMenuWidget extends GetView<AppMenuController> {
       return Wrap(
         alignment: WrapAlignment.start,
         spacing: spacing,
-        runSpacing: 10,
+        runSpacing: 5,
         children: menuToShow.map((menuItem) {
           return SizedBox(
             width: cardWidth,
