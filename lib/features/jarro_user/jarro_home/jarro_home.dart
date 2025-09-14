@@ -2,7 +2,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/common_food_card.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/jarro_user/scanner/scanner.dart';
@@ -135,7 +135,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (context, index) {
             final menuItem = controller.menuList[index];
-            return RowFoodCard(menuItem: menuItem);
+            return UserFoodCard(menuItem: menuItem);
           },
         ),
       );
