@@ -2,27 +2,30 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:vfoods/features/admin/menu/views/widgets/add_menu.dart';
 import 'package:http_parser/http_parser.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 class AppMenuController extends GetxController {
   final apiService = DioClient().apiService;
+
   RxInt totalItem = 0.obs,
       totalPage = 0.obs,
       currentPage = 1.obs,
       limit = 20.obs;
   RxBool loading = true.obs;
   RxBool isAvailable = false.obs;
+  RxString searchQuery = ''.obs;
   RxString selectedFilePath = ''.obs;
-  RxList<MenuItem> menuList = RxList.empty();
-  RxList<Category> categories = RxList.empty();
+  RxList<MenuItem> menuList = RxList<MenuItem>();
+  RxList<Category> categories = RxList<Category>();
   RxList<MenuVariants> variants = RxList<MenuVariants>([MenuVariants()]);
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
   RxList<PlatformFile> selectedImages = <PlatformFile>[].obs;
+  RxString existingImageUrl = ''.obs;
   Rx<MenuItem?> selectedMenu = Rx<MenuItem?>(null);
   Rx<Category?> selectedCategory = Rx<Category?>(null);
   TextEditingController menuNameCtrl = TextEditingController();
@@ -31,7 +34,7 @@ class AppMenuController extends GetxController {
   RxBool isEditMode = false.obs;
   RxString screenTitle = AppStrings.addMenu.obs;
   Rx<Category?> filterCategory = Rx<Category?>(null);
-  Rx<String> filterAvailability = 'All'.obs; // All, Available, Unavailable
+  Rx<String> filterAvailability = AppStrings.available.obs;
   RxList<MenuItem> filteredMenuList = RxList<MenuItem>();
 
   @override
@@ -48,18 +51,17 @@ class AppMenuController extends GetxController {
         page: currentPage(),
         limit: limit(),
       );
-
-      menuList(res.menuItems ?? []);
+      menuList.assignAll(res.menuItems ?? []);
       filteredMenuList.assignAll(res.menuItems ?? []);
       totalItem(res.totalItems);
       currentPage(res.page);
       limit(res.limit);
       totalPage(res.totalPages);
       applyFilters();
-      loading(false);
     } catch (e) {
-      loading(false);
       ErrorHandler.handleError(e);
+    } finally {
+      loading(false);
     }
   }
 
@@ -99,11 +101,16 @@ class AppMenuController extends GetxController {
       );
 
       Helpers.dismissLoadingWidget();
+
       menuList.add(res.menuItem);
+      applyFilters();
+      menuList.refresh();
+
       resetController();
       Get.back();
       Helpers.showSnackBar(AppStrings.menuItmeCreatedSuccess);
     } catch (e) {
+      Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
   }
@@ -123,7 +130,7 @@ class AppMenuController extends GetxController {
       var res = await apiService.updateMenu(
         selectedMenu.value!.id!,
         files,
-        selectedCategory.value!.id!,
+        selectedCategory.value!.id!, // CategoryId object used here
         descriptionCtrl.text.trim(),
         menuNameCtrl.text.trim(),
         int.tryParse(preparationTimeCtrl.text) ?? 0,
@@ -138,6 +145,9 @@ class AppMenuController extends GetxController {
         menuList[index] = res.menuItem;
         menuList.refresh();
       }
+
+      applyFilters();
+      menuList.refresh();
 
       resetController();
       Get.back();
@@ -166,6 +176,7 @@ class AppMenuController extends GetxController {
       Helpers.showSnackBar(res.message ?? "");
       getMenuList();
     } catch (e) {
+      Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
   }
@@ -173,20 +184,11 @@ class AppMenuController extends GetxController {
   void getCategoryList() async {
     try {
       var res = await apiService.getCategoryList();
-      categories(res.categories);
+      categories.assignAll(res.categories ?? []);
     } catch (e) {
       loading(false);
       ErrorHandler.handleError(e);
     }
-  }
-
-  void resetController() {
-    menuNameCtrl.clear();
-    descriptionCtrl.clear();
-
-    selectedImages.clear();
-    preparationTimeCtrl.clear();
-    isAvailable.value = false;
   }
 
   Future<void> toggleAvailability(MenuItem menu) async {
@@ -194,6 +196,7 @@ class AppMenuController extends GetxController {
 
     menu.isAvailable = newStatus;
     menuList.refresh();
+    applyFilters();
 
     try {
       await apiService.updateMenuAvailability(
@@ -207,6 +210,7 @@ class AppMenuController extends GetxController {
     } catch (e) {
       menu.isAvailable = !newStatus;
       menuList.refresh();
+      applyFilters();
       ErrorHandler.handleError(e);
     }
   }
@@ -215,20 +219,38 @@ class AppMenuController extends GetxController {
     isEditMode(true);
     screenTitle(AppStrings.updateMenu);
 
-    menuNameCtrl.text = selectedMenu()!.name ?? '';
-    descriptionCtrl.text = selectedMenu()!.description ?? '';
-    isAvailable.value = selectedMenu()!.isAvailable ?? false;
-    preparationTimeCtrl.text =
-        (selectedMenu()!.preparationTime ?? 0).toString();
+    final menu = selectedMenu.value;
+    if (menu == null) return;
 
-    selectedCategory.value = categories.firstWhereOrNull(
-      (e) => e.id == selectedMenu()!.categoryId,
-    );
+    menuNameCtrl.text = menu.name ?? '';
+    descriptionCtrl.text = menu.description ?? '';
+    isAvailable.value = menu.isAvailable ?? false;
+    preparationTimeCtrl.text = (menu.preparationTime ?? 0).toString();
 
-    // ✅ Only map fields that exist on MenuVariants
-    if ((selectedMenu.value?.variants ?? []).isNotEmpty) {
+    selectedImages.clear();
+    if (menu.imageUrls != null && menu.imageUrls!.isNotEmpty) {
+      selectedImages.assignAll(
+        menu.imageUrls!.map((imgUrl) {
+          return PlatformFile(
+            name: imgUrl.split('/').last,
+            path: 'https://dev-api.jarro.in/$imgUrl',
+            size: 0,
+          );
+        }),
+      );
+    }
+
+    final cat = categories.firstWhereOrNull((c) => c.id == menu.categoryId?.id);
+
+    selectedCategory.value = cat != null
+        ? Category(id: cat.id, name: cat.name)
+        : Category(id: menu.categoryId?.id, name: 'Unknown');
+
+    selectedCategory.refresh();
+
+    if ((menu.variants ?? []).isNotEmpty) {
       variants.assignAll(
-        selectedMenu.value!.variants!.map((v) => MenuVariants(
+        menu.variants!.map((v) => MenuVariants(
               label: v.label,
               quantityDesc: v.quantityDesc,
               price: v.price,
@@ -249,8 +271,12 @@ class AppMenuController extends GetxController {
       Helpers.dismissLoadingWidget();
 
       Helpers.showSnackBar(res.message ?? AppStrings.success);
+
       menuList.remove(menu);
+      applyFilters();
+      menuList.refresh();
     } catch (e) {
+      Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
   }
@@ -268,40 +294,58 @@ class AppMenuController extends GetxController {
     }
   }
 
-  Future<void> searchMenu(String query, dynamic qrInfoResponse) async {
+  void onSearch(String value) {
+    searchQuery(value);
+    currentPage(1);
+    if (searchQuery().length > 2 || searchQuery().isEmpty) {
+      applyFilters();
+    }
+  }
+
+  void applyFilters() async {
     try {
       loading(true);
-      var res = await apiService.userGetMenu(
-        UserMenuRequest(
-          restaurantId: qrInfoResponse.value!.table!.restaurant!.id!,
-          query: query,
-        ),
+      Helpers.showLoading();
+
+      final categoryId = filterCategory.value?.id;
+      final availability = filterAvailability.value == AppStrings.available
+          ? true
+          : filterAvailability.value == AppStrings.unavailable
+              ? false
+              : null;
+
+      var res = await apiService.getMenuList(
+        page: currentPage(),
+        limit: limit(),
+        categoryId: categoryId,
+        isAvailable: availability,
+        query: searchQuery(),
       );
+
       menuList.assignAll(res.menuItems ?? []);
+      filteredMenuList.assignAll(res.menuItems ?? []);
+      totalItem(res.totalItems);
+      totalPage(res.totalPages);
+      currentPage(res.page);
     } catch (e) {
       ErrorHandler.handleError(e);
     } finally {
       loading(false);
+      Helpers.dismissLoadingWidget();
     }
   }
 
-  void applyFilters() {
-    List<MenuItem> tempList = List.from(menuList);
-
-    if (filterCategory.value != null) {
-      tempList = tempList
-          .where((menu) => menu.categoryId == filterCategory.value!.id)
-          .toList();
-    }
-
-    // Filter by availability if not "All"
-    if (filterAvailability.value == AppStrings.available) {
-      tempList = tempList.where((menu) => menu.isAvailable == true).toList();
-    } else if (filterAvailability.value == AppStrings.unavailable) {
-      tempList = tempList.where((menu) => menu.isAvailable == false).toList();
-    }
-
-    // Update the filtered list
-    filteredMenuList.assignAll(tempList);
+  void resetController() {
+    menuNameCtrl.clear();
+    descriptionCtrl.clear();
+    preparationTimeCtrl.text = "30";
+    selectedImages.clear();
+    isAvailable.value = false;
+    selectedCategory.value = null;
+    variants.assignAll([MenuVariants()]);
+    variants.refresh();
+    selectedMenu.value = null;
+    isEditMode(false);
+    screenTitle(AppStrings.addMenu);
   }
 }

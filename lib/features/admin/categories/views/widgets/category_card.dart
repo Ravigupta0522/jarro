@@ -1,8 +1,6 @@
-import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/core/helpers/exports.dart';
-
+import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/features/admin/categories/views/add_categories.dart';
-
 import '../../../../../core/models/response_model/category/category_response.dart';
 
 class CategoryCard extends GetWidget<CategoriesController> {
@@ -25,18 +23,18 @@ class CategoryCard extends GetWidget<CategoriesController> {
               ? AppColors.enableBorderColor
               : AppColors.primaryAmazon.withOpacity(0.5),
         ),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
             color: Colors.black12,
             blurRadius: 4,
-            offset: const Offset(0, 2),
+            offset: Offset(0, 2),
           ),
         ],
       ),
       child: Row(
         children: [
-          // 🔹 Category image
-          iconWidget(),
+          // 🔹 Category Image
+          buildCategoryImage(category.value.imageUrl),
 
           horizontalSpace12,
 
@@ -56,100 +54,106 @@ class CategoryCard extends GetWidget<CategoriesController> {
                   style: f14RegularGrey,
                 ),
                 verticalSpace5,
-                // Status indicator
-                Row(
-                  children: [
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: category.value.isActive == true
-                            ? Colors.green
-                            : Colors.red,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    horizontalSpace5,
-                    Text(
-                      category.value.isActive == true ? "Active" : "Inactive",
-                      style: f12RegularGrey,
-                    ),
-                  ],
-                ),
+                buildStatusIndicator(category.value.isActive ?? false),
               ],
             ),
           ),
 
-          // 🔹 Edit / Delete actions
+          // 🔹 Edit / Delete Actions
           if (category.value.restaurantId != null)
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                InkWell(
-                  onTap: () {
-                    controller.selectedCategory(category.value);
-                    controller.categoryNameController.text =
-                        category.value.name ?? "";
-                    Get.to(() => const AddCategoriesScreen());
-                  },
-                  child: const Icon(
-                    Icons.edit,
-                    color: AppColors.primary,
-                  ),
-                ),
-                verticalSpace10,
-                InkWell(
-                  onTap: () {
-                    Get.dialog(
-                      ConfirmationDialog(
-                        onConfirm: () =>
-                            controller.deleteCategory(category.value),
-                        message: AppStrings.deleteConfirmMessage,
-                      ),
-                    );
-                  },
-                  child: const Icon(
-                    Icons.delete,
-                    color: AppColors.red,
-                  ),
-                ),
-              ],
-            ),
+            buildEditDeleteActions(category.value),
         ],
       ),
     );
   }
 
-  // Category image
-  Widget iconWidget() {
-    final imageUrl = category.value.imageUrl;
+  // ---------------- Common Methods ----------------
 
+  /// 🔹 Category Image with fallback
+  Widget buildCategoryImage(String? imageUrl) {
     if (imageUrl != null && imageUrl.isNotEmpty) {
+      final fullUrl = "https://dev-api.jarro.in/$imageUrl";
       return ClipRRect(
         borderRadius: BorderRadius.circular(24),
         child: Image.network(
-          imageUrl,
+          fullUrl,
           width: 48,
           height: 48,
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => fallbackIcon(),
+          errorBuilder: (_, __, ___) => buildFallbackIcon(),
         ),
       );
     } else {
-      return fallbackIcon();
+      return buildFallbackIcon();
     }
   }
 
-  // Fallback icon
-  CircleAvatar fallbackIcon() {
+  /// 🔹 Fallback Icon
+  CircleAvatar buildFallbackIcon() {
     return const CircleAvatar(
-      backgroundColor: AppColors.primary,
+      backgroundColor: AppColors.green,
       radius: 24,
       child: Icon(
-        Icons.food_bank_outlined,
+        Icons.category_outlined,
         color: AppColors.white,
-        size: 24,
+        size: 30,
       ),
+    );
+  }
+
+  /// 🔹 Status Indicator
+  Widget buildStatusIndicator(bool isActive) {
+    return Row(
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(
+            color: isActive ? Colors.green : Colors.red,
+            shape: BoxShape.circle,
+          ),
+        ),
+        horizontalSpace5,
+        Text(
+          isActive ? "Active" : "Inactive",
+          style: f12RegularGrey,
+        ),
+      ],
+    );
+  }
+
+  /// 🔹 Edit / Delete Actions
+  Widget buildEditDeleteActions(Category category) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        InkWell(
+          onTap: () {
+            controller.onEditCategoryTap(category);
+            controller.categoryNameController.text = category.name ?? "";
+            Get.to(() => const AddCategoriesScreen());
+          },
+          child: const Icon(
+            Icons.edit,
+            color: AppColors.primary,
+          ),
+        ),
+        verticalSpace10,
+        InkWell(
+          onTap: () {
+            Get.dialog(
+              ConfirmationDialog(
+                onConfirm: () => controller.deleteCategory(category),
+                message: AppStrings.deleteConfirmMessage,
+              ),
+            );
+          },
+          child: const Icon(
+            Icons.delete,
+            color: AppColors.red,
+          ),
+        ),
+      ],
     );
   }
 }

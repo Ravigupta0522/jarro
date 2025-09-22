@@ -95,7 +95,7 @@ class MenuItemCard extends GetView<AppMenuController> {
     final isOn = menuItem.isAvailable == true;
 
     return GestureDetector(
-      onTap: () => controller.toggleAvailability(menuItem),
+      // onTap: () => controller.toggleAvailability(menuItem),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         width: 60,

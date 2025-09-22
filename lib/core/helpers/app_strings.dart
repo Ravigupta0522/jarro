@@ -71,6 +71,7 @@ class AppStrings {
   static const categoryHeader = 'Food Categories';
   static const categoryTextfield = 'Search Categories...';
   static const addCategories = 'Add Categories';
+  static const updateCategory = 'Update Categories';
   static const categoryName = 'Category Name';
   static const import = 'Import';
   static const dragAndDropText = "Drag & Drop File Here or Click to select";
@@ -80,6 +81,9 @@ class AppStrings {
   static const String enterCategoryname = 'Please enter category name';
   static const String categoryCreatedSuccess = 'Category created successfully';
   static const String categoryUpdatedSuccess = 'Category updated successfully';
+  static const String categoryImage = 'Category Image';
+  static const String categoryUploadGuidelines = 'You can upload "png" files.';
+  static const String selectCategoryImage = 'Please select category image';
 
   //Tables Screen
   static const tableHeader = 'Tables';
