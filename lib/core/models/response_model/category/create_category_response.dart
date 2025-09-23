@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'category_response.dart';
+import 'package:vfoods/core/models/response_model/category/category_response.dart';
 
 CreateCategoryResponse createCategoryResponseFromJson(String str) =>
     CreateCategoryResponse.fromJson(json.decode(str));

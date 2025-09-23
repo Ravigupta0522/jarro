@@ -17,6 +17,7 @@ class MenuResponse {
   int? limit;
   int? totalItems;
   int? totalPages;
+  Filters? filters;
 
   MenuResponse({
     this.menuItems,
@@ -24,6 +25,7 @@ class MenuResponse {
     this.limit,
     this.totalItems,
     this.totalPages,
+    this.filters,
   });
 
   factory MenuResponse.fromJson(Map<String, dynamic> json) => MenuResponse(
@@ -35,6 +37,8 @@ class MenuResponse {
         limit: json["limit"],
         totalItems: json["totalItems"],
         totalPages: json["totalPages"],
+        filters:
+            json["filters"] == null ? null : Filters.fromJson(json["filters"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -45,5 +49,26 @@ class MenuResponse {
         "limit": limit,
         "totalItems": totalItems,
         "totalPages": totalPages,
+        "filters": filters?.toJson(),
+      };
+}
+
+class Filters {
+  String? sortBy;
+  String? sortOrder;
+
+  Filters({
+    this.sortBy,
+    this.sortOrder,
+  });
+
+  factory Filters.fromJson(Map<String, dynamic> json) => Filters(
+        sortBy: json["sortBy"],
+        sortOrder: json["sortOrder"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "sortBy": sortBy,
+        "sortOrder": sortOrder,
       };
 }

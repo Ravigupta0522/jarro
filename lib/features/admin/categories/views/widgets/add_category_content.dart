@@ -1,75 +1,100 @@
-import 'package:vfoods/core/common/widgets/import_file_widget.dart';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/common/widgets/import_file_widget.dart';
 
 class AddCategoryContent extends GetView<CategoriesController> {
   const AddCategoryContent({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ListView(children: [
-      if (Helpers.isDesktop) const AdminHeaderWidget(),
-      Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            topActionButtons(),
-            verticalSpace20,
-            Wrap(
-              alignment: WrapAlignment.center,
-              crossAxisAlignment: WrapCrossAlignment.end,
-              spacing: 20,
-              runSpacing: 20,
-              children: [
-                AppTextField(
-                  titleText: AppStrings.categoryName,
-                  autoFocus: true,
-                  keyboardType: TextInputType.text,
-                  textInputAction: TextInputAction.next,
-                  textInputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9]'))
-                  ],
-                  onEditComplete: onSave,
-                  hintText: AppStrings.categoryName,
-                  textEditingController: controller.categoryNameController,
+    return ListView(
+      children: [
+        if (Helpers.isDesktop) const AdminHeaderWidget(),
+        Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              topActionButtons(),
+              verticalSpace20,
+              Wrap(
+                spacing: 20,
+                runSpacing: 20,
+                alignment: WrapAlignment.start,
+                children: [
+                  SizedBox(
+                    width: Helpers.isDesktop ? 400 : double.infinity,
+                    child: nameTextfield(),
+                  ),
+                  SizedBox(
+                    width: Helpers.isDesktop ? 400 : double.infinity,
+                    child: customFilePicker(),
+                  ),
+                ],
+              ),
+              verticalSpace20,
+              SizedBox(
+                width: Helpers.isDesktop ? 150 : double.infinity,
+                child: Obx(
+                  () => PrimaryButton(
+                    onPressed: onSave,
+                    text: isEdit ? AppStrings.update : AppStrings.save,
+                  ),
                 ),
-                PrimaryButton(
-                  onPressed: onSave,
-                  text: AppStrings.save,
-                )
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
-      )
-    ]);
+      ],
+    );
   }
 
+  AppTextField nameTextfield() {
+    return AppTextField(
+      titleText: AppStrings.categoryName,
+      autoFocus: true,
+      keyboardType: TextInputType.text,
+      textInputAction: TextInputAction.next,
+      textInputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9 ]')),
+      ],
+      onEditComplete: onSave,
+      hintText: AppStrings.categoryName,
+      textEditingController: controller.categoryNameController,
+    );
+  }
+
+  /// 🔹 Save handler
   void onSave() {
     if (validate()) {
-      isEdit ? controller.editCategory() : controller.createCategory();
+      isEdit ? controller.updateCategory() : controller.createCategory();
     }
   }
 
   bool get isEdit => controller.selectedCategory.value != null;
 
+  /// 🔹 Validation
   bool validate() {
     if (controller.categoryNameController.text.trim().isEmpty) {
       Helpers.showSnackBar(AppStrings.enterCategoryname);
       return false;
     }
-
+    if (controller.selectedFile.value == null) {
+      Helpers.showSnackBar(AppStrings.selectCategoryImage);
+      return false;
+    }
     return true;
   }
 
+  /// 🔹 Top buttons (Download & Import)
   Row topActionButtons() {
     return Row(
       children: [
-        const Expanded(
-          child: Text(
-            AppStrings.addCategories,
-            style: f22SemiboldPrimary,
+        Obx(
+          () => Expanded(
+            child: Text(
+              isEdit ? AppStrings.updateCategory : AppStrings.addCategories,
+              style: f22SemiboldPrimary,
+            ),
           ),
         ),
         SizedBox(
@@ -85,31 +110,116 @@ class AddCategoryContent extends GetView<CategoriesController> {
           width: 100,
           height: 30,
           child: PrimaryButton(
-              onPressed: () {
-                Get.dialog(
-                  Dialog(
-                    child: ImportFileWidget(
-                      height: 300,
-                      width: 300,
-                      onConfirm: (p0) {
-                        if (p0 != null) {
-                          controller.selectedFiles.add(p0);
-                          controller.createCategoryBulkUpload();
-                        }
-                      },
-                      allowedExtensions: const [
-                        "xlsx",
-                        "xls",
-                      ],
-                      isActionButtonRequired: true,
-                      isFileDetailVisible: false,
-                      title: AppStrings.importCategoryExcel,
-                    ),
-                  ),
-                );
-              },
-              text: AppStrings.import),
+            onPressed: openImportDialog,
+            text: AppStrings.import,
+          ),
         ),
+      ],
+    );
+  }
+
+  /// 🔹 Open Import Excel Dialog
+  void openImportDialog() {
+    Get.dialog(
+      Dialog(
+        child: ImportFileWidget(
+          height: 300,
+          width: 300,
+          onConfirm: (file) {
+            if (file != null) {
+              controller.selectedFile.value = file;
+              controller.createCategoryBulkUpload();
+            }
+          },
+          allowedExtensions: const ["xlsx", "xls"],
+          isActionButtonRequired: true,
+          isFileDetailVisible: false,
+          title: AppStrings.importCategoryExcel,
+        ),
+      ),
+    );
+  }
+
+  /// 🔹 File Picker Widget
+  Widget customFilePicker() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(AppStrings.categoryImage, style: f14RegularBlack),
+        verticalSpace8,
+        Obx(() {
+          // Decide which filename to show
+          final fileName = controller.selectedFile.value?.name ??
+              (controller.existingImageUrl.value.isNotEmpty
+                  ? controller.existingImageUrl.value.split('/').last
+                  : AppStrings.noFileChosen);
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              InkWell(
+                onTap: controller.pickFile,
+                child: Container(
+                  height: 45,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: AppColors.grey400),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: AppColors.grey200,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: const Text(AppStrings.chooseFile,
+                            style: f14RegularPrimary),
+                      ),
+                      horizontalSpace10,
+                      Expanded(
+                        child: Text(
+                          fileName,
+                          style: f12RegularGrey,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              verticalSpace5,
+              const Text(AppStrings.categoryUploadGuidelines,
+                  style: f12SemiboldBlack54),
+              verticalSpace8,
+
+              /// 🔹 Image preview
+              if (controller.selectedFile.value != null ||
+                  controller.existingImageUrl.value.isNotEmpty)
+                SizedBox(
+                  height: 80,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: controller.selectedFile.value != null
+                        ? Image.memory(
+                            controller.selectedFile.value!.bytes!,
+                            width: 80,
+                            height: 80,
+                            fit: BoxFit.cover,
+                          )
+                        : Image.network(
+                            controller.existingImageUrl.value,
+                            width: 80,
+                            height: 80,
+                            fit: BoxFit.cover,
+                          ),
+                  ),
+                ),
+            ],
+          );
+        }),
       ],
     );
   }
