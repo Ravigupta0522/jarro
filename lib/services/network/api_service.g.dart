@@ -480,42 +480,42 @@ class _ApiService implements ApiService {
 
   @override
   Future<CreateMenuResponse> createMenu(
-    List<MultipartFile> files,
-    String categoryId,
-    String description,
     String name,
+    String categoryId,
     int preparationTime,
-    bool isAvailable,
+    String description,
     String variantsJson,
+    List<MultipartFile> files,
+    bool isAvailable,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = FormData();
-    _data.files.addAll(files.map((i) => MapEntry('images', i)));
-    _data.fields.add(MapEntry(
-      'categoryId',
-      categoryId,
-    ));
-    _data.fields.add(MapEntry(
-      'description',
-      description,
-    ));
     _data.fields.add(MapEntry(
       'name',
       name,
+    ));
+    _data.fields.add(MapEntry(
+      'categoryId',
+      categoryId,
     ));
     _data.fields.add(MapEntry(
       'preparationTime',
       preparationTime.toString(),
     ));
     _data.fields.add(MapEntry(
-      'isAvailable',
-      isAvailable.toString(),
+      'description',
+      description,
     ));
     _data.fields.add(MapEntry(
       'variants',
       variantsJson,
+    ));
+    _data.files.addAll(files.map((i) => MapEntry('images', i)));
+    _data.fields.add(MapEntry(
+      'isAvailable',
+      isAvailable.toString(),
     ));
     final _options = _setStreamType<CreateMenuResponse>(Options(
       method: 'POST',
@@ -548,42 +548,42 @@ class _ApiService implements ApiService {
   @override
   Future<CreateMenuResponse> updateMenu(
     String menuId,
-    List<MultipartFile> files,
-    String categoryId,
-    String description,
     String name,
+    String categoryId,
     int preparationTime,
-    bool isAvailable,
+    String description,
     String variantsJson,
+    List<MultipartFile> files,
+    bool isAvailable,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = FormData();
-    _data.files.addAll(files.map((i) => MapEntry('images', i)));
-    _data.fields.add(MapEntry(
-      'categoryId',
-      categoryId,
-    ));
-    _data.fields.add(MapEntry(
-      'description',
-      description,
-    ));
     _data.fields.add(MapEntry(
       'name',
       name,
+    ));
+    _data.fields.add(MapEntry(
+      'categoryId',
+      categoryId,
     ));
     _data.fields.add(MapEntry(
       'preparationTime',
       preparationTime.toString(),
     ));
     _data.fields.add(MapEntry(
-      'isAvailable',
-      isAvailable.toString(),
+      'description',
+      description,
     ));
     _data.fields.add(MapEntry(
       'variants',
       variantsJson,
+    ));
+    _data.files.addAll(files.map((i) => MapEntry('images', i)));
+    _data.fields.add(MapEntry(
+      'isAvailable',
+      isAvailable.toString(),
     ));
     final _options = _setStreamType<CreateMenuResponse>(Options(
       method: 'PUT',

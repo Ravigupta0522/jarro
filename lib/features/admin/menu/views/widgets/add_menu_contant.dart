@@ -59,7 +59,6 @@ class AddMenuContent extends GetView<AppMenuController> {
     );
   }
 
-  /// Form fields wrapped in a method
   Widget _buildFormFields(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -147,7 +146,12 @@ class AddMenuContent extends GetView<AppMenuController> {
         const Text(AppStrings.foodImage, style: f14RegularGrey),
         verticalSpace8,
         Obx(() {
-          final hasImages = controller.selectedImages.isNotEmpty;
+          final totalImages = [
+            ...controller.existingImageUrls,
+            ...controller.selectedImages
+          ];
+          final hasImages = totalImages.isNotEmpty;
+
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -176,7 +180,7 @@ class AddMenuContent extends GetView<AppMenuController> {
                       Expanded(
                         child: Text(
                           hasImages
-                              ? "${controller.selectedImages.length} file(s) selected"
+                              ? "${totalImages.length} file(s) selected"
                               : AppStrings.noFileChosen,
                           style: f12RegularGrey,
                           overflow: TextOverflow.ellipsis,
@@ -192,29 +196,51 @@ class AddMenuContent extends GetView<AppMenuController> {
                   height: 100,
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
-                    itemCount: controller.selectedImages.length,
+                    itemCount: totalImages.length,
                     separatorBuilder: (_, __) => horizontalSpace8,
                     itemBuilder: (context, index) {
-                      final file = controller.selectedImages[index];
                       Widget imageWidget;
-                      // Display logic for web and mobile
-                      if (kIsWeb) {
-                        if (file.bytes != null) {
-                          imageWidget = Image.memory(file.bytes!,
-                              width: 100, height: 100, fit: BoxFit.cover);
-                        } else {
-                          // Existing images on web come with a path
-                          imageWidget = Image.network(file.path!,
-                              width: 100, height: 100, fit: BoxFit.cover);
-                        }
+
+                      if (index < controller.existingImageUrls.length) {
+                        // Existing images (from server)
+                        final url = controller.existingImageUrls[index];
+                        imageWidget = Image.network(
+                          url,
+                          width: 100,
+                          height: 100,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Container(
+                            width: 100,
+                            height: 100,
+                            color: Colors.grey[300],
+                            child: const Icon(Icons.broken_image),
+                          ),
+                        );
                       } else {
-                        // Mobile devices use File.
-                        if (file.path!.startsWith('http')) {
-                          imageWidget = Image.network(file.path!,
-                              width: 100, height: 100, fit: BoxFit.cover);
+                        // Newly picked images
+                        final file = controller.selectedImages[
+                            index - controller.existingImageUrls.length];
+                        if (kIsWeb && file.bytes != null) {
+                          imageWidget = Image.memory(
+                            file.bytes!,
+                            width: 100,
+                            height: 100,
+                            fit: BoxFit.cover,
+                          );
+                        } else if (file.path!.startsWith('http')) {
+                          imageWidget = Image.network(
+                            file.path!,
+                            width: 100,
+                            height: 100,
+                            fit: BoxFit.cover,
+                          );
                         } else {
-                          imageWidget = Image.file(File(file.path!),
-                              width: 100, height: 100, fit: BoxFit.cover);
+                          imageWidget = Image.file(
+                            File(file.path!),
+                            width: 100,
+                            height: 100,
+                            fit: BoxFit.cover,
+                          );
                         }
                       }
 
@@ -228,8 +254,15 @@ class AddMenuContent extends GetView<AppMenuController> {
                             top: 2,
                             right: 2,
                             child: GestureDetector(
-                              onTap: () =>
-                                  controller.selectedImages.removeAt(index),
+                              onTap: () {
+                                if (index <
+                                    controller.existingImageUrls.length) {
+                                  controller.existingImageUrls.removeAt(index);
+                                } else {
+                                  controller.selectedImages.removeAt(index -
+                                      controller.existingImageUrls.length);
+                                }
+                              },
                               child: Container(
                                 decoration: const BoxDecoration(
                                   color: Colors.black54,

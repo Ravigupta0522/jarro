@@ -241,7 +241,7 @@ class AdminMenuWidget extends GetView<AppMenuController> {
         hintStyle: f14RegularLightGrey,
         suffixIcon: Icons.search,
         suffixIconColor: AppColors.grey,
-        // onTextChanged: controller.onSearch,
+        onTextChanged: controller.onSearch,
       ),
     );
   }

@@ -113,26 +113,26 @@ abstract class ApiService {
   @POST("/api/menu/create")
   @MultiPart()
   Future<CreateMenuResponse> createMenu(
-    @Part(name: "images") List<MultipartFile> files,
-    @Part(name: "categoryId") String categoryId,
-    @Part(name: "description") String description,
     @Part(name: "name") String name,
+    @Part(name: "categoryId") String categoryId,
     @Part(name: "preparationTime") int preparationTime,
-    @Part(name: "isAvailable") bool isAvailable,
+    @Part(name: "description") String description,
     @Part(name: "variants") String variantsJson,
+    @Part(name: "images") List<MultipartFile> files,
+    @Part(name: "isAvailable") bool isAvailable,
   );
 
   @PUT("/api/menu/{id}")
   @MultiPart()
   Future<CreateMenuResponse> updateMenu(
     @Path("id") String menuId,
-    @Part(name: "images") List<MultipartFile> files,
-    @Part(name: "categoryId") String categoryId,
-    @Part(name: "description") String description,
     @Part(name: "name") String name,
+    @Part(name: "categoryId") String categoryId,
     @Part(name: "preparationTime") int preparationTime,
-    @Part(name: "isAvailable") bool isAvailable,
+    @Part(name: "description") String description,
     @Part(name: "variants") String variantsJson,
+    @Part(name: "images") List<MultipartFile> files,
+    @Part(name: "isAvailable") bool isAvailable,
   );
 
   @POST("/api/menu/bulk-upload")
