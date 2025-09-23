@@ -89,7 +89,6 @@ class AdminMenuWidget extends GetView<AppMenuController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Category Filter
         Obx(() {
           return Row(
             children: [
@@ -112,7 +111,7 @@ class AdminMenuWidget extends GetView<AppMenuController> {
                     children: controller.categories.map((cat) {
                       final isSelected =
                           controller.filterCategory.value?.id == cat.id;
-                      // Corrected: compare categoryId._id with cat.id
+
                       final count = controller.menuList
                           .where((m) => m.categoryId?.id == cat.id)
                           .length;
@@ -142,12 +141,15 @@ class AdminMenuWidget extends GetView<AppMenuController> {
         // Availability Filter
         Obx(() {
           final options = [AppStrings.available, AppStrings.unavailable];
+
           return SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
               children: options.map((option) {
                 final isSelected =
-                    controller.filterAvailability.value == option;
+                    controller.filterAvailability.value == option &&
+                        controller.filterAvailability.value.isNotEmpty;
+
                 final count = option == AppStrings.available
                     ? controller.menuList
                         .where((m) => m.isAvailable == true)
@@ -160,10 +162,13 @@ class AdminMenuWidget extends GetView<AppMenuController> {
                   padding: const EdgeInsets.only(right: 8.0),
                   child: GestureDetector(
                     onTap: () {
-                      if (!isSelected) {
+                      if (isSelected) {
+                        controller.filterAvailability.value = '';
+                      } else {
                         controller.filterAvailability.value = option;
-                        controller.applyFilters();
                       }
+
+                      controller.applyFilters();
                     },
                     child: filterChip(option, isSelected, count: count),
                   ),
@@ -171,7 +176,7 @@ class AdminMenuWidget extends GetView<AppMenuController> {
               }).toList(),
             ),
           );
-        }),
+        })
       ],
     );
   }

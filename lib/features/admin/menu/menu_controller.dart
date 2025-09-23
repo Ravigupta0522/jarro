@@ -35,7 +35,7 @@ class AppMenuController extends GetxController {
   RxBool isEditMode = false.obs;
   RxString screenTitle = AppStrings.addMenu.obs;
   Rx<Category?> filterCategory = Rx<Category?>(null);
-  Rx<String> filterAvailability = AppStrings.available.obs;
+  RxString filterAvailability = ''.obs;
   RxList<MenuItem> filteredMenuList = RxList<MenuItem>();
 
   @override
@@ -256,9 +256,9 @@ class AppMenuController extends GetxController {
   }
 
   void applyFilters({bool showLoader = true}) async {
-    try {
-      if (showLoader) Helpers.showLoading();
+    if (showLoader) Helpers.showLoading();
 
+    try {
       final categoryId = filterCategory.value?.id;
       final availability = filterAvailability.value == AppStrings.available
           ? true
@@ -282,23 +282,8 @@ class AppMenuController extends GetxController {
     } catch (e) {
       ErrorHandler.handleError(e);
     } finally {
-      if (showLoader) Helpers.dismissLoadingWidget();
+      Helpers.dismissLoadingWidget();
     }
-  }
-
-  void resetController() {
-    menuNameCtrl.clear();
-    descriptionCtrl.clear();
-    preparationTimeCtrl.text = "30";
-    selectedImages.clear();
-    existingImageUrls.clear();
-    isAvailable.value = false;
-    selectedCategory.value = null;
-    variants.assignAll([MenuVariants()]);
-    variants.refresh();
-    selectedMenu.value = null;
-    isEditMode(false);
-    screenTitle(AppStrings.addMenu);
   }
 
   void getCategoryList() async {
@@ -333,10 +318,12 @@ class AppMenuController extends GetxController {
   }
 
   Future<void> toggleAvailability(MenuItem menu) async {
+    final index = menuList.indexWhere((m) => m.id == menu.id);
+    if (index == -1) return;
+
     final newStatus = !(menu.isAvailable ?? false);
-    menu.isAvailable = newStatus;
+    menuList[index].isAvailable = newStatus;
     menuList.refresh();
-    applyFilters(showLoader: false);
 
     try {
       await apiService
@@ -344,10 +331,25 @@ class AppMenuController extends GetxController {
       Helpers.showSnackBar(
           newStatus ? "Marked as Available" : "Marked as Not Available");
     } catch (e) {
-      menu.isAvailable = !newStatus;
+      // revert on error
+      menuList[index].isAvailable = !newStatus;
       menuList.refresh();
-      applyFilters(showLoader: false);
       ErrorHandler.handleError(e);
     }
+  }
+
+  void resetController() {
+    menuNameCtrl.clear();
+    descriptionCtrl.clear();
+    preparationTimeCtrl.text = "30";
+    selectedImages.clear();
+    existingImageUrls.clear();
+    isAvailable.value = false;
+    selectedCategory.value = null;
+    variants.assignAll([MenuVariants()]);
+    variants.refresh();
+    selectedMenu.value = null;
+    isEditMode(false);
+    screenTitle(AppStrings.addMenu);
   }
 }

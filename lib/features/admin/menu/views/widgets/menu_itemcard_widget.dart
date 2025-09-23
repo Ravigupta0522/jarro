@@ -6,17 +6,6 @@ import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import '../../../../../core/common/widgets/confirmation_dialog.dart';
 import '../../../../../core/helpers/exports.dart';
 
-extension StringTitleCase on String {
-  String toTitleCase() {
-    if (isEmpty) return this;
-    return split(' ')
-        .map((word) => word.isEmpty
-            ? word
-            : '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}')
-        .join(' ');
-  }
-}
-
 class MenuItemCard extends GetView<AppMenuController> {
   const MenuItemCard(this.menuItem, {super.key});
   final MenuItem menuItem;
@@ -50,7 +39,7 @@ class MenuItemCard extends GetView<AppMenuController> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    itemStatus(),
+                    itemStatus(menuItem),
                     editDeleteButton(),
                   ],
                 ),
@@ -91,40 +80,45 @@ class MenuItemCard extends GetView<AppMenuController> {
     );
   }
 
-  Widget itemStatus() {
-    final isOn = menuItem.isAvailable == true;
+  Widget itemStatus(MenuItem menuItem) {
+    return Obx(() {
+      // Find the latest menu item from controller's menuList
+      final currentItem = controller.menuList
+          .firstWhere((m) => m.id == menuItem.id, orElse: () => menuItem);
+      final isOn = currentItem.isAvailable == true;
 
-    return GestureDetector(
-      // onTap: () => controller.toggleAvailability(menuItem),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        width: 60,
-        height: 30,
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        decoration: BoxDecoration(
-          color: isOn ? AppColors.green : AppColors.red,
-          borderRadius: BorderRadius.circular(30),
-        ),
-        child: Align(
-          alignment: isOn ? Alignment.centerRight : Alignment.centerLeft,
-          child: Container(
-            width: 24,
-            height: 24,
-            decoration: const BoxDecoration(
-              color: AppColors.white,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.black12,
-                  blurRadius: 2,
-                  offset: Offset(0, 1),
-                )
-              ],
+      return GestureDetector(
+        onTap: () => controller.toggleAvailability(currentItem),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          width: 60,
+          height: 30,
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          decoration: BoxDecoration(
+            color: isOn ? AppColors.green : AppColors.red,
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Align(
+            alignment: isOn ? Alignment.centerRight : Alignment.centerLeft,
+            child: Container(
+              width: 24,
+              height: 24,
+              decoration: const BoxDecoration(
+                color: AppColors.white,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black12,
+                    blurRadius: 2,
+                    offset: Offset(0, 1),
+                  )
+                ],
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   Row editDeleteButton() {
@@ -365,5 +359,16 @@ class _ExpandableDescriptionState extends State<ExpandableDescription> {
         ),
       ],
     );
+  }
+}
+
+extension StringTitleCase on String {
+  String toTitleCase() {
+    if (isEmpty) return this;
+    return split(' ')
+        .map((word) => word.isEmpty
+            ? word
+            : '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}')
+        .join(' ');
   }
 }
