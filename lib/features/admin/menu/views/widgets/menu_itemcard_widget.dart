@@ -260,7 +260,12 @@ class MenuItemCard extends GetView<AppMenuController> {
                       ),
                     ),
                   ),
-                  actions: [],
+                  actions: [
+                    TextButton(
+                      onPressed: () => Get.back(),
+                      child: const Text("Close"),
+                    ),
+                  ],
                 ),
               ),
             );
