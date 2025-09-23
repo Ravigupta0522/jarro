@@ -4,7 +4,6 @@ import 'package:vfoods/core/common/models/common_response.dart';
 import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
 import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
-import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
 import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart';
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
@@ -53,8 +52,11 @@ abstract class ApiService {
   });
 
   @POST("/api/category/create")
+  @MultiPart()
   Future<CreateCategoryResponse> createCategory(
-      @Body() CreateCategoryRequest request);
+    @Part(name: "name") String name,
+    @Part(name: "image") List<MultipartFile> image,
+  );
 
   @POST("/api/category/bulk-upload")
   @MultiPart()
@@ -65,7 +67,8 @@ abstract class ApiService {
   @PUT("/api/category/{id}")
   Future<UpdateCategoryResponse> updateCategory(
     @Path("id") String categoryId,
-    @Body() CreateCategoryRequest request,
+    @Part(name: "name") String name,
+    @Part(name: "image") List<MultipartFile> image,
   );
 
   @DELETE("/api/category/{id}")
@@ -102,31 +105,34 @@ abstract class ApiService {
   Future<MenuResponse> getMenuList({
     @Query("limit") int? limit,
     @Query("page") int? page,
+    @Query("categoryId") String? categoryId,
+    @Query("isAvailable") bool? isAvailable,
+    @Query("query") String? query,
   });
 
   @POST("/api/menu/create")
   @MultiPart()
   Future<CreateMenuResponse> createMenu(
-    @Part(name: "images") List<MultipartFile> files,
-    @Part(name: "categoryId") String categoryId,
-    @Part(name: "description") String description,
     @Part(name: "name") String name,
+    @Part(name: "categoryId") String categoryId,
     @Part(name: "preparationTime") int preparationTime,
-    @Part(name: "isAvailable") bool isAvailable,
+    @Part(name: "description") String description,
     @Part(name: "variants") String variantsJson,
+    @Part(name: "images") List<MultipartFile> files,
+    @Part(name: "isAvailable") bool isAvailable,
   );
 
   @PUT("/api/menu/{id}")
   @MultiPart()
   Future<CreateMenuResponse> updateMenu(
     @Path("id") String menuId,
-    @Part(name: "images") List<MultipartFile> files,
-    @Part(name: "categoryId") String categoryId,
-    @Part(name: "description") String description,
     @Part(name: "name") String name,
+    @Part(name: "categoryId") String categoryId,
     @Part(name: "preparationTime") int preparationTime,
-    @Part(name: "isAvailable") bool isAvailable,
+    @Part(name: "description") String description,
     @Part(name: "variants") String variantsJson,
+    @Part(name: "images") List<MultipartFile> files,
+    @Part(name: "isAvailable") bool isAvailable,
   );
 
   @POST("/api/menu/bulk-upload")

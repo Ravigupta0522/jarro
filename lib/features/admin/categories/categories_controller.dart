@@ -1,46 +1,57 @@
+import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/models/request_model/category/create_category_request.dart';
-import '../../../core/models/response_model/category/category_response.dart';
+import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:dio/dio.dart' as dio;
+import 'package:http_parser/http_parser.dart';
 
 class CategoriesController extends GetxController {
   final apiService = DioClient().apiService;
-  RxList<Category> categories = RxList.empty();
-  RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
+
+  RxList<Category> categories = RxList<Category>();
   Rx<Category?> selectedCategory = Rx<Category?>(null);
+
   RxBool loading = true.obs;
+
+  TextEditingController categoryNameController = TextEditingController();
+  Rx<PlatformFile?> selectedFile = Rx<PlatformFile?>(null);
+  RxList<PlatformFile> selectedImages = <PlatformFile>[].obs;
+  RxString existingImageUrl = ''.obs;
+
   RxInt totalItem = 0.obs,
       totalPage = 0.obs,
       currentPage = 1.obs,
       limit = 20.obs;
-  TextEditingController categoryNameController = TextEditingController();
   RxString searchQuery = ''.obs;
 
   @override
   void onReady() {
     super.onReady();
-    getCategoryList(); // initial fetch
+    getCategoryList();
   }
 
-  Future<List<Category>> getCategoryList({String? query}) async {
+  /// ----------------- API Calls -----------------
+
+  Future<void> getCategoryList({String? query}) async {
     try {
       loading(true);
+
       var res = await apiService.getCategoryList(
         page: currentPage(),
         limit: limit(),
         query: query ?? searchQuery.value,
       );
+
       categories(res.categories);
       totalItem(res.totalCategories);
+      totalPage(res.totalPages);
       currentPage(res.page);
       limit(res.limit);
-      totalPage(res.totalPages);
       loading(false);
-      return categories;
+
+      log("Categories fetched: ${res.categories?.length}");
     } catch (e) {
       loading(false);
       ErrorHandler.handleError(e);
-      return [];
     }
   }
 
@@ -52,98 +63,169 @@ class CategoriesController extends GetxController {
     }
   }
 
+  /// ----------------- Create / Update -----------------
+
+  Future<dio.MultipartFile> toMultipartFile(PlatformFile file) async {
+    if (kIsWeb) {
+      return dio.MultipartFile.fromBytes(
+        file.bytes!,
+        filename: file.name,
+        contentType: MediaType('image', 'jpeg'),
+      );
+    } else {
+      return await dio.MultipartFile.fromFile(
+        file.path!,
+        filename: file.name,
+        contentType: MediaType('image', 'jpeg'),
+      );
+    }
+  }
+
   void createCategory() async {
+    if (categoryNameController.text.trim().isEmpty ||
+        selectedFile.value == null) return;
+
     Helpers.hideKeyboard();
     try {
-      var request =
-          CreateCategoryRequest(name: categoryNameController.text.trim());
       Helpers.showLoading();
 
-      var res = await apiService.createCategory(request);
+      dio.MultipartFile imagePart = await toMultipartFile(selectedFile.value!);
+
+      var res = await apiService.createCategory(
+        categoryNameController.text.trim(),
+        [imagePart],
+      );
+
       Helpers.dismissLoadingWidget();
       if (res.category != null) {
-        categories.add(res.category!);
+        categories.add(Category.fromJson(res.category!.toJson()));
+        categories.refresh();
         resetController();
         Get.back();
         Helpers.showSnackBar(AppStrings.categoryCreatedSuccess);
       }
     } catch (e) {
+      Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
   }
 
-  void resetController() {
-    categoryNameController.clear();
-    selectedCategory.value = null;
+  void updateCategory() async {
+    if (selectedCategory.value == null) return;
+
+    try {
+      Helpers.hideKeyboard();
+
+      if (categoryNameController.text.trim() == selectedCategory.value!.name &&
+          selectedFile.value == null) {
+        Get.back();
+        return;
+      }
+      Helpers.showLoading();
+      List<dio.MultipartFile> files = [];
+      if (selectedFile.value != null) {
+        files = [await toMultipartFile(selectedFile.value!)];
+      }
+      var res = await apiService.updateCategory(
+        selectedCategory.value!.id!,
+        categoryNameController.text.trim(),
+        files,
+      );
+      Helpers.dismissLoadingWidget();
+
+      if (res.category != null) {
+        int index =
+            categories.indexWhere((c) => c.id == selectedCategory.value!.id);
+        if (index != -1) {
+          categories[index] = Category.fromJson(res.category!.toJson());
+          categories.refresh();
+        }
+
+        resetController();
+        getCategoryList();
+        Get.back();
+        Helpers.showSnackBar(AppStrings.categoryUpdatedSuccess);
+
+        log("Category updated: ${res.category!.name}");
+      }
+    } catch (e) {
+      Helpers.dismissLoadingWidget();
+      ErrorHandler.handleError(e);
+    }
   }
 
+  /// ----------------- Delete -----------------
   void deleteCategory(Category category) async {
     try {
       Helpers.showLoading();
       var res = await apiService.deleteCategory(category.id!);
       Helpers.dismissLoadingWidget();
+
       Helpers.showSnackBar(res.message ?? AppStrings.success);
       categories.remove(category);
+      categories.refresh();
     } catch (e) {
       ErrorHandler.handleError(e);
     }
   }
 
-  void editCategory() async {
-    try {
-      Helpers.hideKeyboard();
-      if (categoryNameController.text == selectedCategory.value!.name!) {
-        Get.back();
-        return;
-      }
-      var request =
-          CreateCategoryRequest(name: categoryNameController.text.trim());
-      Helpers.showLoading();
-      // loading(true);
-      var res =
-          await apiService.updateCategory(selectedCategory.value!.id!, request);
-      Helpers.dismissLoadingWidget();
-      if (res.category != null) {
-        var index = categories
-            .indexWhere((element) => element.id == selectedCategory.value!.id);
-
-        // loading(false);
-        categories.removeAt(index);
-        categories.insert(index, Category.fromJson(res.category!.toJson()));
-
-        // categories(List.from(temp));
-        categories.refresh();
-        resetController();
-        Get.back();
-        Helpers.showSnackBar(AppStrings.categoryUpdatedSuccess);
-      }
-    } catch (e) {
-      ErrorHandler.handleError(e);
-    }
-  }
-
+  /// ----------------- Bulk Upload -----------------
   void createCategoryBulkUpload() async {
+    if (selectedFile.value == null) return;
+
     Helpers.hideKeyboard();
     try {
       Helpers.showLoading();
-      List<dio.MultipartFile> file = await Future.wait(
-        selectedFiles.map((file) async {
-          return await dio.MultipartFile.fromFile(
-            file.path!,
-            filename: file.name,
-          );
-        }).toList(),
-      );
-      var res = await apiService.createCategoryBulkUpload(
-        file,
-      );
+
+      dio.MultipartFile file = await toMultipartFile(selectedFile.value!);
+
+      var res = await apiService.createCategoryBulkUpload([file]);
+
       Helpers.dismissLoadingWidget();
       Get.back();
-      selectedFiles.clear();
+      resetController();
       Helpers.showSnackBar(res.message ?? "");
       getCategoryList();
     } catch (e) {
+      Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
+  }
+
+  /// ----------------- File Picker -----------------
+  void pickFile() async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.image,
+        allowMultiple: false,
+        withData: true,
+      );
+
+      if (result != null && result.files.isNotEmpty) {
+        selectedFile(result.files.first);
+      }
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  void onEditCategoryTap(Category category) {
+    selectedCategory.value = category;
+    categoryNameController.text = category.name ?? '';
+
+    if (category.imageUrl != null && category.imageUrl!.isNotEmpty) {
+      existingImageUrl.value = "https://dev-api.jarro.in/${category.imageUrl}";
+    } else {
+      existingImageUrl.value = '';
+    }
+
+    selectedFile.value = null; // ensure no new file yet
+  }
+
+  void resetController() {
+    categoryNameController.clear();
+    selectedCategory.value = null;
+    selectedFile.value = null;
+    existingImageUrl.value = '';
   }
 }

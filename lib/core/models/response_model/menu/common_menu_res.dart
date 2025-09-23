@@ -1,10 +1,12 @@
 import 'dart:convert';
 
-// ===================== Common MenuItem =====================
+import '../category/category_response.dart';
+
 class MenuItem {
   String? id;
   String? restaurantId;
-  String? categoryId;
+  // CategoryId? categoryId; // ✅ object type
+  Category? categoryId; // ✅ object type
   String? name;
   String? description;
   List<MenuVariants>? variants;
@@ -35,7 +37,11 @@ class MenuItem {
   factory MenuItem.fromJson(Map<String, dynamic> json) => MenuItem(
         id: json["_id"],
         restaurantId: json["restaurantId"],
-        categoryId: json["categoryId"],
+        categoryId: json["categoryId"] is String
+            ? Category(id: json["categoryId"])
+            : (json["categoryId"] != null
+                ? Category.fromJson(json["categoryId"])
+                : null),
         name: json["name"],
         description: json["description"],
         variants: json["variants"] == null
@@ -60,7 +66,7 @@ class MenuItem {
   Map<String, dynamic> toJson() => {
         "_id": id,
         "restaurantId": restaurantId,
-        "categoryId": categoryId,
+        "categoryId": categoryId?.toJson(),
         "name": name,
         "description": description,
         "variants": variants == null
@@ -125,5 +131,24 @@ class MenuVariants {
         "label": label,
         "quantityDesc": quantityDesc,
         "price": price,
+      };
+}
+
+class CategoryId {
+  String? id;
+  String? name;
+
+  CategoryId({this.id, this.name});
+
+  factory CategoryId.fromJson(Map<String, dynamic> json) {
+    return CategoryId(
+      id: json["_id"],
+      name: json["name"],
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        "_id": id,
+        "name": name,
       };
 }
