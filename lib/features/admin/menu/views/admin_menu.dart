@@ -1,5 +1,5 @@
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
-import 'package:vfoods/features/admin/menu/views/widgets/admin_menu_widgets.dart';
+import 'package:vfoods/features/admin/menu/views/widgets/menu_widgets.dart';
 import '../../../../core/helpers/exports.dart';
 
 class AdminMenuScreen extends GetView<AppMenuController> {
@@ -10,7 +10,7 @@ class AdminMenuScreen extends GetView<AppMenuController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const AdminMenuWidget();
+          return const MenuWidget();
         },
       ),
     );

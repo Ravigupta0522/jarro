@@ -1,18 +1,17 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import '../../../../../core/helpers/exports.dart';
 
 class DashboardButton extends StatelessWidget {
   const DashboardButton({
     super.key,
     required this.iconPath,
-    required this.itemCount,
+    this.itemCount,
     required this.itemName,
     required this.onTap,
     this.width = 200,
   });
 
   final String iconPath;
-  final String itemCount;
+  final String? itemCount;
   final String itemName;
   final Function() onTap;
   final double? width; // optional width
@@ -44,13 +43,14 @@ class DashboardButton extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  AutoSizeText(
-                    itemCount,
-                    style: f15RegularBlack,
-                    maxLines: 1,
-                    minFontSize: 10,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  if (itemCount != null && itemCount!.isEmpty)
+                    AutoSizeText(
+                      itemCount ?? '',
+                      style: f15RegularBlack,
+                      maxLines: 1,
+                      minFontSize: 10,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   AutoSizeText(
                     itemName,
                     style: f16BoldGrey,

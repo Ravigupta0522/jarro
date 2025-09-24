@@ -63,6 +63,8 @@ dependencies:
   auto_size_text: ^3.0.0
   dropdown_search: ^6.0.2
   shimmer: ^3.0.0
+  crop_your_image: ^2.0.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
