@@ -22,6 +22,7 @@ import 'package:vfoods/core/models/response_model/category/update_category_respo
 import 'package:vfoods/core/models/response_model/inventory/inventory_response.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
+import 'package:vfoods/core/models/response_model/subscription/get_subscription_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/core/models/response_model/table/update_table_response.dart';
@@ -201,6 +202,9 @@ abstract class ApiService {
 
   @GET("/api/orders/count")
   Future<OrderCountResponse> getOrdersCount();
+
+  @GET("/api/subscriptions/plan")
+  Future<GetSubscriptionResponse> getSubscriptionPlans();
 
   @GET("/api/invoices")
   Future<GetInvoicesResponce> getInvoices({

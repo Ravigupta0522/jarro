@@ -155,7 +155,7 @@ class AppStrings {
   static const hamburger = 'Hamburger';
   static const pizza = 'Pizza';
   static const add = 'Add';
-  static const seemore = "See More";
+  static const seeMore = "See More";
   static const showLess = "Show Less";
   static const placeOrder = "Place Order";
 
@@ -228,20 +228,35 @@ class AppStrings {
 
 // subscription screen
   static const subscriptionHeader = 'Subscription';
-  static const chooseyoursubscription = "Choose Your Subscription";
+  static const chooseyoursubscription = "Choose Your Subscription Plans";
   static const subscriptionSubHeader =
       "Select a plan that suits your restaurant needs.";
-  static const currentSubscription = "Your Current Subscription";
-  static const start = "Start Date";
-  static const end = "End Date";
-  static const renewUpgradeButton = "Renew / Upgrade";
-  static const active = "ACTIVE";
-  static const expired = "Expired";
-  static const unknownPlan = "Unknown Plan";
-
+  static const upgrade = "Upgrade";
+  static const rupee = "₹";
+  static const slash = "/";
+  static const currency = "INR";
+  static const activePlan = "Active Plan";
+  static const popularPlan = "Popular Plan";
+  static const bestValuePlan = "Best Value Plan";
+  static const flexiblePlan = "Flexible Plan";
+  static const yearly = "YEARLY";
   static const noHiddenCharges = "No hidden charges";
   static const support247 = "24/7 Support";
   static const easyCancellation = "Easy cancellation";
+  static const transparentPricing =
+      "Transparent pricing • Upgrade or cancel anytime";
+  static const transparentPricing2 =
+      "Transparent pricing • No hidden charges • Upgrade or cancel anytime";
+  static const String subscribedHeader = "You are subscribed to";
+  static const String chooseYourSubscription = "Choose the Best Plan";
+  static const String manageSubscription =
+      "Manage your subscription or upgrade anytime.";
+  static const String recommendations = "Recommendations";
+  static const String fullFeatures = "Full Features";
+  static const String budgetFriendly = "Budget Friendly";
+  static const String costBreakeven = "Cost Breakeven";
+  static const String suggestion = "Suggestion";
+
 //User search
   static const String filter = "Filter";
   static const String sort = "Sort";

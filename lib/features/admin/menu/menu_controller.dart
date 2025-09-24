@@ -1,14 +1,9 @@
 import 'dart:convert';
-import 'dart:developer';
-import 'dart:io';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:dio/dio.dart' as dio;
-import 'package:http_parser/http_parser.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:vfoods/features/admin/menu/views/widgets/add_menu.dart';
 
 class AppMenuController extends GetxController {
@@ -26,7 +21,7 @@ class AppMenuController extends GetxController {
   RxList<MenuVariants> variants = RxList<MenuVariants>([MenuVariants()]);
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
   RxList<PlatformFile> selectedImages = <PlatformFile>[].obs;
-  RxList<String> existingImageUrls = <String>[].obs; // server images
+  RxList<String> existingImageUrls = <String>[].obs;
   Rx<MenuItem?> selectedMenu = Rx<MenuItem?>(null);
   Rx<Category?> selectedCategory = Rx<Category?>(null);
   TextEditingController menuNameCtrl = TextEditingController();

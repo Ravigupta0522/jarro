@@ -49,7 +49,6 @@ class AdminOrderController extends GetxController {
       limit(res.pagination?.limit ?? 20);
       totalPage(res.pagination?.totalPages ?? 1);
     } catch (e) {
-      errorMessage.value = e.toString();
       log("❌ Exception fetching admin orders: $e");
     } finally {
       isLoading.value = false;

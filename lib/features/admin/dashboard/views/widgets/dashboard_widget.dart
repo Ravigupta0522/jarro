@@ -39,6 +39,7 @@ class DashboardWidget extends GetView<DashboardController> {
                   _sectionTitle("📦 Inventory"),
                   verticalSpace12,
                   _inventorySection(),
+                  verticalSpace15,
                   verticalSpace30,
                   _sectionTitle("🔥 Popular This Month"),
                   verticalSpace12,

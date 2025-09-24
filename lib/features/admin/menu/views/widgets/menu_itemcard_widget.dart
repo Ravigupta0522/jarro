@@ -152,7 +152,7 @@ class MenuItemCard extends GetView<AppMenuController> {
       trimLines: 2,
       colorClickableText: AppColors.primary,
       trimMode: TrimMode.Line,
-      trimCollapsedText: AppStrings.seemore,
+      trimCollapsedText: AppStrings.seeMore,
       trimExpandedText: AppStrings.showLess,
       style: f14RegularGrey,
       moreStyle: f14RegularGrey,
@@ -352,7 +352,7 @@ class _ExpandableDescriptionState extends State<ExpandableDescription> {
         GestureDetector(
           onTap: () => setState(() => isExpanded = !isExpanded),
           child: Text(
-            isExpanded ? AppStrings.showLess : AppStrings.seemore,
+            isExpanded ? AppStrings.showLess : AppStrings.seeMore,
             style: f14RegularGrey.copyWith(color: AppColors.primary),
           ),
         ),

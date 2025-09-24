@@ -1,7 +1,8 @@
-import 'package:vfoods/features/admin/subscription/view/widgets/subscription_card.dart';
+import 'package:vfoods/features/admin/subscription/controller/subscription_controller.dart';
+import 'package:vfoods/features/admin/subscription/view/subscription_card.dart';
 import '../../../../core/helpers/exports.dart';
 
-class SubscriptionScreen extends GetView<AuthController> {
+class SubscriptionScreen extends GetView<SubscriptionController> {
   const SubscriptionScreen({super.key});
 
   @override
