@@ -1,0 +1,18 @@
+import 'package:vfoods/features/admin/menu/menu_controller.dart';
+import 'package:vfoods/features/admin/menu/views/widgets/menu_widgets.dart';
+import '../../../../core/helpers/exports.dart';
+
+class MenuScreen extends GetView<AppMenuController> {
+  const MenuScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AppScaffold(
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return const MenuWidget();
+        },
+      ),
+    );
+  }
+}

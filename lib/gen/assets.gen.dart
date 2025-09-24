@@ -95,9 +95,15 @@ class $AssetsSvgGen {
   /// File path: assets/svg/profile.svg
   SvgGenImage get profile => const SvgGenImage('assets/svg/profile.svg');
 
+  /// File path: assets/svg/qrCode.svg
+  SvgGenImage get qrCode => const SvgGenImage('assets/svg/qrCode.svg');
+
   /// File path: assets/svg/set new password.svg
   SvgGenImage get setNewPassword =>
       const SvgGenImage('assets/svg/set new password.svg');
+
+  /// File path: assets/svg/setting.svg
+  SvgGenImage get setting => const SvgGenImage('assets/svg/setting.svg');
 
   /// File path: assets/svg/shop_bag.svg
   SvgGenImage get shopBag => const SvgGenImage('assets/svg/shop_bag.svg');
@@ -127,7 +133,9 @@ class $AssetsSvgGen {
         notification,
         order,
         profile,
+        qrCode,
         setNewPassword,
+        setting,
         shopBag,
         subscription,
         tables

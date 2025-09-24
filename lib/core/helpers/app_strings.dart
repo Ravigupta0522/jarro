@@ -146,8 +146,8 @@ class AppStrings {
   static const restaurantId = "Restaurant ID";
   static const createdAt = "Created At";
   static const taxes = "Taxes";
-  static const igst = "IGST";
-  static const sgst = "SGST";
+  static const gstNumber = "GST Number";
+
   static const hello = "Hello";
 
   //Jarro home screen
