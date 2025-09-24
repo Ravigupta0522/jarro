@@ -1,159 +1,118 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:intl/intl.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
+import 'package:vfoods/features/admin/admin_profile/controller/admin_profile_controller.dart';
+import 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_button.dart';
 
-class AdminProfileWidget extends GetView<AuthController> {
-  const AdminProfileWidget({super.key});
-
+class AdminProfileWidget extends GetView<AdminProfileController> {
+  AdminProfileWidget({super.key});
+  final AuthController authController = Get.put(AuthController());
   @override
   Widget build(BuildContext context) {
-    return AppScaffold(
+    return Scaffold(
       body: Obx(() {
-        if (controller.loading.value) {
+        if (authController.loading.value) {
           return const Center(child: CircularProgressIndicator());
         }
 
-        final user = controller.user.value;
+        final user = authController.user.value;
         if (user == null) {
           return const Center(child: Text(AppStrings.noUserFound));
         }
 
-        return Stack(
+        return Column(
           children: [
-            // Gradient Header
-            Container(
-              height: 120,
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [AppColors.green, AppColors.flashGreen],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius:
-                    BorderRadius.vertical(bottom: Radius.circular(24)),
-              ),
-            ),
+            if (Helpers.isDesktop) const AdminHeaderWidget(),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    double contentWidth =
+                        constraints.maxWidth > 800 ? 600 : double.infinity;
 
-            // Scrollable Content
-            SingleChildScrollView(
-              padding: const EdgeInsets.only(
-                top: 50,
-                left: 16,
-                right: 16,
-              ),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  double screenWidth = constraints.maxWidth;
-                  double contentWidth =
-                      screenWidth > 800 ? 600 : double.infinity;
-                  final createdAt = user.createdAt != null
-                      ? DateFormat('dd MMM yyyy').format(user.createdAt!)
-                      : "";
-
-                  return Center(
-                    child: Column(
-                      children: [
-                        SizedBox(
-                            width: contentWidth, child: _profileCard(user)),
-                        verticalSpace10,
-                        SizedBox(
-                          width: contentWidth,
-                          child: Container(
-                            padding: const EdgeInsets.all(16),
-                            margin: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: AppColors.white,
-                              borderRadius: BorderRadius.circular(16),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 5),
-                                ),
-                              ],
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                SizedBox(
-                                  width: contentWidth,
-                                  child: _infoRow(Icons.email, AppStrings.email,
-                                      user.email ?? ""),
-                                ),
-                                SizedBox(
-                                  width: contentWidth,
-                                  child: _infoRow(Icons.phone,
-                                      AppStrings.mobile, user.mobile ?? ""),
-                                ),
-                                SizedBox(
-                                  width: contentWidth,
-                                  child: _infoRow(
-                                      Icons.business,
-                                      AppStrings.restaurantId,
-                                      user.restaurantId ?? ""),
-                                ),
-                                SizedBox(
-                                  width: contentWidth,
-                                  child: _infoRow(Icons.calendar_today,
-                                      AppStrings.createdAt, createdAt),
-                                ),
-                                verticalSpace15,
-                                const Text(AppStrings.taxes,
-                                    style: f18BoldBlack),
-                                verticalSpace15,
-                                Row(
-                                  children: [
-                                    const Expanded(
-                                      child: AppTextField(
-                                          titleText: AppStrings.igst),
-                                    ),
-                                    horizontalSpace10,
-                                    const Expanded(
-                                      child: AppTextField(
-                                          titleText: AppStrings.sgst),
-                                    ),
-                                  ],
-                                ),
-                                verticalSpace30,
-                                Center(
-                                  child: PrimaryButton(
-                                    onPressed: () {
-                                      controller.logOut();
-                                    },
-                                    text: AppStrings.logout,
+                    return Center(
+                      child: Column(
+                        children: [
+                          SizedBox(
+                              width: contentWidth, child: profileCard(user)),
+                          SizedBox(
+                            width: contentWidth,
+                            child: Container(
+                              padding: const EdgeInsets.all(16),
+                              margin: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: AppColors.white,
+                                borderRadius: BorderRadius.circular(16),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.05),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 5),
                                   ),
-                                )
-                              ],
+                                ],
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      const Expanded(
+                                          child: AppTextField(
+                                              titleText: AppStrings.igst)),
+                                      horizontalSpace10,
+                                      const Expanded(
+                                          child: AppTextField(
+                                              // textEditingController: ,
+                                              titleText: AppStrings.sgst)),
+                                    ],
+                                  ),
+                                  verticalSpace15,
+                                  GridView.count(
+                                    crossAxisCount: 3,
+                                    shrinkWrap: true,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    crossAxisSpacing: 12,
+                                    mainAxisSpacing: 16,
+                                    children: [
+                                      DashboardButton(
+                                        iconPath: Assets.svg.addOrder.path,
+                                        itemName: "Payment",
+                                        onTap: () {},
+                                      ),
+                                      DashboardButton(
+                                        iconPath: Assets.svg.addOrder.path,
+                                        itemName: "Orders",
+                                        onTap: () {},
+                                      ),
+                                      DashboardButton(
+                                        iconPath: Assets.svg.addOrder.path,
+                                        itemName: "Profile",
+                                        onTap: () {},
+                                      ),
+                                      DashboardButton(
+                                        iconPath: Assets.svg.addOrder.path,
+                                        itemName: "Settings",
+                                        onTap: () {},
+                                      ),
+                                      // Add more buttons if needed
+                                    ],
+                                  ),
+                                  verticalSpace30,
+                                  Center(
+                                    child: PrimaryButton(
+                                      onPressed: authController.logOut,
+                                      text: AppStrings.logout,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ),
-
-            // ✅ Back Button
-            Positioned(
-              top: MediaQuery.of(context).padding.top + 8,
-              left: 16,
-              child: GestureDetector(
-                onTap: () => Get.back(),
-                child: Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: AppColors.white.withOpacity(0.9),
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
-                        blurRadius: 6,
-                        offset: const Offset(0, 9),
+                        ],
                       ),
-                    ],
-                  ),
-                  child: const Icon(Icons.arrow_back, color: AppColors.green),
+                    );
+                  },
                 ),
               ),
             ),
@@ -163,10 +122,10 @@ class AdminProfileWidget extends GetView<AuthController> {
     );
   }
 
-  Widget _profileCard(User user) {
+  Widget profileCard(User user) {
     SocketService socketService = Get.find<SocketService>();
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(16),
@@ -180,16 +139,16 @@ class AdminProfileWidget extends GetView<AuthController> {
       ),
       child: Column(
         children: [
-          // Avatar
           Container(
             padding: const EdgeInsets.all(3),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                  color: socketService.isConnected()
-                      ? AppColors.green
-                      : AppColors.red,
-                  width: 3),
+                color: socketService.isConnected()
+                    ? AppColors.green
+                    : AppColors.red,
+                width: 3,
+              ),
             ),
             child: CircleAvatar(
               radius: 42,
@@ -209,59 +168,44 @@ class AdminProfileWidget extends GetView<AuthController> {
           verticalSpace15,
           Text("${AppStrings.hello}, ${user.username?.toUpperCase() ?? ''}",
               style: f18BoldBlack),
-          Text(user.role?.toUpperCase() ?? "", style: f14RegularGrey),
+          verticalSpace5,
+
+          // Email
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.email, size: 18, color: AppColors.green),
+              horizontalSpace5,
+              Flexible(
+                child: Text(
+                  user.email ?? "",
+                  style: f14RegularGrey,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          verticalSpace5,
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.phone, size: 18, color: AppColors.green),
+              horizontalSpace5,
+              Flexible(
+                child: Text(
+                  user.mobile ?? "",
+                  style: f14RegularGrey,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+
+          verticalSpace15,
+          Text(user.role?.toUpperCase() ?? "", style: f16RegularGrey),
         ],
       ),
     );
   }
-
-  Widget _infoRow(IconData icon, String title, String value) {
-    return Card(
-      color: AppColors.white,
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, color: AppColors.green, size: 20),
-            horizontalSpace10,
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "$title:",
-                    style: f14BoldBlack,
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    value,
-                    style: f14RegularBlack,
-                    overflow: TextOverflow.visible,
-                    softWrap: true,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // Widget _taxField(String title) {
-  //   return Padding(
-  //     padding: const EdgeInsets.only(bottom: 16),
-  //     child: TextFormField(
-  //       decoration: InputDecoration(
-  //         labelText: title,
-  //         filled: true,
-  //         fillColor: AppColors.grey100,
-  //         border: OutlineInputBorder(
-  //           borderRadius: BorderRadius.circular(12),
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
 }

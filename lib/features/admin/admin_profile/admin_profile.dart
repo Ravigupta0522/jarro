@@ -11,7 +11,7 @@ class AdminProfileScreen extends GetView<AuthController> {
       appBar: AppBar(),
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const AdminProfileWidget();
+          return AdminProfileWidget();
         },
       ),
     );

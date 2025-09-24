@@ -1,14 +1,14 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_button.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
-import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
+import 'package:vfoods/features/admin/menu/views/menu.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/admin_orders_widgets.dart';
-import 'package:vfoods/features/admin/tables/views/admin_tables.dart';
 
 import '../../../analytics/analytics_controller.dart';
 import '../../../categories/views/categories.dart';
 import '../../../orders/admin_order_controller.dart';
 import '../../../tables/admin_tables_controller.dart';
+import '../../../tables/views/admin_tables.dart';
 
 class DashboardWidget extends GetView<DashboardController> {
   DashboardWidget({super.key});
@@ -40,7 +40,6 @@ class DashboardWidget extends GetView<DashboardController> {
                   verticalSpace12,
                   _inventorySection(),
                   verticalSpace15,
-                  verticalSpace30,
                   _sectionTitle("🔥 Popular This Month"),
                   verticalSpace12,
                   _popularSection(),
@@ -136,7 +135,7 @@ class DashboardWidget extends GetView<DashboardController> {
               onTap: () {
                 controller.selectedScreen(HomeScreenType.menu);
                 Get.to(
-                  () => const AdminMenuScreen(),
+                  () => const MenuScreen(),
                   binding: BindingsBuilder.put(() => AppMenuController()),
                 );
               },
@@ -148,7 +147,7 @@ class DashboardWidget extends GetView<DashboardController> {
               onTap: () {
                 controller.selectedScreen(HomeScreenType.tables);
                 Get.to(
-                  () => const AdminTablesScreen(),
+                  () => const TablesScreen(),
                   binding: BindingsBuilder.put(() => AdminTablesController()),
                 );
               },
