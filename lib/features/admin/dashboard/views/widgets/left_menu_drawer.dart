@@ -1,4 +1,4 @@
-import 'package:vfoods/features/admin/admin_profile/admin_profile_widget.dart';
+import 'package:vfoods/features/admin/admin_profile/admin_profile.dart';
 import 'package:vfoods/features/admin/admin_profile/controller/admin_profile_controller.dart';
 import 'package:vfoods/features/admin/analytics/analytics_controller.dart';
 import 'package:vfoods/features/admin/categories/views/categories.dart';
@@ -139,7 +139,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           AppStrings.adminProfile,
                           () {
                             controller.selectedScreen(HomeScreenType.profile);
-                            Get.offAll(() => AdminProfileWidget(),
+                            Get.offAll(() => const AdminProfileScreen(),
                                 binding: BindingsBuilder.put(
                                     () => AdminProfileController()));
                           },

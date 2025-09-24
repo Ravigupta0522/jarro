@@ -3,6 +3,9 @@ import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/admin/admin_profile/controller/admin_profile_controller.dart';
 import 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_button.dart';
 
+import 'admin_info.dart';
+import 'qr_uplode_widget.dart';
+
 class AdminProfileWidget extends GetView<AdminProfileController> {
   AdminProfileWidget({super.key});
   final AuthController authController = Get.put(AuthController());
@@ -52,50 +55,40 @@ class AdminProfileWidget extends GetView<AdminProfileController> {
                                 ],
                               ),
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Row(
-                                    children: [
-                                      const Expanded(
-                                          child: AppTextField(
-                                              titleText: AppStrings.igst)),
-                                      horizontalSpace10,
-                                      const Expanded(
-                                          child: AppTextField(
-                                              // textEditingController: ,
-                                              titleText: AppStrings.sgst)),
-                                    ],
-                                  ),
-                                  verticalSpace15,
-                                  GridView.count(
-                                    crossAxisCount: 3,
-                                    shrinkWrap: true,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    crossAxisSpacing: 12,
-                                    mainAxisSpacing: 16,
+                                  verticalSpace20,
+                                  Wrap(
+                                    runSpacing: 20,
+                                    spacing: 20,
                                     children: [
                                       DashboardButton(
+                                        width: 250,
+                                        iconPath: Assets.svg.profile.path,
+                                        itemName: "User Details",
+                                        onTap: () {
+                                          Get.to(() => const AdminInfoWidget());
+                                        },
+                                      ),
+                                      DashboardButton(
+                                        width: 250,
+                                        iconPath: Assets.svg.qrCode.path,
+                                        itemName: "Qr Code",
+                                        onTap: () {
+                                          Get.to(() => QrUploadWidget());
+                                        },
+                                      ),
+                                      DashboardButton(
+                                        width: 250,
+                                        iconPath: Assets.svg.setting.path,
+                                        itemName: "Setting",
+                                        onTap: () {},
+                                      ),
+                                      DashboardButton(
+                                        width: 250,
                                         iconPath: Assets.svg.addOrder.path,
                                         itemName: "Payment",
                                         onTap: () {},
                                       ),
-                                      DashboardButton(
-                                        iconPath: Assets.svg.addOrder.path,
-                                        itemName: "Orders",
-                                        onTap: () {},
-                                      ),
-                                      DashboardButton(
-                                        iconPath: Assets.svg.addOrder.path,
-                                        itemName: "Profile",
-                                        onTap: () {},
-                                      ),
-                                      DashboardButton(
-                                        iconPath: Assets.svg.addOrder.path,
-                                        itemName: "Settings",
-                                        onTap: () {},
-                                      ),
-                                      // Add more buttons if needed
                                     ],
                                   ),
                                   verticalSpace30,
