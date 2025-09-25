@@ -45,7 +45,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
     );
   }
 
-  Divider _divider() => Divider(thickness: 1, color: Colors.black12);
+  Divider _divider() => const Divider(thickness: 1, color: Colors.black12);
 
   /// --- Top Image with Close Button ---
   Widget _buildFoodImage(Size size) {

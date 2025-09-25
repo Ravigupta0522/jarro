@@ -23,7 +23,9 @@ class AdminProfileController extends GetxController {
     }
 
     // Log UPI ID
-    print("UPI ID: $upiId");
+    if (kDebugMode) {
+      print("UPI ID: $upiId");
+    }
 
     // Log selected QR images (PlatformFile)
     if (selectedQrImages.isNotEmpty) {

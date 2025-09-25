@@ -14,18 +14,20 @@ class MenuWidget extends GetView<AppMenuController> {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                topActionWidget(),
-                verticalSpace10,
-                filterRow(),
-                verticalSpace10,
-                Expanded(
-                  child: buildMenuList(),
-                ),
-                buildPagination(),
-              ],
+            child: AnimatedShimmer(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  topActionWidget(),
+                  verticalSpace10,
+                  filterRow(),
+                  verticalSpace10,
+                  Expanded(
+                    child: buildMenuList(),
+                  ),
+                  buildPagination(),
+                ],
+              ),
             ),
           ),
         ),

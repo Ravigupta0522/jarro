@@ -9,20 +9,14 @@ class OrderTable extends GetView<AdminOrderController> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (controller.isLoading.value) {
-        return const Center(child: CircularProgressIndicator());
-      }
-      if (controller.errorMessage.isNotEmpty) {
-        return Center(child: Text(controller.errorMessage.value));
-      }
-      if (controller.orders.isEmpty) {
-        return const Center(child: Text("No orders found"));
-      }
-
-      return LayoutBuilder(
-        builder: (context, constraints) {
-          return _buildTable(constraints);
-        },
+      return AnimatedShimmer(
+        isLoading: controller.isLoading.value,
+        index: 0,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return _buildTable(constraints);
+          },
+        ),
       );
     });
   }
@@ -30,7 +24,7 @@ class OrderTable extends GetView<AdminOrderController> {
   /// Build complete orders DataTable
   Widget _buildTable(BoxConstraints constraints) {
     return Container(
-      margin: const EdgeInsets.all(8),
+      margin: const EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12),

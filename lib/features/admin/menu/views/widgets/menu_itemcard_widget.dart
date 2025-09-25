@@ -1,4 +1,3 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:readmore/readmore.dart';
 import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';

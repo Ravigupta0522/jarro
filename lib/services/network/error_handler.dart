@@ -5,7 +5,6 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:vfoods/core/helpers/exports.dart'; // Required for kIsWeb
 
 class ErrorHandler {
