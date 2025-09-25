@@ -2,6 +2,8 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 
+import '../../../../core/models/response_model/menu/menu_cart_item.dart';
+
 class SelectItemVariantBottomSheetWidget extends StatelessWidget {
   final MenuItem menuItem;
   final controller = Get.find<UserOrderController>();
@@ -20,131 +22,71 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: const BoxDecoration(
-          color: Colors.white,
+          color: AppColors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Item image, title, and close button
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.network(
-                    menuItem.imageUrls?.isEmpty ?? true
-                        ? Assets.icons.pizza.path
-                        : menuItem.imageUrls!.first,
-                    width: 50,
-                    height: 50,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
-                      width: 50,
-                      height: 50,
-                      color: Colors.grey[300],
-                      child: const Icon(Icons.image_not_supported),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    menuItem.name ?? '',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                GestureDetector(
-                  onTap: () => Get.back(),
-                  child: const Icon(Icons.close, size: 24),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 24),
-
-            // Section header
-            const Align(
-              alignment: Alignment.centerLeft,
-              child: Text('Quantity', style: f16BoldBlack),
-            ),
-            const Align(
-              alignment: Alignment.centerLeft,
-              child: Text('Select any 1', style: f13RegularGrey),
-            ),
-
+            headerRow(),
+            verticalSpace20,
+            subTitleText(),
             verticalSpace15,
-
-            // Variant options
             Container(
-              padding: const EdgeInsets.all(5),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 5,
+              ),
               decoration: BoxDecoration(
                 border: Border.all(color: Colors.grey.shade300),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(8),
               ),
-              child: Obx(() {
-                controller.updateUI.value;
-
-                final selectedCartItem = controller.menuCartList.firstWhere(
-                  (item) => item.id == menuItem.id,
-                );
-
-                return Column(
-                  children: menuItem.variants!.map((variant) {
-                    final isSelected = selectedCartItem.variant == variant;
-
-                    return GestureDetector(
-                      onTap: () {
-                        _onVariantSelected(selectedCartItem, variant);
-                      },
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(vertical: 4),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 12),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? Colors.green.withOpacity(0.08)
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                variant.label ?? '',
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                ),
+              child: Column(
+                children: menuItem.variants!.map((variant) {
+                  return GestureDetector(
+                    onTap: () => _onVariantSelected(variant),
+                    child: Row(
+                      children: [
+                        Expanded(
+                            child: RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text:
+                                    "${variant.label?.capitalizeFirstLetter()}",
+                                style:
+                                    f15BoldBlack.copyWith(color: Colors.black),
                               ),
-                            ),
-                            Text(
-                              "₹${variant.price!.toStringAsFixed(0)}",
-                              style: const TextStyle(fontSize: 15),
-                            ),
-                            const SizedBox(width: 8),
-                            // Radio button on the right
-                            Radio<MenuVariants>(
-                              value: variant,
-                              groupValue: selectedCartItem.variant,
-                              activeColor: Colors.green,
-                              onChanged: (value) {
-                                if (value != null) {
-                                  _onVariantSelected(selectedCartItem, value);
-                                }
-                              },
-                            ),
-                          ],
+                              const TextSpan(
+                                text: " / ",
+                                style: TextStyle(color: Colors.black),
+                              ),
+                              TextSpan(
+                                text:
+                                    "${variant.quantityDesc?.capitalizeFirstLetter()}",
+                                style:
+                                    f15BoldBlack.copyWith(color: Colors.grey),
+                              ),
+                            ],
+                          ),
+                        )),
+                        Text("₹ ${variant.price!.toStringAsFixed(0)}",
+                            style: f15BoldBlack),
+                        Radio<MenuVariants>(
+                          value: variant,
+                          groupValue: controller.selectedVariant[menuItem.id],
+                          activeColor: AppColors.green,
+                          onChanged: (value) {
+                            if (value != null) {
+                              _onVariantSelected(value);
+                            }
+                          },
                         ),
-                      ),
-                    );
-                  }).toList(),
-                );
-              }),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              ),
             ),
           ],
         ),
@@ -152,11 +94,72 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
     );
   }
 
-  void _onVariantSelected(menuItem, MenuVariants variant) {
-    menuItem.variant = variant;
-    menuItem.price = variant.price!;
+  Column subTitleText() {
+    return const Column(
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Text('Quantity', style: f16BoldBlack),
+        ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Text('Select any 1', style: f13RegularGrey),
+        ),
+      ],
+    );
+  }
+
+  Row headerRow() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.network(
+            menuItem.imageUrls?.isEmpty ?? true
+                ? Assets.icons.pizza.path
+                : menuItem.imageUrls!.first,
+            width: 50,
+            height: 50,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Container(
+              width: 50,
+              height: 50,
+              color: Colors.grey[300],
+              child: const Icon(Icons.image_not_supported),
+            ),
+          ),
+        ),
+        horizontalSpace12,
+        Expanded(
+          child: Text(
+            menuItem.name?.capitalizeFirstLetter() ?? '',
+            style: f20BoldBlack,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        GestureDetector(
+          onTap: () => Get.back(),
+          child: const Icon(Icons.close, size: 24),
+        ),
+      ],
+    );
+  }
+
+  void _onVariantSelected(MenuVariants variant) {
+    controller.menuCartList.add(CartMenuItem(
+      id: menuItem.id,
+      name: menuItem.name,
+      description: menuItem.description,
+      imageUrls: menuItem.imageUrls,
+      quantity: 1,
+      price: variant.price!,
+      variant: variant,
+      preparationTime: menuItem.preparationTime ?? 0,
+    ));
+
     controller.menuCartList.refresh();
     controller.updateUI.toggle();
-    Get.close(1);
+    Get.back();
   }
 }

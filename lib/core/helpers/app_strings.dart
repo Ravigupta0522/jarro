@@ -102,6 +102,7 @@ class AppStrings {
 
   //Menu Screen
   static const menu = 'Menu';
+  static const menuItenms = 'Menu Items';
   static const addMenu = 'Add Menu Item';
   static const updateMenu = "Update Menu Item";
   static const menuItemName = 'Food Name';
@@ -176,8 +177,12 @@ class AppStrings {
   static const instructions = 'Instructions';
   static const addMoreItems = 'Add more items';
   static const addSomeItems = 'Add some items';
-
   static const clear = 'Clear';
+  static const whatsAppNumber = 'WhatsApp Number';
+  static const whatsAppNumberHint =
+      'We don’t store or share it — it will be used only for this order.';
+  static const String enterYour = "Please enter your ";
+  static const String toReceiveBill = " to receive your bill.\n";
 
   //order Screen
   static const orderheader = 'Order';
@@ -268,6 +273,7 @@ class AppStrings {
   static const availableOptions = "Available Options";
   static const description = "Description";
   static const preparationTime = "Preparation Time";
+  static const preparedIn = "Prepared In";
 
   //Invoice Screen
   static const noOrderSelected = "No order selected";
@@ -282,6 +288,7 @@ class AppStrings {
   static const mobile = "Mobile";
   static const tableNumber = "Table Number";
   static const variant = "Variant";
+  static const variants = "Variants";
   static const qty = "Qty";
   static const price = "Price";
   static const chargesSummary = "Charges Summary";

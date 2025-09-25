@@ -83,6 +83,8 @@ const f14BoldRed = AppTextStyle(14, bold, AppColors.red);
 // ==================== FONT SIZE 15 ====================
 const f15RegularWhite = AppTextStyle(15, regular, AppColors.white);
 const f15RegularBlack = AppTextStyle(15, regular, AppColors.black);
+const f15BoldBlack = AppTextStyle(15, bold, AppColors.black);
+const f15RegularGrey = AppTextStyle(15, regular, AppColors.grey);
 
 // ==================== FONT SIZE 16 ====================
 const f16RegularBlack = AppTextStyle(16, regular, AppColors.black);

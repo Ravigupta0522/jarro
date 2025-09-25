@@ -18,7 +18,6 @@ class SearchMenuScreen extends GetView<UserOrderController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              /// 🔹 Search Field
               AppTextField(
                 textEditingController: controller.searchController,
                 hintText: AppStrings.searchMenu,
@@ -35,10 +34,9 @@ class SearchMenuScreen extends GetView<UserOrderController> {
                 child: Row(
                   children: [
                     FilterChipButton(
-                      label: AppStrings.filter,
-                      icon: Icons.tune,
-                      onTap: () => showFilterBottomSheet(context),
-                    ),
+                        label: AppStrings.filter,
+                        icon: Icons.tune,
+                        onTap: () {}),
                     horizontalSpace10,
                     Expanded(
                       child: ListView.separated(
@@ -50,11 +48,7 @@ class SearchMenuScreen extends GetView<UserOrderController> {
                           return FilterChipButton(
                             label: category.name ?? '',
                             icon: null,
-                            onTap: () {
-                              controller.searchController.text =
-                                  category.name ?? '';
-                              controller.onSearch(category.name ?? '');
-                            },
+                            onTap: () {},
                           );
                         },
                       ),
@@ -74,9 +68,9 @@ class SearchMenuScreen extends GetView<UserOrderController> {
                     return const Center(child: Text(AppStrings.noMenuFound));
                   }
                   return ListView.builder(
-                    itemCount: controller.menuList.length,
+                    itemCount: controller.filteredMenuList.length,
                     itemBuilder: (context, index) {
-                      final item = controller.menuList[index];
+                      final item = controller.filteredMenuList[index];
                       return UserFoodCard(menuItem: item);
                     },
                   );

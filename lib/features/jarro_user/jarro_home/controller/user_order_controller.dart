@@ -11,25 +11,27 @@ import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bot
 
 class UserOrderController extends GetxController {
   final apiService = DioClient().apiService;
+  final orderHistoryController =
+      Get.put(OrderHistoryController(), permanent: true);
   final DashboardController dashboardController = Get.find();
   Rx<QrInfoResponse?> qrInfoResponse = Rx<QrInfoResponse?>(null);
   RxList<MenuItem> menuList = RxList.empty();
+  RxList<MenuItem> filteredMenuList = RxList.empty();
   RxList<CartMenuItem> menuCartList = RxList.empty();
   RxList<FoodCategory> foodCategoryList = RxList.empty();
+  RxMap<String, MenuVariants> selectedVariant = <String, MenuVariants>{}.obs;
   Rxn<MenuItem> menuDetails = Rxn<MenuItem>();
-  RxString searchQuery = ''.obs;
-
-  RxBool loading = true.obs;
-  bool isCategoryListRequired = false;
   TextEditingController userNameController = TextEditingController();
   TextEditingController userMobileController = TextEditingController();
   TextEditingController searchController = TextEditingController();
-  final orderHistoryController =
-      Get.put(OrderHistoryController(), permanent: true);
-
   TextEditingController instructionCntr = TextEditingController();
-  RxBool updateUI = false.obs;
   RxSet<String> itemAddedOnce = <String>{}.obs;
+  bool isCategoryListRequired = false;
+  RxString selectedCategoryId = ''.obs;
+  RxString searchQuery = ''.obs;
+  RxBool updateUI = false.obs;
+  RxBool loading = true.obs;
+
   @override
   void onReady() {
     super.onReady();
@@ -38,32 +40,47 @@ class UserOrderController extends GetxController {
     userNameController.text = StorageService().userFullName ?? "";
   }
 
-  void onQuantityChanged(int quantity, String id) {
-    if (quantity <= 0) {
-      menuCartList.removeWhere((item) => item.id == id);
-    } else {
-      menuCartList.firstWhere((item) => item.id == id).quantity = quantity;
-    }
-    menuCartList.refresh();
-  }
-
-  Future<void> getMenuList() async {
+  Future<void> getMenuList({String? categoryId}) async {
     try {
       loading(true);
       var res = await apiService.userGetMenu(
         UserMenuRequest(
           restaurantId: qrInfoResponse.value!.table!.restaurant!.id!,
-          isCategoryListRequired: isCategoryListRequired,
+          categoryId: categoryId,
+          isCategoryListRequired: isCategoryListRequired && categoryId == null,
           query: searchQuery.value.isEmpty ? null : searchQuery.value,
         ),
       );
 
       menuList.assignAll(res.menuItems ?? []);
-      log("✅ Menu list fetched ${menuList.length} items");
-      foodCategoryList.assignAll(res.categories ?? []);
-      log("✅ Food category list fetched ${foodCategoryList.length} items");
+      filteredMenuList.assignAll(res.menuItems ?? []);
+      if (categoryId == null) {
+        foodCategoryList.assignAll(res.categories ?? []);
+      }
     } catch (e) {
       log("❌ Error fetching menu list: $e");
+      menuList.clear();
+    } finally {
+      loading(false);
+    }
+  }
+
+  Future<void> filteredMenu({String? categoryId}) async {
+    try {
+      loading(true);
+      var res = await apiService.userGetMenu(
+        UserMenuRequest(
+          restaurantId: qrInfoResponse.value!.table!.restaurant!.id!,
+          categoryId: categoryId,
+          isCategoryListRequired: isCategoryListRequired && categoryId == null,
+          query: searchQuery.value.isEmpty ? null : searchQuery.value,
+        ),
+      );
+
+      filteredMenuList.assignAll(res.menuItems ?? []);
+    } catch (e) {
+      log("❌ Error fetching menu list: $e");
+      filteredMenuList.clear();
     } finally {
       loading(false);
     }
@@ -129,22 +146,18 @@ class UserOrderController extends GetxController {
   }
 
   void onAddPressed(MenuItem menuItem) {
-    menuCartList.add(CartMenuItem(
-      id: menuItem.id,
-      name: menuItem.name,
-      description: menuItem.description,
-      imageUrls: menuItem.imageUrls,
-      quantity: 1,
-      price: menuItem.variants!.first.price!,
-      preparationTime: menuItem.preparationTime!,
+    Get.bottomSheet(SelectItemVariantBottomSheetWidget(
+      menuItem: menuItem,
     ));
+  }
 
-    Get.bottomSheet(Container(
-      color: AppColors.white,
-      child: SelectItemVariantBottomSheetWidget(
-        menuItem: menuItem,
-      ),
-    ));
+  void onQuantityChanged(int quantity, String id) {
+    if (quantity <= 0) {
+      menuCartList.removeWhere((item) => item.id == id);
+    } else {
+      menuCartList.firstWhere((item) => item.id == id).quantity = quantity;
+    }
+    menuCartList.refresh();
   }
 
   RxBool isQuantitySelected(MenuItem menuItem) {
@@ -155,9 +168,16 @@ class UserOrderController extends GetxController {
 
   void onSearch(String value) {
     searchQuery(value);
-
     if (value.isEmpty || (value.length >= 3 && loading.value == false)) {
-      getMenuList();
+      filteredMenu();
     }
+  }
+
+  void resetAllFilters() {
+    searchController.clear();
+    searchQuery('');
+    selectedCategoryId('');
+    filteredMenuList.assignAll(menuList);
+    selectedVariant.clear();
   }
 }

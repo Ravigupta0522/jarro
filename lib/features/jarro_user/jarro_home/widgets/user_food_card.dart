@@ -6,7 +6,8 @@ import 'package:vfoods/features/jarro_user/jarro_home/widgets/add_item_button.da
 
 class UserFoodCard extends GetView<UserOrderController> {
   final MenuItem menuItem;
-  const UserFoodCard({super.key, required this.menuItem});
+  final GlobalKey imageKey = GlobalKey();
+  UserFoodCard({super.key, required this.menuItem});
 
   @override
   Widget build(BuildContext context) {
@@ -62,6 +63,7 @@ class UserFoodCard extends GetView<UserOrderController> {
                   fit: BoxFit.cover,
                 )
               : Image.network(
+                  key: imageKey,
                   menuItem.imageUrls!.first,
                   width: 130,
                   height: 150,

@@ -13,7 +13,6 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   final orderController = Get.find<UserOrderController>();
   final RxBool hasDetailsEntered = false.obs;
 
-  // Dialog flag to prevent multiple opens
   bool _dialogShown = false;
 
   @override
@@ -70,7 +69,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               top: MediaQuery.of(context).padding.top + 8,
               left: 16,
               child: GestureDetector(
-                onTap: () => Get.back(),
+                onTap: () => Get.close(1),
                 child: Container(
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
