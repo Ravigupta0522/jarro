@@ -15,18 +15,20 @@ class MenuWidget extends GetView<AppMenuController> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: AnimatedShimmer(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  topActionWidget(),
-                  verticalSpace10,
-                  filterRow(),
-                  verticalSpace10,
-                  Expanded(
-                    child: buildMenuList(),
-                  ),
-                  buildPagination(),
-                ],
+              child: AnimatedShimmer(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    topActionWidget(),
+                    verticalSpace10,
+                    filterRow(),
+                    verticalSpace10,
+                    Expanded(
+                      child: buildMenuList(),
+                    ),
+                    buildPagination(),
+                  ],
+                ),
               ),
             ),
           ),
@@ -255,15 +257,17 @@ class MenuWidget extends GetView<AppMenuController> {
 
   Widget buildPagination() {
     return Obx(() {
-      return CommonPaginationWidget(
-        totalPage: controller.totalPage(),
-        currentPage: controller.currentPage(),
-        totalItem: controller.totalItem(),
-        limit: controller.limit(),
-        onPageChanged: (page) {
-          controller.currentPage(page);
-          controller.getMenuList();
-        },
+      return AnimatedShimmer(
+        child: CommonPaginationWidget(
+          totalPage: controller.totalPage(),
+          currentPage: controller.currentPage(),
+          totalItem: controller.totalItem(),
+          limit: controller.limit(),
+          onPageChanged: (page) {
+            controller.currentPage(page);
+            controller.getMenuList();
+          },
+        ),
       );
     });
   }

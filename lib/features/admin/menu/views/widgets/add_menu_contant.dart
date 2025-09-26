@@ -17,19 +17,21 @@ class AddMenuContent extends GetView<AppMenuController> {
         if (Helpers.isDesktop) const AdminHeaderWidget(),
         Padding(
           padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              _topActionButton(),
-              verticalSpace20,
-              _buildFormFields(context),
-              verticalSpace20,
-              const MenuVariantsWidget(), // variants section
-              verticalSpace20,
-              _buildImagePicker(),
-              verticalSpace20,
-              _saveMenuButton(),
-            ],
+          child: AnimatedShimmer(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                _topActionButton(),
+                verticalSpace20,
+                _buildFormFields(context),
+                verticalSpace20,
+                const MenuVariantsWidget(), // variants section
+                verticalSpace20,
+                _buildImagePicker(),
+                verticalSpace20,
+                _saveMenuButton(),
+              ],
+            ),
           ),
         ),
       ],
