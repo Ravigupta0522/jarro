@@ -12,7 +12,6 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   final authController = Get.find<AuthController>();
   final orderController = Get.find<UserOrderController>();
   final RxBool hasDetailsEntered = false.obs;
-
   bool _dialogShown = false;
 
   @override
@@ -31,9 +30,16 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: const Text(
+          'User Profile',
+          style: f20BoldWhite,
+        ),
+        iconTheme: const IconThemeData(color: AppColors.white),
+        backgroundColor: AppColors.green,
+        elevation: 0,
+      ),
       body: Obx(() {
-        // Show dialog automatically if user not logged in & guest details not entered
         if (authController.user.value == null &&
             !hasDetailsEntered.value &&
             !_dialogShown) {
@@ -50,9 +56,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
         return Stack(
           children: [
-            // Gradient header
             Container(
-              height: 220,
+              height: 120,
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   colors: [AppColors.green, AppColors.flashGreen],
@@ -63,27 +68,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     BorderRadius.vertical(bottom: Radius.circular(24)),
               ),
             ),
-
-            // Back button
-            Positioned(
-              top: MediaQuery.of(context).padding.top + 8,
-              left: 16,
-              child: GestureDetector(
-                onTap: () => Get.close(1),
-                child: Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.8),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.arrow_back, color: AppColors.green),
-                ),
-              ),
-            ),
-
-            // Profile content
             SingleChildScrollView(
-              padding: const EdgeInsets.only(top: 140, left: 16, right: 16),
+              padding: const EdgeInsets.only(top: 30, left: 16, right: 16),
               child: Column(
                 children: [
                   _profileCard(username, email, phone),

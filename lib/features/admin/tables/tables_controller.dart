@@ -2,67 +2,49 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:dio/dio.dart' as dio;
+import 'package:vfoods/features/admin/tables/views/widgets/add_table.dart';
 
 class TablesController extends GetxController {
   final apiService = DioClient().apiService;
-  RxList<TableModel> tableList = RxList.empty();
-  RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
+
+  RxList<TableModel> tableList = <TableModel>[].obs;
   Rx<TableModel?> selectedTable = Rx<TableModel?>(null);
-  RxBool loading = true.obs;
+  RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
+
   TextEditingController tableNameCtrl = TextEditingController();
   TextEditingController locationCtrl = TextEditingController();
   Rx<String?> selectedStatus = Rx<String?>(AppStrings.available);
+  RxBool loading = true.obs;
+  RxInt capacity = 1.obs;
   RxList<String> statusList = [
     AppStrings.available,
-    AppStrings.inactive,
     AppStrings.occupied,
     AppStrings.reserved,
   ].obs;
-  RxInt capacity = 1.obs;
-  RxList<TableModel> filteredTableList = RxList.empty();
-  var searchQuery = ''.obs;
+
   @override
   void onReady() {
     super.onReady();
     getTableList();
   }
 
+  // Fetch tables
   void getTableList() async {
     try {
-      loading(true);
+      loading.value = true;
       var res = await apiService.getTableList();
-      tableList(res.tables);
-      filteredTableList.assignAll(tableList);
-      loading(false);
+      tableList.assignAll(res.tables ?? []);
     } catch (e) {
-      loading(false);
       ErrorHandler.handleError(e);
+    } finally {
+      loading.value = false;
     }
   }
 
-  void filterTables(String query) {
-    final search = query.toLowerCase().trim(); // lowercase + trim spaces
-
-    if (search.isEmpty) {
-      filteredTableList.assignAll(tableList);
-    } else {
-      filteredTableList.assignAll(tableList.where((table) {
-        final tableNumber = table.tableNumber?.toLowerCase().trim() ?? '';
-        final location = table.location?.toLowerCase().trim() ?? '';
-        return tableNumber.contains(search) || location.contains(search);
-      }).toList());
-    }
-
-    // Debug print to see exactly what's filtered
-    print("Search Query: $search");
-    print(
-        "Filtered Tables: ${filteredTableList.map((e) => e.tableNumber).toList()}");
-  }
-
+  // Create new table
   void createTable() async {
     Helpers.hideKeyboard();
     try {
-      // Create a request with values from your controllers and observables
       var request = CreateTableRequest(
         tableNumber: tableNameCtrl.text.trim(),
         qrCode: null,
@@ -72,9 +54,7 @@ class TablesController extends GetxController {
       );
 
       Helpers.showLoading();
-
       var res = await apiService.createTable(request);
-
       Helpers.dismissLoadingWidget();
 
       if (res.table != null) {
@@ -89,89 +69,104 @@ class TablesController extends GetxController {
     }
   }
 
-  void resetController() {
-    tableNameCtrl.clear();
-    locationCtrl.clear();
-    selectedStatus.value = null;
-    capacity.value = 1;
-  }
-
+  // Delete table
   void deleteTable(TableModel table) async {
     try {
       Helpers.showLoading();
       var res = await apiService.deleteTable(table.id!);
       Helpers.dismissLoadingWidget();
-      Helpers.showSnackBar(res.message ?? AppStrings.success);
-      tableList.remove(table);
+
+      tableList.removeWhere((t) => t.id == table.id);
+      tableList.refresh();
+
+      Helpers.showSnackBar(res.message ?? "Table deleted successfully!");
     } catch (e) {
+      Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
   }
 
+  // Tap on table to edit
+  void onEditTableTap(TableModel table) {
+    selectedTable.value = table;
+
+    // Fill UI form controllers
+    tableNameCtrl.text = table.tableNumber ?? '';
+    locationCtrl.text = table.location ?? '';
+    selectedStatus.value = table.status ?? AppStrings.available;
+    capacity.value = table.capacity ?? 1;
+
+    // Navigate to Add/Edit screen
+    Get.to(() => const AddTableScreen());
+  }
+
+  // Update table
   void editTable() async {
+    if (selectedTable.value == null) return;
+
     try {
       Helpers.hideKeyboard();
-
       var request = CreateTableRequest(
         tableNumber: tableNameCtrl.text.trim(),
-        qrCode: selectedTable.value?.qrCode,
+        qrCode: selectedTable.value!.qrCode,
         location: locationCtrl.text.trim(),
         status: selectedStatus.value ?? AppStrings.available,
         capacity: capacity.value,
       );
-      Helpers.showLoading();
 
+      Helpers.showLoading();
       var res = await apiService.updateTable(selectedTable.value!.id!, request);
       Helpers.dismissLoadingWidget();
 
       if (res.table != null) {
-        var index = tableList
-            .indexWhere((element) => element.id == selectedTable.value!.id);
+        // Update in tableList
+        int index =
+            tableList.indexWhere((t) => t.id == selectedTable.value!.id);
+        if (index != -1) tableList[index] = res.table!;
 
-        if (index != -1) {
-          tableList[index] = res.table!;
-          tableList.refresh(); // <-- ye line add kar do, UI update ho jaayega
-        }
-
-        // Agar filtered list use ho rahi hai search ke liye
-        var filteredIndex = filteredTableList
-            .indexWhere((element) => element.id == selectedTable.value!.id);
-        if (filteredIndex != -1) {
-          filteredTableList[filteredIndex] = res.table!;
-          filteredTableList.refresh(); // <-- filtered list ke liye bhi refresh
-        }
+        tableList.refresh();
 
         resetController();
         Get.back();
-        Helpers.showSnackBar(AppStrings.tableUpdatedSuccess);
+        Helpers.showSnackBar("Table updated successfully!");
       }
     } catch (e) {
+      Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
   }
 
+// Bulk upload function
   void createTableBulkUpload() async {
     Helpers.hideKeyboard();
     try {
       Helpers.showLoading();
-      List<dio.MultipartFile> file = await Future.wait(
+      List<dio.MultipartFile> files = await Future.wait(
         selectedFiles.map((file) async {
           return await dio.MultipartFile.fromFile(
             file.path!,
             filename: file.name,
           );
-        }).toList(),
+        }),
       );
-      var res = await apiService.createTableBulkUpload(
-        file,
-      );
+      var res = await apiService.createTableBulkUpload(files);
       Helpers.dismissLoadingWidget();
       Get.back();
       selectedFiles.clear();
       Helpers.showSnackBar(res.message ?? "");
-      getTableList();
+      getTableList(); // refresh list after bulk upload
     } catch (e) {
+      Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
+  }
+
+  // Reset form
+  void resetController() {
+    tableNameCtrl.clear();
+    locationCtrl.clear();
+    selectedStatus.value = AppStrings.available;
+    capacity.value = 1;
+    selectedTable.value = null;
   }
 }

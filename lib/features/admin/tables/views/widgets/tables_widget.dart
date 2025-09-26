@@ -17,6 +17,7 @@ class TablesContent extends GetView<TablesController> {
             child: SingleChildScrollView(
               child: Column(
                 children: [
+                  // Search + Add button
                   Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 20.0, vertical: 10),
@@ -40,6 +41,8 @@ class TablesContent extends GetView<TablesController> {
                     ),
                   ),
                   verticalSpace10,
+
+                  // Table list
                   _buildTableList(),
                 ],
               ),
@@ -56,7 +59,7 @@ class TablesContent extends GetView<TablesController> {
         return Center(child: Helpers.getLoadingWidget());
       }
 
-      if (controller.filteredTableList.isEmpty) {
+      if (controller.tableList.isEmpty) {
         return const Center(
             child: Column(children: [Text('No tables found.')]));
       }
@@ -69,7 +72,7 @@ class TablesContent extends GetView<TablesController> {
               : WrapAlignment.spaceEvenly,
           spacing: 10,
           runSpacing: 12,
-          children: controller.filteredTableList.map((table) {
+          children: controller.tableList.map((table) {
             return LayoutBuilder(
               builder: (context, constraints) {
                 double cardWidth;

@@ -11,8 +11,9 @@ import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bot
 
 class UserOrderController extends GetxController {
   final apiService = DioClient().apiService;
-  final orderHistoryController =
-      Get.put(OrderHistoryController(), permanent: true);
+  final orderHistoryController = Get.put(
+    OrderHistoryController(),
+  );
   final DashboardController dashboardController = Get.find();
   Rx<QrInfoResponse?> qrInfoResponse = Rx<QrInfoResponse?>(null);
   RxList<MenuItem> menuList = RxList.empty();
@@ -84,6 +85,16 @@ class UserOrderController extends GetxController {
     } finally {
       loading(false);
     }
+  }
+
+  void filterByCategory(String categoryId) async {
+    selectedCategoryId(categoryId);
+    await filteredMenu(categoryId: categoryId);
+  }
+
+  void clearFilter() {
+    selectedCategoryId('');
+    filteredMenuList.assignAll(menuList);
   }
 
   void getQrResponse() async {

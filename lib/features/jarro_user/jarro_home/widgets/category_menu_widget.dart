@@ -11,7 +11,7 @@ class CategoryMenuScreen extends GetView<UserOrderController> {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.getMenuList(categoryId: category.id!);
+      controller.filteredMenu(categoryId: category.id!);
     });
 
     return AppScaffold(
@@ -28,15 +28,15 @@ class CategoryMenuScreen extends GetView<UserOrderController> {
         if (controller.loading.value) {
           return const Center(child: CircularProgressIndicator());
         }
-        if (controller.menuList.isEmpty) {
+        if (controller.filteredMenuList.isEmpty) {
           return const Center(child: Text("No items found"));
         }
 
         return ListView.builder(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          itemCount: controller.menuList.length,
+          itemCount: controller.filteredMenuList.length,
           itemBuilder: (context, index) {
-            final menuItem = controller.menuList[index];
+            final menuItem = controller.filteredMenuList[index];
             return UserFoodCard(menuItem: menuItem);
           },
         );

@@ -42,20 +42,23 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   }
 
   /// ---------------- SEARCH BAR ----------------
-  // ignore: non_constant_identifier_names
+
   Widget SearchBar() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0),
       child: AppTextField(
         readOnly: true,
-        onTap: () => Get.to(
-          () => const SearchMenuScreen(),
-          binding: BindingsBuilder(() {
-            Get.put(AppMenuController());
-          }),
-        ),
+        onTap: () {
+          controller.resetAllFilters();
+          Get.to(
+            () => const SearchMenuScreen(),
+            binding: BindingsBuilder(() {
+              Get.put(AppMenuController());
+            }),
+          );
+        },
         hintText: AppStrings.searchMenu,
-        hintStyle: f14RegularLightGrey,
+        hintStyle: f14RegularGrey,
         suffixIcon: Icons.search,
         suffixIconColor: Colors.grey,
       ),

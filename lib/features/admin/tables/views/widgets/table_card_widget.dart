@@ -116,7 +116,7 @@ class TableCardWidget extends GetWidget<TablesController> {
         Row(
           children: [
             InkWell(
-              onTap: controller.editTable,
+              onTap: () => controller.onEditTableTap(table),
               borderRadius: BorderRadius.circular(8),
               child: Icon(Icons.edit, size: iconSize, color: AppColors.black54),
             ),
