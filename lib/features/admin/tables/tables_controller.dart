@@ -3,7 +3,7 @@ import 'package:vfoods/core/models/request_model/table/create_table_request.dart
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:dio/dio.dart' as dio;
 
-class AdminTablesController extends GetxController {
+class TablesController extends GetxController {
   final apiService = DioClient().apiService;
   RxList<TableModel> tableList = RxList.empty();
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;

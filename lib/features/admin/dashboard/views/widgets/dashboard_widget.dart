@@ -7,8 +7,8 @@ import 'package:vfoods/features/admin/orders/views/widgets/admin_orders_widgets.
 import '../../../analytics/analytics_controller.dart';
 import '../../../categories/views/categories.dart';
 import '../../../orders/admin_order_controller.dart';
-import '../../../tables/admin_tables_controller.dart';
-import '../../../tables/views/admin_tables.dart';
+import '../../../tables/tables_controller.dart';
+import '../../../tables/views/tables.dart';
 
 class DashboardWidget extends GetView<DashboardController> {
   DashboardWidget({super.key});
@@ -148,7 +148,7 @@ class DashboardWidget extends GetView<DashboardController> {
                 controller.selectedScreen(HomeScreenType.tables);
                 Get.to(
                   () => const TablesScreen(),
-                  binding: BindingsBuilder.put(() => AdminTablesController()),
+                  binding: BindingsBuilder.put(() => TablesController()),
                 );
               },
             ),
