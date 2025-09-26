@@ -4,14 +4,14 @@ class DashboardButton extends StatelessWidget {
   const DashboardButton({
     super.key,
     required this.iconPath,
-    this.itemCount,
+    required this.itemCount,
     required this.itemName,
     required this.onTap,
     this.width = 200,
   });
 
   final String iconPath;
-  final String? itemCount;
+  final String itemCount;
   final String itemName;
   final Function() onTap;
   final double? width; // optional width
@@ -22,7 +22,7 @@ class DashboardButton extends StatelessWidget {
       onTap: onTap,
       borderRadius: const BorderRadius.all(Radius.circular(10)),
       child: Container(
-        width: width ?? 150, // ✅ set width here
+        width: width ?? 150,
         height: 100,
         padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
@@ -43,9 +43,9 @@ class DashboardButton extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (itemCount != null && itemCount!.isEmpty)
+                  if (itemCount.isNotEmpty)
                     AutoSizeText(
-                      itemCount ?? '',
+                      itemCount,
                       style: f15RegularBlack,
                       maxLines: 1,
                       minFontSize: 10,

@@ -33,76 +33,84 @@ class AdminProfileWidget extends GetView<AdminProfileController> {
                     double contentWidth =
                         constraints.maxWidth > 800 ? 600 : double.infinity;
 
-                    return Center(
-                      child: Column(
-                        children: [
-                          SizedBox(
-                              width: contentWidth, child: profileCard(user)),
-                          SizedBox(
-                            width: contentWidth,
-                            child: Container(
-                              padding: const EdgeInsets.all(16),
-                              margin: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: AppColors.white,
-                                borderRadius: BorderRadius.circular(16),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.05),
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 5),
-                                  ),
-                                ],
-                              ),
-                              child: Column(
-                                children: [
-                                  verticalSpace20,
-                                  Wrap(
-                                    runSpacing: 20,
-                                    spacing: 20,
-                                    children: [
-                                      DashboardButton(
-                                        width: 250,
-                                        iconPath: Assets.svg.profile.path,
-                                        itemName: "User Details",
-                                        onTap: () {
-                                          Get.to(() => const AdminInfoWidget());
-                                        },
-                                      ),
-                                      DashboardButton(
-                                        width: 250,
-                                        iconPath: Assets.svg.qrCode.path,
-                                        itemName: "Qr Code",
-                                        onTap: () {
-                                          Get.to(() => QrUploadWidget());
-                                        },
-                                      ),
-                                      DashboardButton(
-                                        width: 250,
-                                        iconPath: Assets.svg.setting.path,
-                                        itemName: "Setting",
-                                        onTap: () {},
-                                      ),
-                                      DashboardButton(
-                                        width: 250,
-                                        iconPath: Assets.svg.addOrder.path,
-                                        itemName: "Payment",
-                                        onTap: () {},
-                                      ),
-                                    ],
-                                  ),
-                                  verticalSpace30,
-                                  Center(
-                                    child: PrimaryButton(
-                                      onPressed: authController.logOut,
-                                      text: AppStrings.logout,
+                    return AnimatedShimmer(
+                      child: Center(
+                        child: Column(
+                          children: [
+                            SizedBox(
+                                width: contentWidth, child: profileCard(user)),
+                            SizedBox(
+                              width: contentWidth,
+                              child: Container(
+                                padding: const EdgeInsets.all(16),
+                                margin: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: AppColors.white,
+                                  borderRadius: BorderRadius.circular(16),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.05),
+                                      blurRadius: 10,
+                                      offset: const Offset(0, 5),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
+                                child: Column(
+                                  children: [
+                                    verticalSpace20,
+                                    Wrap(
+                                      runSpacing: 20,
+                                      spacing: 20,
+                                      children: [
+                                        DashboardButton(
+                                          width: 250,
+                                          iconPath: Assets.svg.profile.path,
+                                          itemName: "User Details",
+                                          itemCount: '',
+                                          onTap: () {
+                                            Get.to(
+                                                () => const AdminInfoWidget());
+                                          },
+                                        ),
+                                        DashboardButton(
+                                          width: 250,
+                                          iconPath: Assets.svg.qrCode.path,
+                                          itemCount: '',
+                                          itemName: "Qr Code",
+                                          onTap: () {
+                                            Get.to(
+                                                () => const QrUploadWidget());
+                                          },
+                                        ),
+                                        DashboardButton(
+                                          width: 250,
+                                          iconPath: Assets.svg.setting.path,
+                                          itemCount: '',
+                                          itemName: "Setting",
+                                          onTap: () {},
+                                        ),
+                                        DashboardButton(
+                                          width: 250,
+                                          iconPath: Assets.svg.addOrder.path,
+                                          itemCount: '',
+                                          itemName: "Payment",
+                                          onTap: () {},
+                                        ),
+                                      ],
+                                    ),
+                                    verticalSpace30,
+                                    Center(
+                                      child: PrimaryButton(
+                                        onPressed: authController.logOut,
+                                        text: AppStrings.logout,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     );
                   },

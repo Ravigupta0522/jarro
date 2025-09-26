@@ -11,14 +11,16 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
     return AppScaffold(
       body: Padding(
         padding: const EdgeInsets.all(15.0),
-        child: ListView(
-          children: [
-            _buildOrderHeader(),
-            verticalSpace20,
-            _buildCustomerAndCharges(),
-            verticalSpace30,
-            _buildActionButtons(),
-          ],
+        child: AnimatedShimmer(
+          child: ListView(
+            children: [
+              _buildOrderHeader(),
+              verticalSpace20,
+              _buildCustomerAndCharges(),
+              verticalSpace30,
+              _buildActionButtons(),
+            ],
+          ),
         ),
       ),
     );

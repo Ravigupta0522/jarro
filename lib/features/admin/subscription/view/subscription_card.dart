@@ -11,19 +11,33 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
     final isWide = MediaQuery.of(context).size.width > 900;
 
     return Scaffold(
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            headerText(),
-            verticalSpace8,
-            Obx(() => priceCards(context, isWide, authController)),
-            Obx(() => recommendations()),
-            verticalSpace30,
-            _buildFooterNotes(),
-          ],
-        ),
+      body: Column(
+        children: [
+          // Fixed Admin Header (desktop only)
+          if (Helpers.isDesktop) const AdminHeaderWidget(),
+
+          // Scrollable content below header
+          Expanded(
+            child: SingleChildScrollView(
+              padding:
+                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 10),
+              child: AnimatedShimmer(
+                isLoading: controller.isLoading.value,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    headerText(), // optional extra header text
+                    verticalSpace8,
+                    Obx(() => priceCards(context, isWide, authController)),
+                    Obx(() => recommendations()),
+                    verticalSpace30,
+                    _buildFooterNotes(),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -34,18 +48,22 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
 
     return Column(
       children: [
+        // Single-line RichText
         RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
             children: [
               TextSpan(
                 text: currentPlan != null
-                    ? "${AppStrings.subscribedHeader}\n"
-                    : "${AppStrings.chooseYourSubscription}\n",
+                    ? AppStrings.subscribedHeader
+                    : AppStrings.chooseYourSubscription,
                 style: f26BoldBlack.copyWith(
                   color: AppColors.primary,
                   fontSize: 28,
                 ),
+              ),
+              const WidgetSpan(
+                child: SizedBox(width: 6), // optional spacing
               ),
               TextSpan(
                 text: currentPlan != null
@@ -59,7 +77,9 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
             ],
           ),
         ),
+
         const SizedBox(height: 8),
+
         Text(
           currentPlan != null
               ? AppStrings.manageSubscription
@@ -67,7 +87,9 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
           style: f14RegularGrey,
           textAlign: TextAlign.center,
         ),
+
         const SizedBox(height: 12),
+
         const Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

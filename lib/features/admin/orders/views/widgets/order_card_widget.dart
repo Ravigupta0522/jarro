@@ -24,34 +24,36 @@ class OrderCard extends StatelessWidget {
             OrderStatusX.fromString(title.toLowerCase());
         controller.fetchOrders();
       },
-      child: Container(
-        width: 160,
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.primary)),
-        child: Row(
-          children: [
-            CircleAvatar(
-              backgroundColor: color,
-              child: Icon(icon, color: Colors.black54),
-            ),
-            horizontalSpace12,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: f14RegularGrey,
-                ),
-                Text(
-                  count,
-                  style: f20BoldBlack,
-                ),
-              ],
-            ),
-          ],
+      child: AnimatedShimmer(
+        child: Container(
+          width: 160,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.primary)),
+          child: Row(
+            children: [
+              CircleAvatar(
+                backgroundColor: color,
+                child: Icon(icon, color: Colors.black54),
+              ),
+              horizontalSpace12,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: f14RegularGrey,
+                  ),
+                  Text(
+                    count,
+                    style: f20BoldBlack,
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

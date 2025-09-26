@@ -17,24 +17,28 @@ class CategoriesContent extends GetView<CategoriesController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 topActionWidget(),
-                verticalSpace20,
+                verticalSpace10,
                 Expanded(
                   child: SingleChildScrollView(
                     child: SizedBox(
                       width: double.infinity,
                       child: Obx(() => controller.loading()
-                          ? Center(child: Helpers.getLoadingWidget())
+                          ? Helpers.getLoadingWidget()
                           : Obx(() {
-                              return Wrap(
-                                  alignment: Helpers.isDesktop
-                                      ? WrapAlignment.start
-                                      : WrapAlignment.spaceEvenly,
-                                  runSpacing: 10,
-                                  children: controller.categories
-                                      .map((e) => CategoryCard(
-                                            category: e,
-                                          ))
-                                      .toList());
+                              return AnimatedShimmer(
+                                isLoading: controller.loading.value,
+                                index: 0,
+                                child: Wrap(
+                                    alignment: Helpers.isDesktop
+                                        ? WrapAlignment.start
+                                        : WrapAlignment.spaceEvenly,
+                                    runSpacing: 10,
+                                    children: controller.categories
+                                        .map((e) => CategoryCard(
+                                              category: e,
+                                            ))
+                                        .toList()),
+                              );
                             })),
                     ),
                   ),
