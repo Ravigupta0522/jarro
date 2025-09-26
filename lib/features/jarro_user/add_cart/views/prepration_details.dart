@@ -1,186 +1,47 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
 
 class UserOrderDetails extends GetView<OrderHistoryController> {
-  const UserOrderDetails({
-    super.key,
-  });
+  const UserOrderDetails({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final latestOrder = controller.orderHistory.first;
+    final items = latestOrder.items ?? [];
+    final specialInstructions = latestOrder.specialInstructions ?? "";
+    final charges = latestOrder.charges;
+
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
-      appBar: AppBar(
-        elevation: 0,
-        backgroundColor: Colors.deepOrange,
-        foregroundColor: Colors.white,
-        title: const Text("Prepration Details"),
-      ),
+      backgroundColor: AppColors.grey100,
+      appBar: appBar(),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Column(
           children: [
-            // --- Order Status Banner ---
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Colors.deepOrange, Colors.orange.shade400],
-                ),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.receipt_long, color: Colors.white, size: 28),
-                  horizontalSpace15,
-                  const Expanded(
-                    child: Text(
-                      "Your order is currently: pending",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            // --- Ordered Items ---
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    "Ordered Items",
-                    style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black87),
-                  ),
-                  const SizedBox(height: 12),
-                  ListView.separated(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 2,
-                    separatorBuilder: (_, __) =>
-                        Divider(color: Colors.grey.shade300),
-                    itemBuilder: (_, index) {
-                      // final item = items[index];
-                      // final name = item['name'] ?? "-";
-                      // final quantity = item['quantity'] ?? 0;
-                      // final price = item['price'] ?? 0;
-                      // final totalPrice = price * quantity;
-
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Container(
-                              width: 60,
-                              height: 60,
-                              color: Colors.grey[200],
-                              child: const Icon(Icons.fastfood,
-                                  size: 30, color: Colors.grey),
-                            ),
-                          ),
-                          horizontalSpace15,
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  "name",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 16),
-                                ),
-                                const SizedBox(height: 4),
-                                Text("Qty: 23423",
-                                    style:
-                                        TextStyle(color: Colors.grey.shade600)),
-                              ],
-                            ),
-                          ),
-                          const Text(
-                            "₹23",
-                            style: TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 16),
-                          )
-                        ],
-                      );
-                    },
-                  )
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            // --- Special Instructions ---
-            // if (specialInstructions.isNotEmpty)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: Colors.yellow.shade50,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: Colors.yellow.shade200),
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.notes, color: Colors.orange),
-                  horizontalSpace15,
-                  const Expanded(
-                    child: Text(
-                      "specialInstructions",
-                      style: TextStyle(fontSize: 15),
-                    ),
-                  )
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            // --- Price Summary ---
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
+            orderStatus(),
+            verticalSpace10,
+            orderItems(items),
+            verticalSpace10,
+            summary(specialInstructions),
+            buildCard(
               child: Column(
                 children: [
-                  buildPriceRow("Subtotal", "₹24524525"),
-                  buildPriceRow("Service Charge", "₹23"),
-                  buildPriceRow("Table Charge", "₹23"),
+                  buildPriceRow(
+                      AppStrings.subtotal, "₹${charges?.subTotal ?? 0}"),
+                  buildPriceRow(AppStrings.serviceCharge,
+                      "₹${charges?.serviceCharge ?? 0}"),
+                  buildPriceRow(
+                      AppStrings.tableCharge, "₹${charges?.tableCharge ?? 0}"),
+                  buildPriceRow(
+                      AppStrings.discount, "₹${charges?.discount ?? 0}"),
                   const Divider(),
-                  buildPriceRow("Grand Total", "₹4545", bold: true),
+                  buildPriceRow(
+                    AppStrings.grandTotal,
+                    "₹${charges?.grandTotal ?? 0}",
+                    bold: true,
+                  ),
                 ],
               ),
             ),
@@ -190,24 +51,222 @@ class UserOrderDetails extends GetView<OrderHistoryController> {
     );
   }
 
+  Widget summary(String? specialInstructions) {
+    if (specialInstructions == null || specialInstructions.isEmpty) {
+      return const SizedBox.shrink(); // Kuch bhi show nahi hoga
+    }
+
+    return Column(
+      children: [
+        buildCard(
+          color: Colors.yellow.shade50,
+          border: Border.all(color: Colors.yellow.shade200),
+          child: Row(
+            children: [
+              const Icon(Icons.notes, color: AppColors.orange),
+              horizontalSpace15,
+              Expanded(
+                child: Text(specialInstructions, style: f15RegularWhite),
+              ),
+            ],
+          ),
+        ),
+        verticalSpace20, // Space below card
+      ],
+    );
+  }
+
+  Widget orderItems(List<Item> items) {
+    return buildCard(
+      child: priceSummaryDetails(items),
+    );
+  }
+
+  Column priceSummaryDetails(List<Item> items) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(AppStrings.orderedItems, style: f18BoldBlack),
+        verticalSpace12,
+        ListView.separated(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: items.length,
+          separatorBuilder: (_, __) => Divider(color: Colors.grey.shade300),
+          itemBuilder: (_, index) {
+            final item = items[index];
+            final name = item.name ?? '';
+            final quantity = item.quantity ?? 0;
+            final price = item.priceAtOrderTime ?? 0;
+            final totalPrice = price * quantity;
+
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Container(
+                    width: 60,
+                    height: 60,
+                    color: AppColors.grey200,
+                    child: const Icon(Icons.fastfood,
+                        size: 30, color: AppColors.primary),
+                  ),
+                ),
+                horizontalSpace15,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(name, style: f16BoldBlack),
+                      verticalSpace5,
+                      Text(
+                        "Qty: $quantity / ${item.variantLabel?.camelCase ?? ""}",
+                        style: f14BoldGrey,
+                      ),
+                    ],
+                  ),
+                ),
+                Text("₹$totalPrice /-", style: f16BoldBlack)
+              ],
+            );
+          },
+        ),
+        verticalSpace12,
+
+        // === Add More Items Row ===
+        addMoreItems(),
+      ],
+    );
+  }
+
+  Column addMoreItems() {
+    return Column(
+      children: [
+        GestureDetector(
+          onTap: () {
+            Get.to(() => const JarroHomeScreen());
+            // Get.back();
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withOpacity(0.04),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: AppColors.grey300, width: 1),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.add_circle,
+                    color: AppColors.primary, size: 22),
+                horizontalSpace10,
+                Expanded(
+                  child: Text(
+                    AppStrings.addMoreItems,
+                    style: f16BoldBlack.copyWith(
+                      color: AppColors.primary.withOpacity(0.70),
+                    ),
+                  ),
+                ),
+                const Icon(Icons.arrow_forward_ios,
+                    size: 16, color: AppColors.primary),
+              ],
+            ),
+          ),
+        ),
+
+        verticalSpace5,
+        // === Info message ===
+        Row(
+          children: [
+            const Icon(Icons.info_outline, size: 18, color: Colors.grey),
+            horizontalSpace8,
+            const Expanded(
+              child: Text(
+                AppStrings.addMoreItemsInfo,
+                style: f14RegularGrey,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  AppBar appBar() {
+    return AppBar(
+      elevation: 0,
+      backgroundColor: AppColors.green,
+      foregroundColor: AppColors.white,
+      title: const Text(AppStrings.preprationDetails, style: f16BoldWhite),
+    );
+  }
+
+  Obx orderStatus() {
+    return Obx(() {
+      final latestOrder = controller.orderHistory.isNotEmpty
+          ? controller.orderHistory.first
+          : null;
+
+      if (latestOrder == null) {
+        return const SizedBox.shrink();
+      }
+
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 18),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [AppColors.green, Colors.green.shade400],
+          ),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.receipt_long, color: AppColors.white, size: 28),
+            horizontalSpace15,
+            Expanded(
+              child: Text(
+                "${AppStrings.yourOrderIsCurrently} ${latestOrder.status?.stringValue.camelCase}",
+                style: f15BoldBlack.copyWith(color: AppColors.white),
+              ),
+            )
+          ],
+        ),
+      );
+    });
+  }
+
+  // Helper for rounded cards
+  Widget buildCard(
+      {required Widget child, Color color = AppColors.white, Border? border}) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(10),
+        border: border,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.black.withOpacity(0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: child,
+    );
+  }
+
   Widget buildPriceRow(String title, String value, {bool bold = false}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title,
-              style: TextStyle(
-                fontSize: 15,
-                color: Colors.black87,
-                fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-              )),
-          Text(value,
-              style: TextStyle(
-                fontSize: 15,
-                color: bold ? Colors.deepOrange : Colors.black87,
-                fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-              )),
+          Text(title, style: f16BoldBlack),
+          Text(value, style: f16BoldBlack54),
         ],
       ),
     );

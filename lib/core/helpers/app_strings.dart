@@ -184,6 +184,15 @@ class AppStrings {
   static const String enterYour = "Please enter your ";
   static const String toReceiveBill = " to receive your bill.\n";
 
+//prepration details
+  static const preprationDetails = "Prepration Details";
+  static const yourOrderIsCurrently = "Your order is currently:";
+  static const orderedItems = "Ordered Items";
+  static const String noActiveOrder = "No active order found.";
+  static const String addMoreItemsInfo =
+      "If you add something new, it will be added to this order.";
+  static const String per = "/-";
+
   //order Screen
   static const orderheader = 'Order';
   static const orderId = 'Order ID';

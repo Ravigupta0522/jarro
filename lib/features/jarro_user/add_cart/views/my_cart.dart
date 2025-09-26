@@ -18,32 +18,33 @@ class CartScreen extends GetView<UserOrderController> {
   Widget cartBody() {
     return Obx(() {
       if (controller.menuCartList.isEmpty) {
-        return SizedBox(
-          height: Get.height - kToolbarHeight - 100,
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.shopping_cart_outlined,
-                    size: 80, color: AppColors.grey400),
-                verticalSpace20,
-                const Text(
-                  AppStrings.yourBasketEmpty,
-                  style: f16BoldGrey,
-                ),
-                verticalSpace10,
-                TextButton(
-                  onPressed: () {
-                    Get.back();
-                  },
-                  child: const Text(
-                    AppStrings.addSomeItems,
-                    style: f14RegularGrey,
-                    textAlign: TextAlign.center,
+        return Scaffold(
+          body: SizedBox(
+            height: Get.height - kToolbarHeight - 100,
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.shopping_cart_outlined,
+                      size: 80, color: AppColors.grey400),
+                  verticalSpace20,
+                  const Text(
+                    AppStrings.yourBasketEmpty,
+                    style: f16BoldGrey,
                   ),
-                ),
-              ],
+                  verticalSpace5,
+                  TextButton(
+                    onPressed: () {
+                      Get.back();
+                    },
+                    child: const Text(
+                      AppStrings.addSomeItems,
+                      style: f14RegularPrimary,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         );

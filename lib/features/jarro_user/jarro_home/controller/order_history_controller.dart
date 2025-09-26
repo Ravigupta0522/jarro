@@ -1,14 +1,15 @@
 import 'dart:async';
-
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
 
 class OrderHistoryController extends GetxController {
   final apiService = DioClient().apiService;
   RxList<OrderHistory> orderHistory = RxList<OrderHistory>();
+
+  final Set<String> _shownOrderStatus = {};
+  bool _isDialogShowing = false;
   String? userMobile;
   Timer? _timer;
-  final Set<String> _shownOrderStatus = {};
 
   @override
   void onReady() {
@@ -23,8 +24,7 @@ class OrderHistoryController extends GetxController {
   }
 
   void startOrderPolling() {
-    // Immediately fetch once
-
+    _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 5), (_) {
       getOrderHistory();
     });
@@ -34,38 +34,55 @@ class OrderHistoryController extends GetxController {
     userMobile = StorageService().userMobile;
     try {
       if (userMobile == null) return;
-      var res = await apiService.getUserOrders(
-        mobile: userMobile,
-      );
+
+      var res = await apiService.getUserOrders(mobile: userMobile);
       final orders = res.orders ?? [];
+
       if (orders.isEmpty) {
         _timer?.cancel();
         orderHistory.clear();
         return;
       }
+
       orderHistory.assignAll(orders);
-      bool deliveredFound = false;
-      for (var order in orderHistory) {
-        final key = "${order.orderNumber}-${order.status?.stringValue}";
+      final latestOrder = orderHistory.first;
 
-        // Skip if this status dialog was already shown
-        if (_shownOrderStatus.contains(key)) continue;
+      final key =
+          "${latestOrder.orderNumber}-${latestOrder.status?.stringValue}";
+      final lastSavedKey = StorageService().lastShownOrder;
 
-        if (handleOrderStatusDialog(order)) {
+      // ✅ Dialog show karna hai ya nahi decide
+      bool shouldShowDialog = !_shownOrderStatus.contains(key) &&
+          (latestOrder.status != OrderStatus.delivered &&
+                  latestOrder.status != OrderStatus.cancelled ||
+              lastSavedKey != key);
+
+      if (shouldShowDialog) {
+        if (handleOrderStatusDialog(latestOrder)) {
           _shownOrderStatus.add(key);
 
-          // If delivered, mark deliveredFound
-          if (order.status == OrderStatus.delivered) deliveredFound = true;
-
-          break; // Stop after showing dialog for one order
+          // Delivered/Cancelled → ek baar save
+          if (latestOrder.status == OrderStatus.delivered ||
+              latestOrder.status == OrderStatus.cancelled) {
+            StorageService().setLastShownOrder(key);
+          }
         }
       }
-      if (deliveredFound ||
-          orderHistory.every((o) => o.status == OrderStatus.delivered)) {
+
+      // ✅ Delivered/Cancelled → polling stop + card clear
+      if (latestOrder.status == OrderStatus.delivered ||
+          latestOrder.status == OrderStatus.cancelled) {
         _shownOrderStatus.clear();
-      }
-      if (orderHistory.every((o) => o.status == OrderStatus.delivered)) {
         _timer?.cancel();
+        orderHistory.clear();
+      }
+
+      // 🔄 Agar active order hai aur polling off hai → start again
+      if ((latestOrder.status == OrderStatus.pending ||
+              latestOrder.status == OrderStatus.preparing ||
+              latestOrder.status == OrderStatus.ready) &&
+          (_timer == null || !_timer!.isActive)) {
+        startOrderPolling();
       }
     } catch (e) {
       ErrorHandler.handleError(e);
@@ -73,7 +90,6 @@ class OrderHistoryController extends GetxController {
   }
 
   OrderStatus? get getFirstActiveOrderStatus {
-    // allowed active statuses
     final activeStatuses = {
       OrderStatus.pending,
       OrderStatus.preparing,
@@ -82,46 +98,90 @@ class OrderHistoryController extends GetxController {
 
     for (final order in orderHistory) {
       if (activeStatuses.contains(order.status)) {
-        return order.status; // return first matching status
+        return order.status;
       }
     }
-
-    // if no active order found → clear list
     orderHistory.clear();
     return null;
   }
 
   bool handleOrderStatusDialog(OrderHistory order) {
-    switch (order.status) {
+    // Agar pehle se dialog open hai → close it
+    if (_isDialogShowing) {
+      Get.back();
+      _isDialogShowing = false;
+    }
+
+    // Dialog show karo (current status ke liye)
+    showOrderStatusDialog(
+      title: getTitle(order.status),
+      message: "Your order #${order.orderNumber} ${getMessage(order.status)}",
+      icon: getIcon(order.status),
+      iconColor: getColor(order.status),
+    );
+
+    _isDialogShowing = true;
+    return true;
+  }
+
+  // 🔹 Helper functions for title, message, icon, color
+  String getTitle(OrderStatus? status) {
+    switch (status) {
       case OrderStatus.preparing:
-        showOrderStatusDialog(
-          title: "Order Preparing",
-          message: "Your order #${order.orderNumber} is being prepared.",
-          icon: Icons.restaurant_menu,
-          iconColor: Colors.orange,
-        );
-        return true;
-
+        return "Order Preparing";
       case OrderStatus.ready:
-        showOrderStatusDialog(
-          title: "Order Ready",
-          message: "Your order #${order.orderNumber} is ready for pickup.",
-          icon: Icons.fastfood,
-          iconColor: Colors.blue,
-        );
-        return true;
-
+        return "Order Ready";
       case OrderStatus.delivered:
-        showOrderStatusDialog(
-          title: "Order Delivered",
-          message: "Your order #${order.orderNumber} has been delivered.",
-          icon: Icons.check_circle,
-          iconColor: Colors.green,
-        );
-        return true;
-
+        return "Order Delivered";
+      case OrderStatus.cancelled:
+        return "Order Cancelled";
       default:
-        return false;
+        return "Order Update";
+    }
+  }
+
+  String getMessage(OrderStatus? status) {
+    switch (status) {
+      case OrderStatus.preparing:
+        return "is being prepared.";
+      case OrderStatus.ready:
+        return "is ready for pickup.";
+      case OrderStatus.delivered:
+        return "has been delivered.";
+      case OrderStatus.cancelled:
+        return "has been cancelled.";
+      default:
+        return "status updated.";
+    }
+  }
+
+  IconData getIcon(OrderStatus? status) {
+    switch (status) {
+      case OrderStatus.preparing:
+        return Icons.restaurant_menu;
+      case OrderStatus.ready:
+        return Icons.fastfood;
+      case OrderStatus.delivered:
+        return Icons.check_circle;
+      case OrderStatus.cancelled:
+        return Icons.cancel;
+      default:
+        return Icons.info;
+    }
+  }
+
+  Color getColor(OrderStatus? status) {
+    switch (status) {
+      case OrderStatus.preparing:
+        return Colors.orange;
+      case OrderStatus.ready:
+        return AppColors.blue;
+      case OrderStatus.delivered:
+        return AppColors.green;
+      case OrderStatus.cancelled:
+        return AppColors.red;
+      default:
+        return Colors.grey;
     }
   }
 
@@ -139,22 +199,24 @@ class OrderHistoryController extends GetxController {
         title: Row(
           children: [
             if (icon != null)
-              Icon(icon, color: iconColor ?? Colors.blue, size: 28),
-            if (icon != null) const SizedBox(width: 8),
+              Icon(icon, color: iconColor ?? AppColors.blue, size: 28),
+            if (icon != null) horizontalSpace8,
             Expanded(child: Text(title, style: const TextStyle(fontSize: 18))),
           ],
         ),
-        content: Text(message, style: const TextStyle(fontSize: 16)),
+        content: Text(message, style: f16RegularBlack),
         actions: [
           TextButton(
             onPressed: () {
               Get.back();
+              _isDialogShowing = false;
               if (onButtonPressed != null) onButtonPressed();
             },
             child: Text(buttonText),
           ),
         ],
       ),
+      barrierDismissible: false,
     );
   }
 }
