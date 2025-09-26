@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/widgets/filter_chip_button.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
 
 class SearchMenuScreen extends GetView<UserOrderController> {
@@ -8,125 +9,113 @@ class SearchMenuScreen extends GetView<UserOrderController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      appBar: AppBar(
-        backgroundColor: AppColors.green,
-        title: const Text(AppStrings.searchMenu, style: f20BoldWhite),
-        iconTheme: const IconThemeData(color: AppColors.white),
+      appBar: appBar(),
+      body: AnimatedShimmer(
+        isLoading: controller.loading.value,
+        child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                searchBar(),
+                verticalSpace10,
+                categoryButtons(context),
+                verticalSpace10,
+                menuItems(),
+              ],
+            )),
       ),
-      body: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              /// 🔹 Search Field
-              AppTextField(
-                textEditingController: controller.searchController,
-                hintText: AppStrings.searchMenu,
-                hintStyle: f14RegularLightGrey,
-                suffixIcon: Icons.search,
-                suffixIconColor: AppColors.grey,
-                onTextChanged: controller.onSearch,
-              ),
-              verticalSpace10,
-
-              /// 🔹 Filter + Categories Row (STATIC)
-              SizedBox(
-                height: 35,
-                child: Row(
-                  children: [
-                    FilterChipButton(
-                      label: AppStrings.filter,
-                      icon: Icons.tune,
-                      onTap: () => showFilterBottomSheet(context),
-                    ),
-                    horizontalSpace10,
-                    Expanded(
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: controller.foodCategoryList.length,
-                        separatorBuilder: (_, __) => horizontalSpace10,
-                        itemBuilder: (context, index) {
-                          final category = controller.foodCategoryList[index];
-                          return FilterChipButton(
-                            label: category.name ?? '',
-                            icon: null,
-                            onTap: () {
-                              controller.searchController.text =
-                                  category.name ?? '';
-                              controller.onSearch(category.name ?? '');
-                            },
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              verticalSpace10,
-
-              /// 🔹 Menu List (Only this updates)
-              Expanded(
-                child: Obx(() {
-                  if (controller.loading.value) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-                  if (controller.menuList.isEmpty) {
-                    return const Center(child: Text(AppStrings.noMenuFound));
-                  }
-                  return ListView.builder(
-                    itemCount: controller.menuList.length,
-                    itemBuilder: (context, index) {
-                      final item = controller.menuList[index];
-                      return UserFoodCard(menuItem: item);
-                    },
-                  );
-                }),
-              ),
-            ],
-          )),
     );
   }
-}
 
-/// ---------------- REUSABLE FILTER CHIP BUTTON ----------------
-class FilterChipButton extends StatelessWidget {
-  final String label;
-  final IconData? icon;
-  final VoidCallback onTap;
+  Expanded menuItems() {
+    return Expanded(
+      child: Obx(() {
+        if (controller.loading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (controller.menuList.isEmpty) {
+          return const Center(child: Text(AppStrings.noMenuFound));
+        }
+        return ListView.builder(
+          itemCount: controller.filteredMenuList.length,
+          itemBuilder: (context, index) {
+            final item = controller.filteredMenuList[index];
+            return UserFoodCard(menuItem: item);
+          },
+        );
+      }),
+    );
+  }
 
-  const FilterChipButton({
-    super.key,
-    required this.label,
-    this.icon,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(10),
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AppColors.green, width: 1.5),
-          color: AppColors.white,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
+  SizedBox categoryButtons(BuildContext context) {
+    return SizedBox(
+      height: 35,
+      child: Obx(() {
+        return Row(
           children: [
-            if (icon != null) ...[
-              Icon(icon, size: 16, color: AppColors.green),
-              horizontalSpace5,
+            FilterChipButton(
+              label: AppStrings.filter,
+              icon: Icons.tune,
+              selected: false,
+              onTap: () {
+                showFilterBottomSheet(context);
+              },
+            ),
+            horizontalSpace8,
+
+            if (controller.selectedCategoryId.value.isNotEmpty) ...[
+              FilterChipButton(
+                label: 'Clear',
+                icon: Icons.close,
+                selected: false,
+                onTap: () => controller.clearFilter(),
+              ),
+              horizontalSpace8,
             ],
-            Text(
-              label,
-              style: f14RegularGreen,
+
+            // 🔹 Categories List
+            Expanded(
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: controller.foodCategoryList.length,
+                separatorBuilder: (_, __) => horizontalSpace8,
+                itemBuilder: (context, index) {
+                  final category = controller.foodCategoryList[index];
+                  return FilterChipButton(
+                    label: category.name ?? '',
+                    icon: null,
+                    selected:
+                        controller.selectedCategoryId.value == category.id,
+                    onTap: () {
+                      controller.filterByCategory(category.id ?? '');
+                    },
+                  );
+                },
+              ),
             ),
           ],
-        ),
-      ),
+        );
+      }),
+    );
+  }
+
+  AppTextField searchBar() {
+    return AppTextField(
+      textEditingController: controller.searchController,
+      hintText: AppStrings.searchMenu,
+      hintStyle: f14BoldGrey.copyWith(color: AppColors.grey600),
+      suffixIcon: Icons.search,
+      suffixIconColor: AppColors.grey,
+      onTextChanged: controller.onSearch,
+    );
+  }
+
+  AppBar appBar() {
+    return AppBar(
+      backgroundColor: AppColors.green,
+      title: const Text(AppStrings.searchMenu, style: f20BoldWhite),
+      iconTheme: const IconThemeData(color: AppColors.white),
     );
   }
 }

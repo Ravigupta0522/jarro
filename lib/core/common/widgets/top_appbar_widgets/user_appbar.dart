@@ -1,3 +1,4 @@
+import 'package:vfoods/features/jarro_user/add_cart/views/my_cart.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/notification_widgets.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_profile_widget.dart';
 
@@ -39,6 +40,11 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
                 onPressed: () => Get.to(() => const NotificationScreen()),
                 color: AppColors.primary,
                 icon: const Icon(Icons.notifications_none),
+              ),
+              IconButton(
+                onPressed: () => Get.to(() => const CartScreen()),
+                color: AppColors.primary,
+                icon: const Icon(Icons.add_shopping_cart),
               ),
               IconButton(
                 onPressed: () => Get.to(() => const UserProfileScreen()),

@@ -1,5 +1,5 @@
 import 'package:vfoods/features/admin/tables/tables_controller.dart';
-import 'package:vfoods/features/admin/tables/views/widgets/tables_content.dart';
+import 'package:vfoods/features/admin/tables/views/widgets/tables_widget.dart';
 import '../../../../core/helpers/exports.dart';
 
 class TablesScreen extends GetView<TablesController> {

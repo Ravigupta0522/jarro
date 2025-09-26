@@ -3,6 +3,8 @@ import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/add_item_button.dart';
 
+import '../widgets/food_img_slider.dart';
+
 class FoodDetailBottomSheet extends GetView<UserOrderController> {
   final MenuItem menuItem;
   const FoodDetailBottomSheet(this.menuItem, {super.key});
@@ -20,7 +22,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildFoodImage(size),
+          foodImageArea(size),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -29,12 +31,13 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildHeader(),
-                    _divider(),
-                    _buildPreparationTime(),
+                    headerRow(),
+                    dividerLine(),
+                    preparationTime(),
                     verticalSpace10,
-                    _buildVariants(),
-                    _buildDescription(),
+                    menuVariants(),
+                    verticalSpace10,
+                    menuDescription(),
                   ],
                 ),
               ),
@@ -45,10 +48,10 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
     );
   }
 
-  Divider _divider() => const Divider(thickness: 1, color: Colors.black12);
+  Divider dividerLine() => const Divider(thickness: 1, color: Colors.black12);
 
   /// --- Top Image with Close Button ---
-  Widget _buildFoodImage(Size size) {
+  Widget foodImageArea(Size size) {
     return Stack(
       children: [
         ClipRRect(
@@ -60,16 +63,11 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                   height: size.height * 0.3,
                   fit: BoxFit.cover,
                 )
-              : Image.network(
-                  menuItem.imageUrls!.first,
-                  width: double.infinity,
-                  height: size.height * 0.3,
-                  fit: BoxFit.cover,
-                ),
+              : FoodImageSlider(imageUrls: menuItem.imageUrls),
         ),
         Positioned(
           top: 14,
-          left: 14,
+          right: 14,
           child: CircleAvatar(
             backgroundColor: Colors.black54,
             child: IconButton(
@@ -83,7 +81,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
   }
 
   /// --- Header: Name + Add/Counter ---
-  Widget _buildHeader() {
+  Widget headerRow() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -96,7 +94,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
   }
 
   /// --- Variants ---
-  Widget _buildVariants() {
+  Widget menuVariants() {
     if (menuItem.variants?.isEmpty ?? true) return const SizedBox();
 
     return Padding(
@@ -104,7 +102,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Variants', style: f14BoldBlack),
+          const Text(AppStrings.variants, style: f16BoldBlack),
           verticalSpace5,
           ...menuItem.variants!.map((variant) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),
@@ -112,11 +110,26 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
-                      child: Text(variant.label ?? '', style: f14RegularBlack),
-                    ),
+                        child: RichText(
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                            text: "${variant.label?.capitalizeFirstLetter()} ",
+                            style: f15BoldBlack.copyWith(color: Colors.black87),
+                          ),
+                          const TextSpan(
+                              text: AppStrings.slash, style: f15RegularGrey),
+                          TextSpan(
+                            text:
+                                " ${variant.quantityDesc?.capitalizeFirstLetter()}",
+                            style: f15BoldBlack.copyWith(color: Colors.grey),
+                          ),
+                        ],
+                      ),
+                    )),
                     Text(
                       "₹${variant.price?.toStringAsFixed(0) ?? '0'}",
-                      style: f14BoldBlack,
+                      style: f15BoldBlack,
                     ),
                   ],
                 ),
@@ -127,29 +140,29 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
   }
 
   /// --- Description ---
-  Widget _buildDescription() {
+  Widget menuDescription() {
     if ((menuItem.description ?? '').isEmpty) return const SizedBox();
-    return Padding(
-      padding: const EdgeInsets.only(top: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          verticalSpace5,
-          Text(menuItem.description!, style: f14RegularGrey),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Description', style: f16BoldBlack),
+        Text(
+          menuItem.description!,
+          style: f15RegularGrey,
+        ),
+      ],
     );
   }
 
   /// --- Preparation Time ---
-  Widget _buildPreparationTime() {
+  Widget preparationTime() {
     if (menuItem.preparationTime == null) return const SizedBox();
     return Row(
       children: [
         const Icon(Icons.timer, size: 18, color: Colors.orange),
         horizontalSpace4,
         Text(
-          "${menuItem.preparationTime} min",
+          "${AppStrings.preparedIn} ${menuItem.preparationTime} min",
           style: f14BoldBlack.copyWith(color: Colors.orange),
         ),
       ],

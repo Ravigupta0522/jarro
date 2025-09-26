@@ -60,3 +60,20 @@ class StorageService {
 
   void clearStorage() => storage.erase();
 }
+
+class StorageKeys {
+  static const lastShownOrderKey = "_lastShownOrderKey";
+}
+
+extension OrderStatusStorage on StorageService {
+  void setLastShownOrder(String key) {
+    storage.write(StorageKeys.lastShownOrderKey, key);
+  }
+
+  String? get lastShownOrder =>
+      storage.read(StorageKeys.lastShownOrderKey) as String?;
+
+  void clearLastShownOrder() {
+    storage.remove(StorageKeys.lastShownOrderKey);
+  }
+}
