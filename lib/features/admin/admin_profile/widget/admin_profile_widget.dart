@@ -62,17 +62,15 @@ class AdminProfileWidget extends GetView<AdminProfileController> {
                                       runSpacing: 20,
                                       spacing: 20,
                                       children: [
-                                        AnimatedShimmer(
-                                          child: DashboardButton(
-                                            width: 250,
-                                            iconPath: Assets.svg.profile.path,
-                                            itemName: "User Details",
-                                            itemCount: '',
-                                            onTap: () {
-                                              Get.to(() =>
-                                                  const AdminInfoWidget());
-                                            },
-                                          ),
+                                        DashboardButton(
+                                          width: 250,
+                                          iconPath: Assets.svg.profile.path,
+                                          itemName: "User Details",
+                                          itemCount: '',
+                                          onTap: () {
+                                            Get.to(
+                                                () => const AdminInfoWidget());
+                                          },
                                         ),
                                         DashboardButton(
                                           width: 250,
