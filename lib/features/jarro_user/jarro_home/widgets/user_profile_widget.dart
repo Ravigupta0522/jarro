@@ -12,8 +12,6 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   final authController = Get.find<AuthController>();
   final orderController = Get.find<UserOrderController>();
   final RxBool hasDetailsEntered = false.obs;
-
-  // Dialog flag to prevent multiple opens
   bool _dialogShown = false;
 
   @override
@@ -32,9 +30,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
+      appBar: appBar(),
       body: Obx(() {
-        // Show dialog automatically if user not logged in & guest details not entered
         if (authController.user.value == null &&
             !hasDetailsEntered.value &&
             !_dialogShown) {
@@ -51,9 +48,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
         return Stack(
           children: [
-            // Gradient header
             Container(
-              height: 220,
+              height: 120,
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   colors: [AppColors.green, AppColors.flashGreen],
@@ -64,58 +60,53 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     BorderRadius.vertical(bottom: Radius.circular(24)),
               ),
             ),
-
-            // Back button
-            Positioned(
-              top: MediaQuery.of(context).padding.top + 8,
-              left: 16,
-              child: GestureDetector(
-                onTap: () => Get.back(),
-                child: Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.8),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.arrow_back, color: AppColors.green),
-                ),
-              ),
-            ),
-
-            // Profile content
             SingleChildScrollView(
-              padding: const EdgeInsets.only(top: 140, left: 16, right: 16),
-              child: Column(
-                children: [
-                  _profileCard(username, email, phone),
-                  verticalSpace30,
-                  Wrap(
-                    spacing: 16,
-                    runSpacing: 16,
-                    children: [
-                      _actionCard(Icons.shopping_bag_outlined, 'Orders'),
-                      _actionCard(Icons.favorite_border, 'Favorites'),
-                      _actionCard(
-                          Icons.account_balance_wallet_outlined, 'Wallet'),
-                      _actionCard(Icons.settings_outlined, 'Settings'),
-                    ],
-                  ),
-                  verticalSpace30,
-                  SizedBox(
-                    width: double.infinity,
-                    height: 50,
-                    child: PrimaryButton(
-                      text: 'Logout',
-                      // onPressed: authController.logOut,
-                      onPressed: () {},
+              padding: const EdgeInsets.only(top: 30, left: 16, right: 16),
+              child: AnimatedShimmer(
+                child: Column(
+                  children: [
+                    _profileCard(username, email, phone),
+                    verticalSpace30,
+                    Wrap(
+                      spacing: 16,
+                      runSpacing: 16,
+                      children: [
+                        _actionCard(Icons.shopping_bag_outlined, 'Orders'),
+                        _actionCard(Icons.favorite_border, 'Favorites'),
+                        _actionCard(
+                            Icons.account_balance_wallet_outlined, 'Wallet'),
+                        _actionCard(Icons.settings_outlined, 'Settings'),
+                      ],
                     ),
-                  ),
-                ],
+                    verticalSpace30,
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: PrimaryButton(
+                        text: 'Logout',
+                        // onPressed: authController.logOut,
+                        onPressed: () {},
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
         );
       }),
+    );
+  }
+
+  AppBar appBar() {
+    return AppBar(
+      title: const Text(
+        'User Profile',
+        style: f20BoldWhite,
+      ),
+      iconTheme: const IconThemeData(color: AppColors.white),
+      backgroundColor: AppColors.green,
+      elevation: 0,
     );
   }
 

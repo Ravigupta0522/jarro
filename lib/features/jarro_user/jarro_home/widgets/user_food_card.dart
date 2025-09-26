@@ -1,12 +1,13 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
-import 'package:vfoods/features/jarro_user/food_details/food_details_bottomsheet.dart';
+import 'package:vfoods/features/jarro_user/food_details/views/food_details_bottomsheet.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/add_item_button.dart';
 
 class UserFoodCard extends GetView<UserOrderController> {
   final MenuItem menuItem;
-  const UserFoodCard({super.key, required this.menuItem});
+  final GlobalKey imageKey = GlobalKey();
+  UserFoodCard({super.key, required this.menuItem});
 
   @override
   Widget build(BuildContext context) {
@@ -15,8 +16,9 @@ class UserFoodCard extends GetView<UserOrderController> {
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(15),
+          border: Border.all(color: AppColors.grey.withOpacity(0.2)),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.04),
@@ -62,6 +64,7 @@ class UserFoodCard extends GetView<UserOrderController> {
                   fit: BoxFit.cover,
                 )
               : Image.network(
+                  key: imageKey,
                   menuItem.imageUrls!.first,
                   width: 130,
                   height: 150,

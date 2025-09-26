@@ -177,30 +177,30 @@ class Charges {
 }
 
 class Item {
-  String? menuItemId;
+  String? name;
   int? quantity;
-  double? priceAtOrderTime;
-  String? id;
+  String? variantLabel;
+  int? priceAtOrderTime;
 
   Item({
-    this.menuItemId,
+    this.name,
     this.quantity,
+    this.variantLabel,
     this.priceAtOrderTime,
-    this.id,
   });
 
   factory Item.fromJson(Map<String, dynamic> json) => Item(
-        menuItemId: json["menuItemId"],
+        name: json["name"],
         quantity: json["quantity"],
-        priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
-        id: json["_id"],
+        variantLabel: json["variantLabel"],
+        priceAtOrderTime: json["priceAtOrderTime"],
       );
 
   Map<String, dynamic> toJson() => {
-        "menuItemId": menuItemId,
+        "name": name,
         "quantity": quantity,
+        "variantLabel": variantLabel,
         "priceAtOrderTime": priceAtOrderTime,
-        "_id": id,
       };
 }
 

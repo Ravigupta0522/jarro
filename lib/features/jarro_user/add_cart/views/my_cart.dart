@@ -8,90 +8,83 @@ class CartScreen extends GetView<UserOrderController> {
 
   @override
   Widget build(BuildContext context) {
-    return AppScaffold(
-      isShowAppBar: false,
-      appBar: _buildAppBar(),
-      body: _cartBody(),
-      bottomNavigationBar: _bottomSummary(),
-    );
-  }
-
-  // ------------------- App Bar -------------------
-  AppBar _buildAppBar() {
-    return AppBar(
-      iconTheme: const IconThemeData(color: AppColors.white),
-      title: const Align(
-        alignment: Alignment.topLeft,
-        child: Text(AppStrings.myCart, style: f20BoldWhite),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Your Basket"),
+        backgroundColor: AppColors.green,
+        foregroundColor: AppColors.white,
+        elevation: 1,
       ),
-      centerTitle: false,
-      backgroundColor: AppColors.green,
-      elevation: 4,
-      shadowColor: Colors.black26,
+      body: cartBody(),
+      bottomNavigationBar: bottomSummary(),
     );
   }
 
-  // ------------------- Cart Body -------------------
-  Widget _cartBody() {
+  Widget cartBody() {
     return Obx(() {
       if (controller.menuCartList.isEmpty) {
-        return SizedBox(
-          height: Get.height -
-              kToolbarHeight -
-              100, // screen height minus appbar+padding
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min, // important: content height
-              mainAxisAlignment: MainAxisAlignment.center, // center vertically
-              children: [
-                const Icon(Icons.shopping_cart_outlined,
-                    size: 80, color: AppColors.grey400),
-                verticalSpace20,
-                const Text(
-                  AppStrings.yourBasketEmpty,
-                  style: f16BoldGrey,
-                ),
-                verticalSpace10,
-                TextButton(
-                  onPressed: () {
-                    Get.back();
-                  },
-                  child: const Text(
-                    AppStrings.addSomeItems,
-                    style: f14RegularGrey,
-                    textAlign: TextAlign.center,
+        return Scaffold(
+          body: SizedBox(
+            height: Get.height - kToolbarHeight - 100,
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.shopping_cart_outlined,
+                      size: 80, color: AppColors.grey400),
+                  verticalSpace20,
+                  const Text(
+                    AppStrings.yourBasketEmpty,
+                    style: f16BoldGrey,
                   ),
-                ),
-              ],
+                  verticalSpace5,
+                  TextButton(
+                    onPressed: () {
+                      Get.back();
+                    },
+                    child: const Text(
+                      AppStrings.addSomeItems,
+                      style: f14RegularPrimary,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         );
       }
 
-      return ListView(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+      return Column(
         children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                _cartItemsList(),
-                verticalSpace10,
-                _addMoreItemRow(),
-                verticalSpace10,
-                _addInstructionsButton(),
-              ],
+          const CartAppBar(
+            title: "Your Basket",
+            subtitle: "Almost there! Ready to checkout?",
+          ),
+          SingleChildScrollView(
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.08),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  cartItemsList(),
+                  verticalSpace15,
+                  addMoreItemRow(),
+                  verticalSpace10,
+                  addInstructionsButton(),
+                ],
+              ),
             ),
           ),
         ],
@@ -100,7 +93,7 @@ class CartScreen extends GetView<UserOrderController> {
   }
 
   // ------------------- Cart Items List -------------------
-  Widget _cartItemsList() {
+  Widget cartItemsList() {
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
@@ -113,40 +106,55 @@ class CartScreen extends GetView<UserOrderController> {
   }
 
   Widget _cartItem(CartMenuItem menuItem) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        // color: AppColors.grey300,
-        borderRadius: BorderRadius.circular(12),
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _cartItemInfo(menuItem),
-          _cartItemActions(menuItem),
+          cartItemInfo(menuItem),
+          cartItemActions(menuItem),
         ],
       ),
     );
   }
 
-  Widget _cartItemInfo(CartMenuItem menuItem) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+  Widget cartItemInfo(CartMenuItem menuItem) {
+    return Row(
       children: [
-        Text(menuItem.name ?? '', style: f16BoldBlack),
-        verticalSpace5,
-        Text("🕒 ${menuItem.preparationTime} min", style: f14RegularGrey),
-        verticalSpace5,
-        if (menuItem.variant != null)
-          Text(
-            '${menuItem.variant?.label} ${menuItem.variant?.quantityDesc}',
-            style: f14BoldBlack,
-          ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(menuItem.name!.capitalizeFirstLetter(), style: f16BoldBlack),
+            verticalSpace5,
+            Text("${AppStrings.preparedIn} ${menuItem.preparationTime} min",
+                style: f14RegularGrey),
+            verticalSpace5,
+            if (menuItem.variant != null)
+              RichText(
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text:
+                          "${menuItem.variant!.label?.capitalizeFirstLetter()} ",
+                      style: f15BoldBlack.copyWith(color: Colors.black54),
+                    ),
+                    const TextSpan(
+                        text: AppStrings.slash, style: f15RegularGrey),
+                    TextSpan(
+                      text:
+                          " ${menuItem.variant!.quantityDesc?.capitalizeFirstLetter()}",
+                      style: f15BoldBlack.copyWith(color: Colors.grey),
+                    ),
+                  ],
+                ),
+              )
+          ],
+        ),
       ],
     );
   }
 
-  Widget _cartItemActions(CartMenuItem menuItem) {
+  Widget cartItemActions(CartMenuItem menuItem) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -172,14 +180,14 @@ class CartScreen extends GetView<UserOrderController> {
         verticalSpace5,
         Text(
           "₹${((menuItem.price) * (menuItem.quantity)).toStringAsFixed(2)}",
-          style: f14BoldBlack,
+          style: f15BoldBlack,
         ),
       ],
     );
   }
 
   // ------------------- Add More Item Row -------------------
-  Widget _addMoreItemRow() {
+  Widget addMoreItemRow() {
     return GestureDetector(
       onTap: () => Get.back(),
       child: Row(
@@ -202,7 +210,7 @@ class CartScreen extends GetView<UserOrderController> {
   }
 
   // ------------------- Add Instructions Button -------------------
-  Widget _addInstructionsButton() {
+  Widget addInstructionsButton() {
     return Obx(() {
       controller.updateUI.value;
       if (controller.instructionCntr.text.trim().isEmpty) {
@@ -212,14 +220,14 @@ class CartScreen extends GetView<UserOrderController> {
             OutlinedActionButton(
               label: AppStrings.addNote,
               icon: Icons.note_add_outlined,
-              onPressed: _instructionBottomSheet,
+              onPressed: instructionBottomSheet,
             ),
           ],
         );
       }
 
       return GestureDetector(
-        onTap: _instructionBottomSheet,
+        onTap: instructionBottomSheet,
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.all(12),
@@ -246,7 +254,7 @@ class CartScreen extends GetView<UserOrderController> {
   }
 
   // ------------------- Bottom Summary -------------------
-  Widget _bottomSummary() {
+  Widget bottomSummary() {
     return Obx(() {
       final totalPrice = controller.menuCartList.fold<double>(0, (sum, item) {
         return sum + (item.price * item.quantity);
@@ -283,9 +291,10 @@ class CartScreen extends GetView<UserOrderController> {
           Helpers.showSnackBar(AppStrings.yourBasketEmpty);
           return;
         }
-        _showUserDetailsDialog();
+        showUserDetailsDialog();
       },
       text: AppStrings.placeOrder,
+      buttonTextStyle: f14BoldWhite,
       width: 180,
       height: 50,
       backgroundColor: AppColors.green,
@@ -294,31 +303,23 @@ class CartScreen extends GetView<UserOrderController> {
     );
   }
 
-  void _showUserDetailsDialog() {
+  void showUserDetailsDialog() {
     Get.dialog(
       AlertDialog(
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // 💬 Info note at top
             const Text.rich(
               TextSpan(
                 children: [
+                  TextSpan(text: AppStrings.enterYour),
                   TextSpan(
-                    text: "Please enter your ",
-                  ),
-                  TextSpan(
-                    text: "WhatsApp number",
+                    text: AppStrings.whatsAppNumber,
                     style: TextStyle(
                         fontWeight: FontWeight.bold, color: AppColors.primary),
                   ),
-                  TextSpan(
-                    text: " to receive your bill.\n",
-                  ),
-                  TextSpan(
-                    text:
-                        'We don’t store or share it — it will be used only for this order.',
-                  ),
+                  TextSpan(text: AppStrings.toReceiveBill),
+                  TextSpan(text: AppStrings.whatsAppNumberHint),
                 ],
               ),
               textAlign: TextAlign.center,
@@ -334,8 +335,8 @@ class CartScreen extends GetView<UserOrderController> {
             verticalSpace20,
             AppTextField(
               textEditingController: controller.userMobileController,
-              hintText: "WhatsApp Number",
-              titleText: "WhatsApp Number",
+              hintText: AppStrings.whatsAppNumber,
+              titleText: AppStrings.whatsAppNumber,
               keyboardType: TextInputType.phone,
               textMaxLength: 10,
             ),
@@ -367,7 +368,7 @@ class CartScreen extends GetView<UserOrderController> {
   }
 
   // ------------------- Bottom Sheet for Instructions -------------------
-  void _instructionBottomSheet() {
+  void instructionBottomSheet() {
     Get.bottomSheet(
       Container(
         padding: const EdgeInsets.all(16),
@@ -417,7 +418,67 @@ class CartScreen extends GetView<UserOrderController> {
         ),
       ),
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
+    );
+  }
+}
+
+class CartAppBar extends StatelessWidget {
+  final String title;
+  final String? subtitle;
+  const CartAppBar({super.key, required this.title, this.subtitle});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: const BoxDecoration(
+        color: AppColors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 6,
+            offset: Offset(0, 2),
+          )
+        ],
+      ),
+      child: Row(
+        children: [
+          InkWell(
+            onTap: () => Get.back(),
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.grey100,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(Icons.arrow_back, color: AppColors.black),
+            ),
+          ),
+          horizontalSpace15,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: f20BoldBlack),
+              if (subtitle != null)
+                Text(
+                  subtitle!,
+                  style: f14RegularGrey.copyWith(color: AppColors.black60),
+                ),
+            ],
+          ),
+          const Spacer(),
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: AppColors.grey100,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(Icons.shopping_cart, color: AppColors.black),
+          )
+        ],
+      ),
     );
   }
 }
