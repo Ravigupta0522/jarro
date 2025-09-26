@@ -18,34 +18,36 @@ class UserOrderDetails extends GetView<OrderHistoryController> {
       appBar: appBar(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: Column(
-          children: [
-            orderStatus(),
-            verticalSpace10,
-            orderItems(items),
-            verticalSpace10,
-            summary(specialInstructions),
-            buildCard(
-              child: Column(
-                children: [
-                  buildPriceRow(
-                      AppStrings.subtotal, "₹${charges?.subTotal ?? 0}"),
-                  buildPriceRow(AppStrings.serviceCharge,
-                      "₹${charges?.serviceCharge ?? 0}"),
-                  buildPriceRow(
-                      AppStrings.tableCharge, "₹${charges?.tableCharge ?? 0}"),
-                  buildPriceRow(
-                      AppStrings.discount, "₹${charges?.discount ?? 0}"),
-                  const Divider(),
-                  buildPriceRow(
-                    AppStrings.grandTotal,
-                    "₹${charges?.grandTotal ?? 0}",
-                    bold: true,
-                  ),
-                ],
+        child: AnimatedShimmer(
+          child: Column(
+            children: [
+              orderStatus(),
+              verticalSpace10,
+              orderItems(items),
+              verticalSpace10,
+              summary(specialInstructions),
+              buildCard(
+                child: Column(
+                  children: [
+                    buildPriceRow(
+                        AppStrings.subtotal, "₹${charges?.subTotal ?? 0}"),
+                    buildPriceRow(AppStrings.serviceCharge,
+                        "₹${charges?.serviceCharge ?? 0}"),
+                    buildPriceRow(AppStrings.tableCharge,
+                        "₹${charges?.tableCharge ?? 0}"),
+                    buildPriceRow(
+                        AppStrings.discount, "₹${charges?.discount ?? 0}"),
+                    const Divider(),
+                    buildPriceRow(
+                      AppStrings.grandTotal,
+                      "₹${charges?.grandTotal ?? 0}",
+                      bold: true,
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

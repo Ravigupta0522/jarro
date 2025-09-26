@@ -15,23 +15,24 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Obx(() {
-                  final counts = controller.orderCounts.value;
+            child: AnimatedShimmer(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Obx(() {
+                    final counts = controller.orderCounts.value;
 
-                  if (counts == null) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-
-                  return orderMenuCard(counts);
-                }),
-                verticalSpace20,
-                OrderSearchBarWidget(),
-                verticalSpace20,
-                table(),
-              ],
+                    if (counts == null) {
+                      return const SizedBox.shrink();
+                    }
+                    return orderMenuCard(counts);
+                  }),
+                  verticalSpace10,
+                  OrderSearchBarWidget(),
+                  verticalSpace10,
+                  table(),
+                ],
+              ),
             ),
           ),
         ],
@@ -71,43 +72,46 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
   Widget orderMenuCard(Counts counts) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          OrderCard(
-            title: OrderStatus.pending.label,
-            count: counts.pending.toString(),
-            icon: Icons.access_time,
-            color: Colors.purple.shade100,
-          ),
-          const SizedBox(width: 16),
-          OrderCard(
-            title: OrderStatus.preparing.label,
-            count: counts.preparing.toString(),
-            icon: Icons.remove_circle_outline,
-            color: Colors.yellow.shade100,
-          ),
-          const SizedBox(width: 16),
-          OrderCard(
-            title: OrderStatus.ready.label,
-            count: counts.ready.toString(),
-            icon: Icons.local_dining_outlined,
-            color: Colors.orange.shade100,
-          ),
-          const SizedBox(width: 16),
-          OrderCard(
-            title: OrderStatus.delivered.label,
-            count: counts.delivered.toString(),
-            icon: Icons.delivery_dining,
-            color: Colors.blue.shade100,
-          ),
-          const SizedBox(width: 16),
-          OrderCard(
-            title: OrderStatus.cancelled.label,
-            count: counts.cancelled.toString(),
-            icon: Icons.cancel_outlined,
-            color: Colors.red.shade100,
-          ),
-        ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10.0),
+        child: Row(
+          children: [
+            OrderCard(
+              title: OrderStatus.pending.label,
+              count: counts.pending.toString(),
+              icon: Icons.access_time,
+              color: Colors.purple.shade100,
+            ),
+            const SizedBox(width: 16),
+            OrderCard(
+              title: OrderStatus.preparing.label,
+              count: counts.preparing.toString(),
+              icon: Icons.remove_circle_outline,
+              color: Colors.yellow.shade100,
+            ),
+            const SizedBox(width: 16),
+            OrderCard(
+              title: OrderStatus.ready.label,
+              count: counts.ready.toString(),
+              icon: Icons.local_dining_outlined,
+              color: Colors.orange.shade100,
+            ),
+            const SizedBox(width: 16),
+            OrderCard(
+              title: OrderStatus.delivered.label,
+              count: counts.delivered.toString(),
+              icon: Icons.delivery_dining,
+              color: Colors.blue.shade100,
+            ),
+            const SizedBox(width: 16),
+            OrderCard(
+              title: OrderStatus.cancelled.label,
+              count: counts.cancelled.toString(),
+              icon: Icons.cancel_outlined,
+              color: Colors.red.shade100,
+            ),
+          ],
+        ),
       ),
     );
   }

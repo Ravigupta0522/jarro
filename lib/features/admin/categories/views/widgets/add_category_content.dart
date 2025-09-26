@@ -11,37 +11,39 @@ class AddCategoryContent extends GetView<CategoriesController> {
         if (Helpers.isDesktop) const AdminHeaderWidget(),
         Padding(
           padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              topActionButtons(),
-              verticalSpace20,
-              Wrap(
-                spacing: 20,
-                runSpacing: 20,
-                alignment: WrapAlignment.start,
-                children: [
-                  SizedBox(
-                    width: Helpers.isDesktop ? 400 : double.infinity,
-                    child: nameTextfield(),
-                  ),
-                  SizedBox(
-                    width: Helpers.isDesktop ? 400 : double.infinity,
-                    child: customFilePicker(),
-                  ),
-                ],
-              ),
-              verticalSpace20,
-              SizedBox(
-                width: Helpers.isDesktop ? 150 : double.infinity,
-                child: Obx(
-                  () => PrimaryButton(
-                    onPressed: onSave,
-                    text: isEdit ? AppStrings.update : AppStrings.save,
+          child: AnimatedShimmer(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                topActionButtons(),
+                verticalSpace20,
+                Wrap(
+                  spacing: 20,
+                  runSpacing: 20,
+                  alignment: WrapAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: Helpers.isDesktop ? 400 : double.infinity,
+                      child: nameTextfield(),
+                    ),
+                    SizedBox(
+                      width: Helpers.isDesktop ? 400 : double.infinity,
+                      child: customFilePicker(),
+                    ),
+                  ],
+                ),
+                verticalSpace20,
+                SizedBox(
+                  width: Helpers.isDesktop ? 150 : double.infinity,
+                  child: Obx(
+                    () => PrimaryButton(
+                      onPressed: onSave,
+                      text: isEdit ? AppStrings.update : AppStrings.save,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ],
@@ -121,20 +123,22 @@ class AddCategoryContent extends GetView<CategoriesController> {
   /// 🔹 Open Import Excel Dialog
   void openImportDialog() {
     Get.dialog(
-      Dialog(
-        child: ImportFileWidget(
-          height: 300,
-          width: 300,
-          onConfirm: (file) {
-            if (file != null) {
-              controller.selectedFile.value = file;
-              controller.createCategoryBulkUpload();
-            }
-          },
-          allowedExtensions: const ["xlsx", "xls"],
-          isActionButtonRequired: true,
-          isFileDetailVisible: false,
-          title: AppStrings.importCategoryExcel,
+      AnimatedShimmer(
+        child: Dialog(
+          child: ImportFileWidget(
+            height: 300,
+            width: 300,
+            onConfirm: (file) {
+              if (file != null) {
+                controller.selectedFile.value = file;
+                controller.createCategoryBulkUpload();
+              }
+            },
+            allowedExtensions: const ["xlsx", "xls"],
+            isActionButtonRequired: true,
+            isFileDetailVisible: false,
+            title: AppStrings.importCategoryExcel,
+          ),
         ),
       ),
     );

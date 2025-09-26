@@ -8,8 +8,13 @@ class CartScreen extends GetView<UserOrderController> {
 
   @override
   Widget build(BuildContext context) {
-    return AppScaffold(
-      isShowAppBar: false,
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Your Basket"),
+        backgroundColor: AppColors.green,
+        foregroundColor: AppColors.white,
+        elevation: 1,
+      ),
       body: cartBody(),
       bottomNavigationBar: bottomSummary(),
     );

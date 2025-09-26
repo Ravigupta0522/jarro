@@ -3,6 +3,8 @@ import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/add_item_button.dart';
 
+import '../widgets/food_img_slider.dart';
+
 class FoodDetailBottomSheet extends GetView<UserOrderController> {
   final MenuItem menuItem;
   const FoodDetailBottomSheet(this.menuItem, {super.key});
@@ -61,12 +63,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                   height: size.height * 0.3,
                   fit: BoxFit.cover,
                 )
-              : Image.network(
-                  menuItem.imageUrls!.first,
-                  width: double.infinity,
-                  height: size.height * 0.3,
-                  fit: BoxFit.cover,
-                ),
+              : FoodImageSlider(imageUrls: menuItem.imageUrls),
         ),
         Positioned(
           top: 14,

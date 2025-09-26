@@ -99,12 +99,16 @@ class AppStrings {
   static const location = 'Location:';
   static const importTablesExcel = "Import Tables Excel File";
   static const String tableUpdatedSuccess = 'Table updated successfully';
+  static const String enterTableNumberOrLocation =
+      "Enter Table Number / Location";
 
   //Menu Screen
   static const menu = 'Menu';
   static const menuItenms = 'Menu Items';
-  static const addMenu = 'Add Menu Item';
-  static const updateMenu = "Update Menu Item";
+  static const addMenuItems = 'Add Menu Item';
+  static const updateMenuItems = "Update Menu Item";
+  static const addMenu = 'Add Menu';
+  static const updateMenu = "Update Menu";
   static const menuItemName = 'Food Name';
   static const foodPrize = 'Price';
   static const foodPreparation = 'Preparation Time In Minutes';

@@ -3,7 +3,6 @@ import 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_button.d
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/menu/views/menu.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/admin_orders_widgets.dart';
-
 import '../../../analytics/analytics_controller.dart';
 import '../../../categories/views/categories.dart';
 import '../../../orders/admin_order_controller.dart';
@@ -28,20 +27,23 @@ class DashboardWidget extends GetView<DashboardController> {
           if (Helpers.isDesktop) const AdminHeaderWidget(),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 24,
+                vertical: 10,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _sectionTitle("Orders"),
-                  verticalSpace15,
+                  // titleText("Orders"),
+                  verticalSpace5,
                   _ordersSection(),
-                  verticalSpace30,
-                  _sectionTitle("📦 Inventory"),
-                  verticalSpace12,
+                  verticalSpace15,
+                  titleText("📦 Inventory"),
+                  verticalSpace5,
                   _inventorySection(),
                   verticalSpace15,
-                  _sectionTitle("🔥 Popular This Month"),
-                  verticalSpace12,
+                  titleText("🔥 Popular This Month"),
+                  verticalSpace5,
                   _popularSection(),
                 ],
               ),
@@ -53,7 +55,7 @@ class DashboardWidget extends GetView<DashboardController> {
   }
 
   /// 🔹 Section Title
-  Widget _sectionTitle(String title) {
+  Widget titleText(String title) {
     return Text(title, style: f18BoldBlack);
   }
 
@@ -63,96 +65,95 @@ class DashboardWidget extends GetView<DashboardController> {
       final counts = Get.find<AdminOrderController>().orderCounts.value;
 
       return LayoutBuilder(builder: (context, constraints) {
-        double maxWidth = constraints.maxWidth;
-
-        if (maxWidth < 800) {}
-        if (maxWidth < 500) {}
-
-        return Wrap(
-          spacing: 16,
-          runSpacing: 16,
-          children: [
-            DashboardButton(
-              iconPath: Assets.svg.addOrder.path,
-              itemCount: counts?.ready.toString() ?? "0",
-              itemName: "New Orders",
-              onTap: () {
-                controller.selectedScreen(HomeScreenType.order);
-                Get.to(
-                  () => const AdminOrdersScreen(),
-                  binding: BindingsBuilder.put(() => AdminOrderController()),
-                );
-              },
-            ),
-            DashboardButton(
-              iconPath: Assets.svg.addOrder.path,
-              itemCount: counts?.pending.toString() ?? "0",
-              itemName: "Pending Orders",
-              onTap: () {},
-            ),
-            DashboardButton(
-              iconPath: Assets.svg.addOrder.path,
-              itemCount: counts?.delivered.toString() ?? "0",
-              itemName: "Delivered Orders",
-              onTap: () {},
-            ),
-          ],
+        return AnimatedShimmer(
+          isLoading: controller.loading.value,
+          index: 0,
+          child: Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            children: [
+              DashboardButton(
+                iconPath: Assets.svg.newOrder.path,
+                itemCount: counts?.ready.toString() ?? "0",
+                itemName: "New Orders",
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const AdminOrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
+              ),
+              DashboardButton(
+                iconPath: Assets.svg.addOrder.path,
+                itemCount: counts?.pending.toString() ?? "0",
+                itemName: "Pending Orders",
+                onTap: () {},
+              ),
+              DashboardButton(
+                iconPath: Assets.svg.delivered.path,
+                itemCount: counts?.delivered.toString() ?? "0",
+                itemName: "Delivered Orders",
+                onTap: () {},
+              ),
+            ],
+          ),
         );
       });
     });
   }
 
+  /// 🔹 Inventory Section
   Widget _inventorySection() {
     return Obx(() {
       final data = controller.inventoryData.value;
 
-      if (controller.loading.value) {
-        return const Center(child: CircularProgressIndicator());
-      }
-      if (data == null) return const Text("No Inventory Data");
-
       return LayoutBuilder(builder: (context, constraints) {
-        return Wrap(
-          spacing: 16,
-          runSpacing: 16,
-          children: [
-            DashboardButton(
-              iconPath: Assets.svg.categories.path,
-              itemCount: "${data.totalCategories ?? 0}",
-              itemName: "Categories",
-              onTap: () {
-                controller.selectedScreen(HomeScreenType.categories);
-                Get.to(
-                  () => const CategoriesScreen(),
-                  binding: BindingsBuilder.put(() => CategoriesController()),
-                );
-              },
-            ),
-            DashboardButton(
-              iconPath: Assets.svg.foodProducts.path,
-              itemCount: "${data.totalMenuItems ?? 0}",
-              itemName: "Menu Items",
-              onTap: () {
-                controller.selectedScreen(HomeScreenType.menu);
-                Get.to(
-                  () => const MenuScreen(),
-                  binding: BindingsBuilder.put(() => AppMenuController()),
-                );
-              },
-            ),
-            DashboardButton(
-              iconPath: Assets.svg.tables.path,
-              itemCount: "${data.totalTables ?? 0}",
-              itemName: "Tables",
-              onTap: () {
-                controller.selectedScreen(HomeScreenType.tables);
-                Get.to(
-                  () => const TablesScreen(),
-                  binding: BindingsBuilder.put(() => TablesController()),
-                );
-              },
-            ),
-          ],
+        return AnimatedShimmer(
+          isLoading: controller.loading.value,
+          index: 1,
+          child: Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            children: [
+              DashboardButton(
+                iconPath: Assets.svg.categories.path,
+                itemCount: "${data?.totalCategories ?? 0}",
+                itemName: "Categories",
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.categories);
+                  Get.to(
+                    () => const CategoriesScreen(),
+                    binding: BindingsBuilder.put(() => CategoriesController()),
+                  );
+                },
+              ),
+              DashboardButton(
+                iconPath: Assets.svg.foodProducts.path,
+                itemCount: "${data?.totalMenuItems ?? 0}",
+                itemName: "Menu Items",
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.menu);
+                  Get.to(
+                    () => const MenuScreen(),
+                    binding: BindingsBuilder.put(() => AppMenuController()),
+                  );
+                },
+              ),
+              DashboardButton(
+                iconPath: Assets.svg.tables.path,
+                itemCount: "${data?.totalTables ?? 0}",
+                itemName: "Tables",
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.tables);
+                  Get.to(
+                    () => const TablesScreen(),
+                    binding: BindingsBuilder.put(() => TablesController()),
+                  );
+                },
+              ),
+            ],
+          ),
         );
       });
     });
@@ -163,27 +164,34 @@ class DashboardWidget extends GetView<DashboardController> {
     return SizedBox(
       height: 200,
       child: Obx(() {
-        final analyticsController = Get.find<AnalyticsController>();
-
-        if (analyticsController.invoicesResponse.value == null) {
-          return const Center(child: CircularProgressIndicator());
-        }
-
         final topItems = analyticsController.getMostOrderedItems(top: 5);
-
-        if (topItems.isEmpty) {
-          return const Center(child: Text("No popular items yet"));
-        }
 
         return ListView.builder(
           scrollDirection: Axis.horizontal,
-          itemCount: topItems.length,
+          itemCount: topItems.isEmpty ? 3 : topItems.length,
           itemBuilder: (context, index) {
+            if (controller.loading.value || topItems.isEmpty) {
+              // shimmer card placeholder
+              return AnimatedShimmer(
+                isLoading: true,
+                index: index,
+                child: _popularItemCard(
+                  name: "Loading...",
+                  orders: "",
+                  bgImageUrl: bannerImageUrl,
+                ),
+              );
+            }
+
             final item = topItems[index];
-            return _popularItemCard(
-              name: item["name"],
-              orders: "${item["orders"]} orders",
-              bgImageUrl: bannerImageUrl,
+            return AnimatedShimmer(
+              isLoading: false,
+              index: index,
+              child: _popularItemCard(
+                name: item["name"],
+                orders: "${item["orders"]} orders",
+                bgImageUrl: bannerImageUrl,
+              ),
             );
           },
         );

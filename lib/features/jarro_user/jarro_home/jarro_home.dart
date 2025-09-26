@@ -2,6 +2,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/widgets/image_slider.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
@@ -22,15 +23,32 @@ class JarroHomeScreen extends GetView<UserOrderController> {
           children: [
             SearchBar(),
             verticalSpace15,
+            AnimatedShimmer(
+              isLoading: controller.loading.value,
+              child: const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10.0),
+                  child: HomeBannerSlider(
+                    banners: [
+                      "https://drive.google.com/uc?export=view&id=1jqgjf_LhgI7JV3Fq7UWVLMO2yFkgjM7U",
+                      "https://drive.google.com/uc?export=view&id=1Zy0hncSWgD5ZPdzpg_NTypg9ykP_TdpX",
+                      "https://drive.google.com/uc?export=view&id=1Liz8nfAbuAl91Ii1XzXxqrWOry7LivXa",
+                      "https://drive.google.com/uc?export=view&id=1v5V2pPsoPZtFeSseCfe7AwJNMYBMisOc",
+                    ],
+                  )),
+            ),
+            verticalSpace15,
             Expanded(
               child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CategoryList(),
-                    verticalSpace15,
-                    menuItemList(),
-                  ],
+                child: AnimatedShimmer(
+                  isLoading: controller.loading.value,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CategoryList(),
+                      verticalSpace15,
+                      menuItemList(),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -99,12 +117,12 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.white,
             borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: AppColors.grey300),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.2),
-                spreadRadius: 1,
+                color: AppColors.grey.withOpacity(0.2),
                 blurRadius: 5,
                 offset: const Offset(0, 3),
               ),

@@ -66,6 +66,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/clock.svg
   SvgGenImage get clock => const SvgGenImage('assets/svg/clock.svg');
 
+  /// File path: assets/svg/delivered.svg
+  SvgGenImage get delivered => const SvgGenImage('assets/svg/delivered.svg');
+
   /// File path: assets/svg/food.svg
   SvgGenImage get food => const SvgGenImage('assets/svg/food.svg');
 
@@ -84,6 +87,9 @@ class $AssetsSvgGen {
 
   /// File path: assets/svg/login_girl.svg
   SvgGenImage get loginGirl => const SvgGenImage('assets/svg/login_girl.svg');
+
+  /// File path: assets/svg/new_order.svg
+  SvgGenImage get newOrder => const SvgGenImage('assets/svg/new_order.svg');
 
   /// File path: assets/svg/notification.svg
   SvgGenImage get notification =>
@@ -124,12 +130,14 @@ class $AssetsSvgGen {
         bell,
         categories,
         clock,
+        delivered,
         food,
         foodProducts,
         home,
         inventory,
         jarro,
         loginGirl,
+        newOrder,
         notification,
         order,
         profile,

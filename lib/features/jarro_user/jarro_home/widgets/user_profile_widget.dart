@@ -30,15 +30,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'User Profile',
-          style: f20BoldWhite,
-        ),
-        iconTheme: const IconThemeData(color: AppColors.white),
-        backgroundColor: AppColors.green,
-        elevation: 0,
-      ),
+      appBar: appBar(),
       body: Obx(() {
         if (authController.user.value == null &&
             !hasDetailsEntered.value &&
@@ -70,37 +62,51 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
             ),
             SingleChildScrollView(
               padding: const EdgeInsets.only(top: 30, left: 16, right: 16),
-              child: Column(
-                children: [
-                  _profileCard(username, email, phone),
-                  verticalSpace30,
-                  Wrap(
-                    spacing: 16,
-                    runSpacing: 16,
-                    children: [
-                      _actionCard(Icons.shopping_bag_outlined, 'Orders'),
-                      _actionCard(Icons.favorite_border, 'Favorites'),
-                      _actionCard(
-                          Icons.account_balance_wallet_outlined, 'Wallet'),
-                      _actionCard(Icons.settings_outlined, 'Settings'),
-                    ],
-                  ),
-                  verticalSpace30,
-                  SizedBox(
-                    width: double.infinity,
-                    height: 50,
-                    child: PrimaryButton(
-                      text: 'Logout',
-                      // onPressed: authController.logOut,
-                      onPressed: () {},
+              child: AnimatedShimmer(
+                child: Column(
+                  children: [
+                    _profileCard(username, email, phone),
+                    verticalSpace30,
+                    Wrap(
+                      spacing: 16,
+                      runSpacing: 16,
+                      children: [
+                        _actionCard(Icons.shopping_bag_outlined, 'Orders'),
+                        _actionCard(Icons.favorite_border, 'Favorites'),
+                        _actionCard(
+                            Icons.account_balance_wallet_outlined, 'Wallet'),
+                        _actionCard(Icons.settings_outlined, 'Settings'),
+                      ],
                     ),
-                  ),
-                ],
+                    verticalSpace30,
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: PrimaryButton(
+                        text: 'Logout',
+                        // onPressed: authController.logOut,
+                        onPressed: () {},
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
         );
       }),
+    );
+  }
+
+  AppBar appBar() {
+    return AppBar(
+      title: const Text(
+        'User Profile',
+        style: f20BoldWhite,
+      ),
+      iconTheme: const IconThemeData(color: AppColors.white),
+      backgroundColor: AppColors.green,
+      elevation: 0,
     );
   }
 

@@ -13,6 +13,7 @@ class TablesController extends GetxController {
 
   TextEditingController tableNameCtrl = TextEditingController();
   TextEditingController locationCtrl = TextEditingController();
+  TextEditingController searchTableCtrl = TextEditingController();
   Rx<String?> selectedStatus = Rx<String?>(AppStrings.available);
   RxBool loading = true.obs;
   RxInt capacity = 1.obs;
