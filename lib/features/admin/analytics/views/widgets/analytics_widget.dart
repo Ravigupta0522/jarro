@@ -27,19 +27,21 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // 🔹 Analytics Metrics (cards)
-                    _buildMetricsCard(totalRevenue, totalOrders, avgOrderValue,
-                        invoices.length),
-                    verticalSpace20,
+                child: AnimatedShimmer(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // 🔹 Analytics Metrics (cards)
+                      _buildMetricsCard(totalRevenue, totalOrders,
+                          avgOrderValue, invoices.length),
+                      verticalSpace20,
 
-                    // 🔹 Top Selling Items Table
-                    _buildTopSellingItemsTable(allItems),
+                      // 🔹 Top Selling Items Table
+                      _buildTopSellingItemsTable(allItems),
 
-                    verticalSpace20,
-                  ],
+                      verticalSpace20,
+                    ],
+                  ),
                 ),
               ),
             ),

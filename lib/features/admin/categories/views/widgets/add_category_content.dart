@@ -123,20 +123,22 @@ class AddCategoryContent extends GetView<CategoriesController> {
   /// 🔹 Open Import Excel Dialog
   void openImportDialog() {
     Get.dialog(
-      Dialog(
-        child: ImportFileWidget(
-          height: 300,
-          width: 300,
-          onConfirm: (file) {
-            if (file != null) {
-              controller.selectedFile.value = file;
-              controller.createCategoryBulkUpload();
-            }
-          },
-          allowedExtensions: const ["xlsx", "xls"],
-          isActionButtonRequired: true,
-          isFileDetailVisible: false,
-          title: AppStrings.importCategoryExcel,
+      AnimatedShimmer(
+        child: Dialog(
+          child: ImportFileWidget(
+            height: 300,
+            width: 300,
+            onConfirm: (file) {
+              if (file != null) {
+                controller.selectedFile.value = file;
+                controller.createCategoryBulkUpload();
+              }
+            },
+            allowedExtensions: const ["xlsx", "xls"],
+            isActionButtonRequired: true,
+            isFileDetailVisible: false,
+            title: AppStrings.importCategoryExcel,
+          ),
         ),
       ),
     );

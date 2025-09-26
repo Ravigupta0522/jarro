@@ -23,19 +23,21 @@ class OrderTable extends GetView<AdminOrderController> {
 
   /// Build complete orders DataTable
   Widget _buildTable(BoxConstraints constraints) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.primary),
-      ),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: DataTable(
-          columnSpacing: constraints.maxWidth > 600 ? 16 : 8,
-          columns: _buildColumns(),
-          rows: controller.orders.map((order) => _buildRow(order)).toList(),
+    return AnimatedShimmer(
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.primary),
+        ),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: DataTable(
+            columnSpacing: constraints.maxWidth > 600 ? 16 : 8,
+            columns: _buildColumns(),
+            rows: controller.orders.map((order) => _buildRow(order)).toList(),
+          ),
         ),
       ),
     );
