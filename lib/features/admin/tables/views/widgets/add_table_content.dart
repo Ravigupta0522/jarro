@@ -1,52 +1,54 @@
 import 'package:vfoods/core/common/widgets/import_file_widget.dart';
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/tables/admin_tables_controller.dart';
+import 'package:vfoods/features/admin/tables/tables_controller.dart';
 
-class AddTableContent extends GetView<AdminTablesController> {
+class AddTableContent extends GetView<TablesController> {
   const AddTableContent({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ListView(children: [
-      if (Helpers.isDesktop) const AdminHeaderWidget(),
-      Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Text(
-                  AppStrings.addTables,
-                  style: f22SemiboldPrimary,
-                ),
-                const Spacer(),
-                _importButton()
-              ],
-            ),
-            verticalSpace20,
-            Wrap(
-              alignment: Helpers.isDesktop
-                  ? WrapAlignment.start
-                  : WrapAlignment.center,
-              crossAxisAlignment: WrapCrossAlignment.end,
-              spacing: 20,
-              runSpacing: 20,
-              children: [
-                _tableName(),
-                verticalSpace10,
-                _capacity(),
-                verticalSpace10,
-                _location(),
-                _status(),
-                verticalSpace10,
-                _onSaveButton()
-              ],
-            )
-          ],
-        ),
-      )
-    ]);
+    return Scaffold(
+      body: ListView(children: [
+        if (Helpers.isDesktop) const AdminHeaderWidget(),
+        Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Text(
+                    AppStrings.addTables,
+                    style: f22SemiboldPrimary,
+                  ),
+                  const Spacer(),
+                  _importButton()
+                ],
+              ),
+              verticalSpace20,
+              Wrap(
+                alignment: Helpers.isDesktop
+                    ? WrapAlignment.start
+                    : WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.end,
+                spacing: 20,
+                runSpacing: 20,
+                children: [
+                  _tableName(),
+                  verticalSpace10,
+                  _capacity(),
+                  verticalSpace10,
+                  _location(),
+                  _status(),
+                  verticalSpace10,
+                  _onSaveButton()
+                ],
+              )
+            ],
+          ),
+        )
+      ]),
+    );
   }
 
   PrimaryButton _onSaveButton() {

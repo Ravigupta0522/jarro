@@ -19,40 +19,42 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(20),
               child: Center(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (isDesktop)
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: _qrImagePicker()),
-                          horizontalSpace10,
-                          Expanded(
-                            child: AppTextField(
-                              titleText: "UPI ID",
-                              textEditingController: controller.upiIdCtrl,
+                child: AnimatedShimmer(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (isDesktop)
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: _qrImagePicker()),
+                            horizontalSpace10,
+                            Expanded(
+                              child: AppTextField(
+                                titleText: "UPI ID",
+                                textEditingController: controller.upiIdCtrl,
+                              ),
                             ),
-                          ),
-                        ],
-                      )
-                    else ...[
-                      SizedBox(width: contentWidth, child: _qrImagePicker()),
+                          ],
+                        )
+                      else ...[
+                        SizedBox(width: contentWidth, child: _qrImagePicker()),
+                        verticalSpace20,
+                        AppTextField(
+                          titleText: "UPI ID",
+                          textEditingController: controller.upiIdCtrl,
+                        ),
+                      ],
                       verticalSpace20,
-                      AppTextField(
-                        titleText: "UPI ID",
-                        textEditingController: controller.upiIdCtrl,
+                      SizedBox(
+                        width: isDesktop ? contentWidth * 2 + 20 : contentWidth,
+                        child: PrimaryButton(
+                          text: "Save",
+                          onPressed: controller.saveQr,
+                        ),
                       ),
                     ],
-                    verticalSpace20,
-                    SizedBox(
-                      width: isDesktop ? contentWidth * 2 + 20 : contentWidth,
-                      child: PrimaryButton(
-                        text: "Save",
-                        onPressed: controller.saveQr,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

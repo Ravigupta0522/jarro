@@ -17,19 +17,21 @@ class AddMenuContent extends GetView<AppMenuController> {
         if (Helpers.isDesktop) const AdminHeaderWidget(),
         Padding(
           padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              _topActionButton(),
-              verticalSpace20,
-              _buildFormFields(context),
-              verticalSpace20,
-              const MenuVariantsWidget(), // variants section
-              verticalSpace20,
-              _buildImagePicker(),
-              verticalSpace20,
-              _saveMenuButton(),
-            ],
+          child: AnimatedShimmer(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                _topActionButton(),
+                verticalSpace20,
+                _buildFormFields(context),
+                verticalSpace20,
+                const MenuVariantsWidget(), // variants section
+                verticalSpace20,
+                _buildImagePicker(),
+                verticalSpace20,
+                _saveMenuButton(),
+              ],
+            ),
           ),
         ),
       ],
@@ -112,19 +114,21 @@ class AddMenuContent extends GetView<AppMenuController> {
   /// Open import dialog
   void _importMenuExcel() {
     Get.dialog(
-      Dialog(
-        child: ImportFileWidget(
-          height: 300,
-          width: 300,
-          onConfirm: (file) {
-            if (file != null) {
-              controller.selectedFiles.add(file);
-            }
-          },
-          allowedExtensions: const ["xlsx", "xls"],
-          isActionButtonRequired: true,
-          isFileDetailVisible: false,
-          title: AppStrings.importMenuExcel,
+      AnimatedShimmer(
+        child: Dialog(
+          child: ImportFileWidget(
+            height: 300,
+            width: 300,
+            onConfirm: (file) {
+              if (file != null) {
+                controller.selectedFiles.add(file);
+              }
+            },
+            allowedExtensions: const ["xlsx", "xls"],
+            isActionButtonRequired: true,
+            isFileDetailVisible: false,
+            title: AppStrings.importMenuExcel,
+          ),
         ),
       ),
     );

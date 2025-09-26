@@ -1,10 +1,11 @@
 import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
-import 'package:vfoods/features/admin/tables/admin_tables_controller.dart';
-import 'package:vfoods/features/admin/tables/views/widgets/add_table.dart';
+import 'package:vfoods/features/admin/tables/tables_controller.dart';
+
+import 'package:vfoods/features/admin/tables/views/widgets/add_table_content.dart';
 import '../../../../../core/helpers/exports.dart';
 
-class TableCardWidget extends GetWidget<AdminTablesController> {
+class TableCardWidget extends GetWidget<TablesController> {
   final TableModel table;
 
   const TableCardWidget({super.key, required this.table});
@@ -120,7 +121,7 @@ class TableCardWidget extends GetWidget<AdminTablesController> {
     controller.selectedStatus.value = table.status?.toLowerCase();
     controller.capacity.value = table.capacity ?? 0;
 
-    Get.to(() => const AddTableScreen());
+    Get.to(() => const AddTableContent());
   }
 
   void _onDelete() {

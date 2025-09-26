@@ -1,4 +1,3 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:readmore/readmore.dart';
 import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
@@ -12,41 +11,43 @@ class MenuItemCard extends GetView<AppMenuController> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 270,
-      margin: const EdgeInsets.all(5),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: const [
-          BoxShadow(color: Colors.black12, blurRadius: 4, spreadRadius: 1),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          img(),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                namePriceRow(),
-                description(),
-                verticalSpace5,
-                preprationTime(),
-                verticalSpace5,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    itemStatus(menuItem),
-                    editDeleteButton(),
-                  ],
-                ),
-              ],
+    return AnimatedShimmer(
+      child: Container(
+        width: 270,
+        margin: const EdgeInsets.all(5),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(10),
+          boxShadow: const [
+            BoxShadow(color: Colors.black12, blurRadius: 4, spreadRadius: 1),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            img(),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  namePriceRow(),
+                  description(),
+                  verticalSpace5,
+                  preprationTime(),
+                  verticalSpace5,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      itemStatus(menuItem),
+                      editDeleteButton(),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

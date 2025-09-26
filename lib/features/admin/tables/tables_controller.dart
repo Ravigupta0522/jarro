@@ -3,7 +3,7 @@ import 'package:vfoods/core/models/request_model/table/create_table_request.dart
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:dio/dio.dart' as dio;
 
-class AdminTablesController extends GetxController {
+class TablesController extends GetxController {
   final apiService = DioClient().apiService;
   RxList<TableModel> tableList = RxList.empty();
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
@@ -11,6 +11,7 @@ class AdminTablesController extends GetxController {
   RxBool loading = true.obs;
   TextEditingController tableNameCtrl = TextEditingController();
   TextEditingController locationCtrl = TextEditingController();
+  TextEditingController searchTableCtrl = TextEditingController();
   Rx<String?> selectedStatus = Rx<String?>(AppStrings.available);
   RxList<String> statusList = [
     AppStrings.available,
@@ -40,29 +41,9 @@ class AdminTablesController extends GetxController {
     }
   }
 
-  void filterTables(String query) {
-    final search = query.toLowerCase().trim(); // lowercase + trim spaces
-
-    if (search.isEmpty) {
-      filteredTableList.assignAll(tableList);
-    } else {
-      filteredTableList.assignAll(tableList.where((table) {
-        final tableNumber = table.tableNumber?.toLowerCase().trim() ?? '';
-        final location = table.location?.toLowerCase().trim() ?? '';
-        return tableNumber.contains(search) || location.contains(search);
-      }).toList());
-    }
-
-    // Debug print to see exactly what's filtered
-    print("Search Query: $search");
-    print(
-        "Filtered Tables: ${filteredTableList.map((e) => e.tableNumber).toList()}");
-  }
-
   void createTable() async {
     Helpers.hideKeyboard();
     try {
-      // Create a request with values from your controllers and observables
       var request = CreateTableRequest(
         tableNumber: tableNameCtrl.text.trim(),
         qrCode: null,
@@ -130,15 +111,14 @@ class AdminTablesController extends GetxController {
 
         if (index != -1) {
           tableList[index] = res.table!;
-          tableList.refresh(); // <-- ye line add kar do, UI update ho jaayega
+          tableList.refresh();
         }
 
-        // Agar filtered list use ho rahi hai search ke liye
         var filteredIndex = filteredTableList
             .indexWhere((element) => element.id == selectedTable.value!.id);
         if (filteredIndex != -1) {
           filteredTableList[filteredIndex] = res.table!;
-          filteredTableList.refresh(); // <-- filtered list ke liye bhi refresh
+          filteredTableList.refresh();
         }
 
         resetController();

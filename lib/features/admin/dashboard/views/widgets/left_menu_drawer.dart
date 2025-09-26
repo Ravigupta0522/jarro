@@ -7,8 +7,8 @@ import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/orders.dart';
 import 'package:vfoods/features/admin/subscription/controller/subscription_controller.dart';
 import 'package:vfoods/features/admin/subscription/subscription.dart';
-import 'package:vfoods/features/admin/tables/admin_tables_controller.dart';
-import 'package:vfoods/features/admin/tables/views/admin_tables.dart';
+import 'package:vfoods/features/admin/tables/tables_controller.dart';
+import 'package:vfoods/features/admin/tables/views/tables.dart';
 import '../../../../../core/helpers/exports.dart';
 import '../../../analytics/views/analytics.dart';
 
@@ -80,7 +80,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                             controller.selectedScreen(HomeScreenType.tables);
                             Get.offAll(() => const TablesScreen(),
                                 binding: BindingsBuilder.put(
-                                    () => AdminTablesController()));
+                                    () => TablesController()));
                           },
                         ),
                         iconRow(
