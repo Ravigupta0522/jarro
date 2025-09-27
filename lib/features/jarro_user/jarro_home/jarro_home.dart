@@ -23,32 +23,26 @@ class JarroHomeScreen extends GetView<UserOrderController> {
           children: [
             SearchBar(),
             verticalSpace15,
-            AnimatedShimmer(
-              isLoading: controller.loading.value,
-              child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: HomeBannerSlider(
-                    banners: [
-                      "https://drive.google.com/uc?export=view&id=1jqgjf_LhgI7JV3Fq7UWVLMO2yFkgjM7U",
-                      "https://drive.google.com/uc?export=view&id=1Zy0hncSWgD5ZPdzpg_NTypg9ykP_TdpX",
-                      "https://drive.google.com/uc?export=view&id=1Liz8nfAbuAl91Ii1XzXxqrWOry7LivXa",
-                      "https://drive.google.com/uc?export=view&id=1v5V2pPsoPZtFeSseCfe7AwJNMYBMisOc",
-                    ],
-                  )),
-            ),
+            const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 10.0),
+                child: HomeBannerSlider(
+                  banners: [
+                    "https://drive.google.com/uc?export=view&id=1jqgjf_LhgI7JV3Fq7UWVLMO2yFkgjM7U",
+                    "https://drive.google.com/uc?export=view&id=1Zy0hncSWgD5ZPdzpg_NTypg9ykP_TdpX",
+                    "https://drive.google.com/uc?export=view&id=1Liz8nfAbuAl91Ii1XzXxqrWOry7LivXa",
+                    "https://drive.google.com/uc?export=view&id=1v5V2pPsoPZtFeSseCfe7AwJNMYBMisOc",
+                  ],
+                )),
             verticalSpace15,
             Expanded(
               child: SingleChildScrollView(
-                child: AnimatedShimmer(
-                  isLoading: controller.loading.value,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CategoryList(),
-                      verticalSpace15,
-                      menuItemList(),
-                    ],
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CategoryList(),
+                    verticalSpace15,
+                    menuItemList(),
+                  ],
                 ),
               ),
             ),

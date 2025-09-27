@@ -197,7 +197,7 @@ class AppStrings {
       "If you add something new, it will be added to this order.";
   static const String per = "/-";
 
-  //order Screen
+  //Admin order Screen
   static const orderheader = 'Order';
   static const orderId = 'Order ID';
   static const customer = 'Customer';
@@ -210,8 +210,7 @@ class AppStrings {
   static const time = 'Time';
   static const actions = 'Actions';
 
-  //order details
-
+  //Admin order details
   static const orderProgress = "Order Progress";
   static const customerInfo = "Customer Info";
   static const specialInstructions = "Special Instructions";
@@ -226,6 +225,12 @@ class AppStrings {
   static const generateInvoice = "Generate Invoice";
   static const generateShare = "Generate & Share";
   static const generatePrint = "Generate & Print";
+  static const mobile_ = "Mobile :  ";
+  static const name_ = "Name :  ";
+  static const orderId_ = 'Order ID : ';
+  static const generateAndShare = "Generate & Share";
+  static const generateAndPrint = "Generate & Print";
+  static const subtotalTable = "Subtotal";
 
   //analytics screen
   static const analyticsheader = 'Analytics';
