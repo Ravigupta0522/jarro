@@ -28,59 +28,69 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
     final order = adminOrderCtrl.selectedOrder.value;
     return AppScaffold(
       backgroundColor: Colors.grey.shade100,
-      body: AnimatedShimmer(
-        child: SingleChildScrollView(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final isDesktop = constraints.maxWidth > 900;
-              return Center(
-                child: SizedBox(
-                  width: isDesktop ? 600 : double.infinity,
-                  child: Card(
-                    elevation: 2,
-                    shape: const RoundedRectangleBorder(
-                      side: BorderSide(
-                        color: Colors.black54,
-                        width: 0.5,
-                      ),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(20),
-                      child: Obx(() => AbsorbPointer(
-                            absorbing: controller.loading.value,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                _buildHeader(),
-                                _buildOrderInfo(order),
-                                verticalSpace12,
-                                _buildUserFields(),
-                                verticalSpace10,
-                                _buildTableFields(order),
-                                verticalSpace12,
-                                _buildItemHeader(),
-                                _buildItemList(order),
-                                verticalSpace20,
-                                _buildCharges(order),
-                                Divider(
-                                  thickness: 1.2,
-                                  color: Colors.grey.shade300,
-                                ),
-                                verticalSpace30,
-                                Align(
-                                  alignment: Alignment.center,
-                                  child: _buildCreateInvoiceButton(order),
-                                ),
-                              ],
+      body: Column(
+        children: [
+          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 5, horizontal: 15),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final isDesktop = constraints.maxWidth > 900;
+                    return Center(
+                      child: SizedBox(
+                        width: isDesktop ? 600 : double.infinity,
+                        child: Card(
+                          elevation: 2,
+                          shape: const RoundedRectangleBorder(
+                            side: BorderSide(
+                              color: Colors.black54,
+                              width: 0.5,
                             ),
-                          )),
-                    ),
-                  ),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: Obx(() => AbsorbPointer(
+                                  absorbing: controller.loading.value,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      _buildHeader(),
+                                      _buildOrderInfo(order),
+                                      verticalSpace12,
+                                      _buildUserFields(),
+                                      verticalSpace10,
+                                      _buildTableFields(order),
+                                      verticalSpace12,
+                                      _buildItemHeader(),
+                                      _buildItemList(order),
+                                      verticalSpace20,
+                                      _buildCharges(order),
+                                      Divider(
+                                        thickness: 1.2,
+                                        color: Colors.grey.shade300,
+                                      ),
+                                      verticalSpace30,
+                                      Align(
+                                        alignment: Alignment.center,
+                                        child: _buildCreateInvoiceButton(order),
+                                      ),
+                                    ],
+                                  ),
+                                )),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
                 ),
-              );
-            },
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
