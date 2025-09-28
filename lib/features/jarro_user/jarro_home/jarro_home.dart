@@ -19,13 +19,13 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         await controller.getMenuList();
       },
       child: AppScaffold(
-        body: Column(
+        body: Stack(
           children: [
-            SearchBar(),
-            verticalSpace15,
-            AnimatedShimmer(
-              isLoading: controller.loading.value,
-              child: const Padding(
+            Column(
+              children: [
+                SearchBar(),
+                verticalSpace15,
+                const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 10.0),
                   child: HomeBannerSlider(
                     banners: [
@@ -34,25 +34,31 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                       "https://drive.google.com/uc?export=view&id=1Liz8nfAbuAl91Ii1XzXxqrWOry7LivXa",
                       "https://drive.google.com/uc?export=view&id=1v5V2pPsoPZtFeSseCfe7AwJNMYBMisOc",
                     ],
-                  )),
-            ),
-            verticalSpace15,
-            Expanded(
-              child: SingleChildScrollView(
-                child: AnimatedShimmer(
-                  isLoading: controller.loading.value,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CategoryList(),
-                      verticalSpace15,
-                      menuItemList(),
-                    ],
                   ),
                 ),
-              ),
+                verticalSpace15,
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CategoryList(),
+                        verticalSpace15,
+                        menuItemList(),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const CartBottomButton(),
+
+            // 👇 Floating cart button
+            const Positioned(
+              bottom: 10,
+              // left: 16,
+              // right: 16,
+              child: CartBottomButton(),
+            ),
           ],
         ),
       ),
@@ -87,10 +93,10 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   Widget CategoryList() {
     return Obx(() {
       if (controller.loading.value) {
-        return const Center(child: CircularProgressIndicator());
+        return const SizedBox();
       }
       if (controller.foodCategoryList.isEmpty) {
-        return const Center(child: Text("No items found"));
+        return const Center(child: Text(AppStrings.noCategoryfound));
       }
 
       return SizedBox(

@@ -37,8 +37,6 @@ class UserOrderController extends GetxController {
   void onReady() {
     super.onReady();
     getQrResponse();
-    userMobileController.text = StorageService().userMobile ?? "";
-    userNameController.text = StorageService().userFullName ?? "";
   }
 
   Future<void> getMenuList({String? categoryId}) async {

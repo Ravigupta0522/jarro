@@ -163,6 +163,7 @@ class AppStrings {
   static const seeMore = "See More";
   static const showLess = "Show Less";
   static const placeOrder = "Place Order";
+  static const noCategoryfound = "NO Category Found";
 
 // user order
   static const myCart = 'My Cart';
