@@ -32,12 +32,34 @@ class $AssetsIconsGen {
   /// File path: assets/icons/pizza.jpg
   AssetGenImage get pizza => const AssetGenImage('assets/icons/pizza.jpg');
 
+  /// File path: assets/icons/poster1.png
+  AssetGenImage get poster1 => const AssetGenImage('assets/icons/poster1.png');
+
+  /// File path: assets/icons/poster2.png
+  AssetGenImage get poster2 => const AssetGenImage('assets/icons/poster2.png');
+
+  /// File path: assets/icons/poster3.png
+  AssetGenImage get poster3 => const AssetGenImage('assets/icons/poster3.png');
+
+  /// File path: assets/icons/poster4.png
+  AssetGenImage get poster4 => const AssetGenImage('assets/icons/poster4.png');
+
   /// File path: assets/icons/user.jpg
   AssetGenImage get user => const AssetGenImage('assets/icons/user.jpg');
 
   /// List of all assets
-  List<AssetGenImage> get values =>
-      [background, burger, forgotPasswordBanner, logo, pizza, user];
+  List<AssetGenImage> get values => [
+        background,
+        burger,
+        forgotPasswordBanner,
+        logo,
+        pizza,
+        poster1,
+        poster2,
+        poster3,
+        poster4,
+        user
+      ];
 }
 
 class $AssetsSvgGen {
