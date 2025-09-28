@@ -1,7 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/invoice/controller/invoice_controller.dart';
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/invoice/create_invoice.dart';
+import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 
 class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   const AdminOrderDetailsWidget({super.key});
@@ -9,88 +9,123 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(15.0),
-        child: AnimatedShimmer(
-          child: ListView(
-            children: [
-              _buildOrderHeader(),
-              verticalSpace20,
-              _buildCustomerAndCharges(),
-              verticalSpace30,
-              _buildActionButtons(),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildOrderHeader() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "Order ID: ${controller.selectedOrder.value?.orderNumber ?? "-"}",
-          style: f18BoldPrimary,
-        ),
-        Text(
-          Helpers.format(
-            controller.selectedOrder.value?.timeStamp?.orderedAt,
-            pattern: "dd MMM yyyy, hh:mm a",
-          ),
-          style: f14RegularGrey,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCustomerAndCharges() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: _buildCustomerInfoAndItems()),
-        horizontalSpace16,
-        Expanded(child: _buildChargesWithProgress()),
-      ],
-    );
-  }
-
-  Widget _buildCustomerInfoAndItems() {
-    return Column(
-      children: [
-        _buildCustomerInfo(),
-        verticalSpace10,
-        _buildOrderItems(),
-        verticalSpace10,
-        _buildSpecialInstructions(),
-      ],
-    );
-  }
-
-  Widget _buildCustomerInfo() {
-    final user = controller.selectedOrder.value?.user;
-    return _cardWrapper(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      body: Column(
         children: [
-          const Text("Customer Info", style: f16BoldPrimary),
-          verticalSpace5,
-          Text(user?.name ?? "-", style: f14SemiboldBlack),
-          verticalSpace5,
-          Text(user?.mobile ?? "-", style: f14RegularGrey),
+          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 5),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  orderIdDateTimeHeader(),
+                  verticalSpace10,
+                  customerInfoAndFees(),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: invoiceActionButtons(),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildOrderItems() {
-    return _cardWrapper(
+  Widget orderIdDateTimeHeader() {
+    return cardWrapperBox(
+      color: AppColors.primary.withOpacity(0.3),
+      child: Row(
+        children: [
+          Expanded(
+            child: RichText(
+              text: TextSpan(
+                children: [
+                  const TextSpan(
+                      text: AppStrings.orderId_, style: f18BoldBlack),
+                  TextSpan(
+                      text: controller.selectedOrder.value?.orderNumber ?? '',
+                      style: f18BoldBlack.copyWith(color: AppColors.black54)),
+                ],
+              ),
+            ),
+          ),
+          verticalSpace5,
+          Text(
+            Helpers.format(
+              controller.selectedOrder.value?.timeStamp?.orderedAt,
+              pattern: "dd MMM yyyy, hh:mm a",
+            ),
+            style: f15RegularBlack,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget customerInfoAndFees() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: customerInfoAndItemsRow()),
+        horizontalSpace15,
+        Expanded(child: chargesWithProgressRow()),
+      ],
+    );
+  }
+
+  Widget customerInfoAndItemsRow() {
+    return Column(
+      children: [
+        customerInfo(),
+        verticalSpace10,
+        orderItems(),
+        verticalSpace10,
+        specialInstructions(),
+      ],
+    );
+  }
+
+  Widget customerInfo() {
+    final user = controller.selectedOrder.value?.user;
+    return cardWrapperBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Order Items", style: f16BoldPrimary),
-          verticalSpace10,
+          const Text(AppStrings.customerInfo, style: f15BoldPrimary),
+          verticalSpace5,
+          RichText(
+            text: TextSpan(
+              children: [
+                const TextSpan(text: AppStrings.name_, style: f14BoldBlack60),
+                TextSpan(
+                    text: user?.name?.capitalizeFirstLetter() ?? '',
+                    style: f14BoldGrey400),
+              ],
+            ),
+          ),
+          verticalSpace5,
+          RichText(
+            text: TextSpan(
+              children: [
+                const TextSpan(text: AppStrings.mobile_, style: f14BoldBlack60),
+                TextSpan(text: user?.mobile ?? '', style: f14BoldGrey400),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget orderItems() {
+    return cardWrapperBox(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(AppStrings.orderItems, style: f15BoldPrimary),
           Table(
             columnWidths: const {
               0: FlexColumnWidth(2),
@@ -98,28 +133,29 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
               2: FlexColumnWidth(1),
             },
             border: const TableBorder.symmetric(
-              inside: BorderSide(color: AppColors.grey300),
+              inside: BorderSide(color: AppColors.grey600),
             ),
             children: [
-              const TableRow(
+              TableRow(
                 children: [
-                  Text("Item", style: f14SemiboldBlack),
-                  Text("Qty", style: f14SemiboldBlack),
-                  Text("Subtotal", style: f14SemiboldBlack),
+                  _tableCell(AppStrings.items, isHeader: true),
+                  _tableCell(AppStrings.quantity, isHeader: true),
+                  _tableCell(AppStrings.subtotalTable, isHeader: true),
                 ],
               ),
-              ...controller.selectedOrder.value!.items!.map((item) {
-                final name = item.menuItemId?.name ?? "-";
-                final qty = item.quantity ?? 0;
-                final price = item.priceAtOrderTime ?? 0;
-                return TableRow(
-                  children: [
-                    _tableCell(name),
-                    _tableCell("$qty"),
-                    _tableCell("₹${qty * price}"),
-                  ],
-                );
-              }),
+              ...controller.selectedOrder.value?.items?.map((item) {
+                    final name = item.menuItemId?.name ?? '';
+                    final qty = item.quantity ?? 0;
+                    final price = item.priceAtOrderTime ?? 0;
+                    return TableRow(
+                      children: [
+                        _tableCell(name),
+                        _tableCell("$qty"),
+                        _tableCell("₹${qty * price}"),
+                      ],
+                    );
+                  }).toList() ??
+                  [],
             ],
           ),
         ],
@@ -127,38 +163,37 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
     );
   }
 
-  Widget _buildSpecialInstructions() {
+  Widget specialInstructions() {
     final instructions =
-        controller.selectedOrder.value?.specialInstructions ?? "-";
-    return _cardWrapper(
+        controller.selectedOrder.value?.specialInstructions ?? '';
+    return cardWrapperBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Special Instructions", style: f14BoldPrimary),
-          verticalSpace10,
+          const Text(AppStrings.specialInstructions, style: f15BoldPrimary),
+          verticalSpace5,
           Text("-> $instructions", style: f14RegularGrey),
         ],
       ),
     );
   }
 
-  Widget _buildChargesWithProgress() {
+  Widget chargesWithProgressRow() {
     final charges = controller.selectedOrder.value?.charges;
     final totalAmount = charges?.grandTotal ?? 0;
 
     return Column(
       children: [
-        _cardWrapper(
+        cardWrapperBox(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text("Charges", style: f16BoldPrimary),
-              verticalSpace10,
-              _chargeRow("Subtotal", "₹${charges?.subTotal ?? 0}"),
-              _chargeRow("Tax", "₹${charges?.taxes ?? 0}"),
-              _chargeRow("Discount", "₹${charges?.discount ?? 0}"),
+              const Text(AppStrings.charges, style: f15BoldPrimary),
+              chargeRow(AppStrings.subtotal, "₹${charges?.subTotal ?? 0}"),
+              chargeRow(AppStrings.tax, "₹${charges?.taxes ?? 0}"),
+              chargeRow(AppStrings.discount, "₹${charges?.discount ?? 0}"),
               const Divider(),
-              _chargeRow("Grand Total", "₹$totalAmount", isBold: true),
+              chargeRow(AppStrings.grandTotal, "₹$totalAmount", isBold: true),
             ],
           ),
         ),
@@ -168,7 +203,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
     );
   }
 
-  Widget _buildActionButtons() {
+  Widget invoiceActionButtons() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -178,21 +213,21 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
               Get.to(() => const CreateInvoiceScreen(),
                   binding: BindingsBuilder.put(() => InvoiceController()));
             },
-            text: "Generate Invoice",
+            text: AppStrings.generateInvoice,
           ),
         ),
         horizontalSpace16,
         Expanded(
           child: OutlinedPrimaryButton(
             onPressed: () {},
-            text: "Generate & Share",
+            text: AppStrings.generateAndShare,
           ),
         ),
         horizontalSpace16,
         Expanded(
           child: PrimaryButton(
             onPressed: () {},
-            text: "Generate & Print",
+            text: AppStrings.generateAndPrint,
             backgroundColor: AppColors.green,
           ),
         ),
@@ -201,9 +236,9 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   }
 
   /// ----------------- Helpers -----------------
-  Widget _chargeRow(String title, String value, {bool isBold = false}) {
+  Widget chargeRow(String title, String value, {bool isBold = false}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -214,18 +249,26 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
     );
   }
 
-  Widget _tableCell(String text) {
+  Widget _tableCell(String text, {bool isHeader = false}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Text(text, style: f14RegularGrey),
+      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 5.0),
+      child: AutoSizeText(
+        text,
+        style: isHeader ? f14SemiboldBlack : f14RegularGrey,
+        maxLines: 2,
+        minFontSize: text.length > 20 ? 8 : 12,
+        maxFontSize: text.length > 20 ? 12 : 14,
+        overflow: TextOverflow.ellipsis,
+      ),
     );
   }
 
-  Widget _cardWrapper({required Widget child}) {
+  Widget cardWrapperBox({required Widget child, Color? color}) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
       decoration: BoxDecoration(
+        color: color,
         border: Border.all(color: AppColors.grey300),
         borderRadius: BorderRadius.circular(12),
       ),
@@ -248,89 +291,92 @@ class OrderStatusProgress extends StatelessWidget {
       OrderStatus.delivered,
     ];
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.grey300),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text("Order Progress", style: f16BoldPrimary),
-          verticalSpace10,
-          Stack(
-            alignment: Alignment.center,
-            children: [
-              Row(
-                children: List.generate(
-                  steps.length - 1,
-                  (index) => Expanded(
-                    child: Container(height: 4, color: AppColors.grey300),
-                  ),
-                ),
-              ),
-              Row(
-                children: List.generate(
-                  steps.length - 1,
-                  (index) => Expanded(
-                    child: Container(
-                      height: 4,
-                      color: index <
-                              steps.indexOf(
-                                controller.selectedOrder.value?.status ??
-                                    OrderStatus.pending,
-                              )
-                          ? AppColors.green
-                          : AppColors.grey300,
+    return Obx(() {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.grey300),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(AppStrings.orderProgress, style: f15BoldPrimary),
+            verticalSpace10,
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Row(
+                  children: List.generate(
+                    steps.length - 1,
+                    (index) => Expanded(
+                      child: Container(height: 4, color: AppColors.grey300),
                     ),
                   ),
                 ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: steps.map((step) {
-                  final index = steps.indexOf(step);
-                  final isActive = index <=
-                      steps.indexOf(
-                        controller.selectedOrder.value?.status ??
-                            OrderStatus.pending,
-                      );
+                Row(
+                  children: List.generate(
+                    steps.length - 1,
+                    (index) => Expanded(
+                      child: Container(
+                        height: 4,
+                        color: index <
+                                steps.indexOf(
+                                  controller.selectedOrder.value?.status ??
+                                      OrderStatus.pending,
+                                )
+                            ? AppColors.green
+                            : AppColors.grey300,
+                      ),
+                    ),
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: steps.map((step) {
+                    final index = steps.indexOf(step);
+                    final isActive = index <=
+                        steps.indexOf(
+                          controller.selectedOrder.value?.status ??
+                              OrderStatus.pending,
+                        );
 
-                  return GestureDetector(
-                    onTap: () => controller.updateOrderStatus(
-                      controller.selectedOrder.value?.id ?? "",
-                      step,
-                    ),
-                    child: Column(
-                      children: [
-                        CircleAvatar(
-                          radius: 16,
-                          backgroundColor:
-                              isActive ? AppColors.green : AppColors.grey400,
-                          child: const Icon(Icons.check,
-                              color: Colors.white, size: 16),
-                        ),
-                        verticalSpace5,
-                        Text(
-                          step.label,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            color:
+                    return GestureDetector(
+                      onTap: () => controller.updateOrderStatus(
+                        controller.selectedOrder.value?.id ?? "",
+                        step,
+                      ),
+                      child: Column(
+                        children: [
+                          CircleAvatar(
+                            radius: 16,
+                            backgroundColor:
                                 isActive ? AppColors.green : AppColors.grey400,
+                            child: const Icon(Icons.check,
+                                color: Colors.white, size: 16),
                           ),
-                        ),
-                      ],
-                    ),
-                  );
-                }).toList(),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
+                          verticalSpace5,
+                          Text(
+                            step.label,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: isActive
+                                  ? AppColors.green
+                                  : AppColors.grey400,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    });
   }
 }

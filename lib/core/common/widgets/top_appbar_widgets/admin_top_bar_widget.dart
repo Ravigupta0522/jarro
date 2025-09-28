@@ -43,9 +43,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
       case HomeScreenType.dashboard:
         text = AppStrings.dashboard;
         break;
-      case HomeScreenType.inventory:
-        text = AppStrings.dashboard;
-        break;
+
       case HomeScreenType.categories:
         text = AppStrings.categories;
         break;
@@ -57,6 +55,15 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
         break;
       case HomeScreenType.order:
         text = AppStrings.orderheader;
+        break;
+      case HomeScreenType.subscription:
+        text = AppStrings.subscribedHeader;
+        break;
+      case HomeScreenType.analytics:
+        text = AppStrings.analyticsheader;
+        break;
+      case HomeScreenType.profile:
+        text = AppStrings.profileHeader;
         break;
 
       default:
