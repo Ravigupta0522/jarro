@@ -65,12 +65,12 @@ class ItemAddedInCartButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
         decoration: BoxDecoration(
           color: AppColors.primary,
-          borderRadius: BorderRadius.circular(25),
+          borderRadius: BorderRadius.circular(50),
           boxShadow: const [
             BoxShadow(
-              color: Colors.black12,
-              blurRadius: 8,
-              offset: Offset(0, 4),
+              color: Colors.black26,
+              blurRadius: 6,
+              offset: Offset(0, 3),
             ),
           ],
         ),
@@ -130,12 +130,12 @@ class OrderStatusBottomButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
           decoration: BoxDecoration(
             color: statusColor,
-            borderRadius: BorderRadius.circular(25),
+            borderRadius: BorderRadius.circular(50),
             boxShadow: const [
               BoxShadow(
-                color: Colors.black12,
-                blurRadius: 8,
-                offset: Offset(0, 4),
+                color: Colors.black26,
+                blurRadius: 6,
+                offset: Offset(0, 3),
               ),
             ],
           ),

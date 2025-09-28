@@ -147,6 +147,7 @@ const f22SemiboldPrimary = AppTextStyle(22, semiBold, AppColors.primary);
 const f24ExtraboldPrimary =
     AppTextStyle(24, extraBold, AppColors.primaryAmazon);
 const f24BoldGrey = AppTextStyle(24, bold, AppColors.grey);
+const f24BoldBlack = AppTextStyle(24, bold, AppColors.black);
 
 // ==================== FONT SIZE 26 ====================
 const f26BoldWhite = AppTextStyle(26, bold, AppColors.white);
