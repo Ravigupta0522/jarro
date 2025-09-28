@@ -1,7 +1,9 @@
+import 'package:google_fonts/google_fonts.dart';
 import 'package:vfoods/features/jarro_user/add_cart/views/my_cart.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/notification_widgets.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_profile_widget.dart';
 
+import '../../../../features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
 import '../../../helpers/exports.dart';
 
 class UserHeaderWidget extends GetWidget<DashboardController> {
@@ -9,33 +11,45 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
 
   @override
   Widget build(BuildContext context) {
-    Shader linearGradient = const LinearGradient(
-      colors: <Color>[AppColors.primary, AppColors.primaryAmazon],
-    ).createShader(const Rect.fromLTWH(0.0, 0.0, 200.0, 70.0));
     return Padding(
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             "JARRo",
-            style: TextStyle(
-              fontSize: 34,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 3,
-              fontStyle: FontStyle.italic,
-              foreground: Paint()..shader = linearGradient,
+            style: GoogleFonts.oleoScript(
+              fontSize: 35,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 2,
+              foreground: Paint()
+                ..shader = const LinearGradient(
+                  colors: [AppColors.accentPurple, Color(0xFFAB47BC)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ).createShader(Rect.fromLTWH(0, 0, 200, 70)),
               shadows: const [
                 Shadow(
                   offset: Offset(2, 2),
-                  blurRadius: 6,
+                  blurRadius: 4,
                   color: Colors.black26,
+                ),
+                Shadow(
+                  offset: Offset(-1, -1),
+                  blurRadius: 2,
+                  color: Colors.white24,
                 ),
               ],
             ),
           ),
-          const Spacer(),
           Row(
             children: [
+              IconButton(
+                onPressed: () => Get.to(() => const SearchMenuScreen(),
+                    binding: BindingsBuilder.put(() => UserOrderController())),
+                color: AppColors.primary,
+                icon: const Icon(Icons.search),
+              ),
               IconButton(
                 onPressed: () => Get.to(() => const NotificationScreen()),
                 color: AppColors.primary,
@@ -45,11 +59,6 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
                 onPressed: () => Get.to(() => const CartScreen()),
                 color: AppColors.primary,
                 icon: const Icon(Icons.add_shopping_cart),
-              ),
-              IconButton(
-                onPressed: () => Get.to(() => const UserProfileScreen()),
-                color: AppColors.primary,
-                icon: const Icon(Icons.person_2_outlined),
               ),
             ],
           )

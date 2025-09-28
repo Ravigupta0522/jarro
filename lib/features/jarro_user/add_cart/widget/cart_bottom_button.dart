@@ -13,23 +13,36 @@ class CartBottomButton extends StatelessWidget {
     final orderHistoryController = Get.find<OrderHistoryController>();
 
     return Obx(() {
+      Widget child;
+
       // 1️⃣ If cart has items, show cart button
       if (userOrderController.menuCartList.isNotEmpty) {
         final totalItems = userOrderController.menuCartList.fold<int>(
           0,
           (sum, item) => sum + item.quantity,
         );
-        return ItemAddedInCartButton(totalItems: totalItems);
+        child = ItemAddedInCartButton(totalItems: totalItems);
+      }
+      // 2️⃣ If there is an active order, show order status button
+      else if (orderHistoryController.getFirstActiveOrderStatus != null) {
+        child = const OrderStatusBottomButton();
+      }
+      // 3️⃣ Else hide
+      else {
+        child = const SizedBox.shrink();
       }
 
-      // 2️⃣ If there is an active order (pending/preparing/ready), show order status button
-      final activeStatus = orderHistoryController.getFirstActiveOrderStatus;
-      if (activeStatus != null) {
-        return const OrderStatusBottomButton();
-      }
+      // 🛑 Agar kuch bhi nahi hai to return direct shrink
+      if (child is SizedBox) return child;
 
-      // 3️⃣ If delivered/cancelled or empty cart + no active order, hide button
-      return const SizedBox.shrink();
+      return Align(
+        alignment: Alignment.bottomCenter,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 16, left: 16, right: 16),
+          child: SizedBox(
+              width: MediaQuery.of(context).size.width * 0.6, child: child),
+        ),
+      );
     });
   }
 }
@@ -50,13 +63,14 @@ class ItemAddedInCartButton extends StatelessWidget {
       child: Container(
         height: 60,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-        decoration: const BoxDecoration(
-          color: AppColors.green,
-          boxShadow: [
+        decoration: BoxDecoration(
+          color: AppColors.primary,
+          borderRadius: BorderRadius.circular(50),
+          boxShadow: const [
             BoxShadow(
-              color: Colors.black12,
+              color: Colors.black26,
               blurRadius: 6,
-              offset: Offset(0, -2),
+              offset: Offset(0, 3),
             ),
           ],
         ),
@@ -82,8 +96,10 @@ class ItemAddedInCartButton extends StatelessWidget {
                 )
               ],
             ),
-            verticalSpace5,
-            const Text("Woohoo! Item added, let’s get this feast started 🍽️",
+            verticalSpace4,
+            const AutoSizeText(
+                "Woohoo! Item added, let’s get this feast started 🍽️",
+                minFontSize: 8,
                 style: f12RegularWhite),
           ],
         ),
@@ -92,62 +108,6 @@ class ItemAddedInCartButton extends StatelessWidget {
   }
 }
 
-// Button shown when the order is pending
-class OrderPendingButton extends StatelessWidget {
-  const OrderPendingButton({
-    super.key,
-    required this.totalItems,
-  });
-
-  final int totalItems;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 60,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-      decoration: const BoxDecoration(
-        color: AppColors.green,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 6,
-            offset: Offset(0, -2),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                " $totalItems items added",
-                style: f16BoldWhite,
-              ),
-              // verticalSpace5,
-              horizontalSpace5,
-              const CircleAvatar(
-                radius: 8,
-                backgroundColor: AppColors.white,
-                child: Icon(
-                  Icons.arrow_forward,
-                  size: 13,
-                  color: AppColors.primary,
-                ),
-              )
-            ],
-          ),
-          verticalSpace5,
-          const Text("Woohoo! Item added, let’s get this feast started 🍽️",
-              style: f12RegularWhite),
-        ],
-      ),
-    );
-  }
-}
-
-// Button shown when the order is being prepared
 class OrderStatusBottomButton extends StatelessWidget {
   const OrderStatusBottomButton({super.key});
 
@@ -170,9 +130,13 @@ class OrderStatusBottomButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
           decoration: BoxDecoration(
             color: statusColor,
+            borderRadius: BorderRadius.circular(50),
             boxShadow: const [
               BoxShadow(
-                  color: Colors.black12, blurRadius: 6, offset: Offset(0, -2))
+                color: Colors.black26,
+                blurRadius: 6,
+                offset: Offset(0, 3),
+              ),
             ],
           ),
           child: Column(

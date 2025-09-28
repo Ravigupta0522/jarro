@@ -4,9 +4,6 @@ import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.da
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/image_slider.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
-import 'package:vfoods/features/admin/menu/menu_controller.dart';
-
 import 'widgets/category_menu_widget.dart';
 
 class JarroHomeScreen extends GetView<UserOrderController> {
@@ -19,61 +16,105 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         await controller.getMenuList();
       },
       child: AppScaffold(
-        body: Column(
+        body: Stack(
           children: [
-            SearchBar(),
-            verticalSpace15,
-            const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.0),
-                child: HomeBannerSlider(
-                  banners: [
-                    "https://drive.google.com/uc?export=view&id=1jqgjf_LhgI7JV3Fq7UWVLMO2yFkgjM7U",
-                    "https://drive.google.com/uc?export=view&id=1Zy0hncSWgD5ZPdzpg_NTypg9ykP_TdpX",
-                    "https://drive.google.com/uc?export=view&id=1Liz8nfAbuAl91Ii1XzXxqrWOry7LivXa",
-                    "https://drive.google.com/uc?export=view&id=1v5V2pPsoPZtFeSseCfe7AwJNMYBMisOc",
-                  ],
-                )),
-            verticalSpace15,
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CategoryList(),
-                    verticalSpace15,
-                    menuItemList(),
-                  ],
+            Column(
+              children: [
+                _buildRestaurantInfoBox(controller),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10.0),
+                  child: HomeBannerSlider(
+                    banners: [
+                      Assets.icons.poster1.path,
+                      Assets.icons.poster2.path,
+                      Assets.icons.poster3.path,
+                      Assets.icons.poster4.path
+                    ],
+                  ),
                 ),
-              ),
+                verticalSpace15,
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CategoryList(),
+                        verticalSpace15,
+                        menuItemList(),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const CartBottomButton(),
+
+            // 👇 Floating cart button
+            const Positioned(
+              bottom: 10,
+              left: 16,
+              right: 16,
+              child: CartBottomButton(),
+            ),
           ],
         ),
       ),
     );
   }
 
-  /// ---------------- SEARCH BAR ----------------
-
-  Widget SearchBar() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10.0),
-      child: AppTextField(
-        readOnly: true,
-        onTap: () {
-          controller.resetAllFilters();
-          Get.to(
-            () => const SearchMenuScreen(),
-            binding: BindingsBuilder(() {
-              Get.put(AppMenuController());
-            }),
-          );
-        },
-        hintText: AppStrings.searchMenu,
-        hintStyle: f14RegularGrey,
-        suffixIcon: Icons.search,
-        suffixIconColor: Colors.grey,
-      ),
+  Widget _buildRestaurantInfoBox(UserOrderController controller) {
+    return Obx(
+      () {
+        final restaurant = controller.qrInfoResponse.value?.table?.restaurant;
+        return Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black12.withOpacity(0.05),
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                // Restaurant Name
+                Text(
+                  (restaurant?.name ?? '').capitalizeFirstLetter(),
+                  style: f24BoldBlack,
+                  textAlign: TextAlign.center,
+                ),
+                verticalSpace3,
+                // Address
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 50),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: double.infinity,
+                    ),
+                    child: AutoSizeText(
+                      (restaurant?.address ?? '').capitalizeFirstLetter(),
+                      style: f14RegularGrey,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      minFontSize: 13,
+                      maxFontSize: 14,
+                      overflowReplacement: Text(
+                        (restaurant?.address ?? '').capitalizeFirstLetter(),
+                        style: f14RegularGrey,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.visible,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ));
+      },
     );
   }
 
@@ -81,10 +122,10 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   Widget CategoryList() {
     return Obx(() {
       if (controller.loading.value) {
-        return const Center(child: CircularProgressIndicator());
+        return const SizedBox();
       }
       if (controller.foodCategoryList.isEmpty) {
-        return const Center(child: Text("No items found"));
+        return const Center(child: Text(AppStrings.noCategoryfound));
       }
 
       return SizedBox(
@@ -116,7 +157,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
             border: Border.all(color: AppColors.grey300),
             boxShadow: [
               BoxShadow(
-                color: AppColors.grey.withOpacity(0.2),
+                color: AppColors.grey.withOpacity(0.1),
                 blurRadius: 5,
                 offset: const Offset(0, 3),
               ),
