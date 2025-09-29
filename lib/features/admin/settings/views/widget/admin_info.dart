@@ -20,9 +20,9 @@ class AdminInfoWidget extends GetView<AuthController> {
           }
 
           double contentWidth = Helpers.isDesktop
-              ? 700
+              ? 800
               : Helpers.isTablet
-                  ? 500
+                  ? 600
                   : double.infinity;
 
           return SingleChildScrollView(
@@ -35,24 +35,24 @@ class AdminInfoWidget extends GetView<AuthController> {
                   children: [
                     // ================= User Info Card =================
                     Card(
-                      elevation: 5,
+                      elevation: 3,
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16)),
                       child: Padding(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(20),
                         child: Column(
                           children: [
                             Row(
                               children: [
                                 CircleAvatar(
-                                  radius: 35,
-                                  backgroundColor: AppColors.grey600,
+                                  radius: 36,
+                                  backgroundColor: AppColors.primary,
                                   child: Text(
                                     user.username?.isNotEmpty == true
                                         ? user.username![0].toUpperCase()
                                         : '',
                                     style: const TextStyle(
-                                      fontSize: 30,
+                                      fontSize: 28,
                                       fontWeight: FontWeight.bold,
                                       color: AppColors.white,
                                     ),
@@ -69,20 +69,20 @@ class AdminInfoWidget extends GetView<AuthController> {
                             ),
                             verticalSpace20,
                             Wrap(
-                              spacing: 20,
-                              runSpacing: 10,
+                              spacing: 16,
+                              runSpacing: 12,
                               children: [
-                                infoTile(
-                                    Icons.email, "Email", user.email ?? ""),
-                                infoTile(
-                                    Icons.phone, "Mobile", user.mobile ?? ""),
-                                infoTile(Icons.person, "Role",
+                                infoTile(Icons.email, AppStrings.email,
+                                    user.email ?? ""),
+                                infoTile(Icons.phone, AppStrings.mobile,
+                                    user.mobile ?? ""),
+                                infoTile(Icons.person, AppStrings.role,
                                     user.role?.toUpperCase() ?? ""),
-                                infoTile(Icons.store, "Restaurant ID",
+                                infoTile(Icons.store, AppStrings.restaurantId,
                                     user.restaurantId ?? ""),
                                 infoTile(
                                     Icons.calendar_today,
-                                    "Created / Updated",
+                                    AppStrings.createdUpdated,
                                     "${Helpers.format(user.createdAt)} / ${Helpers.format(user.updatedAt)}"),
                               ],
                             ),
@@ -96,28 +96,30 @@ class AdminInfoWidget extends GetView<AuthController> {
                     // ================= Subscription Card =================
                     if (subscription != null)
                       Card(
-                        elevation: 5,
+                        elevation: 3,
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16)),
                         child: Padding(
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(20),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text("Subscription", style: f18BoldBlack),
+                              Text(AppStrings.subscription,
+                                  style: f18BoldBlack),
                               verticalSpace15,
                               Wrap(
-                                spacing: 20,
-                                runSpacing: 10,
+                                spacing: 16,
+                                runSpacing: 12,
                                 children: [
-                                  infoTile(Icons.subscriptions, "Type",
+                                  infoTile(Icons.subscriptions, AppStrings.type,
                                       subscription.type ?? ""),
                                   infoTile(
-                                    Icons.date_range,
-                                    "Start / End",
-                                    "${Helpers.format(subscription.startDate)} / ${Helpers.format(subscription.endDate)}",
-                                  ),
-                                  infoTile(Icons.check_circle, "Status",
+                                      Icons.date_range,
+                                      AppStrings.startEnd,
+                                      "${Helpers.format(subscription.startDate)} / ${Helpers.format(subscription.endDate)}"),
+                                  infoTile(
+                                      Icons.check_circle,
+                                      AppStrings.status,
                                       subscription.status ?? ""),
                                 ],
                               ),
@@ -135,24 +137,27 @@ class AdminInfoWidget extends GetView<AuthController> {
     );
   }
 
-  // Reusable info tile for better responsive layout
+  // ================= Reusable Info Tile =================
   Widget infoTile(IconData icon, String title, String value) {
     return Container(
-      width: Helpers.isMobile ? double.infinity : 300,
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+      width: Helpers.isMobile ? double.infinity : 280,
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
       decoration: BoxDecoration(
         color: AppColors.grey100,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: AppColors.green),
-          horizontalSpace5,
+          Icon(icon, size: 20, color: AppColors.primary),
+          horizontalSpace8,
           Expanded(
-            child: Text(
-              "$title: $value",
-              style: f14RegularGrey,
-              overflow: TextOverflow.ellipsis,
+            child: RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(text: "$title: ", style: f16BoldBlack),
+                  TextSpan(text: value, style: f15RegularGrey),
+                ],
+              ),
             ),
           ),
         ],
