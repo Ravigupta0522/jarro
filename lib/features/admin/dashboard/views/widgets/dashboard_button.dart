@@ -23,7 +23,7 @@ class DashboardButton extends StatelessWidget {
       borderRadius: const BorderRadius.all(Radius.circular(10)),
       child: Container(
         width: width ?? 150,
-        height: 100,
+        height: 120,
         padding: const EdgeInsets.all(15),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(10)),
@@ -38,6 +38,7 @@ class DashboardButton extends StatelessWidget {
               width: 40,
               height: 40,
             ),
+            horizontalSpace10,
             Flexible(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -54,7 +55,7 @@ class DashboardButton extends StatelessWidget {
                   AutoSizeText(
                     itemName,
                     style: f16BoldGrey,
-                    maxLines: 1,
+                    maxLines: 2,
                     minFontSize: 8,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.right,

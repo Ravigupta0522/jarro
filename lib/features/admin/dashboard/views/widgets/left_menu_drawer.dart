@@ -1,5 +1,4 @@
-import 'package:vfoods/features/admin/admin_profile/admin_profile.dart';
-import 'package:vfoods/features/admin/admin_profile/controller/admin_profile_controller.dart';
+import 'package:vfoods/features/admin/settings/settings.dart';
 import 'package:vfoods/features/admin/analytics/analytics_controller.dart';
 import 'package:vfoods/features/admin/categories/views/categories.dart';
 import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
@@ -10,6 +9,7 @@ import 'package:vfoods/features/admin/subscription/subscription.dart';
 import 'package:vfoods/features/admin/tables/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/views/tables.dart';
 import '../../../../../core/helpers/exports.dart';
+import '../../../settings/controller/admin_profile_controller.dart';
 import '../../../analytics/views/analytics.dart';
 
 class LeftMenuDrawer extends GetWidget<DashboardController> {
@@ -123,7 +123,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                         iconRow(
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.analytics,
-                          Assets.svg.analytices.path,
+                          Assets.svg.analytics.path,
                           AppStrings.analyticsheader,
                           () {
                             controller.selectedScreen(HomeScreenType.analytics);
@@ -134,12 +134,12 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                         ),
                         iconRow(
                           isSelected: controller.selectedScreen() ==
-                              HomeScreenType.profile,
-                          Assets.svg.profile.path,
-                          AppStrings.adminProfile,
+                              HomeScreenType.settings,
+                          Assets.svg.setting.path,
+                          AppStrings.settings,
                           () {
-                            controller.selectedScreen(HomeScreenType.profile);
-                            Get.offAll(() => const AdminProfileScreen(),
+                            controller.selectedScreen(HomeScreenType.settings);
+                            Get.offAll(() => const SettingScreen(),
                                 binding: BindingsBuilder.put(
                                     () => AdminProfileController()));
                           },

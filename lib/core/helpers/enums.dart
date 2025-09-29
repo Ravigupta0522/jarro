@@ -7,7 +7,7 @@ enum HomeScreenType {
   order,
   subscription,
   analytics,
-  profile
+  settings,
 }
 
 enum UserRole { admin, manager, user }

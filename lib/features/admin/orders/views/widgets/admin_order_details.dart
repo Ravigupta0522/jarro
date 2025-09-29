@@ -66,14 +66,25 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   }
 
   Widget customerInfoAndFees() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: customerInfoAndItemsRow()),
-        horizontalSpace15,
-        Expanded(child: chargesWithProgressRow()),
-      ],
-    );
+    if (Helpers.isDesktop) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: customerInfoAndItemsRow()),
+          horizontalSpace15,
+          Expanded(child: chargesWithProgressRow()),
+        ],
+      );
+    } else {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          customerInfoAndItemsRow(),
+          verticalSpace15,
+          chargesWithProgressRow(),
+        ],
+      );
+    }
   }
 
   Widget customerInfoAndItemsRow() {
@@ -121,6 +132,11 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   }
 
   Widget orderItems() {
+    // Controllers map (row index ke liye)
+    final Map<int, TextEditingController> quantityControllers = {};
+
+    final items = controller.selectedOrder.value?.items ?? [];
+
     return cardWrapperBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -143,22 +159,54 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                   _tableCell(AppStrings.subtotalTable, isHeader: true),
                 ],
               ),
-              ...controller.selectedOrder.value?.items?.map((item) {
-                    final name = item.menuItemId?.name ?? '';
-                    final qty = item.quantity ?? 0;
-                    final price = item.priceAtOrderTime ?? 0;
-                    return TableRow(
-                      children: [
-                        _tableCell(name),
-                        _tableCell("$qty"),
-                        _tableCell("₹${qty * price}"),
-                      ],
-                    );
-                  }).toList() ??
-                  [],
+              // Data Rows
+              for (int i = 0; i < items.length; i++)
+                TableRow(
+                  children: [
+                    // Item name → readonly
+                    _tableCell(items[i].menuItemId?.name ?? ''),
+                    // Quantity → editable TextField
+                    SizedBox(
+                      width: 60,
+                      child: TextField(
+                        controller: quantityControllers[i] ??=
+                            TextEditingController(
+                          text: "${items[i].quantity ?? 0}",
+                        ),
+                        style: f16BoldGrey,
+                        maxLines: 1,
+                        textAlign: TextAlign.center,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(
+                          isDense: true,
+                          contentPadding:
+                              EdgeInsets.symmetric(vertical: 8, horizontal: 5),
+                          border: OutlineInputBorder(),
+                        ),
+                      ),
+                    ),
+                    // Subtotal → readonly
+                    _tableCell(
+                        "₹${(items[i].quantity ?? 0) * (items[i].priceAtOrderTime ?? 0)}"),
+                  ],
+                ),
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _tableCell(String text, {bool isHeader = false}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 8.0),
+      child: AutoSizeText(
+        text,
+        style: isHeader ? f14SemiboldBlack : f14RegularGrey,
+        maxLines: 2,
+        minFontSize: text.length > 20 ? 8 : 12,
+        maxFontSize: text.length > 20 ? 12 : 14,
+        overflow: TextOverflow.ellipsis,
       ),
     );
   }
@@ -245,20 +293,6 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
           Text(title, style: isBold ? f14SemiboldBlack : f14RegularGrey),
           Text(value, style: isBold ? f14SemiboldBlack : f14RegularGrey),
         ],
-      ),
-    );
-  }
-
-  Widget _tableCell(String text, {bool isHeader = false}) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 5.0),
-      child: AutoSizeText(
-        text,
-        style: isHeader ? f14SemiboldBlack : f14RegularGrey,
-        maxLines: 2,
-        minFontSize: text.length > 20 ? 8 : 12,
-        maxFontSize: text.length > 20 ? 12 : 14,
-        overflow: TextOverflow.ellipsis,
       ),
     );
   }

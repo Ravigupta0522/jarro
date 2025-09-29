@@ -158,6 +158,8 @@ const f26BoldBlack = AppTextStyle(26, bold, AppColors.black);
 
 // ==================== FONT SIZE 30 ====================
 const f30BoldBlack = AppTextStyle(30, bold, AppColors.black);
+const f30BoldWhite = AppTextStyle(30, bold, AppColors.white);
+const f38BoldWhite = AppTextStyle(38, bold, AppColors.white);
 
 // ==================== FONT SIZE 40 ====================
 const f40BoldBlack = AppTextStyle(40, bold, AppColors.black);

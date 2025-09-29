@@ -62,8 +62,8 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
       case HomeScreenType.analytics:
         text = AppStrings.analyticsheader;
         break;
-      case HomeScreenType.profile:
-        text = AppStrings.profileHeader;
+      case HomeScreenType.settings:
+        text = AppStrings.settingsHeader;
         break;
 
       default:
