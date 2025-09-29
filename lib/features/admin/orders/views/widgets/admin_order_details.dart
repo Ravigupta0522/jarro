@@ -66,14 +66,27 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   }
 
   Widget customerInfoAndFees() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: customerInfoAndItemsRow()),
-        horizontalSpace15,
-        Expanded(child: chargesWithProgressRow()),
-      ],
-    );
+    if (Helpers.isDesktop) {
+      // Desktop me side by side
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: customerInfoAndItemsRow()),
+          horizontalSpace15,
+          Expanded(child: chargesWithProgressRow()),
+        ],
+      );
+    } else {
+      // Phone me upper neeche
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          customerInfoAndItemsRow(),
+          verticalSpace15,
+          chargesWithProgressRow(),
+        ],
+      );
+    }
   }
 
   Widget customerInfoAndItemsRow() {
