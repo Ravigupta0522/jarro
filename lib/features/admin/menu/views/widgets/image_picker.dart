@@ -16,7 +16,7 @@ class CustomImagePicker extends StatelessWidget {
     this.existingImageUrls = const [],
     this.selectedImages = const [],
     this.onImagesChanged,
-    this.title = 'Upload Images',
+    this.title = AppStrings.uploadImages,
     this.pickerHeight = 45,
     this.pickerWidth = double.infinity,
   });
@@ -26,7 +26,7 @@ class CustomImagePicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: f14RegularGrey),
+        Text(title, style: f14SemiboldGrey),
         verticalSpace8,
         Obx(() {
           final totalImages = [...existingImageUrls, ...selectedImages];
@@ -48,21 +48,26 @@ class CustomImagePicker extends StatelessWidget {
                   child: Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 6),
+                        height: double.infinity, // fills picker height
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        margin: const EdgeInsets.symmetric(vertical: 10),
                         decoration: BoxDecoration(
                           color: AppColors.grey200,
                           borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: AppColors.grey300),
                         ),
-                        child:
-                            const Text('Choose File', style: f14RegularPrimary),
+                        alignment: Alignment.center,
+                        child: const Text(
+                          AppStrings.chooseFile,
+                          style: f14BoldPrimary,
+                        ),
                       ),
                       horizontalSpace10,
                       Expanded(
                         child: Text(
                           hasImages
-                              ? "${totalImages.length} file(s) selected"
-                              : "No file chosen",
+                              ? "${totalImages.length} ${AppStrings.fileSelected}"
+                              : AppStrings.noFileChosen,
                           style: f12RegularGrey,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -162,8 +167,7 @@ class CustomImagePicker extends StatelessWidget {
             ],
           );
         }),
-        verticalSpace5,
-        const Text('Guidelines: jpg, png, max 5MB', style: f12SemiboldBlack54),
+        const Text(AppStrings.uploadGuidelines, style: f12SemiboldGrey),
       ],
     );
   }

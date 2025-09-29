@@ -76,8 +76,8 @@ class $AssetsSvgGen {
   /// File path: assets/svg/add_order.svg
   SvgGenImage get addOrder => const SvgGenImage('assets/svg/add_order.svg');
 
-  /// File path: assets/svg/analytices.svg
-  SvgGenImage get analytices => const SvgGenImage('assets/svg/analytices.svg');
+  /// File path: assets/svg/analytics.svg
+  SvgGenImage get analytics => const SvgGenImage('assets/svg/analytics.svg');
 
   /// File path: assets/svg/bell.svg
   SvgGenImage get bell => const SvgGenImage('assets/svg/bell.svg');
@@ -87,6 +87,10 @@ class $AssetsSvgGen {
 
   /// File path: assets/svg/clock.svg
   SvgGenImage get clock => const SvgGenImage('assets/svg/clock.svg');
+
+  /// File path: assets/svg/customer_support.svg
+  SvgGenImage get customerSupport =>
+      const SvgGenImage('assets/svg/customer_support.svg');
 
   /// File path: assets/svg/delivered.svg
   SvgGenImage get delivered => const SvgGenImage('assets/svg/delivered.svg');
@@ -148,10 +152,11 @@ class $AssetsSvgGen {
         forgotPasswordAmico,
         mailSentRafiki,
         addOrder,
-        analytices,
+        analytics,
         bell,
         categories,
         clock,
+        customerSupport,
         delivered,
         food,
         foodProducts,

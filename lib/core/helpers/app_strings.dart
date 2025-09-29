@@ -139,21 +139,21 @@ class AppStrings {
   static const String chooseFile = "Choose File";
   static const String noFileChosen = "No file chosen";
   static const String uploadGuidelines =
-      'You can upload "jpg", "jpeg", "png" files. Max file size 5MB.';
+      'You can upload jpg, jpeg, png files. Max file size 5MB.';
   static const String xlsx = "xlsx";
   static const String xls = "xls";
 
-//admin profile
+//admin Settings
+  static const settingsHeader = 'Settings and Preferences';
   static const adminProfile = "Admin Profile";
   static const logout = "Logout";
   static const noUserFound = "No User Found";
-
   static const restaurantId = "Restaurant ID";
   static const createdAt = "Created At";
   static const taxes = "Taxes";
   static const gstNumber = "GST Number";
-
   static const hello = "Hello";
+  static const uploadImages = "Upload Images";
 
   //Jarro home screen
   static const all = 'All';
@@ -235,7 +235,7 @@ class AppStrings {
 
   //analytics screen
   static const analyticsheader = 'Analytics';
-  static const profileHeader = 'Profile';
+  static const settingHeader = 'Settings and Preferences';
   static const overviewTitle = "Overview of your restaurant's performance";
   static const totalRevenue = "Total Revenue";
   static const totalOrders = "Total Orders";
@@ -321,6 +321,55 @@ class AppStrings {
   static const txnId = "Txn ID";
   static const paidAmount = "Paid Amount";
   static const notes = "Notes";
+
+// Admin Profile & Subscription Details
+  static const role = "Role";
+  static const createdUpdated = "Created / Updated";
+  static const subscription = "Subscription";
+  static const type = "Type";
+  static const startEnd = "Start / End";
+  static const uploadYourQrForPayment = "Upload your QR & UPI for payments";
+  static const saveQrUpi = "Save QR & UPI";
+  static const customerSupport = "Customer Support";
+  static const needHelp = "Need Help?";
+  static const chat = "Chat";
+  static const call = "Call";
+  static const emailText = "Email";
+
+  // Admin Support Screen
+  static const supportDescription =
+      "For any queries regarding the app, payments, or features, reach out via chat, call, or email.";
+  static const frequentlyAskedQuestions = "Frequently Asked Questions";
+  static const faqUpdateQrUpi = "How do I update QR / UPI?";
+  static const faqUpdateQrUpiAnswer =
+      "Go to QR/UPI section and upload new QR images or update UPI ID.";
+  static const faqViewPayments = "How can I view user payments?";
+  static const faqViewPaymentsAnswer =
+      "Check the payments tab in the admin panel to see all completed transactions.";
+  static const faqTechnicalIssues = "Who do I contact for technical issues?";
+  static const faqTechnicalIssuesAnswer =
+      "Use chat, call, or email from this screen to reach the support team.";
+  static const faqManageMenu = "How to manage menu items and categories?";
+  static const faqManageMenuAnswer =
+      "Navigate to the menu section to add, update, or delete menu items and categories.";
+  static const faqOrderHistory = "Can I see order history?";
+  static const faqOrderHistoryAnswer =
+      "Yes! Go to order history section to view all past orders.";
+  static const faqCustomerComplaints = "How to handle customer complaints?";
+  static const faqCustomerComplaintsAnswer =
+      "Use chat or call options to communicate with customers directly or escalate issues.";
+
+//Qr and UPI ID screen
+  static const qrScreenHeader =
+      "Please add your QR code and UPI ID \nfor receiving payments.";
+  static const uploadQrAndUpiId = "Upload QR & UPI ID For Payments";
+  static const upiId = "UPI ID";
+  static const qrImage = "Upload your QR Image*";
+  static const uploadQr = "Upload QR";
+  static const enterUpiId = "Enter your UPI ID";
+  static const userDetails = "User Details";
+  static const saveQrAndUpi = "Save QR & UPI";
+  static const fileSelected = "file(s) selected";
 
   //error handler
   static const String someThingWentWrong =
