@@ -239,24 +239,20 @@ class Payment {
 }
 
 class User {
-  String? userId;
   String? name;
   String? mobile;
 
   User({
-    this.userId,
     this.name,
     this.mobile,
   });
 
   factory User.fromJson(Map<String, dynamic> json) => User(
-        userId: json["userId"],
         name: json["name"],
         mobile: json["mobile"],
       );
 
   Map<String, dynamic> toJson() => {
-        "userId": userId,
         "name": name,
         "mobile": mobile,
       };

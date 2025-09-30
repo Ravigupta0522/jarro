@@ -43,16 +43,14 @@ class AnalyticsController extends GetxController {
 }
 
 extension PopularItems on AnalyticsController {
-  /// Get most ordered items based on frequency
   List<Map<String, dynamic>> getMostOrderedItems({int top = 5}) {
     final invoices = invoicesResponse.value?.data ?? [];
-    final Map<String, num> itemFrequency = {}; // num instead of int
+    final Map<String, num> itemFrequency = {};
 
     for (var invoice in invoices) {
       for (var item in invoice.items ?? []) {
         if (item.name == null) continue;
 
-        // Add quantity safely (num can be int or double)
         final quantity = item.quantity ?? 1;
         itemFrequency[item.name!] = (itemFrequency[item.name!] ?? 0) + quantity;
       }

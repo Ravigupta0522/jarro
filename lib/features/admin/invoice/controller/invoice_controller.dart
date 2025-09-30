@@ -1,67 +1,120 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart'
     as req;
-import '../../../../core/models/response_model/admin_order/create_invoice_response.dart'
+import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart'
     as res;
 
 class InvoiceController extends GetxController {
   final apiService = DioClient().apiService;
   final TextEditingController userNameCtrl = TextEditingController();
   final TextEditingController userMobileCtrl = TextEditingController();
-  final TextEditingController notesCtrl = TextEditingController();
-
-  // items controllers (dynamic rows)
   final List<TextEditingController> itemNameCtrls = [];
   final List<TextEditingController> itemQtyCtrls = [];
   final List<TextEditingController> itemPriceCtrls = [];
   final List<TextEditingController> itemTotalCtrls = [];
 
-  RxBool loading = false.obs;
   RxList<res.CreateInvoicesResponse> invoices =
       <res.CreateInvoicesResponse>[].obs;
+  RxString selectedPaymentMethod = 'Cash'.obs;
+  RxBool loading = false.obs;
+  dynamic order;
+  Rx<req.Charges> charges = req.Charges(
+    subTotal: 0,
+    serviceCharge: 0,
+    tableCharge: 0,
+    discount: 0,
+    taxes: [
+      req.Tax(name: "GST", percentage: 5, amount: 0),
+      req.Tax(name: "Service Tax", percentage: 2, amount: 0),
+    ],
+    grandTotal: 0,
+  ).obs;
 
-  // 🔹 init controllers with order data
+  @override
+  void onInit() {
+    super.onInit();
+    order = Get.arguments;
+    if (order != null) initControllers(order);
+  }
+
   void initControllers(dynamic order) {
     if (itemNameCtrls.isNotEmpty) return;
 
-    userNameCtrl.text = order.user?.name ?? "";
-    userMobileCtrl.text = order.user?.mobile ?? "";
+    userNameCtrl.text = order.user?.name ?? '';
+    userMobileCtrl.text = order.user?.mobile ?? '';
 
     order.items?.forEach((i) {
-      final qty = i.quantity ?? 0;
+      final qty = i.quantity ?? 1;
       final price = i.priceAtOrderTime ?? 0;
       final total = qty * price;
 
-      itemNameCtrls.add(TextEditingController(text: i.menuItemId?.name ?? ""));
-      itemQtyCtrls.add(TextEditingController(text: "$qty"));
-      itemPriceCtrls.add(TextEditingController(text: "$price"));
-      itemTotalCtrls.add(TextEditingController(text: "$total"));
+      itemNameCtrls.add(TextEditingController(text: i.menuItemId?.name ?? ''));
+      itemQtyCtrls.add(TextEditingController(text: qty.toString()));
+      itemPriceCtrls.add(TextEditingController(text: price.toString()));
+      itemTotalCtrls.add(TextEditingController(text: total.toString()));
     });
   }
 
-//create invoice
-  Future<void> handleCreateInvoice(dynamic order) async {
+// Update item total
+  void updateItemTotal(int index) {
+    final qty = double.tryParse(itemQtyCtrls[index].text) ?? 0.0;
+    final price = double.tryParse(itemPriceCtrls[index].text) ?? 0.0;
+
+    final total = qty * price;
+    itemTotalCtrls[index].text = total.toStringAsFixed(2);
+
+    updateCharges();
+  }
+
+  void updateCharges() {
+    int subTotal = 0;
+
+    for (var t in itemTotalCtrls) {
+      subTotal += int.tryParse(t.text) ?? 0;
+    }
+
+    charges.update((c) {
+      if (c == null) return;
+
+      c.subTotal = subTotal.round();
+
+      double taxAmount = 0.0;
+      c.taxes?.forEach((t) {
+        t.amount = (subTotal * (t.percentage ?? 0) / 100);
+        taxAmount += t.amount ?? 0.0;
+      });
+
+      c.grandTotal = subTotal +
+          (c.serviceCharge ?? 0) +
+          (c.tableCharge ?? 0) +
+          taxAmount -
+          (c.discount ?? 0);
+    });
+  }
+
+  // 🔹 Create Invoice API call
+  Future<void> createInvoice(dynamic order) async {
+    if (order == null) return;
     try {
       loading(true);
-
-      debugPrint("➡️ Create Invoice tapped for Order ID: ${order.id}");
 
       // 🟢 Prepare Items
       List<req.Item> invoiceItems = [];
       for (int i = 0; i < order.items.length; i++) {
-        final item = order.items[i];
         final qty = int.tryParse(itemQtyCtrls[i].text) ?? 0;
-        final price = int.tryParse(itemPriceCtrls[i].text) ?? 0;
+        final price = (double.tryParse(itemPriceCtrls[i].text) ?? 0.0).round();
+        final total =
+            (qty * (double.tryParse(itemPriceCtrls[i].text) ?? 0.0)).round();
 
         invoiceItems.add(
           req.Item(
-            orderId: item.id,
-            menuItemId: item.menuItemId?.id,
+            orderId: order.items[i].id?.toString(),
+            menuItemId: order.items[i].menuItemId?.id,
             name: itemNameCtrls[i].text,
             variantLabel: itemNameCtrls[i].text,
             quantity: qty,
-            priceAtOrderTime: price.toDouble(),
-            total: qty * price.toDouble(),
+            priceAtOrderTime: price,
+            total: total,
           ),
         );
       }
@@ -70,38 +123,38 @@ class InvoiceController extends GetxController {
       req.Charges? invoiceCharges;
       if (order.charges != null) {
         invoiceCharges = req.Charges(
-          subTotal: order.charges!.subTotal?.round(),
-          serviceCharge: order.charges!.serviceCharge?.round(),
-          tableCharge: order.charges!.tableCharge?.round(),
-          discount: order.charges!.discount?.round(),
-          grandTotal: order.charges!.grandTotal?.toDouble(),
-          taxes: order.charges!.taxes?.map((t) {
-            return req.Tax(
-              name: t.name,
-              percentage: t.percentage?.round(),
-              amount: t.amount?.toDouble(),
-            );
-          }).toList(),
+          subTotal: order.charges!.subTotal.toInt(),
+          serviceCharge: order.charges!.serviceCharge.toInt(),
+          tableCharge: order.charges!.tableCharge.toInt(),
+          discount: order.charges!.discount.toInt(),
+          grandTotal: order.charges!.grandTotal.toDouble(),
+          taxes: order.charges!.taxes
+              ?.map((t) {
+                return req.Tax(
+                    name: t.name, percentage: t.percentage, amount: t.amount);
+              })
+              .toList()
+              .cast<req.Tax>(),
         );
       }
 
       // 🟢 Prepare Payment
-      req.Payment? invoicePayment;
-      if (order.payment != null) {
-        invoicePayment = req.Payment(
-          method: order.payment!.method,
-          status: order.payment!.status,
-          transactionId: order.payment!.transactionId,
-          paidAmount: order.payment!.paidAmount?.round(),
-        );
-      }
+      req.Payment invoicePayment = req.Payment(
+        method: selectedPaymentMethod.value.toLowerCase(),
+        status: selectedPaymentMethod.value.toLowerCase() == 'cash'
+            ? 'paid'
+            : 'pending',
+        transactionId: selectedPaymentMethod.value.toLowerCase() != 'cash'
+            ? 'TXN${DateTime.now().millisecondsSinceEpoch}'
+            : 'CASH${DateTime.now().millisecondsSinceEpoch}',
+        paidAmount: order.charges?.grandTotal?.round(),
+      );
 
       // 🟢 Final Request
       final request = req.CreateInvoicesRequest(
         parentOrderId: order.id,
         tableId: order.tableId?.id ?? order.tableId?.tableNumber,
         user: req.User(
-          userId: order.user?.userId,
           name: userNameCtrl.text,
           mobile: userMobileCtrl.text,
         ),
@@ -128,7 +181,7 @@ class InvoiceController extends GetxController {
     }
   }
 
-  // 🔹 get invoices
+  // 🔹 Get invoices list
   Future<void> getInvoices() async {
     try {
       loading(true);
@@ -146,21 +199,21 @@ class InvoiceController extends GetxController {
     }
   }
 
+  // 🔹 Reset Form
   void resetForm() {
     userNameCtrl.clear();
     userMobileCtrl.clear();
-    notesCtrl.clear();
     itemNameCtrls.clear();
     itemQtyCtrls.clear();
     itemPriceCtrls.clear();
     itemTotalCtrls.clear();
+    selectedPaymentMethod('Cash');
   }
 
   @override
   void onClose() {
     userNameCtrl.dispose();
     userMobileCtrl.dispose();
-    notesCtrl.dispose();
     for (var c in [
       ...itemNameCtrls,
       ...itemQtyCtrls,

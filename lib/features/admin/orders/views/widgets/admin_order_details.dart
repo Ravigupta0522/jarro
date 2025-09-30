@@ -258,8 +258,14 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
         Expanded(
           child: PrimaryButton(
             onPressed: () {
-              Get.to(() => const CreateInvoiceScreen(),
-                  binding: BindingsBuilder.put(() => InvoiceController()));
+              final order = controller.selectedOrder.value;
+              if (order != null) {
+                Get.to(
+                  () => const CreateInvoiceScreen(),
+                  binding: BindingsBuilder.put(() => InvoiceController()),
+                  arguments: order,
+                );
+              }
             },
             text: AppStrings.generateInvoice,
           ),

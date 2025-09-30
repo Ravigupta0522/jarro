@@ -1,20 +1,27 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
-import 'package:vfoods/features/admin/categories/views/add_categories.dart';
+import 'package:vfoods/features/admin/categories/views/widgets/add_category_widget.dart';
+
 import '../../../../../core/models/response_model/category/category_response.dart';
 
-class CategoryCard extends GetWidget<CategoriesController> {
+class CategoryCardWidget extends GetWidget<CategoriesController> {
   final Rx<Category> category;
+  final double? width;
 
-  CategoryCard({super.key, required Category category})
-      : category = category.obs;
+  CategoryCardWidget({
+    super.key,
+    required Category category,
+    this.width = 220,
+  }) : category = category.obs;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 220,
-      margin: const EdgeInsets.all(8),
-      padding: const EdgeInsets.all(12),
+      width: width,
+      margin: const EdgeInsets.symmetric(
+        horizontal: 5,
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12),
@@ -33,12 +40,10 @@ class CategoryCard extends GetWidget<CategoriesController> {
       ),
       child: Row(
         children: [
-          // 🔹 Category Image
           buildCategoryImage(category.value.imageUrl),
 
           horizontalSpace12,
 
-          // 🔹 Name, Items & Status
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
