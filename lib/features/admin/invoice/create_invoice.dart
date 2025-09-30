@@ -268,6 +268,8 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                   textEditingController: TextEditingController(
                     text: price.toString(),
                   ),
+                  contentPadding: EdgeInsets.zero,
+                  scrollPadding: EdgeInsets.zero,
                 ),
               ),
               horizontalSpace5,

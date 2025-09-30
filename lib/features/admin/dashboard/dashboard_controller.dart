@@ -13,7 +13,6 @@ class DashboardController extends GetxController {
 
   @override
   void onInit() {
-    fetchInventory();
     if (!kDebugMode) {
       prmData = Uri.base.queryParameters['data'];
     } else {
@@ -26,7 +25,9 @@ class DashboardController extends GetxController {
   }
 
   initializeController() {
-    if (prmData == null) Get.put(SocketService(), permanent: true);
+    if (prmData == null) {
+      Get.put(SocketService(), permanent: true);
+    }
   }
 
   void fetchInventory() async {

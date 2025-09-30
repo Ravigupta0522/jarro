@@ -1,6 +1,9 @@
+import 'dart:math';
+
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart'
     as req;
+import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import '../../../../core/models/response_model/admin_order/create_invoice_response.dart'
     as res;
 
@@ -40,7 +43,7 @@ class InvoiceController extends GetxController {
   }
 
 //create invoice
-  Future<void> handleCreateInvoice(dynamic order) async {
+  Future<void> handleCreateInvoice(AdminOrder order) async {
     try {
       loading(true);
 
@@ -48,14 +51,14 @@ class InvoiceController extends GetxController {
 
       // 🟢 Prepare Items
       List<req.Item> invoiceItems = [];
-      for (int i = 0; i < order.items.length; i++) {
-        final item = order.items[i];
+      for (int i = 0; i < order.items!.length; i++) {
+        final item = order.items![i];
         final qty = int.tryParse(itemQtyCtrls[i].text) ?? 0;
         final price = int.tryParse(itemPriceCtrls[i].text) ?? 0;
 
         invoiceItems.add(
           req.Item(
-            orderId: item.id,
+            orderId: order.id,
             menuItemId: item.menuItemId?.id,
             name: itemNameCtrls[i].text,
             variantLabel: itemNameCtrls[i].text,
@@ -70,11 +73,11 @@ class InvoiceController extends GetxController {
       req.Charges? invoiceCharges;
       if (order.charges != null) {
         invoiceCharges = req.Charges(
-          subTotal: order.charges!.subTotal?.round(),
-          serviceCharge: order.charges!.serviceCharge?.round(),
-          tableCharge: order.charges!.tableCharge?.round(),
-          discount: order.charges!.discount?.round(),
-          grandTotal: order.charges!.grandTotal?.toDouble(),
+          subTotal: order.charges!.subTotal,
+          serviceCharge: order.charges!.serviceCharge,
+          tableCharge: order.charges!.tableCharge,
+          discount: order.charges!.discount,
+          grandTotal: order.charges!.grandTotal,
           taxes: order.charges!.taxes?.map((t) {
             return req.Tax(
               name: t.name,
@@ -89,10 +92,10 @@ class InvoiceController extends GetxController {
       req.Payment? invoicePayment;
       if (order.payment != null) {
         invoicePayment = req.Payment(
-          method: order.payment!.method,
-          status: order.payment!.status,
-          transactionId: order.payment!.transactionId,
-          paidAmount: order.payment!.paidAmount?.round(),
+          method: 'upi',
+          status: 'paid',
+          transactionId: getTransactionId(),
+          paidAmount: order.charges?.grandTotal ?? 0.0,
         );
       }
 
@@ -101,7 +104,6 @@ class InvoiceController extends GetxController {
         parentOrderId: order.id,
         tableId: order.tableId?.id ?? order.tableId?.tableNumber,
         user: req.User(
-          userId: order.user?.userId,
           name: userNameCtrl.text,
           mobile: userMobileCtrl.text,
         ),
@@ -126,6 +128,15 @@ class InvoiceController extends GetxController {
     } finally {
       loading(false);
     }
+  }
+
+  String getTransactionId() {
+    var rng = Random();
+    String code = '';
+    for (var i = 0; i < 10; i++) {
+      code += rng.nextInt(9).toString();
+    }
+    return code;
   }
 
   // 🔹 get invoices
