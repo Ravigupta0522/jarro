@@ -41,10 +41,10 @@ class InvoiceController extends GetxController {
   }
 
   void initControllers() {
-    userNameCtrl.text = order?.user?.name ?? '';
-    userMobileCtrl.text = order?.user?.mobile ?? '';
+    userNameCtrl.text = order.user?.name ?? '';
+    userMobileCtrl.text = order.user?.mobile ?? '';
 
-    order?.items?.forEach((i) {
+    order.items?.forEach((i) {
       final qty = i.quantity ?? 1;
       final price = i.priceAtOrderTime ?? 0;
       final total = qty * price;
@@ -100,8 +100,8 @@ class InvoiceController extends GetxController {
 
       // 🟢 Prepare Items
       List<req.InvoiceOrderItem> invoiceItems = [];
-      for (int i = 0; i < order!.items!.length; i++) {
-        final item = order!.items![i];
+      for (int i = 0; i < order.items!.length; i++) {
+        final item = order.items![i];
         final qty = int.tryParse(itemQtyCtrls[i].text) ?? 0;
         final price = (double.tryParse(itemPriceCtrls[i].text) ?? 0.0).round();
         final total =

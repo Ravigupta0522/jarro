@@ -106,7 +106,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
           child: InvoiceField(
             readOnly: true,
             title: AppStrings.orderNo,
-            controller: TextEditingController(text: order?.orderNumber ?? ''),
+            controller: TextEditingController(text: order.orderNumber ?? ''),
           ),
         ),
         horizontalSpace12,
@@ -115,7 +115,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
             readOnly: true,
             title: AppStrings.invoiceId,
             controller: TextEditingController(
-                text: "INV-${order?.id?.substring(0, 5) ?? ''}"),
+                text: "INV-${order.id?.substring(0, 5) ?? ''}"),
           ),
         ),
       ],
@@ -132,7 +132,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
             readOnly: true,
             title: AppStrings.customerName,
             controller: TextEditingController(
-                text: order?.user?.name ?? controller.userNameCtrl.text),
+                text: order.user?.name ?? controller.userNameCtrl.text),
           ),
         ),
         horizontalSpace12,
@@ -141,7 +141,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
             readOnly: true,
             title: AppStrings.mobile,
             controller: TextEditingController(
-                text: order?.user?.mobile ?? controller.userMobileCtrl.text),
+                text: order.user?.mobile ?? controller.userMobileCtrl.text),
             textAlign: TextAlign.left,
           ),
         ),
@@ -159,7 +159,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
             title: AppStrings.tableNumber,
             controller: TextEditingController(
               text:
-                  order?.tableId?.tableNumber?.capitalizeFirstLetter() ?? "T01",
+                  order.tableId?.tableNumber?.capitalizeFirstLetter() ?? "T01",
             ),
             textAlign: TextAlign.left,
           ),
@@ -202,7 +202,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
 
   Widget menuItemList() {
     final order = controller.order;
-    if (order?.items == null || order!.items!.isEmpty) return const SizedBox();
+    if (order.items == null || order.items!.isEmpty) return const SizedBox();
     return ListView.builder(
       itemCount: order.items!.length,
       shrinkWrap: true,
@@ -268,7 +268,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
 
   // 🔹 Charges Section
   Widget chargesSummary() {
-    final charges = controller.order?.charges;
+    final charges = controller.order.charges;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
