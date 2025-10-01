@@ -35,12 +35,23 @@ class CartBottomButton extends StatelessWidget {
       // 🛑 Agar kuch bhi nahi hai to return direct shrink
       if (child is SizedBox) return child;
 
-      return Align(
-        alignment: Alignment.bottomCenter,
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 16, left: 16, right: 16),
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 16, left: 16, right: 16),
+        child: Container(
+          decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.18),
+                blurRadius: 18,
+                spreadRadius: 2,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
           child: SizedBox(
-              width: MediaQuery.of(context).size.width * 0.6, child: child),
+            width: MediaQuery.of(context).size.width * 0.8,
+            child: child,
+          ),
         ),
       );
     });
@@ -61,7 +72,7 @@ class ItemAddedInCartButton extends StatelessWidget {
     return GestureDetector(
       onTap: () => Get.to(const CartScreen()),
       child: Container(
-        height: 60,
+        height: 50,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
         decoration: BoxDecoration(
           color: AppColors.primary,
@@ -75,15 +86,19 @@ class ItemAddedInCartButton extends StatelessWidget {
           ],
         ),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                  " $totalItems items added",
-                  style: f16BoldWhite,
+                Flexible(
+                  child: Text(
+                    " $totalItems items added",
+                    style: f16BoldWhite,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  ),
                 ),
-                // verticalSpace5,
                 horizontalSpace5,
                 const CircleAvatar(
                   radius: 8,
@@ -96,11 +111,16 @@ class ItemAddedInCartButton extends StatelessWidget {
                 )
               ],
             ),
-            verticalSpace4,
-            const AutoSizeText(
+            verticalSpace3,
+            const Flexible(
+              child: AutoSizeText(
                 "Woohoo! Item added, let’s get this feast started 🍽️",
                 minFontSize: 8,
-                style: f12RegularWhite),
+                style: f12RegularWhite,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         ),
       ),

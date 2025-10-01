@@ -46,7 +46,6 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final banners = widget.banners;
-
     if (banners.isEmpty) {
       return SizedBox(
         height: size.height * 0.30,
@@ -57,7 +56,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
     return Stack(
       children: [
         SizedBox(
-          height: size.height * 0.20,
+          height: size.height * 0.12,
           width: double.infinity,
           child: PageView.builder(
             controller: _controller,
@@ -71,23 +70,29 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
               final banner = banners[bannerIndex];
 
               if (banner.startsWith('http')) {
-                return ClipRRect(
-                  borderRadius: BorderRadius.circular(
-                    16,
-                  ),
-                  child: Image.network(
-                    banner,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(
+                      10,
+                    ),
+                    child: Image.network(
+                      banner,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                    ),
                   ),
                 );
               } else {
-                return ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: Image.asset(
-                    banner,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: Image.asset(
+                      banner,
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                    ),
                   ),
                 );
               }
@@ -96,7 +101,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
         ),
         // Dots indicator
         Positioned(
-          bottom: 8,
+          bottom: 5,
           left: 0,
           right: 0,
           child: Row(
