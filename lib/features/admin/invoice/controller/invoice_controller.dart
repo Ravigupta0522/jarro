@@ -1,6 +1,9 @@
+import 'dart:math';
+
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart'
     as req;
+import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart'
     as res;
 
@@ -55,7 +58,7 @@ class InvoiceController extends GetxController {
     });
   }
 
-// Update item total
+  // Update item total
   void updateItemTotal(int index) {
     final qty = double.tryParse(itemQtyCtrls[index].text) ?? 0.0;
     final price = double.tryParse(itemPriceCtrls[index].text) ?? 0.0;
@@ -92,15 +95,15 @@ class InvoiceController extends GetxController {
     });
   }
 
-  // 🔹 Create Invoice API call
-  Future<void> createInvoice(dynamic order) async {
-    if (order == null) return;
+//create invoice
+  Future<void> handleCreateInvoice(AdminOrder order) async {
     try {
       loading(true);
 
       // 🟢 Prepare Items
       List<req.Item> invoiceItems = [];
       for (int i = 0; i < order.items.length; i++) {
+        final item = order.items[i];
         final qty = int.tryParse(itemQtyCtrls[i].text) ?? 0;
         final price = (double.tryParse(itemPriceCtrls[i].text) ?? 0.0).round();
         final total =
@@ -108,8 +111,8 @@ class InvoiceController extends GetxController {
 
         invoiceItems.add(
           req.Item(
-            orderId: order.items[i].id?.toString(),
-            menuItemId: order.items[i].menuItemId?.id,
+            orderId: item.id,
+            menuItemId: item.menuItemId?.id,
             name: itemNameCtrls[i].text,
             variantLabel: itemNameCtrls[i].text,
             quantity: qty,
@@ -123,18 +126,18 @@ class InvoiceController extends GetxController {
       req.Charges? invoiceCharges;
       if (order.charges != null) {
         invoiceCharges = req.Charges(
-          subTotal: order.charges!.subTotal.toInt(),
-          serviceCharge: order.charges!.serviceCharge.toInt(),
-          tableCharge: order.charges!.tableCharge.toInt(),
-          discount: order.charges!.discount.toInt(),
-          grandTotal: order.charges!.grandTotal.toDouble(),
-          taxes: order.charges!.taxes
-              ?.map((t) {
-                return req.Tax(
-                    name: t.name, percentage: t.percentage, amount: t.amount);
-              })
-              .toList()
-              .cast<req.Tax>(),
+          subTotal: order.charges!.subTotal,
+          serviceCharge: order.charges!.serviceCharge,
+          tableCharge: order.charges!.tableCharge,
+          discount: order.charges!.discount,
+          grandTotal: order.charges!.grandTotal,
+          taxes: order.charges!.taxes?.map((t) {
+            return req.Tax(
+              name: t.name,
+              percentage: t.percentage?.round(),
+              amount: t.amount?.toDouble(),
+            );
+          }).toList(),
         );
       }
 
@@ -179,6 +182,24 @@ class InvoiceController extends GetxController {
     } finally {
       loading(false);
     }
+  }
+
+  String getTransactionId() {
+    var rng = Random();
+    String code = '';
+    for (var i = 0; i < 10; i++) {
+      code += rng.nextInt(9).toString();
+    }
+    return code;
+  }
+
+  String getTransactionId() {
+    var rng = Random();
+    String code = '';
+    for (var i = 0; i < 10; i++) {
+      code += rng.nextInt(9).toString();
+    }
+    return code;
   }
 
   // 🔹 Get invoices list

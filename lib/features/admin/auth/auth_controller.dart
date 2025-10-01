@@ -86,6 +86,7 @@ class AuthController extends GetxController {
   void initializeAdminControllers() {
     Get.put(AdminOrderController(), permanent: true);
     Get.put(AppMenuController(), permanent: true);
+    Get.find<DashboardController>().fetchInventory();
   }
 
   void signIn({bool isLoggedInUser = false}) async {

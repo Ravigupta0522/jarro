@@ -40,6 +40,8 @@ class AppTextField extends StatefulWidget {
   final bool isRequired;
   final int? maxLines;
   final GestureTapCallback? onTap;
+  final EdgeInsetsGeometry? contentPadding;
+  final EdgeInsets? scrollPadding;
 
   const AppTextField({
     super.key,
@@ -82,6 +84,8 @@ class AppTextField extends StatefulWidget {
     this.textInputAction,
     this.maxLines,
     this.onTap,
+    this.contentPadding,
+    this.scrollPadding,
   });
 
   @override
@@ -131,7 +135,8 @@ class _AppTextFieldState extends State<AppTextField> {
         enabled: widget.enabled,
         autofocus: widget.autoFocus,
         textCapitalization: widget.textCapitalization,
-        scrollPadding: const EdgeInsets.only(bottom: 80),
+        scrollPadding:
+            widget.scrollPadding ?? const EdgeInsets.only(bottom: 80),
         autocorrect: widget.autocorrect,
         onEditingComplete: widget.onEditComplete,
         enableSuggestions: widget.enableSuggestions,
@@ -158,7 +163,8 @@ class _AppTextFieldState extends State<AppTextField> {
       hintStyle: widget.hintStyle,
       errorMaxLines: 2,
       isDense: true,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      contentPadding: widget.contentPadding ??
+          const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
     );
   }
 
