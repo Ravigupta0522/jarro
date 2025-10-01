@@ -18,12 +18,12 @@ class JarroHomeScreen extends GetView<UserOrderController> {
       child: AppScaffold(
         body: Stack(
           children: [
-            Column(
-              children: [
-                _buildRestaurantInfoBox(controller),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                  child: HomeBannerSlider(
+            SingleChildScrollView(
+              child: Column(
+                children: [
+                  _buildRestaurantInfoBox(controller),
+                  verticalSpace4,
+                  HomeBannerSlider(
                     banners: [
                       Assets.icons.poster1.path,
                       Assets.icons.poster2.path,
@@ -31,29 +31,27 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                       Assets.icons.poster4.path
                     ],
                   ),
-                ),
-                verticalSpace15,
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CategoryList(),
-                        verticalSpace15,
-                        menuItemList(),
-                      ],
-                    ),
+                  verticalSpace15,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CategoryList(),
+                      verticalSpace15,
+                      menuItemList(),
+                    ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-
-            // 👇 Floating cart button
-            const Positioned(
-              bottom: 10,
-              left: 16,
-              right: 16,
-              child: CartBottomButton(),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.8,
+                  child: const CartBottomButton(),
+                ),
+              ),
             ),
           ],
         ),
@@ -66,54 +64,69 @@ class JarroHomeScreen extends GetView<UserOrderController> {
       () {
         final restaurant = controller.qrInfoResponse.value?.table?.restaurant;
         return Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black12.withOpacity(0.05),
-                  blurRadius: 8,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // Restaurant Name
-                Text(
-                  (restaurant?.name ?? '').capitalizeFirstLetter(),
-                  style: f24BoldBlack,
-                  textAlign: TextAlign.center,
-                ),
-                verticalSpace3,
-                // Address
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 50),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: double.infinity,
+          width: double.infinity,
+          margin: const EdgeInsets.symmetric(horizontal: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+                color: AppColors.primary.withOpacity(0.18), width: 1.2),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primary.withOpacity(0.08),
+                blurRadius: 18,
+                spreadRadius: 2,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.restaurant,
+                      color: AppColors.primary, size: 20),
+                  horizontalSpace4,
+                  Flexible(
+                    child: Text(
+                      (restaurant?.name ?? '').capitalizeFirstLetter(),
+                      style: f20BoldBlack.copyWith(
+                        color: AppColors.primary,
+                        letterSpacing: 0.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
                     ),
+                  ),
+                ],
+              ),
+              verticalSpace3,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.location_on, color: AppColors.red, size: 18),
+                  horizontalSpace4,
+                  Flexible(
                     child: AutoSizeText(
                       (restaurant?.address ?? '').capitalizeFirstLetter(),
                       style: f14RegularGrey,
                       textAlign: TextAlign.center,
                       maxLines: 2,
-                      minFontSize: 13,
-                      maxFontSize: 14,
-                      overflowReplacement: Text(
-                        (restaurant?.address ?? '').capitalizeFirstLetter(),
-                        style: f14RegularGrey,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.visible,
-                      ),
+                      minFontSize: 8,
+                      maxFontSize: 12,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                ),
-              ],
-            ));
+                ],
+              ),
+            ],
+          ),
+        );
       },
     );
   }

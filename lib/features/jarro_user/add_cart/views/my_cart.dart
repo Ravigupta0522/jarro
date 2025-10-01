@@ -57,10 +57,6 @@ class CartScreen extends GetView<UserOrderController> {
 
       return Column(
         children: [
-          const CartAppBar(
-            title: "Your Basket",
-            subtitle: "Almost there! Ready to checkout?",
-          ),
           SingleChildScrollView(
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
@@ -419,66 +415,6 @@ class CartScreen extends GetView<UserOrderController> {
       ),
       isScrollControlled: true,
       backgroundColor: AppColors.transparent,
-    );
-  }
-}
-
-class CartAppBar extends StatelessWidget {
-  final String title;
-  final String? subtitle;
-  const CartAppBar({super.key, required this.title, this.subtitle});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: const BoxDecoration(
-        color: AppColors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 6,
-            offset: Offset(0, 2),
-          )
-        ],
-      ),
-      child: Row(
-        children: [
-          InkWell(
-            onTap: () => Get.back(),
-            borderRadius: BorderRadius.circular(12),
-            child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: AppColors.grey100,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(Icons.arrow_back, color: AppColors.black),
-            ),
-          ),
-          horizontalSpace15,
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: f20BoldBlack),
-              if (subtitle != null)
-                Text(
-                  subtitle!,
-                  style: f14RegularGrey.copyWith(color: AppColors.black60),
-                ),
-            ],
-          ),
-          const Spacer(),
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: AppColors.grey100,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Icon(Icons.shopping_cart, color: AppColors.black),
-          )
-        ],
-      ),
     );
   }
 }

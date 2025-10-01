@@ -38,6 +38,7 @@ class OrderHistoryController extends GetxController {
       var res = await apiService.getUserOrders(mobile: userMobile);
       final orders = res.orders ?? [];
 
+      // If no orders, stop polling and clear
       if (orders.isEmpty) {
         _timer?.cancel();
         orderHistory.clear();
@@ -46,6 +47,15 @@ class OrderHistoryController extends GetxController {
 
       orderHistory.assignAll(orders);
       final latestOrder = orderHistory.first;
+
+      // If latest order is delivered or cancelled, stop polling and clear
+      if (latestOrder.status == OrderStatus.delivered ||
+          latestOrder.status == OrderStatus.cancelled) {
+        _shownOrderStatus.clear();
+        _timer?.cancel();
+        orderHistory.clear();
+        return;
+      }
 
       final key =
           "${latestOrder.orderNumber}-${latestOrder.status?.stringValue}";
@@ -67,14 +77,6 @@ class OrderHistoryController extends GetxController {
             StorageService().setLastShownOrder(key);
           }
         }
-      }
-
-      // ✅ Delivered/Cancelled → polling stop + card clear
-      if (latestOrder.status == OrderStatus.delivered ||
-          latestOrder.status == OrderStatus.cancelled) {
-        _shownOrderStatus.clear();
-        _timer?.cancel();
-        orderHistory.clear();
       }
 
       // 🔄 Agar active order hai aur polling off hai → start again
@@ -127,6 +129,8 @@ class OrderHistoryController extends GetxController {
   // 🔹 Helper functions for title, message, icon, color
   String getTitle(OrderStatus? status) {
     switch (status) {
+      case OrderStatus.pending:
+        return "Order Pending";
       case OrderStatus.preparing:
         return "Order Preparing";
       case OrderStatus.ready:
@@ -142,6 +146,8 @@ class OrderHistoryController extends GetxController {
 
   String getMessage(OrderStatus? status) {
     switch (status) {
+      case OrderStatus.pending:
+        return "is being pending.";
       case OrderStatus.preparing:
         return "is being prepared.";
       case OrderStatus.ready:
@@ -157,6 +163,8 @@ class OrderHistoryController extends GetxController {
 
   IconData getIcon(OrderStatus? status) {
     switch (status) {
+      case OrderStatus.pending:
+        return Icons.pending_actions_sharp;
       case OrderStatus.preparing:
         return Icons.restaurant_menu;
       case OrderStatus.ready:
@@ -172,6 +180,8 @@ class OrderHistoryController extends GetxController {
 
   Color getColor(OrderStatus? status) {
     switch (status) {
+      case OrderStatus.pending:
+        return Colors.orange;
       case OrderStatus.preparing:
         return Colors.orange;
       case OrderStatus.ready:
