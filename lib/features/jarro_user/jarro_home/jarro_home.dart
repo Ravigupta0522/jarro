@@ -22,7 +22,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
               children: [
                 _buildRestaurantInfoBox(controller),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
                   child: HomeBannerSlider(
                     banners: [
                       Assets.icons.poster1.path,
@@ -119,6 +119,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   }
 
   /// ---------------- CATEGORIES ----------------
+  // ignore: non_constant_identifier_names
   Widget CategoryList() {
     return Obx(() {
       if (controller.loading.value) {

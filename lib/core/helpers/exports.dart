@@ -34,6 +34,7 @@ export 'package:vfoods/core/common/widgets/numeric_capacity_picker.dart';
 export 'package:vfoods/core/common/widgets/common_pagination_widget.dart';
 export 'package:vfoods/core/helpers/extentions.dart';
 export 'package:flutter/foundation.dart' hide Category;
+// ignore: depend_on_referenced_packages
 export 'package:http_parser/http_parser.dart';
 export 'package:flutter/foundation.dart' show kIsWeb;
 export 'package:auto_size_text/auto_size_text.dart';

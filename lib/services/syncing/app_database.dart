@@ -1,3 +1,4 @@
+// ignore: depend_on_referenced_packages
 import 'package:path/path.dart' as path;
 import 'package:sembast/sembast_io.dart';
 import 'package:path_provider/path_provider.dart';
