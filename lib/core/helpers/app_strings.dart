@@ -104,7 +104,7 @@ class AppStrings {
 
   //Menu Screen
   static const menu = 'Menu';
-  static const menuItenms = 'Menu Items';
+  static const menuItems = 'Menu Items';
   static const addMenuItems = 'Add Menu Item';
   static const updateMenuItems = "Update Menu Item";
   static const addMenu = 'Add Menu';
@@ -201,6 +201,9 @@ class AppStrings {
   //Admin order Screen
   static const orderheader = 'Order';
   static const orderId = 'Order ID';
+  static const newOrder = 'New Orders';
+  static const pendingOrders = 'Pending Orders';
+  static const deliveredOrders = 'Delivered Orders';
   static const customer = 'Customer';
   static const table = 'Table';
   static const addTable = 'Add Table';

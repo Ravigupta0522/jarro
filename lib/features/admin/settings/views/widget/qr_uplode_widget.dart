@@ -79,6 +79,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
     );
   }
 
+  // ignore: non_constant_identifier_names
   SizedBox UpiTextfield(double contentWidth) {
     return SizedBox(
       width: contentWidth,

@@ -27,7 +27,7 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
                   colors: [AppColors.accentPurple, Color(0xFFAB47BC)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                ).createShader(Rect.fromLTWH(0, 0, 200, 70)),
+                ).createShader(const Rect.fromLTWH(0, 0, 200, 70)),
               shadows: const [
                 Shadow(
                   offset: Offset(2, 2),

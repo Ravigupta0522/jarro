@@ -1,52 +1,54 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/common/widgets/import_file_widget.dart';
 
-class AddCategoryContent extends GetView<CategoriesController> {
-  const AddCategoryContent({super.key});
+class AddCategoriesScreen extends GetView<CategoriesController> {
+  const AddCategoriesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: [
-        if (Helpers.isDesktop) const AdminHeaderWidget(),
-        Padding(
-          padding: const EdgeInsets.all(20),
-          child: AnimatedShimmer(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                topActionButtons(),
-                verticalSpace20,
-                Wrap(
-                  spacing: 20,
-                  runSpacing: 20,
-                  alignment: WrapAlignment.start,
-                  children: [
-                    SizedBox(
-                      width: Helpers.isDesktop ? 400 : double.infinity,
-                      child: nameTextfield(),
-                    ),
-                    SizedBox(
-                      width: Helpers.isDesktop ? 400 : double.infinity,
-                      child: customFilePicker(),
-                    ),
-                  ],
-                ),
-                verticalSpace20,
-                SizedBox(
-                  width: Helpers.isDesktop ? 150 : double.infinity,
-                  child: Obx(
-                    () => PrimaryButton(
-                      onPressed: onSave,
-                      text: isEdit ? AppStrings.update : AppStrings.save,
+    return AppScaffold(
+      body: ListView(
+        children: [
+          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: AnimatedShimmer(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  topActionButtons(),
+                  verticalSpace20,
+                  Wrap(
+                    spacing: 20,
+                    runSpacing: 20,
+                    alignment: WrapAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: Helpers.isDesktop ? 400 : double.infinity,
+                        child: nameTextfield(),
+                      ),
+                      SizedBox(
+                        width: Helpers.isDesktop ? 400 : double.infinity,
+                        child: customFilePicker(),
+                      ),
+                    ],
+                  ),
+                  verticalSpace20,
+                  SizedBox(
+                    width: Helpers.isDesktop ? 150 : double.infinity,
+                    child: Obx(
+                      () => PrimaryButton(
+                        onPressed: onSave,
+                        text: isEdit ? AppStrings.update : AppStrings.save,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

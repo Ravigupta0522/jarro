@@ -1,0 +1,93 @@
+import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/admin/categories/views/widgets/add_category_widget.dart';
+
+import 'category_card_widget.dart';
+
+class CategoriesWidget extends GetView<CategoriesController> {
+  const CategoriesWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        if (Helpers.isDesktop) const AdminHeaderWidget(),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Column(
+              children: [
+                topActionWidget(),
+                verticalSpace10,
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Obx(() {
+                      if (controller.loading()) {
+                        return Helpers.getLoadingWidget();
+                      } else {
+                        return AnimatedShimmer(
+                          isLoading: controller.loading.value,
+                          index: 0,
+                          child: Wrap(
+                            alignment: Helpers.isDesktop
+                                ? WrapAlignment.start
+                                : WrapAlignment.spaceEvenly,
+                            runSpacing: 10,
+                            children: controller.categories
+                                .map((e) => CategoryCardWidget(
+                                      width: Helpers.isMobile
+                                          ? double.infinity
+                                          : 220,
+                                      category: e,
+                                    ))
+                                .toList(),
+                          ),
+                        );
+                      }
+                    }),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Obx(() => CommonPaginationWidget(
+                        totalPage: controller.totalPage(),
+                        currentPage: controller.currentPage(),
+                        totalItem: controller.totalItem(),
+                        limit: controller.limit(),
+                        onPageChanged: (page) {
+                          controller.currentPage(page);
+                          controller.getCategoryList();
+                        },
+                      )),
+                ),
+              ],
+            ),
+          ),
+        )
+      ],
+    );
+  }
+
+  Row topActionWidget() {
+    return Row(
+      children: [
+        Expanded(
+          child: AppTextField(
+            hintText: AppStrings.categoryTextfield,
+            hintStyle: f14RegularLightGrey,
+            suffixIcon: Icons.search,
+            suffixIconColor: Colors.grey,
+            onTextChanged: controller.onSearch,
+          ),
+        ),
+        horizontalSpace10,
+        ActionButtonWidget(
+          onPressed: () {
+            controller.resetController();
+            Get.to(() => const AddCategoriesScreen());
+          },
+          buttonText: AppStrings.addCategories,
+        ),
+      ],
+    );
+  }
+}
