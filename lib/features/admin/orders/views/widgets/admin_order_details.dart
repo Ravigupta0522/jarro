@@ -261,7 +261,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
               final order = controller.selectedOrder.value;
               if (order != null) {
                 Get.to(
-                  () => const CreateInvoiceScreen(),
+                  () => CreateInvoiceScreen(),
                   binding: BindingsBuilder.put(() => InvoiceController()),
                   arguments: order,
                 );

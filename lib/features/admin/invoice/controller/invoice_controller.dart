@@ -20,7 +20,7 @@ class InvoiceController extends GetxController {
       <res.CreateInvoicesResponse>[].obs;
   RxString selectedPaymentMethod = 'Cash'.obs;
   RxBool loading = false.obs;
-  dynamic order;
+  late AdminOrder order;
   Rx<req.Charges> charges = req.Charges(
     subTotal: 0,
     serviceCharge: 0,
@@ -36,17 +36,15 @@ class InvoiceController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    order = Get.arguments;
-    if (order != null) initControllers(order);
+    order = Get.arguments as AdminOrder;
+    initControllers();
   }
 
-  void initControllers(dynamic order) {
-    if (itemNameCtrls.isNotEmpty) return;
+  void initControllers() {
+    userNameCtrl.text = order?.user?.name ?? '';
+    userMobileCtrl.text = order?.user?.mobile ?? '';
 
-    userNameCtrl.text = order.user?.name ?? '';
-    userMobileCtrl.text = order.user?.mobile ?? '';
-
-    order.items?.forEach((i) {
+    order?.items?.forEach((i) {
       final qty = i.quantity ?? 1;
       final price = i.priceAtOrderTime ?? 0;
       final total = qty * price;
@@ -70,16 +68,16 @@ class InvoiceController extends GetxController {
   }
 
   void updateCharges() {
-    int subTotal = 0;
+    double subTotal = 0;
 
     for (var t in itemTotalCtrls) {
-      subTotal += int.tryParse(t.text) ?? 0;
+      subTotal += double.tryParse(t.text) ?? 0;
     }
 
     charges.update((c) {
       if (c == null) return;
 
-      c.subTotal = subTotal.round();
+      c.subTotal = subTotal;
 
       double taxAmount = 0.0;
       c.taxes?.forEach((t) {
@@ -96,22 +94,22 @@ class InvoiceController extends GetxController {
   }
 
 //create invoice
-  Future<void> handleCreateInvoice(AdminOrder order) async {
+  Future<void> handleCreateInvoice() async {
     try {
       loading(true);
 
       // 🟢 Prepare Items
-      List<req.Item> invoiceItems = [];
-      for (int i = 0; i < order.items.length; i++) {
-        final item = order.items[i];
+      List<req.InvoiceOrderItem> invoiceItems = [];
+      for (int i = 0; i < order!.items!.length; i++) {
+        final item = order!.items![i];
         final qty = int.tryParse(itemQtyCtrls[i].text) ?? 0;
         final price = (double.tryParse(itemPriceCtrls[i].text) ?? 0.0).round();
         final total =
             (qty * (double.tryParse(itemPriceCtrls[i].text) ?? 0.0)).round();
 
         invoiceItems.add(
-          req.Item(
-            orderId: item.id,
+          req.InvoiceOrderItem(
+            orderId: order.id,
             menuItemId: item.menuItemId?.id,
             name: itemNameCtrls[i].text,
             variantLabel: itemNameCtrls[i].text,
@@ -182,15 +180,6 @@ class InvoiceController extends GetxController {
     } finally {
       loading(false);
     }
-  }
-
-  String getTransactionId() {
-    var rng = Random();
-    String code = '';
-    for (var i = 0; i < 10; i++) {
-      code += rng.nextInt(9).toString();
-    }
-    return code;
   }
 
   String getTransactionId() {

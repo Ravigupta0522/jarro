@@ -8,7 +8,9 @@ class InvoiceField extends StatelessWidget {
   final double fontSize;
   final Color? fillColor;
   final FontWeight? fontWeight;
-  final ValueChanged<String>? onChanged; // 🔹 Added onChanged callback
+  final ValueChanged<String>? onChanged;
+  final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
 
   const InvoiceField({
     super.key,
@@ -19,7 +21,9 @@ class InvoiceField extends StatelessWidget {
     this.fontSize = 14,
     this.fillColor = AppColors.black87,
     this.fontWeight = FontWeight.w400,
-    this.onChanged, // 🔹 optional
+    this.onChanged,
+    this.keyboardType,
+    this.inputFormatters,
   });
 
   @override
@@ -40,7 +44,9 @@ class InvoiceField extends StatelessWidget {
             color: fillColor,
             fontWeight: fontWeight,
           ),
-          onChanged: onChanged, // 🔹 trigger callback
+          onChanged: onChanged,
+          keyboardType: keyboardType,
+          inputFormatters: inputFormatters,
           decoration: InputDecoration(
             isDense: true,
             contentPadding:

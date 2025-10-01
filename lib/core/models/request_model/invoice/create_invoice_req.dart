@@ -14,7 +14,7 @@ class CreateInvoicesRequest {
   String? parentOrderId;
   String? tableId;
   User? user;
-  List<Item>? items;
+  List<InvoiceOrderItem>? items;
   Charges? charges;
   Payment? payment;
 
@@ -34,7 +34,8 @@ class CreateInvoicesRequest {
         user: json["user"] == null ? null : User.fromJson(json["user"]),
         items: json["items"] == null
             ? []
-            : List<Item>.from(json["items"]!.map((x) => Item.fromJson(x))),
+            : List<InvoiceOrderItem>.from(
+                json["items"]!.map((x) => InvoiceOrderItem.fromJson(x))),
         charges:
             json["charges"] == null ? null : Charges.fromJson(json["charges"]),
         payment:
@@ -54,11 +55,11 @@ class CreateInvoicesRequest {
 }
 
 class Charges {
-  int? subTotal;
+  double? subTotal;
   List<Tax>? taxes;
-  int? serviceCharge;
-  int? tableCharge;
-  int? discount;
+  double? serviceCharge;
+  double? tableCharge;
+  double? discount;
   double? grandTotal;
 
   Charges({
@@ -117,7 +118,7 @@ class Tax {
       };
 }
 
-class Item {
+class InvoiceOrderItem {
   String? orderId;
   String? menuItemId;
   String? name;
@@ -126,7 +127,7 @@ class Item {
   int? priceAtOrderTime;
   int? total;
 
-  Item({
+  InvoiceOrderItem({
     this.orderId,
     this.menuItemId,
     this.name,
@@ -136,7 +137,8 @@ class Item {
     this.total,
   });
 
-  factory Item.fromJson(Map<String, dynamic> json) => Item(
+  factory InvoiceOrderItem.fromJson(Map<String, dynamic> json) =>
+      InvoiceOrderItem(
         orderId: json["orderId"],
         menuItemId: json["menuItemId"],
         name: json["name"],

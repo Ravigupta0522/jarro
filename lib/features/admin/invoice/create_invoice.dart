@@ -1,24 +1,14 @@
+import 'package:flutter/services.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/invoice/controller/invoice_controller.dart';
 import 'package:vfoods/features/admin/invoice/widgets/invoice_textfield.dart';
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
-import '../../../core/models/response_model/admin_order/admin_order_response.dart';
 
 class CreateInvoiceScreen extends GetView<InvoiceController> {
-  const CreateInvoiceScreen({super.key});
+  CreateInvoiceScreen({super.key});
+  final AuthController auth = Get.find<AuthController>();
 
   @override
   Widget build(BuildContext context) {
-    final AdminOrderController adminOrderCtrl =
-        Get.find<AdminOrderController>();
-    final AuthController auth = Get.find<AuthController>();
-    final order = adminOrderCtrl.selectedOrder.value;
-
-    // Initialize controllers if order is selected
-    if (order != null) {
-      controller.initControllers(order);
-    }
-
     return AppScaffold(
       backgroundColor: Colors.grey.shade100,
       body: Column(
@@ -50,23 +40,23 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
                                   children: [
                                     topHeader(auth),
                                     verticalSpace12,
-                                    orderInfoTextfield(order),
+                                    orderInfoTextfield(),
                                     verticalSpace12,
-                                    userInfoTextfield(order),
+                                    userInfoTextfield(),
                                     verticalSpace10,
-                                    tableFields(order),
+                                    tableFields(),
                                     verticalSpace12,
                                     menuItemHeader(),
-                                    menuItemList(order),
+                                    menuItemList(),
                                     verticalSpace10,
-                                    chargesSummary(order),
+                                    chargesSummary(),
                                     const Divider(thickness: 1.2),
                                     verticalSpace10,
                                     paymentStatus(),
                                     verticalSpace30,
                                     Align(
                                       alignment: Alignment.center,
-                                      child: createInvoiceButton(order),
+                                      child: createInvoiceButton(),
                                     ),
                                   ],
                                 ),
@@ -108,7 +98,8 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
   }
 
   // 🔹 Order Info
-  Widget orderInfoTextfield(AdminOrder? order) {
+  Widget orderInfoTextfield() {
+    final order = controller.order;
     return Row(
       children: [
         Expanded(
@@ -132,7 +123,8 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
   }
 
   // 🔹 User Fields
-  Widget userInfoTextfield(AdminOrder? order) {
+  Widget userInfoTextfield() {
+    final order = controller.order;
     return Row(
       children: [
         Expanded(
@@ -158,7 +150,8 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
   }
 
   // 🔹 Table Fields
-  Widget tableFields(AdminOrder? order) {
+  Widget tableFields() {
+    final order = controller.order;
     return Row(
       children: [
         Expanded(
@@ -207,7 +200,8 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
     );
   }
 
-  Widget menuItemList(AdminOrder? order) {
+  Widget menuItemList() {
+    final order = controller.order;
     if (order?.items == null || order!.items!.isEmpty) return const SizedBox();
     return ListView.builder(
       itemCount: order.items!.length,
@@ -273,8 +267,8 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
   }
 
   // 🔹 Charges Section
-  Widget chargesSummary(AdminOrder? order) {
-    final charges = order?.charges;
+  Widget chargesSummary() {
+    final charges = controller.order?.charges;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -310,10 +304,16 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
           SizedBox(
             width: 100,
             child: InvoiceField(
-                controller: controllerField,
-                readOnly: readOnly,
-                textAlign: TextAlign.right,
-                title: null),
+              controller: controllerField,
+              readOnly: readOnly,
+              textAlign: TextAlign.right,
+              title: null,
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
+              ],
+            ),
           ),
         ],
       ),
@@ -345,10 +345,10 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
     );
   }
 
-  Widget createInvoiceButton(AdminOrder? order) {
+  Widget createInvoiceButton() {
     return Obx(() => PrimaryButton(
           onPressed: () {
-            controller.createInvoice(order);
+            controller.handleCreateInvoice();
           },
           text: controller.loading.value
               ? "Processing..."
