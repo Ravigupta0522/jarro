@@ -22,7 +22,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
                     final isDesktop = constraints.maxWidth > 900;
                     return Center(
                       child: SizedBox(
-                        width: isDesktop ? 600 : double.infinity,
+                        width: isDesktop ? 750 : double.infinity,
                         child: Card(
                           elevation: 2,
                           shape: const RoundedRectangleBorder(
@@ -38,13 +38,13 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     topHeader(auth),
-                                    verticalSpace12,
+                                    verticalSpace8,
                                     orderInfoTextfield(),
-                                    verticalSpace12,
+                                    verticalSpace8,
                                     userInfoTextfield(),
                                     verticalSpace10,
                                     tableFields(),
-                                    verticalSpace12,
+                                    verticalSpace8,
                                     menuItemHeader(),
                                     menuItemList(),
                                     verticalSpace10,
@@ -179,7 +179,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
               child: Text(AppStrings.name,
                   style: TextStyle(fontWeight: FontWeight.bold))),
           Expanded(
-              flex: 2,
+              flex: 3,
               child: Text(AppStrings.variant,
                   style: TextStyle(fontWeight: FontWeight.bold))),
           Expanded(
@@ -187,7 +187,7 @@ class CreateInvoiceScreen extends GetView<InvoiceController> {
               child: Text(AppStrings.qty,
                   style: TextStyle(fontWeight: FontWeight.bold))),
           Expanded(
-              flex: 1,
+              flex: 2,
               child: Text(AppStrings.price,
                   style: TextStyle(fontWeight: FontWeight.bold))),
           Expanded(
