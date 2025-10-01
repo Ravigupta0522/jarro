@@ -6,6 +6,8 @@ import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart'
     as res;
+import 'package:vfoods/features/admin/invoice/invoice_preview_screen.dart';
+import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 
 class InvoiceController extends GetxController {
   final apiService = DioClient().apiService;
@@ -168,11 +170,27 @@ class InvoiceController extends GetxController {
 
       final response = await apiService.createInvoice(request);
 
-      debugPrint("✅ Invoice Created: ${response.toJson()}");
+      debugPrint("✅ Invoice Created: \\${response.toJson()}");
 
       invoices.add(response);
       Helpers.showSnackBar("Invoice created successfully ✅");
-      Get.back();
+
+      // Update order status
+      try {
+        if (order.id != null) {
+          final adminOrderController = Get.find<AdminOrderController>();
+
+          await adminOrderController.updateOrderStatus(
+              order.id!, OrderStatus.delivered);
+        }
+      } catch (e) {
+        debugPrint('Failed to update order status: \\${e.toString()}');
+      }
+
+      // Open invoice preview screen with PDF
+      if (response.invoice != null) {
+        Get.to(() => InvoicePreviewScreen(invoiceResponse: response));
+      }
     } catch (e, st) {
       debugPrint("❌ Error creating invoice: $e");
       debugPrintStack(stackTrace: st);
