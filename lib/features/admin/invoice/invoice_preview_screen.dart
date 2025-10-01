@@ -4,6 +4,11 @@ import 'package:printing/printing.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 
+String _formatAmount(num? value) {
+  if (value == null) return '0.00';
+  return value.toStringAsFixed(2);
+}
+
 class InvoicePreviewScreen extends StatefulWidget {
   final CreateInvoicesResponse invoiceResponse;
   const InvoicePreviewScreen({super.key, required this.invoiceResponse});
@@ -36,75 +41,179 @@ class _InvoicePreviewScreenState extends State<InvoicePreviewScreen> {
             children: [
               pw.Center(
                 child: pw.Text(
-                    authController.user.value?.username
-                            ?.capitalizeFirstLetter() ??
-                        '',
-                    textAlign: pw.TextAlign.center,
-                    style: pw.TextStyle(
-                        fontSize: 16, fontWeight: pw.FontWeight.bold)),
+                  authController.user.value?.username
+                          ?.capitalizeFirstLetter() ??
+                      '',
+                  textAlign: pw.TextAlign.center,
+                  style: pw.TextStyle(
+                      fontSize: 16, fontWeight: pw.FontWeight.bold),
+                ),
               ),
               pw.Divider(),
               pw.Text('Invoice ID: \t${invoice.id ?? ''}',
                   style: const pw.TextStyle(fontSize: 10)),
               pw.SizedBox(height: 5),
-              pw.Text('Customer: \t${invoice.user?.name ?? ''}'),
-              pw.Text('Mobile: \t${invoice.user?.mobile ?? ''}'),
               pw.Text(
-                  'Date: \t${DateTime.now().toLocal().toString().split(' ')[0]}'),
+                  'Customer: \t${invoice.user?.name?.capitalizeFirstLetter() ?? ''}',
+                  style: const pw.TextStyle(fontSize: 10)),
+              pw.Text('Mobile: \t${invoice.user?.mobile ?? ''}',
+                  style: const pw.TextStyle(fontSize: 10)),
+              pw.Text(
+                  'Date: \t${Helpers.format(DateTime.now(), pattern: "dd-MM-yyyy")}',
+                  style: const pw.TextStyle(fontSize: 10)),
+              pw.Divider(),
+              pw.Row(
+                crossAxisAlignment: pw.CrossAxisAlignment.end,
+                children: [
+                  pw.Expanded(
+                    flex: 2,
+                    child: pw.Text('No.',
+                        style: pw.TextStyle(
+                            fontStyle: pw.FontStyle.italic,
+                            fontWeight: pw.FontWeight.bold,
+                            fontSize: 8)),
+                  ),
+                  pw.Expanded(
+                    flex: 8,
+                    child: pw.Text('Item',
+                        style: pw.TextStyle(
+                            fontStyle: pw.FontStyle.italic,
+                            fontWeight: pw.FontWeight.bold,
+                            fontSize: 8)),
+                  ),
+                  pw.Expanded(
+                    flex: 3,
+                    child: pw.Text('Qty.',
+                        style: pw.TextStyle(
+                            fontStyle: pw.FontStyle.italic,
+                            fontWeight: pw.FontWeight.bold,
+                            fontSize: 8),
+                        textAlign: pw.TextAlign.right),
+                  ),
+                  pw.Expanded(
+                    flex: 3,
+                    child: pw.Text('Price',
+                        style: pw.TextStyle(
+                            fontStyle: pw.FontStyle.italic,
+                            fontWeight: pw.FontWeight.bold,
+                            fontSize: 8),
+                        textAlign: pw.TextAlign.right),
+                  ),
+                  pw.Expanded(
+                    flex: 3,
+                    child: pw.Text('Amount',
+                        style: pw.TextStyle(
+                            fontStyle: pw.FontStyle.italic,
+                            fontWeight: pw.FontWeight.bold,
+                            fontSize: 8),
+                        textAlign: pw.TextAlign.right),
+                  ),
+                ],
+              ),
+              pw.Container(
+                margin: const pw.EdgeInsets.symmetric(vertical: 2),
+                child: pw.Divider(thickness: 1),
+              ),
+              ...((invoice.items ?? []).asMap().entries.map((entry) {
+                final idx = entry.key;
+                final item = entry.value;
+                return pw.Row(
+                  crossAxisAlignment: pw.CrossAxisAlignment.end,
+                  children: [
+                    pw.Expanded(
+                      flex: 1,
+                      child: pw.Text('${idx + 1}',
+                          style: const pw.TextStyle(fontSize: 10)),
+                    ),
+                    pw.Expanded(
+                      flex: 8,
+                      child: pw.Text(item.name ?? '',
+                          style: const pw.TextStyle(fontSize: 10)),
+                    ),
+                    pw.Expanded(
+                      flex: 3,
+                      child: pw.Text('${item.quantity ?? 0}',
+                          style: const pw.TextStyle(fontSize: 10),
+                          textAlign: pw.TextAlign.right),
+                    ),
+                    pw.Expanded(
+                      flex: 3,
+                      child: pw.Text(_formatAmount(item.priceAtOrderTime),
+                          style: const pw.TextStyle(fontSize: 10),
+                          textAlign: pw.TextAlign.right),
+                    ),
+                    pw.Expanded(
+                      flex: 3,
+                      child: pw.Text(_formatAmount(item.total),
+                          style: const pw.TextStyle(fontSize: 10),
+                          textAlign: pw.TextAlign.right),
+                    ),
+                  ],
+                );
+              })),
+              pw.Container(
+                margin: const pw.EdgeInsets.symmetric(vertical: 2),
+                child: pw.Divider(thickness: 1),
+              ),
+              pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                children: [
+                  pw.Text('Subtotal:', style: const pw.TextStyle(fontSize: 10)),
+                  pw.Text(_formatAmount(invoice.charges?.subTotal),
+                      style: const pw.TextStyle(fontSize: 10)),
+                ],
+              ),
+              ...?invoice.charges?.taxes?.map((tax) => pw.Row(
+                    mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                    children: [
+                      pw.Text('${tax.name} (${tax.percentage}%)',
+                          style: const pw.TextStyle(fontSize: 10)),
+                      pw.Text(_formatAmount(tax.amount),
+                          style: const pw.TextStyle(fontSize: 10)),
+                    ],
+                  )),
+              pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                children: [
+                  pw.Text('Service Charge:',
+                      style: const pw.TextStyle(fontSize: 10)),
+                  pw.Text(_formatAmount(invoice.charges?.serviceCharge),
+                      style: const pw.TextStyle(fontSize: 10)),
+                ],
+              ),
+              pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                children: [
+                  pw.Text('Table Charge:',
+                      style: const pw.TextStyle(fontSize: 10)),
+                  pw.Text(_formatAmount(invoice.charges?.tableCharge),
+                      style: const pw.TextStyle(fontSize: 10)),
+                ],
+              ),
+              pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                children: [
+                  pw.Text('Discount:', style: const pw.TextStyle(fontSize: 10)),
+                  pw.Text(_formatAmount(invoice.charges?.discount),
+                      style: const pw.TextStyle(fontSize: 10)),
+                ],
+              ),
               pw.Divider(),
               pw.Row(
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 children: [
-                  pw.Expanded(
-                      child: pw.Text('Name',
-                          style: pw.TextStyle(
-                              fontSize: 10, fontWeight: pw.FontWeight.bold))),
-                  pw.SizedBox(width: 4),
-                  pw.Text('Qty',
+                  pw.Text('Grand Total:',
                       style: pw.TextStyle(
-                          fontSize: 10, fontWeight: pw.FontWeight.bold)),
-                  pw.SizedBox(width: 8),
-                  pw.Text('Price',
+                          fontWeight: pw.FontWeight.bold, fontSize: 10)),
+                  pw.Text(_formatAmount(invoice.charges?.grandTotal),
                       style: pw.TextStyle(
-                          fontSize: 10, fontWeight: pw.FontWeight.bold)),
-                  pw.SizedBox(width: 8),
-                  pw.Text('Total',
-                      style: pw.TextStyle(
-                          fontSize: 10, fontWeight: pw.FontWeight.bold)),
+                          fontWeight: pw.FontWeight.bold, fontSize: 10)),
                 ],
               ),
-              pw.SizedBox(height: 5),
-              ...?invoice.items?.map((item) => pw.Row(
-                    mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                    children: [
-                      pw.Expanded(
-                          child: pw.Text(item.name ?? '',
-                              style: const pw.TextStyle(fontSize: 10))),
-                      pw.SizedBox(width: 4),
-                      pw.Text('x${item.quantity}',
-                          style: const pw.TextStyle(fontSize: 10)),
-                      pw.SizedBox(width: 8),
-                      pw.Text('${item.priceAtOrderTime}',
-                          style: const pw.TextStyle(fontSize: 10)),
-                      pw.SizedBox(width: 8),
-                      pw.Text('${item.total}',
-                          style: const pw.TextStyle(fontSize: 10)),
-                    ],
-                  )),
-              pw.Divider(),
-              pw.Text('Subtotal: \t${invoice.charges?.subTotal ?? 0}'),
-              ...?invoice.charges?.taxes?.map((tax) => pw.Text(
-                  '${tax.name} (${tax.percentage}%): \t${tax.amount ?? 0}')),
+              pw.SizedBox(height: 8),
               pw.Text(
-                  'Service Charge: \t${invoice.charges?.serviceCharge ?? 0}'),
-              pw.Text('Table Charge: \t${invoice.charges?.tableCharge ?? 0}'),
-              pw.Text('Discount: \t${invoice.charges?.discount ?? 0}'),
-              pw.Divider(),
-              pw.Text('Grand Total: \t${invoice.charges?.grandTotal ?? 0}',
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-              pw.SizedBox(height: 12),
-              pw.Text(
-                  'Payment: ${invoice.payment?.method?.capitalizeFirstLetter() ?? ''} - ${invoice.payment?.status?.capitalizeFirstLetter() ?? ''}'),
+                  'Payment: ${invoice.payment?.method?.capitalizeFirstLetter() ?? ''} - ${invoice.payment?.status?.capitalizeFirstLetter() ?? ''}',
+                  style: const pw.TextStyle(fontSize: 10)),
             ],
           );
         },
@@ -123,19 +232,45 @@ class _InvoicePreviewScreenState extends State<InvoicePreviewScreen> {
             return const Center(child: CircularProgressIndicator());
           }
           final pdfData = snapshot.data!;
-          return Column(
-            children: [
-              Expanded(
-                child: PdfPreview(
-                  build: (format) async => pdfData,
-                  canChangePageFormat: false,
-                  canChangeOrientation: false,
-                  allowPrinting: true,
-                  allowSharing: true,
+          final width = MediaQuery.of(context).size.width;
+          final isDesktop = width > 600;
+          final preview = PdfPreview(
+            build: (format) async => pdfData,
+            canChangePageFormat: false,
+            canChangeOrientation: false,
+            allowPrinting: true,
+            allowSharing: true,
+          );
+          if (isDesktop) {
+            return Center(
+              child: Container(
+                constraints: const BoxConstraints(
+                  maxWidth: 420,
+                  minWidth: 320,
+                  maxHeight: 700,
+                ),
+                margin: const EdgeInsets.only(top: 48, bottom: 24),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.8),
+                      blurRadius: 24,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: SizedBox(
+                  height: 600,
+                  child: preview,
                 ),
               ),
-            ],
-          );
+            );
+          } else {
+            return preview;
+          }
         },
       ),
     );

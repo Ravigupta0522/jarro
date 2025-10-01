@@ -32,7 +32,7 @@ class InvoiceField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (title != null) ...[
-          Text(title!, style: f14BoldBlack.copyWith(color: AppColors.black60)),
+          Text(title!, style: f12BoldBlack.copyWith(color: AppColors.black60)),
           verticalSpace5,
         ],
         TextField(
