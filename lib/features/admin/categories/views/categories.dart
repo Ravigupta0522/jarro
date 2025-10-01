@@ -1,4 +1,4 @@
-import 'package:vfoods/features/admin/categories/views/widgets/categories_content.dart';
+import 'package:vfoods/features/admin/categories/views/widgets/categories_widget.dart';
 import '../../../../core/helpers/exports.dart';
 
 class CategoriesScreen extends GetView<CategoriesController> {
@@ -9,7 +9,7 @@ class CategoriesScreen extends GetView<CategoriesController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const CategoriesContent();
+          return const CategoriesWidget();
         },
       ),
     );

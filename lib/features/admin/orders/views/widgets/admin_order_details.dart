@@ -37,31 +37,60 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   Widget orderIdDateTimeHeader() {
     return cardWrapperBox(
       color: AppColors.primary.withOpacity(0.3),
-      child: Row(
-        children: [
-          Expanded(
-            child: RichText(
-              text: TextSpan(
-                children: [
-                  const TextSpan(
-                      text: AppStrings.orderId_, style: f18BoldBlack),
-                  TextSpan(
-                      text: controller.selectedOrder.value?.orderNumber ?? '',
-                      style: f18BoldBlack.copyWith(color: AppColors.black54)),
-                ],
-              ),
+      child: Helpers.isDesktop
+          ? Row(
+              children: [
+                Expanded(
+                  child: RichText(
+                    text: TextSpan(
+                      children: [
+                        const TextSpan(
+                            text: AppStrings.orderId_, style: f18BoldBlack),
+                        TextSpan(
+                            text: controller.selectedOrder.value?.orderNumber ??
+                                '',
+                            style: f18BoldBlack.copyWith(
+                                color: AppColors.black54)),
+                      ],
+                    ),
+                  ),
+                ),
+                verticalSpace5,
+                Text(
+                  Helpers.format(
+                    controller.selectedOrder.value?.timeStamp?.orderedAt,
+                    pattern: "dd MMM yyyy, hh:mm a",
+                  ),
+                  style: f15RegularBlack,
+                ),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                RichText(
+                  text: TextSpan(
+                    children: [
+                      const TextSpan(
+                          text: AppStrings.orderId_, style: f18BoldBlack),
+                      TextSpan(
+                          text:
+                              controller.selectedOrder.value?.orderNumber ?? '',
+                          style:
+                              f18BoldBlack.copyWith(color: AppColors.black54)),
+                    ],
+                  ),
+                ),
+                verticalSpace5,
+                Text(
+                  Helpers.format(
+                    controller.selectedOrder.value?.timeStamp?.orderedAt,
+                    pattern: "dd MMM yyyy, hh:mm a",
+                  ),
+                  style: f15RegularBlack,
+                ),
+              ],
             ),
-          ),
-          verticalSpace5,
-          Text(
-            Helpers.format(
-              controller.selectedOrder.value?.timeStamp?.orderedAt,
-              pattern: "dd MMM yyyy, hh:mm a",
-            ),
-            style: f15RegularBlack,
-          ),
-        ],
-      ),
     );
   }
 
@@ -258,8 +287,14 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
         Expanded(
           child: PrimaryButton(
             onPressed: () {
-              Get.to(() => const CreateInvoiceScreen(),
-                  binding: BindingsBuilder.put(() => InvoiceController()));
+              final order = controller.selectedOrder.value;
+              if (order != null) {
+                Get.to(
+                  () => CreateInvoiceScreen(),
+                  binding: BindingsBuilder.put(() => InvoiceController()),
+                  arguments: order,
+                );
+              }
             },
             text: AppStrings.generateInvoice,
           ),

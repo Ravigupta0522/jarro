@@ -104,7 +104,7 @@ class AdminInfoWidget extends GetView<AuthController> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(AppStrings.subscription,
+                              const Text(AppStrings.subscription,
                                   style: f18BoldBlack),
                               verticalSpace15,
                               Wrap(

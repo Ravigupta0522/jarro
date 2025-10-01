@@ -34,7 +34,7 @@ class DashboardWidget extends GetView<DashboardController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // titleText("Orders"),
+                  titleText("📦 Orders Status"),
                   verticalSpace5,
                   _ordersSection(),
                   verticalSpace15,
@@ -54,12 +54,10 @@ class DashboardWidget extends GetView<DashboardController> {
     );
   }
 
-  /// 🔹 Section Title
   Widget titleText(String title) {
     return Text(title, style: f18BoldBlack);
   }
 
-  /// 🔹 Orders Section
   Widget _ordersSection() {
     return Obx(() {
       final counts = Get.find<AdminOrderController>().orderCounts.value;
@@ -67,15 +65,15 @@ class DashboardWidget extends GetView<DashboardController> {
       return LayoutBuilder(builder: (context, constraints) {
         return AnimatedShimmer(
           isLoading: controller.loading.value,
-          index: 0,
           child: Wrap(
             spacing: 16,
             runSpacing: 16,
             children: [
               DashboardButton(
+                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
                 iconPath: Assets.svg.newOrder.path,
                 itemCount: counts?.ready.toString() ?? "0",
-                itemName: "New Orders",
+                itemName: AppStrings.newOrder,
                 onTap: () {
                   controller.selectedScreen(HomeScreenType.order);
                   Get.to(
@@ -85,15 +83,17 @@ class DashboardWidget extends GetView<DashboardController> {
                 },
               ),
               DashboardButton(
+                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
                 iconPath: Assets.svg.addOrder.path,
                 itemCount: counts?.pending.toString() ?? "0",
-                itemName: "Pending Orders",
+                itemName: AppStrings.pendingOrders,
                 onTap: () {},
               ),
               DashboardButton(
+                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
                 iconPath: Assets.svg.delivered.path,
                 itemCount: counts?.delivered.toString() ?? "0",
-                itemName: "Delivered Orders",
+                itemName: AppStrings.deliveredOrders,
                 onTap: () {},
               ),
             ],
@@ -117,9 +117,10 @@ class DashboardWidget extends GetView<DashboardController> {
             runSpacing: 16,
             children: [
               DashboardButton(
+                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
                 iconPath: Assets.svg.categories.path,
                 itemCount: "${data?.totalCategories ?? 0}",
-                itemName: "Categories",
+                itemName: AppStrings.categories,
                 onTap: () {
                   controller.selectedScreen(HomeScreenType.categories);
                   Get.to(
@@ -129,9 +130,10 @@ class DashboardWidget extends GetView<DashboardController> {
                 },
               ),
               DashboardButton(
+                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
                 iconPath: Assets.svg.foodProducts.path,
                 itemCount: "${data?.totalMenuItems ?? 0}",
-                itemName: "Menu Items",
+                itemName: AppStrings.menuItems,
                 onTap: () {
                   controller.selectedScreen(HomeScreenType.menu);
                   Get.to(
@@ -141,9 +143,10 @@ class DashboardWidget extends GetView<DashboardController> {
                 },
               ),
               DashboardButton(
+                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
                 iconPath: Assets.svg.tables.path,
                 itemCount: "${data?.totalTables ?? 0}",
-                itemName: "Tables",
+                itemName: AppStrings.tables,
                 onTap: () {
                   controller.selectedScreen(HomeScreenType.tables);
                   Get.to(
@@ -190,7 +193,8 @@ class DashboardWidget extends GetView<DashboardController> {
               child: _popularItemCard(
                 name: item["name"],
                 orders: "${item["orders"]} orders",
-                bgImageUrl: bannerImageUrl,
+                // bgImageUrl: bannerImageUrl,
+                bgImageUrl: item["image"] ?? bannerImageUrl,
               ),
             );
           },
