@@ -4,6 +4,9 @@
 
 import 'dart:convert';
 
+import 'package:vfoods/core/helpers/enums.dart';
+import 'package:vfoods/core/helpers/extentions.dart';
+
 SocketUserOrderStatus socketUserOrderStatusFromJson(String str) =>
     SocketUserOrderStatus.fromJson(json.decode(str));
 
@@ -13,7 +16,7 @@ String socketUserOrderStatusToJson(SocketUserOrderStatus data) =>
 class SocketUserOrderStatus {
   final String? orderId;
   final String? orderNumber;
-  final String? status;
+  final OrderStatus? status;
   final String? message;
   final int? amount;
   final String? tableNumber;
@@ -33,7 +36,7 @@ class SocketUserOrderStatus {
       SocketUserOrderStatus(
         orderId: json["orderId"],
         orderNumber: json["orderNumber"],
-        status: json["status"],
+        status: OrderStatusX.fromString(json["status"] ?? ""),
         message: json["message"],
         amount: json["amount"],
         tableNumber: json["tableNumber"],

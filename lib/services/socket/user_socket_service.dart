@@ -5,6 +5,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 // ignore: library_prefixes
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
+import 'package:vfoods/features/jarro_user/add_cart/widget/order_status_dialog.dart';
 
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
@@ -71,10 +72,18 @@ class UserSocketService extends GetxService {
         // Handle order status changes
         log('Order status update: $data');
         SocketUserOrderStatus order = SocketUserOrderStatus.fromJson(data);
+        _showOrderStatusDialog(order);
         break;
       default:
         log('Unhandled user socket event: $event');
     }
+  }
+
+  void _showOrderStatusDialog(SocketUserOrderStatus order) {
+    Get.dialog(
+      OrderStatusDialog(order: order),
+      barrierDismissible: true,
+    );
   }
 
   void reconnectWithNewCredentials(String mobile, String name) {
