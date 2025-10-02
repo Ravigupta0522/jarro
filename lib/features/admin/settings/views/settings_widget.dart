@@ -113,7 +113,7 @@ class SettinsWidget extends GetView<AdminProfileController> {
   }
 
   Widget profileCard(User user, double contentWidth) {
-    SocketService socketService = Get.find<SocketService>();
+    AdminSocketService socketService = Get.find<AdminSocketService>();
     return Container(
       width: contentWidth,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),

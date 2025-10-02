@@ -9,29 +9,21 @@ class OrderHistoryController extends GetxController {
   final Set<String> _shownOrderStatus = {};
   bool _isDialogShowing = false;
   String? userMobile;
-  Timer? _timer;
+  String? userName;
 
   @override
   void onReady() {
-    getOrderHistory();
     super.onReady();
   }
 
   @override
   void onClose() {
-    _timer?.cancel();
     super.onClose();
-  }
-
-  void startOrderPolling() {
-    _timer?.cancel();
-    _timer = Timer.periodic(const Duration(seconds: 5), (_) {
-      getOrderHistory();
-    });
   }
 
   Future<void> getOrderHistory() async {
     userMobile = StorageService().userMobile;
+    userName = StorageService().userFullName;
     try {
       if (userMobile == null) return;
 
@@ -40,19 +32,17 @@ class OrderHistoryController extends GetxController {
 
       // If no orders, stop polling and clear
       if (orders.isEmpty) {
-        _timer?.cancel();
         orderHistory.clear();
         return;
       }
 
       orderHistory.assignAll(orders);
       final latestOrder = orderHistory.first;
-
+      connectUserSocket();
       // If latest order is delivered or cancelled, stop polling and clear
       if (latestOrder.status == OrderStatus.delivered ||
           latestOrder.status == OrderStatus.cancelled) {
         _shownOrderStatus.clear();
-        _timer?.cancel();
         orderHistory.clear();
         return;
       }
@@ -79,15 +69,23 @@ class OrderHistoryController extends GetxController {
         }
       }
 
-      // 🔄 Agar active order hai aur polling off hai → start again
-      if ((latestOrder.status == OrderStatus.pending ||
-              latestOrder.status == OrderStatus.preparing ||
-              latestOrder.status == OrderStatus.ready) &&
-          (_timer == null || !_timer!.isActive)) {
-        startOrderPolling();
-      }
+      // // 🔄 Agar active order hai aur polling off hai → start again
+      // if ((latestOrder.status == OrderStatus.pending ||
+      //         latestOrder.status == OrderStatus.preparing ||
+      //         latestOrder.status == OrderStatus.ready) &&
+      //     (_timer == null || !_timer!.isActive)) {
+      //   startOrderPolling();
+      // }
     } catch (e) {
       ErrorHandler.handleError(e);
+    }
+  }
+
+  void connectUserSocket() {
+    if (userMobile != null &&
+        UserSocketService.instance.isConnected.value == false) {
+      UserSocketService.instance
+          .initialize(mobile: userMobile!, name: userName ?? '');
     }
   }
 

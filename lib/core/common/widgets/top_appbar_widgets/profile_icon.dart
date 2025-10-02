@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 
-class AppBarProfileIcon extends GetView<SocketService> {
+class AppBarProfileIcon extends GetView<AdminSocketService> {
   const AppBarProfileIcon({super.key});
 
   @override

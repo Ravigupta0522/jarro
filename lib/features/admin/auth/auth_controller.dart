@@ -108,8 +108,8 @@ class AuthController extends GetxController {
         StorageService().setAccessToken(res.token!);
         user(res.user);
         subscriptionUser(res.subscription);
-        if (SocketService.instance.isConnected.isFalse) {
-          SocketService.instance.initialize();
+        if (AdminSocketService.instance.isConnected.isFalse) {
+          AdminSocketService.instance.initialize();
         }
 
         if (isLoggedInUser) {

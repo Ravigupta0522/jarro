@@ -147,7 +147,7 @@ class UserOrderController extends GetxController {
       Get.back();
       menuCartList.clear();
       menuList.refresh();
-      orderHistoryController.startOrderPolling();
+      orderHistoryController.getOrderHistory();
     } catch (e) {
       Helpers.dismissLoadingWidget();
 
