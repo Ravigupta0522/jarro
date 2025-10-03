@@ -229,7 +229,7 @@ class UserOrderDetails extends GetView<OrderHistoryController> {
             horizontalSpace15,
             Expanded(
               child: Text(
-                "${AppStrings.yourOrderIsCurrently} ${latestOrder.status?.stringValue.camelCase}",
+                "${AppStrings.yourOrderIsCurrently} ${latestOrder.status?.label}",
                 style: f15BoldBlack.copyWith(color: AppColors.white),
               ),
             )

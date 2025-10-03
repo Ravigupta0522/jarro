@@ -8,8 +8,8 @@ import 'package:vfoods/core/models/response_model/user_order/socket_order_model.
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/new_order_dialog_widget.dart';
 
-class SocketService extends GetxService {
-  static SocketService get instance => Get.find<SocketService>();
+class AdminSocketService extends GetxService {
+  static AdminSocketService get instance => Get.find<AdminSocketService>();
   late IO.Socket socket;
   RxBool isConnected = false.obs;
   @override

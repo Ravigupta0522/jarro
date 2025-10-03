@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/services/socket/user_socket_service.dart';
 
 import '../../../core/models/response_model/inventory/inventory_response.dart';
 
@@ -17,7 +18,7 @@ class DashboardController extends GetxController {
       prmData = Uri.base.queryParameters['data'];
     } else {
       // comment this line to open admin panel
-      // prmData = '747157090561874529127953';
+      prmData = '747157090561874529127953';
     }
     initializeController();
 
@@ -26,7 +27,9 @@ class DashboardController extends GetxController {
 
   initializeController() {
     if (prmData == null) {
-      Get.put(SocketService(), permanent: true);
+      Get.put(AdminSocketService(), permanent: true);
+    } else {
+      Get.put(UserSocketService(), permanent: true);
     }
   }
 
