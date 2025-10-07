@@ -8,7 +8,7 @@ class UserInvoiceScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Invoices'),
-        backgroundColor: AppColors.primary,
+        backgroundColor: AppColors.green,
         foregroundColor: Colors.white,
       ),
       body: ListView(

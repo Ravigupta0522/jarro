@@ -46,7 +46,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
             Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 16),
+                padding: const EdgeInsets.only(bottom: 10),
                 child: SizedBox(
                   width: MediaQuery.of(context).size.width * 0.8,
                   child: const CartBottomButton(),

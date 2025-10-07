@@ -53,10 +53,6 @@ class OrderStatusDialog extends StatelessWidget {
     );
   }
 
-  String _formatDateTime(DateTime dateTime) {
-    return '${dateTime.day}/${dateTime.month}/${dateTime.year} ${dateTime.hour}:${dateTime.minute.toString().padLeft(2, '0')}';
-  }
-
   Widget _buildDialogRow(String label, String value,
       {bool singleLine = false}) {
     return Row(
