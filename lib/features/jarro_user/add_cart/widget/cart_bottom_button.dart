@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/jarro_user/add_cart/views/prepration_details.dart';
 import 'package:vfoods/features/jarro_user/add_cart/views/my_cart.dart';
+import 'package:vfoods/features/jarro_user/add_cart/views/prepration_details.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 
@@ -13,58 +13,28 @@ class CartBottomButton extends StatelessWidget {
     final orderHistoryController = Get.find<OrderHistoryController>();
 
     return Obx(() {
-      Widget child;
-
-      // 1️⃣ If cart has items, show cart button
+      // Show cart button if items exist, else show order status, else nothing
       if (userOrderController.menuCartList.isNotEmpty) {
         final totalItems = userOrderController.menuCartList.fold<int>(
           0,
           (sum, item) => sum + item.quantity,
         );
-        child = ItemAddedInCartButton(totalItems: totalItems);
+        return _BottomButtonContainer(
+          child: ItemAddedInCartButton(totalItems: totalItems),
+        );
+      } else if (orderHistoryController.getFirstActiveOrderStatus != null) {
+        return const _BottomButtonContainer(
+          child: OrderStatusBottomButton(),
+        );
+      } else {
+        return const SizedBox.shrink();
       }
-      // 2️⃣ If there is an active order, show order status button
-      else if (orderHistoryController.getFirstActiveOrderStatus != null) {
-        child = const OrderStatusBottomButton();
-      }
-      // 3️⃣ Else hide
-      else {
-        child = const SizedBox.shrink();
-      }
-
-      // 🛑 Agar kuch bhi nahi hai to return direct shrink
-      if (child is SizedBox) return child;
-
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 16, left: 16, right: 16),
-        child: Container(
-          decoration: BoxDecoration(
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.18),
-                blurRadius: 18,
-                spreadRadius: 2,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: SizedBox(
-            width: MediaQuery.of(context).size.width * 0.8,
-            child: child,
-          ),
-        ),
-      );
     });
   }
 }
 
-// Button shown when items are added to the cart
 class ItemAddedInCartButton extends StatelessWidget {
-  const ItemAddedInCartButton({
-    super.key,
-    required this.totalItems,
-  });
-
+  const ItemAddedInCartButton({super.key, required this.totalItems});
   final int totalItems;
 
   @override
@@ -72,7 +42,7 @@ class ItemAddedInCartButton extends StatelessWidget {
     return GestureDetector(
       onTap: () => Get.to(const CartScreen()),
       child: Container(
-        height: 50,
+        height: 60,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
         decoration: BoxDecoration(
           color: AppColors.primary,
@@ -91,13 +61,11 @@ class ItemAddedInCartButton extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Flexible(
-                  child: Text(
-                    " $totalItems items added",
-                    style: f16BoldWhite,
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                  ),
+                Text(
+                  " $totalItems items added",
+                  style: f16BoldWhite,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
                 ),
                 horizontalSpace5,
                 const CircleAvatar(
@@ -111,17 +79,43 @@ class ItemAddedInCartButton extends StatelessWidget {
                 )
               ],
             ),
-            verticalSpace3,
-            const Flexible(
-              child: AutoSizeText(
-                "Woohoo! Item added, let’s get this feast started 🍽️",
-                minFontSize: 8,
-                style: f12RegularWhite,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+            const AutoSizeText(
+              "Woohoo! Item added, let’s get this feast started 🍽️",
+              minFontSize: 8,
+              style: f12RegularWhite,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+// Common container for bottom button with shadow and padding
+class _BottomButtonContainer extends StatelessWidget {
+  final Widget child;
+  const _BottomButtonContainer({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10, left: 16, right: 16),
+      child: Container(
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.18),
+              blurRadius: 18,
+              spreadRadius: 2,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: SizedBox(
+          width: MediaQuery.of(context).size.width * 0.8,
+          child: child,
         ),
       ),
     );
@@ -139,12 +133,12 @@ class OrderStatusBottomButton extends StatelessWidget {
       final orderStatus =
           orderController.getFirstActiveOrderStatus ?? OrderStatus.pending;
 
-      final statusColor = _getStatusColor(orderStatus);
+      final statusColor = orderController.getColor(orderStatus);
       final titleText = _getTitleText(orderStatus);
       final messageText = _getMessageText(orderStatus);
 
       return GestureDetector(
-        onTap: () => Get.to(() => const UserOrderDetails()),
+        onTap: () => Get.to(() => const PreprationDetails()),
         child: Container(
           height: 60,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
@@ -184,21 +178,7 @@ class OrderStatusBottomButton extends StatelessWidget {
   }
 
 // ------------------- Helper Functions -------------------
-  Color _getStatusColor(OrderStatus status) {
-    switch (status) {
-      case OrderStatus.pending:
-        return Colors.orange;
-      case OrderStatus.preparing:
-        return Colors.blue;
-      case OrderStatus.ready:
-        return Colors.green;
-      case OrderStatus.delivered:
-      case OrderStatus.cancelled:
-        return Colors.transparent; // won't show
-      default:
-        return Colors.grey;
-    }
-  }
+  // Color now comes from orderController.getColor
 
   String _getTitleText(OrderStatus status) {
     switch (status) {

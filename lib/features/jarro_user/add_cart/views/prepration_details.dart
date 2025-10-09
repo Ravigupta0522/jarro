@@ -3,8 +3,8 @@ import 'package:vfoods/core/models/response_model/user_order/order_history_respo
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
 
-class UserOrderDetails extends GetView<OrderHistoryController> {
-  const UserOrderDetails({super.key});
+class PreprationDetails extends GetView<OrderHistoryController> {
+  const PreprationDetails({super.key});
 
   @override
   Widget build(BuildContext context) {
