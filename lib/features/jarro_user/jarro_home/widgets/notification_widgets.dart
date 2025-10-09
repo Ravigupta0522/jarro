@@ -5,7 +5,13 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppScaffold(
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Notifications"),
+        backgroundColor: AppColors.green,
+        foregroundColor: AppColors.white,
+        elevation: 1,
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: const [

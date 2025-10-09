@@ -46,9 +46,19 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final banners = widget.banners;
+    // Responsive height: mobile = 0.12, tablet/desktop = 0.25
+    double sliderHeight;
+    if (size.width >= 900) {
+      sliderHeight = size.height * 0.25;
+    } else if (size.width >= 600) {
+      sliderHeight = size.height * 0.20;
+    } else {
+      sliderHeight = size.height * 0.15;
+    }
+
     if (banners.isEmpty) {
       return SizedBox(
-        height: size.height * 0.30,
+        height: sliderHeight,
         child: const Center(child: Text("No banners available")),
       );
     }
@@ -56,7 +66,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
     return Stack(
       children: [
         SizedBox(
-          height: size.height * 0.12,
+          height: sliderHeight,
           width: double.infinity,
           child: PageView.builder(
             controller: _controller,
