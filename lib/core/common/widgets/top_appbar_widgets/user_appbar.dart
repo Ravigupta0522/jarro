@@ -2,9 +2,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_notification_icon.dart';
 import 'package:vfoods/features/jarro_user/add_cart/views/my_cart.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/notification_widgets.dart';
 import 'package:vfoods/features/jarro_user/invoice/user_invoice_screen.dart';
-import 'package:vfoods/services/socket/user_socket_service.dart';
 
 import '../../../../features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
 import '../../../helpers/exports.dart';
