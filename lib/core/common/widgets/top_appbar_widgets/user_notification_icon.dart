@@ -6,7 +6,6 @@ class UserNotificationIcon extends GetView<UserSocketService> {
 
   @override
   Widget build(BuildContext context) {
-    print(controller.isConnected());
     return GestureDetector(
       onTap: () => Get.to(() => const NotificationScreen()),
       child: Stack(

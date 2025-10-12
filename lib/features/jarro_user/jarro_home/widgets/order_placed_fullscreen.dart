@@ -37,7 +37,7 @@ class OrderPlacedFullScreen extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 32),
+                padding: const EdgeInsets.symmetric(horizontal: 32),
                 child: SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(

@@ -1,8 +1,6 @@
 import 'dart:async';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
-import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
-import 'package:vfoods/features/jarro_user/payment/payment.dart';
 
 class OrderHistoryController extends GetxController {
   final apiService = DioClient().apiService;

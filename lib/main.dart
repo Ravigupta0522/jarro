@@ -1,14 +1,13 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/splash/splash.dart';
-import 'features/jarro_user/notifications/controller/fmc_controller.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await GetStorage.init();
 
-  final fcmController = FcmController();
-  await fcmController.initialize();
+  // final fcmController = FcmController();
+  // await fcmController.initialize();
 
   runApp(const MyApp());
 }
