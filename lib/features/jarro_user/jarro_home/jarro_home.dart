@@ -1,10 +1,10 @@
+import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_appbar.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/image_slider.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
-import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
 import 'widgets/category_menu_widget.dart';
 
 class JarroHomeScreen extends GetView<UserOrderController> {
@@ -29,8 +29,13 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                   ),
                   child: Column(
                     children: [
+                      if (Helpers.isDesktop) const UserHeaderWidget(),
+                      if (Helpers.isDesktop) verticalSpace20,
                       _buildRestaurantInfoBox(controller),
-                      verticalSpace4,
+                      if (Helpers.isDesktop)
+                        verticalSpace10
+                      else
+                        verticalSpace5,
                       HomeBannerSlider(
                         banners: [
                           Assets.icons.poster1.path,
@@ -40,12 +45,6 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                         ],
                       ),
                       verticalSpace15,
-                      PrimaryButton(
-                          onPressed: () {
-                            var ctrl = Get.put(PaymentController());
-                            ctrl.launchUPI();
-                          },
-                          text: "Test Button"),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

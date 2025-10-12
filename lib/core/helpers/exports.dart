@@ -40,3 +40,4 @@ export 'package:flutter/foundation.dart' show kIsWeb;
 export 'package:auto_size_text/auto_size_text.dart';
 export 'package:vfoods/core/common/widgets/animated_shimmer.dart';
 export 'package:vfoods/services/socket/user_socket_service.dart';
+export 'package:lottie/lottie.dart';

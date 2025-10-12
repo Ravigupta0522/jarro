@@ -145,7 +145,10 @@ class UserOrderController extends GetxController {
       );
       await apiService.placeOrder(request);
       Helpers.dismissLoadingWidget();
-      Get.to(() => const OrderPlacedFullScreen());
+      Get.back();
+      Future.delayed(const Duration(milliseconds: 250), () {
+        Get.to(() => const OrderPlacedFullScreen());
+      });
       menuCartList.clear();
       menuList.refresh();
       orderHistoryController.getOrderHistory();

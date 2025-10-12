@@ -16,10 +16,6 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
-  /// File path: assets/icons/Cooking.json
-  LottieGenImage get cooking =>
-      const LottieGenImage('assets/icons/Cooking.json');
-
   /// File path: assets/icons/background.jpg
   AssetGenImage get background =>
       const AssetGenImage('assets/icons/background.jpg');
@@ -33,10 +29,6 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/logo.png
   AssetGenImage get logo => const AssetGenImage('assets/icons/logo.png');
-
-  /// File path: assets/icons/order_placed.json
-  LottieGenImage get orderPlaced =>
-      const LottieGenImage('assets/icons/order_placed.json');
 
   /// File path: assets/icons/pizza.jpg
   AssetGenImage get pizza => const AssetGenImage('assets/icons/pizza.jpg');
@@ -60,13 +52,11 @@ class $AssetsIconsGen {
   AssetGenImage get user => const AssetGenImage('assets/icons/user.jpg');
 
   /// List of all assets
-  List<dynamic> get values => [
-        cooking,
+  List<AssetGenImage> get values => [
         background,
         burger,
         forgotPasswordBanner,
         logo,
-        orderPlaced,
         pizza,
         poster1,
         poster2,
@@ -75,6 +65,25 @@ class $AssetsIconsGen {
         qr,
         user
       ];
+}
+
+class $AssetsLottieGen {
+  const $AssetsLottieGen();
+
+  /// File path: assets/lottie/coking.json
+  LottieGenImage get coking =>
+      const LottieGenImage('assets/lottie/coking.json');
+
+  /// File path: assets/lottie/empty_cart.json
+  LottieGenImage get emptyCart =>
+      const LottieGenImage('assets/lottie/empty_cart.json');
+
+  /// File path: assets/lottie/order_placed.json
+  LottieGenImage get orderPlaced =>
+      const LottieGenImage('assets/lottie/order_placed.json');
+
+  /// List of all assets
+  List<LottieGenImage> get values => [coking, emptyCart, orderPlaced];
 }
 
 class $AssetsSvgGen {
@@ -196,6 +205,7 @@ class Assets {
   Assets._();
 
   static const $AssetsIconsGen icons = $AssetsIconsGen();
+  static const $AssetsLottieGen lottie = $AssetsLottieGen();
   static const $AssetsSvgGen svg = $AssetsSvgGen();
 }
 

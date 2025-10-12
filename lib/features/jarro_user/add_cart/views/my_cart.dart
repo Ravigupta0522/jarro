@@ -10,7 +10,7 @@ class CartScreen extends GetView<UserOrderController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Your Basket"),
+        title: const Text("My Cart"),
         backgroundColor: AppColors.green,
         foregroundColor: AppColors.white,
         elevation: 1,
@@ -30,8 +30,12 @@ class CartScreen extends GetView<UserOrderController> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.shopping_cart_outlined,
-                      size: 80, color: AppColors.grey400),
+                  Lottie.asset(
+                    Assets.lottie.emptyCart.path,
+                    width: 200,
+                    height: 200,
+                    repeat: true,
+                  ),
                   verticalSpace20,
                   const Text(
                     AppStrings.yourBasketEmpty,

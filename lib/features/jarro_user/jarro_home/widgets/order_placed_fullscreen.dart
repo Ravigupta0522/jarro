@@ -15,10 +15,10 @@ class OrderPlacedFullScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Lottie.asset(
-                Assets.icons.orderPlaced.path,
+                Assets.lottie.orderPlaced.path,
                 width: 260,
                 height: 260,
-                repeat: false,
+                repeat: true,
               ),
               const SizedBox(height: 32),
               const Text(

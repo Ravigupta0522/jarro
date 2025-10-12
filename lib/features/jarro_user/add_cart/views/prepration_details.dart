@@ -21,6 +21,12 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
           child: Column(
             children: [
               orderStatus(),
+              Lottie.asset(
+                Assets.lottie.coking.path,
+                width: 200,
+                height: 150,
+                repeat: true,
+              ),
               verticalSpace10,
               orderItems(items),
               verticalSpace10,
