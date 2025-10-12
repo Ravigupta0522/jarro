@@ -4,6 +4,7 @@ import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.da
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/image_slider.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
+import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
 import 'widgets/category_menu_widget.dart';
 
 class JarroHomeScreen extends GetView<UserOrderController> {
@@ -39,6 +40,12 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                         ],
                       ),
                       verticalSpace15,
+                      PrimaryButton(
+                          onPressed: () {
+                            var ctrl = Get.put(PaymentController());
+                            ctrl.launchUPI();
+                          },
+                          text: "Test Button"),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

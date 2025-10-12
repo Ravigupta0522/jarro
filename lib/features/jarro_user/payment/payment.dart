@@ -1,4 +1,3 @@
-import 'package:upi_india/upi_india.dart';
 import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
 import '../../../core/helpers/exports.dart';
 import 'widgets/payment_info_expansion_card.dart';
@@ -43,7 +42,7 @@ class PaymentScreen extends GetView<PaymentController> {
 
               // ✅ Installed UPI Apps Section
               _buildSectionTitle('Pay with Installed UPI Apps'),
-              _buildUpiAppsList(),
+              // _buildUpiAppsList(),
 
               verticalSpace20,
 
@@ -142,45 +141,45 @@ class PaymentScreen extends GetView<PaymentController> {
   }
 
   /// Installed UPI Apps
-  Widget _buildUpiAppsList() {
-    return FutureBuilder<List<UpiApp>>(
-      future: controller.appsFuture,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        if (snapshot.hasError || !snapshot.hasData || snapshot.data!.isEmpty) {
-          return const Center(child: Text("No UPI apps found"));
-        }
+  // Widget _buildUpiAppsList() {
+  //   return FutureBuilder<List<UpiApp>>(
+  //     future: controller.appsFuture,
+  //     builder: (context, snapshot) {
+  //       if (snapshot.connectionState != ConnectionState.done) {
+  //         return const Center(child: CircularProgressIndicator());
+  //       }
+  //       if (snapshot.hasError || !snapshot.hasData || snapshot.data!.isEmpty) {
+  //         return const Center(child: Text("No UPI apps found"));
+  //       }
 
-        return Wrap(
-          spacing: 12,
-          runSpacing: 12,
-          alignment: WrapAlignment.center,
-          children: snapshot.data!.map((app) {
-            return InkWell(
-              onTap: () => controller.initiateUpiPayment(app),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.memory(
-                    app.icon,
-                    width: 60,
-                    height: 60,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    app.name,
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                ],
-              ),
-            );
-          }).toList(),
-        );
-      },
-    );
-  }
+  //       return Wrap(
+  //         spacing: 12,
+  //         runSpacing: 12,
+  //         alignment: WrapAlignment.center,
+  //         children: snapshot.data!.map((app) {
+  //           return InkWell(
+  //             onTap: () => controller.initiateUpiPayment(app),
+  //             child: Column(
+  //               mainAxisSize: MainAxisSize.min,
+  //               children: [
+  //                 Image.memory(
+  //                   app.icon,
+  //                   width: 60,
+  //                   height: 60,
+  //                 ),
+  //                 const SizedBox(height: 6),
+  //                 Text(
+  //                   app.name,
+  //                   style: const TextStyle(fontSize: 12),
+  //                 ),
+  //               ],
+  //             ),
+  //           );
+  //         }).toList(),
+  //       );
+  //     },
+  //   );
+  // }
 
   /// UPI Section
   Widget _buildUpiSection() {
