@@ -7,6 +7,7 @@ import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/widgets/order_placed_fullscreen.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bottom_sheet.dart';
 
 class UserOrderController extends GetxController {
@@ -144,7 +145,7 @@ class UserOrderController extends GetxController {
       );
       await apiService.placeOrder(request);
       Helpers.dismissLoadingWidget();
-      Get.back();
+      Get.to(() => const OrderPlacedFullScreen());
       menuCartList.clear();
       menuList.refresh();
       orderHistoryController.getOrderHistory();

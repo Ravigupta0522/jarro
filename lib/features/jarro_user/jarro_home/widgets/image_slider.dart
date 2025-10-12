@@ -46,14 +46,14 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final banners = widget.banners;
-    // Responsive height: mobile = 0.12, tablet/desktop = 0.25
+
     double sliderHeight;
     if (size.width >= 900) {
-      sliderHeight = size.height * 0.25;
+      sliderHeight = size.height * 0.30;
     } else if (size.width >= 600) {
-      sliderHeight = size.height * 0.20;
+      sliderHeight = size.height * 0.25;
     } else {
-      sliderHeight = size.height * 0.15;
+      sliderHeight = size.height * 0.20;
     }
 
     if (banners.isEmpty) {
@@ -83,9 +83,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10.0),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(
-                      10,
-                    ),
+                    borderRadius: BorderRadius.circular(10),
                     child: Image.network(
                       banner,
                       fit: BoxFit.cover,

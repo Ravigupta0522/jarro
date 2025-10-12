@@ -19,28 +19,37 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         body: Stack(
           children: [
             SingleChildScrollView(
-              child: Column(
-                children: [
-                  _buildRestaurantInfoBox(controller),
-                  verticalSpace4,
-                  HomeBannerSlider(
-                    banners: [
-                      Assets.icons.poster1.path,
-                      Assets.icons.poster2.path,
-                      Assets.icons.poster3.path,
-                      Assets.icons.poster4.path
-                    ],
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.of(context).size.width < 600
+                        ? double.infinity
+                        : 1200,
                   ),
-                  verticalSpace15,
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Column(
                     children: [
-                      CategoryList(),
+                      _buildRestaurantInfoBox(controller),
+                      verticalSpace4,
+                      HomeBannerSlider(
+                        banners: [
+                          Assets.icons.poster1.path,
+                          Assets.icons.poster2.path,
+                          Assets.icons.poster3.path,
+                          Assets.icons.poster4.path
+                        ],
+                      ),
                       verticalSpace15,
-                      menuItemList(),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CategoryList(),
+                          verticalSpace15,
+                          menuItemList(),
+                        ],
+                      ),
                     ],
                   ),
-                ],
+                ),
               ),
             ),
             Align(

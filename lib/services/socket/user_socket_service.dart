@@ -6,6 +6,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
 import 'package:vfoods/features/jarro_user/add_cart/widget/order_status_dialog.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
@@ -14,11 +15,6 @@ class UserSocketService extends GetxService {
 
   String? userMobile;
   String? userName;
-
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   Future<void> initialize(
       {required String mobile, required String name}) async {
@@ -80,6 +76,7 @@ class UserSocketService extends GetxService {
   }
 
   void _showOrderStatusDialog(SocketUserOrderStatus order) {
+    Get.find<OrderHistoryController>().getOrderHistory();
     Get.dialog(
       OrderStatusDialog(order: order),
       barrierDismissible: true,
