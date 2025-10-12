@@ -1,10 +1,9 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
 
-class PreprationDetails extends GetView<OrderHistoryController> {
-  const PreprationDetails({super.key});
+class PrepaarationDetails extends GetView<OrderHistoryController> {
+  const PrepaarationDetails({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -54,8 +53,8 @@ class PreprationDetails extends GetView<OrderHistoryController> {
   }
 
   Widget summary(String? specialInstructions) {
-    if (specialInstructions == null || specialInstructions.isEmpty) {
-      return const SizedBox.shrink(); // Kuch bhi show nahi hoga
+    if (specialInstructions == null || specialInstructions.trim().isEmpty) {
+      return const SizedBox.shrink();
     }
 
     return Column(
@@ -68,12 +67,12 @@ class PreprationDetails extends GetView<OrderHistoryController> {
               const Icon(Icons.notes, color: AppColors.orange),
               horizontalSpace15,
               Expanded(
-                child: Text(specialInstructions, style: f15RegularWhite),
+                child: Text(specialInstructions, style: f15RegularBlack),
               ),
             ],
           ),
         ),
-        verticalSpace20, // Space below card
+        verticalSpace20,
       ],
     );
   }
@@ -147,7 +146,7 @@ class PreprationDetails extends GetView<OrderHistoryController> {
       children: [
         GestureDetector(
           onTap: () {
-            Get.to(() => const JarroHomeScreen());
+            Get.close(1);
             // Get.back();
           },
           child: Container(

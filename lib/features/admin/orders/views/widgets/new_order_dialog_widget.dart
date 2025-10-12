@@ -73,10 +73,23 @@ class NewOrderDialogWidget extends StatelessWidget {
                                   const Divider(height: 1),
                               itemBuilder: (context, index) {
                                 var item = order.items![index];
+
                                 return ListTile(
                                   dense: true,
-                                  title: Text(item.name ?? "Unknown"),
-                                  subtitle: Text("Qty: ${item.quantity ?? 0}"),
+                                  title: Text(
+                                    item.name?.capitalizeFirstLetter() ??
+                                        'Unknown',
+                                    style: const TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  subtitle: Row(
+                                    children: [
+                                      Text("Qty: ${item.quantity ?? 0} "),
+                                    ],
+                                  ),
                                   trailing: Text(
                                     "₹${item.priceAtOrderTime ?? 0}",
                                     style: f12BoldBlack,

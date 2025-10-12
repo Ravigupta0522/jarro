@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:flutter/services.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:vfoods/core/common/widgets/loading_dialog.dart';
 import 'exports.dart';
@@ -169,6 +170,10 @@ class Helpers {
       final years = (diff.inDays / 365).floor();
       return "$years year${years > 1 ? 's' : ''} ago";
     }
+  }
+
+  static void copyToClipboard(String value) {
+    Clipboard.setData(ClipboardData(text: value));
   }
 }
 

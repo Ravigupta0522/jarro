@@ -1,4 +1,5 @@
 import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
+import 'package:vfoods/features/jarro_user/add_cart/views/prepration_details.dart';
 
 import '../../../../core/helpers/exports.dart';
 
@@ -43,9 +44,7 @@ class OrderStatusDialog extends StatelessWidget {
         ),
         ElevatedButton(
           onPressed: () {
-            Get.back();
-            // Navigate to order details if needed
-            // Get.toNamed('/order-details', arguments: order);
+            Get.to(() => const PrepaarationDetails());
           },
           child: const Text('View Details'),
         ),

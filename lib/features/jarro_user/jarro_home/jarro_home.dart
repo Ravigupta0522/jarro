@@ -4,6 +4,7 @@ import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.da
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/image_slider.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
+import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
 import 'widgets/category_menu_widget.dart';
 
 class JarroHomeScreen extends GetView<UserOrderController> {
@@ -19,28 +20,43 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         body: Stack(
           children: [
             SingleChildScrollView(
-              child: Column(
-                children: [
-                  _buildRestaurantInfoBox(controller),
-                  verticalSpace4,
-                  HomeBannerSlider(
-                    banners: [
-                      Assets.icons.poster1.path,
-                      Assets.icons.poster2.path,
-                      Assets.icons.poster3.path,
-                      Assets.icons.poster4.path
-                    ],
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.of(context).size.width < 600
+                        ? double.infinity
+                        : 1200,
                   ),
-                  verticalSpace15,
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Column(
                     children: [
-                      CategoryList(),
+                      _buildRestaurantInfoBox(controller),
+                      verticalSpace4,
+                      HomeBannerSlider(
+                        banners: [
+                          Assets.icons.poster1.path,
+                          Assets.icons.poster2.path,
+                          Assets.icons.poster3.path,
+                          Assets.icons.poster4.path
+                        ],
+                      ),
                       verticalSpace15,
-                      menuItemList(),
+                      PrimaryButton(
+                          onPressed: () {
+                            var ctrl = Get.put(PaymentController());
+                            ctrl.launchUPI();
+                          },
+                          text: "Test Button"),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CategoryList(),
+                          verticalSpace15,
+                          menuItemList(),
+                        ],
+                      ),
                     ],
                   ),
-                ],
+                ),
               ),
             ),
             Align(

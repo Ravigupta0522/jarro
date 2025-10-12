@@ -138,7 +138,7 @@ class OrderStatusBottomButton extends StatelessWidget {
       final messageText = _getMessageText(orderStatus);
 
       return GestureDetector(
-        onTap: () => Get.to(() => const PreprationDetails()),
+        onTap: () => Get.to(() => const PrepaarationDetails()),
         child: Container(
           height: 60,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),

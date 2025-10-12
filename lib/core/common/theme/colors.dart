@@ -5,6 +5,7 @@ class AppColors {
   static const black38 = Colors.black38;
   static const black87 = Colors.black87;
   static const white = Colors.white;
+  static const white54 = Colors.white54;
   static const brandPurple = Color(0xFF8154F2);
   static const black12 = Color.fromRGBO(12, 12, 12, 1);
   static const black33 = Color.fromRGBO(33, 33, 33, 1);

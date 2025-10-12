@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
+import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
+import 'package:vfoods/features/jarro_user/payment/payment.dart';
 
 class OrderHistoryController extends GetxController {
   final apiService = DioClient().apiService;
@@ -11,17 +13,8 @@ class OrderHistoryController extends GetxController {
   String? userMobile;
   String? userName;
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  Future<void> getOrderHistory() async {
+  Future<void> getOrderHistory({bool isFirstTime = false}) async {
+    // Removed duplicate polling logic at the top
     userMobile = StorageService().userMobile;
     userName = StorageService().userFullName;
     try {
@@ -57,7 +50,7 @@ class OrderHistoryController extends GetxController {
                   latestOrder.status != OrderStatus.cancelled ||
               lastSavedKey != key);
 
-      if (shouldShowDialog) {
+      if (shouldShowDialog && isFirstTime) {
         if (handleOrderStatusDialog(latestOrder)) {
           _shownOrderStatus.add(key);
 
@@ -68,14 +61,6 @@ class OrderHistoryController extends GetxController {
           }
         }
       }
-
-      // // 🔄 Agar active order hai aur polling off hai → start again
-      // if ((latestOrder.status == OrderStatus.pending ||
-      //         latestOrder.status == OrderStatus.preparing ||
-      //         latestOrder.status == OrderStatus.ready) &&
-      //     (_timer == null || !_timer!.isActive)) {
-      //   startOrderPolling();
-      // }
     } catch (e) {
       ErrorHandler.handleError(e);
     }
@@ -95,13 +80,11 @@ class OrderHistoryController extends GetxController {
       OrderStatus.preparing,
       OrderStatus.ready,
     };
-
     for (final order in orderHistory) {
       if (activeStatuses.contains(order.status)) {
         return order.status;
       }
     }
-    orderHistory.clear();
     return null;
   }
 
