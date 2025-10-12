@@ -9,7 +9,7 @@ firebase.initializeApp({
   messagingSenderId: "61140707727",
   projectId: "vfoods88",
   authDomain: "vfoods88.firebaseapp.com",
-  storageBucket: "vfoods88.firebasestorage.app",
+  storageBucket: "vfoods88.firebasestorage.app"
 });
 
 // Retrieve messaging

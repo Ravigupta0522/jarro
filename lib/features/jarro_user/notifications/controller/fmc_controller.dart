@@ -8,7 +8,7 @@ class FcmController {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
   static const String _vapidKey =
-      'BObw1Qw7Qn1Qw2Qw3Qw4Qw5Qw6Qw7Qw8Qw9Qw0Qw1Qw2Qw3Qw4Qw5Qw6Qw7Qw8Qw9Qw0Qw';
+      'BAFcgUhfJLai04mkKRigx2I122dsaM569IMmpRzBN_A7phM0ow-d2QZP_prgJXUNc1NT43C_nKbRJExWha1ksak';
   final apiService = DioClient().apiService;
 
   /// Initializes FCM and sets up listeners
@@ -51,12 +51,14 @@ class FcmController {
       }
 
       if (token == null) {
+        if (kDebugMode) print("FCM Token is null");
       } else {
         await sendTokenToApi(token);
       }
 
       return token;
-    } catch (e) {
+    } catch (e, st) {
+      if (kDebugMode) print("Error getting FCM token: $e\n$st");
       return null;
     }
   }
