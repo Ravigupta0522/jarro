@@ -1,9 +1,7 @@
-import 'package:lottie/lottie.dart';
 import '../../../../core/helpers/exports.dart';
 
 class OrderPlacedFullScreen extends StatelessWidget {
-  const OrderPlacedFullScreen({super.key, this.onContinue});
-  final VoidCallback? onContinue;
+  const OrderPlacedFullScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -11,57 +9,64 @@ class OrderPlacedFullScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Lottie.asset(
-                Assets.lottie.orderPlaced.path,
-                width: 260,
-                height: 260,
-                repeat: true,
-              ),
-              const SizedBox(height: 32),
-              const Text(
-                'Order Placed!',
-                style: TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.green,
-                ),
-              ),
-              const SizedBox(height: 16),
-              const Text(
-                'Your order has been placed successfully.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18, color: Colors.black87),
-              ),
-              const SizedBox(height: 32),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 32),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                    ),
-                    icon: const Icon(Icons.check_circle_outline),
-                    label: const Text(
-                      'Continue',
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                    ),
-                    onPressed: onContinue ?? () => Navigator.of(context).pop(),
-                  ),
-                ),
-              ),
-            ],
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildAnimation(),
+                verticalSpace30,
+                _buildTitle(),
+                verticalSpace10,
+                _buildSubtitle(),
+                verticalSpace30,
+                _buildContinueButton(context),
+              ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+
+  /// ---------------- UI METHODS ----------------
+
+  Widget _buildAnimation() {
+    return Lottie.asset(
+      Assets.lottie.orderPlaced.path,
+      width: 240,
+      height: 240,
+      repeat: false,
+    );
+  }
+
+  Widget _buildTitle() {
+    return const Text(
+      'Order Placed 🎉',
+      style: TextStyle(
+        fontSize: 30,
+        fontWeight: FontWeight.bold,
+        color: Colors.black87,
+        letterSpacing: 0.5,
+      ),
+      textAlign: TextAlign.center,
+    );
+  }
+
+  Widget _buildSubtitle() {
+    return Text(
+      'Woohoo! Your delicious order is on its way 🍴\nSit back & relax while we prepare it.',
+      textAlign: TextAlign.center,
+      style: f16RegularBlack.copyWith(color: AppColors.black54, height: 1.4),
+    );
+  }
+
+  Widget _buildContinueButton(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: PrimaryButton(
+        text: 'Continue',
+        onPressed: () => Navigator.of(context).pop(),
       ),
     );
   }

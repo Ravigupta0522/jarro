@@ -1,3 +1,4 @@
+import 'package:vfoods/features/jarro_user/user_widgets/user_common_appbar.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
 class UserInvoiceScreen extends StatelessWidget {
@@ -6,11 +7,7 @@ class UserInvoiceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('My Invoices'),
-        backgroundColor: AppColors.green,
-        foregroundColor: Colors.white,
-      ),
+      appBar: const UserCommonAppBar(title: "My Invoices"),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

@@ -1,6 +1,6 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_notification_icon.dart';
-import 'package:vfoods/features/jarro_user/add_cart/views/my_cart.dart';
+import 'package:vfoods/features/jarro_user/add_cart/my_cart.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/invoice/user_invoice_screen.dart';
 
@@ -59,7 +59,7 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
                 tooltip: 'Invoices',
               ),
               IconButton(
-                onPressed: () => Get.to(() => const CartScreen()),
+                onPressed: () => Get.to(() => const MyCartScreen()),
                 color: AppColors.primary,
                 icon: const Icon(Icons.add_shopping_cart),
               ),
