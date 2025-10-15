@@ -4,12 +4,14 @@ class UserCommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final Color backgroundColor;
   final VoidCallback? onBack;
+  final List<Widget>? actions;
 
   const UserCommonAppBar({
     super.key,
     required this.title,
     this.backgroundColor = AppColors.green,
     this.onBack,
+    this.actions,
   });
 
   @override
@@ -26,15 +28,16 @@ class UserCommonAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       title: Text(title, style: f18BoldWhite),
       centerTitle: false,
-      actions: [
-        Padding(
-          padding: const EdgeInsets.only(right: 12),
-          child: Image.asset(
-            Assets.icons.logo.path,
-            height: 50,
-          ),
-        ),
-      ],
+      actions: actions ??
+          [
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: Image.asset(
+                Assets.icons.logo.path,
+                height: 50,
+              ),
+            ),
+          ],
     );
   }
 }
