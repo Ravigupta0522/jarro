@@ -7,6 +7,9 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
 import 'package:vfoods/features/jarro_user/user_widgets/order_status_dialog.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
+import 'package:vfoods/features/jarro_user/payment/payment.dart';
+
+import '../../features/jarro_user/payment/controller/payment_controller.dart';
 
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
@@ -69,6 +72,13 @@ class UserSocketService extends GetxService {
         log('Order status update: $data');
         SocketUserOrderStatus order = SocketUserOrderStatus.fromJson(data);
         _showOrderStatusDialog(order);
+        if (order.status == OrderStatus.delivered) {
+          Future.delayed(const Duration(milliseconds: 300), () {
+            Get.to(() => const PaymentScreen(), binding: BindingsBuilder(() {
+              Get.put(PaymentController());
+            }));
+          });
+        }
         break;
       default:
         log('Unhandled user socket event: $event');
