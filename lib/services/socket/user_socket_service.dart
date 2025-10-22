@@ -9,6 +9,8 @@ import 'package:vfoods/features/jarro_user/user_widgets/order_status_dialog.dart
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/payment/payment.dart';
 
+import '../../features/jarro_user/payment/controller/payment_controller.dart';
+
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
   late IO.Socket socket;
@@ -72,7 +74,9 @@ class UserSocketService extends GetxService {
         _showOrderStatusDialog(order);
         if (order.status == OrderStatus.delivered) {
           Future.delayed(const Duration(milliseconds: 300), () {
-            Get.to(() => const PaymentScreen());
+            Get.to(() => const PaymentScreen(), binding: BindingsBuilder(() {
+              Get.put(PaymentController());
+            }));
           });
         }
         break;
