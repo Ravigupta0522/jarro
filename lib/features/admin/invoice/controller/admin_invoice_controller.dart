@@ -3,6 +3,11 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/invoice/utils/common_invoice_pdf_utils.dart';
 
 class AdminInvoiceController extends GetxController {
+  String formatAmount(num? value) {
+    if (value == null) return '0.00';
+    return value.toStringAsFixed(2);
+  }
+
   Future<Uint8List> generatePdf(CreateInvoicesResponse invoiceResponse) async {
     final invoice = invoiceResponse.invoice;
     if (invoice == null) return Uint8List(0);

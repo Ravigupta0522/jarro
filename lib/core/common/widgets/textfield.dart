@@ -1,6 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 
 class AppTextField extends StatefulWidget {
+  final bool capitalizeFirstLetter;
   final TextEditingController? textEditingController;
   final Function(String)? onTextChanged;
   final Function()? onEditComplete;
@@ -86,6 +87,7 @@ class AppTextField extends StatefulWidget {
     this.onTap,
     this.contentPadding,
     this.scrollPadding,
+    this.capitalizeFirstLetter = false,
   });
 
   @override
@@ -93,6 +95,14 @@ class AppTextField extends StatefulWidget {
 }
 
 class _AppTextFieldState extends State<AppTextField> {
+  List<TextInputFormatter>? get _effectiveFormatters {
+    final formatters = widget.textInputFormatters ?? [];
+    if (widget.capitalizeFirstLetter) {
+      return [...formatters, FirstLetterCapitalFormatter()];
+    }
+    return formatters.isEmpty ? null : formatters;
+  }
+
   @override
   Widget build(BuildContext context) {
     return widget.titleText.isNotNullEmptyOrWhitespace
@@ -127,7 +137,7 @@ class _AppTextFieldState extends State<AppTextField> {
         keyboardType: widget.keyboardType,
         obscureText: widget.suffixIcon == Icons.visibility_off_outlined,
         autovalidateMode: AutovalidateMode.onUserInteraction,
-        inputFormatters: widget.textInputFormatters,
+        inputFormatters: _effectiveFormatters,
         style: widget.style ?? f14SemiboldBlack,
         validator: widget.onValidate,
         decoration: widget.inputDecoration ?? _inputDecoration(),
@@ -243,6 +253,24 @@ class _AppTextFieldState extends State<AppTextField> {
           ]
         ],
       ),
+    );
+  }
+}
+
+class FirstLetterCapitalFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final text = newValue.text;
+    if (text.isEmpty) return newValue;
+    final first = text[0].toUpperCase();
+    final rest = text.length > 1 ? text.substring(1) : '';
+    final newText = '$first$rest';
+    return newValue.copyWith(
+      text: newText,
+      selection: TextSelection.collapsed(offset: newText.length),
     );
   }
 }

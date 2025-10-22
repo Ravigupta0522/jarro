@@ -18,22 +18,22 @@ class OrderStatusDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Center(child: Text('Order Status', style: f16BoldBlack)),
+          const Center(child: Text('Order Status Alert', style: f16BoldBlack)),
           verticalSpace15,
           _buildDialogRow('Order Number:', order.orderNumber ?? 'N/A',
               singleLine: true),
-          const SizedBox(height: 8),
+          verticalSpace8,
           _buildDialogRow('Status:', order.status!.label),
-          const SizedBox(height: 8),
+          verticalSpace8,
           _buildDialogRow('Table:', order.tableNumber ?? 'N/A'),
-          const SizedBox(height: 8),
+          verticalSpace8,
           _buildDialogRow('Amount:', '₹${order.amount ?? 0}'),
           if (order.message != null && order.message!.isNotEmpty) ...[
-            const SizedBox(height: 8),
+            verticalSpace8,
             _buildDialogRow('Message:', order.message!),
           ],
           if (order.timestamp != null) ...[
-            const SizedBox(height: 8),
+            verticalSpace8,
             _buildDialogRow(
                 'Time:', Helpers.format(order.timestamp!, pattern: 'h:mm a')),
           ],

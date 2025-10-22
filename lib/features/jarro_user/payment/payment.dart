@@ -52,8 +52,7 @@ class PaymentScreen extends GetView<PaymentController> {
               verticalSpace10,
 
               // ✅ Bank Details Section
-              _buildBankDetailsSection(),
-
+              // _buildBankDetailsSection(),
               verticalSpace20,
               _buildSecureFooter(),
             ],

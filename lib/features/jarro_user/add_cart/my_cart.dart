@@ -382,6 +382,7 @@ class MyCartScreen extends GetView<UserOrderController> {
                 hintText: AppStrings.name,
                 titleText: AppStrings.name,
                 textCapitalization: TextCapitalization.words,
+                capitalizeFirstLetter: true,
               ),
               verticalSpace20,
               AppTextField(
