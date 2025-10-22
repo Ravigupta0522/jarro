@@ -4,7 +4,6 @@ import 'package:vfoods/core/models/response_model/user_order/user_menu_response.
 import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/image_slider.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/order_placed_fullscreen.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
 import '../user_widgets/user_loading_widget.dart';
 import 'widgets/category_menu_widget.dart';
@@ -44,11 +43,6 @@ class JarroHomeScreen extends GetView<UserOrderController> {
               _restaurantInfoBox(),
               if (Helpers.isDesktop) verticalSpace10 else verticalSpace5,
               _bannerSlider(),
-              ElevatedButton(
-                  onPressed: () {
-                    Get.to(() => const OrderPlacedFullScreen());
-                  },
-                  child: const Text("data")),
               verticalSpace15,
               _categoriesAndMenu(),
             ],

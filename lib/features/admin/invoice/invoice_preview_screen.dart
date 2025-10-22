@@ -5,11 +5,6 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
 
-String _formatAmount(num? value) {
-  if (value == null) return '0.00';
-  return value.toStringAsFixed(2);
-}
-
 class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
   final CreateInvoicesResponse invoiceResponse;
   const AdminInvoicePreviewScreen({super.key, required this.invoiceResponse});
@@ -126,13 +121,14 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                     ),
                     pw.Expanded(
                       flex: 3,
-                      child: pw.Text(_formatAmount(item.priceAtOrderTime),
+                      child: pw.Text(
+                          controller.formatAmount(item.priceAtOrderTime),
                           style: const pw.TextStyle(fontSize: 10),
                           textAlign: pw.TextAlign.right),
                     ),
                     pw.Expanded(
                       flex: 3,
-                      child: pw.Text(_formatAmount(item.total),
+                      child: pw.Text(controller.formatAmount(item.total),
                           style: const pw.TextStyle(fontSize: 10),
                           textAlign: pw.TextAlign.right),
                     ),
@@ -147,7 +143,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 children: [
                   pw.Text('Subtotal:', style: const pw.TextStyle(fontSize: 10)),
-                  pw.Text(_formatAmount(invoice.charges?.subTotal),
+                  pw.Text(controller.formatAmount(invoice.charges?.subTotal),
                       style: const pw.TextStyle(fontSize: 10)),
                 ],
               ),
@@ -156,7 +152,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                     children: [
                       pw.Text('${tax.name} (${tax.percentage}%)',
                           style: const pw.TextStyle(fontSize: 10)),
-                      pw.Text(_formatAmount(tax.amount),
+                      pw.Text(controller.formatAmount(tax.amount),
                           style: const pw.TextStyle(fontSize: 10)),
                     ],
                   )),
@@ -165,7 +161,8 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                 children: [
                   pw.Text('Service Charge:',
                       style: const pw.TextStyle(fontSize: 10)),
-                  pw.Text(_formatAmount(invoice.charges?.serviceCharge),
+                  pw.Text(
+                      controller.formatAmount(invoice.charges?.serviceCharge),
                       style: const pw.TextStyle(fontSize: 10)),
                 ],
               ),
@@ -174,7 +171,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                 children: [
                   pw.Text('Table Charge:',
                       style: const pw.TextStyle(fontSize: 10)),
-                  pw.Text(_formatAmount(invoice.charges?.tableCharge),
+                  pw.Text(controller.formatAmount(invoice.charges?.tableCharge),
                       style: const pw.TextStyle(fontSize: 10)),
                 ],
               ),
@@ -182,7 +179,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                 mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
                 children: [
                   pw.Text('Discount:', style: const pw.TextStyle(fontSize: 10)),
-                  pw.Text(_formatAmount(invoice.charges?.discount),
+                  pw.Text(controller.formatAmount(invoice.charges?.discount),
                       style: const pw.TextStyle(fontSize: 10)),
                 ],
               ),
@@ -193,7 +190,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                   pw.Text('Grand Total:',
                       style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold, fontSize: 10)),
-                  pw.Text(_formatAmount(invoice.charges?.grandTotal),
+                  pw.Text(controller.formatAmount(invoice.charges?.grandTotal),
                       style: pw.TextStyle(
                           fontWeight: pw.FontWeight.bold, fontSize: 10)),
                 ],

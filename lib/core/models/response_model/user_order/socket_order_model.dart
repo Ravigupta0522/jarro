@@ -15,7 +15,7 @@ class SocketOrderModel {
   final String? orderId;
   final String? orderNumber;
   final String? tableId;
-  final List<Item>? items;
+  final List<NewOrderItem>? items;
   final double? totalAmount;
   final String? status;
 
@@ -37,7 +37,8 @@ class SocketOrderModel {
         tableId: json["tableId"],
         items: json["items"] == null
             ? []
-            : List<Item>.from(json["items"]!.map((x) => Item.fromJson(x))),
+            : List<NewOrderItem>.from(
+                json["items"]!.map((x) => NewOrderItem.fromJson(x))),
         totalAmount: json["totalAmount"]?.toDouble(),
         status: json["status"],
       );
@@ -55,20 +56,20 @@ class SocketOrderModel {
       };
 }
 
-class Item {
+class NewOrderItem {
   final String? menuItemId;
   final int? quantity;
   final String? name;
   final double? priceAtOrderTime;
 
-  Item({
+  NewOrderItem({
     this.menuItemId,
     this.quantity,
     this.name,
     this.priceAtOrderTime,
   });
 
-  factory Item.fromJson(Map<String, dynamic> json) => Item(
+  factory NewOrderItem.fromJson(Map<String, dynamic> json) => NewOrderItem(
         menuItemId: json["menuItemId"],
         quantity: json["quantity"],
         name: json["name"],
