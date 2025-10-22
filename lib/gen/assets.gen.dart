@@ -16,10 +16,6 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
-  /// File path: assets/icons/background.jpg
-  AssetGenImage get background =>
-      const AssetGenImage('assets/icons/background.jpg');
-
   /// File path: assets/icons/burger.jpg
   AssetGenImage get burger => const AssetGenImage('assets/icons/burger.jpg');
 
@@ -53,7 +49,6 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
-        background,
         burger,
         forgotPasswordBanner,
         logo,
@@ -78,12 +73,21 @@ class $AssetsLottieGen {
   LottieGenImage get emptyCart =>
       const LottieGenImage('assets/lottie/empty_cart.json');
 
+  /// File path: assets/lottie/loading.json
+  LottieGenImage get loading =>
+      const LottieGenImage('assets/lottie/loading.json');
+
+  /// File path: assets/lottie/not-found.json
+  LottieGenImage get notFound =>
+      const LottieGenImage('assets/lottie/not-found.json');
+
   /// File path: assets/lottie/order_placed.json
   LottieGenImage get orderPlaced =>
       const LottieGenImage('assets/lottie/order_placed.json');
 
   /// List of all assets
-  List<LottieGenImage> get values => [coking, emptyCart, orderPlaced];
+  List<LottieGenImage> get values =>
+      [coking, emptyCart, loading, notFound, orderPlaced];
 }
 
 class $AssetsSvgGen {

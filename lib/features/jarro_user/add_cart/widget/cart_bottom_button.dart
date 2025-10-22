@@ -1,5 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/jarro_user/add_cart/views/my_cart.dart';
+import 'package:vfoods/features/jarro_user/add_cart/my_cart.dart';
 import 'package:vfoods/features/jarro_user/add_cart/views/prepration_details.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
@@ -13,26 +13,42 @@ class CartBottomButton extends StatelessWidget {
     final orderHistoryController = Get.find<OrderHistoryController>();
 
     return Obx(() {
-      // Show cart button if items exist, else show order status, else nothing
       if (userOrderController.menuCartList.isNotEmpty) {
-        final totalItems = userOrderController.menuCartList.fold<int>(
-          0,
-          (sum, item) => sum + item.quantity,
-        );
-        return _BottomButtonContainer(
-          child: ItemAddedInCartButton(totalItems: totalItems),
-        );
+        // ---- Case 1: Items in Cart ----
+        return _buildCartButton(userOrderController);
       } else if (orderHistoryController.getFirstActiveOrderStatus != null) {
-        return const _BottomButtonContainer(
-          child: OrderStatusBottomButton(),
-        );
+        // ---- Case 2: Active Order Status ----
+        return _buildOrderStatusButton(orderHistoryController);
       } else {
+        // ---- Case 3: Nothing ----
         return const SizedBox.shrink();
       }
     });
   }
+
+  /// ---------------- BUILDERS ----------------
+
+  /// Cart Button
+  Widget _buildCartButton(UserOrderController controller) {
+    final totalItems = controller.menuCartList.fold<int>(
+      0,
+      (sum, item) => sum + item.quantity,
+    );
+
+    return _BottomButtonContainer(
+      child: ItemAddedInCartButton(totalItems: totalItems),
+    );
+  }
+
+  /// Order Status Button
+  Widget _buildOrderStatusButton(OrderHistoryController controller) {
+    return _BottomButtonContainer(
+      child: OrderStatusBottomButton(controller: controller),
+    );
+  }
 }
 
+/// ================= CART BUTTON =================
 class ItemAddedInCartButton extends StatelessWidget {
   const ItemAddedInCartButton({super.key, required this.totalItems});
   final int totalItems;
@@ -40,60 +56,94 @@ class ItemAddedInCartButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Get.to(const CartScreen()),
-      child: Container(
-        height: 60,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-        decoration: BoxDecoration(
-          color: AppColors.primary,
-          borderRadius: BorderRadius.circular(50),
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.black26,
-              blurRadius: 6,
-              offset: Offset(0, 3),
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  " $totalItems items added",
-                  style: f16BoldWhite,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                ),
-                horizontalSpace5,
-                const CircleAvatar(
-                  radius: 8,
-                  backgroundColor: AppColors.white,
-                  child: Icon(
-                    Icons.arrow_forward,
-                    size: 13,
-                    color: AppColors.primary,
-                  ),
-                )
-              ],
-            ),
-            const AutoSizeText(
-              "Woohoo! Item added, let’s get this feast started 🍽️",
-              minFontSize: 8,
-              style: f12RegularWhite,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
-        ),
+      onTap: () => Get.to(() => const MyCartScreen()),
+      child: _buttonContainer(
+        AppColors.primary,
+        [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(" $totalItems items added", style: f16BoldWhite),
+              horizontalSpace5,
+              _arrowIcon(),
+            ],
+          ),
+          const AutoSizeText(
+            "Woohoo! Item added, let’s get this feast started 🍽️",
+            minFontSize: 8,
+            style: f12RegularWhite,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
       ),
     );
   }
 }
 
-// Common container for bottom button with shadow and padding
+/// ================= ORDER STATUS BUTTON =================
+class OrderStatusBottomButton extends StatelessWidget {
+  const OrderStatusBottomButton({super.key, required this.controller});
+  final OrderHistoryController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      final orderStatus =
+          controller.getFirstActiveOrderStatus ?? OrderStatus.pending;
+
+      return GestureDetector(
+        onTap: () => Get.to(() => const PrepaarationDetails()),
+        child: _buttonContainer(
+          controller.getColor(orderStatus),
+          [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(_getTitleText(orderStatus), style: f16BoldWhite),
+                horizontalSpace5,
+                _arrowIcon(),
+              ],
+            ),
+            verticalSpace5,
+            Text(_getMessageText(orderStatus), style: f12RegularWhite),
+          ],
+        ),
+      );
+    });
+  }
+
+  /// ---------- Helpers ----------
+  String _getTitleText(OrderStatus status) {
+    switch (status) {
+      case OrderStatus.pending:
+        return "Order Pending";
+      case OrderStatus.preparing:
+        return "Order Preparing";
+      case OrderStatus.ready:
+        return "Order Ready";
+      default:
+        return "";
+    }
+  }
+
+  String _getMessageText(OrderStatus status) {
+    switch (status) {
+      case OrderStatus.pending:
+        return "Hang tight… your feast is about to begin 🍴";
+      case OrderStatus.preparing:
+        return "Cooking in progress… yummy vibes loading 😋";
+      case OrderStatus.ready:
+        return "All set! Your food is ready to serve 🔥";
+      default:
+        return "";
+    }
+  }
+}
+
+/// ================= COMMON CONTAINERS =================
+
+/// Outer shadow container
 class _BottomButtonContainer extends StatelessWidget {
   final Widget child;
   const _BottomButtonContainer({required this.child});
@@ -122,87 +172,34 @@ class _BottomButtonContainer extends StatelessWidget {
   }
 }
 
-class OrderStatusBottomButton extends StatelessWidget {
-  const OrderStatusBottomButton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final orderController = Get.find<OrderHistoryController>();
-
-    return Obx(() {
-      final orderStatus =
-          orderController.getFirstActiveOrderStatus ?? OrderStatus.pending;
-
-      final statusColor = orderController.getColor(orderStatus);
-      final titleText = _getTitleText(orderStatus);
-      final messageText = _getMessageText(orderStatus);
-
-      return GestureDetector(
-        onTap: () => Get.to(() => const PrepaarationDetails()),
-        child: Container(
-          height: 60,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
-          decoration: BoxDecoration(
-            color: statusColor,
-            borderRadius: BorderRadius.circular(50),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 6,
-                offset: Offset(0, 3),
-              ),
-            ],
-          ),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(titleText, style: f16BoldWhite),
-                  horizontalSpace5,
-                  const CircleAvatar(
-                    radius: 8,
-                    backgroundColor: AppColors.white,
-                    child: Icon(Icons.arrow_forward,
-                        size: 13, color: AppColors.primary),
-                  )
-                ],
-              ),
-              verticalSpace5,
-              Text(messageText, style: f12RegularWhite),
-            ],
-          ),
+/// Reusable button container style
+Widget _buttonContainer(Color color, List<Widget> children) {
+  return Container(
+    height: 60,
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(50),
+      boxShadow: const [
+        BoxShadow(
+          color: Colors.black26,
+          blurRadius: 6,
+          offset: Offset(0, 3),
         ),
-      );
-    });
-  }
+      ],
+    ),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: children,
+    ),
+  );
+}
 
-// ------------------- Helper Functions -------------------
-  // Color now comes from orderController.getColor
-
-  String _getTitleText(OrderStatus status) {
-    switch (status) {
-      case OrderStatus.pending:
-        return "Order Pending";
-      case OrderStatus.preparing:
-        return "Order Preparing";
-      case OrderStatus.ready:
-        return "Order Ready";
-      default:
-        return "";
-    }
-  }
-
-  String _getMessageText(OrderStatus status) {
-    switch (status) {
-      case OrderStatus.pending:
-        return "Hang tight… your feast is about to begin 🍴";
-      case OrderStatus.preparing:
-        return "Cooking in progress… yummy vibes loading 😋";
-      case OrderStatus.ready:
-        return "All set! Your food is ready to serve 🔥";
-      default:
-        return "";
-    }
-  }
+/// Common arrow icon
+Widget _arrowIcon() {
+  return const CircleAvatar(
+    radius: 8,
+    backgroundColor: AppColors.white,
+    child: Icon(Icons.arrow_forward, size: 13, color: AppColors.primary),
+  );
 }

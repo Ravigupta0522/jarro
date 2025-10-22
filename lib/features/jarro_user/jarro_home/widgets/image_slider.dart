@@ -48,19 +48,12 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
     final banners = widget.banners;
 
     double sliderHeight;
-    if (size.width >= 900) {
+    if (Helpers.isMobile) {
+      sliderHeight = 140;
+    } else if (Helpers.isDesktop) {
       sliderHeight = size.height * 0.30;
-    } else if (size.width >= 600) {
-      sliderHeight = size.height * 0.25;
     } else {
       sliderHeight = size.height * 0.20;
-    }
-
-    if (banners.isEmpty) {
-      return SizedBox(
-        height: sliderHeight,
-        child: const Center(child: Text("No banners available")),
-      );
     }
 
     return Stack(

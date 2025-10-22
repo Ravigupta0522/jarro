@@ -19,7 +19,7 @@ class ItemCounterButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
       decoration: BoxDecoration(
         color: AppColors.green,
-        border: Border.all(color: AppColors.primary), // Light pink
+        border: Border.all(color: AppColors.primary),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -29,7 +29,7 @@ class ItemCounterButton extends StatelessWidget {
           InkWell(
             onTap: () => onDecrement(quantity - 1),
             child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 4),
               child: Text('–', style: f18BoldWhite),
             ),
           ),
@@ -40,7 +40,7 @@ class ItemCounterButton extends StatelessWidget {
           InkWell(
             onTap: () => onIncrement(quantity + 1),
             child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 4),
               child: Text('+', style: f18BoldWhite),
             ),
           ),

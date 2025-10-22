@@ -1,7 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/add_item_button.dart';
+import 'package:vfoods/features/jarro_user/user_widgets/add_item_button.dart';
 
 import '../widgets/food_img_slider.dart';
 

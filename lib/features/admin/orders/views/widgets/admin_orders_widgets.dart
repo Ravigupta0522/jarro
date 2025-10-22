@@ -10,7 +10,7 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppScaffold(
       body: Column(
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(),

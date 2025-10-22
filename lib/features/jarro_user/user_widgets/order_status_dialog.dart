@@ -1,7 +1,7 @@
 import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
 import 'package:vfoods/features/jarro_user/add_cart/views/prepration_details.dart';
 
-import '../../../../core/helpers/exports.dart';
+import '../../../core/helpers/exports.dart';
 
 class OrderStatusDialog extends StatelessWidget {
   const OrderStatusDialog({super.key, required this.order});
@@ -10,14 +10,16 @@ class OrderStatusDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text(
-        'Order Status Update',
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
+      // title: const Text(
+      //   'Order Status Update',
+      //   style: TextStyle(fontWeight: FontWeight.bold),
+      // ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const Center(child: Text('Order Status', style: f16BoldBlack)),
+          verticalSpace15,
           _buildDialogRow('Order Number:', order.orderNumber ?? 'N/A',
               singleLine: true),
           const SizedBox(height: 8),
@@ -42,12 +44,17 @@ class OrderStatusDialog extends StatelessWidget {
           onPressed: () => Get.back(),
           child: const Text('Close'),
         ),
-        ElevatedButton(
-          onPressed: () {
-            Get.to(() => const PrepaarationDetails());
-          },
-          child: const Text('View Details'),
-        ),
+        if (order.status != null &&
+            order.status?.label != null &&
+            order.status?.label.toLowerCase() != 'delivered' &&
+            order.status?.label.toLowerCase() != 'completed')
+          ElevatedButton(
+            onPressed: () {
+              Get.back();
+              Get.to(() => const PrepaarationDetails());
+            },
+            child: const Text('View Details'),
+          ),
       ],
     );
   }
