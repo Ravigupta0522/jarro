@@ -3,60 +3,31 @@ import 'package:vfoods/core/common/widgets/item_counter_button.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 
-class CartScreen extends GetView<UserOrderController> {
-  const CartScreen({super.key});
+import '../user_widgets/user_common_appbar.dart';
+
+class MyCartScreen extends GetView<UserOrderController> {
+  const MyCartScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("My Cart"),
-        backgroundColor: AppColors.green,
-        foregroundColor: AppColors.white,
-        elevation: 1,
-      ),
+      appBar: appBar(),
       body: cartBody(),
       bottomNavigationBar: bottomSummary(),
+    );
+  }
+
+  UserCommonAppBar appBar() {
+    return const UserCommonAppBar(
+      title: "My Cart",
+      backgroundColor: AppColors.green,
     );
   }
 
   Widget cartBody() {
     return Obx(() {
       if (controller.menuCartList.isEmpty) {
-        return Scaffold(
-          body: SizedBox(
-            height: Get.height - kToolbarHeight - 100,
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Lottie.asset(
-                    Assets.lottie.emptyCart.path,
-                    width: 200,
-                    height: 200,
-                    repeat: true,
-                  ),
-                  verticalSpace20,
-                  const Text(
-                    AppStrings.yourBasketEmpty,
-                    style: f16BoldGrey,
-                  ),
-                  verticalSpace5,
-                  TextButton(
-                    onPressed: () {
-                      Get.back();
-                    },
-                    child: const Text(
-                      AppStrings.addSomeItems,
-                      style: f14RegularPrimary,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
+        return emptyCart();
       }
 
       return Column(
@@ -92,65 +63,143 @@ class CartScreen extends GetView<UserOrderController> {
     });
   }
 
+  Widget emptyCart() {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Lottie.asset(
+            Assets.lottie.emptyCart.path,
+            width: 100,
+            height: 100,
+            repeat: true,
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            AppStrings.yourBasketEmpty,
+            style: f16BoldGrey,
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: Get.back,
+            child: const Text(
+              AppStrings.addSomeItems,
+              style: f14RegularPrimary,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   // ------------------- Cart Items List -------------------
   Widget cartItemsList() {
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: controller.menuCartList.length,
-      separatorBuilder: (_, __) => verticalSpace15,
+      separatorBuilder: (_, __) => verticalSpace12,
       itemBuilder: (context, index) {
-        return _cartItem(controller.menuCartList[index]);
-      },
-    );
-  }
-
-  Widget _cartItem(CartMenuItem menuItem) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          cartItemInfo(menuItem),
-          cartItemActions(menuItem),
-        ],
-      ),
-    );
-  }
-
-  Widget cartItemInfo(CartMenuItem menuItem) {
-    return Row(
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(menuItem.name!.capitalizeFirstLetter(), style: f16BoldBlack),
-            verticalSpace5,
-            Text("${AppStrings.preparedIn} ${menuItem.preparationTime} min",
-                style: f14RegularGrey),
-            verticalSpace5,
-            if (menuItem.variant != null)
-              RichText(
-                text: TextSpan(
+        final menuItem = controller.menuCartList[index];
+        String? imageUrl =
+            (menuItem.imageUrls != null && menuItem.imageUrls!.isNotEmpty)
+                ? menuItem.imageUrls!.first
+                : null;
+        return Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 5),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: imageUrl != null
+                    ? Image.network(
+                        imageUrl,
+                        width: 80,
+                        height: 80,
+                        fit: BoxFit.cover,
+                      )
+                    : Image.asset(
+                        Assets.icons.pizza.path,
+                        width: 80,
+                        height: 80,
+                        fit: BoxFit.cover,
+                      ),
+              ),
+              horizontalSpace12,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    TextSpan(
-                      text:
-                          "${menuItem.variant!.label?.capitalizeFirstLetter()} ",
-                      style: f15BoldBlack.copyWith(color: Colors.black54),
+                    Text(
+                      menuItem.name?.capitalizeFirstLetter() ?? '',
+                      style: f16BoldBlack,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    const TextSpan(
-                        text: AppStrings.slash, style: f15RegularGrey),
-                    TextSpan(
-                      text:
-                          " ${menuItem.variant!.quantityDesc?.capitalizeFirstLetter()}",
-                      style: f15BoldBlack.copyWith(color: Colors.grey),
+                    Text(
+                        "${AppStrings.preparedIn} ${menuItem.preparationTime} min",
+                        style: f14RegularGrey),
+                    verticalSpace5,
+                    if (menuItem.variant != null)
+                      Text(
+                        " ${menuItem.variant!.label} / ${menuItem.variant!.quantityDesc} ",
+                        style: f14RegularGrey,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    verticalSpace5,
+                    Text(
+                      "₹${menuItem.price.toStringAsFixed(2)}",
+                      style: f15BoldBlack.copyWith(color: AppColors.green),
                     ),
                   ],
                 ),
-              )
-          ],
-        ),
-      ],
+              ),
+              Column(
+                children: [
+                  SizedBox(
+                    width: 70,
+                    height: 35,
+                    child: ItemCounterButton(
+                      quantity: menuItem.quantity,
+                      onIncrement: (qty) {
+                        menuItem.quantity = qty;
+                        controller.menuCartList.refresh();
+                      },
+                      onDecrement: (qty) {
+                        if (qty == 0) {
+                          controller.menuCartList.remove(menuItem);
+                        } else {
+                          menuItem.quantity = qty;
+                          controller.menuCartList.refresh();
+                        }
+                      },
+                    ),
+                  ),
+                  verticalSpace5,
+                  Text(
+                    "Total: ₹${(menuItem.price * menuItem.quantity).toStringAsFixed(2)}",
+                    style: f14BoldBlack,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -306,62 +355,65 @@ class CartScreen extends GetView<UserOrderController> {
   void showUserDetailsDialog() {
     Get.dialog(
       AlertDialog(
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: AppStrings.enterYour),
-                  TextSpan(
-                    text: AppStrings.whatsAppNumber,
-                    style: TextStyle(
-                        fontWeight: FontWeight.bold, color: AppColors.primary),
-                  ),
-                  TextSpan(text: AppStrings.toReceiveBill),
-                  TextSpan(text: AppStrings.whatsAppNumberHint),
-                ],
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(text: AppStrings.enterYour),
+                    TextSpan(
+                      text: AppStrings.whatsAppNumber,
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary),
+                    ),
+                    TextSpan(text: AppStrings.toReceiveBill),
+                    TextSpan(text: AppStrings.whatsAppNumberHint),
+                  ],
+                ),
+                textAlign: TextAlign.center,
+                style: f14RegularGrey,
               ),
-              textAlign: TextAlign.center,
-              style: f14RegularGrey,
-            ),
-            verticalSpace20,
-            AppTextField(
-              textEditingController: controller.userNameController,
-              hintText: AppStrings.name,
-              titleText: AppStrings.name,
-              textCapitalization: TextCapitalization.words,
-            ),
-            verticalSpace20,
-            AppTextField(
-              textEditingController: controller.userMobileController,
-              hintText: AppStrings.whatsAppNumber,
-              titleText: AppStrings.whatsAppNumber,
-              keyboardType: TextInputType.phone,
-              textMaxLength: 10,
-            ),
-            verticalSpace20,
-            Row(
-              children: [
-                Expanded(
-                  child: SizedBox(
-                    height: 50,
-                    child: PrimaryButton(
-                      onPressed: () {
-                        StorageService().setUserInfo([
-                          controller.userNameController.text.trim(),
-                          controller.userMobileController.text.trim()
-                        ]);
-                        Get.back();
-                        controller.placeOrder();
-                      },
-                      text: AppStrings.confirm,
+              verticalSpace20,
+              AppTextField(
+                textEditingController: controller.userNameController,
+                hintText: AppStrings.name,
+                titleText: AppStrings.name,
+                textCapitalization: TextCapitalization.words,
+              ),
+              verticalSpace20,
+              AppTextField(
+                textEditingController: controller.userMobileController,
+                hintText: AppStrings.whatsAppNumber,
+                titleText: AppStrings.whatsAppNumber,
+                keyboardType: TextInputType.phone,
+                textMaxLength: 10,
+              ),
+              verticalSpace20,
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 50,
+                      child: PrimaryButton(
+                        onPressed: () {
+                          StorageService().setUserInfo([
+                            controller.userNameController.text.trim(),
+                            controller.userMobileController.text.trim()
+                          ]);
+                          Get.back();
+                          controller.placeOrder();
+                        },
+                        text: AppStrings.confirm,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

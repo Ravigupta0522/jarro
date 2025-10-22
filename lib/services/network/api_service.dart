@@ -21,6 +21,7 @@ import 'package:vfoods/core/common/models/bulk_upload_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
 import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
 import 'package:vfoods/core/models/response_model/inventory/inventory_response.dart';
+import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_response.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/notifications/save_token_response.dart';
@@ -36,6 +37,7 @@ import '../../core/models/request_model/auth/forget_pass_request.dart';
 import '../../core/models/request_model/auth/login_request.dart';
 import '../../core/models/request_model/table/create_table_request.dart';
 import '../../core/models/response_model/auth/auth_banner_response.dart';
+import '../../core/models/response_model/invoice/user_invoices_response.dart';
 
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
@@ -219,6 +221,18 @@ abstract class ApiService {
   @POST("/api/invoices/create")
   Future<CreateInvoicesResponse> createInvoice(
     @Body() CreateInvoicesRequest request,
+  );
+
+  @GET("/api/user/invoices")
+  Future<UserInvoicesResponse> getUserInvoices({
+    @Query("mobile") required String mobile,
+    @Query("page") int? page,
+    @Query("limit") int? limit,
+  });
+
+  @GET("/api/user/invoice/{invoiceId}")
+  Future<UserInvoiceDetailsResponse> getUserInvoicesDetails(
+    @Path("invoiceId") String invoiceId,
   );
 
   @POST("/api/fcm/save-token")

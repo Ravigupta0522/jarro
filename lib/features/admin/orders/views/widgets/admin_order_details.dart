@@ -1,5 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/invoice/controller/invoice_controller.dart';
+import 'package:vfoods/features/admin/invoice/controller/create_invoice_controller.dart';
 import 'package:vfoods/features/admin/invoice/create_invoice.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 
@@ -291,7 +291,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
               if (order != null) {
                 Get.to(
                   () => CreateInvoiceScreen(),
-                  binding: BindingsBuilder.put(() => InvoiceController()),
+                  binding: BindingsBuilder.put(() => AdminInvoiceController()),
                   arguments: order,
                 );
               }

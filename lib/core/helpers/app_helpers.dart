@@ -4,6 +4,28 @@ import 'package:vfoods/core/common/widgets/loading_dialog.dart';
 import 'exports.dart';
 
 class Helpers {
+  /// Common status color helper for invoice/payment/order status as string
+  static Color statusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'paid':
+        return Colors.green;
+      case 'pending':
+        return Colors.orange;
+      case 'cancelled':
+        return Colors.red;
+      case 'completed':
+        return AppColors.primary;
+      case 'delivered':
+        return Colors.green;
+      case 'preparing':
+        return Colors.yellow.shade700;
+      case 'ready':
+        return Colors.blue;
+      default:
+        return Colors.grey;
+    }
+  }
+
   static bool get isMobile => Get.width < 700;
   static bool get isTablet => Get.width >= 600 && Get.width < 1024;
   static bool get isDesktop => Get.width >= 700;

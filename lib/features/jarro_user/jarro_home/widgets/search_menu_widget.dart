@@ -1,3 +1,4 @@
+import 'package:vfoods/features/jarro_user/user_widgets/user_common_appbar.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/filter_chip_button.dart';
@@ -111,12 +112,8 @@ class SearchMenuScreen extends GetView<UserOrderController> {
     );
   }
 
-  AppBar appBar() {
-    return AppBar(
-      backgroundColor: AppColors.green,
-      title: const Text(AppStrings.searchMenu, style: f20BoldWhite),
-      iconTheme: const IconThemeData(color: AppColors.white),
-    );
+  UserCommonAppBar appBar() {
+    return const UserCommonAppBar(title: "Search Menu...");
   }
 }
 

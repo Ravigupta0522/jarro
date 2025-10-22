@@ -3,29 +3,16 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
+import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
 
 String _formatAmount(num? value) {
   if (value == null) return '0.00';
   return value.toStringAsFixed(2);
 }
 
-class InvoicePreviewScreen extends StatefulWidget {
+class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
   final CreateInvoicesResponse invoiceResponse;
-  const InvoicePreviewScreen({super.key, required this.invoiceResponse});
-
-  @override
-  State<InvoicePreviewScreen> createState() => _InvoicePreviewScreenState();
-}
-
-class _InvoicePreviewScreenState extends State<InvoicePreviewScreen> {
-  AuthController authController = Get.find<AuthController>();
-  late Future<Uint8List> pdfFuture;
-
-  @override
-  void initState() {
-    super.initState();
-    pdfFuture = _generatePdf(widget.invoiceResponse.invoice);
-  }
+  const AdminInvoicePreviewScreen({super.key, required this.invoiceResponse});
 
   Future<Uint8List> _generatePdf(Invoice? invoice) async {
     final pdf = pw.Document();
@@ -36,6 +23,7 @@ class _InvoicePreviewScreenState extends State<InvoicePreviewScreen> {
         pageFormat:
             const PdfPageFormat(80 * 2.83, double.infinity, marginAll: 8),
         build: (context) {
+          final authController = Get.find<AuthController>();
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
@@ -226,7 +214,7 @@ class _InvoicePreviewScreenState extends State<InvoicePreviewScreen> {
   Widget build(BuildContext context) {
     return AppScaffold(
       body: FutureBuilder<Uint8List>(
-        future: pdfFuture,
+        future: _generatePdf(invoiceResponse.invoice),
         builder: (context, snapshot) {
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());

@@ -374,6 +374,16 @@ class AppStrings {
   static const saveQrAndUpi = "Save QR & UPI";
   static const fileSelected = "file(s) selected";
 
+  //  Invoice screens
+  static const invoicePreview = 'Invoice Preview';
+  static const noInvoiceFound = 'No invoice data found';
+  static const sharePdf = 'Share PDF';
+  static const sendOnWhatsApp = 'Send on WhatsApp';
+  static const number = 'No.';
+  static const amount = 'Amount';
+  static const payment = 'Payment:';
+  static const thankYou = 'Thank you for your order!';
+
   //error handler
   static const String someThingWentWrong =
       "Something went wrong. Please try again.";

@@ -7,9 +7,12 @@ import 'package:vfoods/core/models/response_model/admin_order/admin_order_respon
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart'
     as res;
 import 'package:vfoods/features/admin/invoice/invoice_preview_screen.dart';
+import 'package:vfoods/features/admin/invoice/utils/common_invoice_pdf_utils.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 
-class InvoiceController extends GetxController {
+import '../../../../core/models/response_model/admin_order/create_invoice_response.dart';
+
+class AdminInvoiceController extends GetxController {
   final apiService = DioClient().apiService;
   final TextEditingController userNameCtrl = TextEditingController();
   final TextEditingController userMobileCtrl = TextEditingController();
@@ -189,7 +192,7 @@ class InvoiceController extends GetxController {
 
       // Open invoice preview screen with PDF
       if (response.invoice != null) {
-        Get.to(() => InvoicePreviewScreen(invoiceResponse: response));
+        Get.to(() => AdminInvoicePreviewScreen(invoiceResponse: response));
       }
     } catch (e, st) {
       debugPrint("❌ Error creating invoice: $e");
@@ -225,6 +228,46 @@ class InvoiceController extends GetxController {
     } finally {
       loading(false);
     }
+  }
+
+  Future<Uint8List> generatePdf(CreateInvoicesResponse invoiceResponse) async {
+    final invoice = invoiceResponse.invoice;
+    if (invoice == null) return Uint8List(0);
+    AuthController authController = Get.find<AuthController>();
+    return await generateCommonInvoicePdf(
+      restaurantName: authController.user.value?.username ?? '',
+      restaurantAddress: '',
+      invoiceId: invoice.id ?? '',
+      customerName: invoice.user?.name ?? '',
+      customerMobile: invoice.user?.mobile ?? '',
+      invoiceDate: DateTime.now(),
+      items: (invoice.items ?? [])
+          .map((item) => {
+                'name': item.name,
+                'quantity': item.quantity,
+                'price': item.priceAtOrderTime,
+                'total': item.total,
+              })
+          .toList(),
+      charges: {
+        'subTotal': invoice.charges?.subTotal,
+        'taxes': invoice.charges?.taxes
+            ?.map((tax) => {
+                  'name': tax.name,
+                  'percentage': tax.percentage,
+                  'amount': tax.amount,
+                })
+            .toList(),
+        'serviceCharge': invoice.charges?.serviceCharge,
+        'tableCharge': invoice.charges?.tableCharge,
+        'discount': invoice.charges?.discount,
+        'grandTotal': invoice.charges?.grandTotal,
+      },
+      payment: {
+        'method': invoice.payment?.method,
+        'status': invoice.payment?.status,
+      },
+    );
   }
 
   // 🔹 Reset Form
