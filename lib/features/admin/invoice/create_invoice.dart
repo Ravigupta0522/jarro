@@ -1,8 +1,8 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/invoice/controller/invoice_controller.dart';
+import 'package:vfoods/features/admin/invoice/controller/create_invoice_controller.dart';
 import 'package:vfoods/features/admin/invoice/widgets/invoice_textfield.dart';
 
-class CreateInvoiceScreen extends GetView<InvoiceController> {
+class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   CreateInvoiceScreen({super.key});
   final AuthController auth = Get.find<AuthController>();
 

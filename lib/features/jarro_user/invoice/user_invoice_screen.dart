@@ -1,11 +1,10 @@
-import 'package:vfoods/features/jarro_user/invoice/controller/user_invoice_controller.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/controller/user_invoice_controller.dart';
 import 'package:vfoods/features/jarro_user/user_widgets/user_common_appbar.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/invoice/user_invoices_response.dart';
-import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_response.dart'
     as user_invoice;
-import 'package:vfoods/features/jarro_user/invoice/user_invoice_preview_screen.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/user_invoice_preview_screen.dart';
 
 class UserInvoiceScreen extends GetView<UserInvoiceController> {
   const UserInvoiceScreen({super.key});
@@ -49,14 +48,10 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
       elevation: 2,
       child: InkWell(
         onTap: () async {
-          // Fetch full invoice details before preview, but do not replace the invoice list
           final controller = Get.find<UserInvoiceController>();
           await controller.fetchInvoiceDetails(id);
-          // Get the details from the API response (controller.invoices will have only one, so use that)
-          final invoiceDetails = controller.invoices.isNotEmpty
-              ? controller.invoices.first
-              : invoice;
-          // Create a UserInvoiceDetailsResponse from invoiceDetails
+          final invoiceDetails =
+              controller.selectedInvoiceDetails.value ?? invoice;
           final userInvoiceDetailsResponse =
               user_invoice.UserInvoiceDetailsResponse(
             message: null,
@@ -70,6 +65,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
               ),
               restaurant: user_invoice.Restaurant(
                 name: invoiceDetails.restaurantName,
+                address: invoiceDetails.restaurantAddress,
               ),
               table: user_invoice.Table(
                 tableNumber: invoiceDetails.tableNumber,
@@ -106,61 +102,6 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  /// Maps user invoice data to admin invoice response for preview
-  CreateInvoicesResponse _mapUserInvoiceToAdmin(InvoiceData invoice) {
-    return CreateInvoicesResponse(
-      invoice: Invoice(
-        id: invoice.invoiceId,
-        user: User(
-          name: invoice.customerName,
-          mobile: invoice.customerMobile,
-        ),
-        items: invoice.items
-            ?.map((item) => Item(
-                  name: item.name,
-                  quantity: item.quantity,
-                  priceAtOrderTime: item.priceAtOrderTime,
-                  total: item.total,
-                ))
-            .toList(),
-        charges: invoice.charges == null
-            ? null
-            : Charges(
-                grandTotal: invoice.charges?.grandTotal?.toDouble(),
-                subTotal: invoice.charges?.subTotal,
-                serviceCharge: invoice.charges?.serviceCharge,
-                tableCharge: invoice.charges?.tableCharge,
-                discount: invoice.charges?.discount,
-                taxes: invoice.charges?.taxes == null
-                    ? null
-                    : invoice.charges!.taxes!
-                        .map((tax) => Tax(
-                              name: tax is Map
-                                  ? tax['name']
-                                  : (tax as dynamic).name,
-                              percentage: tax is Map
-                                  ? tax['percentage']
-                                  : (tax as dynamic).percentage,
-                              amount: tax is Map
-                                  ? (tax['amount'] is int
-                                      ? (tax['amount'] as int).toDouble()
-                                      : tax['amount'])
-                                  : (tax as dynamic).amount,
-                            ))
-                        .toList(),
-              ),
-        payment: invoice.payment == null
-            ? null
-            : Payment(
-                method: invoice.payment?.method,
-                status: invoice.payment?.status,
-              ),
-        createdAt: invoice.invoiceDate,
-        restaurantId: invoice.restaurantName,
       ),
     );
   }

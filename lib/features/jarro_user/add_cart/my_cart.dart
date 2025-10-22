@@ -355,62 +355,65 @@ class MyCartScreen extends GetView<UserOrderController> {
   void showUserDetailsDialog() {
     Get.dialog(
       AlertDialog(
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: AppStrings.enterYour),
-                  TextSpan(
-                    text: AppStrings.whatsAppNumber,
-                    style: TextStyle(
-                        fontWeight: FontWeight.bold, color: AppColors.primary),
-                  ),
-                  TextSpan(text: AppStrings.toReceiveBill),
-                  TextSpan(text: AppStrings.whatsAppNumberHint),
-                ],
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(text: AppStrings.enterYour),
+                    TextSpan(
+                      text: AppStrings.whatsAppNumber,
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary),
+                    ),
+                    TextSpan(text: AppStrings.toReceiveBill),
+                    TextSpan(text: AppStrings.whatsAppNumberHint),
+                  ],
+                ),
+                textAlign: TextAlign.center,
+                style: f14RegularGrey,
               ),
-              textAlign: TextAlign.center,
-              style: f14RegularGrey,
-            ),
-            verticalSpace20,
-            AppTextField(
-              textEditingController: controller.userNameController,
-              hintText: AppStrings.name,
-              titleText: AppStrings.name,
-              textCapitalization: TextCapitalization.words,
-            ),
-            verticalSpace20,
-            AppTextField(
-              textEditingController: controller.userMobileController,
-              hintText: AppStrings.whatsAppNumber,
-              titleText: AppStrings.whatsAppNumber,
-              keyboardType: TextInputType.phone,
-              textMaxLength: 10,
-            ),
-            verticalSpace20,
-            Row(
-              children: [
-                Expanded(
-                  child: SizedBox(
-                    height: 50,
-                    child: PrimaryButton(
-                      onPressed: () {
-                        StorageService().setUserInfo([
-                          controller.userNameController.text.trim(),
-                          controller.userMobileController.text.trim()
-                        ]);
-                        Get.back();
-                        controller.placeOrder();
-                      },
-                      text: AppStrings.confirm,
+              verticalSpace20,
+              AppTextField(
+                textEditingController: controller.userNameController,
+                hintText: AppStrings.name,
+                titleText: AppStrings.name,
+                textCapitalization: TextCapitalization.words,
+              ),
+              verticalSpace20,
+              AppTextField(
+                textEditingController: controller.userMobileController,
+                hintText: AppStrings.whatsAppNumber,
+                titleText: AppStrings.whatsAppNumber,
+                keyboardType: TextInputType.phone,
+                textMaxLength: 10,
+              ),
+              verticalSpace20,
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 50,
+                      child: PrimaryButton(
+                        onPressed: () {
+                          StorageService().setUserInfo([
+                            controller.userNameController.text.trim(),
+                            controller.userMobileController.text.trim()
+                          ]);
+                          Get.back();
+                          controller.placeOrder();
+                        },
+                        text: AppStrings.confirm,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

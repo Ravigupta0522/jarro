@@ -10,14 +10,16 @@ class OrderStatusDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text(
-        'Order Status Update',
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
+      // title: const Text(
+      //   'Order Status Update',
+      //   style: TextStyle(fontWeight: FontWeight.bold),
+      // ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const Center(child: Text('Order Status', style: f16BoldBlack)),
+          verticalSpace15,
           _buildDialogRow('Order Number:', order.orderNumber ?? 'N/A',
               singleLine: true),
           const SizedBox(height: 8),
@@ -42,12 +44,17 @@ class OrderStatusDialog extends StatelessWidget {
           onPressed: () => Get.back(),
           child: const Text('Close'),
         ),
-        ElevatedButton(
-          onPressed: () {
-            Get.to(() => const PrepaarationDetails());
-          },
-          child: const Text('View Details'),
-        ),
+        if (order.status != null &&
+            order.status?.label != null &&
+            order.status?.label.toLowerCase() != 'delivered' &&
+            order.status?.label.toLowerCase() != 'completed')
+          ElevatedButton(
+            onPressed: () {
+              Get.back();
+              Get.to(() => const PrepaarationDetails());
+            },
+            child: const Text('View Details'),
+          ),
       ],
     );
   }

@@ -5,7 +5,7 @@ import 'package:vfoods/features/admin/invoice/create_invoice.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/admin_order_details.dart';
 import '../../../../../core/helpers/exports.dart';
-import '../../../invoice/controller/invoice_controller.dart';
+import '../../../invoice/controller/create_invoice_controller.dart';
 
 class OrderTable extends GetView<AdminOrderController> {
   const OrderTable({super.key});
@@ -235,7 +235,7 @@ class OrderTable extends GetView<AdminOrderController> {
           onPressed: () {
             Get.to(
               () => CreateInvoiceScreen(),
-              binding: BindingsBuilder.put(() => InvoiceController()),
+              binding: BindingsBuilder.put(() => AdminInvoiceController()),
               arguments: order,
             );
           },

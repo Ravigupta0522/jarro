@@ -6,6 +6,7 @@ class UserInvoiceController extends GetxController {
   final userMobileController = TextEditingController();
   final apiService = DioClient().apiService;
   final invoices = <InvoiceData>[].obs;
+  final selectedInvoiceDetails = Rxn<InvoiceData>();
   final loading = false.obs;
 
   Future<void> fetchInvoices(String mobile) async {
@@ -23,27 +24,22 @@ class UserInvoiceController extends GetxController {
   Future<void> fetchInvoiceDetails(String invoiceId) async {
     try {
       loading.value = true;
-
-      final response = await apiService.getUserInvoicesDetails(
-        invoiceId,
-      );
-
+      final response = await apiService.getUserInvoicesDetails(invoiceId);
       if (response.data != null) {
-        invoices.assignAll([
-          InvoiceData(
-            invoiceId: response.data!.invoiceId,
-            orderId: response.data!.orderId,
-            invoiceDate: response.data!.invoiceDate,
-            customerName: response.data!.customer?.name,
-            customerMobile: response.data!.customer?.mobile,
-            restaurantName: response.data!.restaurant?.name,
-            tableNumber: response.data!.table?.tableNumber,
-            items: response.data!.items,
-            charges: response.data!.charges,
-            payment: response.data!.payment,
-            totalAmount: response.data!.charges?.grandTotal,
-          )
-        ]);
+        selectedInvoiceDetails.value = InvoiceData(
+          invoiceId: response.data!.invoiceId,
+          orderId: response.data!.orderId,
+          invoiceDate: response.data!.invoiceDate,
+          customerName: response.data!.customer?.name,
+          customerMobile: response.data!.customer?.mobile,
+          restaurantName: response.data!.restaurant?.name,
+          restaurantAddress: response.data!.restaurant?.address,
+          tableNumber: response.data!.table?.tableNumber,
+          items: response.data!.items,
+          charges: response.data!.charges,
+          payment: response.data!.payment,
+          totalAmount: response.data!.charges?.grandTotal,
+        );
       }
     } catch (e) {
       ErrorHandler.handleError(e);

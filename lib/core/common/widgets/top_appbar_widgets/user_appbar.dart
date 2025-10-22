@@ -1,8 +1,8 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_notification_icon.dart';
 import 'package:vfoods/features/jarro_user/add_cart/my_cart.dart';
-import 'package:vfoods/features/jarro_user/invoice/controller/user_invoice_controller.dart';
-import 'package:vfoods/features/jarro_user/invoice/user_invoice_screen.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/controller/user_invoice_controller.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/user_invoice_screen.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import '../../../../features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
 import '../../../helpers/exports.dart';
@@ -123,6 +123,7 @@ void showUserDetailsDialogForInvoice(UserInvoiceController controller) {
                   height: 50,
                   child: PrimaryButton(
                     onPressed: () {
+                      Get.back(); // Dialog close
                       StorageService().setUserInfo([
                         controller.userNameController.text.trim(),
                         controller.userMobileController.text.trim()
