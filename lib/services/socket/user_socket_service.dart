@@ -2,14 +2,11 @@ import 'dart:developer';
 
 import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/exports.dart';
-// ignore: library_prefixes
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
-import 'package:vfoods/features/jarro_user/user_widgets/order_status_dialog.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
 import 'package:vfoods/features/jarro_user/payment/payment.dart';
-
-import '../../features/jarro_user/payment/controller/payment_controller.dart';
 
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
@@ -28,7 +25,7 @@ class UserSocketService extends GetxService {
     socket = IO.io(
       url,
       IO.OptionBuilder()
-          .setTransports(['websocket']) // <-- important!
+          .setTransports(['websocket'])
           .enableReconnection()
           .build(),
     );
@@ -65,32 +62,30 @@ class UserSocketService extends GetxService {
   }
 
   void handleEvent(String event, dynamic data) {
-    log('user socket event: $event, data: $data type ${data.runtimeType}');
-    switch (event) {
-      case 'orderStatus':
-        // Handle order status changes
-        log('Order status update: $data');
-        SocketUserOrderStatus order = SocketUserOrderStatus.fromJson(data);
-        _showOrderStatusDialog(order);
-        if (order.status == OrderStatus.delivered) {
-          Future.delayed(const Duration(milliseconds: 300), () {
-            Get.to(() => const PaymentScreen(), binding: BindingsBuilder(() {
-              Get.put(PaymentController());
-            }));
-          });
-        }
-        break;
-      default:
-        log('Unhandled user socket event: $event');
-    }
-  }
+    log('user socket event: $event, data: $data, type: ${data.runtimeType}');
 
-  void _showOrderStatusDialog(SocketUserOrderStatus order) {
-    Get.find<OrderHistoryController>().getOrderHistory();
-    Get.dialog(
-      OrderStatusDialog(order: order),
-      barrierDismissible: true,
-    );
+    if (event != 'orderStatus') return;
+
+    final order = SocketUserOrderStatus.fromJson(data);
+    log('Order status update: ${order.status}');
+
+    if (order.status == OrderStatus.delivered) {
+      // 🟢 When order is delivered → go to PaymentScreen
+      Get.to(() => PaymentScreen(order: order));
+    } else if (order.status == OrderStatus.completed) {
+      while (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+      Get.offAll(
+        () => const JarroHomeScreen(),
+        binding: BindingsBuilder.put(() => UserOrderController()),
+      );
+      Get.snackbar(
+        'Order Complete',
+        'Your order has been successfully completed 🎉',
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    }
   }
 
   void reconnectWithNewCredentials(String mobile, String name) {

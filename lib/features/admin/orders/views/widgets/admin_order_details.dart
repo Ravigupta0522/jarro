@@ -302,7 +302,16 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
         horizontalSpace16,
         Expanded(
           child: OutlinedPrimaryButton(
-            onPressed: () {},
+            onPressed: () {
+              final order = controller.selectedOrder.value;
+              if (order != null) {
+                Get.to(
+                  () => CreateInvoiceScreen(),
+                  binding: BindingsBuilder.put(() => AdminInvoiceController()),
+                  arguments: order,
+                );
+              }
+            },
             text: AppStrings.generateAndShare,
           ),
         ),
