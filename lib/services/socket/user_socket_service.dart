@@ -70,7 +70,6 @@ class UserSocketService extends GetxService {
     log('Order status update: ${order.status}');
 
     if (order.status == OrderStatus.delivered) {
-      // 🟢 When order is delivered → go to PaymentScreen
       Get.to(() => PaymentScreen(order: order));
     } else if (order.status == OrderStatus.completed) {
       while (Get.isDialogOpen ?? false) {
@@ -79,11 +78,6 @@ class UserSocketService extends GetxService {
       Get.offAll(
         () => const JarroHomeScreen(),
         binding: BindingsBuilder.put(() => UserOrderController()),
-      );
-      Get.snackbar(
-        'Order Complete',
-        'Your order has been successfully completed 🎉',
-        snackPosition: SnackPosition.BOTTOM,
       );
     }
   }
