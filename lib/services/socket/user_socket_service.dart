@@ -6,6 +6,7 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
+import 'package:vfoods/features/jarro_user/payment/controller/controller.dart';
 import 'package:vfoods/features/jarro_user/payment/payment.dart';
 
 class UserSocketService extends GetxService {
@@ -70,7 +71,10 @@ class UserSocketService extends GetxService {
     log('Order status update: ${order.status}');
 
     if (order.status == OrderStatus.delivered) {
-      Get.to(() => PaymentScreen(order: order));
+      Get.to(
+        () => const PaymentScreen(),
+        binding: BindingsBuilder.put(() => PaymentController(order)),
+      );
     } else if (order.status == OrderStatus.completed) {
       while (Get.isDialogOpen ?? false) {
         Get.back();
