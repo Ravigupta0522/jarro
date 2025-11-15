@@ -1,3 +1,7 @@
+import 'dart:html' as html; // 👈 IMPORTANT for Flutter Web
+
+import 'package:vfoods/features/jarro_user/payment/widgets/upi_launcher_web.dart';
+
 import '../../../core/helpers/exports.dart';
 import '../../../core/models/response_model/user_order/socket_user_model.dart';
 import 'widgets/payment_info_expansion_card.dart';
@@ -155,8 +159,10 @@ class PaymentScreen extends StatelessWidget {
     );
   }
 
-  /// UPI Section
+  /// ========= UPI SECTION WITH PAY BUTTON ========= ///
   Widget upiSection() {
+    final double amount = order.amount?.toDouble() ?? 0.0;
+
     return PaymentInfoExpansionCard(
       icon: Icons.payments,
       title: AppStrings.payByUpiId,
@@ -167,6 +173,24 @@ class PaymentScreen extends StatelessWidget {
         copyRow('atin8874@oksbi'),
         verticalSpace5,
         copyRow('atin8874@okhdfc'),
+        verticalSpace10,
+
+        // PAY NOW BUTTON
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.green,
+              foregroundColor: AppColors.white,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+            ),
+            onPressed: () => openUpiApp(amount),
+            child: const Text(
+              "Pay Now with UPI App",
+              style: f16RegularWhite,
+            ),
+          ),
+        ),
       ],
     );
   }
