@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
-import 'package:vfoods/features/admin/tables/tables_controller.dart';
+import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 
 class TableCardWidget extends GetWidget<TablesController> {

@@ -48,6 +48,7 @@ const f12SemiboldWhite = AppTextStyle(12, semiBold, AppColors.white);
 const f12BoldBlack = AppTextStyle(12, bold, AppColors.black);
 const f12BoldWhite = AppTextStyle(12, bold, AppColors.white);
 const f12BoldGrey = AppTextStyle(12, bold, AppColors.grey);
+const f12BoldPrimary = AppTextStyle(12, bold, AppColors.primary);
 
 // ==================== FONT SIZE 13 ====================
 const f13RegularBlack = AppTextStyle(13, regular, AppColors.black);
