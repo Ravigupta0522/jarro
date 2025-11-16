@@ -4,8 +4,10 @@ import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
+import 'package:vfoods/features/jarro_user/payment/controller/controller.dart';
 import 'package:vfoods/features/jarro_user/payment/payment.dart';
 
 class UserSocketService extends GetxService {
@@ -61,7 +63,7 @@ class UserSocketService extends GetxService {
     socket.off(event);
   }
 
-  void handleEvent(String event, dynamic data) {
+  void handleEvent(String event, dynamic data) async {
     log('user socket event: $event, data: $data, type: ${data.runtimeType}');
 
     if (event != 'orderStatus') return;
@@ -69,8 +71,25 @@ class UserSocketService extends GetxService {
     final order = SocketUserOrderStatus.fromJson(data);
     log('Order status update: ${order.status}');
 
+    // Update OrderHistoryController to refresh button
+    OrderHistoryController? orderHistoryController;
+    try {
+      if (Get.isRegistered<OrderHistoryController>()) {
+        orderHistoryController = Get.find<OrderHistoryController>();
+        await orderHistoryController.getOrderHistory(isFirstTime: true);
+      }
+    } catch (e) {
+      log('Error updating order history: $e');
+    }
+
     if (order.status == OrderStatus.delivered) {
-      Get.to(() => PaymentScreen(order: order));
+      if (orderHistoryController != null) {
+        Get.to(
+          () => const PaymentScreen(),
+          binding: BindingsBuilder.put(
+              () => PaymentController(order, orderHistoryController!)),
+        );
+      }
     } else if (order.status == OrderStatus.completed) {
       while (Get.isDialogOpen ?? false) {
         Get.back();
