@@ -1,214 +1,161 @@
+import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
+import 'package:vfoods/features/jarro_user/payment/controller/controller.dart';
+import 'package:vfoods/features/jarro_user/payment/widgets/qr_code_section.dart';
 import '../../../core/helpers/exports.dart';
-import '../../../core/models/response_model/user_order/socket_user_model.dart';
-import 'widgets/payment_info_expansion_card.dart';
-import 'widgets/qr_code_section_with_timer.dart';
 
-class PaymentScreen extends StatelessWidget {
-  const PaymentScreen({required this.order, super.key});
-  final SocketUserOrderStatus order;
+class PaymentScreen extends GetView<PaymentController> {
+  const PaymentScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final double maxWidth = Helpers.isDesktop ? 1200 : double.infinity;
+    final order = controller.order;
+    final maxWidth = Helpers.isDesktop ? 900.0 : double.infinity;
 
-    return Scaffold(
-      appBar: Helpers.isDesktop
-          ? null
-          : AppBar(
-              title: appBarTitle(order),
-              centerTitle: true,
-              backgroundColor: AppColors.green,
-              foregroundColor: AppColors.white,
+    return AppScaffold(
+      isShowAppBar: false,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                _header(order),
+                verticalSpace10,
+                _whiteCard(
+                  child: const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: QrCodeSectionWithTimer(),
+                  ),
+                ),
+                verticalSpace5,
+                _upiAppsSection(),
+                verticalSpace30,
+                _secureFooter(),
+              ],
             ),
-      body: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              header(),
-              sectionTitle(AppStrings.quickPayOptions),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: QrCodeSectionWithTimer(),
-              ),
-              verticalSpace10,
-              upiSection(),
-              verticalSpace20,
-              secureFooter(),
-            ],
           ),
         ),
       ),
     );
   }
 
-  /// AppBar Title
-  Widget appBarTitle(SocketUserOrderStatus order) {
-    return Text(
-      '${AppStrings.payForTable}${order.tableNumber}',
-      style: f16RegularWhite,
-    );
-  }
-
-  /// Header Section
-  Widget header() {
+  // HEADER UI
+  Widget _header(SocketUserOrderStatus order) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
-      color: AppColors.green,
       width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 20),
+      decoration: const BoxDecoration(
+        color: AppColors.green,
+      ),
       child: Column(
         children: [
-          if (Helpers.isDesktop) appBarTitle(order),
-          if (Helpers.isDesktop) verticalSpace8,
-          amountText(),
+          Text(
+            "Total Amount",
+            style: f16BoldWhite.copyWith(fontSize: 18),
+          ),
           verticalSpace8,
-          billButton(),
+          Obx(() => Text(
+                "₹${controller.totalAmount.value.toStringAsFixed(2)}",
+                style: f14BoldWhite.copyWith(fontSize: 42),
+              )),
+          verticalSpace10,
+          const Text(
+            "Complete your payment to confirm the order",
+            style: f12RegularWhite,
+          ),
         ],
       ),
     );
   }
 
-  /// Amount Text
-  Widget amountText() {
-    return Text(
-      '₹${(order.amount?.toDouble() ?? 0.0).toStringAsFixed(2)}',
-      style: f14BoldWhite.copyWith(fontSize: 40),
+  // MAIN WHITE CARD WRAPPER
+  Widget _whiteCard({required Widget child}) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 15),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(.05),
+            blurRadius: 10,
+            spreadRadius: 2,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: child,
     );
   }
 
-  /// Bill Details Button
-  Widget billButton() {
-    return TextButton(
-      onPressed: () {
-        Get.dialog(
-          AlertDialog(
-            title: const Text(AppStrings.billDetails),
-            content: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${AppStrings.orderId}${order.orderId ?? "-"}',
-                      style: f16RegularBlack),
-                  Text('${AppStrings.table}${order.tableNumber ?? "-"}',
-                      style: f16RegularBlack),
-                  const Divider(),
-                  const Text(AppStrings.charges, style: f14BoldBlack),
-                  Text(
-                      '${AppStrings.subtotal}${order.amount?.toDouble() ?? 0.0}',
-                      style: f14RegularBlack),
-                  const Text(AppStrings.gst, style: f14RegularBlack),
-                  const Text(AppStrings.serviceCharge, style: f14RegularBlack),
-                  const Divider(),
-                  Text(
-                      '${AppStrings.grandTotal}${order.amount?.toDouble() ?? 0.0}',
-                      style: f16BoldBlack),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      const Text(AppStrings.paymentStatus, style: f14BoldBlack),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: Colors.red[100],
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: const Text(
-                          AppStrings.unpaid,
-                          style: TextStyle(
-                            color: Colors.red,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+  // UPI LIST UI
+  Widget _upiAppsSection() {
+    return Column(
+      children: [
+        verticalSpace15,
+        _whiteCard(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+            child: Column(
+              children: [
+                const Text("Pay using UPI Apps", style: f16BoldBlack),
+                verticalSpace10,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _upiAppIcon(Assets.icons.phonePay.path, "PhonePe"),
+                    _upiAppIcon(Assets.icons.goglepay.path, "GPay"),
+                    _upiAppIcon(Assets.icons.paytm.path, "Paytm"),
+                    _upiAppIcon(Assets.icons.bhim.path, "BHIM"),
+                  ],
+                ),
+                verticalSpace5
+              ],
             ),
-            actions: [
-              TextButton(
-                onPressed: () => Get.back(),
-                child: const Text(AppStrings.close),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ICON TILE
+  Widget _upiAppIcon(String asset, String name) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(.08),
+                blurRadius: 8,
+                spreadRadius: 1,
               ),
             ],
           ),
-        );
-      },
-      child: const Text(
-        AppStrings.tapToViewBill,
-        style: TextStyle(
-          color: AppColors.white54,
-          fontSize: 14,
-          decoration: TextDecoration.underline,
-          decorationColor: AppColors.white54,
+          child: Image.asset(asset, height: 38, width: 38),
         ),
-      ),
-    );
-  }
-
-  /// Section Title
-  Widget sectionTitle(String title) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
-      child: Text(title, style: f18BoldBlack),
-    );
-  }
-
-  /// UPI Section
-  Widget upiSection() {
-    return PaymentInfoExpansionCard(
-      icon: Icons.payments,
-      title: AppStrings.payByUpiId,
-      titleStyle: f14BoldBlack60,
-      children: [
-        copyRow('atin8874@okaxis'),
         verticalSpace5,
-        copyRow('atin8874@oksbi'),
-        verticalSpace5,
-        copyRow('atin8874@okhdfc'),
+        Text(name, style: f12RegularGrey),
       ],
     );
   }
 
-  Widget copyRow(String value) {
+  Widget _secureFooter() {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text(value, style: f16RegularBlack),
-          ),
-        ),
-        IconButton(
-          icon: const Icon(Icons.copy, size: 18),
-          tooltip: 'Copy',
-          onPressed: () {
-            Get.snackbar('Copied', value, snackPosition: SnackPosition.BOTTOM);
-            Helpers.copyToClipboard(value);
-          },
+        const Icon(Icons.lock, size: 16, color: AppColors.grey),
+        horizontalSpace5,
+        const Text(
+          AppStrings.secureFooter,
+          style: f12RegularGrey,
         ),
       ],
-    );
-  }
-
-  /// Secure Footer
-  Widget secureFooter() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.lock, size: 16, color: AppColors.grey),
-            horizontalSpace5,
-            const Text(
-              AppStrings.secureFooter,
-              style: f12RegularGrey,
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

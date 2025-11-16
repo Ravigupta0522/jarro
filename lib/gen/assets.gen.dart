@@ -16,6 +16,9 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/bhim.png
+  AssetGenImage get bhim => const AssetGenImage('assets/icons/bhim.png');
+
   /// File path: assets/icons/burger.jpg
   AssetGenImage get burger => const AssetGenImage('assets/icons/burger.jpg');
 
@@ -23,8 +26,19 @@ class $AssetsIconsGen {
   AssetGenImage get forgotPasswordBanner =>
       const AssetGenImage('assets/icons/forgot_password-banner.webp');
 
+  /// File path: assets/icons/goglepay.png
+  AssetGenImage get goglepay =>
+      const AssetGenImage('assets/icons/goglepay.png');
+
   /// File path: assets/icons/logo.png
   AssetGenImage get logo => const AssetGenImage('assets/icons/logo.png');
+
+  /// File path: assets/icons/paytm.png
+  AssetGenImage get paytm => const AssetGenImage('assets/icons/paytm.png');
+
+  /// File path: assets/icons/phonePay.png
+  AssetGenImage get phonePay =>
+      const AssetGenImage('assets/icons/phonePay.png');
 
   /// File path: assets/icons/pizza.jpg
   AssetGenImage get pizza => const AssetGenImage('assets/icons/pizza.jpg');
@@ -49,9 +63,13 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
+        bhim,
         burger,
         forgotPasswordBanner,
+        goglepay,
         logo,
+        paytm,
+        phonePay,
         pizza,
         poster1,
         poster2,
