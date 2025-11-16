@@ -36,6 +36,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/paytm.png
   AssetGenImage get paytm => const AssetGenImage('assets/icons/paytm.png');
 
+  /// File path: assets/icons/phonePay.png
+  AssetGenImage get phonePay =>
+      const AssetGenImage('assets/icons/phonePay.png');
+
   /// File path: assets/icons/pizza.jpg
   AssetGenImage get pizza => const AssetGenImage('assets/icons/pizza.jpg');
 
@@ -65,6 +69,7 @@ class $AssetsIconsGen {
         goglepay,
         logo,
         paytm,
+        phonePay,
         pizza,
         poster1,
         poster2,

@@ -1,7 +1,6 @@
 import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
 import 'package:vfoods/features/jarro_user/payment/controller/controller.dart';
 import 'package:vfoods/features/jarro_user/payment/widgets/qr_code_section.dart';
-
 import '../../../core/helpers/exports.dart';
 
 class PaymentScreen extends GetView<PaymentController> {
@@ -10,125 +9,135 @@ class PaymentScreen extends GetView<PaymentController> {
   @override
   Widget build(BuildContext context) {
     final order = controller.order;
-    final maxWidth = Helpers.isDesktop ? 1200.0 : double.infinity;
+    final maxWidth = Helpers.isDesktop ? 900.0 : double.infinity;
 
-    return Scaffold(
-      appBar: Helpers.isDesktop
-          ? null
-          : AppBar(
-              title: Text('Pay for Table ${order.tableNumber}',
-                  style: f16RegularWhite),
-              backgroundColor: AppColors.green,
-              foregroundColor: AppColors.white,
+    return AppScaffold(
+      isShowAppBar: false,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                _header(order),
+                verticalSpace10,
+                _whiteCard(
+                  child: const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: QrCodeSectionWithTimer(),
+                  ),
+                ),
+                verticalSpace5,
+                _upiAppsSection(),
+                verticalSpace30,
+                _secureFooter(),
+              ],
             ),
-      body: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              header(order),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: QrCodeSectionWithTimer(),
-              ),
-              verticalSpace20,
-              upiAppsSection(), // ⬅ NEW SECTION
-              verticalSpace20,
-              secureFooter(),
-            ],
           ),
         ),
       ),
     );
   }
 
-  // HEADER
-  Widget header(SocketUserOrderStatus order) {
+  // HEADER UI
+  Widget _header(SocketUserOrderStatus order) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 15),
       width: double.infinity,
-      color: AppColors.green,
+      padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 20),
+      decoration: const BoxDecoration(
+        color: AppColors.green,
+      ),
       child: Column(
         children: [
-          if (Helpers.isDesktop)
-            Text('Pay for Table ${order.tableNumber}', style: f16RegularWhite),
-          verticalSpace8,
           Text(
-            '₹${(order.amount ?? 0).toStringAsFixed(2)}',
-            style: f14BoldWhite.copyWith(fontSize: 40),
+            "Total Amount",
+            style: f16BoldWhite.copyWith(fontSize: 18),
           ),
           verticalSpace8,
-          TextButton(
-            onPressed: showBill,
-            child: const Text(
-              AppStrings.tapToViewBill,
-              style: TextStyle(
-                color: AppColors.white54,
-                decoration: TextDecoration.underline,
-              ),
-            ),
+          Obx(() => Text(
+                "₹${controller.totalAmount.value.toStringAsFixed(2)}",
+                style: f14BoldWhite.copyWith(fontSize: 42),
+              )),
+          verticalSpace10,
+          const Text(
+            "Complete your payment to confirm the order",
+            style: f12RegularWhite,
           ),
         ],
       ),
     );
   }
 
-  // ⭐ NEW UPI APPS ICON SECTION
-  Widget upiAppsSection() {
+  // MAIN WHITE CARD WRAPPER
+  Widget _whiteCard({required Widget child}) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 15),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(.05),
+            blurRadius: 10,
+            spreadRadius: 2,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: child,
+    );
+  }
+
+  // UPI LIST UI
+  Widget _upiAppsSection() {
     return Column(
       children: [
-        Text("Pay Using UPI Apps", style: f16BoldBlack),
-        verticalSpace10,
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            upiAppIcon(Assets.icons.burger.path, "PhonePe"),
-            horizontalSpace20,
-            upiAppIcon(Assets.icons.burger.path, "Google Pay"),
-            horizontalSpace20,
-            upiAppIcon(Assets.icons.burger.path, "BHIM UPI"),
-          ],
+        verticalSpace15,
+        _whiteCard(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+            child: Column(
+              children: [
+                const Text("Pay using UPI Apps", style: f16BoldBlack),
+                verticalSpace10,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _upiAppIcon(Assets.icons.phonePay.path, "PhonePe"),
+                    _upiAppIcon(Assets.icons.goglepay.path, "GPay"),
+                    _upiAppIcon(Assets.icons.paytm.path, "Paytm"),
+                    _upiAppIcon(Assets.icons.bhim.path, "BHIM"),
+                  ],
+                ),
+                verticalSpace5
+              ],
+            ),
+          ),
         ),
-        verticalSpace10,
-        Obx(() {
-          return controller.isProcessing.value
-              ? const CircularProgressIndicator()
-              : ElevatedButton(
-                  onPressed: () {
-                    controller.payNow("atin@ybl");
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.green,
-                    foregroundColor: AppColors.white,
-                  ),
-                  child: Text("Pay Now"),
-                );
-        }),
       ],
     );
   }
 
-  // SINGLE ICON WIDGET
-  Widget upiAppIcon(String asset, String name) {
+  // ICON TILE
+  Widget _upiAppIcon(String asset, String name) {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: AppColors.white,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                blurRadius: 4,
-                color: Colors.black.withOpacity(0.1),
+                color: Colors.black.withOpacity(.08),
+                blurRadius: 8,
+                spreadRadius: 1,
               ),
             ],
           ),
-          child: Image.asset(
-            asset,
-            height: 40,
-            width: 40,
-          ),
+          child: Image.asset(asset, height: 38, width: 38),
         ),
         verticalSpace5,
         Text(name, style: f12RegularGrey),
@@ -136,29 +145,17 @@ class PaymentScreen extends GetView<PaymentController> {
     );
   }
 
-  Widget secureFooter() {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.lock, size: 16, color: AppColors.grey),
-          horizontalSpace5,
-          const Text(AppStrings.secureFooter, style: f12RegularGrey),
-        ],
-      ),
-    );
-  }
-
-  void showBill() {
-    Get.dialog(
-      AlertDialog(
-        title: const Text("Bill Details"),
-        content: const Text("Your complete bill details will be shown here."),
-        actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text("Close")),
-        ],
-      ),
+  Widget _secureFooter() {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.lock, size: 16, color: AppColors.grey),
+        horizontalSpace5,
+        const Text(
+          AppStrings.secureFooter,
+          style: f12RegularGrey,
+        ),
+      ],
     );
   }
 }
