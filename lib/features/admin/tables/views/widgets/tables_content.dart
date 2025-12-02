@@ -1,5 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/tables/tables_controller.dart';
+import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 
 import 'package:vfoods/features/admin/tables/views/widgets/add_table_widget.dart';
 import 'table_card_widget.dart';
