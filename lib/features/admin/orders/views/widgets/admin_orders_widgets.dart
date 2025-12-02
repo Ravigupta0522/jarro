@@ -1,3 +1,4 @@
+import 'package:blur/blur.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
@@ -10,37 +11,110 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
-          Expanded(
-            child: AnimatedShimmer(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Obx(() {
-                    final counts = controller.orderCounts.value;
+    final authController = Get.find<AuthController>();
 
-                    if (counts == null) {
-                      return const SizedBox.shrink();
-                    }
-                    return orderMenuCard(counts);
-                  }),
+    return Obx(() {
+      final isSubscribed = authController.hasActiveSubscription;
+
+      return Scaffold(
+        body: Stack(
+          children: [
+            Column(
+              children: [
+                if (Helpers.isDesktop) const AdminHeaderWidget(),
+                Expanded(
+                  child: AnimatedShimmer(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Obx(() {
+                          final counts = controller.orderCounts.value;
+                          if (counts == null) return const SizedBox.shrink();
+                          return orderMenuCard(counts);
+                        }),
+                        verticalSpace10,
+                        OrderSearchBarWidget(),
+                        verticalSpace10,
+                        table(),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (!isSubscribed) blurOverlay(),
+          ],
+        ),
+        bottomNavigationBar: isSubscribed ? buildPagination() : null,
+      );
+    });
+  }
+
+  Widget blurOverlay() {
+    return Positioned.fill(
+      child: Stack(
+        children: [
+          Blur(
+            blur: 8,
+            blurColor: AppColors.black,
+            colorOpacity: 0.2,
+            child: Container(
+              color: AppColors.transparent,
+            ),
+          ),
+
+          Center(
+            child: Container(
+              padding: const EdgeInsets.all(22),
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withOpacity(0.2),
+                    blurRadius: 12,
+                    offset: const Offset(0, 5),
+                  )
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.lock_outline,
+                      size: 55, color: Colors.redAccent),
+                  verticalSpace12,
+                  const Text(
+                    AppStrings.subscriptionExpired,
+                    style: f20BoldBlack,
+                    textAlign: TextAlign.center,
+                  ),
                   verticalSpace10,
-                  OrderSearchBarWidget(),
-                  verticalSpace10,
-                  table(),
+                  const Text(
+                    AppStrings.pleaseBuyPlan,
+                    style: f15RegularBlack,
+                    textAlign: TextAlign.center,
+                  ),
+                  verticalSpace15,
+                  PrimaryButton(
+                    onPressed: () {},
+                    text: "Buy Plan",
+                  )
                 ],
               ),
             ),
           ),
+
+          // 🔐 3. Block all taps
+          const Positioned.fill(
+            child: AbsorbPointer(),
+          )
         ],
       ),
-      bottomNavigationBar: buildPagination(),
     );
   }
 
+  // ------------------ REMAINING YOUR EXISTING CODE -------------------
   Expanded table() {
     return Expanded(
       child: SingleChildScrollView(

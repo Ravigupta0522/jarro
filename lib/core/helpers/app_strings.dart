@@ -213,6 +213,9 @@ class AppStrings {
   static const status = 'Status';
   static const time = 'Time';
   static const actions = 'Actions';
+  static const subscriptionExpired = 'Your Subscription Has Expired!';
+  static const pleaseBuyPlan =
+      "Please buy a plan to continue using admin panel.\nFor any help or plan activation, kindly contact us.";
 
   //Admin order details
   static const orderProgress = "Order Progress";
@@ -383,6 +386,7 @@ class AppStrings {
   static const amount = 'Amount';
   static const payment = 'Payment:';
   static const thankYou = 'Thank you for your order!';
+  static const poweredByJarro = 'Powered by Jarro';
 
 //payment screen
   static const String payForTable = 'Pay for Table - ';
