@@ -1,5 +1,6 @@
 enum HomeScreenType {
   dashboard,
+  manualBill,
   inventory,
   categories,
   tables,

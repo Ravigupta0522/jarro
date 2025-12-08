@@ -160,6 +160,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/login_girl.svg
   SvgGenImage get loginGirl => const SvgGenImage('assets/svg/login_girl.svg');
 
+  /// File path: assets/svg/manual.svg
+  SvgGenImage get manual => const SvgGenImage('assets/svg/manual.svg');
+
   /// File path: assets/svg/new_order.svg
   SvgGenImage get newOrder => const SvgGenImage('assets/svg/new_order.svg');
 
@@ -210,6 +213,7 @@ class $AssetsSvgGen {
         inventory,
         jarro,
         loginGirl,
+        manual,
         newOrder,
         notification,
         order,

@@ -1,7 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_button.dart';
-import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
-import 'package:vfoods/features/admin/manual_bill/manual_bill.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/menu/views/menu.dart';
 import 'package:vfoods/features/admin/orders/views/orders.dart';
@@ -109,54 +107,50 @@ class DashboardWidget extends GetView<DashboardController> {
       final data = controller.inventoryData.value;
 
       return LayoutBuilder(builder: (context, constraints) {
-        return AnimatedShimmer(
-          isLoading: controller.loading.value,
-          index: 1,
-          child: Wrap(
-            spacing: 16,
-            runSpacing: 16,
-            children: [
-              DashboardButton(
-                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-                iconPath: Assets.svg.categories.path,
-                itemCount: "${data?.totalCategories ?? 0}",
-                itemName: AppStrings.categories,
-                onTap: () {
-                  controller.selectedScreen(HomeScreenType.categories);
-                  Get.to(
-                    () => const CategoriesScreen(),
-                    binding: BindingsBuilder.put(() => CategoriesController()),
-                  );
-                },
-              ),
-              DashboardButton(
-                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-                iconPath: Assets.svg.foodProducts.path,
-                itemCount: "${data?.totalMenuItems ?? 0}",
-                itemName: AppStrings.menuItems,
-                onTap: () {
-                  controller.selectedScreen(HomeScreenType.menu);
-                  Get.to(
-                    () => const MenuScreen(),
-                    binding: BindingsBuilder.put(() => AppMenuController()),
-                  );
-                },
-              ),
-              DashboardButton(
-                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-                iconPath: Assets.svg.tables.path,
-                itemCount: "${data?.totalTables ?? 0}",
-                itemName: AppStrings.tables,
-                onTap: () {
-                  controller.selectedScreen(HomeScreenType.tables);
-                  Get.to(
-                    () => const TablesScreen(),
-                    binding: BindingsBuilder.put(() => TablesController()),
-                  );
-                },
-              ),
-            ],
-          ),
+        return Wrap(
+          spacing: 16,
+          runSpacing: 16,
+          children: [
+            DashboardButton(
+              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
+              iconPath: Assets.svg.categories.path,
+              itemCount: "${data?.totalCategories ?? 0}",
+              itemName: AppStrings.categories,
+              onTap: () {
+                controller.selectedScreen(HomeScreenType.categories);
+                Get.to(
+                  () => const CategoriesScreen(),
+                  binding: BindingsBuilder.put(() => CategoriesController()),
+                );
+              },
+            ),
+            DashboardButton(
+              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
+              iconPath: Assets.svg.foodProducts.path,
+              itemCount: "${data?.totalMenuItems ?? 0}",
+              itemName: AppStrings.menuItems,
+              onTap: () {
+                controller.selectedScreen(HomeScreenType.menu);
+                Get.to(
+                  () => const MenuScreen(),
+                  binding: BindingsBuilder.put(() => AppMenuController()),
+                );
+              },
+            ),
+            DashboardButton(
+              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
+              iconPath: Assets.svg.tables.path,
+              itemCount: "${data?.totalTables ?? 0}",
+              itemName: AppStrings.tables,
+              onTap: () {
+                controller.selectedScreen(HomeScreenType.tables);
+                Get.to(
+                  () => const TablesScreen(),
+                  binding: BindingsBuilder.put(() => TablesController()),
+                );
+              },
+            ),
+          ],
         );
       });
     });

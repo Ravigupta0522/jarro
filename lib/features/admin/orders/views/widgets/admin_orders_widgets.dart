@@ -23,21 +23,19 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
               children: [
                 if (Helpers.isDesktop) const AdminHeaderWidget(),
                 Expanded(
-                  child: AnimatedShimmer(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Obx(() {
-                          final counts = controller.orderCounts.value;
-                          if (counts == null) return const SizedBox.shrink();
-                          return orderMenuCard(counts);
-                        }),
-                        verticalSpace10,
-                        OrderSearchBarWidget(),
-                        verticalSpace10,
-                        table(),
-                      ],
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Obx(() {
+                        final counts = controller.orderCounts.value;
+                        if (counts == null) return const SizedBox.shrink();
+                        return orderMenuCard(counts);
+                      }),
+                      verticalSpace10,
+                      OrderSearchBarWidget(),
+                      verticalSpace10,
+                      table(),
+                    ],
                   ),
                 ),
               ],

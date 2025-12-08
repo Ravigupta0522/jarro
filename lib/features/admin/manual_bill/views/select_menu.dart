@@ -32,9 +32,11 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
           ],
         ),
         floatingActionButton: Helpers.isMobile
-            ? FloatingActionButton(onPressed: () {
-                Get.to(() => const ManualBillingCartScreen());
-              })
+            ? FloatingActionButton(
+                child: const Icon(Icons.shopping_cart_rounded),
+                onPressed: () {
+                  Get.to(() => const ManualBillingCartScreen());
+                })
             : const SizedBox());
   }
 
@@ -75,21 +77,21 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
       }
 
       return Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
         child: GridView.builder(
           itemCount: controller.menuList.length,
           gridDelegate: Helpers.isMobile
               ? const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2, // 📱 Mobile – always 2 items
+                  crossAxisCount: 2,
                   crossAxisSpacing: 16,
                   mainAxisSpacing: 16,
-                  childAspectRatio: 0.72,
+                  childAspectRatio: 0.82,
                 )
               : const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 150, // 💻 Desktop – auto responsive
+                  maxCrossAxisExtent: 150,
                   crossAxisSpacing: 16,
                   mainAxisSpacing: 16,
-                  childAspectRatio: 0.72,
+                  childAspectRatio: 0.85,
                 ),
           itemBuilder: (ctx, i) {
             return _buildMenuItemCard(controller.menuList[i]);
@@ -99,15 +101,12 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // 🔵 4. ITEM CARD
-  // ---------------------------------------------------------------------------
   Widget _buildMenuItemCard(MenuItem item) {
-    final key = item.id ?? "";
     final price = item.variants?.first.price?.toInt() ?? 0;
 
     return Obx(() {
-      final qty = key.isEmpty ? 0 : controller.cart[key]?['qty'] ?? 0;
+      final cartItem = controller.cart.firstWhereOrNull((c) => c.id == item.id);
+      final qty = cartItem?.quantity ?? 0;
 
       return Container(
         decoration: BoxDecoration(
@@ -118,50 +117,49 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            /// IMAGE
-            Expanded(
+            SizedBox(
+              height: 100, // <<---- IMAGE HEIGHT ADJUSTED
+              width: double.infinity,
               child: ClipRRect(
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(14)),
                 child: Image.network(
                   item.imageUrls?.first ?? "",
                   fit: BoxFit.cover,
-                  width: double.infinity,
                 ),
               ),
             ),
 
-            /// TEXT + BUTTONS
+            /// TEXT + COUNTER
             Padding(
               padding: const EdgeInsets.all(10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    item.name ?? "",
-                    style: f16BoldBlack,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  Text(item.name ?? "", style: f16BoldBlack),
                   verticalSpace5,
-
-                  Text("₹$price", style: f14BoldPrimary),
+                  RichText(
+                    text: TextSpan(
+                      children: [
+                        TextSpan(text: "₹$price", style: f14BoldPrimary),
+                        TextSpan(
+                          text: " / ${item.variants?.first.label.toString()}",
+                          style: f14RegularGrey,
+                        ),
+                      ],
+                    ),
+                  ),
                   verticalSpace10,
-
-                  /// ADD / COUNTER BUTTON
                   qty == 0
                       ? _buildAddButton(item)
-                      : SizedBox(
-                          height: 35,
-                          width: double.infinity,
-                          child: ItemCounterButton(
-                            quantity: qty,
-                            onIncrement: (newQty) {
-                              controller.addItem(item);
-                            },
-                            onDecrement: (newQty) {
-                              controller.decreaseItem(item);
-                            },
+                      : Center(
+                          child: SizedBox(
+                            height: 35,
+                            child: ItemCounterButton(
+                              quantity: qty,
+                              onIncrement: (_) => controller.addItem(item),
+                              onDecrement: (_) => controller.decreaseItem(item),
+                            ),
                           ),
                         )
                 ],
@@ -173,9 +171,6 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // 🔵 5. ADD BUTTON
-  // ---------------------------------------------------------------------------
   Widget _buildAddButton(item) {
     return GestureDetector(
       onTap: () => controller.addItem(item),
@@ -195,9 +190,6 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // 🔵 7. DESKTOP RIGHT CART PANEL
-  // ---------------------------------------------------------------------------
   Widget _buildRightCartPanel() {
     return Container(
       width: 350,
@@ -219,7 +211,11 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
             verticalSpace10,
             SizedBox(
                 width: double.infinity,
-                child: PrimaryButton(onPressed: () {}, text: "Proceed to Bill"))
+                child: PrimaryButton(
+                    onPressed: () {
+                      controller.placeOrder();
+                    },
+                    text: "Proceed to Bill"))
           ],
         );
       }),
@@ -227,70 +223,80 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
   }
 
   Widget _buildCartList() {
-    return ListView(
-      children: controller.cart.entries.map((e) {
-        final item = e.value["item"];
-        final qty = e.value["qty"] as int;
-        final price = item.variants?.first.price?.toInt() ?? 0;
-        final key = item.id ?? '';
+    return Obx(() {
+      return ListView.builder(
+        itemCount: controller.cart.length,
+        itemBuilder: (_, index) {
+          final item = controller.cart[index];
 
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: Image.network(
-                          item.imageUrls?.first ?? "",
-                          width: 60,
-                          height: 60,
-                          fit: BoxFit.cover,
-                        ),
+          final qty = item.quantity;
+          final price = item.price.toInt();
+
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.network(
+                        item.imageUrls?.first.toString() ?? "",
+                        width: 60,
+                        height: 60,
+                        fit: BoxFit.cover,
                       ),
-                      horizontalSpace6,
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(item.name ?? "", style: f16BoldBlack),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 5),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Text("x$qty", style: f12RegularGrey),
-                                horizontalSpace8,
-                                Text("₹${price * qty}", style: f12BoldPrimary),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 40,
-                    child: ItemCounterButton(
-                      quantity: qty,
-                      onIncrement: (newQty) {
-                        if (key.isNotEmpty) controller.addItem(item);
-                      },
-                      onDecrement: (newQty) {
-                        if (key.isNotEmpty) controller.decreaseItem(item);
-                      },
                     ),
+                    horizontalSpace6,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(item.name ?? "", style: f16BoldBlack),
+                        Row(
+                          children: [
+                            Text("x$qty", style: f12RegularGrey),
+                            horizontalSpace8,
+                            Text("₹${price * qty}", style: f12BoldPrimary),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 40,
+                  child: ItemCounterButton(
+                    quantity: qty,
+                    onIncrement: (newQty) {
+                      controller.addItem(
+                        MenuItem(
+                          id: item.id,
+                          name: item.name,
+                          imageUrls: item.imageUrls,
+                          variants:
+                              item.variant != null ? [item.variant!] : null,
+                        ),
+                      );
+                    },
+                    onDecrement: (newQty) {
+                      controller.decreaseItem(
+                        MenuItem(
+                          id: item.id,
+                          name: item.name,
+                          imageUrls: item.imageUrls,
+                          variants:
+                              item.variant != null ? [item.variant!] : null,
+                        ),
+                      );
+                    },
                   ),
-                ],
-              ),
-            ],
-          ),
-        );
-      }).toList(),
-    );
+                )
+              ],
+            ),
+          );
+        },
+      );
+    });
   }
 }

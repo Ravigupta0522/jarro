@@ -51,8 +51,10 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                         decoration: BoxDecoration(
                           color: AppColors.white,
                           borderRadius: BorderRadius.circular(16),
-                          border:
-                              Border.all(color: AppColors.grey.withOpacity(.3)),
+                          border: Border.all(
+                            color: _getBorderColor(table.status),
+                            width: 2,
+                          ),
                           boxShadow: const [
                             BoxShadow(
                               color: Colors.black12,
@@ -75,13 +77,26 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                               table.tableNumber ?? "Table",
                               style: f20BoldBlack,
                             ),
-                            Text(
-                              "Loc: ${table.location.toString()}",
-                              style: f14RegularGrey,
+                            RichText(
+                              text: TextSpan(
+                                children: [
+                                  const TextSpan(
+                                    text: "Loc: ",
+                                    style: f14BoldGrey,
+                                  ),
+                                  TextSpan(
+                                    text: table.location.toString(),
+                                    style: f14RegularGrey,
+                                  ),
+                                ],
+                              ),
                             ),
+                            verticalSpace5,
                             Text(
-                              " ${table.status.toString()}",
-                              style: f14RegularGrey,
+                              " ${table.status?.capitalizeFirstLetter()}",
+                              style: f14RegularGrey.copyWith(
+                                color: _getBorderColor(table.status),
+                              ),
                             ),
                           ],
                         ),
@@ -95,5 +110,18 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
         ],
       ),
     );
+  }
+}
+
+Color _getBorderColor(String? status) {
+  switch (status?.toLowerCase()) {
+    case "available":
+      return Colors.green;
+    case "occupied":
+      return Colors.red;
+    case "reserved":
+      return Colors.orange;
+    default:
+      return AppColors.grey.withOpacity(.3);
   }
 }
