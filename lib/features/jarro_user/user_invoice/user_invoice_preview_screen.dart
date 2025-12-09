@@ -44,30 +44,33 @@ class UserInvoicePreviewScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       /// Restaurant Info
-                      Column(
-                        children: [
-                          ClipOval(
-                            child: Image.asset(
-                              Assets.icons.logo.path,
-                              height: 56,
-                              width: 100,
-                              fit: BoxFit.cover,
+                      Center(
+                        child: Column(
+                          children: [
+                            ClipOval(
+                              child: Image.asset(
+                                Assets.icons.logo.path,
+                                height: 56,
+                                width: 100,
+                                fit: BoxFit.cover,
+                              ),
                             ),
-                          ),
-                          Text(
-                            invoice.restaurant?.name?.capitalizeFirstLetter() ??
-                                '',
-                            style:
-                                f20BoldBlack.copyWith(color: AppColors.primary),
-                          ),
-                          Text(
-                            (invoice.restaurant?.address ?? '')
-                                .replaceAll('\n', ' ')
-                                .capitalizeFirstLetter(),
-                            style: f12RegularGrey,
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
+                            Text(
+                              invoice.restaurant?.name
+                                      ?.capitalizeFirstLetter() ??
+                                  '',
+                              style: f20BoldBlack.copyWith(
+                                  color: AppColors.primary),
+                            ),
+                            Text(
+                              (invoice.restaurant?.address ?? '')
+                                  .replaceAll('\n', ' ')
+                                  .capitalizeFirstLetter(),
+                              style: f12RegularGrey,
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
                       ),
                       verticalSpace10,
                       const Divider(thickness: 1, color: AppColors.primary),
@@ -199,6 +202,13 @@ class UserInvoicePreviewScreen extends StatelessWidget {
                         child: Text(
                           AppStrings.thankYou,
                           style: f16BoldPrimary,
+                        ),
+                      ),
+                      verticalSpace5,
+                      const Center(
+                        child: Text(
+                          AppStrings.poweredByJarro,
+                          style: f12BoldBlack,
                         ),
                       ),
                     ],

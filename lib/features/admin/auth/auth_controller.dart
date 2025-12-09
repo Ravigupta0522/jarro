@@ -220,6 +220,11 @@ class AuthController extends GetxController {
     }
   }
 
+  bool get hasActiveSubscription =>
+      subscriptionUser.value != null &&
+      subscriptionUser.value?.type != null &&
+      subscriptionUser.value!.type!.isNotEmpty;
+
   void resetAllControllers() {
     emailCtrl.clear();
     otpCtrl.clear();
