@@ -1,5 +1,5 @@
 import 'package:vfoods/features/admin/subscription/controller/subscription_controller.dart';
-import 'package:vfoods/features/admin/subscription/view/subscription_card.dart';
+import 'package:vfoods/features/admin/subscription/view/subscription_screen.dart';
 import '../../../../core/helpers/exports.dart';
 
 class SubscriptionScreen extends GetView<SubscriptionController> {

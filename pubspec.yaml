@@ -73,6 +73,8 @@ dependencies:
   qr_flutter: ^4.1.0
   lottie: ^3.2.0
   html: ^0.15.6
+  blur: ^3.1.0
+
 
 dev_dependencies:
   flutter_test:

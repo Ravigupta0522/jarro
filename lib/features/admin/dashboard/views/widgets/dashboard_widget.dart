@@ -1,7 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_button.dart';
-import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
-import 'package:vfoods/features/admin/manual_bill/manual_bill.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/menu/views/menu.dart';
 import 'package:vfoods/features/admin/orders/views/orders.dart';
@@ -66,41 +64,38 @@ class DashboardWidget extends GetView<DashboardController> {
       final counts = Get.find<AdminOrderController>().orderCounts.value;
 
       return LayoutBuilder(builder: (context, constraints) {
-        return AnimatedShimmer(
-          isLoading: controller.loading.value,
-          child: Wrap(
-            spacing: 16,
-            runSpacing: 16,
-            children: [
-              DashboardButton(
-                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-                iconPath: Assets.svg.newOrder.path,
-                itemCount: counts?.ready.toString() ?? "0",
-                itemName: AppStrings.newOrder,
-                onTap: () {
-                  controller.selectedScreen(HomeScreenType.order);
-                  Get.to(
-                    () => const OrdersScreen(),
-                    binding: BindingsBuilder.put(() => AdminOrderController()),
-                  );
-                },
-              ),
-              DashboardButton(
-                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-                iconPath: Assets.svg.addOrder.path,
-                itemCount: counts?.pending.toString() ?? "0",
-                itemName: AppStrings.pendingOrders,
-                onTap: () {},
-              ),
-              DashboardButton(
-                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-                iconPath: Assets.svg.delivered.path,
-                itemCount: counts?.delivered.toString() ?? "0",
-                itemName: AppStrings.deliveredOrders,
-                onTap: () {},
-              ),
-            ],
-          ),
+        return Wrap(
+          spacing: 16,
+          runSpacing: 16,
+          children: [
+            DashboardButton(
+              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
+              iconPath: Assets.svg.newOrder.path,
+              itemCount: counts?.ready.toString() ?? "0",
+              itemName: AppStrings.newOrder,
+              onTap: () {
+                controller.selectedScreen(HomeScreenType.order);
+                Get.to(
+                  () => const OrdersScreen(),
+                  binding: BindingsBuilder.put(() => AdminOrderController()),
+                );
+              },
+            ),
+            DashboardButton(
+              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
+              iconPath: Assets.svg.addOrder.path,
+              itemCount: counts?.pending.toString() ?? "0",
+              itemName: AppStrings.pendingOrders,
+              onTap: () {},
+            ),
+            DashboardButton(
+              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
+              iconPath: Assets.svg.delivered.path,
+              itemCount: counts?.delivered.toString() ?? "0",
+              itemName: AppStrings.deliveredOrders,
+              onTap: () {},
+            ),
+          ],
         );
       });
     });
@@ -112,63 +107,50 @@ class DashboardWidget extends GetView<DashboardController> {
       final data = controller.inventoryData.value;
 
       return LayoutBuilder(builder: (context, constraints) {
-        return AnimatedShimmer(
-          isLoading: controller.loading.value,
-          index: 1,
-          child: Wrap(
-            spacing: 16,
-            runSpacing: 16,
-            children: [
-              DashboardButton(
-                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-                iconPath: Assets.svg.categories.path,
-                itemCount: "${data?.totalCategories ?? 0}",
-                itemName: AppStrings.categories,
-                onTap: () {
-                  controller.selectedScreen(HomeScreenType.categories);
-                  Get.to(
-                    () => const CategoriesScreen(),
-                    binding: BindingsBuilder.put(() => CategoriesController()),
-                  );
-                },
-              ),
-              DashboardButton(
-                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-                iconPath: Assets.svg.foodProducts.path,
-                itemCount: "${data?.totalMenuItems ?? 0}",
-                itemName: AppStrings.menuItems,
-                onTap: () {
-                  controller.selectedScreen(HomeScreenType.menu);
-                  Get.to(
-                    () => const MenuScreen(),
-                    binding: BindingsBuilder.put(() => AppMenuController()),
-                  );
-                },
-              ),
-              DashboardButton(
-                width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-                iconPath: Assets.svg.tables.path,
-                itemCount: "${data?.totalTables ?? 0}",
-                itemName: AppStrings.tables,
-                onTap: () {
-                  controller.selectedScreen(HomeScreenType.tables);
-                  Get.to(
-                    () => const TablesScreen(),
-                    binding: BindingsBuilder.put(() => TablesController()),
-                  );
-                },
-              ),
-              ElevatedButton(
-                  onPressed: () {
-                    Get.to(
-                      () => const ManualBilling(),
-                      binding:
-                          BindingsBuilder.put(() => ManualBillController()),
-                    );
-                  },
-                  child: Text("cheak ")),
-            ],
-          ),
+        return Wrap(
+          spacing: 16,
+          runSpacing: 16,
+          children: [
+            DashboardButton(
+              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
+              iconPath: Assets.svg.categories.path,
+              itemCount: "${data?.totalCategories ?? 0}",
+              itemName: AppStrings.categories,
+              onTap: () {
+                controller.selectedScreen(HomeScreenType.categories);
+                Get.to(
+                  () => const CategoriesScreen(),
+                  binding: BindingsBuilder.put(() => CategoriesController()),
+                );
+              },
+            ),
+            DashboardButton(
+              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
+              iconPath: Assets.svg.foodProducts.path,
+              itemCount: "${data?.totalMenuItems ?? 0}",
+              itemName: AppStrings.menuItems,
+              onTap: () {
+                controller.selectedScreen(HomeScreenType.menu);
+                Get.to(
+                  () => const MenuScreen(),
+                  binding: BindingsBuilder.put(() => AppMenuController()),
+                );
+              },
+            ),
+            DashboardButton(
+              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
+              iconPath: Assets.svg.tables.path,
+              itemCount: "${data?.totalTables ?? 0}",
+              itemName: AppStrings.tables,
+              onTap: () {
+                controller.selectedScreen(HomeScreenType.tables);
+                Get.to(
+                  () => const TablesScreen(),
+                  binding: BindingsBuilder.put(() => TablesController()),
+                );
+              },
+            ),
+          ],
         );
       });
     });
@@ -186,28 +168,19 @@ class DashboardWidget extends GetView<DashboardController> {
           itemCount: topItems.isEmpty ? 3 : topItems.length,
           itemBuilder: (context, index) {
             if (controller.loading.value || topItems.isEmpty) {
-              // shimmer card placeholder
-              return AnimatedShimmer(
-                isLoading: true,
-                index: index,
-                child: _popularItemCard(
-                  name: "Loading...",
-                  orders: "",
-                  bgImageUrl: bannerImageUrl,
-                ),
+              return _popularItemCard(
+                name: "Loading...",
+                orders: "",
+                bgImageUrl: bannerImageUrl,
               );
             }
 
             final item = topItems[index];
-            return AnimatedShimmer(
-              isLoading: false,
-              index: index,
-              child: _popularItemCard(
-                name: item["name"],
-                orders: "${item["orders"]} orders",
-                // bgImageUrl: bannerImageUrl,
-                bgImageUrl: item["image"] ?? bannerImageUrl,
-              ),
+            return _popularItemCard(
+              name: item["name"],
+              orders: "${item["orders"]} orders",
+              // bgImageUrl: bannerImageUrl,
+              bgImageUrl: item["image"] ?? bannerImageUrl,
             );
           },
         );
