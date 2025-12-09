@@ -76,26 +76,28 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
         return const Center(child: Text("No items found"));
       }
 
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-        child: GridView.builder(
-          itemCount: controller.menuList.length,
-          gridDelegate: Helpers.isMobile
-              ? const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                  childAspectRatio: 0.82,
-                )
-              : const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 150,
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                  childAspectRatio: 0.85,
-                ),
-          itemBuilder: (ctx, i) {
-            return _buildMenuItemCard(controller.menuList[i]);
-          },
+      return Expanded(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+          child: GridView.builder(
+            itemCount: controller.menuList.length,
+            gridDelegate: Helpers.isMobile
+                ? const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                    childAspectRatio: 0.82,
+                  )
+                : const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 180,
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                    childAspectRatio: 0.82, // Desktop के लिए बेहतर ratio
+                  ),
+            itemBuilder: (ctx, i) {
+              return _buildMenuItemCard(controller.menuList[i]);
+            },
+          ),
         ),
       );
     });
