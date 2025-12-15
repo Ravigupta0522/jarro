@@ -7,190 +7,189 @@ class TableCardWidget extends GetWidget<TablesController> {
   final TableModel table;
   const TableCardWidget({super.key, required this.table});
 
+  Color get _statusColor {
+    switch (table.status?.toLowerCase()) {
+      case 'available':
+        return AppColors.green;
+      case 'occupied':
+        return AppColors.red;
+      case 'reserved':
+        return AppColors.orange;
+      default:
+        return AppColors.grey;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        double containerWidth = constraints.maxWidth >= 600
-            ? (constraints.maxWidth / 2) - 12
-            : constraints.maxWidth;
-
-        return Container(
-          width: containerWidth,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.grey.shade200, width: 2),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 10,
-                spreadRadius: 2,
-                offset: const Offset(0, 4),
-              ),
-            ],
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _statusColor.withOpacity(0.3), width: 2),
+        boxShadow: [
+          BoxShadow(
+            color: _statusColor.withOpacity(0.1),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              tableInfo(containerWidth),
-              const SizedBox(height: 18),
-              editDeleteStatusButtons(containerWidth),
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: _statusColor.withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(
+                      Icons.table_restaurant,
+                      color: _statusColor,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    table.tableNumber ?? '',
+                    style: f18BoldBlack,
+                  ),
+                ],
+              ),
+              _buildStatusDropdown(),
             ],
           ),
-        );
-      },
-    );
-  }
-
-  Widget tableInfo(double containerWidth) {
-    double imageSize = containerWidth * 0.20; // image size responsive
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        tableDetails(),
-        Flexible(
-          flex: 0,
-          child: SvgPicture.asset(
-            Assets.svg.tables.path,
-            height: imageSize,
-            width: imageSize,
-            fit: BoxFit.contain,
-            color: AppColors.grey,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget tableDetails() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AutoSizeText(
-          table.tableNumber ?? '',
-          style: f20BoldBlack,
-          maxLines: 1,
-          maxFontSize: 20,
-          minFontSize: 16,
-        ),
-        verticalSpace12,
-        AutoSizeText(
-          "Capacity : ${table.capacity}",
-          style: f16BoldGrey,
-          maxLines: 1,
-          minFontSize: 12,
-          maxFontSize: 16,
-        ),
-        verticalSpace6,
-        Row(
-          children: [
-            const AutoSizeText(
-              "Location :",
-              style: f16BoldGrey,
-              maxLines: 1,
-              minFontSize: 12,
-              maxFontSize: 16,
-            ),
-            AutoSizeText(
-              " ${table.location.toString()}",
-              style: f16BoldGrey,
-              maxLines: 2,
-              minFontSize: 12,
-              maxFontSize: 16,
-            ),
+          const SizedBox(height: 16),
+          _buildInfoRow(Icons.people, "Capacity: ${table.capacity}"),
+          const SizedBox(height: 8),
+          _buildInfoRow(
+              Icons.location_on, "Location: ${table.location ?? 'N/A'}"),
+          if (table.pricePerHour != null) ...[
+            const SizedBox(height: 8),
+            _buildInfoRow(Icons.currency_rupee, "₹${table.pricePerHour}/hr"),
           ],
-        ),
-      ],
-    );
-  }
-
-  Widget editDeleteStatusButtons(double containerWidth) {
-    double iconSize = containerWidth * 0.09; // responsive icons
-    double dropdownWidth = containerWidth * 0.4; // responsive dropdown
-    return Row(
-      children: [
-        Row(
-          children: [
-            InkWell(
-              onTap: () => controller.onEditTableTap(table),
-              borderRadius: BorderRadius.circular(8),
-              child: Icon(Icons.edit, size: iconSize, color: AppColors.black54),
-            ),
-            horizontalSpace10,
-            InkWell(
-              onTap: () {
-                Get.dialog(
-                  ConfirmationDialog(
-                    title: 'Delete Table',
-                    message:
-                        'Are you sure you want to delete table ${table.tableNumber}?',
-                    onConfirm: () {
-                      controller.deleteTable(table);
-                      Get.back();
-                    },
+          if (table.amenities != null && table.amenities!.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: table.amenities!.map((amenity) {
+                return Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(6),
+                    border:
+                        Border.all(color: AppColors.primary.withOpacity(0.3)),
+                  ),
+                  child: Text(
+                    amenity,
+                    style: f12RegularBlack.copyWith(color: AppColors.primary),
                   ),
                 );
-              },
-              borderRadius: BorderRadius.circular(8),
-              child: Icon(Icons.delete, size: iconSize, color: AppColors.red),
+              }).toList(),
             ),
           ],
-        ),
-        const Spacer(),
-        statusDropdown(dropdownWidth),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () => controller.onEditTableTap(table),
+                  icon: const Icon(Icons.edit, size: 16),
+                  label: const Text('Edit'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.primary,
+                    side: BorderSide(color: AppColors.primary.withOpacity(0.5)),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    Get.dialog(
+                      ConfirmationDialog(
+                        title: 'Delete Table',
+                        message:
+                            'Are you sure you want to delete table ${table.tableNumber}?',
+                        onConfirm: () {
+                          controller.deleteTable(table);
+                          Get.back();
+                        },
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.delete, size: 16),
+                  label: const Text('Delete'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.red,
+                    side: BorderSide(color: AppColors.red.withOpacity(0.5)),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInfoRow(IconData icon, String text) {
+    return Row(
+      children: [
+        Icon(icon, size: 16, color: AppColors.grey),
+        const SizedBox(width: 8),
+        Text(text, style: f14RegularGrey),
       ],
     );
   }
 
-  Widget statusDropdown(double dropdownWidth) {
+  Widget _buildStatusDropdown() {
     return Obx(
-      () => IntrinsicWidth(
-        child: Container(
-          width: dropdownWidth,
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 6),
-          decoration: BoxDecoration(
-            color: AppColors.red.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: table.status?.toLowerCase(),
-              isDense: true,
-              dropdownColor: AppColors.white,
-              icon: const Icon(
-                Icons.keyboard_arrow_down,
-                color: AppColors.black54,
-              ),
-              onChanged: (value) {
-                if (value != null) {
-                  controller.selectedTable.value = table;
-                  controller.selectedStatus.value = value;
-                  controller.tableNameCtrl.text = table.tableNumber ?? '';
-                  controller.locationCtrl.text = table.location ?? '';
-                  controller.capacity.value = table.capacity ?? 1;
-                  controller.editTable();
-                }
-              },
-              items: controller.statusList
-                  .map(
-                    (status) => DropdownMenuItem(
-                      value: status.toLowerCase(),
-                      child: AutoSizeText(
-                        status.capitalizeFirst ?? status,
-                        style: f12BoldBlack,
-                        maxLines: 1,
-                        minFontSize: 10,
-                        maxFontSize: 12,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  )
-                  .toList(),
-            ),
+      () => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: _statusColor,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<String>(
+            value: table.status?.toLowerCase(),
+            isDense: true,
+            dropdownColor: AppColors.white,
+            icon: const Icon(Icons.arrow_drop_down,
+                color: AppColors.white, size: 18),
+            style: f12RegularWhite.copyWith(fontWeight: FontWeight.w600),
+            onChanged: (value) {
+              if (value != null) {
+                controller.selectedTable.value = table;
+                controller.selectedStatus.value = value;
+                controller.tableNameCtrl.text = table.tableNumber ?? '';
+                controller.locationCtrl.text = table.location ?? '';
+                controller.capacity.value = table.capacity ?? 1;
+                controller.pricePerHourCtrl.text =
+                    table.pricePerHour?.toString() ?? '';
+                controller.selectedAmenities.assignAll(table.amenities ?? []);
+                controller.editTable();
+              }
+            },
+            items: controller.statusList
+                .map(
+                  (status) => DropdownMenuItem(
+                    value: status.toLowerCase(),
+                    child: Text(status.capitalizeFirst ?? status),
+                  ),
+                )
+                .toList(),
           ),
         ),
       ),

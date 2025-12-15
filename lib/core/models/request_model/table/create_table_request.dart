@@ -16,6 +16,8 @@ class CreateTableRequest {
   String? location;
   String status;
   int capacity;
+  int? pricePerHour;
+  List<String>? amenities;
 
   CreateTableRequest({
     required this.tableNumber,
@@ -23,6 +25,8 @@ class CreateTableRequest {
     this.location,
     required this.status,
     required this.capacity,
+    this.pricePerHour,
+    this.amenities,
   });
 
   factory CreateTableRequest.fromJson(Map<String, dynamic> json) =>
@@ -32,6 +36,10 @@ class CreateTableRequest {
         location: json["location"],
         status: json["status"],
         capacity: json["capacity"],
+        pricePerHour: json["pricePerHour"],
+        amenities: json["amenities"] == null
+            ? []
+            : List<String>.from(json["amenities"]!.map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {
@@ -40,5 +48,7 @@ class CreateTableRequest {
         "location": location,
         "status": status,
         "capacity": capacity,
+        "pricePerHour": pricePerHour,
+        "amenities": amenities,
       };
 }

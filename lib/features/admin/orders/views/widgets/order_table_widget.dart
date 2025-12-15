@@ -18,229 +18,227 @@ class OrderTable extends GetView<AdminOrderController> {
         index: 0,
         child: LayoutBuilder(
           builder: (context, constraints) {
-            return _buildTable(constraints);
+            return constraints.maxWidth < 900
+                ? _buildMobileView()
+                : _buildDesktopTable();
           },
         ),
       );
     });
   }
 
-  /// Build complete orders DataTable
-  Widget _buildTable(BoxConstraints constraints) {
-    return AnimatedShimmer(
-      child: Container(
-        margin: Helpers.isDesktop
-            ? const EdgeInsets.symmetric(horizontal: 24, vertical: 16)
-            : const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-        width: Helpers.isDesktop ? double.infinity : null,
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-          border: Border.all(color: AppColors.primary.withOpacity(0.15)),
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: DataTable(
-              headingRowColor: MaterialStateProperty.all(
-                  AppColors.primary.withOpacity(0.08)),
-              headingTextStyle: f16BoldBlack.copyWith(color: AppColors.primary),
-              dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
-                if (states.contains(MaterialState.hovered)) {
-                  return AppColors.primary.withOpacity(0.04);
-                }
-                return null;
+  // Mobile card view
+  Widget _buildMobileView() {
+    return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(16),
+      itemCount: controller.orders.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      itemBuilder: (_, index) => _buildOrderCard(controller.orders[index]),
+    );
+  }
+
+  Widget _buildOrderCard(AdminOrder order) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.primary.withOpacity(0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withOpacity(0.08),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(order.orderNumber ?? "-", style: f16BoldBlack),
+              Obx(() {
+                final idx =
+                    controller.orders.indexWhere((o) => o.id == order.id);
+                final status =
+                    idx != -1 ? controller.orders[idx].status : order.status;
+                return _buildStatusChip(status);
               }),
-              dividerThickness: 0.7,
-              columnSpacing: constraints.maxWidth > 600 ? 24 : 12,
-              horizontalMargin: 16,
-              columns: _buildColumns(),
-              rows: controller.orders.map((order) => _buildRow(order)).toList(),
-              dataTextStyle: f14RegularGrey,
+            ],
+          ),
+          const SizedBox(height: 12),
+          _buildInfoRow(Icons.person, order.user?.name ?? ""),
+          _buildInfoRow(Icons.phone, order.user?.mobile ?? ""),
+          _buildInfoRow(
+              Icons.table_restaurant, order.tableId?.tableNumber ?? ""),
+          _buildInfoRow(Icons.currency_rupee,
+              "₹${order.charges?.grandTotal?.toStringAsFixed(2) ?? "0"}"),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () {
+                    controller.selectedOrder.value = order;
+                    Get.to(() => const AdminOrderDetailsWidget());
+                  },
+                  child: const Text('View'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () {
+                    Get.to(
+                      () => CreateInvoiceScreen(),
+                      binding:
+                          BindingsBuilder.put(() => AdminInvoiceController()),
+                      arguments: order,
+                    );
+                  },
+                  child: const Text('Invoice'),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInfoRow(IconData icon, String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: AppColors.grey),
+          const SizedBox(width: 8),
+          Expanded(child: Text(text, style: f14RegularGrey)),
+        ],
+      ),
+    );
+  }
+
+  // Desktop table view
+  Widget _buildDesktopTable() {
+    return Container(
+      margin: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.primary.withOpacity(0.15)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 16,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: DataTable(
+            headingRowColor: MaterialStateProperty.all(
+              AppColors.primary.withOpacity(0.08),
             ),
+            headingTextStyle: f14BoldBlack.copyWith(color: AppColors.primary),
+            dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
+              if (states.contains(MaterialState.hovered)) {
+                return AppColors.primary.withOpacity(0.04);
+              }
+              return null;
+            }),
+            columns: const [
+              DataColumn(label: Text(AppStrings.orderId)),
+              DataColumn(label: Text(AppStrings.customer)),
+              DataColumn(label: Text(AppStrings.mobile)),
+              DataColumn(label: Text(AppStrings.table)),
+              DataColumn(label: Text(AppStrings.items)),
+              DataColumn(label: Text(AppStrings.total)),
+              DataColumn(label: Text(AppStrings.status)),
+              DataColumn(label: Text(AppStrings.time)),
+              DataColumn(label: Text(AppStrings.actions)),
+            ],
+            rows:
+                controller.orders.map((order) => _buildDataRow(order)).toList(),
           ),
         ),
       ),
     );
   }
 
-  /// Build table headers
-  List<DataColumn> _buildColumns() {
-    return const [
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.orderId, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.customer, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.mobile, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.table, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.items, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.total, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.status, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.time, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.actions, textAlign: TextAlign.center))),
-    ];
-  }
-
-  /// Build single order row
-  DataRow _buildRow(AdminOrder order) {
+  DataRow _buildDataRow(AdminOrder order) {
     return DataRow(
       cells: [
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(order.orderNumber ?? "-",
-              style: f14RegularGrey, textAlign: TextAlign.center),
-        )),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(
-            order.user?.name ?? "",
-            style: f14BoldGrey,
-            textAlign: TextAlign.center,
-          ),
-        )),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(
-            order.user?.mobile ?? "",
-            style: f14RegularGrey,
-            textAlign: TextAlign.center,
-          ),
-        )),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(order.tableId?.tableNumber ?? "",
-              style: f14BoldGrey, textAlign: TextAlign.center),
-        )),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(order.items?.length.toString() ?? "0",
-              textAlign: TextAlign.center),
-        )),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(
-            "₹${order.charges?.grandTotal?.toStringAsFixed(2) ?? "0"}",
-            style: f14RegularGrey,
-            textAlign: TextAlign.center,
-          ),
-        )),
+        DataCell(Text(order.orderNumber ?? "-")),
+        DataCell(Text(order.user?.name ?? "")),
+        DataCell(Text(order.user?.mobile ?? "")),
+        DataCell(Text(order.tableId?.tableNumber ?? "")),
+        DataCell(Text(order.items?.length.toString() ?? "0")),
+        DataCell(
+            Text("₹${order.charges?.grandTotal?.toStringAsFixed(2) ?? "0"}")),
         DataCell(Obx(() {
           final idx = controller.orders.indexWhere((o) => o.id == order.id);
           final status =
               idx != -1 ? controller.orders[idx].status : order.status;
           return _buildStatusChip(status);
         })),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(Helpers.timeAgo(order.timeStamp?.orderedAt),
-              textAlign: TextAlign.center),
+        DataCell(Text(Helpers.timeAgo(order.timeStamp?.orderedAt))),
+        DataCell(Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DropdownButton<OrderStatus>(
+              value: order.status,
+              underline: const SizedBox.shrink(),
+              items: controller.statusList
+                  .map((e) => DropdownMenuItem(value: e, child: Text(e.label)))
+                  .toList(),
+              onChanged: (value) async {
+                if (value != null) {
+                  await controller.updateOrderStatus(order.id ?? "", value);
+                }
+              },
+            ),
+            TextButton(
+              onPressed: () {
+                controller.selectedOrder.value = order;
+                Get.to(() => const AdminOrderDetailsWidget());
+              },
+              child: const Text('View'),
+            ),
+            TextButton(
+              onPressed: () {
+                Get.to(
+                  () => CreateInvoiceScreen(),
+                  binding: BindingsBuilder.put(() => AdminInvoiceController()),
+                  arguments: order,
+                );
+              },
+              child: const Text('Invoice'),
+            ),
+          ],
         )),
-        DataCell(_buildActions(order)),
       ],
     );
   }
 
-  /// Build order status chip only
   Widget _buildStatusChip(OrderStatus? status) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: status?.color ?? AppColors.grey,
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Text(status?.label ?? "-", style: f12RegularWhite),
-    );
-  }
-
-  /// Build row action buttons (dropdown + view)
-  Widget _buildActions(AdminOrder order) {
-    return Row(
-      children: [
-        DropdownButton<OrderStatus>(
-          value: order.status,
-          style: f12BoldBlack,
-          icon: const Icon(Icons.arrow_drop_down, size: 18),
-          isDense: true,
-          underline: const SizedBox.shrink(),
-          alignment: Alignment.center,
-          items: controller.statusList
-              .map((e) => DropdownMenuItem(
-                    value: e,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Text(e.label, style: f12BoldBlack),
-                    ),
-                  ))
-              .toList(),
-          onChanged: (value) async {
-            if (value != null) {
-              await controller.updateOrderStatus(order.id ?? "", value);
-              // Only the chip will update due to Obx
-            }
-          },
-        ),
-        TextButton(
-          onPressed: () {
-            controller.selectedOrder.value = order;
-            Get.to(() => const AdminOrderDetailsWidget());
-          },
-          child: const Text('View'),
-        ),
-        horizontalSpace5,
-        OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppColors.primary,
-            side: BorderSide(color: AppColors.primary.withOpacity(0.7)),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-            textStyle: f14BoldBlack,
-          ),
-          icon: const Icon(Icons.receipt_long, size: 18),
-          label: const Text('Invoice'),
-          onPressed: () {
-            Get.to(
-              () => CreateInvoiceScreen(),
-              binding: BindingsBuilder.put(() => AdminInvoiceController()),
-              arguments: order,
-            );
-          },
-        ),
-      ],
+      child: Text(
+        status?.label ?? "-",
+        style: f12RegularWhite.copyWith(fontWeight: FontWeight.w600),
+      ),
     );
   }
 }

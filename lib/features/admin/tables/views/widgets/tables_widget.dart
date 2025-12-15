@@ -21,7 +21,7 @@ class TablesContent extends GetView<TablesController> {
                   // Search + Add button
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 20.0, vertical: 10),
+                        horizontal: 20.0, vertical: 16),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [

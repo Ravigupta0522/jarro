@@ -1,7 +1,7 @@
 import 'package:vfoods/core/common/widgets/import_file_widget.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
-import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
+import 'package:vfoods/features/admin/tables/views/widgets/table_visual_widget.dart';
 
 class AddTableContent extends GetView<TablesController> {
   const AddTableContent({super.key});
@@ -27,24 +27,31 @@ class AddTableContent extends GetView<TablesController> {
                 ],
               ),
               verticalSpace20,
-              Wrap(
-                alignment: Helpers.isDesktop
-                    ? WrapAlignment.start
-                    : WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.end,
-                spacing: 20,
-                runSpacing: 20,
-                children: [
-                  _tableName(),
-                  verticalSpace10,
-                  _capacity(),
-                  verticalSpace10,
-                  _location(),
-                  _status(),
-                  verticalSpace10,
-                  _onSaveButton()
-                ],
-              )
+              // Split view: Form on left, Preview on right
+              Helpers.isDesktop
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Form Section
+                        Expanded(
+                          flex: 2,
+                          child: _buildFormFields(),
+                        ),
+                        const SizedBox(width: 40),
+                        // Preview Section
+                        Expanded(
+                          flex: 1,
+                          child: _buildPreview(),
+                        ),
+                      ],
+                    )
+                  : Column(
+                      children: [
+                        _buildPreview(),
+                        verticalSpace20,
+                        _buildFormFields(),
+                      ],
+                    ),
             ],
           ),
         )
@@ -139,6 +146,39 @@ class AddTableContent extends GetView<TablesController> {
             text: AppStrings.import));
   }
 
+  Widget _buildFormFields() {
+    return Wrap(
+      alignment: WrapAlignment.start,
+      crossAxisAlignment: WrapCrossAlignment.end,
+      spacing: 20,
+      runSpacing: 20,
+      children: [
+        _tableName(),
+        verticalSpace10,
+        _capacity(),
+        verticalSpace10,
+        _location(),
+        _status(),
+        verticalSpace10,
+        _pricePerHour(),
+        verticalSpace10,
+        _amenities(),
+        verticalSpace10,
+        _onSaveButton()
+      ],
+    );
+  }
+
+  Widget _buildPreview() {
+    return Obx(() => TableVisualWidget(
+          capacity: controller.capacity.value,
+          tableNumber: controller.tableNamePreview.value.isEmpty
+              ? 'Table Preview'
+              : controller.tableNamePreview.value,
+          status: controller.selectedStatus.value ?? 'available',
+        ));
+  }
+
   void onSave() {
     if (validateTableForm()) {
       isEdit ? controller.editTable() : controller.createTable();
@@ -146,6 +186,57 @@ class AddTableContent extends GetView<TablesController> {
   }
 
   bool get isEdit => controller.selectedTable.value != null;
+
+  AppTextField _pricePerHour() {
+    return AppTextField(
+      titleText: 'Price Per Hour',
+      isRequired: false,
+      textInputAction: TextInputAction.next,
+      hintText: 'Enter price per hour',
+      keyboardType: TextInputType.number,
+      textEditingController: controller.pricePerHourCtrl,
+    );
+  }
+
+  Widget _amenities() {
+    return SizedBox(
+      width: Helpers.isDesktop ? 300 : double.infinity,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Amenities',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Obx(() => Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: controller.availableAmenities.map((amenity) {
+                  final isSelected =
+                      controller.selectedAmenities.contains(amenity);
+                  return FilterChip(
+                    label: Text(amenity),
+                    selected: isSelected,
+                    onSelected: (selected) {
+                      if (selected) {
+                        controller.selectedAmenities.add(amenity);
+                      } else {
+                        controller.selectedAmenities.remove(amenity);
+                      }
+                    },
+                    selectedColor: AppColors.primary.withOpacity(0.2),
+                    checkmarkColor: AppColors.primary,
+                  );
+                }).toList(),
+              )),
+        ],
+      ),
+    );
+  }
 
   bool validateTableForm() {
     if (controller.tableNameCtrl.text.trim().isEmpty) {
