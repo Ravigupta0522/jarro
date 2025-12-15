@@ -9,7 +9,8 @@ import 'package:vfoods/features/admin/orders/views/orders.dart';
 import 'package:vfoods/features/admin/subscription/controller/subscription_controller.dart';
 import 'package:vfoods/features/admin/subscription/subscription.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
-import 'package:vfoods/features/admin/tables/views/tables.dart';
+import 'package:vfoods/features/admin/tables/tables.dart';
+
 import '../../../../../core/helpers/exports.dart';
 import '../../../settings/controller/admin_profile_controller.dart';
 import '../../../analytics/views/analytics.dart';

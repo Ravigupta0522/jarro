@@ -12,19 +12,6 @@ class TableVisualWidget extends StatelessWidget {
     this.status = 'available',
   });
 
-  Color get _statusColor {
-    switch (status.toLowerCase()) {
-      case 'available':
-        return AppColors.green;
-      case 'occupied':
-        return AppColors.red;
-      case 'reserved':
-        return AppColors.orange;
-      default:
-        return AppColors.grey;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -32,12 +19,13 @@ class TableVisualWidget extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: _statusColor.withOpacity(0.3), width: 2),
+        border: Border.all(
+            color: Helpers.tableStatusColor(status).withOpacity(0.3), width: 2),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
+          const Text(
             'Preview',
             style: f14RegularGrey,
           ),
@@ -72,14 +60,15 @@ class TableVisualWidget extends StatelessWidget {
             width: 100,
             height: 100,
             decoration: BoxDecoration(
-              color: _statusColor.withOpacity(0.2),
+              color: Helpers.tableStatusColor(status).withOpacity(0.2),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: _statusColor, width: 2),
+              border:
+                  Border.all(color: Helpers.tableStatusColor(status), width: 2),
             ),
             child: Center(
               child: Icon(
                 Icons.table_restaurant,
-                color: _statusColor,
+                color: Helpers.tableStatusColor(status),
                 size: 40,
               ),
             ),
@@ -197,7 +186,7 @@ class TableVisualWidget extends StatelessWidget {
         angle: rotation,
         child: Icon(
           Icons.chair,
-          color: _statusColor,
+          color: Helpers.tableStatusColor(status),
           size: chairSize,
         ),
       ),

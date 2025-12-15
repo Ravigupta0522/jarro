@@ -1,11 +1,11 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
-import 'package:vfoods/features/admin/tables/views/widgets/add_table.dart';
+import 'package:vfoods/features/admin/tables/widgets/add_table.dart';
 
 import 'table_card_widget.dart';
 
-class TablesContent extends GetView<TablesController> {
-  const TablesContent({super.key});
+class TablesWidget extends GetView<TablesController> {
+  const TablesWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

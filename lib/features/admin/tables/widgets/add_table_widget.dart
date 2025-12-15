@@ -1,7 +1,7 @@
 import 'package:vfoods/core/common/widgets/import_file_widget.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
-import 'package:vfoods/features/admin/tables/views/widgets/table_visual_widget.dart';
+import 'package:vfoods/features/admin/tables/widgets/table_visual_widget.dart';
 
 class AddTableContent extends GetView<TablesController> {
   const AddTableContent({super.key});

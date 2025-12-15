@@ -2,7 +2,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:dio/dio.dart' as dio;
-import 'package:vfoods/features/admin/tables/views/widgets/add_table.dart';
+import 'package:vfoods/features/admin/tables/widgets/add_table.dart';
 
 class TablesController extends GetxController {
   final apiService = DioClient().apiService;
