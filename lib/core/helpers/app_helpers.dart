@@ -26,6 +26,19 @@ class Helpers {
     }
   }
 
+  static Color tableStatusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'available':
+        return AppColors.green;
+      case 'occupied':
+        return AppColors.red;
+      case 'reserved':
+        return AppColors.orange;
+      default:
+        return AppColors.grey;
+    }
+  }
+
   static bool get isMobile => Get.width < 700;
   static bool get isTablet => Get.width >= 600 && Get.width < 1024;
   static bool get isDesktop => Get.width >= 700;

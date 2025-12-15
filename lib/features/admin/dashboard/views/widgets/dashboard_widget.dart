@@ -4,11 +4,10 @@ import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/menu/views/menu.dart';
 import 'package:vfoods/features/admin/orders/views/orders.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
+import 'package:vfoods/features/admin/tables/tables.dart';
 import '../../../analytics/analytics_controller.dart';
 import '../../../categories/views/categories.dart';
 import '../../../orders/admin_order_controller.dart';
-
-import '../../../tables/views/tables.dart';
 
 class DashboardWidget extends GetView<DashboardController> {
   DashboardWidget({super.key});
