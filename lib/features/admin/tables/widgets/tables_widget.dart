@@ -1,11 +1,11 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
-import 'package:vfoods/features/admin/tables/views/widgets/add_table.dart';
+import 'package:vfoods/features/admin/tables/widgets/add_table.dart';
 
 import 'table_card_widget.dart';
 
-class TablesContent extends GetView<TablesController> {
-  const TablesContent({super.key});
+class TablesWidget extends GetView<TablesController> {
+  const TablesWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +21,7 @@ class TablesContent extends GetView<TablesController> {
                   // Search + Add button
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 20.0, vertical: 10),
+                        horizontal: 20.0, vertical: 16),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [

@@ -2,7 +2,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:dio/dio.dart' as dio;
-import 'package:vfoods/features/admin/tables/views/widgets/add_table.dart';
+import 'package:vfoods/features/admin/tables/widgets/add_table.dart';
 
 class TablesController extends GetxController {
   final apiService = DioClient().apiService;
@@ -14,14 +14,34 @@ class TablesController extends GetxController {
   TextEditingController tableNameCtrl = TextEditingController();
   TextEditingController locationCtrl = TextEditingController();
   TextEditingController searchTableCtrl = TextEditingController();
+  TextEditingController pricePerHourCtrl = TextEditingController();
   Rx<String?> selectedStatus = Rx<String?>(AppStrings.available);
   RxBool loading = true.obs;
   RxInt capacity = 1.obs;
+  RxString tableNamePreview = ''.obs;
+  RxList<String> selectedAmenities = <String>[].obs;
+  RxList<String> availableAmenities = [
+    'AC',
+    'WiFi',
+    'TV',
+    'Window View',
+    'Private',
+    'Outdoor',
+  ].obs;
   RxList<String> statusList = [
     AppStrings.available,
     AppStrings.occupied,
     AppStrings.reserved,
   ].obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Listen to table name changes for preview
+    tableNameCtrl.addListener(() {
+      tableNamePreview.value = tableNameCtrl.text;
+    });
+  }
 
   @override
   void onReady() {
@@ -52,6 +72,10 @@ class TablesController extends GetxController {
         location: locationCtrl.text.trim(),
         status: selectedStatus.value ?? AppStrings.available,
         capacity: capacity.value,
+        pricePerHour: pricePerHourCtrl.text.trim().isEmpty
+            ? null
+            : int.tryParse(pricePerHourCtrl.text.trim()),
+        amenities: selectedAmenities.isEmpty ? null : selectedAmenities,
       );
 
       Helpers.showLoading();
@@ -96,6 +120,8 @@ class TablesController extends GetxController {
     locationCtrl.text = table.location ?? '';
     selectedStatus.value = table.status ?? AppStrings.available;
     capacity.value = table.capacity ?? 1;
+    pricePerHourCtrl.text = table.pricePerHour?.toString() ?? '';
+    selectedAmenities.assignAll(table.amenities ?? []);
 
     // Navigate to Add/Edit screen
     Get.to(() => const AddTableScreen());
@@ -113,6 +139,10 @@ class TablesController extends GetxController {
         location: locationCtrl.text.trim(),
         status: selectedStatus.value ?? AppStrings.available,
         capacity: capacity.value,
+        pricePerHour: pricePerHourCtrl.text.trim().isEmpty
+            ? null
+            : int.tryParse(pricePerHourCtrl.text.trim()),
+        amenities: selectedAmenities.isEmpty ? null : selectedAmenities,
       );
 
       Helpers.showLoading();
@@ -166,8 +196,10 @@ class TablesController extends GetxController {
   void resetController() {
     tableNameCtrl.clear();
     locationCtrl.clear();
+    pricePerHourCtrl.clear();
     selectedStatus.value = AppStrings.available;
     capacity.value = 1;
+    selectedAmenities.clear();
     selectedTable.value = null;
   }
 }
