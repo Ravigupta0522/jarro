@@ -1,5 +1,6 @@
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
-import 'package:vfoods/features/admin/tables/views/tables_widget.dart';
+import 'package:vfoods/features/admin/tables/widgets/tables_widget.dart';
+
 import '../../../core/helpers/exports.dart';
 
 class TablesScreen extends GetView<TablesController> {
@@ -10,7 +11,7 @@ class TablesScreen extends GetView<TablesController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const TablesContent();
+          return const TablesWidget();
         },
       ),
     );
