@@ -3,6 +3,8 @@ import 'package:vfoods/features/jarro_user/add_cart/my_cart.dart';
 import 'package:vfoods/features/jarro_user/add_cart/views/prepration_details.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
+import 'package:vfoods/features/jarro_user/payment/payment.dart';
+import 'package:vfoods/features/jarro_user/payment/controller/controller.dart';
 
 class CartBottomButton extends StatelessWidget {
   const CartBottomButton({super.key});
@@ -93,7 +95,7 @@ class OrderStatusBottomButton extends StatelessWidget {
           controller.getFirstActiveOrderStatus ?? OrderStatus.pending;
 
       return GestureDetector(
-        onTap: () => Get.to(() => const PrepaarationDetails()),
+        onTap: () => _handleTap(orderStatus),
         child: _buttonContainer(
           controller.getColor(orderStatus),
           [
@@ -113,6 +115,28 @@ class OrderStatusBottomButton extends StatelessWidget {
     });
   }
 
+  /// Handle button tap based on order status
+  void _handleTap(OrderStatus status) {
+    if (status == OrderStatus.delivered) {
+      // Navigate to payment screen for delivered orders
+      _navigateToPayment();
+    } else {
+      // Navigate to preparation details for other statuses
+      Get.to(() => const PrepaarationDetails());
+    }
+  }
+
+  /// Navigate to payment screen with order amount
+  void _navigateToPayment() {
+    final order = controller.orderHistory.firstOrNull;
+    if (order == null) return;
+
+    Get.off(
+      () => const PaymentScreen(),
+      binding: BindingsBuilder.put(() => PaymentController()),
+    );
+  }
+
   /// ---------- Helpers ----------
   String _getTitleText(OrderStatus status) {
     switch (status) {
@@ -122,6 +146,8 @@ class OrderStatusBottomButton extends StatelessWidget {
         return "Order Preparing";
       case OrderStatus.ready:
         return "Order Ready";
+      case OrderStatus.delivered:
+        return "Pay Now";
       default:
         return "";
     }
@@ -135,6 +161,8 @@ class OrderStatusBottomButton extends StatelessWidget {
         return "Cooking in progress… yummy vibes loading 😋";
       case OrderStatus.ready:
         return "All set! Your food is ready to serve 🔥";
+      case OrderStatus.delivered:
+        return "Tap here to complete payment 💰";
       default:
         return "";
     }
