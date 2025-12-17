@@ -14,6 +14,7 @@ class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
   late IO.Socket socket;
   RxBool isConnected = false.obs;
+  Rxn<SocketUserOrderStatus> currentOrder = Rxn<SocketUserOrderStatus>();
 
   String? userMobile;
   String? userName;
@@ -69,6 +70,7 @@ class UserSocketService extends GetxService {
     if (event != 'orderStatus') return;
 
     final order = SocketUserOrderStatus.fromJson(data);
+    currentOrder.value = order; // Store current order
     log('Order status update: ${order.status}');
 
     // Update OrderHistoryController to refresh button
@@ -86,8 +88,7 @@ class UserSocketService extends GetxService {
       if (orderHistoryController != null) {
         Get.to(
           () => const PaymentScreen(),
-          binding: BindingsBuilder.put(
-              () => PaymentController(order, orderHistoryController!)),
+          binding: BindingsBuilder.put(() => PaymentController()),
         );
       }
     } else if (order.status == OrderStatus.completed) {
