@@ -46,6 +46,7 @@ const f12SemiboldGrey = AppTextStyle(12, semiBold, AppColors.grey);
 const f12SemiboldWhite = AppTextStyle(12, semiBold, AppColors.white);
 
 const f12BoldBlack = AppTextStyle(12, bold, AppColors.black);
+const f12BoldGreen = AppTextStyle(12, bold, AppColors.green);
 const f12BoldWhite = AppTextStyle(12, bold, AppColors.white);
 const f12BoldGrey = AppTextStyle(12, bold, AppColors.grey);
 const f12BoldPrimary = AppTextStyle(12, bold, AppColors.primary);
