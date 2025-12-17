@@ -124,6 +124,12 @@ void showUserDetailsDialogForInvoice(UserInvoiceController controller) {
                         controller.userNameController.text.trim(),
                         controller.userMobileController.text.trim()
                       ]);
+
+                      // Connect socket immediately after saving details
+                      UserSocketService.instance.initialize(
+                        mobile: controller.userMobileController.text.trim(),
+                        name: controller.userNameController.text.trim(),
+                      );
                       controller.fetchInvoices(
                         controller.userMobileController.text.trim(),
                       );
