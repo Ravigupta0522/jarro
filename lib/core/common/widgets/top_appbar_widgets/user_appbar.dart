@@ -65,11 +65,7 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
                 icon: const Icon(Icons.receipt_long),
                 tooltip: 'Invoices',
               ),
-              IconButton(
-                onPressed: () => Get.to(() => const MyCartScreen()),
-                color: AppColors.primary,
-                icon: const Icon(Icons.add_shopping_cart),
-              ),
+              const _CartIconWithBadge(),
             ],
           )
         ],
@@ -144,4 +140,31 @@ void showUserDetailsDialogForInvoice(UserInvoiceController controller) {
       ),
     ),
   );
+}
+
+/// ================= CART ICON WITH BADGE =================
+class _CartIconWithBadge extends GetView<UserOrderController> {
+  const _CartIconWithBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      final totalItems = controller.menuCartList.fold<int>(
+        0,
+        (sum, item) => sum + item.quantity,
+      );
+
+      return IconButton(
+        onPressed: () => Get.to(() => const MyCartScreen()),
+        color: AppColors.primary,
+        icon: Badge(
+          label: Text('$totalItems'),
+          isLabelVisible: totalItems > 0,
+          backgroundColor: AppColors.green,
+          textColor: AppColors.white,
+          child: const Icon(Icons.shopping_cart),
+        ),
+      );
+    });
+  }
 }
