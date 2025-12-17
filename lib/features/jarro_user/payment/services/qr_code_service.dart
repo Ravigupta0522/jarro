@@ -4,7 +4,7 @@ import 'package:flutter/rendering.dart';
 import 'dart:ui' as ui;
 
 // Conditional imports
-import 'qr_code_service_mobile.dart'
+import 'qr_code_service_mobile.dart' as platform
     if (dart.library.html) 'qr_code_service_web.dart';
 
 class QrCodeService {
@@ -35,12 +35,12 @@ class QrCodeService {
   /// Download QR code image (platform-specific)
   static Future<bool> downloadQrCode(Uint8List imageBytes) async {
     if (imageBytes.isEmpty) return false;
-    return QrCodeServiceMobile.downloadQrCode(imageBytes);
+    return platform.QrCodeServiceMobile.downloadQrCode(imageBytes);
   }
 
   /// Share QR code image (platform-specific)
   static Future<bool> shareQrCode(Uint8List imageBytes) async {
     if (imageBytes.isEmpty) return false;
-    return QrCodeServiceMobile.shareQrCode(imageBytes);
+    return platform.QrCodeServiceMobile.shareQrCode(imageBytes);
   }
 }
