@@ -390,17 +390,14 @@ class AppStrings {
   static const poweredByJarro = 'Powered by Jarro';
 
 //payment screen
-  static const String payForTable = 'Pay for Table - ';
-  static const String quickPayOptions = 'Quick Pay Options';
-  static const String payWithInstalledUpi = 'Pay with Installed UPI Apps';
-  static const String payByUpiId = 'Pay by UPI ID';
-  static const String billDetails = 'Bill Details';
-  static const String gst = 'GST: ₹0.00';
-  static const String paymentStatus = 'Payment Status: ';
-  static const String unpaid = 'Unpaid';
-  static const String close = 'Close';
-  static const String tapToViewBill = 'Tap to view detailed bill';
   static const String secureFooter = 'Secure payment powered by Jarro';
+  static const String scanQrToPay = "Scan QR Code to Pay";
+  static const String useAnyUpiApp = "Use any UPI app to scan and pay";
+  static const String downloadQrCode = "Download";
+  static const String shareQrCode = "Share";
+  static const String secure100 = "100% Secure";
+  static const String payments = "Payments";
+  static const String totalAmount = "Total Amount";
 
   //error handler
   static const String someThingWentWrong =
