@@ -1,3 +1,4 @@
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
@@ -155,6 +156,15 @@ class TableCardWidget extends GetWidget<TablesController> {
             weight: 15,
           ),
         ),
+        const SizedBox(width: 8),
+        IconButton(
+          onPressed: _showQrCode,
+          icon: const Icon(
+            Icons.qr_code,
+            size: 20,
+            weight: 15,
+          ),
+        ),
       ],
     );
   }
@@ -170,6 +180,23 @@ class TableCardWidget extends GetWidget<TablesController> {
         },
       ),
     );
+  }
+
+  void _showQrCode() {
+    Get.dialog(Dialog(
+        child: SizedBox(
+      width: 450,
+      height: 450,
+      child: Center(
+        child: Obx(
+          () => QrImageView(
+            data: controller.qrModel.value.data,
+            version: QrVersions.auto,
+            size: 300,
+          ),
+        ),
+      ),
+    )));
   }
 
   // ---------------- STATUS DROPDOWN ----------------

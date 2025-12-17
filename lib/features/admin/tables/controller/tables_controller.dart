@@ -1,3 +1,4 @@
+import 'package:vfoods/core/common/models/qr_model.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
@@ -201,5 +202,11 @@ class TablesController extends GetxController {
     capacity.value = 1;
     selectedAmenities.clear();
     selectedTable.value = null;
+  }
+
+  final qrModel = QrModel(data: 'Hello, world in QR form!').obs;
+
+  void updateQrData(String newData) {
+    qrModel.value = QrModel(data: newData);
   }
 }
