@@ -12,6 +12,7 @@ class AdminProfileController extends GetxController {
 
   final RxList<String> existingQrUrls = <String>[].obs;
   final RxList<PlatformFile> selectedQrImages = <PlatformFile>[].obs;
+  final RxList<PlatformFile> selectedLogo = <PlatformFile>[].obs;
   final RxList<GstUpiQrConfig> paymentGSTList = <GstUpiQrConfig>[].obs;
 
   @override

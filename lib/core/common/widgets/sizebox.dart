@@ -1,5 +1,8 @@
 import 'package:vfoods/core/helpers/exports.dart';
 
+SizedBox get verticalSpace25 => const SizedBox(
+      height: 25,
+    );
 SizedBox get verticalSpace20 => const SizedBox(
       height: 20,
     );
