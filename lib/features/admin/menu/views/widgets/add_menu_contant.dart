@@ -1,9 +1,9 @@
 // ignore_for_file: deprecated_member_use
 
-import 'dart:io';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import '../../../../../core/common/widgets/import_file_widget.dart';
+import 'image_picker.dart';
 import '../../../../../core/models/response_model/category/category_response.dart';
 import '../../../../../core/models/response_model/menu/common_menu_res.dart';
 
@@ -144,166 +144,15 @@ class AddMenuContent extends GetView<AppMenuController> {
   }
 
   Widget _buildImagePicker() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(AppStrings.foodImage, style: f14RegularGrey),
-        verticalSpace8,
-        Obx(() {
-          final totalImages = [
-            ...controller.existingImageUrls,
-            ...controller.selectedImages
-          ];
-          final hasImages = totalImages.isNotEmpty;
-
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              InkWell(
-                onTap: _pickFoodImages,
-                child: Container(
-                  height: 45,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.grey400),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: AppColors.grey200,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: const Text(AppStrings.chooseFile,
-                            style: f14RegularPrimary),
-                      ),
-                      horizontalSpace10,
-                      Expanded(
-                        child: Text(
-                          hasImages
-                              ? "${totalImages.length} file(s) selected"
-                              : AppStrings.noFileChosen,
-                          style: f12RegularGrey,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              verticalSpace8,
-              if (hasImages)
-                SizedBox(
-                  height: 100,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: totalImages.length,
-                    separatorBuilder: (_, __) => horizontalSpace8,
-                    itemBuilder: (context, index) {
-                      Widget imageWidget;
-
-                      if (index < controller.existingImageUrls.length) {
-                        // Existing images (from server)
-                        final url = controller.existingImageUrls[index];
-                        imageWidget = Image.network(
-                          url,
-                          width: 100,
-                          height: 100,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Container(
-                            width: 100,
-                            height: 100,
-                            color: Colors.grey[300],
-                            child: const Icon(Icons.broken_image),
-                          ),
-                        );
-                      } else {
-                        // Newly picked images
-                        final file = controller.selectedImages[
-                            index - controller.existingImageUrls.length];
-                        if (kIsWeb && file.bytes != null) {
-                          imageWidget = Image.memory(
-                            file.bytes!,
-                            width: 100,
-                            height: 100,
-                            fit: BoxFit.cover,
-                          );
-                        } else if (file.path!.startsWith('http')) {
-                          imageWidget = Image.network(
-                            file.path!,
-                            width: 100,
-                            height: 100,
-                            fit: BoxFit.cover,
-                          );
-                        } else {
-                          imageWidget = Image.file(
-                            File(file.path!),
-                            width: 100,
-                            height: 100,
-                            fit: BoxFit.cover,
-                          );
-                        }
-                      }
-
-                      return Stack(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: imageWidget,
-                          ),
-                          Positioned(
-                            top: 2,
-                            right: 2,
-                            child: GestureDetector(
-                              onTap: () {
-                                if (index <
-                                    controller.existingImageUrls.length) {
-                                  controller.existingImageUrls.removeAt(index);
-                                } else {
-                                  controller.selectedImages.removeAt(index -
-                                      controller.existingImageUrls.length);
-                                }
-                              },
-                              child: Container(
-                                decoration: const BoxDecoration(
-                                  color: Colors.black54,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(
-                                  Icons.close,
-                                  color: Colors.white,
-                                  size: 18,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-            ],
-          );
-        }),
-        verticalSpace5,
-        const Text(AppStrings.uploadGuidelines, style: f12SemiboldBlack54),
-      ],
+    return CustomImagePicker(
+      pickerHeight: 45,
+      title: AppStrings.foodImage,
+      existingImageUrls: controller.existingImageUrls,
+      selectedImages: controller.selectedImages,
+      onImagesChanged: (newImages) {
+        controller.selectedImages.assignAll(newImages);
+      },
     );
-  }
-
-  /// Pick images method
-  void _pickFoodImages() async {
-    final picked = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ["jpg", "jpeg", "png"],
-      allowMultiple: true,
-    );
-    if (picked != null && picked.files.isNotEmpty) {
-      controller.selectedImages.addAll(picked.files);
-    }
   }
 
   /// Save / Update handler

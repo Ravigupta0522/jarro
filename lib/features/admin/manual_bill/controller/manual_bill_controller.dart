@@ -143,7 +143,7 @@ class ManualBillController extends GetxController {
     int total = 0;
 
     for (var item in cart) {
-      total += (item.price?.toInt() ?? 0) * item.quantity;
+      total += (item.price.toInt()) * item.quantity;
     }
     return total;
   }

@@ -56,7 +56,7 @@ class ManualBillingCartScreen extends GetView<ManualBillController> {
           final item = controller.cart[index];
 
           final qty = item.quantity;
-          final price = item.price?.toInt() ?? 0;
+          final price = item.price.toInt();
 
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 3.0),
@@ -148,7 +148,7 @@ class ManualBillingCartScreen extends GetView<ManualBillController> {
       double subtotal = controller.cart.fold(
           0,
           (sum, item) =>
-              sum + (item.price?.toDouble() ?? 0) * item.quantity.toDouble());
+              sum + (item.price.toDouble()) * item.quantity.toDouble());
       double discount = 0; // UI only – later API se
       double gst = subtotal * 0.05; // 5% GST example
       double serviceCharge = subtotal * 0.02; // 2% Service Charge
