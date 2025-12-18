@@ -1401,6 +1401,107 @@ class _ApiService implements ApiService {
     return _value;
   }
 
+  @override
+  Future<PaymentGstResponse> paymentGST(
+    String? upiId,
+    String? gstNumber,
+    int? cgstPercentage,
+    int? sgstPercentage,
+    List<MultipartFile>? qrCode,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = FormData();
+    if (upiId != null) {
+      _data.fields.add(MapEntry(
+        'upiId',
+        upiId,
+      ));
+    }
+    if (gstNumber != null) {
+      _data.fields.add(MapEntry(
+        'gstNumber',
+        gstNumber,
+      ));
+    }
+    if (cgstPercentage != null) {
+      _data.fields.add(MapEntry(
+        'cgstPercentage',
+        cgstPercentage.toString(),
+      ));
+    }
+    if (sgstPercentage != null) {
+      _data.fields.add(MapEntry(
+        'sgstPercentage',
+        sgstPercentage.toString(),
+      ));
+    }
+    if (qrCode != null) {
+      _data.files.addAll(qrCode.map((i) => MapEntry('qrCode', i)));
+    }
+    final _options = _setStreamType<PaymentGstResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+      contentType: 'multipart/form-data',
+    )
+        .compose(
+          _dio.options,
+          '/api/auth/settings/payment-gst',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PaymentGstResponse _value;
+    try {
+      _value = PaymentGstResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<PaymentGstResponse> getPaymentGST() async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<PaymentGstResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          '/api/auth/settings/payment-gst',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PaymentGstResponse _value;
+    try {
+      _value = PaymentGstResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

@@ -353,6 +353,10 @@ class MyCartScreen extends GetView<UserOrderController> {
   }
 
   void showUserDetailsDialog() {
+    // Auto-fill saved user details
+    controller.userNameController.text = StorageService().userFullName ?? '';
+    controller.userMobileController.text = StorageService().userMobile ?? '';
+
     Get.dialog(
       AlertDialog(
         content: SingleChildScrollView(

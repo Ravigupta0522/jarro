@@ -13,8 +13,8 @@ class CustomImagePicker extends StatelessWidget {
 
   const CustomImagePicker({
     super.key,
-    this.existingImageUrls = const [],
-    this.selectedImages = const [],
+    required this.existingImageUrls,
+    required this.selectedImages,
     this.onImagesChanged,
     this.title = AppStrings.uploadImages,
     this.pickerHeight = 45,
@@ -26,8 +26,25 @@ class CustomImagePicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: f14SemiboldGrey),
-        verticalSpace8,
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: const Icon(
+                Icons.image,
+                color: AppColors.primary,
+                size: 16,
+              ),
+            ),
+            horizontalSpace8,
+            Text(title, style: f14SemiboldBlack),
+          ],
+        ),
+        verticalSpace12,
         Obx(() {
           final totalImages = [...existingImageUrls, ...selectedImages];
           final hasImages = totalImages.isNotEmpty;
@@ -37,151 +54,356 @@ class CustomImagePicker extends StatelessWidget {
             children: [
               InkWell(
                 onTap: _pickImages,
+                borderRadius: BorderRadius.circular(8),
                 child: Container(
                   height: pickerHeight,
                   width: pickerWidth,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
                   decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.grey400),
-                    borderRadius: BorderRadius.circular(6),
+                    color: AppColors.white,
+                    border: Border.all(
+                      color: hasImages
+                          ? AppColors.primary.withOpacity(0.3)
+                          : AppColors.grey400,
+                      width: 1.5,
+                    ),
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primary.withOpacity(0.05),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
                   child: Row(
                     children: [
                       Container(
-                        height: double.infinity, // fills picker height
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        margin: const EdgeInsets.symmetric(vertical: 10),
+                        height: 32,
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
                         decoration: BoxDecoration(
-                          color: AppColors.grey200,
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(color: AppColors.grey300),
+                          gradient: LinearGradient(
+                            colors: [
+                              AppColors.primary,
+                              AppColors.primary.withOpacity(0.8),
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(6),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.primary.withOpacity(0.3),
+                              blurRadius: 4,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
                         ),
                         alignment: Alignment.center,
-                        child: const Text(
-                          AppStrings.chooseFile,
-                          style: f14BoldPrimary,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.cloud_upload_outlined,
+                              color: AppColors.white,
+                              size: 16,
+                            ),
+                            horizontalSpace6,
+                            const Text(
+                              AppStrings.chooseFile,
+                              style: TextStyle(
+                                color: AppColors.white,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      horizontalSpace10,
+                      horizontalSpace12,
                       Expanded(
                         child: Text(
                           hasImages
                               ? "${totalImages.length} ${AppStrings.fileSelected}"
                               : AppStrings.noFileChosen,
-                          style: f12RegularGrey,
+                          style: f12RegularGrey.copyWith(
+                            color: hasImages
+                                ? AppColors.primary
+                                : AppColors.grey600,
+                            fontWeight:
+                                hasImages ? FontWeight.w600 : FontWeight.normal,
+                          ),
                           overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (hasImages)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            '${totalImages.length}',
+                            style: const TextStyle(
+                              color: AppColors.primary,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              if (hasImages) ...[
+                verticalSpace12,
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.grey100,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: AppColors.grey300,
+                      width: 1,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.photo_library,
+                            color: AppColors.primary,
+                            size: 16,
+                          ),
+                          horizontalSpace6,
+                          Text(
+                            'Selected Images',
+                            style: f12SemiboldBlack.copyWith(
+                              color: AppColors.grey800,
+                            ),
+                          ),
+                        ],
+                      ),
+                      verticalSpace10,
+                      SizedBox(
+                        height: 110,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: totalImages.length,
+                          separatorBuilder: (_, __) => horizontalSpace10,
+                          itemBuilder: (context, index) {
+                            Widget imageWidget;
+
+                            if (index < existingImageUrls.length) {
+                              final url = existingImageUrls[index];
+                              imageWidget = Image.network(
+                                url,
+                                width: 110,
+                                height: 110,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => Container(
+                                  width: 110,
+                                  height: 110,
+                                  color: Colors.grey[300],
+                                  child: const Icon(Icons.broken_image),
+                                ),
+                              );
+                            } else {
+                              final file = selectedImages[
+                                  index - existingImageUrls.length];
+                              if (kIsWeb && file.bytes != null) {
+                                imageWidget = Image.memory(
+                                  file.bytes!,
+                                  width: 110,
+                                  height: 110,
+                                  fit: BoxFit.cover,
+                                );
+                              } else if (file.path!.startsWith('http')) {
+                                imageWidget = Image.network(
+                                  file.path!,
+                                  width: 110,
+                                  height: 110,
+                                  fit: BoxFit.cover,
+                                );
+                              } else {
+                                imageWidget = Image.file(
+                                  File(file.path!),
+                                  width: 110,
+                                  height: 110,
+                                  fit: BoxFit.cover,
+                                );
+                              }
+                            }
+
+                            return Stack(
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.1),
+                                        blurRadius: 6,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ],
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(10),
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                          color: AppColors.white,
+                                          width: 2,
+                                        ),
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: imageWidget,
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 4,
+                                  right: 4,
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      if (index < existingImageUrls.length) {
+                                        existingImageUrls.removeAt(index);
+                                        // Notify with current selectedImages
+                                        onImagesChanged
+                                            ?.call([...selectedImages]);
+                                      } else {
+                                        // Remove from selectedImages
+                                        final updatedImages = [
+                                          ...selectedImages
+                                        ];
+                                        updatedImages.removeAt(
+                                            index - existingImageUrls.length);
+                                        // Notify with updated list
+                                        onImagesChanged?.call(updatedImages);
+                                      }
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(4),
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          colors: [
+                                            AppColors.red,
+                                            AppColors.red.withOpacity(0.8),
+                                          ],
+                                        ),
+                                        shape: BoxShape.circle,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color:
+                                                Colors.black.withOpacity(0.3),
+                                            blurRadius: 4,
+                                            offset: const Offset(0, 2),
+                                          ),
+                                        ],
+                                      ),
+                                      child: const Icon(
+                                        Icons.close,
+                                        color: Colors.white,
+                                        size: 16,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Positioned(
+                                  bottom: 4,
+                                  left: 4,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 6,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.black.withOpacity(0.6),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: Text(
+                                      '${index + 1}',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
                         ),
                       ),
                     ],
                   ),
                 ),
-              ),
-              verticalSpace8,
-              if (hasImages)
-                SizedBox(
-                  height: 100,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: totalImages.length,
-                    separatorBuilder: (_, __) => horizontalSpace8,
-                    itemBuilder: (context, index) {
-                      Widget imageWidget;
-
-                      if (index < existingImageUrls.length) {
-                        final url = existingImageUrls[index];
-                        imageWidget = Image.network(
-                          url,
-                          width: 100,
-                          height: 100,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Container(
-                              width: 100,
-                              height: 100,
-                              color: Colors.grey[300],
-                              child: const Icon(Icons.broken_image)),
-                        );
-                      } else {
-                        final file =
-                            selectedImages[index - existingImageUrls.length];
-                        if (kIsWeb && file.bytes != null) {
-                          imageWidget = Image.memory(
-                            file.bytes!,
-                            width: 100,
-                            height: 100,
-                            fit: BoxFit.cover,
-                          );
-                        } else if (file.path!.startsWith('http')) {
-                          imageWidget = Image.network(
-                            file.path!,
-                            width: 100,
-                            height: 100,
-                            fit: BoxFit.cover,
-                          );
-                        } else {
-                          imageWidget = Image.file(
-                            File(file.path!),
-                            width: 100,
-                            height: 100,
-                            fit: BoxFit.cover,
-                          );
-                        }
-                      }
-
-                      return Stack(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: imageWidget,
-                          ),
-                          Positioned(
-                            top: 2,
-                            right: 2,
-                            child: GestureDetector(
-                              onTap: () {
-                                if (index < existingImageUrls.length) {
-                                  existingImageUrls.removeAt(index);
-                                } else {
-                                  selectedImages.removeAt(
-                                      index - existingImageUrls.length);
-                                }
-                                onImagesChanged?.call(selectedImages);
-                              },
-                              child: Container(
-                                decoration: const BoxDecoration(
-                                  color: Colors.black54,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(
-                                  Icons.close,
-                                  color: Colors.white,
-                                  size: 18,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
+              ],
             ],
           );
         }),
-        const Text(AppStrings.uploadGuidelines, style: f12SemiboldGrey),
+        verticalSpace8,
+        Row(
+          children: [
+            const Icon(
+              Icons.info_outline,
+              color: AppColors.grey600,
+              size: 14,
+            ),
+            horizontalSpace6,
+            Expanded(
+              child: Text(
+                AppStrings.uploadGuidelines,
+                style: f12RegularGrey.copyWith(
+                  color: AppColors.grey600,
+                  fontSize: 11,
+                ),
+              ),
+            ),
+          ],
+        ),
       ],
     );
   }
 
   void _pickImages() async {
+    if (kDebugMode) {
+      print("CustomImagePicker: _pickImages called");
+    }
+
     final picked = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ["jpg", "jpeg", "png"],
       allowMultiple: true,
     );
 
+    if (kDebugMode) {
+      print("CustomImagePicker: Picked files: ${picked?.files.length ?? 0}");
+    }
+
     if (picked != null && picked.files.isNotEmpty) {
-      selectedImages.addAll(picked.files);
-      onImagesChanged?.call(selectedImages);
+      if (kDebugMode) {
+        print(
+            "CustomImagePicker: Adding ${picked.files.length} files to selectedImages");
+      }
+
+      // Create a new list with existing + new images
+      final updatedImages = [...selectedImages, ...picked.files];
+
+      if (kDebugMode) {
+        print("CustomImagePicker: Total images now: ${updatedImages.length}");
+      }
+
+      // Call the callback with the new list
+      onImagesChanged?.call(updatedImages);
     }
   }
 }

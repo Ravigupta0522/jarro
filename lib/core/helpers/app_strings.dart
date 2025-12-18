@@ -368,15 +368,22 @@ class AppStrings {
 
 //Qr and UPI ID screen
   static const qrScreenHeader =
-      "Please add your QR code and UPI ID \nfor receiving payments.";
+      "Please add your QR code and UPI ID for receiving payments.";
+  static const qrScreenSubHeader =
+      "Upload QR code and configure payment details";
   static const uploadQrAndUpiId = "Upload QR & UPI ID For Payments";
   static const upiId = "UPI ID";
   static const qrImage = "Upload your QR Image*";
-  static const uploadQr = "Upload QR";
   static const enterUpiId = "Enter your UPI ID";
   static const userDetails = "User Details";
   static const saveQrAndUpi = "Save QR & UPI";
   static const fileSelected = "file(s) selected";
+  static const yourDataSavedSuccessfully = "Your data saved successfully";
+  static const gstPercentage = "GST Percentage";
+  static const gsthint = " '22AAAAA0000A1Z5',";
+  static const enterGstNumber = "Enter GST Number";
+  static const enterGstPercentage = "Enter GST Percentage";
+  static const enterQrImage = "Enter Your QR Image";
 
   //  Invoice screens
   static const invoicePreview = 'Invoice Preview';
@@ -390,17 +397,17 @@ class AppStrings {
   static const poweredByJarro = 'Powered by Jarro';
 
 //payment screen
-  static const String payForTable = 'Pay for Table - ';
-  static const String quickPayOptions = 'Quick Pay Options';
-  static const String payWithInstalledUpi = 'Pay with Installed UPI Apps';
-  static const String payByUpiId = 'Pay by UPI ID';
-  static const String billDetails = 'Bill Details';
-  static const String gst = 'GST: ₹0.00';
-  static const String paymentStatus = 'Payment Status: ';
-  static const String unpaid = 'Unpaid';
-  static const String close = 'Close';
-  static const String tapToViewBill = 'Tap to view detailed bill';
   static const String secureFooter = 'Secure payment powered by Jarro';
+  static const String scanQrToPay = "Scan QR Code to Pay";
+  static const String useAnyUpiApp = "Use any UPI app to scan and pay";
+  static const String downloadQrCode = "Download";
+  static const String shareQrCode = "Share";
+  static const String secure100 = "100% Secure";
+  static const String payments = "Payments";
+  static const String totalAmount = "Total Amount";
+
+  //GST Qr Screen
+  static const String gstQrScreenHeader = "GST QR Screen";
 
   //error handler
   static const String someThingWentWrong =
