@@ -25,6 +25,7 @@ import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_r
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/notifications/save_token_response.dart';
+import 'package:vfoods/core/models/response_model/settings/payment_gst_response.dart';
 import 'package:vfoods/core/models/response_model/subscription/get_subscription_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
@@ -245,4 +246,17 @@ abstract class ApiService {
     @Path("menuId") String menuId,
     @Body() Map<String, dynamic> body,
   );
+
+  @POST("/api/auth/settings/payment-gst")
+  @MultiPart()
+  Future<PaymentGstResponse> paymentGST(
+    @Part(name: "upiId") String? upiId,
+    @Part(name: "gstNumber") String? gstNumber,
+    @Part(name: "cgstPercentage") int? cgstPercentage,
+    @Part(name: "sgstPercentage") int? sgstPercentage,
+    @Part(name: "qrCode") List<MultipartFile>? qrCode,
+  );
+
+  @GET("/api/auth/settings/payment-gst")
+  Future<PaymentGstResponse> getPaymentGST();
 }
