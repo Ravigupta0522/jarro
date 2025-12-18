@@ -118,11 +118,13 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           AppStrings.orderheader,
                           () {
                             controller.selectedScreen(HomeScreenType.order);
-                            Get.find<AdminOrderController>().selectedStatus =
-                                null;
                             Get.find<AdminOrderController>()
-                                .fetchOrders(loading: false);
-                            Get.offAll(() => const OrdersScreen());
+                                .selectedStatus
+                                .value = null;
+                            Get.find<AdminOrderController>().fetchOrders();
+                            Get.offAll(() => const OrdersScreen(),
+                                binding: BindingsBuilder.put(
+                                    () => AdminOrderController()));
                           },
                         ),
                         iconRow(

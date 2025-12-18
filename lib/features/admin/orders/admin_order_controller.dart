@@ -11,7 +11,7 @@ class AdminOrderController extends GetxController {
   final Rx<AdminOrder?> selectedOrder = Rx<AdminOrder?>(null);
   final RxBool isLoading = false.obs;
   final RxString errorMessage = "".obs;
-  OrderStatus? selectedStatus;
+  final Rx<OrderStatus?> selectedStatus = Rx<OrderStatus?>(null);
   List<OrderStatus> statusList = OrderStatus.values.toList();
   final Rx<Counts?> orderCounts = Rx<Counts?>(null);
   Rx<GetInvoicesResponce?> invoiceResponse = Rx<GetInvoicesResponce?>(null);
@@ -31,11 +31,11 @@ class AdminOrderController extends GetxController {
     fetchOrderStatusCount();
   }
 
-  Future<void> fetchOrders({bool loading = true}) async {
+  Future<void> fetchOrders() async {
     try {
-      if (loading) isLoading.value = true;
+      Helpers.showLoading();
       final res = await apiService.getAdminOrders(
-        status: selectedStatus?.stringValue ??
+        status: selectedStatus.value?.stringValue ??
             (selectedStatusFilter.value == "All Status"
                 ? null
                 : selectedStatusFilter.value.toLowerCase()),
@@ -48,10 +48,11 @@ class AdminOrderController extends GetxController {
       currentPage(res.pagination?.page ?? 1);
       limit(res.pagination?.limit ?? 20);
       totalPage(res.pagination?.totalPages ?? 1);
+      Helpers.dismissLoadingWidget();
     } catch (e) {
       log("❌ Exception fetching admin orders: $e");
     } finally {
-      isLoading.value = false;
+      Helpers.dismissLoadingWidget();
     }
   }
 
@@ -64,10 +65,19 @@ class AdminOrderController extends GetxController {
       if (response.success == true) {
         final index = orders.indexWhere((o) => o.id == orderId);
         if (index != -1) {
-          orders[index].status = newStatus;
-          selectedOrder.value = orders[index];
+          // Create a new order object with updated status to trigger reactive update
+          final updatedOrder = orders[index];
+          updatedOrder.status = newStatus;
+
+          // Replace the order in the list to trigger GetX reactivity
+          orders[index] = updatedOrder;
           orders.refresh();
-          selectedOrder.refresh();
+
+          // Update selected order if it's the same one
+          if (selectedOrder.value?.id == orderId) {
+            selectedOrder.value = updatedOrder;
+          }
+
           log("✅ Order status updated: $orderId to ${newStatus.stringValue}");
           await fetchOrderStatusCount();
         }

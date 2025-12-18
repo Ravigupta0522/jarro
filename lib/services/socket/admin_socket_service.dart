@@ -64,7 +64,7 @@ class AdminSocketService extends GetxService {
     log('event: $event, data: $data type ${data.runtimeType}');
     switch (event) {
       case 'newOrder':
-        Get.find<AdminOrderController>().selectedStatus = null;
+        Get.find<AdminOrderController>().selectedStatus.value = null;
         Get.find<AdminOrderController>().fetchOrders();
         SocketOrderModel order = SocketOrderModel.fromJson(data);
         Get.dialog(NewOrderDialogWidget(order: order));
