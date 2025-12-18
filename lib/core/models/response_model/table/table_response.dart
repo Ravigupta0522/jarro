@@ -51,6 +51,7 @@ class TableModel {
   String? restaurantId;
   String? tableNumber;
   String? qrCode;
+  String? qrCodeUrl;
   String? location;
   String? status;
   int? capacity;
@@ -65,6 +66,7 @@ class TableModel {
     this.restaurantId,
     this.tableNumber,
     this.qrCode,
+    this.qrCodeUrl,
     this.location,
     this.status,
     this.capacity,
@@ -80,6 +82,7 @@ class TableModel {
         restaurantId: json["restaurantId"],
         tableNumber: json["tableNumber"],
         qrCode: json["qrCode"],
+        qrCodeUrl: json["qrCodeUrl"],
         location: json["location"],
         status: json["status"],
         capacity: json["capacity"],
@@ -101,6 +104,7 @@ class TableModel {
         "restaurantId": restaurantId,
         "tableNumber": tableNumber,
         "qrCode": qrCode,
+        "qrCodeUrl": qrCodeUrl,
         "location": location,
         "status": status,
         "capacity": capacity,

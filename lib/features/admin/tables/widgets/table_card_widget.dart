@@ -17,9 +17,9 @@ class TableCardWidget extends GetWidget<TablesController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeaderSection(),
-          const SizedBox(height: 16),
+          verticalSpace16,
           _buildTableInfoSection(),
-          const SizedBox(height: 16),
+          verticalSpace16,
           _buildActionButtons(),
         ],
       ),
@@ -51,7 +51,7 @@ class TableCardWidget extends GetWidget<TablesController> {
         Row(
           children: [
             _buildTableIcon(),
-            const SizedBox(width: 12),
+            horizontalSpace12,
             Text(table.tableNumber ?? '', style: f18BoldBlack),
           ],
         ),
@@ -89,14 +89,14 @@ class TableCardWidget extends GetWidget<TablesController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildInfoRow(Icons.people, "Capacity: ${latestTable.capacity}"),
-          const SizedBox(height: 8),
+          verticalSpace8,
           _buildInfoRow(
             Icons.location_on,
             "Location: ${latestTable.location ?? 'N/A'}",
           ),
           if (latestTable.pricePerHour != null &&
               latestTable.pricePerHour! > 0) ...[
-            const SizedBox(height: 8),
+            verticalSpace8,
             _buildInfoRow(
               Icons.currency_rupee,
               "₹${latestTable.pricePerHour}/hr",
@@ -104,7 +104,7 @@ class TableCardWidget extends GetWidget<TablesController> {
           ],
           if (latestTable.amenities != null &&
               latestTable.amenities!.isNotEmpty) ...[
-            const SizedBox(height: 12),
+            verticalSpace12,
             _buildAmenitiesSection(latestTable.amenities!),
           ],
         ],
@@ -116,7 +116,7 @@ class TableCardWidget extends GetWidget<TablesController> {
     return Row(
       children: [
         Icon(icon, size: 16, color: AppColors.grey),
-        const SizedBox(width: 8),
+        horizontalSpace8,
         Text(text, style: f14RegularGrey),
       ],
     );
@@ -157,7 +157,7 @@ class TableCardWidget extends GetWidget<TablesController> {
             weight: 15,
           ),
         ),
-        const SizedBox(width: 8),
+        horizontalSpace8,
         IconButton(
           onPressed: _showDeleteConfirmation,
           icon: const Icon(
@@ -182,8 +182,9 @@ class TableCardWidget extends GetWidget<TablesController> {
   void _showDeleteConfirmation() {
     Get.dialog(
       ConfirmationDialog(
-        title: 'Delete Table',
-        message: 'Are you sure you want to delete table ${table.tableNumber}?',
+        title: AppStrings.deleteTable,
+        message:
+            '${AppStrings.areYouSureYouWantToDeleteTable} ${table.tableNumber}?',
         onConfirm: () {
           controller.deleteTable(table);
           Get.back();
@@ -193,20 +194,114 @@ class TableCardWidget extends GetWidget<TablesController> {
   }
 
   void _showQrCode() {
-    Get.dialog(Dialog(
-        child: SizedBox(
-      width: 450,
-      height: 450,
-      child: Center(
-        child: Obx(
-          () => QrImageView(
-            data: controller.qrModel.value.data,
-            version: QrVersions.auto,
-            size: 300,
+    // Get latest table data from controller's list
+    final latestTable = controller.tableList.firstWhereOrNull(
+          (t) => t.id == table.id,
+        ) ??
+        table;
+
+    final qrData = latestTable.qrCodeUrl ?? AppStrings.noQrCodeUrlAvailable;
+
+    Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Container(
+          width: 450,
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Table Number Header
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      AppColors.primary,
+                      AppColors.primary.withOpacity(0.8)
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.table_restaurant,
+                      color: Colors.white,
+                      size: 24,
+                    ),
+                    horizontalSpace12,
+                    Text(
+                      latestTable.tableNumber ?? AppStrings.table,
+                      style: f18BoldWhite.copyWith(fontSize: 20),
+                    ),
+                  ],
+                ),
+              ),
+              verticalSpace25,
+
+              // QR Code
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: AppColors.primary.withOpacity(0.2),
+                    width: 2,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withOpacity(0.1),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: QrImageView(
+                  data: qrData,
+                  version: QrVersions.auto,
+                  size: 280,
+                  backgroundColor: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              // Welcoming Message
+              Column(
+                children: [
+                  Text(
+                    AppStrings.scanToExperience,
+                    style: f16BoldBlack.copyWith(
+                      color: AppColors.primary,
+                      fontSize: 18,
+                    ),
+                  ),
+                  verticalSpace8,
+                  Text(
+                    AppStrings.scanToExperienceMessage,
+                    textAlign: TextAlign.center,
+                    style: f14RegularGrey.copyWith(
+                      height: 1.5,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
       ),
-    )));
+    );
   }
 
   // ---------------- STATUS DROPDOWN ----------------

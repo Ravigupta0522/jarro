@@ -102,6 +102,14 @@ class AppStrings {
   static const String tableUpdatedSuccess = 'Table updated successfully';
   static const String enterTableNumberOrLocation =
       "Enter Table Number / Location";
+  static const String noQrCodeUrlAvailable =
+      "No QR Code URL available for this table";
+  static const String areYouSureYouWantToDeleteTable =
+      "Are you sure you want to delete table";
+  static const String deleteTable = "Delete Table";
+  static const String scanToExperience = "✨ Scan to Experience ✨";
+  static const String scanToExperienceMessage =
+      "Scan this QR code to view menu,\nplace orders, and enjoy seamless dining!";
 
   //Menu Screen
   static const menu = 'Menu';
