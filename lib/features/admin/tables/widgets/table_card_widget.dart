@@ -78,28 +78,38 @@ class TableCardWidget extends GetWidget<TablesController> {
 
   // ---------------- TABLE INFO SECTION ----------------
   Widget _buildTableInfoSection() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildInfoRow(Icons.people, "Capacity: ${table.capacity}"),
-        const SizedBox(height: 8),
-        _buildInfoRow(
-          Icons.location_on,
-          "Location: ${table.location ?? 'N/A'}",
-        ),
-        if (table.pricePerHour != null) ...[
+    return Obx(() {
+      // Get latest table data from controller's list
+      final latestTable = controller.tableList.firstWhereOrNull(
+            (t) => t.id == table.id,
+          ) ??
+          table;
+
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildInfoRow(Icons.people, "Capacity: ${latestTable.capacity}"),
           const SizedBox(height: 8),
           _buildInfoRow(
-            Icons.currency_rupee,
-            "₹${table.pricePerHour}/hr",
+            Icons.location_on,
+            "Location: ${latestTable.location ?? 'N/A'}",
           ),
+          if (latestTable.pricePerHour != null &&
+              latestTable.pricePerHour! > 0) ...[
+            const SizedBox(height: 8),
+            _buildInfoRow(
+              Icons.currency_rupee,
+              "₹${latestTable.pricePerHour}/hr",
+            ),
+          ],
+          if (latestTable.amenities != null &&
+              latestTable.amenities!.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _buildAmenitiesSection(latestTable.amenities!),
+          ],
         ],
-        if (table.amenities != null && table.amenities!.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          _buildAmenitiesSection(),
-        ],
-      ],
-    );
+      );
+    });
   }
 
   Widget _buildInfoRow(IconData icon, String text) {
@@ -112,11 +122,11 @@ class TableCardWidget extends GetWidget<TablesController> {
     );
   }
 
-  Widget _buildAmenitiesSection() {
+  Widget _buildAmenitiesSection(List<String> amenities) {
     return Wrap(
       spacing: 6,
       runSpacing: 6,
-      children: table.amenities!.map((amenity) {
+      children: amenities.map((amenity) {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(
@@ -201,18 +211,25 @@ class TableCardWidget extends GetWidget<TablesController> {
 
   // ---------------- STATUS DROPDOWN ----------------
   Widget _buildStatusDropdown() {
-    return Obx(
-      () => Container(
+    return Obx(() {
+      // Get latest table data from controller's list
+      final latestTable = controller.tableList.firstWhereOrNull(
+            (t) => t.id == table.id,
+          ) ??
+          table;
+
+      return Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: Helpers.tableStatusColor(table.status ?? ''),
+          color: Helpers.tableStatusColor(latestTable.status ?? ''),
           borderRadius: BorderRadius.circular(8),
         ),
         child: DropdownButtonHideUnderline(
           child: DropdownButton<String>(
-            value: table.status?.toLowerCase(),
+            value: latestTable.status?.toLowerCase(),
             isDense: true,
-            dropdownColor: AppColors.white,
+            dropdownColor:
+                AppColors.primary, // Primary color background for white text
             icon: const Icon(
               Icons.arrow_drop_down,
               color: AppColors.white,
@@ -224,26 +241,42 @@ class TableCardWidget extends GetWidget<TablesController> {
                 .map(
                   (status) => DropdownMenuItem(
                     value: status.toLowerCase(),
-                    child: Text(status.capitalizeFirst ?? status),
+                    child: Text(
+                      status.capitalizeFirst ?? status,
+                      style:
+                          f14RegularWhite, // White text on primary background
+                    ),
                   ),
                 )
                 .toList(),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   void _onStatusChanged(String? value) {
     if (value == null) return;
 
-    controller.selectedTable.value = table;
+    // Get latest table data to check current status
+    final latestTable = controller.tableList.firstWhereOrNull(
+          (t) => t.id == table.id,
+        ) ??
+        table;
+
+    // Don't call API if status hasn't changed
+    if (latestTable.status?.toLowerCase() == value.toLowerCase()) {
+      return;
+    }
+
+    controller.selectedTable.value = latestTable;
     controller.selectedStatus.value = value;
-    controller.tableNameCtrl.text = table.tableNumber ?? '';
-    controller.locationCtrl.text = table.location ?? '';
-    controller.capacity.value = table.capacity ?? 1;
-    controller.pricePerHourCtrl.text = table.pricePerHour?.toString() ?? '';
-    controller.selectedAmenities.assignAll(table.amenities ?? []);
+    controller.tableNameCtrl.text = latestTable.tableNumber ?? '';
+    controller.locationCtrl.text = latestTable.location ?? '';
+    controller.capacity.value = latestTable.capacity ?? 1;
+    controller.pricePerHourCtrl.text =
+        latestTable.pricePerHour?.toString() ?? '';
+    controller.selectedAmenities.assignAll(latestTable.amenities ?? []);
 
     controller.editTable();
   }

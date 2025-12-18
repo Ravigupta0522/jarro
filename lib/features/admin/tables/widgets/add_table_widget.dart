@@ -47,9 +47,9 @@ class AddTableContent extends GetView<TablesController> {
                     )
                   : Column(
                       children: [
-                        _buildPreview(),
-                        verticalSpace20,
                         _buildFormFields(),
+                        verticalSpace20,
+                        _buildPreview(),
                       ],
                     ),
             ],
@@ -204,13 +204,7 @@ class AddTableContent extends GetView<TablesController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Amenities',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
+          const Text('Amenities', style: f14BoldBlack),
           const SizedBox(height: 8),
           Obx(() => Wrap(
                 spacing: 8,
@@ -246,6 +240,14 @@ class AddTableContent extends GetView<TablesController> {
     if (controller.selectedStatus.value == null ||
         controller.selectedStatus.value!.isEmpty) {
       Helpers.showSnackBar("Please select table status");
+      return false;
+    }
+    if (controller.capacity.value < 1) {
+      Helpers.showSnackBar("Please enter valid capacity");
+      return false;
+    }
+    if (controller.selectedAmenities.isEmpty) {
+      Helpers.showSnackBar("Please select at least one amenity");
       return false;
     }
 

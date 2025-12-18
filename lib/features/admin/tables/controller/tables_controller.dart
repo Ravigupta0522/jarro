@@ -36,15 +36,6 @@ class TablesController extends GetxController {
   ].obs;
 
   @override
-  void onInit() {
-    super.onInit();
-    // Listen to table name changes for preview
-    tableNameCtrl.addListener(() {
-      tableNamePreview.value = tableNameCtrl.text;
-    });
-  }
-
-  @override
   void onReady() {
     super.onReady();
     getTableList();
@@ -114,15 +105,18 @@ class TablesController extends GetxController {
 
   // Tap on table to edit
   void onEditTableTap(TableModel table) {
-    selectedTable.value = table;
+    // Get latest table data from list
+    final latestTable =
+        tableList.firstWhereOrNull((t) => t.id == table.id) ?? table;
+    selectedTable.value = latestTable;
 
-    // Fill UI form controllers
-    tableNameCtrl.text = table.tableNumber ?? '';
-    locationCtrl.text = table.location ?? '';
-    selectedStatus.value = table.status ?? AppStrings.available;
-    capacity.value = table.capacity ?? 1;
-    pricePerHourCtrl.text = table.pricePerHour?.toString() ?? '';
-    selectedAmenities.assignAll(table.amenities ?? []);
+    // Fill UI form controllers with latest data
+    tableNameCtrl.text = latestTable.tableNumber ?? '';
+    locationCtrl.text = latestTable.location ?? '';
+    selectedStatus.value = latestTable.status ?? AppStrings.available;
+    capacity.value = latestTable.capacity ?? 1;
+    pricePerHourCtrl.text = latestTable.pricePerHour?.toString() ?? '';
+    selectedAmenities.assignAll(latestTable.amenities ?? []);
 
     // Navigate to Add/Edit screen
     Get.to(() => const AddTableScreen());
@@ -141,9 +135,9 @@ class TablesController extends GetxController {
         status: selectedStatus.value ?? AppStrings.available,
         capacity: capacity.value,
         pricePerHour: pricePerHourCtrl.text.trim().isEmpty
-            ? null
+            ? 0
             : int.tryParse(pricePerHourCtrl.text.trim()),
-        amenities: selectedAmenities.isEmpty ? null : selectedAmenities,
+        amenities: selectedAmenities.isEmpty ? [] : selectedAmenities,
       );
 
       Helpers.showLoading();
