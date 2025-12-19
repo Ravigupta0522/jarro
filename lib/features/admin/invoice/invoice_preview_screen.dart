@@ -292,7 +292,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                     ...?invoice.charges?.taxes?.map(
                       (tax) => _buildChargeRow(
                         '${tax.name} (${tax.percentage}%):',
-                        '${tax.amount?.toStringAsFixed(2) ?? '0.00'}',
+                        tax.amount?.toStringAsFixed(2) ?? '0.00',
                       ),
                     ),
                   ],
@@ -742,70 +742,6 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
             textAlign: TextAlign.center,
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildActionButtons(Uint8List pdfData) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Wrap(
-        spacing: 12,
-        runSpacing: 12,
-        alignment: WrapAlignment.center,
-        children: [
-          _buildActionButton(
-            icon: Icons.print,
-            label: 'Print',
-            color: AppColors.primary,
-            onPressed: () => Printing.layoutPdf(
-              onLayout: (format) async => pdfData,
-            ),
-          ),
-          _buildActionButton(
-            icon: Icons.share,
-            label: 'Share',
-            color: AppColors.green,
-            onPressed: () => Printing.sharePdf(
-              bytes: pdfData,
-              filename: 'invoice_${invoiceResponse.invoice?.id}.pdf',
-            ),
-          ),
-          _buildActionButton(
-            icon: Icons.download,
-            label: 'Download',
-            color: Colors.blue,
-            onPressed: () async {
-              await Printing.sharePdf(
-                bytes: pdfData,
-                filename: 'invoice_${invoiceResponse.invoice?.id}.pdf',
-              );
-              Helpers.showSnackBar('Invoice downloaded');
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildActionButton({
-    required IconData icon,
-    required String label,
-    required Color color,
-    required VoidCallback onPressed,
-  }) {
-    return ElevatedButton.icon(
-      onPressed: onPressed,
-      icon: Icon(icon, size: 18),
-      label: Text(label),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color,
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
-        elevation: 2,
       ),
     );
   }
