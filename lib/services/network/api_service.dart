@@ -197,6 +197,9 @@ abstract class ApiService {
     @Query("status") String? status,
     @Query("page") int? page,
     @Query("limit") int? limit,
+    @Query("search") String? search,
+    @Query("startDate") String? startDate,
+    @Query("endDate") String? endDate,
   });
 
   @PUT("/api/orders/status/{orderId}")

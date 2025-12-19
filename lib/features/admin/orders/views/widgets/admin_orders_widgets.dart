@@ -33,7 +33,7 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
                         return orderMenuCard(counts);
                       }),
                       verticalSpace10,
-                      OrderSearchBarWidget(),
+                      const OrderSearchBarWidget(),
                       verticalSpace10,
                       table(),
                     ],

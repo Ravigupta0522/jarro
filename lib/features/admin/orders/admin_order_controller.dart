@@ -1,26 +1,37 @@
+import 'dart:async';
 import 'dart:developer';
+import 'package:intl/intl.dart';
 import 'package:vfoods/core/helpers/exports.dart';
-
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 
 class AdminOrderController extends GetxController {
   final apiService = DioClient().apiService;
+
   final RxList<AdminOrder> orders = <AdminOrder>[].obs;
   final Rx<AdminOrder?> selectedOrder = Rx<AdminOrder?>(null);
+
   final RxBool isLoading = false.obs;
   final RxString errorMessage = "".obs;
+
   final Rx<OrderStatus?> selectedStatus = Rx<OrderStatus?>(null);
-  List<OrderStatus> statusList = OrderStatus.values.toList();
+  final List<OrderStatus> statusList = OrderStatus.values.toList();
   final Rx<Counts?> orderCounts = Rx<Counts?>(null);
 
   RxInt totalItem = 0.obs,
       totalPage = 0.obs,
       currentPage = 1.obs,
       limit = 20.obs;
+
   RxString searchQuery = "".obs;
   RxString selectedStatusFilter = "All Status".obs;
-  RxString selectedDateFilter = "Today".obs;
+  RxString startDate = "".obs;
+  RxString endDate = "".obs;
+
+  // 🔍 Search helpers
+  final TextEditingController searchController = TextEditingController();
+  final FocusNode searchFocusNode = FocusNode();
+  Timer? _searchDebounce;
 
   @override
   void onReady() {
@@ -28,6 +39,57 @@ class AdminOrderController extends GetxController {
     fetchOrders();
     fetchOrderStatusCount();
   }
+
+  void onSearch(String query) {
+    searchQuery(query);
+    if (searchQuery().length > 2 || searchQuery().isEmpty) {
+      fetchOrders();
+    }
+  }
+
+  void clearSearch() {
+    searchController.clear();
+    searchQuery.value = "";
+    currentPage.value = 1;
+    fetchOrders();
+  }
+
+  // ================= STATUS FILTER =================
+
+  void onStatusSelected(String value) {
+    selectedStatusFilter.value = value;
+    selectedStatus.value = null;
+    searchFocusNode.unfocus();
+    currentPage.value = 1;
+    fetchOrders();
+  }
+
+  // ================= DATE RANGE =================
+
+  void clearDateRange() {
+    startDate.value = "";
+    endDate.value = "";
+    currentPage.value = 1;
+    fetchOrders();
+  }
+
+  void applyDateRange(DateTime start, DateTime end) {
+    final formatter = DateFormat('yyyy-MM-dd');
+    startDate.value = formatter.format(start);
+    endDate.value = formatter.format(end);
+    currentPage.value = 1;
+    fetchOrders();
+  }
+
+  String formatDisplayDate(String isoDate) {
+    try {
+      return DateFormat('dd/MM').format(DateTime.parse(isoDate));
+    } catch (_) {
+      return isoDate;
+    }
+  }
+
+  // ================= API =================
 
   Future<void> fetchOrders() async {
     try {
@@ -39,6 +101,9 @@ class AdminOrderController extends GetxController {
                 : selectedStatusFilter.value.toLowerCase()),
         page: currentPage.value,
         limit: limit.value,
+        search: searchQuery.value.isEmpty ? null : searchQuery.value,
+        startDate: startDate.value.isEmpty ? null : startDate.value,
+        endDate: endDate.value.isEmpty ? null : endDate.value,
       );
 
       orders.assignAll(res.data ?? []);
@@ -46,9 +111,8 @@ class AdminOrderController extends GetxController {
       currentPage(res.pagination?.page ?? 1);
       limit(res.pagination?.limit ?? 20);
       totalPage(res.pagination?.totalPages ?? 1);
-      Helpers.dismissLoadingWidget();
     } catch (e) {
-      log("❌ Exception fetching admin orders: $e");
+      log("❌ fetchOrders error: $e");
     } finally {
       Helpers.dismissLoadingWidget();
     }
@@ -60,32 +124,25 @@ class AdminOrderController extends GetxController {
         orderId,
         {"status": newStatus.stringValue},
       );
+
       if (response.success == true) {
         final index = orders.indexWhere((o) => o.id == orderId);
         if (index != -1) {
-          // Create a new order object with updated status to trigger reactive update
           final updatedOrder = orders[index];
           updatedOrder.status = newStatus;
-
-          // Replace the order in the list to trigger GetX reactivity
           orders[index] = updatedOrder;
           orders.refresh();
 
-          // Update selected order if it's the same one
           if (selectedOrder.value?.id == orderId) {
             selectedOrder.value = updatedOrder;
-            selectedOrder.refresh(); // Force UI update
+            selectedOrder.refresh();
           }
-
-          log("✅ Order status updated: $orderId to ${newStatus.stringValue}");
           await fetchOrderStatusCount();
         }
-      } else {
-        log("⚠️ Failed to update: ${response.message}");
       }
     } catch (e) {
-      log("❌ Error updating order status: $e");
-    } finally {}
+      log("❌ updateOrderStatus error: $e");
+    }
   }
 
   Future<void> fetchOrderStatusCount() async {
@@ -93,11 +150,10 @@ class AdminOrderController extends GetxController {
       final res = await apiService.getOrdersCount();
       orderCounts.value = res.counts;
     } catch (e) {
-      log("❌ Exception fetching status counts: $e");
-    } finally {}
+      log("❌ fetchOrderStatusCount error: $e");
+    }
   }
 
-  /// Check if invoice exists for the selected order
   Future<void> checkInvoiceExists(AdminOrder order) async {
     if (order.user == null || order.id == null) return;
 
@@ -106,47 +162,40 @@ class AdminOrderController extends GetxController {
         userName: order.user?.name,
         userMobile: order.user?.mobile,
         page: 1,
-        limit: 10, // Get more to find the right one
+        limit: 10,
       );
 
-      // Find invoice that matches this order's ID
       if (response.data != null && response.data!.isNotEmpty) {
-        final matchingInvoice = response.data!.firstWhere(
-          (invoice) => invoice.parentOrderId == order.id,
-          orElse: () => response.data!.first, // Fallback (shouldn't happen)
+        final invoice = response.data!.firstWhere(
+          (i) => i.parentOrderId == order.id,
+          orElse: () => response.data!.first,
         );
 
-        // Check if we found a matching invoice
-        if (matchingInvoice.parentOrderId == order.id) {
-          order.invoiceId = matchingInvoice.id;
+        order.invoiceId = invoice.parentOrderId == order.id ? invoice.id : null;
 
-          // Update in orders list
-          final index = orders.indexWhere((o) => o.id == order.id);
-          if (index != -1) {
-            orders[index] = order;
-            orders.refresh();
-          }
+        final index = orders.indexWhere((o) => o.id == order.id);
+        if (index != -1) {
+          orders[index] = order;
+          orders.refresh();
+        }
 
-          // Update selected order
-          if (selectedOrder.value?.id == order.id) {
-            selectedOrder.value = order;
-          }
-
-          log("✅ Invoice exists for order ${order.id}: ${matchingInvoice.id}");
-        } else {
-          // No matching invoice found
-          order.invoiceId = null;
-          log("ℹ️ No invoice found for order ${order.id}");
+        if (selectedOrder.value?.id == order.id) {
+          selectedOrder.value = order;
         }
       } else {
-        // No invoice found, ensure invoiceId is null
         order.invoiceId = null;
-        log("ℹ️ No invoice found for order ${order.id}");
       }
     } catch (e) {
-      log("❌ Error checking invoice existence: $e");
-      // On error, assume no invoice
+      log("❌ checkInvoiceExists error: $e");
       order.invoiceId = null;
     }
+  }
+
+  @override
+  void onClose() {
+    _searchDebounce?.cancel();
+    searchController.dispose();
+    searchFocusNode.dispose();
+    super.onClose();
   }
 }

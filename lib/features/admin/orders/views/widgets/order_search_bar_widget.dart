@@ -1,166 +1,382 @@
+import 'package:intl/intl.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 
 class OrderSearchBarWidget extends GetView<AdminOrderController> {
-  OrderSearchBarWidget({super.key});
-  final FocusNode _focusNode = FocusNode();
+  const OrderSearchBarWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Row(
         children: [
-          Expanded(
-            child: SizedBox(
-              height: 40,
-              child: AppTextField(
-                focusNode: _focusNode,
-                suffixIcon: Icons.search,
-                hintText: AppStrings.textfieldtext,
-              ),
-            ),
-          ),
+          _searchField(),
           horizontalSpace10,
-
-          Obx(() => PopupMenuButton<String>(
-                onSelected: (value) {
-                  controller.selectedStatusFilter.value = value;
-                  controller.selectedStatus.value = null;
-                  _focusNode.unfocus();
-                  controller.fetchOrders();
-                },
-                itemBuilder: (context) => [
-                  const PopupMenuItem(
-                    value: "All Status",
-                    child: Text("All", style: f14RegularGrey),
-                  ),
-                  ...controller.statusList.map(
-                    (status) => PopupMenuItem(
-                      value: status.stringValue,
-                      child: Text(status.stringValue.capitalizeFirstLetter(),
-                          style: f14RegularGrey),
-                    ),
-                  ),
-                ],
-                child: Container(
-                  height: Helpers.isMobile ? 36 : 40,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Helpers.isMobile ? 8 : 12,
-                    vertical: Helpers.isMobile ? 6 : 8,
-                  ),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.primary),
-                    borderRadius:
-                        BorderRadius.circular(Helpers.isMobile ? 6 : 8),
-                    color: AppColors.white,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.filter_alt,
-                          size: Helpers.isMobile ? 16 : 18,
-                          color: AppColors.primary),
-                      SizedBox(width: Helpers.isMobile ? 6 : 8),
-                      Text(
-                        controller.selectedStatusFilter.value.isEmpty ||
-                                controller.selectedStatusFilter.value ==
-                                    "All Status"
-                            ? "All Status"
-                            : controller.selectedStatusFilter.value
-                                .capitalizeFirstLetter(),
-                        style: Helpers.isMobile
-                            ? f12RegularBlack
-                            : f14RegularBlack,
-                      ),
-                      SizedBox(width: Helpers.isMobile ? 3 : 4),
-                      Icon(Icons.arrow_drop_down,
-                          size: Helpers.isMobile ? 18 : 20,
-                          color: AppColors.primary),
-                    ],
-                  ),
-                ),
-              )),
-
+          _statusFilter(),
           horizontalSpace10,
-
-          // Date filter with calendar picker
-          Obx(() => GestureDetector(
-                onTap: () async {
-                  _focusNode.unfocus();
-
-                  // If date is already selected, clear it
-                  if (controller.selectedDateFilter.value.isNotEmpty) {
-                    controller.selectedDateFilter.value = "";
-                    controller.fetchOrders();
-                    return;
-                  }
-
-                  // Otherwise show calendar picker
-                  final DateTime? pickedDate = await showDatePicker(
-                    context: context,
-                    initialDate: DateTime.now(),
-                    firstDate: DateTime(2020),
-                    lastDate: DateTime(2100),
-                    builder: (context, child) {
-                      return Theme(
-                        data: Theme.of(context).copyWith(
-                          colorScheme: const ColorScheme.light(
-                            primary: AppColors.primary,
-                            onPrimary: AppColors.white,
-                            onSurface: AppColors.black,
-                          ),
-                        ),
-                        child: child!,
-                      );
-                    },
-                  );
-
-                  if (pickedDate != null) {
-                    // Format the date as needed
-                    final formattedDate =
-                        "${pickedDate.day}/${pickedDate.month}/${pickedDate.year}";
-                    controller.selectedDateFilter.value = formattedDate;
-                    controller.fetchOrders();
-                  }
-                },
-                child: Container(
-                  height: Helpers.isMobile ? 36 : 40,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: Helpers.isMobile ? 8 : 12,
-                    vertical: Helpers.isMobile ? 6 : 8,
-                  ),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.primary),
-                    borderRadius:
-                        BorderRadius.circular(Helpers.isMobile ? 6 : 8),
-                    color: AppColors.white,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.calendar_today,
-                          size: Helpers.isMobile ? 16 : 18,
-                          color: AppColors.primary),
-                      SizedBox(width: Helpers.isMobile ? 6 : 8),
-                      Text(
-                        controller.selectedDateFilter.value.isEmpty
-                            ? "Date"
-                            : controller.selectedDateFilter.value,
-                        style: Helpers.isMobile
-                            ? f12RegularBlack
-                            : f14RegularBlack,
-                      ),
-                      SizedBox(width: Helpers.isMobile ? 3 : 4),
-                      Icon(Icons.arrow_drop_down,
-                          size: Helpers.isMobile ? 18 : 20,
-                          color: AppColors.primary),
-                    ],
-                  ),
-                ),
-              )),
+          _dateRangeFilter(context),
         ],
       ),
     );
+  }
+
+  Widget _searchField() {
+    return Expanded(
+      child: SizedBox(
+        height: 40,
+        child: Obx(() {
+          final hasText = controller.searchQuery.value.isNotEmpty;
+          return AppTextField(
+            textEditingController: controller.searchController,
+            focusNode: controller.searchFocusNode,
+            hintText: "Search orders...",
+            suffixIcon: hasText ? Icons.close : Icons.search,
+            onSuffixIconPressed: hasText ? controller.clearSearch : null,
+            onTextChanged: controller.onSearch,
+          );
+        }),
+      ),
+    );
+  }
+
+  Widget _statusFilter() {
+    return Obx(() => PopupMenuButton<String>(
+          onSelected: controller.onStatusSelected,
+          itemBuilder: (_) => [
+            const PopupMenuItem(
+              value: "All Status",
+              child: Text("All", style: f14RegularGrey),
+            ),
+            ...controller.statusList.map(
+              (status) => PopupMenuItem(
+                value: status.stringValue,
+                child: Text(
+                  status.stringValue.capitalizeFirstLetter(),
+                  style: f14RegularGrey,
+                ),
+              ),
+            ),
+          ],
+          child: _filterContainer(
+            icon: Icons.filter_alt,
+            text: controller.selectedStatusFilter.value,
+          ),
+        ));
+  }
+
+  Widget _dateRangeFilter(BuildContext context) {
+    return Obx(() => GestureDetector(
+          onTap: () {
+            controller.searchFocusNode.unfocus();
+            controller.startDate.value.isNotEmpty
+                ? controller.clearDateRange()
+                : _openDatePicker(context);
+          },
+          child: _filterContainer(
+            icon: Icons.calendar_today,
+            text: controller.startDate.value.isEmpty
+                ? "Date Range"
+                : "${controller.formatDisplayDate(controller.startDate.value)} - "
+                    "${controller.formatDisplayDate(controller.endDate.value)}",
+            trailingIcon: controller.startDate.value.isEmpty
+                ? Icons.arrow_drop_down
+                : Icons.close,
+          ),
+        ));
+  }
+
+  Widget _filterContainer({
+    required IconData icon,
+    required String text,
+    IconData trailingIcon = Icons.arrow_drop_down,
+  }) {
+    return Container(
+      height: Helpers.isMobile ? 36 : 40,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.primary),
+        borderRadius: BorderRadius.circular(8),
+        color: AppColors.white,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: AppColors.primary),
+          horizontalSpace8,
+          Text(
+            text,
+            style: Helpers.isMobile ? f12RegularBlack : f14RegularBlack,
+          ),
+          horizontalSpace4,
+          Icon(trailingIcon, color: AppColors.primary),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _openDatePicker(BuildContext context) async {
+    await showDialog(
+      context: context,
+      builder: (dialogContext) {
+        DateTime? start;
+        DateTime? end;
+
+        return StatefulBuilder(
+          builder: (context, setState) {
+            return Dialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Container(
+                width: Helpers.isMobile ? Get.width * 0.9 : 400,
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Header
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Select Date Range',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: () => Navigator.pop(context),
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                        ),
+                      ],
+                    ),
+                    verticalSpace20,
+
+                    // Start Date
+                    InkWell(
+                      onTap: () async {
+                        final picked = await _pickDate(
+                          context,
+                          initialDate: start ?? DateTime.now(),
+                          firstDate: DateTime(2020),
+                          lastDate: DateTime(2100),
+                        );
+                        if (picked != null) {
+                          setState(() {
+                            start = picked;
+                            if (end != null && end!.isBefore(picked)) {
+                              end = null;
+                            }
+                          });
+                        }
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                              color: AppColors.grey.withOpacity(0.3)),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Start Date',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: AppColors.grey,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  start != null
+                                      ? DateFormat('dd MMM yyyy').format(start!)
+                                      : 'Select date',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    color: start != null
+                                        ? AppColors.black
+                                        : AppColors.grey,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const Icon(
+                              Icons.calendar_today,
+                              color: AppColors.primary,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    verticalSpace16,
+
+                    // End Date
+                    InkWell(
+                      onTap: () async {
+                        final picked = await _pickDate(
+                          context,
+                          initialDate: end ?? DateTime.now(),
+                          firstDate: start ?? DateTime(2020),
+                          lastDate: DateTime(2100),
+                        );
+                        if (picked != null) {
+                          setState(() => end = picked);
+                        }
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                              color: AppColors.grey.withOpacity(0.3)),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'End Date',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: AppColors.grey,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  end != null
+                                      ? DateFormat('dd MMM yyyy').format(end!)
+                                      : 'Select date',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    color: end != null
+                                        ? AppColors.black
+                                        : AppColors.grey,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const Icon(
+                              Icons.calendar_today,
+                              color: AppColors.primary,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    verticalSpace20,
+
+                    // Action Buttons
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text(
+                            'Cancel',
+                            style: TextStyle(color: AppColors.grey),
+                          ),
+                        ),
+                        horizontalSpace12,
+                        PrimaryButton(
+                          onPressed: start != null && end != null
+                              ? () {
+                                  Navigator.of(context).pop();
+                                  Future.delayed(
+                                    const Duration(milliseconds: 100),
+                                    () =>
+                                        controller.applyDateRange(start!, end!),
+                                  );
+                                }
+                              : null,
+                          text: "Apply",
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Future<DateTime?> _pickDate(
+    BuildContext context, {
+    required DateTime initialDate,
+    required DateTime firstDate,
+    required DateTime lastDate,
+  }) async {
+    DateTime? selectedDate;
+
+    await showDialog<DateTime>(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Container(
+            constraints: BoxConstraints(
+              maxWidth: Helpers.isMobile ? Get.width * 0.9 : 400,
+              maxHeight: Helpers.isMobile ? Get.height * 0.6 : 500,
+            ),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Header with close button
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      DateFormat('MMMM yyyy').format(initialDate),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.close),
+                      onPressed: () => Navigator.pop(dialogContext),
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
+                    ),
+                  ],
+                ),
+                verticalSpace16,
+                // Calendar
+                Expanded(
+                  child: CalendarDatePicker(
+                    initialDate: initialDate,
+                    firstDate: firstDate,
+                    lastDate: lastDate,
+                    onDateChanged: (DateTime date) {
+                      selectedDate = date;
+                      Navigator.pop(dialogContext);
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+
+    return selectedDate;
   }
 }
