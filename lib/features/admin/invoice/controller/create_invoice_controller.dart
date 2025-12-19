@@ -184,7 +184,7 @@ class AdminInvoiceController extends GetxController {
           final adminOrderController = Get.find<AdminOrderController>();
 
           await adminOrderController.updateOrderStatus(
-              order.id!, OrderStatus.completed);
+              order.id!, OrderStatus.delivered);
         }
       } catch (e) {
         debugPrint('Failed to update order status: \\${e.toString()}');
