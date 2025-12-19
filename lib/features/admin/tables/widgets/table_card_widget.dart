@@ -272,7 +272,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                   data: qrData,
                   version: QrVersions.auto,
                   size: 280,
-                  backgroundColor: Colors.white,
+                  backgroundColor: AppColors.white,
                 ),
               ),
               const SizedBox(height: 24),

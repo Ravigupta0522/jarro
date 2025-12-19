@@ -7,7 +7,7 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.white,
       body: ListView(
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(),

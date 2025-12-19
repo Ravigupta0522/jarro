@@ -13,7 +13,7 @@ class AddMenuContent extends GetView<AppMenuController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.white,
       body: ListView(
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(),

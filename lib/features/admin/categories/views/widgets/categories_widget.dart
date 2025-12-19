@@ -9,7 +9,7 @@ class CategoriesWidget extends GetView<CategoriesController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.white,
       body: Column(
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(),
