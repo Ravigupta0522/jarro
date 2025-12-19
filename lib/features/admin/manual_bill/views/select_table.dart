@@ -8,6 +8,7 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.white,
       body: Column(
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(),
