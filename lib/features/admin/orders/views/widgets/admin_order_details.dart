@@ -480,11 +480,11 @@ class OrderStatusProgress extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            const Row(
               children: [
                 Icon(Icons.timeline, color: AppColors.primary, size: 20),
-                const SizedBox(width: 8),
-                const Text(AppStrings.orderProgress, style: f16BoldPrimary),
+                SizedBox(width: 8),
+                Text(AppStrings.orderProgress, style: f16BoldPrimary),
               ],
             ),
             const SizedBox(height: 20),

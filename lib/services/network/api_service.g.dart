@@ -1034,6 +1034,9 @@ class _ApiService implements ApiService {
     String? status,
     int? page,
     int? limit,
+    String? search,
+    String? startDate,
+    String? endDate,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -1041,6 +1044,9 @@ class _ApiService implements ApiService {
       r'status': status,
       r'page': page,
       r'limit': limit,
+      r'search': search,
+      r'startDate': startDate,
+      r'endDate': endDate,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
