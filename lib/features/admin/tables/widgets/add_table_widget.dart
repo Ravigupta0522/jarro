@@ -9,6 +9,7 @@ class AddTableContent extends GetView<TablesController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: ListView(children: [
         if (Helpers.isDesktop) const AdminHeaderWidget(),
         Padding(

@@ -17,6 +17,7 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
       final isSubscribed = authController.hasActiveSubscription;
 
       return Scaffold(
+        backgroundColor: Colors.white,
         body: Stack(
           children: [
             Column(

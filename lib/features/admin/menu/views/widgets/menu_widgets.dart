@@ -8,32 +8,35 @@ class MenuWidget extends GetView<AppMenuController> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        if (Helpers.isDesktop) const AdminHeaderWidget(),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: AnimatedShimmer(
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Column(
+        children: [
+          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
               child: AnimatedShimmer(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    topActionWidget(),
-                    verticalSpace10,
-                    filterRow(),
-                    verticalSpace10,
-                    Expanded(
-                      child: buildMenuList(),
-                    ),
-                    buildPagination(),
-                  ],
+                child: AnimatedShimmer(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      topActionWidget(),
+                      verticalSpace10,
+                      filterRow(),
+                      verticalSpace10,
+                      Expanded(
+                        child: buildMenuList(),
+                      ),
+                      buildPagination(),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
