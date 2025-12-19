@@ -30,8 +30,8 @@ class OrderHistoryController extends GetxController {
       orderHistory.assignAll(orders);
       final latestOrder = orderHistory.first;
       connectUserSocket();
-      // If latest order is completed or cancelled, stop polling and clear
-      if (latestOrder.status == OrderStatus.completed ||
+      // If latest order is delivered or cancelled, stop polling and clear
+      if (latestOrder.status == OrderStatus.delivered ||
           latestOrder.status == OrderStatus.cancelled) {
         _shownOrderStatus.clear();
         orderHistory.clear();
@@ -44,7 +44,7 @@ class OrderHistoryController extends GetxController {
 
       // ✅ Dialog show karna hai ya nahi decide
       bool shouldShowDialog = !_shownOrderStatus.contains(key) &&
-          (latestOrder.status != OrderStatus.completed &&
+          (latestOrder.status != OrderStatus.delivered &&
                   latestOrder.status != OrderStatus.cancelled ||
               lastSavedKey != key);
 
@@ -52,8 +52,8 @@ class OrderHistoryController extends GetxController {
         if (handleOrderStatusDialog(latestOrder)) {
           _shownOrderStatus.add(key);
 
-          // Completed/Cancelled → ek baar save
-          if (latestOrder.status == OrderStatus.completed ||
+          // Delivered/Cancelled → ek baar save
+          if (latestOrder.status == OrderStatus.delivered ||
               latestOrder.status == OrderStatus.cancelled) {
             StorageService().setLastShownOrder(key);
           }
