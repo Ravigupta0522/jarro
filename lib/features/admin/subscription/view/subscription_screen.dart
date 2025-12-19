@@ -11,6 +11,7 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
     final isWide = MediaQuery.of(context).size.width > 900;
 
     return Scaffold(
+      backgroundColor: AppColors.white,
       body: Column(
         children: [
           // Fixed Admin Header (desktop only)

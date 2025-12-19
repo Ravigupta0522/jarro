@@ -11,6 +11,7 @@ class SplashScreen extends StatelessWidget {
       TargetPlatform.linux
     ].contains(Theme.of(context).platform);
     return Scaffold(
+      backgroundColor: AppColors.white,
       body: Container(
         width: double.infinity,
         height: double.infinity,

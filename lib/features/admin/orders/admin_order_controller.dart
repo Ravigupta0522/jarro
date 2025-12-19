@@ -2,7 +2,6 @@ import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
 
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
-import 'package:vfoods/core/models/response_model/admin_order/get_invoice_res.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 
 class AdminOrderController extends GetxController {
@@ -14,7 +13,6 @@ class AdminOrderController extends GetxController {
   final Rx<OrderStatus?> selectedStatus = Rx<OrderStatus?>(null);
   List<OrderStatus> statusList = OrderStatus.values.toList();
   final Rx<Counts?> orderCounts = Rx<Counts?>(null);
-  Rx<GetInvoicesResponce?> invoiceResponse = Rx<GetInvoicesResponce?>(null);
 
   RxInt totalItem = 0.obs,
       totalPage = 0.obs,
@@ -76,6 +74,7 @@ class AdminOrderController extends GetxController {
           // Update selected order if it's the same one
           if (selectedOrder.value?.id == orderId) {
             selectedOrder.value = updatedOrder;
+            selectedOrder.refresh(); // Force UI update
           }
 
           log("✅ Order status updated: $orderId to ${newStatus.stringValue}");
@@ -96,5 +95,58 @@ class AdminOrderController extends GetxController {
     } catch (e) {
       log("❌ Exception fetching status counts: $e");
     } finally {}
+  }
+
+  /// Check if invoice exists for the selected order
+  Future<void> checkInvoiceExists(AdminOrder order) async {
+    if (order.user == null || order.id == null) return;
+
+    try {
+      final response = await apiService.getInvoices(
+        userName: order.user?.name,
+        userMobile: order.user?.mobile,
+        page: 1,
+        limit: 10, // Get more to find the right one
+      );
+
+      // Find invoice that matches this order's ID
+      if (response.data != null && response.data!.isNotEmpty) {
+        final matchingInvoice = response.data!.firstWhere(
+          (invoice) => invoice.parentOrderId == order.id,
+          orElse: () => response.data!.first, // Fallback (shouldn't happen)
+        );
+
+        // Check if we found a matching invoice
+        if (matchingInvoice.parentOrderId == order.id) {
+          order.invoiceId = matchingInvoice.id;
+
+          // Update in orders list
+          final index = orders.indexWhere((o) => o.id == order.id);
+          if (index != -1) {
+            orders[index] = order;
+            orders.refresh();
+          }
+
+          // Update selected order
+          if (selectedOrder.value?.id == order.id) {
+            selectedOrder.value = order;
+          }
+
+          log("✅ Invoice exists for order ${order.id}: ${matchingInvoice.id}");
+        } else {
+          // No matching invoice found
+          order.invoiceId = null;
+          log("ℹ️ No invoice found for order ${order.id}");
+        }
+      } else {
+        // No invoice found, ensure invoiceId is null
+        order.invoiceId = null;
+        log("ℹ️ No invoice found for order ${order.id}");
+      }
+    } catch (e) {
+      log("❌ Error checking invoice existence: $e");
+      // On error, assume no invoice
+      order.invoiceId = null;
+    }
   }
 }
