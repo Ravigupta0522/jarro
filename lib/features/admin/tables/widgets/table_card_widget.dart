@@ -211,22 +211,40 @@ class TableCardWidget extends GetWidget<TablesController> {
           width: 450,
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: Colors.white,
+            gradient: const LinearGradient(
+              colors: [
+                Color.fromARGB(255, 27, 35, 125),
+                AppColors.white,
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
             borderRadius: BorderRadius.circular(20),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Table Number Header
+              Image.asset(
+                Assets.icons.logo.path,
+                height: 90,
+                width: 90,
+              ),
+              horizontalSpace12,
+              Text(
+                AppStrings.restaurant,
+                style: f16BoldBlack.copyWith(
+                  color: const Color.fromARGB(255, 18, 17, 17),
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              verticalSpace12,
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [
-                      AppColors.primary,
-                      AppColors.primary.withOpacity(0.8)
-                    ],
+                    colors: [AppColors.blue, AppColors.orange.withOpacity(0.8)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -292,13 +310,84 @@ class TableCardWidget extends GetWidget<TablesController> {
                     AppStrings.scanToExperienceMessage,
                     textAlign: TextAlign.center,
                     style: f14RegularGrey.copyWith(
+                      color: const Color.fromARGB(255, 18, 17, 17),
                       height: 1.5,
                     ),
                   ),
                 ],
               ),
+              verticalSpace5,
+              Center(
+                child: TextButton(
+                  onPressed: () {},
+                  child: Text(
+                    AppStrings.jarro,
+                    style: f16BoldBlack.copyWith(
+                      color: AppColors.primary,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+              Text(
+                AppStrings.jarroMessage,
+                style: f16BoldBlack.copyWith(
+                  color: AppColors.primary,
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              verticalSpace25,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _textAction(
+                    icon: Icons.share,
+                    text: AppStrings.shareQr,
+                    onTap: () {},
+                  ),
+                  const SizedBox(width: 24),
+                  _textAction(
+                    icon: Icons.download,
+                    text: AppStrings.saveQr,
+                    onTap: () {},
+                  ),
+                ],
+              ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _textAction({
+    required IconData icon,
+    required String text,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              size: 18,
+              color: AppColors.primary,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              text,
+              style: f14RegularGrey.copyWith(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
         ),
       ),
     );
