@@ -56,7 +56,7 @@ class InvoiceData {
   List<Item>? items;
   Charges? charges;
   Payment? payment;
-  int? totalAmount;
+  num? totalAmount;
 
   InvoiceData({
     this.invoiceId,

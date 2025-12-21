@@ -62,6 +62,7 @@ class AdminOrder {
   Payment? payment;
   OrderStatus? status;
   TimeStamp? timeStamp;
+  String? invoiceId;
   DateTime? createdAt;
   DateTime? updatedAt;
   int? v;
@@ -78,6 +79,7 @@ class AdminOrder {
     this.payment,
     this.status,
     this.timeStamp,
+    this.invoiceId,
     this.createdAt,
     this.updatedAt,
     this.v,
@@ -104,6 +106,7 @@ class AdminOrder {
         timeStamp: json["timeStamp"] == null
             ? null
             : TimeStamp.fromJson(json["timeStamp"]),
+        invoiceId: json["invoiceId"],
         createdAt: json["createdAt"] == null
             ? null
             : DateTime.parse(json["createdAt"]),
@@ -129,6 +132,7 @@ class AdminOrder {
         "payment": payment?.toJson(),
         "status": status,
         "timeStamp": timeStamp?.toJson(),
+        "invoiceId": invoiceId,
         "createdAt": createdAt?.toIso8601String(),
         "updatedAt": updatedAt?.toIso8601String(),
         "__v": v,

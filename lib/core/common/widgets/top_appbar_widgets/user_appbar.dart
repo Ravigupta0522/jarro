@@ -154,6 +154,18 @@ class _CartIconWithBadge extends GetView<UserOrderController> {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = Helpers.isMobile;
+    final isTablet = Helpers.isTablet;
+
+    final double iconSize = isMobile ? 22 : (isTablet ? 24 : 26);
+    final double badgeFontSize = isMobile ? 10 : (isTablet ? 11 : 12);
+    final EdgeInsets badgePadding = isMobile
+        ? const EdgeInsets.symmetric(horizontal: 4, vertical: 1)
+        : const EdgeInsets.symmetric(horizontal: 6, vertical: 2);
+    final EdgeInsets textPadding = isMobile
+        ? const EdgeInsets.symmetric(horizontal: 3, vertical: 1)
+        : const EdgeInsets.symmetric(horizontal: 4, vertical: 2);
+
     return Obx(() {
       final totalItems = controller.menuCartList.fold<int>(
         0,
@@ -163,12 +175,44 @@ class _CartIconWithBadge extends GetView<UserOrderController> {
       return IconButton(
         onPressed: () => Get.to(() => const MyCartScreen()),
         color: AppColors.primary,
+        padding: isMobile ? const EdgeInsets.all(8) : const EdgeInsets.all(12),
+        constraints: BoxConstraints(
+          minWidth: isMobile ? 40 : 48,
+          minHeight: isMobile ? 40 : 48,
+        ),
         icon: Badge(
-          label: Text('$totalItems'),
+          label: ConstrainedBox(
+            constraints: BoxConstraints(
+              minWidth: isMobile ? 16 : 18,
+              minHeight: isMobile ? 16 : 18,
+            ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: textPadding,
+                child: Text(
+                  '$totalItems',
+                  style: TextStyle(
+                    fontSize: badgeFontSize,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.5,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.clip,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+          ),
           isLabelVisible: totalItems > 0,
           backgroundColor: AppColors.green,
           textColor: AppColors.white,
-          child: const Icon(Icons.shopping_cart),
+          padding: badgePadding,
+          offset: isMobile ? const Offset(8, -8) : const Offset(10, -10),
+          child: Icon(
+            Icons.shopping_cart,
+            size: iconSize,
+          ),
         ),
       );
     });

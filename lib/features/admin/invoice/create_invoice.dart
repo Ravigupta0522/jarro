@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/invoice/controller/create_invoice_controller.dart';
+import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
+
 import 'package:vfoods/features/admin/invoice/widgets/invoice_textfield.dart';
 
 class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
@@ -267,33 +268,54 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
 
   // 🔹 Charges Section
   Widget chargesSummary() {
-    final charges = controller.order.charges;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _sectionTitle(AppStrings.chargesSummary),
-        _chargeRow(AppStrings.subTotal, charges?.subTotal?.toString() ?? '0'),
-        if (charges?.taxes != null)
-          ...charges!.taxes!.map((tax) => _chargeRow(
-              "${tax.name} (${tax.percentage}%)", tax.amount.toString())),
-        _chargeRow(AppStrings.serviceCharge,
-            charges?.serviceCharge?.toString() ?? '0'),
-        _chargeRow(
-            AppStrings.tableCharge, charges?.tableCharge?.toString() ?? '0'),
-        _chargeRow(AppStrings.discount, charges?.discount?.toString() ?? '0'),
-        const Divider(thickness: 1.2),
-        _chargeRow(
-            AppStrings.grandTotal,
-            textStyle: f14BoldBlack,
-            charges?.grandTotal?.toString() ?? '0',
-            readOnly: true),
-      ],
-    );
+    return Obx(() {
+      final charges = controller.charges.value;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _sectionTitle(AppStrings.chargesSummary),
+          _chargeRow(AppStrings.subTotal, charges.subTotal?.toString() ?? '0',
+              readOnly: true),
+          if (charges.taxes != null)
+            ...charges.taxes!.map((tax) => _chargeRow(
+                "${tax.name} (${tax.percentage}%)",
+                tax.amount?.toString() ?? '0',
+                readOnly: true)),
+          _chargeRow(
+            AppStrings.serviceCharge,
+            controller.serviceChargeCtrl.text,
+            controller: controller.serviceChargeCtrl,
+            onChanged: (_) => controller.updateCharges(),
+          ),
+          _chargeRow(
+            AppStrings.tableCharge,
+            controller.tableChargeCtrl.text,
+            controller: controller.tableChargeCtrl,
+            onChanged: (_) => controller.updateCharges(),
+          ),
+          _chargeRow(
+            AppStrings.discount,
+            controller.discountCtrl.text,
+            controller: controller.discountCtrl,
+            onChanged: (_) => controller.updateCharges(),
+          ),
+          const Divider(thickness: 1.2),
+          _chargeRow(
+              AppStrings.grandTotal,
+              textStyle: f14BoldBlack,
+              charges.grandTotal?.toString() ?? '0',
+              readOnly: true),
+        ],
+      );
+    });
   }
 
   Widget _chargeRow(String title, String value,
-      {TextStyle? textStyle = f14BoldGrey, bool readOnly = false}) {
-    final controllerField = TextEditingController(text: value);
+      {TextStyle? textStyle = f14BoldGrey,
+      bool readOnly = false,
+      TextEditingController? controller,
+      Function(String)? onChanged}) {
+    final controllerField = controller ?? TextEditingController(text: value);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -307,6 +329,7 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
               readOnly: readOnly,
               textAlign: TextAlign.right,
               title: null,
+              onChanged: onChanged,
               keyboardType:
                   const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [

@@ -9,6 +9,7 @@ class ManualBillingCartScreen extends GetView<ManualBillController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      backgroundColor: AppColors.white,
       body: Obx(() {
         if (controller.cart.isEmpty) {
           return const Center(

@@ -1,37 +1,53 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/invoice/controller/create_invoice_controller.dart';
+import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
+import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 import 'package:vfoods/features/admin/invoice/create_invoice.dart';
+import 'package:vfoods/features/admin/invoice/invoice_preview_screen.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 
 class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   const AdminOrderDetailsWidget({super.key});
 
   @override
+  @override
   Widget build(BuildContext context) {
-    return AppScaffold(
-      body: Column(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 5),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  orderIdDateTimeHeader(),
-                  verticalSpace10,
-                  customerInfoAndFees(),
-                ],
+    return Obx(() {
+      return AppScaffold(
+        backgroundColor: AppColors.white,
+        body: Column(
+          children: [
+            if (Helpers.isDesktop) const AdminHeaderWidget(),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    orderIdDateTimeHeader(),
+                    const SizedBox(height: 16),
+                    customerInfoAndFees(),
+                  ],
+                ),
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: invoiceActionButtons(),
-          ),
-        ],
-      ),
-    );
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, -2),
+                  ),
+                ],
+              ),
+              child: invoiceActionButtons(),
+            ),
+          ],
+        ),
+      );
+    });
   }
 
   Widget orderIdDateTimeHeader() {
@@ -281,50 +297,115 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   }
 
   Widget invoiceActionButtons() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        Expanded(
-          child: PrimaryButton(
-            onPressed: () {
-              final order = controller.selectedOrder.value;
-              if (order != null) {
-                Get.to(
-                  () => CreateInvoiceScreen(),
-                  binding: BindingsBuilder.put(() => AdminInvoiceController()),
-                  arguments: order,
-                );
-              }
-            },
-            text: AppStrings.generateInvoice,
+    return Obx(() {
+      final order = controller.selectedOrder.value;
+      final hasInvoice = order?.invoiceId?.isNotEmpty ?? false;
+
+      if (hasInvoice) {
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Expanded(
+              child: PrimaryButton(
+                onPressed: () async {
+                  if (order == null) return;
+
+                  try {
+                    // Show loading
+                    Get.dialog(
+                      const Center(child: CircularProgressIndicator()),
+                      barrierDismissible: false,
+                    );
+
+                    // Fetch invoice using getInvoices API
+                    final response = await controller.apiService.getInvoices(
+                      userName: order.user?.name,
+                      userMobile: order.user?.mobile,
+                      page: 1,
+                      limit: 1,
+                    );
+
+                    Get.back(); // Close loading
+
+                    // Check if invoice exists in response
+                    if (response.data != null && response.data!.isNotEmpty) {
+                      final datumInvoice = response.data!.first;
+
+                      // Convert Datum to Invoice using JSON
+                      final invoice = Invoice.fromJson(datumInvoice.toJson());
+
+                      // Convert to CreateInvoicesResponse format for preview
+                      final invoiceResponse = CreateInvoicesResponse(
+                        message: 'Invoice fetched successfully',
+                        invoice: invoice,
+                      );
+
+                      // Navigate directly to preview screen
+                      Get.to(() => AdminInvoicePreviewScreen(
+                            invoiceResponse: invoiceResponse,
+                          ));
+                    } else {
+                      Helpers.showSnackBar('Invoice not found');
+                    }
+                  } catch (e) {
+                    Get.back(); // Close loading
+                    ErrorHandler.handleError(e);
+                  }
+                },
+                text: AppStrings.printInvoice,
+                backgroundColor: AppColors.green,
+              ),
+            ),
+          ],
+        );
+      }
+
+      // Show create invoice buttons if no invoice exists
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Expanded(
+            child: PrimaryButton(
+              onPressed: () {
+                if (order != null) {
+                  Get.to(
+                    () => CreateInvoiceScreen(),
+                    binding:
+                        BindingsBuilder.put(() => AdminInvoiceController()),
+                    arguments: order,
+                  );
+                }
+              },
+              text: AppStrings.generateInvoice,
+            ),
           ),
-        ),
-        horizontalSpace16,
-        Expanded(
-          child: OutlinedPrimaryButton(
-            onPressed: () {
-              final order = controller.selectedOrder.value;
-              if (order != null) {
-                Get.to(
-                  () => CreateInvoiceScreen(),
-                  binding: BindingsBuilder.put(() => AdminInvoiceController()),
-                  arguments: order,
-                );
-              }
-            },
-            text: AppStrings.generateAndShare,
+          horizontalSpace16,
+          Expanded(
+            child: OutlinedPrimaryButton(
+              onPressed: () {
+                if (order != null) {
+                  Get.to(
+                    () => CreateInvoiceScreen(),
+                    binding:
+                        BindingsBuilder.put(() => AdminInvoiceController()),
+                    arguments: order,
+                  );
+                }
+              },
+              text: AppStrings.generateAndShare,
+            ),
           ),
-        ),
-        horizontalSpace16,
-        Expanded(
-          child: PrimaryButton(
-            onPressed: () {},
-            text: AppStrings.generateAndPrint,
-            backgroundColor: AppColors.green,
+          horizontalSpace16,
+          Expanded(
+            child: PrimaryButton(
+              onPressed: () {},
+              text: AppStrings.generateAndPrint,
+              backgroundColor: AppColors.green,
+            ),
           ),
-        ),
-      ],
-    );
+        ],
+      );
+    });
   }
 
   /// ----------------- Helpers -----------------
@@ -344,11 +425,18 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   Widget cardWrapperBox({required Widget child, Color? color}) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: color,
-        border: Border.all(color: AppColors.grey300),
+        color: color ?? Colors.white,
         borderRadius: BorderRadius.circular(12),
+        border: color == null ? Border.all(color: Colors.grey.shade200) : null,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: child,
     );
@@ -370,91 +458,136 @@ class OrderStatusProgress extends StatelessWidget {
     ];
 
     return Obx(() {
+      final currentStatus =
+          controller.selectedOrder.value?.status ?? OrderStatus.pending;
+      final currentIndex = steps.indexOf(currentStatus);
+
       return Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          border: Border.all(color: AppColors.grey300),
+          color: Colors.white,
           borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Colors.grey.shade200),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(AppStrings.orderProgress, style: f15BoldPrimary),
-            verticalSpace10,
-            Stack(
-              alignment: Alignment.center,
+            const Row(
               children: [
-                Row(
-                  children: List.generate(
-                    steps.length - 1,
-                    (index) => Expanded(
-                      child: Container(height: 4, color: AppColors.grey300),
-                    ),
-                  ),
-                ),
-                Row(
-                  children: List.generate(
-                    steps.length - 1,
-                    (index) => Expanded(
-                      child: Container(
-                        height: 4,
-                        color: index <
-                                steps.indexOf(
-                                  controller.selectedOrder.value?.status ??
-                                      OrderStatus.pending,
-                                )
-                            ? AppColors.green
-                            : AppColors.grey300,
-                      ),
-                    ),
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: steps.map((step) {
-                    final index = steps.indexOf(step);
-                    final isActive = index <=
-                        steps.indexOf(
-                          controller.selectedOrder.value?.status ??
-                              OrderStatus.pending,
-                        );
-
-                    return GestureDetector(
-                      onTap: () => controller.updateOrderStatus(
-                        controller.selectedOrder.value?.id ?? "",
-                        step,
-                      ),
-                      child: Column(
-                        children: [
-                          CircleAvatar(
-                            radius: 16,
-                            backgroundColor:
-                                isActive ? AppColors.green : AppColors.grey400,
-                            child: const Icon(Icons.check,
-                                color: Colors.white, size: 16),
-                          ),
-                          verticalSpace5,
-                          Text(
-                            step.label,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: isActive
-                                  ? AppColors.green
-                                  : AppColors.grey400,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }).toList(),
-                ),
+                Icon(Icons.timeline, color: AppColors.primary, size: 20),
+                SizedBox(width: 8),
+                Text(AppStrings.orderProgress, style: f16BoldPrimary),
               ],
+            ),
+            const SizedBox(height: 20),
+            // Progress bar
+            Row(
+              children: List.generate(steps.length, (index) {
+                final isLast = index == steps.length - 1;
+                final isActive = index <= currentIndex;
+                final step = steps[index];
+
+                return Expanded(
+                  child: Row(
+                    children: [
+                      // Step circle
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () async {
+                            await controller.updateOrderStatus(
+                              controller.selectedOrder.value?.id ?? "",
+                              step,
+                            );
+                          },
+                          child: Column(
+                            children: [
+                              // Circle
+                              Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: isActive
+                                      ? AppColors.primary
+                                      : Colors.grey.shade200,
+                                  border: Border.all(
+                                    color: isActive
+                                        ? AppColors.primary
+                                        : Colors.grey.shade300,
+                                    width: 2,
+                                  ),
+                                ),
+                                child: Icon(
+                                  index < currentIndex
+                                      ? Icons.check
+                                      : _getStepIcon(step),
+                                  color: isActive
+                                      ? Colors.white
+                                      : Colors.grey.shade400,
+                                  size: 20,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              // Label
+                              Text(
+                                step.label,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: isActive
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                  color: isActive
+                                      ? AppColors.primary
+                                      : Colors.grey.shade600,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      // Connecting line
+                      if (!isLast)
+                        Expanded(
+                          child: Container(
+                            height: 2,
+                            margin: const EdgeInsets.only(bottom: 30),
+                            color: isActive
+                                ? AppColors.primary
+                                : Colors.grey.shade300,
+                          ),
+                        ),
+                    ],
+                  ),
+                );
+              }),
             ),
           ],
         ),
       );
     });
+  }
+
+  IconData _getStepIcon(OrderStatus status) {
+    switch (status) {
+      case OrderStatus.pending:
+        return Icons.schedule;
+      case OrderStatus.preparing:
+        return Icons.restaurant;
+      case OrderStatus.ready:
+        return Icons.done_all;
+      case OrderStatus.delivered:
+        return Icons.table_bar;
+      default:
+        return Icons.circle;
+    }
   }
 }

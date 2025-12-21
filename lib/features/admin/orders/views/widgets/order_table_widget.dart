@@ -1,11 +1,13 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
+import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
+import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
 import 'package:vfoods/features/admin/invoice/create_invoice.dart';
+import 'package:vfoods/features/admin/invoice/invoice_preview_screen.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/admin_order_details.dart';
 import '../../../../../core/helpers/exports.dart';
-import '../../../invoice/controller/create_invoice_controller.dart';
 
 class OrderTable extends GetView<AdminOrderController> {
   const OrderTable({super.key});
@@ -13,12 +15,13 @@ class OrderTable extends GetView<AdminOrderController> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
+      final ordersCount = controller.orders.length; // Make it reactive
       return AnimatedShimmer(
         isLoading: controller.isLoading.value,
         index: 0,
         child: LayoutBuilder(
           builder: (context, constraints) {
-            return _buildTable(constraints);
+            return _buildTable(constraints, ordersCount);
           },
         ),
       );
@@ -26,7 +29,59 @@ class OrderTable extends GetView<AdminOrderController> {
   }
 
   /// Build complete orders DataTable
-  Widget _buildTable(BoxConstraints constraints) {
+  Widget _buildTable(BoxConstraints constraints, int ordersCount) {
+    // Show empty state if no orders
+    if (ordersCount == 0) {
+      return ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: Get.height * 0.9,
+        ),
+        child: Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(0),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.04),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+            border: Border.all(color: AppColors.primary.withOpacity(0.15)),
+          ),
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.receipt_long_outlined,
+                  size: 80,
+                  color: AppColors.grey.withOpacity(0.5),
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  'No orders found',
+                  style: f16BoldBlack.copyWith(color: AppColors.grey),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  controller.searchQuery.value.isNotEmpty ||
+                          controller.startDate.value.isNotEmpty ||
+                          controller.selectedStatusFilter.value != "All Status"
+                      ? 'Try adjusting your filters'
+                      : 'Orders will appear here once placed',
+                  style: f14RegularGrey,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     return Container(
       margin: const EdgeInsets.all(0),
       width: double.infinity,
@@ -218,8 +273,10 @@ class OrderTable extends GetView<AdminOrderController> {
           );
         }),
         TextButton(
-          onPressed: () {
+          onPressed: () async {
             controller.selectedOrder.value = order;
+            // Check if invoice exists for this order
+            await controller.checkInvoiceExists(order);
             Get.to(() => const AdminOrderDetailsWidget());
           },
           child: const Text('View'),
@@ -237,12 +294,64 @@ class OrderTable extends GetView<AdminOrderController> {
           ),
           icon: const Icon(Icons.receipt_long, size: 18),
           label: const Text('Invoice'),
-          onPressed: () {
-            Get.to(
-              () => CreateInvoiceScreen(),
-              binding: BindingsBuilder.put(() => AdminInvoiceController()),
-              arguments: order,
-            );
+          onPressed: () async {
+            // Check if invoice exists first
+            await controller.checkInvoiceExists(order);
+
+            final hasInvoice = order.invoiceId?.isNotEmpty ?? false;
+
+            if (hasInvoice) {
+              // Invoice exists - fetch and show preview directly
+              try {
+                Get.dialog(
+                  const Center(child: CircularProgressIndicator()),
+                  barrierDismissible: false,
+                );
+
+                final response = await controller.apiService.getInvoices(
+                  userName: order.user?.name,
+                  userMobile: order.user?.mobile,
+                  page: 1,
+                  limit: 10,
+                );
+
+                Get.back(); // Close loading
+
+                if (response.data != null && response.data!.isNotEmpty) {
+                  final matchingInvoice = response.data!.firstWhere(
+                    (invoice) => invoice.parentOrderId == order.id,
+                    orElse: () => response.data!.first,
+                  );
+
+                  if (matchingInvoice.parentOrderId == order.id) {
+                    // Convert to Invoice type
+                    final invoice = Invoice.fromJson(matchingInvoice.toJson());
+                    final invoiceResponse = CreateInvoicesResponse(
+                      message: 'Invoice fetched successfully',
+                      invoice: invoice,
+                    );
+
+                    Get.to(() => AdminInvoicePreviewScreen(
+                          invoiceResponse: invoiceResponse,
+                        ));
+                  } else {
+                    Helpers.showSnackBar('Invoice not found');
+                  }
+                } else {
+                  Helpers.showSnackBar('Invoice not found');
+                }
+              } catch (e) {
+                Get.back(); // Close loading
+                ErrorHandler.handleError(e);
+              }
+            } else {
+              // No invoice - go to create screen
+              Get.to(
+                () => CreateInvoiceScreen(),
+                binding: BindingsBuilder.put(() => AdminInvoiceController()),
+                arguments: order,
+              );
+            }
           },
         ),
       ],
