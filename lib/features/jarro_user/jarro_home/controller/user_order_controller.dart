@@ -16,6 +16,7 @@ class UserOrderController extends GetxController {
       Get.put(OrderHistoryController(), permanent: true);
   final DashboardController dashboardController = Get.find();
   Rx<QrInfoResponse?> qrInfoResponse = Rx<QrInfoResponse?>(null);
+  Rx<PaymentSettings?> paymentSettings = Rx<PaymentSettings?>(null);
   RxList<MenuItem> menuList = RxList.empty();
   RxList<MenuItem> filteredMenuList = RxList.empty();
   RxList<CartMenuItem> menuCartList = RxList.empty();
@@ -101,6 +102,7 @@ class UserOrderController extends GetxController {
       var res = await apiService.getTableInfo(dashboardController.prmData!);
       loading(false);
       qrInfoResponse(res);
+      paymentSettings.value = res.paymentSettings;
       isCategoryListRequired = true;
       log("📌 prmData: ${dashboardController.prmData}");
       log("📌 Table Info Response: $res");

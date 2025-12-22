@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:vfoods/core/helpers/app_helpers.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/services/socket/user_socket_service.dart';
 import 'package:vfoods/features/jarro_user/payment/services/qr_code_service.dart';
 
 class PaymentController extends GetxController {
   final orderHistoryController = Get.find<OrderHistoryController>();
-
+  final userOrderController = Get.find<UserOrderController>();
   RxBool isProcessing = false.obs;
   Rx<double> totalAmount = 0.0.obs;
-
   final GlobalKey qrKey = GlobalKey();
 
   @override

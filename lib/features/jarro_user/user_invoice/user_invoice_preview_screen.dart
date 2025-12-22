@@ -21,7 +21,7 @@ class UserInvoicePreviewScreen extends StatelessWidget {
     }
 
     return AppScaffold(
-      backgroundColor: Colors.grey.shade50,
+      backgroundColor: AppColors.white,
       appBar: const UserCommonAppBar(title: AppStrings.invoicePreview),
       body: Column(
         children: [

@@ -264,6 +264,11 @@ abstract class ApiService {
   @GET("/api/auth/settings/payment-gst")
   Future<PaymentGstResponse> getPaymentGST();
 
+  @POST("/api/auth/settings/logo")
+  @MultiPart()
+  Future<LoginResponse> uplodeLogo(
+    @Part(name: "logo") List<MultipartFile> logo,
+  );
   @PUT("/api/restaurant/")
   Future<RestaurantSettingsResponse> updateRestaurantWorkingHours(
     @Body() Map<String, dynamic> body,

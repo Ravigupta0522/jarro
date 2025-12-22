@@ -1,4 +1,5 @@
 import 'dart:io';
+import '../../../../../core/helpers/constants.dart';
 import '../../../../../core/helpers/exports.dart';
 
 typedef OnImagesChanged = void Function(List<PlatformFile> newImages);
@@ -202,8 +203,12 @@ class CustomImagePicker extends StatelessWidget {
 
                             if (index < existingImageUrls.length) {
                               final url = existingImageUrls[index];
+                              // Check if URL already has base URL (starts with http/https)
+                              final imageUrl = url.startsWith('http')
+                                  ? url
+                                  : '${AppConstants.baseUrl}/$url';
                               imageWidget = Image.network(
-                                url,
+                                imageUrl,
                                 width: 110,
                                 height: 110,
                                 fit: BoxFit.cover,

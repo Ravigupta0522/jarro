@@ -44,6 +44,7 @@ class GstUpiQrConfig {
   DateTime? updatedAt;
   String? upiId;
   String? upiQrCodeUrl;
+  String? logoUrl;
 
   GstUpiQrConfig({
     this.id,
@@ -56,6 +57,7 @@ class GstUpiQrConfig {
     this.updatedAt,
     this.upiId,
     this.upiQrCodeUrl,
+    this.logoUrl,
   });
 
   factory GstUpiQrConfig.fromJson(Map<String, dynamic> json) => GstUpiQrConfig(
@@ -73,6 +75,7 @@ class GstUpiQrConfig {
             : DateTime.parse(json["updatedAt"]),
         upiId: json["upiId"],
         upiQrCodeUrl: json["upiQrCodeUrl"],
+        logoUrl: json["logoUrl"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -86,5 +89,6 @@ class GstUpiQrConfig {
         "updatedAt": updatedAt?.toIso8601String(),
         "upiId": upiId,
         "upiQrCodeUrl": upiQrCodeUrl,
+        "logoUrl": logoUrl,
       };
 }

@@ -1,3 +1,4 @@
+import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
@@ -14,7 +15,7 @@ class SettinsWidget extends GetView<AdminProfileController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.grey100,
+      backgroundColor: AppColors.white,
       body: Obx(() {
         if (authController.loading.value) {
           return const Center(child: CircularProgressIndicator());
@@ -155,20 +156,34 @@ class SettinsWidget extends GetView<AdminProfileController> {
                       ),
                     ],
                   ),
-                  child: CircleAvatar(
-                    radius: isMobile ? 40 : 60,
-                    backgroundColor: AppColors.grey600,
-                    child: Text(
-                      user.username?.isNotEmpty == true
-                          ? user.username![0].toUpperCase()
-                          : '',
-                      style: TextStyle(
-                        fontSize: isMobile ? 32 : 48,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                  child: Obx(() {
+                    final logoUrl = authController.restaurant.value?.logoUrl;
+                    if (logoUrl != null && logoUrl.isNotEmpty) {
+                      // Check if URL already has base URL (starts with http/https)
+                      final imageUrl = logoUrl.startsWith('http')
+                          ? logoUrl
+                          : '${AppConstants.baseUrl}/$logoUrl';
+                      return CircleAvatar(
+                        radius: isMobile ? 40 : 60,
+                        backgroundColor: AppColors.grey200,
+                        backgroundImage: NetworkImage(imageUrl),
+                      );
+                    }
+                    return CircleAvatar(
+                      radius: isMobile ? 40 : 60,
+                      backgroundColor: AppColors.grey600,
+                      child: Text(
+                        user.username?.isNotEmpty == true
+                            ? user.username![0].toUpperCase()
+                            : '',
+                        style: TextStyle(
+                          fontSize: isMobile ? 32 : 48,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
                       ),
-                    ),
-                  ),
+                    );
+                  }),
                 ),
                 SizedBox(width: isMobile ? 12 : 24),
 

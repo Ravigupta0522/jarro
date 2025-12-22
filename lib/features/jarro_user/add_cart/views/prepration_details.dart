@@ -13,7 +13,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
     final charges = latestOrder.charges;
 
     return Scaffold(
-      backgroundColor: AppColors.grey100,
+      backgroundColor: AppColors.white,
       appBar: appBar(),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

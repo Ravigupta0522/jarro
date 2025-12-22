@@ -13,10 +13,11 @@ class AdminProfileController extends GetxController {
   final RxList<String> existingQrUrls = <String>[].obs;
   final RxList<PlatformFile> selectedQrImages = <PlatformFile>[].obs;
   final RxList<GstUpiQrConfig> paymentGSTList = <GstUpiQrConfig>[].obs;
-
+  final Rx<CommonRestaurent?> restaurant = Rx<CommonRestaurent?>(null);
   final RxList<PlatformFile> selectedLogo = <PlatformFile>[].obs;
-
+  final RxString logoUrl = ''.obs;
   final RxBool is24x7 = false.obs;
+
   final RxList<Schedule> weekSchedule = <Schedule>[
     Schedule(day: 'Monday', isOpen: false),
     Schedule(day: 'Tuesday', isOpen: false),
@@ -26,7 +27,6 @@ class AdminProfileController extends GetxController {
     Schedule(day: 'Saturday', isOpen: false),
     Schedule(day: 'Sunday', isOpen: false),
   ].obs;
-  final Rx<CommonRestaurent?> restaurant = Rx<CommonRestaurent?>(null);
 
   @override
   void onReady() {
@@ -43,6 +43,12 @@ class AdminProfileController extends GetxController {
 
       if (restaurantData != null) {
         restaurant.value = restaurantData;
+
+        // Load logo URL
+        if (restaurantData.logoUrl != null &&
+            restaurantData.logoUrl!.isNotEmpty) {
+          logoUrl.value = restaurantData.logoUrl!;
+        }
 
         if (restaurant.value!.operatingHours != null) {
           is24x7.value = restaurant.value!.operatingHours!.is24x7 ?? false;
@@ -215,6 +221,73 @@ class AdminProfileController extends GetxController {
       Helpers.dismissLoadingWidget();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
     } catch (e) {
+      Helpers.dismissLoadingWidget();
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  // ========================================
+  // LOGO UPLOAD METHODS
+  // ========================================
+
+  /// Upload restaurant logo
+  Future<void> uploadLogo() async {
+    if (selectedLogo.isEmpty) {
+      Helpers.showSnackBar('Please select a logo image');
+      return;
+    }
+
+    Helpers.hideKeyboard();
+    Helpers.showLoading();
+
+    try {
+      dio.MultipartFile? logoMultipartFile;
+      final logoImage = selectedLogo.first;
+
+      // For web platform, use bytes
+      if (kIsWeb && logoImage.bytes != null) {
+        logoMultipartFile = dio.MultipartFile.fromBytes(
+          logoImage.bytes!,
+          filename: logoImage.name,
+        );
+      }
+      // For mobile/desktop platforms, use file path
+      else if (logoImage.path != null) {
+        logoMultipartFile = await dio.MultipartFile.fromFile(
+          logoImage.path!,
+          filename: logoImage.name,
+        );
+      }
+
+      if (logoMultipartFile == null) {
+        throw Exception('Failed to process image file');
+      }
+
+      final res = await apiService.uplodeLogo([logoMultipartFile]);
+
+      // Update AuthController's restaurant data with the response
+      if (res.restaurant != null) {
+        final authController = Get.find<AuthController>();
+        authController.restaurant.value = res.restaurant;
+        restaurant.value = res.restaurant;
+
+        // Update logo URL
+        if (res.restaurant!.logoUrl != null &&
+            res.restaurant!.logoUrl!.isNotEmpty) {
+          logoUrl.value = res.restaurant!.logoUrl!;
+        }
+
+        // Clear selected images after successful upload
+        selectedLogo.clear();
+
+        debugPrint('Logo uploaded successfully: ${logoUrl.value}');
+      }
+
+      Helpers.dismissLoadingWidget();
+      Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
+      Get.back(); // Close the dialog
+    } catch (e) {
+      debugPrint('Error uploading logo: $e');
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }

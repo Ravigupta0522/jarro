@@ -1,4 +1,4 @@
-import 'package:vfoods/features/jarro_user/payment/controller/controller.dart';
+import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
 import '../../../../core/helpers/exports.dart';
 
 class QrCodeSectionWithButton extends GetView<PaymentController> {
@@ -49,14 +49,18 @@ class _QrCodeContent extends GetView<PaymentController> {
   }
 
   Widget _buildQrImage() {
+    final qrImage =
+        controller.userOrderController.paymentSettings.value?.upiQrCodeUrl;
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
-      child: Image.asset(
-        Assets.icons.qr.path,
-        width: 250,
-        height: 250,
-        fit: BoxFit.fill,
-      ),
+      child: qrImage != null
+          ? Image.network(
+              qrImage,
+              width: 250,
+              height: 250,
+              fit: BoxFit.fill,
+            )
+          : const SizedBox.shrink(),
     );
   }
 

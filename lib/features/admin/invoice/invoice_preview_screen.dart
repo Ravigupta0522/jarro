@@ -12,7 +12,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      backgroundColor: Colors.grey.shade50,
+      backgroundColor: AppColors.white,
       body: Column(
         children: [
           _buildAppBar(context),

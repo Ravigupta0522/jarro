@@ -1,4 +1,4 @@
-import 'package:vfoods/features/jarro_user/payment/controller/controller.dart';
+import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
 import 'package:vfoods/features/jarro_user/payment/widgets/qr_code_section.dart';
 import '../../../core/helpers/exports.dart';
 
