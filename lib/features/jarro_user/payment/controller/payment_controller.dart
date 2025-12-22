@@ -53,13 +53,12 @@ class PaymentController extends GetxController {
       final success = await QrCodeService.downloadQrCode(imageBytes);
 
       if (success) {
-        Helpers.showSnackBar(
-            "QR code downloaded successfully in your gallery ");
+        Helpers.showSnackBar("QR code saved successfully");
       } else {
-        Helpers.showSnackBar("Failed to download QR code");
+        Helpers.showSnackBar("Failed to save QR code. Please try again.");
       }
     } catch (e) {
-      Helpers.showSnackBar("Failed to download QR code");
+      Helpers.showSnackBar("Error: $e");
     } finally {
       isProcessing.value = false;
     }
