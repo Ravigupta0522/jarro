@@ -25,7 +25,9 @@ class TablesController extends GetxController {
   TextEditingController searchTableCtrl = TextEditingController();
   TextEditingController pricePerHourCtrl = TextEditingController();
   Rx<String?> selectedStatus = Rx<String?>(AppStrings.available);
+  final RxBool isPrintingQr = false.obs;
   RxBool loading = true.obs;
+
   RxInt capacity = 1.obs;
   RxString tableNamePreview = ''.obs;
   RxList<String> selectedAmenities = <String>[].obs;
@@ -214,70 +216,95 @@ class TablesController extends GetxController {
 
   Future<void> captureAndSaveQr() async {
     try {
+      // 🔹 Hide download button
+      isPrintingQr.value = true;
+
+      await Future.delayed(const Duration(milliseconds: 200));
+
       Helpers.showLoading(text: "Capturing QR...");
+
       RenderRepaintBoundary boundary =
           qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+
       ui.Image image = await boundary.toImage(pixelRatio: 3.0);
+
       ByteData? byteData =
           await image.toByteData(format: ui.ImageByteFormat.png);
+
       Uint8List pngBytes = byteData!.buffer.asUint8List();
 
+      Helpers.dismissLoadingWidget();
+
+      // ================= PLATFORM HANDLING =================
       if (kIsWeb || !GetPlatform.isMobile) {
-        // Desktop or Web download using printing package
+        // Web / Desktop
         await Printing.sharePdf(
           bytes: pngBytes,
           filename: "QR_${DateTime.now().millisecondsSinceEpoch}.png",
         );
-        Helpers.dismissLoadingWidget();
-        Helpers.showSnackBar("Sent for download!");
+        Helpers.showSnackBar("QR sent for download!");
       } else {
-        // Mobile gallery save
+        // Mobile
         final result = await ImageGallerySaver.saveImage(
           pngBytes,
           quality: 100,
           name: "QR_${DateTime.now().millisecondsSinceEpoch}",
         );
-        Helpers.dismissLoadingWidget();
+
         if (result['isSuccess']) {
-          Helpers.showSnackBar("QR Saved Successfully to Gallery!");
+          Helpers.showSnackBar("QR saved to gallery!");
         } else {
-          Helpers.showSnackBar("Failed to save QR!");
+          Helpers.showSnackBar("Failed to save QR");
         }
       }
     } catch (e) {
       Helpers.dismissLoadingWidget();
-      Helpers.showSnackBar("Error saving QR: $e");
+      Helpers.showSnackBar("Error saving QR");
+    } finally {
+      // 🔹 Show download button again
+      isPrintingQr.value = false;
     }
   }
 
   Future<void> captureAndShareQr() async {
     try {
-      Helpers.showLoading(text: "Preparing to share...");
+      isPrintingQr.value = true;
+      await Future.delayed(const Duration(milliseconds: 200));
+
+      Helpers.showLoading(text: "Preparing QR...");
+
       RenderRepaintBoundary boundary =
           qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+
       ui.Image image = await boundary.toImage(pixelRatio: 3.0);
+
       ByteData? byteData =
           await image.toByteData(format: ui.ImageByteFormat.png);
+
       Uint8List pngBytes = byteData!.buffer.asUint8List();
 
+      Helpers.dismissLoadingWidget();
+
       if (kIsWeb) {
-        // Web share fallback or download
         await Printing.sharePdf(
           bytes: pngBytes,
-          filename: "qr_code.png",
+          filename: "QR_${DateTime.now().millisecondsSinceEpoch}.png",
         );
       } else {
         final tempDir = await getTemporaryDirectory();
         final file = await File('${tempDir.path}/qr_code.png').create();
         await file.writeAsBytes(pngBytes);
-        await Share.shareXFiles([XFile(file.path)],
-            text: 'Check out this Table QR Code!');
-      }
 
-      Helpers.dismissLoadingWidget();
+        await Share.shareXFiles(
+          [XFile(file.path)],
+          text: 'Scan this QR to order with JARRO',
+        );
+      }
     } catch (e) {
       Helpers.dismissLoadingWidget();
-      Helpers.showSnackBar("Error sharing QR: $e");
+      Helpers.showSnackBar("Error sharing QR");
+    } finally {
+      isPrintingQr.value = false;
     }
   }
 }
