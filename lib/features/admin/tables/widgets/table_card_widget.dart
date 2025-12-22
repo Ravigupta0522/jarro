@@ -367,7 +367,36 @@ class TableCardWidget extends GetWidget<TablesController> {
                           ),
                         ),
 
-                        // ================= DOWNLOAD ICON =================
+                        // ================= CLOSE BUTTON (TOP LEFT) =================
+                        Positioned(
+                          top: 16,
+                          left: 16,
+                          child: Obx(() {
+                            if (controller.isPrintingQr.value) {
+                              return const SizedBox.shrink();
+                            }
+
+                            return Material(
+                              color: AppColors.white,
+                              shape: const CircleBorder(),
+                              elevation: 6,
+                              child: InkWell(
+                                customBorder: const CircleBorder(),
+                                onTap: () => Get.back(),
+                                child: const Padding(
+                                  padding: EdgeInsets.all(10),
+                                  child: Icon(
+                                    Icons.close,
+                                    size: 24,
+                                    color: AppColors.primary,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+
+                        // ================= DOWNLOAD ICON (TOP RIGHT) =================
                         Positioned(
                           top: 16,
                           right: 16,
@@ -406,6 +435,7 @@ class TableCardWidget extends GetWidget<TablesController> {
           ),
         );
       }),
+      barrierDismissible: true, // ✅ Tap outside to close
     );
   }
 

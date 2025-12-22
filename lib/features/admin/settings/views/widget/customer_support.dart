@@ -16,6 +16,7 @@ class AdminSupportScreen extends StatelessWidget {
     final contentWidth = isDesktop ? screenWidth * 0.5 : double.infinity;
 
     return AppScaffold(
+      backgroundColor: AppColors.white,
       body: Column(
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(),

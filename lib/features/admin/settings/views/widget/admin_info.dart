@@ -13,7 +13,7 @@ class AdminInfoWidget extends StatelessWidget {
     final authController = Get.find<AuthController>();
 
     return AppScaffold(
-      backgroundColor: AppColors.grey100,
+      backgroundColor: AppColors.white,
       body: Obx(() {
         if (authController.loading.value) {
           return const Center(child: CircularProgressIndicator());

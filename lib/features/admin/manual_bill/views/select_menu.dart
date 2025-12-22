@@ -10,7 +10,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-        backgroundColor: Colors.grey.shade100,
+        backgroundColor: AppColors.white,
         body: Column(
           children: [
             if (Helpers.isDesktop) const AdminHeaderWidget(),

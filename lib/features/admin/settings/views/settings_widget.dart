@@ -15,7 +15,7 @@ class SettinsWidget extends GetView<AdminProfileController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.grey100,
+      backgroundColor: AppColors.white,
       body: Obx(() {
         if (authController.loading.value) {
           return const Center(child: CircularProgressIndicator());
