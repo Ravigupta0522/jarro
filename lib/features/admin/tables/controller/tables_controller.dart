@@ -3,7 +3,6 @@ import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:path_provider/path_provider.dart';
-import 'dart:typed_data';
 import 'dart:io';
 import 'package:printing/printing.dart';
 import 'package:vfoods/core/common/models/qr_model.dart';
@@ -15,6 +14,7 @@ import 'package:vfoods/features/admin/tables/widgets/add_table.dart';
 
 class TablesController extends GetxController {
   final apiService = DioClient().apiService;
+  final authController = Get.find<AuthController>();
   final GlobalKey qrKey = GlobalKey();
   RxList<TableModel> tableList = <TableModel>[].obs;
   Rx<TableModel?> selectedTable = Rx<TableModel?>(null);

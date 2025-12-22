@@ -244,21 +244,40 @@ class TableCardWidget extends GetWidget<TablesController> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             // Logo
-                            Image.asset(
-                              Assets.icons.logo.path,
-                              height: isMobile ? 60 : 80,
-                            ),
+                            Obx(() => controller.authController.restaurant.value
+                                        ?.logoUrl !=
+                                    null
+                                ? ClipRRect(
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: Image.network(
+                                      controller.authController.restaurant
+                                          .value!.logoUrl!,
+                                      height: isMobile ? 60 : 80,
+                                      errorBuilder:
+                                          (context, error, stackTrace) =>
+                                              Image.asset(
+                                        Assets.icons.logo.path,
+                                        height: isMobile ? 60 : 80,
+                                      ),
+                                    ),
+                                  )
+                                : Image.asset(
+                                    Assets.icons.logo.path,
+                                    height: isMobile ? 60 : 80,
+                                  )),
                             verticalSpace10,
 
                             // Restaurant Name
-                            Text(
-                              AppStrings.restaurant,
-                              style: f18BoldWhite.copyWith(
-                                fontSize: isMobile ? 22 : 26,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 0.5,
-                              ),
-                            ),
+                            Obx(() => Text(
+                                  controller.authController.restaurant.value
+                                          ?.name ??
+                                      AppStrings.restaurant,
+                                  style: f18BoldWhite.copyWith(
+                                    fontSize: isMobile ? 22 : 26,
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: 0.5,
+                                  ),
+                                )),
                             verticalSpace5,
 
                             // Table Indicator
