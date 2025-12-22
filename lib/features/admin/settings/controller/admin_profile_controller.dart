@@ -2,6 +2,7 @@ import 'package:dio/dio.dart' as dio;
 
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/settings/payment_gst_response.dart';
+import '../../../../core/models/response_model/restaurant/common_restaurent.dart';
 
 class AdminProfileController extends GetxController {
   final apiService = DioClient().apiService;
@@ -9,18 +10,132 @@ class AdminProfileController extends GetxController {
   final TextEditingController gstNumberCtrl = TextEditingController();
   final TextEditingController gstPercentageCtrl = TextEditingController();
   final TextEditingController upiIdCtrl = TextEditingController();
-
   final RxList<String> existingQrUrls = <String>[].obs;
   final RxList<PlatformFile> selectedQrImages = <PlatformFile>[].obs;
-  final RxList<PlatformFile> selectedLogo = <PlatformFile>[].obs;
   final RxList<GstUpiQrConfig> paymentGSTList = <GstUpiQrConfig>[].obs;
+
+  final RxList<PlatformFile> selectedLogo = <PlatformFile>[].obs;
+
+  final RxBool is24x7 = false.obs;
+  final RxList<Schedule> weekSchedule = <Schedule>[
+    Schedule(day: 'Monday', isOpen: false),
+    Schedule(day: 'Tuesday', isOpen: false),
+    Schedule(day: 'Wednesday', isOpen: false),
+    Schedule(day: 'Thursday', isOpen: false),
+    Schedule(day: 'Friday', isOpen: false),
+    Schedule(day: 'Saturday', isOpen: false),
+    Schedule(day: 'Sunday', isOpen: false),
+  ].obs;
+  final Rx<CommonRestaurent?> restaurant = Rx<CommonRestaurent?>(null);
 
   @override
   void onReady() {
     super.onReady();
     getPaymentGST();
+    loadRestaurantData();
   }
 
+  /// Load restaurant data from AuthController (from login response)
+  void loadRestaurantData() {
+    try {
+      final authController = Get.find<AuthController>();
+      final restaurantData = authController.restaurant.value;
+
+      if (restaurantData != null) {
+        restaurant.value = restaurantData;
+
+        if (restaurant.value!.operatingHours != null) {
+          is24x7.value = restaurant.value!.operatingHours!.is24x7 ?? false;
+
+          if (restaurant.value!.operatingHours!.schedule != null &&
+              restaurant.value!.operatingHours!.schedule!.isNotEmpty) {
+            final updatedSchedule = <Schedule>[];
+
+            for (int i = 0; i < weekSchedule.length; i++) {
+              final apiSchedule = restaurant.value!.operatingHours!.schedule!
+                  .firstWhereOrNull((s) => s.day == weekSchedule[i].day);
+
+              if (apiSchedule != null) {
+                updatedSchedule.add(apiSchedule);
+              } else {
+                updatedSchedule.add(weekSchedule[i]);
+              }
+            }
+
+            weekSchedule.value = updatedSchedule;
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint('Error loading restaurant data: $e');
+    }
+  }
+
+  /// Update restaurant working hours via API
+  Future<void> updateRestaurantWorkingHours() async {
+    Helpers.hideKeyboard();
+
+    try {
+      Helpers.showLoading();
+
+      final operatingHoursReq = OperatingHours(
+        is24x7: is24x7.value,
+        schedule: is24x7.value ? [] : weekSchedule,
+      );
+
+      debugPrint('Updating operating hours: ${operatingHoursReq.toJson()}');
+
+      var response = await apiService.updateRestaurantWorkingHours({
+        'operatingHours': operatingHoursReq.toJson(),
+      });
+
+      debugPrint('Update response received');
+
+      // Update AuthController's restaurant data with the response
+      if (response.restaurant != null) {
+        final authController = Get.find<AuthController>();
+        authController.restaurant.value = response.restaurant;
+        restaurant.value = response.restaurant;
+
+        // Reload the data to ensure UI is in sync
+        loadRestaurantData();
+        debugPrint('Restaurant data updated successfully');
+      } else if (response.restaurants != null &&
+          response.restaurants!.isNotEmpty) {
+        // Handle array response
+        final authController = Get.find<AuthController>();
+        authController.restaurant.value = response.restaurants!.first;
+        restaurant.value = response.restaurants!.first;
+        loadRestaurantData();
+        debugPrint('Restaurant data updated from array response');
+      }
+
+      Helpers.dismissLoadingWidget();
+      Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
+    } catch (e, stackTrace) {
+      debugPrint('Error updating operating hours: $e');
+      debugPrint('Stack trace: $stackTrace');
+      Helpers.dismissLoadingWidget();
+      ErrorHandler.handleError(e);
+    }
+  }
+
+  /// Update individual day schedule
+  void updateDaySchedule(int index, Schedule schedule) {
+    weekSchedule[index] = schedule;
+    weekSchedule.refresh();
+  }
+
+  /// Toggle 24/7 mode
+  void toggle24x7(bool value) {
+    is24x7.value = value;
+  }
+
+  // ========================================
+  // PAYMENT GST METHODS
+  // ========================================
+
+  /// Get payment GST settings
   Future<void> getPaymentGST() async {
     try {
       Helpers.showLoading();
@@ -37,13 +152,14 @@ class AdminProfileController extends GetxController {
           existingQrUrls.add(res.settings!.upiQrCodeUrl!);
         }
       }
-    } catch (e) {
-      ErrorHandler.handleError(e);
-    } finally {
       Helpers.dismissLoadingWidget();
+    } catch (e) {
+      Helpers.dismissLoadingWidget();
+      ErrorHandler.handleError(e);
     }
   }
 
+  /// Create/Update payment GST settings
   Future<void> createPaymentGST() async {
     Helpers.hideKeyboard();
     Helpers.showLoading();

@@ -314,7 +314,7 @@ class UserInvoicePreviewScreen extends StatelessWidget {
                     ),
                   _buildChargeRow(
                     'Sub Total :',
-                    '${invoice.charges?.subTotal?.toStringAsFixed(2) ?? '0.00'}',
+                    invoice.charges?.subTotal?.toStringAsFixed(2) ?? '0.00',
                   ),
                   ...?invoice.charges?.taxes?.map(
                     (tax) => _buildChargeRow(
@@ -325,12 +325,14 @@ class UserInvoicePreviewScreen extends StatelessWidget {
                   if ((invoice.charges?.serviceCharge ?? 0) > 0)
                     _buildChargeRow(
                       'Service Charge :',
-                      '${invoice.charges?.serviceCharge?.toStringAsFixed(2) ?? '0.00'}',
+                      invoice.charges?.serviceCharge?.toStringAsFixed(2) ??
+                          '0.00',
                     ),
                   if ((invoice.charges?.tableCharge ?? 0) > 0)
                     _buildChargeRow(
                       'Table Charge :',
-                      '${invoice.charges?.tableCharge?.toStringAsFixed(2) ?? '0.00'}',
+                      invoice.charges?.tableCharge?.toStringAsFixed(2) ??
+                          '0.00',
                     ),
                 ],
               ),
