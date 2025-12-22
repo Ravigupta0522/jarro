@@ -5,6 +5,7 @@ import 'package:vfoods/core/models/response_model/invoice/user_invoices_response
 import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_response.dart'
     as user_invoice;
 import 'package:vfoods/features/jarro_user/user_invoice/user_invoice_preview_screen.dart';
+import 'package:vfoods/core/models/response_model/restaurant/common_restaurent.dart';
 
 class UserInvoiceScreen extends GetView<UserInvoiceController> {
   const UserInvoiceScreen({super.key});
@@ -63,7 +64,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
                 name: details.customerName,
                 mobile: details.customerMobile,
               ),
-              restaurant: user_invoice.Restaurant(
+              restaurant: CommonRestaurent(
                 name: details.restaurantName,
                 address: details.restaurantAddress,
               ),

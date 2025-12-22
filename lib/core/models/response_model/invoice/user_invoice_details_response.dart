@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:vfoods/core/models/response_model/restaurant/common_restaurent.dart';
+
 UserInvoiceDetailsResponse userInvoiceDetailsResponseFromJson(String str) =>
     UserInvoiceDetailsResponse.fromJson(json.decode(str));
 
@@ -36,7 +38,7 @@ class Data {
   String? orderId;
   DateTime? invoiceDate;
   Customer? customer;
-  Restaurant? restaurant;
+  CommonRestaurent? restaurant;
   Table? table;
   List<Item>? items;
   Charges? charges;
@@ -65,7 +67,7 @@ class Data {
             : Customer.fromJson(json["customer"]),
         restaurant: json["restaurant"] == null
             ? null
-            : Restaurant.fromJson(json["restaurant"]),
+            : CommonRestaurent.fromJson(json["restaurant"]),
         table: json["table"] == null ? null : Table.fromJson(json["table"]),
         items: json["items"] == null
             ? []
@@ -252,30 +254,6 @@ class Payment {
         "method": method,
         "transactionId": transactionId,
         "paidAt": paidAt,
-      };
-}
-
-class Restaurant {
-  String? name;
-  String? address;
-  String? phone;
-
-  Restaurant({
-    this.name,
-    this.address,
-    this.phone,
-  });
-
-  factory Restaurant.fromJson(Map<String, dynamic> json) => Restaurant(
-        name: json["name"],
-        address: json["address"],
-        phone: json["phone"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "name": name,
-        "address": address,
-        "phone": phone,
       };
 }
 
