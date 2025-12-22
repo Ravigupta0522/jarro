@@ -1,3 +1,11 @@
+import 'dart:ui' as ui;
+import 'package:flutter/rendering.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:path_provider/path_provider.dart';
+import 'dart:typed_data';
+import 'dart:io';
+import 'package:printing/printing.dart';
 import 'package:vfoods/core/common/models/qr_model.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
@@ -7,7 +15,7 @@ import 'package:vfoods/features/admin/tables/widgets/add_table.dart';
 
 class TablesController extends GetxController {
   final apiService = DioClient().apiService;
-
+  final GlobalKey qrKey = GlobalKey();
   RxList<TableModel> tableList = <TableModel>[].obs;
   Rx<TableModel?> selectedTable = Rx<TableModel?>(null);
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
@@ -202,5 +210,74 @@ class TablesController extends GetxController {
 
   void updateQrData(String newData) {
     qrModel.value = QrModel(data: newData);
+  }
+
+  Future<void> captureAndSaveQr() async {
+    try {
+      Helpers.showLoading(text: "Capturing QR...");
+      RenderRepaintBoundary boundary =
+          qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      ui.Image image = await boundary.toImage(pixelRatio: 3.0);
+      ByteData? byteData =
+          await image.toByteData(format: ui.ImageByteFormat.png);
+      Uint8List pngBytes = byteData!.buffer.asUint8List();
+
+      if (kIsWeb || !GetPlatform.isMobile) {
+        // Desktop or Web download using printing package
+        await Printing.sharePdf(
+          bytes: pngBytes,
+          filename: "QR_${DateTime.now().millisecondsSinceEpoch}.png",
+        );
+        Helpers.dismissLoadingWidget();
+        Helpers.showSnackBar("Sent for download!");
+      } else {
+        // Mobile gallery save
+        final result = await ImageGallerySaver.saveImage(
+          pngBytes,
+          quality: 100,
+          name: "QR_${DateTime.now().millisecondsSinceEpoch}",
+        );
+        Helpers.dismissLoadingWidget();
+        if (result['isSuccess']) {
+          Helpers.showSnackBar("QR Saved Successfully to Gallery!");
+        } else {
+          Helpers.showSnackBar("Failed to save QR!");
+        }
+      }
+    } catch (e) {
+      Helpers.dismissLoadingWidget();
+      Helpers.showSnackBar("Error saving QR: $e");
+    }
+  }
+
+  Future<void> captureAndShareQr() async {
+    try {
+      Helpers.showLoading(text: "Preparing to share...");
+      RenderRepaintBoundary boundary =
+          qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      ui.Image image = await boundary.toImage(pixelRatio: 3.0);
+      ByteData? byteData =
+          await image.toByteData(format: ui.ImageByteFormat.png);
+      Uint8List pngBytes = byteData!.buffer.asUint8List();
+
+      if (kIsWeb) {
+        // Web share fallback or download
+        await Printing.sharePdf(
+          bytes: pngBytes,
+          filename: "qr_code.png",
+        );
+      } else {
+        final tempDir = await getTemporaryDirectory();
+        final file = await File('${tempDir.path}/qr_code.png').create();
+        await file.writeAsBytes(pngBytes);
+        await Share.shareXFiles([XFile(file.path)],
+            text: 'Check out this Table QR Code!');
+      }
+
+      Helpers.dismissLoadingWidget();
+    } catch (e) {
+      Helpers.dismissLoadingWidget();
+      Helpers.showSnackBar("Error sharing QR: $e");
+    }
   }
 }

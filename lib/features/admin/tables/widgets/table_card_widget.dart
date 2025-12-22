@@ -207,187 +207,157 @@ class TableCardWidget extends GetWidget<TablesController> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Container(
-          width: 450,
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [
-                Color.fromARGB(255, 27, 35, 125),
-                AppColors.white,
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset(
-                Assets.icons.logo.path,
-                height: 90,
-                width: 90,
-              ),
-              horizontalSpace12,
-              Text(
-                AppStrings.restaurant,
-                style: f16BoldBlack.copyWith(
-                  color: const Color.fromARGB(255, 18, 17, 17),
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              verticalSpace12,
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [AppColors.blue, AppColors.orange.withOpacity(0.8)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
+        backgroundColor:
+            Colors.transparent, // Transparent background for dialog
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isMobile = Helpers.isMobile;
+            final dialogWidth =
+                isMobile ? MediaQuery.of(context).size.width * 0.95 : 450.0;
+
+            return Center(
+              child: SingleChildScrollView(
+                child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
-                      Icons.table_restaurant,
-                      color: Colors.white,
-                      size: 24,
+                    RepaintBoundary(
+                      key: controller.qrKey,
+                      child: Container(
+                        width: dialogWidth,
+                        padding: EdgeInsets.symmetric(
+                          vertical: isMobile ? 30 : 40,
+                          horizontal: isMobile ? 20 : 30,
+                        ),
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [
+                              Color(0xFF1B237D), // Dark Blue
+                              Color(0xFF4A4E91), // Mid Blue
+                              Color(0xFF9EA1D4), // Light Blue/Purple
+                            ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                          ),
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            // Logo
+                            Image.asset(
+                              Assets.icons.logo.path,
+                              height: isMobile ? 60 : 80,
+                            ),
+                            verticalSpace10,
+
+                            // Restaurant Name
+                            Text(
+                              AppStrings.restaurant,
+                              style: f18BoldWhite.copyWith(
+                                fontSize: isMobile ? 22 : 26,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                            verticalSpace5,
+
+                            // Table Indicator
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24,
+                                vertical: 10,
+                              ),
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  colors: [
+                                    Color(0xFF3498DB), // Sky Blue
+                                    Color(0xFFE74C3C), // Soft Red
+                                  ],
+                                  begin: Alignment.centerLeft,
+                                  end: Alignment.centerRight,
+                                ),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.table_restaurant,
+                                      color: Colors.white, size: 24),
+                                  const SizedBox(width: 10),
+                                  Text(
+                                    latestTable.tableNumber ?? AppStrings.table,
+                                    style: f18BoldWhite.copyWith(
+                                      fontSize: 22,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            verticalSpace20,
+
+                            // QR Container
+                            Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: AppColors.white,
+                                borderRadius: BorderRadius.circular(20),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppColors.black.withOpacity(0.1),
+                                    blurRadius: 20,
+                                    offset: const Offset(0, 10),
+                                  ),
+                                ],
+                              ),
+                              child: QrImageView(
+                                data: qrData,
+                                version: QrVersions.auto,
+                                size: isMobile ? 240 : 280,
+                                backgroundColor: AppColors.white,
+                              ),
+                            ),
+                            verticalSpace30,
+
+                            // Scan Info
+                            Text(
+                              AppStrings.scanToExperience,
+                              style: isMobile ? f18BoldWhite : f22BoldWhite,
+                            ),
+
+                            Text(
+                              AppStrings.scanToExperienceMessage,
+                              textAlign: TextAlign.center,
+                              style:
+                                  isMobile ? f14RegularBlack : f16RegularBlack,
+                            ),
+                            verticalSpace20,
+
+                            // Footer
+                            Text(
+                              AppStrings.jarroMessage,
+                              style: isMobile ? f12BoldWhite : f16BoldWhite,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                    horizontalSpace12,
-                    Text(
-                      latestTable.tableNumber ?? AppStrings.table,
-                      style: f18BoldWhite.copyWith(fontSize: 20),
-                    ),
+                    verticalSpace10,
+                    RoundedButton(
+                        onPressed: () {
+                          controller.captureAndSaveQr();
+                        },
+                        text: AppStrings.shareQr,
+                        width: isMobile ? 200 : 250,
+                        height: isMobile ? 50 : 60,
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: AppColors.white),
+                    verticalSpace20,
                   ],
                 ),
               ),
-              verticalSpace25,
-
-              // QR Code
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: AppColors.primary.withOpacity(0.2),
-                    width: 2,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primary.withOpacity(0.1),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: QrImageView(
-                  data: qrData,
-                  version: QrVersions.auto,
-                  size: 280,
-                  backgroundColor: AppColors.white,
-                ),
-              ),
-              const SizedBox(height: 24),
-
-              // Welcoming Message
-              Column(
-                children: [
-                  Text(
-                    AppStrings.scanToExperience,
-                    style: f16BoldBlack.copyWith(
-                      color: AppColors.primary,
-                      fontSize: 18,
-                    ),
-                  ),
-                  verticalSpace8,
-                  Text(
-                    AppStrings.scanToExperienceMessage,
-                    textAlign: TextAlign.center,
-                    style: f14RegularGrey.copyWith(
-                      color: const Color.fromARGB(255, 18, 17, 17),
-                      height: 1.5,
-                    ),
-                  ),
-                ],
-              ),
-              verticalSpace5,
-              Center(
-                child: TextButton(
-                  onPressed: () {},
-                  child: Text(
-                    AppStrings.jarro,
-                    style: f16BoldBlack.copyWith(
-                      color: AppColors.primary,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-              Text(
-                AppStrings.jarroMessage,
-                style: f16BoldBlack.copyWith(
-                  color: AppColors.primary,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              verticalSpace25,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _textAction(
-                    icon: Icons.share,
-                    text: AppStrings.shareQr,
-                    onTap: () {},
-                  ),
-                  const SizedBox(width: 24),
-                  _textAction(
-                    icon: Icons.download,
-                    text: AppStrings.saveQr,
-                    onTap: () {},
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _textAction({
-    required IconData icon,
-    required String text,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        child: Row(
-          children: [
-            Icon(
-              icon,
-              size: 18,
-              color: AppColors.primary,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              text,
-              style: f14RegularGrey.copyWith(
-                color: AppColors.primary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
+            );
+          },
         ),
       ),
     );
