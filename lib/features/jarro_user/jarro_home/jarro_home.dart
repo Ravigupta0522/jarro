@@ -2,9 +2,7 @@ import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_appbar.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.dart';
-import 'package:vfoods/features/jarro_user/payment/payment.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/image_slider.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
 import '../user_widgets/user_loading_widget.dart';
@@ -21,22 +19,6 @@ class JarroHomeScreen extends GetView<UserOrderController> {
         body: Stack(
           children: [
             _mainContent(context),
-            Positioned(
-              bottom: 120,
-              right: 20,
-              child: PrimaryButton(
-                width: 150,
-                onPressed: () {
-                  Get.to(
-                    () => const PaymentScreen(),
-                    binding: BindingsBuilder(() {
-                      Get.put(PaymentController());
-                    }),
-                  );
-                },
-                text: "QR Code Section",
-              ),
-            ),
             _cartButton(context),
           ],
         ),
