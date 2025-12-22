@@ -4,7 +4,7 @@ import 'package:vfoods/features/jarro_user/add_cart/views/prepration_details.dar
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/payment/payment.dart';
-import 'package:vfoods/features/jarro_user/payment/controller/controller.dart';
+import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
 
 class CartBottomButton extends StatelessWidget {
   const CartBottomButton({super.key});
