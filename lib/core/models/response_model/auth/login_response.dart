@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:vfoods/core/models/response_model/restaurant/common_restaurent.dart';
+
 LoginResponse loginResponseFromJson(String str) =>
     LoginResponse.fromJson(json.decode(str));
 
@@ -13,11 +15,13 @@ class LoginResponse {
   final String? token;
   final User? user;
   final Subscription? subscription;
+  final CommonRestaurent? restaurant;
 
   LoginResponse({
     this.token,
     this.user,
     this.subscription,
+    this.restaurant,
   });
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) => LoginResponse(
@@ -26,11 +30,16 @@ class LoginResponse {
         subscription: json["subscription"] == null
             ? null
             : Subscription.fromJson(json["subscription"]),
+        restaurant: json["restaurant"] == null
+            ? null
+            : CommonRestaurent.fromJson(json["restaurant"]),
       );
 
   Map<String, dynamic> toJson() => {
         "token": token,
         "user": user?.toJson(),
+        "subscription": subscription?.toJson(),
+        "restaurant": restaurant?.toJson(),
       };
 }
 
