@@ -5,6 +5,7 @@ import 'package:vfoods/features/admin/settings/views/widget/customer_support.dar
 
 import 'widget/admin_info.dart';
 import 'widget/qr_uplode_widget.dart';
+import 'widget/operating_hours_widget.dart';
 
 class SettinsWidget extends GetView<AdminProfileController> {
   SettinsWidget({super.key});
@@ -485,15 +486,13 @@ class SettinsWidget extends GetView<AdminProfileController> {
               onTap: () => Get.to(() => const AdminInfoWidget()),
             ),
             _buildActionCard(
-              icon: Icons.settings_rounded,
-              title: 'Settings',
-              description: 'App preferences',
+              icon: Icons.access_time_rounded,
+              title: 'Operating Hours',
+              description: 'Set business hours & logo',
               gradient: const LinearGradient(
                 colors: [AppColors.accentPurple, AppColors.purple],
               ),
-              onTap: () {
-                // Add settings navigation
-              },
+              onTap: () => Get.to(() => const OperatingHoursWidget()),
             ),
           ],
         );

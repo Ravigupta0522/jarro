@@ -14,6 +14,7 @@ import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 
 import '../../../core/models/response_model/auth/auth_banner_response.dart';
+import '../../../core/models/response_model/restaurant/common_restaurent.dart';
 
 class AuthController extends GetxController {
   final apiService = DioClient().apiService;
@@ -28,6 +29,7 @@ class AuthController extends GetxController {
   RxBool isPasswordVisible = false.obs;
   Rx<User?> user = Rx<User?>(null);
   Rx<Subscription?> subscriptionUser = Rx<Subscription?>(null);
+  Rx<CommonRestaurent?> restaurant = Rx<CommonRestaurent?>(null);
   Rx<SendOtpResponse?> otpResponse = Rx<SendOtpResponse?>(null);
   Rx<Banners?> banners = Rx<Banners?>(null);
   String forgotPasswordToken = '';
@@ -108,6 +110,7 @@ class AuthController extends GetxController {
         StorageService().setAccessToken(res.token!);
         user(res.user);
         subscriptionUser(res.subscription);
+        restaurant(res.restaurant);
         if (AdminSocketService.instance.isConnected.isFalse) {
           AdminSocketService.instance.initialize();
         }

@@ -39,6 +39,7 @@ import '../../core/models/request_model/auth/login_request.dart';
 import '../../core/models/request_model/table/create_table_request.dart';
 import '../../core/models/response_model/auth/auth_banner_response.dart';
 import '../../core/models/response_model/invoice/user_invoices_response.dart';
+import '../../core/models/response_model/restaurant/restaurant_settings_response.dart';
 
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
@@ -262,4 +263,9 @@ abstract class ApiService {
 
   @GET("/api/auth/settings/payment-gst")
   Future<PaymentGstResponse> getPaymentGST();
+
+  @PUT("/api/restaurant/")
+  Future<RestaurantSettingsResponse> updateRestaurantWorkingHours(
+    @Body() Map<String, dynamic> body,
+  );
 }
