@@ -109,7 +109,12 @@ class AppStrings {
   static const String deleteTable = "Delete Table";
   static const String scanToExperience = "✨ Scan to Experience ✨";
   static const String scanToExperienceMessage =
-      "Scan this QR code to view menu,\nplace orders, and enjoy seamless dining!";
+      "Your table, your moment.\nScan to start ordering instantly";
+  static const String jarro = "Jarro.in";
+  static const String jarroMessage = "Powered by JARRO";
+  static const String restaurant = "Hardoi Kitchen";
+  static const String shareQr = "Share QR";
+  static const String saveQr = "Save QR";
 
   //Menu Screen
   static const menu = 'Menu';
