@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:vfoods/core/models/response_model/restaurant/common_restaurent.dart';
+
 QrInfoResponse qrInfoResponseFromJson(String str) =>
     QrInfoResponse.fromJson(json.decode(str));
 
@@ -100,7 +102,7 @@ class Table {
   int? v;
   List<String>? amenities;
   int? pricePerHour;
-  Restaurant? restaurant;
+  CommonRestaurent? restaurant;
   String? qrCodeUrl;
 
   Table({
@@ -139,7 +141,7 @@ class Table {
         pricePerHour: json["pricePerHour"],
         restaurant: json["restaurant"] == null
             ? null
-            : Restaurant.fromJson(json["restaurant"]),
+            : CommonRestaurent.fromJson(json["restaurant"]),
         qrCodeUrl: json["qrCodeUrl"],
       );
 
@@ -159,132 +161,5 @@ class Table {
         "pricePerHour": pricePerHour,
         "restaurant": restaurant?.toJson(),
         "qrCodeUrl": qrCodeUrl,
-      };
-}
-
-class Restaurant {
-  OperatingHours? operatingHours;
-  String? id;
-  String? name;
-  String? address;
-  String? phone;
-  String? ownerId;
-  double? latitude;
-  double? longitude;
-  bool? status;
-  DateTime? createdAt;
-  DateTime? updatedAt;
-  int? v;
-  String? logoUrl;
-
-  Restaurant({
-    this.operatingHours,
-    this.id,
-    this.name,
-    this.address,
-    this.phone,
-    this.ownerId,
-    this.latitude,
-    this.longitude,
-    this.status,
-    this.createdAt,
-    this.updatedAt,
-    this.v,
-    this.logoUrl,
-  });
-
-  factory Restaurant.fromJson(Map<String, dynamic> json) => Restaurant(
-        operatingHours: json["operatingHours"] == null
-            ? null
-            : OperatingHours.fromJson(json["operatingHours"]),
-        id: json["_id"],
-        name: json["name"],
-        address: json["address"],
-        phone: json["phone"],
-        ownerId: json["ownerId"],
-        latitude: json["latitude"]?.toDouble(),
-        longitude: json["longitude"]?.toDouble(),
-        status: json["status"],
-        createdAt: json["createdAt"] == null
-            ? null
-            : DateTime.parse(json["createdAt"]),
-        updatedAt: json["updatedAt"] == null
-            ? null
-            : DateTime.parse(json["updatedAt"]),
-        v: json["__v"],
-        logoUrl: json["logoUrl"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "operatingHours": operatingHours?.toJson(),
-        "_id": id,
-        "name": name,
-        "address": address,
-        "phone": phone,
-        "ownerId": ownerId,
-        "latitude": latitude,
-        "longitude": longitude,
-        "status": status,
-        "createdAt": createdAt?.toIso8601String(),
-        "updatedAt": updatedAt?.toIso8601String(),
-        "__v": v,
-        "logoUrl": logoUrl,
-      };
-}
-
-class OperatingHours {
-  bool? is24X7;
-  List<Schedule>? schedule;
-
-  OperatingHours({
-    this.is24X7,
-    this.schedule,
-  });
-
-  factory OperatingHours.fromJson(Map<String, dynamic> json) => OperatingHours(
-        is24X7: json["is24x7"],
-        schedule: json["schedule"] == null
-            ? []
-            : List<Schedule>.from(
-                json["schedule"]!.map((x) => Schedule.fromJson(x))),
-      );
-
-  Map<String, dynamic> toJson() => {
-        "is24x7": is24X7,
-        "schedule": schedule == null
-            ? []
-            : List<dynamic>.from(schedule!.map((x) => x.toJson())),
-      };
-}
-
-class Schedule {
-  String? day;
-  bool? isOpen;
-  String? id;
-  String? openTime;
-  String? closeTime;
-
-  Schedule({
-    this.day,
-    this.isOpen,
-    this.id,
-    this.openTime,
-    this.closeTime,
-  });
-
-  factory Schedule.fromJson(Map<String, dynamic> json) => Schedule(
-        day: json["day"],
-        isOpen: json["isOpen"],
-        id: json["_id"],
-        openTime: json["openTime"],
-        closeTime: json["closeTime"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "day": day,
-        "isOpen": isOpen,
-        "_id": id,
-        "openTime": openTime,
-        "closeTime": closeTime,
       };
 }
