@@ -1,5 +1,4 @@
-import 'dart:developer';
-
+import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/admin/menu/views/widgets/image_picker.dart';
@@ -69,6 +68,7 @@ class AdminInfoWidget extends StatelessWidget {
 
   // User Profile Card
   Widget _buildUserCard(User user, BuildContext context) {
+    final authController = Get.find<AuthController>();
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -98,20 +98,35 @@ class AdminInfoWidget extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(color: AppColors.primary, width: 2),
                       ),
-                      child: CircleAvatar(
-                        radius: 40,
-                        backgroundColor: AppColors.grey200,
-                        child: Text(
-                          user.username?.isNotEmpty == true
-                              ? user.username![0].toUpperCase()
-                              : '',
-                          style: const TextStyle(
-                            fontSize: 32,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
+                      child: Obx(() {
+                        final logoUrl =
+                            authController.restaurant.value?.logoUrl;
+                        if (logoUrl != null && logoUrl.isNotEmpty) {
+                          // Check if URL already has base URL (starts with http/https)
+                          final imageUrl = logoUrl.startsWith('http')
+                              ? logoUrl
+                              : '${AppConstants.baseUrl}/$logoUrl';
+                          return CircleAvatar(
+                            radius: 40,
+                            backgroundColor: AppColors.grey200,
+                            backgroundImage: NetworkImage(imageUrl),
+                          );
+                        }
+                        return CircleAvatar(
+                          radius: 40,
+                          backgroundColor: AppColors.grey200,
+                          child: Text(
+                            user.username?.isNotEmpty == true
+                                ? user.username![0].toUpperCase()
+                                : '',
+                            style: const TextStyle(
+                              fontSize: 32,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.primary,
+                            ),
                           ),
-                        ),
-                      ),
+                        );
+                      }),
                     ),
                     Positioned(
                       bottom: 0,
@@ -339,7 +354,7 @@ class AdminInfoWidget extends StatelessWidget {
     final controller = Get.find<AdminProfileController>();
 
     // Reset selected images when opening dialog
-    controller.selectedQrImages.clear();
+    controller.selectedLogo.clear();
 
     showDialog(
       context: context,
@@ -422,16 +437,18 @@ class AdminInfoWidget extends StatelessWidget {
                 // Image Picker
                 Flexible(
                   child: SingleChildScrollView(
-                    child: CustomImagePicker(
-                      existingImageUrls: const [],
-                      selectedImages: controller.selectedLogo,
-                      onImagesChanged: (newImages) {
-                        controller.selectedLogo.value = newImages;
-                        controller.update();
-                      },
-                      title: 'Profile Logo',
-                      pickerHeight: 50,
-                    ),
+                    child: Obx(() => CustomImagePicker(
+                          existingImageUrls: controller.logoUrl.value.isNotEmpty
+                              ? [controller.logoUrl.value]
+                              : [],
+                          selectedImages: controller.selectedLogo,
+                          onImagesChanged: (newImages) {
+                            controller.selectedLogo.value = newImages;
+                            controller.update();
+                          },
+                          title: 'Profile Logo',
+                          pickerHeight: 50,
+                        )),
                   ),
                 ),
 
@@ -453,9 +470,8 @@ class AdminInfoWidget extends StatelessWidget {
                     Expanded(
                         flex: 2,
                         child: PrimaryButton(
-                            onPressed: () {
-                              log("taped logo uplode");
-                              Helpers.showSnackBar("Logo Updated Successfully");
+                            onPressed: () async {
+                              await controller.uploadLogo();
                             },
                             text: "Save Logo")),
                   ],
