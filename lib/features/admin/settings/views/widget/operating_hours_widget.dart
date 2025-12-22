@@ -7,6 +7,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      backgroundColor: AppColors.white,
       body: Column(
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(),
