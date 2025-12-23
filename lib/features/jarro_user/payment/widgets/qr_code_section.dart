@@ -113,7 +113,7 @@ class _QrCodeContent extends GetView<PaymentController> {
       width: 80,
       height: 80,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         shape: BoxShape.circle,
         border: Border.all(color: Colors.amber, width: 2),
         boxShadow: [
@@ -164,11 +164,7 @@ class _QrCodeContent extends GetView<PaymentController> {
           horizontalSpace8,
           Obx(() => Text(
                 "Total: ₹${controller.totalAmount.value.toStringAsFixed(2)}",
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
+                style: f16BoldWhite,
               )),
         ],
       ),
@@ -182,7 +178,7 @@ class _QrCodeContent extends GetView<PaymentController> {
     return Container(
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(20),
       ),
       child: qrImage != null
