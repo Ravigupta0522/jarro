@@ -41,8 +41,6 @@ class PaymentScreen extends GetView<PaymentController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          _buildAmountCard(),
-          verticalSpace12,
           _buildQrCard(),
         ],
       ),
@@ -74,48 +72,6 @@ class PaymentScreen extends GetView<PaymentController> {
           const Text(AppStrings.secure100, style: f12BoldGreen),
         ],
       ),
-    );
-  }
-
-  // -------------------- AMOUNT CARD --------------------
-
-  Widget _buildAmountCard() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      decoration: _amountCardDecoration(),
-      child: Column(
-        children: [
-          const Text(AppStrings.totalAmount, style: f14RegularWhite),
-          verticalSpace5,
-          _buildAmountText(),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAmountText() {
-    return Obx(() => Text(
-          '₹${controller.totalAmount.value.toStringAsFixed(2)}',
-          style: f30BoldWhite,
-        ));
-  }
-
-  BoxDecoration _amountCardDecoration() {
-    return BoxDecoration(
-      gradient: const LinearGradient(
-        colors: [AppColors.green, Color(0xFF059669)],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ),
-      borderRadius: BorderRadius.circular(16),
-      boxShadow: [
-        BoxShadow(
-          color: AppColors.green.withOpacity(0.3),
-          blurRadius: 12,
-          offset: const Offset(0, 4),
-        ),
-      ],
     );
   }
 
@@ -154,32 +110,6 @@ class PaymentScreen extends GetView<PaymentController> {
         horizontalSpace5,
         const Text(AppStrings.secureFooter, style: f12RegularGrey),
       ],
-    );
-  }
-}
-
-// -------------------- SMALL STATIC WIDGETS --------------------
-
-class _QrTitle extends StatelessWidget {
-  const _QrTitle();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Text(
-      AppStrings.scanQrToPay,
-      style: f18BoldBlack,
-    );
-  }
-}
-
-class _QrSubtitle extends StatelessWidget {
-  const _QrSubtitle();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Text(
-      AppStrings.useAnyUpiApp,
-      style: f14RegularGrey,
     );
   }
 }
