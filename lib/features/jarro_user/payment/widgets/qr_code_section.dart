@@ -79,27 +79,6 @@ class _QrCodeContent extends GetView<PaymentController> {
           ),
           verticalSpace10,
 
-          // Header Text
-          // const Text(
-          //   AppStrings.scanQrToPay,
-          //   style: TextStyle(
-          //     fontSize: 16,
-          //     fontWeight: FontWeight.w600,
-          //     color: Colors.white,
-          //   ),
-          //   textAlign: TextAlign.center,
-          // ),
-          // verticalSpace5,
-          // const Text(
-          //   AppStrings.useAnyUpiApp,
-          //   style: TextStyle(
-          //     fontSize: 13,
-          //     color: Colors.white70,
-          //   ),
-          //   textAlign: TextAlign.center,
-          // ),
-          // verticalSpace15,
-
           // Total Amount Badge
           _buildTotalAmountBadge(),
           verticalSpace20,
@@ -287,6 +266,7 @@ class _QrCodeContent extends GetView<PaymentController> {
   // ================= ACTION BUTTONS =================
 
   Widget _buildActionButtons() {
+    final bool isDesktop = GetPlatform.isDesktop;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -295,12 +275,14 @@ class _QrCodeContent extends GetView<PaymentController> {
           label: AppStrings.downloadQrCode,
           onPressed: controller.downloadQr,
         ),
-        horizontalSpace20,
-        _buildActionButton(
-          icon: Icons.share_rounded,
-          label: AppStrings.shareQrCode,
-          onPressed: controller.shareQr,
-        ),
+        if (!isDesktop) ...[
+          horizontalSpace20,
+          _buildActionButton(
+            icon: Icons.share_rounded,
+            label: AppStrings.shareQrCode,
+            onPressed: controller.shareQr,
+          ),
+        ]
       ],
     );
   }
