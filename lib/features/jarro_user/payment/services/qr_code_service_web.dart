@@ -2,9 +2,10 @@ import 'dart:typed_data';
 // ignore: avoid_web_libraries_in_flutter
 import 'dart:html' as html;
 
-class QrCodeServiceWeb {
+class QrCodeServiceMobile {
   /// Download QR code image on web
   static Future<bool> downloadQrCode(Uint8List imageBytes) async {
+    print("QrCodeService: Web Implementation");
     try {
       final timestamp = DateTime.now().millisecondsSinceEpoch;
       final blob = html.Blob([imageBytes]);

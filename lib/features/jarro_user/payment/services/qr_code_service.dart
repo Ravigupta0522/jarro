@@ -5,7 +5,9 @@ import 'dart:ui' as ui;
 
 // Conditional imports
 import 'qr_code_service_mobile.dart' as platform
-    if (dart.library.html) 'qr_code_service_web.dart';
+    if (dart.library.html) 'qr_code_service_web.dart'
+    if (dart.library.js) 'qr_code_service_web.dart'
+    if (dart.library.js_interop) 'qr_code_service_web.dart';
 
 class QrCodeService {
   /// Capture widget as image

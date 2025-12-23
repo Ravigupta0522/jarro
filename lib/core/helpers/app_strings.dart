@@ -108,6 +108,7 @@ class AppStrings {
       "Are you sure you want to delete table";
   static const String deleteTable = "Delete Table";
   static const String scanToExperience = "✨ Scan to Experience ✨";
+  static const String scanAndPaySecurely = "✨ Scan and pay securely ✨";
   static const String scanToExperienceMessage =
       "Your table, your moment.\nScan to start ordering instantly";
   static const String jarro = "Jarro.in";
