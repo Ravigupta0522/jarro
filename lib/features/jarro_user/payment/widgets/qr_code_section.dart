@@ -37,7 +37,6 @@ class _QrCodeContent extends GetView<PaymentController> {
   Widget _buildGradientCard() {
     final restaurant =
         controller.userOrderController.qrInfoResponse.value?.table?.restaurant;
-    final table = controller.userOrderController.qrInfoResponse.value?.table;
 
     return Container(
       width: double.infinity,
@@ -78,10 +77,31 @@ class _QrCodeContent extends GetView<PaymentController> {
             ),
             textAlign: TextAlign.center,
           ),
-          verticalSpace15,
+          verticalSpace10,
 
-          // Table Badge
-          _buildTableBadge(table?.tableNumber),
+          // Header Text
+          // const Text(
+          //   AppStrings.scanQrToPay,
+          //   style: TextStyle(
+          //     fontSize: 16,
+          //     fontWeight: FontWeight.w600,
+          //     color: Colors.white,
+          //   ),
+          //   textAlign: TextAlign.center,
+          // ),
+          // verticalSpace5,
+          // const Text(
+          //   AppStrings.useAnyUpiApp,
+          //   style: TextStyle(
+          //     fontSize: 13,
+          //     color: Colors.white70,
+          //   ),
+          //   textAlign: TextAlign.center,
+          // ),
+          // verticalSpace15,
+
+          // Total Amount Badge
+          _buildTotalAmountBadge(),
           verticalSpace20,
 
           // QR Code Container
@@ -89,30 +109,22 @@ class _QrCodeContent extends GetView<PaymentController> {
           verticalSpace20,
 
           // Scan to Experience
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.auto_awesome, color: Colors.white, size: 20),
-              SizedBox(width: 8),
-              Text(
-                "Scan to Experience",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-              SizedBox(width: 8),
-              Icon(Icons.auto_awesome, color: Colors.white, size: 20),
-            ],
+          const Text(
+            AppStrings.scanAndPaySecurely,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
           ),
           verticalSpace5,
 
           // Subtitle
-          const Text(
-            "Your table, your moment.\nscanQrToPay",
+          Text(
+            "${AppStrings.scanQrToPay}\n${AppStrings.useAnyUpiApp}",
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 14,
               color: Colors.white70,
               height: 1.4,
@@ -120,9 +132,45 @@ class _QrCodeContent extends GetView<PaymentController> {
           ),
           verticalSpace20,
 
+          // Special Instructions (Comments)
+          if (controller
+              .userOrderController.instructionCntr.text.isNotEmpty) ...[
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.white24),
+              ),
+              child: Column(
+                children: [
+                  const Text(
+                    "Note:",
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.amber,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    controller.userOrderController.instructionCntr.text,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Colors.white,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            verticalSpace20,
+          ],
+
           // Powered By
           const Text(
-            "Powered by JARRO",
+            AppStrings.jarroMessage,
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
@@ -172,7 +220,7 @@ class _QrCodeContent extends GetView<PaymentController> {
     );
   }
 
-  Widget _buildTableBadge(String? tableNo) {
+  Widget _buildTotalAmountBadge() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       decoration: BoxDecoration(
@@ -188,16 +236,16 @@ class _QrCodeContent extends GetView<PaymentController> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.table_restaurant, color: Colors.white, size: 18),
+          const Icon(Icons.receipt_long, color: Colors.white, size: 18),
           horizontalSpace8,
-          Text(
-            tableNo ?? "T--",
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-            ),
-          ),
+          Obx(() => Text(
+                "Total: ₹${controller.totalAmount.value.toStringAsFixed(2)}",
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              )),
         ],
       ),
     );

@@ -126,15 +126,7 @@ class PaymentScreen extends GetView<PaymentController> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: _whiteCardDecoration(),
-      child: Column(
-        children: [
-          const _QrTitle(),
-          verticalSpace5,
-          const _QrSubtitle(),
-          verticalSpace12,
-          const QrCodeSectionWithButton(),
-        ],
-      ),
+      child: const QrCodeSectionWithButton(),
     );
   }
 
