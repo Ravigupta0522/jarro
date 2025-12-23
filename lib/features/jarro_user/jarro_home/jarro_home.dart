@@ -18,16 +18,6 @@ class JarroHomeScreen extends GetView<UserOrderController> {
     return RefreshIndicator(
       onRefresh: () async => await controller.getMenuList(),
       child: AppScaffold(
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            Get.to(
-              () => const PaymentScreen(),
-              binding: BindingsBuilder.put(() => PaymentController()),
-            );
-          },
-          backgroundColor: AppColors.primary,
-          child: const Icon(Icons.qr_code_2, color: Colors.white),
-        ),
         body: Stack(
           children: [
             _mainContent(context),
