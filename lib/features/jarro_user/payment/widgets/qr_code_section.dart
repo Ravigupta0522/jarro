@@ -54,7 +54,7 @@ class _QrCodeContent extends GetView<PaymentController> {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: AppColors.black.withOpacity(0.2),
             blurRadius: 15,
             offset: const Offset(0, 8),
           ),
@@ -70,11 +70,7 @@ class _QrCodeContent extends GetView<PaymentController> {
           // Restaurant Name
           Text(
             restaurant?.name ?? 'Restaurant Name',
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
+            style: f22BoldWhite,
             textAlign: TextAlign.center,
           ),
           verticalSpace10,
@@ -91,70 +87,19 @@ class _QrCodeContent extends GetView<PaymentController> {
           const Text(
             AppStrings.scanAndPaySecurely,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              color: Colors.white,
-            ),
+            style: f18BoldWhite,
           ),
           verticalSpace5,
 
           // Subtitle
-          Text(
-            "${AppStrings.scanQrToPay}\n${AppStrings.useAnyUpiApp}",
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 14,
-              color: Colors.white70,
-              height: 1.4,
-            ),
-          ),
+          const Text("${AppStrings.scanQrToPay}\n${AppStrings.useAnyUpiApp}",
+              textAlign: TextAlign.center, style: f14RegularWhite),
           verticalSpace20,
-
-          // Special Instructions (Comments)
-          if (controller
-              .userOrderController.instructionCntr.text.isNotEmpty) ...[
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.white24),
-              ),
-              child: Column(
-                children: [
-                  const Text(
-                    "Note:",
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.amber,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    controller.userOrderController.instructionCntr.text,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: Colors.white,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            verticalSpace20,
-          ],
 
           // Powered By
           const Text(
             AppStrings.jarroMessage,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-              color: Colors.white54,
-            ),
+            style: f12RegularWhite,
           ),
         ],
       ),
@@ -250,16 +195,7 @@ class _QrCodeContent extends GetView<PaymentController> {
                 fit: BoxFit.cover,
               ),
             )
-          : SizedBox(
-              width: 200,
-              height: 200,
-              child: Center(
-                child: Lottie.asset(
-                  Assets.lottie.emptyCart.path, // Placeholder or loading
-                  width: 100,
-                ),
-              ),
-            ),
+          : const SizedBox(),
     );
   }
 

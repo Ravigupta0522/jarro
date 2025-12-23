@@ -108,7 +108,7 @@ class PaymentScreen extends GetView<PaymentController> {
       children: [
         const Icon(Icons.lock_rounded, size: 16, color: AppColors.grey),
         horizontalSpace5,
-        const Text(AppStrings.secureFooter, style: f12RegularGrey),
+        const Text(AppStrings.secureFooter, style: f12RegularWhite),
       ],
     );
   }
