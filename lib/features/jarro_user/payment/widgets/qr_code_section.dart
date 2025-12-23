@@ -110,7 +110,7 @@ class _QrCodeContent extends GetView<PaymentController> {
 
           // Subtitle
           const Text(
-            "Your table, your moment.\nScan to start ordering instantly",
+            "Your table, your moment.\nscanQrToPay",
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,

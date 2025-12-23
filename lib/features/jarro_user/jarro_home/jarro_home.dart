@@ -5,6 +5,8 @@ import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.da
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/image_slider.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
+import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
+import 'package:vfoods/features/jarro_user/payment/payment.dart';
 import '../user_widgets/user_loading_widget.dart';
 import 'widgets/category_menu_widget.dart';
 
@@ -16,6 +18,16 @@ class JarroHomeScreen extends GetView<UserOrderController> {
     return RefreshIndicator(
       onRefresh: () async => await controller.getMenuList(),
       child: AppScaffold(
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            Get.to(
+              () => const PaymentScreen(),
+              binding: BindingsBuilder.put(() => PaymentController()),
+            );
+          },
+          backgroundColor: AppColors.primary,
+          child: const Icon(Icons.qr_code_2, color: Colors.white),
+        ),
         body: Stack(
           children: [
             _mainContent(context),
