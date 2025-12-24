@@ -25,17 +25,13 @@ class OrderSearchBarWidget extends GetView<AdminOrderController> {
     return Expanded(
       child: SizedBox(
         height: 40,
-        child: Obx(() {
-          final hasText = controller.searchQuery.value.isNotEmpty;
-          return AppTextField(
-            textEditingController: controller.searchController,
-            focusNode: controller.searchFocusNode,
-            hintText: "Search orders...",
-            suffixIcon: hasText ? Icons.close : Icons.search,
-            onSuffixIconPressed: hasText ? controller.clearSearch : null,
-            onTextChanged: controller.onSearch,
-          );
-        }),
+        child: AppTextField(
+          textEditingController: controller.searchController,
+          focusNode: controller.searchFocusNode,
+          hintText: "Search orders...",
+          suffixIcon: Icons.search,
+          onTextChanged: controller.onSearch,
+        ),
       ),
     );
   }

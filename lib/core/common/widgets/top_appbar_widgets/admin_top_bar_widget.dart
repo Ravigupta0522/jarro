@@ -13,6 +13,16 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
       color: AppColors.white,
       child: Row(
         children: [
+          // Back button
+          if (_shouldShowBackButton()) ...[
+            IconButton(
+              icon: const Icon(Icons.arrow_back_ios, color: AppColors.primary),
+              onPressed: () => Get.back(),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(),
+            ),
+            horizontalSpace12,
+          ],
           Obx(() => Text(
                 getHeaderText(),
                 style: f16BoldGrey,
@@ -70,5 +80,27 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
         text = "Not Defined";
     }
     return text;
+  }
+
+  bool _shouldShowBackButton() {
+    final currentRoute = Get.currentRoute;
+
+    // List of main navigation routes where back button should NOT show
+    final mainRoutes = [
+      '/AdminDashboardScreen',
+      '/OrdersScreen',
+      '/MenuScreen',
+      '/TablesScreen',
+      '/CategoriesScreen',
+      '/SubscriptionScreen',
+      '/AnalyticsScreen',
+      '/SettingsScreen',
+      '/home',
+      '/',
+    ];
+
+    // Show back button only if current route is NOT a main navigation route
+    // This means it will show on detail pages like Order Details, Invoice, etc.
+    return !mainRoutes.contains(currentRoute);
   }
 }

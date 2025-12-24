@@ -12,6 +12,7 @@ class AdminSocketService extends GetxService {
   static AdminSocketService get instance => Get.find<AdminSocketService>();
   late IO.Socket socket;
   RxBool isConnected = false.obs;
+  RxBool isNewOrderDialogOpen = false.obs;
   @override
   void onInit() {
     super.onInit();
@@ -67,7 +68,17 @@ class AdminSocketService extends GetxService {
         Get.find<AdminOrderController>().selectedStatus.value = null;
         Get.find<AdminOrderController>().fetchOrders();
         SocketOrderModel order = SocketOrderModel.fromJson(data);
-        Get.dialog(NewOrderDialogWidget(order: order));
+
+        // Set flag before showing dialog
+        isNewOrderDialogOpen.value = true;
+
+        Get.dialog(
+          NewOrderDialogWidget(order: order),
+          barrierDismissible: false,
+        ).then((_) {
+          // Clear flag when dialog is closed
+          isNewOrderDialogOpen.value = false;
+        });
         break;
       default:
     }
