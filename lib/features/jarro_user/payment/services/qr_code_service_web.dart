@@ -5,7 +5,6 @@ import 'dart:html' as html;
 class QrCodeServiceMobile {
   /// Download QR code image on web
   static Future<bool> downloadQrCode(Uint8List imageBytes) async {
-    print("QrCodeService: Web Implementation");
     try {
       final timestamp = DateTime.now().millisecondsSinceEpoch;
       final blob = html.Blob([imageBytes]);

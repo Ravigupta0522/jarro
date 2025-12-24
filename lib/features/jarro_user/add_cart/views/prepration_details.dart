@@ -1,6 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 
 class PrepaarationDetails extends GetView<OrderHistoryController> {
   const PrepaarationDetails({super.key});
@@ -152,6 +153,27 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
       children: [
         GestureDetector(
           onTap: () {
+            // ✅ Get UserOrderController and set parent order ID
+            final userOrderController = Get.find<UserOrderController>();
+            final latestOrder = controller.orderHistory.first;
+
+            // ✅ Determine the correct parent order ID
+            // If the latest order is already a child order, use its parentOrderId
+            // Otherwise, use the latest order's own ID as the parent
+            final correctParentOrderId =
+                latestOrder.parentOrderId ?? latestOrder.id;
+
+            // ✅ Debug: Log the order ID being set
+            if (kDebugMode) {
+              print("🔍 Latest Order ID: ${latestOrder.id}");
+              print(
+                  "🔍 Latest Order's Parent ID: ${latestOrder.parentOrderId}");
+              print("🔍 Setting Parent Order ID: $correctParentOrderId");
+              print("🔍 Order Number: ${latestOrder.orderNumber}");
+            }
+
+            userOrderController.parentOrderId.value = correctParentOrderId;
+
             Get.close(1);
             // Get.back();
           },
