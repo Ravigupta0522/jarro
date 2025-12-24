@@ -33,6 +33,7 @@ class UserOrderController extends GetxController {
   RxString searchQuery = ''.obs;
   RxBool updateUI = false.obs;
   RxBool loading = true.obs;
+  RxnString parentOrderId = RxnString();
 
   @override
   void onReady() {
@@ -129,6 +130,10 @@ class UserOrderController extends GetxController {
   void placeOrder() async {
     try {
       Helpers.showLoading();
+
+      // ✅ Debug: Log parent order ID
+      log("🔍 Parent Order ID: ${parentOrderId.value}");
+
       var request = PlaceOrderRequest(
         user: UserInfo(
           name: userNameController.text.trim(),
@@ -136,6 +141,7 @@ class UserOrderController extends GetxController {
         ),
         restaurantId: qrInfoResponse.value?.table?.restaurant?.id,
         tableId: qrInfoResponse.value?.table?.id,
+        parentOrderId: parentOrderId.value, // ✅ Include parent order ID
         items: menuCartList
             .map((item) => OrderItem(
                   menuItemId: item.id,
@@ -145,6 +151,10 @@ class UserOrderController extends GetxController {
             .toList(),
         specialInstructions: instructionCntr.text.trim(),
       );
+
+      // ✅ Debug: Log the complete request
+      log("🔍 Place Order Request: ${placeOrderRequestToJson(request)}");
+
       await apiService.placeOrder(request);
       Helpers.dismissLoadingWidget();
       Get.back();
@@ -153,6 +163,7 @@ class UserOrderController extends GetxController {
       });
       menuCartList.clear();
       menuList.refresh();
+      parentOrderId.value = null; // ✅ Clear parent order ID after placing order
       orderHistoryController.getOrderHistory();
     } catch (e) {
       Helpers.dismissLoadingWidget();

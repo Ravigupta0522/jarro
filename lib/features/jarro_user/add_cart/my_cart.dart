@@ -408,7 +408,7 @@ class MyCartScreen extends GetView<UserOrderController> {
                             controller.userNameController.text.trim(),
                             controller.userMobileController.text.trim()
                           ]);
-                          Get.back();
+                          // ✅ Don't call Get.back() here - placeOrder() handles dialog dismissal
                           controller.placeOrder();
                         },
                         text: AppStrings.confirm,

@@ -4,7 +4,6 @@ import 'package:intl/intl.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
-import 'package:vfoods/services/socket/admin_socket_service.dart';
 
 class AdminOrderController extends GetxController {
   final apiService = DioClient().apiService;
