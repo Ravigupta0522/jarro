@@ -42,12 +42,24 @@ class AdminOrderController extends GetxController {
 
   void onSearch(String query) {
     searchQuery(query);
-    if (searchQuery().length > 2 || searchQuery().isEmpty) {
-      fetchOrders();
-    }
+
+    // Cancel previous debounce timer
+    _searchDebounce?.cancel();
+
+    // Add debouncing to prevent rapid API calls and keyboard event issues
+    _searchDebounce = Timer(const Duration(milliseconds: 500), () {
+      if (searchQuery().length > 2) {
+        // When searching, only send search query without filters
+        fetchOrdersBySearchOnly();
+      } else if (searchQuery().isEmpty) {
+        // When search is cleared, fetch with all filters
+        fetchOrders();
+      }
+    });
   }
 
   void clearSearch() {
+    _searchDebounce?.cancel();
     searchController.clear();
     searchQuery.value = "";
     currentPage.value = 1;
@@ -114,7 +126,38 @@ class AdminOrderController extends GetxController {
     } catch (e) {
       log("❌ fetchOrders error: $e");
     } finally {
-      Helpers.dismissLoadingWidget();
+      // Only dismiss loading if new order dialog is not open
+      if (!AdminSocketService.instance.isNewOrderDialogOpen.value) {
+        Helpers.dismissLoadingWidget();
+      }
+    }
+  }
+
+  // Fetch orders with ONLY search query (no filters)
+  Future<void> fetchOrdersBySearchOnly() async {
+    try {
+      Helpers.showLoading();
+      final res = await apiService.getAdminOrders(
+        status: null, // No status filter
+        page: currentPage.value,
+        limit: limit.value,
+        search: searchQuery.value.isEmpty ? null : searchQuery.value,
+        startDate: null, // No date filter
+        endDate: null, // No date filter
+      );
+
+      orders.assignAll(res.data ?? []);
+      totalItem(res.pagination?.totalOrders ?? 0);
+      currentPage(res.pagination?.page ?? 1);
+      limit(res.pagination?.limit ?? 20);
+      totalPage(res.pagination?.totalPages ?? 1);
+    } catch (e) {
+      log("❌ fetchOrdersBySearchOnly error: $e");
+    } finally {
+      // Only dismiss loading if new order dialog is not open
+      if (!AdminSocketService.instance.isNewOrderDialogOpen.value) {
+        Helpers.dismissLoadingWidget();
+      }
     }
   }
 

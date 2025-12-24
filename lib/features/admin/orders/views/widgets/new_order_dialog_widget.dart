@@ -136,6 +136,7 @@ class NewOrderDialogWidget extends StatelessWidget {
                       child: PrimaryButton(
                         backgroundColor: AppColors.green,
                         onPressed: () {
+                          Helpers.dismissLoadingWidget();
                           Get.back();
                           Get.find<AdminOrderController>().updateOrderStatus(
                               order.orderId!, OrderStatus.preparing);
@@ -149,6 +150,7 @@ class NewOrderDialogWidget extends StatelessWidget {
                       child: PrimaryButton(
                         backgroundColor: AppColors.red,
                         onPressed: () {
+                          Helpers.dismissLoadingWidget();
                           Get.back();
                           Get.find<AdminOrderController>().updateOrderStatus(
                               order.orderId!, OrderStatus.cancelled);
