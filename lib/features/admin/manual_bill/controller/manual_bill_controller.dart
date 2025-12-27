@@ -1,8 +1,8 @@
 import 'dart:developer';
+import 'package:vfoods/core/models/request_model/manual_billing/manual_billing_req.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import '../../../../core/helpers/exports.dart';
 import '../../../../core/models/request_model/users/place_order_request.dart';
 import '../../../../core/models/request_model/users/user_menu_request.dart';
@@ -13,21 +13,14 @@ class ManualBillController extends GetxController {
 
   RxBool loading = true.obs;
 
-  /// TABLE LIST
   RxList<TableModel> tableList = <TableModel>[].obs;
   Rx<TableModel?> selectedTable = Rx<TableModel?>(null);
-
-  /// MENU LIST
   RxList<FoodCategory> foodCategoryList = RxList.empty();
   RxList<MenuItem> menuList = RxList.empty();
-
-  /// CART (CORRECTED)
   RxList<CartMenuItem> cart = RxList<CartMenuItem>.empty();
-
   bool isCategoryListRequired = false;
   RxString selectedCategoryId = ''.obs;
   RxString searchQuery = ''.obs;
-
   TextEditingController userNameController = TextEditingController();
   TextEditingController userMobileController = TextEditingController();
 
@@ -80,10 +73,6 @@ class ManualBillController extends GetxController {
       loading(false);
     }
   }
-
-  // ---------------------------------------------------------------------------
-  // ⭐⭐ CART SYSTEM (Same as UserOrderController)
-  // ---------------------------------------------------------------------------
 
   /// ADD ITEM (+)
   void addItem(MenuItem item) {
@@ -138,6 +127,18 @@ class ManualBillController extends GetxController {
     return existingItem?.quantity ?? 0;
   }
 
+  /// CHANGE VARIANT
+  void changeVariant(String itemId, MenuVariants newVariant) {
+    final existingItem =
+        cart.firstWhereOrNull((cartItem) => cartItem.id == itemId);
+
+    if (existingItem != null) {
+      existingItem.variant = newVariant;
+      existingItem.price = newVariant.price?.toDouble() ?? 0.0;
+      cart.refresh();
+    }
+  }
+
   /// TOTAL AMOUNT
   int get totalAmount {
     int total = 0;
@@ -148,18 +149,15 @@ class ManualBillController extends GetxController {
     return total;
   }
 
-  // ---------------------------------------------------------------------------
-  // ⭐⭐ PLACE ORDER (AUTO DELIVER)
-  // ---------------------------------------------------------------------------
-
-  void placeOrder() async {
+  /// Creates a manual billing order with invoice
+  Future<void> createManualBilling() async {
     try {
       Helpers.showLoading();
 
-      var request = PlaceOrderRequest(
+      var request = ManualBillingRequest(
         user: UserInfo(
           name: userNameController.text.trim().isEmpty
-              ? "Guest User"
+              ? "Admin"
               : userNameController.text.trim(),
           mobile: userMobileController.text.trim().isEmpty
               ? "0000000000"
@@ -169,32 +167,36 @@ class ManualBillController extends GetxController {
         tableId: selectedTable.value!.id,
         items: cart
             .map(
-              (item) => OrderItem(
+              (item) => Item(
                 menuItemId: item.id,
                 quantity: item.quantity,
                 variantLabel: item.variant?.label,
               ),
             )
             .toList(),
-        specialInstructions: "",
       );
-
-      final orderResponse = await apiService.placeOrder(request);
-
+      final response = await apiService.createManualBilling(request);
       Helpers.dismissLoadingWidget();
+      if (response.success == true) {
+        Helpers.showSnackBar(
+          response.message ?? "Manual billing created successfully",
+        );
+        cart.clear();
+        cart.refresh();
+        userNameController.clear();
+        userMobileController.clear();
+        Get.back();
 
-      /// AUTO UPDATE TO DELIVERED
-      if (orderResponse.success == true && orderResponse.order?.id != null) {
-        await Get.find<AdminOrderController>()
-            .updateOrderStatus(orderResponse.order!.id!, OrderStatus.delivered);
+        log("✅ Manual Billing Created Successfully");
+      } else {
+        Helpers.showSnackBar(
+          response.message ?? "Failed to create manual billing",
+        );
       }
-
-      /// CLEAR CART
-      cart.clear();
-      cart.refresh();
     } catch (e) {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
+      log("❌ Error creating manual billing: $e");
     }
   }
 }

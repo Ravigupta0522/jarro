@@ -30,9 +30,10 @@ class OrderHistoryController extends GetxController {
       orderHistory.assignAll(orders);
       final latestOrder = orderHistory.first;
       connectUserSocket();
-      // If latest order is delivered or cancelled, stop polling and clear
+      // If latest order is delivered, cancelled, or completed, stop polling and clear
       if (latestOrder.status == OrderStatus.delivered ||
-          latestOrder.status == OrderStatus.cancelled) {
+          latestOrder.status == OrderStatus.cancelled ||
+          latestOrder.status == OrderStatus.completed) {
         _shownOrderStatus.clear();
         orderHistory.clear();
         return;
@@ -45,16 +46,18 @@ class OrderHistoryController extends GetxController {
       // ✅ Dialog show karna hai ya nahi decide
       bool shouldShowDialog = !_shownOrderStatus.contains(key) &&
           (latestOrder.status != OrderStatus.delivered &&
-                  latestOrder.status != OrderStatus.cancelled ||
+                  latestOrder.status != OrderStatus.cancelled &&
+                  latestOrder.status != OrderStatus.completed ||
               lastSavedKey != key);
 
       if (shouldShowDialog && isFirstTime) {
         if (handleOrderStatusDialog(latestOrder)) {
           _shownOrderStatus.add(key);
 
-          // Delivered/Cancelled → ek baar save
+          // Delivered/Cancelled/Completed → ek baar save
           if (latestOrder.status == OrderStatus.delivered ||
-              latestOrder.status == OrderStatus.cancelled) {
+              latestOrder.status == OrderStatus.cancelled ||
+              latestOrder.status == OrderStatus.completed) {
             StorageService().setLastShownOrder(key);
           }
         }
@@ -119,6 +122,8 @@ class OrderHistoryController extends GetxController {
         return "Order Delivered";
       case OrderStatus.cancelled:
         return "Order Cancelled";
+      case OrderStatus.completed:
+        return "Order Completed";
       default:
         return "Order Update";
     }
@@ -136,6 +141,8 @@ class OrderHistoryController extends GetxController {
         return "has been delivered.";
       case OrderStatus.cancelled:
         return "has been cancelled.";
+      case OrderStatus.completed:
+        return "has been completed.";
       default:
         return "status updated.";
     }
@@ -153,6 +160,8 @@ class OrderHistoryController extends GetxController {
         return Icons.check_circle;
       case OrderStatus.cancelled:
         return Icons.cancel;
+      case OrderStatus.completed:
+        return Icons.check_circle_outline;
       default:
         return Icons.info;
     }
@@ -170,6 +179,8 @@ class OrderHistoryController extends GetxController {
         return AppColors.green;
       case OrderStatus.cancelled:
         return AppColors.red;
+      case OrderStatus.completed:
+        return AppColors.green;
       default:
         return Colors.grey;
     }
