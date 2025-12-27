@@ -3,6 +3,7 @@ import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/manual_bill/views/mobile_cart.dart';
+import 'package:vfoods/features/admin/manual_bill/views/manual_order_preview_dialog.dart';
 
 class ManualBillingMenuScreen extends GetView<ManualBillController> {
   const ManualBillingMenuScreen({super.key});
@@ -76,39 +77,39 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
         return const Center(child: Text("No items found"));
       }
 
-      return Expanded(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-          child: GridView.builder(
-            itemCount: controller.menuList.length,
-            gridDelegate: Helpers.isMobile
-                ? const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: 0.82,
-                  )
-                : const SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 180,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: 0.82, // Desktop के लिए बेहतर ratio
-                  ),
-            itemBuilder: (ctx, i) {
-              return _buildMenuItemCard(controller.menuList[i]);
-            },
-          ),
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+        child: GridView.builder(
+          itemCount: controller.menuList.length,
+          gridDelegate: Helpers.isMobile
+              ? const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 16,
+                  mainAxisSpacing: 16,
+                  childAspectRatio: 0.82,
+                )
+              : const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 180,
+                  crossAxisSpacing: 16,
+                  mainAxisSpacing: 16,
+                  childAspectRatio: 0.82, // Desktop के लिए बेहतर ratio
+                ),
+          itemBuilder: (ctx, i) {
+            return _buildMenuItemCard(controller.menuList[i]);
+          },
         ),
       );
     });
   }
 
   Widget _buildMenuItemCard(MenuItem item) {
-    final price = item.variants?.first.price?.toInt() ?? 0;
-
     return Obx(() {
       final cartItem = controller.cart.firstWhereOrNull((c) => c.id == item.id);
       final qty = cartItem?.quantity ?? 0;
+
+      // Current selected variant (from cart or default first)
+      final selectedVariant = cartItem?.variant ?? item.variants?.first;
+      final price = selectedVariant?.price?.toInt() ?? 0;
 
       return Container(
         decoration: BoxDecoration(
@@ -120,7 +121,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              height: 100, // <<---- IMAGE HEIGHT ADJUSTED
+              height: 100,
               width: double.infinity,
               child: ClipRRect(
                 borderRadius:
@@ -132,39 +133,84 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
               ),
             ),
 
-            /// TEXT + COUNTER
-            Padding(
-              padding: const EdgeInsets.all(10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(item.name ?? "", style: f16BoldBlack),
-                  verticalSpace5,
-                  RichText(
-                    text: TextSpan(
-                      children: [
-                        TextSpan(text: "₹$price", style: f14BoldPrimary),
-                        TextSpan(
-                          text: " / ${item.variants?.first.label.toString()}",
-                          style: f14RegularGrey,
-                        ),
-                      ],
+            /// TEXT + VARIANT + COUNTER
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      item.name ?? "",
+                      style: f14BoldBlack,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                  verticalSpace10,
-                  qty == 0
-                      ? _buildAddButton(item)
-                      : Center(
-                          child: SizedBox(
-                            height: 35,
-                            child: ItemCounterButton(
-                              quantity: qty,
-                              onIncrement: (_) => controller.addItem(item),
-                              onDecrement: (_) => controller.decreaseItem(item),
-                            ),
+                    const SizedBox(height: 4),
+
+                    // Variant Dropdown
+                    if (item.variants != null && item.variants!.isNotEmpty)
+                      GestureDetector(
+                        onTap: () =>
+                            _showVariantBottomSheet(item, selectedVariant),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                                color: AppColors.primary.withOpacity(0.3)),
                           ),
-                        )
-                ],
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                "₹$price",
+                                style: f12BoldPrimary,
+                              ),
+                              const Text(
+                                " / ",
+                                style:
+                                    TextStyle(fontSize: 10, color: Colors.grey),
+                              ),
+                              Flexible(
+                                child: Text(
+                                  selectedVariant?.label ?? "",
+                                  style: const TextStyle(
+                                      fontSize: 10, color: Colors.grey),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 2),
+                              const Icon(
+                                Icons.arrow_drop_down,
+                                size: 16,
+                                color: AppColors.primary,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                    const Spacer(),
+                    qty == 0
+                        ? _buildAddButton(item)
+                        : Center(
+                            child: SizedBox(
+                              height: 32,
+                              child: ItemCounterButton(
+                                quantity: qty,
+                                onIncrement: (_) => controller.addItem(item),
+                                onDecrement: (_) =>
+                                    controller.decreaseItem(item),
+                              ),
+                            ),
+                          )
+                  ],
+                ),
               ),
             )
           ],
@@ -192,6 +238,130 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
     );
   }
 
+  // Show variant selection bottom sheet
+  void _showVariantBottomSheet(MenuItem item, MenuVariants? currentVariant) {
+    Get.bottomSheet(
+      Container(
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  "Select Variant",
+                  style: f18BoldBlack,
+                ),
+                IconButton(
+                  onPressed: () => Get.back(),
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+            verticalSpace10,
+            Text(
+              item.name ?? "",
+              style: f16RegularGrey,
+            ),
+            verticalSpace20,
+
+            // Variant List
+            ...?item.variants?.map((variant) {
+              final isSelected = currentVariant?.label == variant.label;
+
+              return GestureDetector(
+                onTap: () {
+                  // Check if item is already in cart
+                  final cartItem = controller.cart.firstWhereOrNull(
+                    (c) => c.id == item.id,
+                  );
+
+                  if (cartItem != null) {
+                    // Change variant in cart
+                    controller.changeVariant(item.id!, variant);
+                  } else {
+                    // Add item with selected variant
+                    controller.addItem(
+                      MenuItem(
+                        id: item.id,
+                        name: item.name,
+                        imageUrls: item.imageUrls,
+                        variants: [variant],
+                      ),
+                    );
+                  }
+
+                  Get.back();
+                },
+                child: Container(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? AppColors.primary.withOpacity(0.1)
+                        : Colors.grey.shade50,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color:
+                          isSelected ? AppColors.primary : Colors.grey.shade300,
+                      width: isSelected ? 2 : 1,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            variant.label?.capitalizeFirstLetter() ?? "",
+                            style: f16BoldBlack.copyWith(
+                              color:
+                                  isSelected ? AppColors.primary : Colors.black,
+                            ),
+                          ),
+                          if (variant.quantityDesc != null)
+                            Text(
+                              variant.quantityDesc!,
+                              style: f12RegularGrey,
+                            ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            "₹${variant.price?.toInt() ?? 0}",
+                            style: f16BoldPrimary,
+                          ),
+                          if (isSelected)
+                            const Padding(
+                              padding: EdgeInsets.only(left: 8),
+                              child: Icon(
+                                Icons.check_circle,
+                                color: AppColors.primary,
+                                size: 24,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ],
+        ),
+      ),
+      isScrollControlled: true,
+    );
+  }
+
   Widget _buildRightCartPanel() {
     return Container(
       width: 350,
@@ -215,7 +385,13 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
                 width: double.infinity,
                 child: PrimaryButton(
                     onPressed: () {
-                      controller.placeOrder();
+                      // Desktop: Show preview dialog
+                      // Mobile: Direct order placement
+                      if (Helpers.isDesktop) {
+                        Get.dialog(const ManualOrderPreviewDialog());
+                      } else {
+                        controller.createManualBilling();
+                      }
                     },
                     text: "Proceed to Bill"))
           ],
@@ -234,68 +410,135 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
           final qty = item.quantity;
           final price = item.price.toInt();
 
-          return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
+          return Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Image
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8),
                       child: Image.network(
                         item.imageUrls?.first.toString() ?? "",
-                        width: 60,
-                        height: 60,
+                        width: 50,
+                        height: 50,
                         fit: BoxFit.cover,
                       ),
                     ),
                     horizontalSpace6,
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(item.name ?? "", style: f16BoldBlack),
-                        Row(
-                          children: [
-                            Text("x$qty", style: f12RegularGrey),
-                            horizontalSpace8,
-                            Text("₹${price * qty}", style: f12BoldPrimary),
-                          ],
-                        ),
-                      ],
+
+                    // Item details (Flexible)
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.name ?? "",
+                            style: f14BoldBlack,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          verticalSpace3,
+                          Row(
+                            children: [
+                              Text("x$qty", style: f12RegularGrey),
+                              horizontalSpace8,
+                              Text("₹${price * qty}", style: f12BoldPrimary),
+                              horizontalSpace5,
+                              GestureDetector(
+                                onTap: () {
+                                  // Get original menu item to show all variants
+                                  final menuItem =
+                                      controller.menuList.firstWhereOrNull(
+                                    (m) => m.id == item.id,
+                                  );
+                                  if (menuItem != null) {
+                                    _showVariantBottomSheet(
+                                        menuItem, item.variant);
+                                  }
+                                },
+                                child: Container(
+                                  margin: const EdgeInsets.only(top: 4),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary.withOpacity(0.1),
+                                    borderRadius: BorderRadius.circular(4),
+                                    border: Border.all(
+                                      color: AppColors.primary.withOpacity(0.3),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        item.variant!.label ?? "",
+                                        style: f12RegularGrey.copyWith(
+                                          color: AppColors.primary,
+                                          fontSize: 10,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 2),
+                                      const Icon(
+                                        Icons.arrow_drop_down,
+                                        size: 12,
+                                        color: AppColors.primary,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
+
+                    horizontalSpace6,
+
+                    // Counter button
+                    SizedBox(
+                      height: 35,
+                      width: 80,
+                      child: ItemCounterButton(
+                        quantity: qty,
+                        onIncrement: (newQty) {
+                          controller.addItem(
+                            MenuItem(
+                              id: item.id,
+                              name: item.name,
+                              imageUrls: item.imageUrls,
+                              variants:
+                                  item.variant != null ? [item.variant!] : null,
+                            ),
+                          );
+                        },
+                        onDecrement: (newQty) {
+                          controller.decreaseItem(
+                            MenuItem(
+                              id: item.id,
+                              name: item.name,
+                              imageUrls: item.imageUrls,
+                              variants:
+                                  item.variant != null ? [item.variant!] : null,
+                            ),
+                          );
+                        },
+                      ),
+                    )
                   ],
                 ),
-                SizedBox(
-                  height: 40,
-                  child: ItemCounterButton(
-                    quantity: qty,
-                    onIncrement: (newQty) {
-                      controller.addItem(
-                        MenuItem(
-                          id: item.id,
-                          name: item.name,
-                          imageUrls: item.imageUrls,
-                          variants:
-                              item.variant != null ? [item.variant!] : null,
-                        ),
-                      );
-                    },
-                    onDecrement: (newQty) {
-                      controller.decreaseItem(
-                        MenuItem(
-                          id: item.id,
-                          name: item.name,
-                          imageUrls: item.imageUrls,
-                          variants:
-                              item.variant != null ? [item.variant!] : null,
-                        ),
-                      );
-                    },
-                  ),
-                )
-              ],
-            ),
+              ),
+              // Divider (except for last item)
+              if (index < controller.cart.length - 1)
+                Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: Colors.grey.shade200,
+                ),
+            ],
           );
         },
       );

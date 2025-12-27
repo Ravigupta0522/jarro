@@ -52,13 +52,16 @@ class InvoiceField extends StatelessWidget {
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 5, vertical: 8),
             border: OutlineInputBorder(
-              borderSide: BorderSide(color: Colors.grey.shade400, width: 0.8),
+              borderRadius: BorderRadius.circular(30),
+              borderSide: BorderSide(color: Colors.grey.shade200, width: 1),
             ),
             enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: Colors.grey.shade400, width: 0.8),
+              borderRadius: BorderRadius.circular(30),
+              borderSide: BorderSide(color: Colors.grey.shade200, width: 1),
             ),
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: Colors.blue.shade400, width: 1),
+              borderRadius: BorderRadius.circular(30),
+              borderSide: BorderSide(color: AppColors.primary, width: 1),
             ),
           ),
         ),

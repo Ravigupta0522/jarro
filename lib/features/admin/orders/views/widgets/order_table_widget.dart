@@ -249,6 +249,22 @@ class OrderTable extends GetView<AdminOrderController> {
           final currentStatus =
               idx != -1 ? controller.orders[idx].status : order.status;
 
+          // Check if current status is in the editable statusList
+          final isStatusEditable =
+              controller.statusList.contains(currentStatus);
+
+          // If status is not editable (like completed or ready), show as text only
+          if (!isStatusEditable) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Text(
+                currentStatus?.label ?? "-",
+                style: f12BoldBlack,
+              ),
+            );
+          }
+
+          // Otherwise show dropdown for editable statuses
           return DropdownButton<OrderStatus>(
             value: currentStatus,
             style: f12BoldBlack,
