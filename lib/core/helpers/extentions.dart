@@ -35,6 +35,8 @@ extension OrderStatusX on OrderStatus {
         return "delivered";
       case OrderStatus.cancelled:
         return "cancelled";
+      case OrderStatus.completed:
+        return "completed";
     }
   }
 
@@ -51,6 +53,8 @@ extension OrderStatusX on OrderStatus {
         return "Delivered";
       case OrderStatus.cancelled:
         return "Cancelled";
+      case OrderStatus.completed:
+        return "Completed";
     }
   }
 
@@ -67,13 +71,22 @@ extension OrderStatusX on OrderStatus {
         return Colors.green;
       case OrderStatus.cancelled:
         return Colors.red;
+      case OrderStatus.completed:
+        return Colors.green.shade700;
     }
   }
 
   /// Convert string to enum
   static OrderStatus fromString(String status) {
+    final normalized = status.toLowerCase().trim();
+
+    // Handle 'complete' as 'completed'
+    if (normalized == 'complete') {
+      return OrderStatus.completed;
+    }
+
     return OrderStatus.values.firstWhere(
-      (e) => e.stringValue == status.toLowerCase(),
+      (e) => e.stringValue == normalized,
       orElse: () => OrderStatus.pending,
     );
   }

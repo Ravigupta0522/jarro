@@ -5,7 +5,7 @@ import '../category/category_response.dart';
 class MenuItem {
   String? id;
   String? restaurantId;
-  // CategoryId? categoryId; // ✅ object type
+
   Category? categoryId; // ✅ object type
   String? name;
   String? description;
