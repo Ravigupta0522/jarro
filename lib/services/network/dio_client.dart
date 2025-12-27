@@ -11,6 +11,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 class DioClient {
   static final DioClient _instance = DioClient._internal();
   late Dio _dio;
+  Dio get dioInstance => _dio;
   late ApiService apiService;
 
   factory DioClient() {
