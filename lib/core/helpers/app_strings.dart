@@ -321,6 +321,7 @@ class AppStrings {
   static const noOrderSelected = "No order selected";
   static const createInvoice = "Create Invoice";
   static const printInvoice = "Print Invoice";
+  static const processing = "Processing...";
   static const restaurantName = "vFoods Restaurant";
   static const taxInvoice = "Tax Invoice";
   static const date = "Date";
@@ -329,7 +330,6 @@ class AppStrings {
   static const customerName = "Name";
   static const mobile = "Mobile";
   static const tableNumber = "Table Number";
-  static const variant = "Variant";
   static const variants = "Variants";
   static const qty = "Qty";
   static const price = "Price";
@@ -342,6 +342,15 @@ class AppStrings {
   static const txnId = "Txn ID";
   static const paidAmount = "Paid Amount";
   static const notes = "Notes";
+  static const invoicePreview = 'Invoice Preview';
+  static const noInvoiceFound = 'No invoice data found';
+  static const thankYou = 'Thank you for your order!';
+  static const poweredByJarro = 'Powered by Jarro';
+  static const backToBilling = "Back to Billing";
+  static const paymentMethod = "Payment Method";
+  static const cash = "Cash";
+  static const card = "Card";
+  static const upi = "UPI";
 
 // Admin Profile & Subscription Details
   static const role = "Role";
@@ -399,17 +408,6 @@ class AppStrings {
   static const enterGstPercentage = "Enter GST Percentage";
   static const enterQrImage = "Enter Your QR Image";
 
-  //  Invoice screens
-  static const invoicePreview = 'Invoice Preview';
-  static const noInvoiceFound = 'No invoice data found';
-  static const sharePdf = 'Share PDF';
-  static const sendOnWhatsApp = 'Send on WhatsApp';
-  static const number = 'No.';
-  static const amount = 'Amount';
-  static const payment = 'Payment:';
-  static const thankYou = 'Thank you for your order!';
-  static const poweredByJarro = 'Powered by Jarro';
-
 //payment screen
   static const String secureFooter = 'Secure payment powered by Jarro';
   static const String scanQrToPay = "Scan QR Code to Pay";
@@ -419,9 +417,6 @@ class AppStrings {
   static const String secure100 = "100% Secure";
   static const String payments = "Payments";
   static const String totalAmount = "Total Amount";
-
-  //GST Qr Screen
-  static const String gstQrScreenHeader = "GST QR Screen";
 
   //error handler
   static const String someThingWentWrong =
