@@ -3,6 +3,7 @@ import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/manual_bill/views/mobile_cart.dart';
+import 'package:vfoods/features/admin/manual_bill/views/manual_order_preview_dialog.dart';
 
 class ManualBillingMenuScreen extends GetView<ManualBillController> {
   const ManualBillingMenuScreen({super.key});
@@ -384,7 +385,13 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
                 width: double.infinity,
                 child: PrimaryButton(
                     onPressed: () {
-                      controller.createManualBilling();
+                      // Desktop: Show preview dialog
+                      // Mobile: Direct order placement
+                      if (Helpers.isDesktop) {
+                        Get.dialog(const ManualOrderPreviewDialog());
+                      } else {
+                        controller.createManualBilling();
+                      }
                     },
                     text: "Proceed to Bill"))
           ],
@@ -433,59 +440,56 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-
-                          // Variant Chip (Clickable)
-                          if (item.variant != null)
-                            GestureDetector(
-                              onTap: () {
-                                // Get original menu item to show all variants
-                                final menuItem =
-                                    controller.menuList.firstWhereOrNull(
-                                  (m) => m.id == item.id,
-                                );
-                                if (menuItem != null) {
-                                  _showVariantBottomSheet(
-                                      menuItem, item.variant);
-                                }
-                              },
-                              child: Container(
-                                margin: const EdgeInsets.only(top: 4),
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 6, vertical: 2),
-                                decoration: BoxDecoration(
-                                  color: AppColors.primary.withOpacity(0.1),
-                                  borderRadius: BorderRadius.circular(4),
-                                  border: Border.all(
-                                    color: AppColors.primary.withOpacity(0.3),
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      item.variant!.label ?? "",
-                                      style: f12RegularGrey.copyWith(
-                                        color: AppColors.primary,
-                                        fontSize: 10,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 2),
-                                    const Icon(
-                                      Icons.arrow_drop_down,
-                                      size: 12,
-                                      color: AppColors.primary,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-
                           verticalSpace3,
                           Row(
                             children: [
                               Text("x$qty", style: f12RegularGrey),
                               horizontalSpace8,
                               Text("₹${price * qty}", style: f12BoldPrimary),
+                              horizontalSpace5,
+                              GestureDetector(
+                                onTap: () {
+                                  // Get original menu item to show all variants
+                                  final menuItem =
+                                      controller.menuList.firstWhereOrNull(
+                                    (m) => m.id == item.id,
+                                  );
+                                  if (menuItem != null) {
+                                    _showVariantBottomSheet(
+                                        menuItem, item.variant);
+                                  }
+                                },
+                                child: Container(
+                                  margin: const EdgeInsets.only(top: 4),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.primary.withOpacity(0.1),
+                                    borderRadius: BorderRadius.circular(4),
+                                    border: Border.all(
+                                      color: AppColors.primary.withOpacity(0.3),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        item.variant!.label ?? "",
+                                        style: f12RegularGrey.copyWith(
+                                          color: AppColors.primary,
+                                          fontSize: 10,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 2),
+                                      const Icon(
+                                        Icons.arrow_drop_down,
+                                        size: 12,
+                                        color: AppColors.primary,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                         ],

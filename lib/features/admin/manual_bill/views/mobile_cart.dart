@@ -34,7 +34,10 @@ class ManualBillingCartScreen extends GetView<ManualBillController> {
               child: SizedBox(
                 width: double.infinity,
                 child: PrimaryButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    // Mobile cart - directly place order
+                    controller.createManualBilling();
+                  },
                   text: "Proceed to Bill",
                 ),
               ),
