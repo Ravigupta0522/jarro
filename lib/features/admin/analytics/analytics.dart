@@ -1,7 +1,7 @@
-import 'package:vfoods/features/admin/analytics/analytics_controller.dart';
-import 'package:vfoods/features/admin/analytics/views/widgets/analytics_widget.dart';
+import 'package:vfoods/features/admin/analytics/controller/analytics_controller.dart';
+import 'package:vfoods/features/admin/analytics/views/analytics_widget.dart';
 
-import '../../../../core/helpers/exports.dart';
+import '../../../core/helpers/exports.dart';
 
 class AnalyticsScreen extends GetView<AnalyticsController> {
   const AnalyticsScreen({super.key});

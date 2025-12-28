@@ -40,7 +40,7 @@ import '../../core/models/request_model/table/create_table_request.dart';
 import '../../core/models/response_model/auth/auth_banner_response.dart';
 import '../../core/models/response_model/invoice/user_invoices_response.dart';
 import '../../core/models/response_model/restaurant/restaurant_settings_response.dart';
-import '../../core/models/response_model/admin_analytics/analytics_dashboard_res.dart';
+import '../../core/models/response_model/analytics/analytics_dashboard_res.dart';
 
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
