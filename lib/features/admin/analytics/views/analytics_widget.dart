@@ -60,229 +60,248 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (Helpers.isDesktop) const AdminHeaderWidget(),
-            _buildHeaderWithFilter(context),
             Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // 🎯 Key Metrics Cards
-                    _buildMetricsCards(
-                      totalRevenue,
-                      totalOrders,
-                      avgOrderValue,
-                      topItemRevenue,
-                      topItemName,
-                      periodText,
-                      comparison,
-                    ),
-                    const SizedBox(height: 16),
-
-                    // 📊 Combined Row: Distribution + Revenue Breakdown
-                    _buildCombinedRow(
-                      statusDistribution,
-                      paymentStatus,
-                      summary?.revenueBreakdown,
-                    ),
-                    const SizedBox(height: 16),
-
-                    // Section: Time-based Trends
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 12),
-                      child: Text(
-                        'Time-based Trends',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF1A1A1A),
+              child: Stack(
+                children: [
+                  // Main Content
+                  SingleChildScrollView(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // 🎯 Key Metrics Cards
+                        _buildMetricsCards(
+                          totalRevenue,
+                          totalOrders,
+                          avgOrderValue,
+                          topItemRevenue,
+                          topItemName,
+                          periodText,
+                          comparison,
                         ),
-                      ),
-                    ),
+                        const SizedBox(height: 16),
 
-                    // 📈 Revenue & Order Trends (Responsive 2-Column)
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final isDesktop = constraints.maxWidth > 768;
+                        // 📊 Combined Row: Distribution + Revenue Breakdown
+                        _buildCombinedRow(
+                          statusDistribution,
+                          paymentStatus,
+                          summary?.revenueBreakdown,
+                        ),
+                        const SizedBox(height: 16),
 
-                        return Obx(() {
-                          final revenueData =
-                              controller.revenueAnalyticsResponse.value?.data;
-                          final timeSeries = revenueData?.timeSeries ?? [];
+                        // Section: Time-based Trends
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 12),
+                          child: Text(
+                            'Time-based Trends',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF1A1A1A),
+                            ),
+                          ),
+                        ),
+
+                        // 📈 Revenue & Order Trends (Responsive 2-Column)
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final isDesktop = constraints.maxWidth > 768;
+
+                            return Obx(() {
+                              final revenueData = controller
+                                  .revenueAnalyticsResponse.value?.data;
+                              final timeSeries = revenueData?.timeSeries ?? [];
+                              final paymentMethods =
+                                  revenueData?.paymentMethodRevenue ?? [];
+
+                              final orderData =
+                                  controller.orderAnalyticsResponse.value?.data;
+                              final orderTimeSeries =
+                                  orderData?.timeSeries ?? [];
+                              final statusDist =
+                                  orderData?.statusDistribution ?? [];
+
+                              if (timeSeries.isEmpty &&
+                                  orderTimeSeries.isEmpty) {
+                                return const SizedBox.shrink();
+                              }
+
+                              return isDesktop
+                                  ? Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        if (timeSeries.isNotEmpty)
+                                          Expanded(
+                                            child: _buildRevenueTrendSection(
+                                                timeSeries, paymentMethods),
+                                          ),
+                                        if (timeSeries.isNotEmpty &&
+                                            orderTimeSeries.isNotEmpty)
+                                          const SizedBox(width: 16),
+                                        if (orderTimeSeries.isNotEmpty)
+                                          Expanded(
+                                            child: _buildOrderTrendSection(
+                                                orderTimeSeries, statusDist),
+                                          ),
+                                      ],
+                                    )
+                                  : Column(
+                                      children: [
+                                        if (timeSeries.isNotEmpty)
+                                          _buildRevenueTrendSection(
+                                              timeSeries, paymentMethods),
+                                        if (timeSeries.isNotEmpty &&
+                                            orderTimeSeries.isNotEmpty)
+                                          const SizedBox(height: 16),
+                                        if (orderTimeSeries.isNotEmpty)
+                                          _buildOrderTrendSection(
+                                              orderTimeSeries, statusDist),
+                                      ],
+                                    );
+                            });
+                          },
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Section: Menu Performance
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 12),
+                          child: Text(
+                            'Menu Performance',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF1A1A1A),
+                            ),
+                          ),
+                        ),
+
+                        // 🏆 Top Items & Category Performance (Responsive 2-Column)
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final isDesktop = constraints.maxWidth > 768;
+
+                            return Obx(() {
+                              final menuData =
+                                  controller.menuAnalysisResponse.value?.data;
+                              final topItems = menuData?.topItems ?? [];
+                              final categoryPerformance =
+                                  menuData?.categoryPerformance ?? [];
+
+                              if (topItems.isEmpty &&
+                                  categoryPerformance.isEmpty) {
+                                return const SizedBox.shrink();
+                              }
+
+                              return isDesktop
+                                  ? Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        if (topItems.isNotEmpty)
+                                          Expanded(
+                                            child: _buildTopSellingItemsSection(
+                                                topItems),
+                                          ),
+                                        if (topItems.isNotEmpty &&
+                                            categoryPerformance.isNotEmpty)
+                                          const SizedBox(width: 16),
+                                        if (categoryPerformance.isNotEmpty)
+                                          Expanded(
+                                            child:
+                                                _buildCategoryPerformanceSection(
+                                                    categoryPerformance),
+                                          ),
+                                      ],
+                                    )
+                                  : Column(
+                                      children: [
+                                        if (topItems.isNotEmpty)
+                                          _buildTopSellingItemsSection(
+                                              topItems),
+                                        if (topItems.isNotEmpty &&
+                                            categoryPerformance.isNotEmpty)
+                                          const SizedBox(height: 16),
+                                        if (categoryPerformance.isNotEmpty)
+                                          _buildCategoryPerformanceSection(
+                                              categoryPerformance),
+                                      ],
+                                    );
+                            });
+                          },
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Section: Payment & Financial Insights
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 12),
+                          child: Text(
+                            'Payment & Financial Insights',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF1A1A1A),
+                            ),
+                          ),
+                        ),
+
+                        // 💳 Payment Statistics
+                        Obx(() {
+                          final paymentData =
+                              controller.paymentStatsResponse.value?.data;
                           final paymentMethods =
-                              revenueData?.paymentMethodRevenue ?? [];
+                              paymentData?.paymentMethodStats ?? [];
+                          final metrics = paymentData?.metrics;
 
-                          final orderData =
-                              controller.orderAnalyticsResponse.value?.data;
-                          final orderTimeSeries = orderData?.timeSeries ?? [];
-                          final statusDist =
-                              orderData?.statusDistribution ?? [];
-
-                          if (timeSeries.isEmpty && orderTimeSeries.isEmpty) {
+                          if (paymentMethods.isEmpty) {
                             return const SizedBox.shrink();
                           }
 
-                          return isDesktop
-                              ? Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    if (timeSeries.isNotEmpty)
-                                      Expanded(
-                                        child: _buildRevenueTrendSection(
-                                            timeSeries, paymentMethods),
-                                      ),
-                                    if (timeSeries.isNotEmpty &&
-                                        orderTimeSeries.isNotEmpty)
-                                      const SizedBox(width: 16),
-                                    if (orderTimeSeries.isNotEmpty)
-                                      Expanded(
-                                        child: _buildOrderTrendSection(
-                                            orderTimeSeries, statusDist),
-                                      ),
-                                  ],
-                                )
-                              : Column(
-                                  children: [
-                                    if (timeSeries.isNotEmpty)
-                                      _buildRevenueTrendSection(
-                                          timeSeries, paymentMethods),
-                                    if (timeSeries.isNotEmpty &&
-                                        orderTimeSeries.isNotEmpty)
-                                      const SizedBox(height: 16),
-                                    if (orderTimeSeries.isNotEmpty)
-                                      _buildOrderTrendSection(
-                                          orderTimeSeries, statusDist),
-                                  ],
-                                );
-                        });
-                      },
-                    ),
-                    const SizedBox(height: 16),
+                          return _buildPaymentStatsSection(
+                              paymentMethods, metrics);
+                        }),
+                        const SizedBox(height: 16),
 
-                    // Section: Menu Performance
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 12),
-                      child: Text(
-                        'Menu Performance',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF1A1A1A),
+                        // Section: Business Hours Analysis
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 12),
+                          child: Text(
+                            'Business Hours Analysis',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF1A1A1A),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
 
-                    // 🏆 Top Items & Category Performance (Responsive 2-Column)
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final isDesktop = constraints.maxWidth > 768;
+                        // ⏰ Hourly Trends
+                        Obx(() {
+                          final hourlyData =
+                              controller.hourlyTrendsResponse.value?.data;
+                          final hourlyPattern = hourlyData?.hourlyData ?? [];
+                          final dayOfWeek = hourlyData?.dayOfWeekData ?? [];
+                          final insights = hourlyData?.insights;
 
-                        return Obx(() {
-                          final menuData =
-                              controller.menuAnalysisResponse.value?.data;
-                          final topItems = menuData?.topItems ?? [];
-                          final categoryPerformance =
-                              menuData?.categoryPerformance ?? [];
-
-                          if (topItems.isEmpty && categoryPerformance.isEmpty) {
+                          if (hourlyPattern.isEmpty && dayOfWeek.isEmpty) {
                             return const SizedBox.shrink();
                           }
 
-                          return isDesktop
-                              ? Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    if (topItems.isNotEmpty)
-                                      Expanded(
-                                        child: _buildTopSellingItemsSection(
-                                            topItems),
-                                      ),
-                                    if (topItems.isNotEmpty &&
-                                        categoryPerformance.isNotEmpty)
-                                      const SizedBox(width: 16),
-                                    if (categoryPerformance.isNotEmpty)
-                                      Expanded(
-                                        child: _buildCategoryPerformanceSection(
-                                            categoryPerformance),
-                                      ),
-                                  ],
-                                )
-                              : Column(
-                                  children: [
-                                    if (topItems.isNotEmpty)
-                                      _buildTopSellingItemsSection(topItems),
-                                    if (topItems.isNotEmpty &&
-                                        categoryPerformance.isNotEmpty)
-                                      const SizedBox(height: 16),
-                                    if (categoryPerformance.isNotEmpty)
-                                      _buildCategoryPerformanceSection(
-                                          categoryPerformance),
-                                  ],
-                                );
-                        });
-                      },
+                          return _buildHourlyTrendsSection(
+                              hourlyPattern, dayOfWeek, insights);
+                        }),
+                      ],
                     ),
-                    const SizedBox(height: 16),
+                  ),
 
-                    // Section: Payment & Financial Insights
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 12),
-                      child: Text(
-                        'Payment & Financial Insights',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF1A1A1A),
-                        ),
-                      ),
-                    ),
-
-                    // 💳 Payment Statistics
-                    Obx(() {
-                      final paymentData =
-                          controller.paymentStatsResponse.value?.data;
-                      final paymentMethods =
-                          paymentData?.paymentMethodStats ?? [];
-                      final metrics = paymentData?.metrics;
-
-                      if (paymentMethods.isEmpty) {
-                        return const SizedBox.shrink();
-                      }
-
-                      return _buildPaymentStatsSection(paymentMethods, metrics);
-                    }),
-                    const SizedBox(height: 16),
-
-                    // Section: Business Hours Analysis
-                    const Padding(
-                      padding: EdgeInsets.only(bottom: 12),
-                      child: Text(
-                        'Business Hours Analysis',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF1A1A1A),
-                        ),
-                      ),
-                    ),
-
-                    // ⏰ Hourly Trends
-                    Obx(() {
-                      final hourlyData =
-                          controller.hourlyTrendsResponse.value?.data;
-                      final hourlyPattern = hourlyData?.hourlyData ?? [];
-                      final dayOfWeek = hourlyData?.dayOfWeekData ?? [];
-                      final insights = hourlyData?.insights;
-
-                      if (hourlyPattern.isEmpty && dayOfWeek.isEmpty) {
-                        return const SizedBox.shrink();
-                      }
-
-                      return _buildHourlyTrendsSection(
-                          hourlyPattern, dayOfWeek, insights);
-                    }),
-                  ],
-                ),
+                  // Floating Date Filter
+                  Positioned(
+                    top: 12,
+                    right: 12,
+                    child: _buildHeaderWithFilter(context),
+                  ),
+                ],
               ),
             ),
           ],
@@ -333,82 +352,64 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
     final start = DateFormat('MMM d').format(range.start);
     final end = DateFormat('MMM d').format(range.end);
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text(
-            'Analytics Dashboard',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF1A1A1A),
-            ),
-          ),
-          InkWell(
-            onTap: () async {
-              final picked = await showDateRangePicker(
-                context: context,
-                firstDate: DateTime(2020),
-                lastDate: DateTime.now(),
-                initialDateRange: controller.selectedDateRange.value,
-                builder: (context, child) {
-                  return Theme(
-                    data: Theme.of(context).copyWith(
-                      colorScheme: const ColorScheme.light(
-                        primary: AppColors.primary,
-                      ),
-                    ),
-                    child: child!,
-                  );
-                },
-              );
-              if (picked != null) {
-                controller.updateDateRange(picked);
-              }
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: AppColors.primary.withOpacity(0.3),
+    return InkWell(
+      onTap: () async {
+        final picked = await showDateRangePicker(
+          context: context,
+          firstDate: DateTime(2020),
+          lastDate: DateTime.now(),
+          initialDateRange: controller.selectedDateRange.value,
+          builder: (context, child) {
+            return Theme(
+              data: Theme.of(context).copyWith(
+                colorScheme: const ColorScheme.light(
+                  primary: AppColors.primary,
                 ),
               ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    LucideIcons.calendar,
-                    size: 16,
-                    color: AppColors.primary,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    "$start - $end",
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                ],
+              child: child!,
+            );
+          },
+        );
+        if (picked != null) {
+          controller.updateDateRange(picked);
+        }
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: AppColors.primary.withOpacity(0.2),
+            width: 1.5,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              LucideIcons.calendar,
+              size: 18,
+              color: AppColors.primary,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              "$start - $end",
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: AppColors.primary,
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
