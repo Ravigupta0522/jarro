@@ -7,6 +7,7 @@ import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
 import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart';
 import 'package:vfoods/core/models/request_model/manual_billing/manual_billing_req.dart';
 import 'package:vfoods/core/models/request_model/notifications/save_token_request.dart';
+import 'package:vfoods/core/models/request_model/user_feedback/user_feedback_req.dart';
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
@@ -32,6 +33,7 @@ import 'package:vfoods/core/models/response_model/subscription/get_subscription_
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/core/models/response_model/table/update_table_response.dart';
+import 'package:vfoods/core/models/response_model/user_feedback_response.dart/UserFeedbackResponse.dart';
 import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/place_order_response.dart';
@@ -279,5 +281,10 @@ abstract class ApiService {
   @POST("/api/invoices/manual-order")
   Future<ManualBillingResponce> createManualBilling(
     @Body() ManualBillingRequest request,
+  );
+
+  @POST("/api/user/feedback/submit")
+  Future<UserFeedbackResponse> submitUserFeedback(
+    @Body() UserFeedbackRequest request,
   );
 }
