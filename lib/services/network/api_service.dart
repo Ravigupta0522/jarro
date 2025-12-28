@@ -41,6 +41,11 @@ import '../../core/models/response_model/auth/auth_banner_response.dart';
 import '../../core/models/response_model/invoice/user_invoices_response.dart';
 import '../../core/models/response_model/restaurant/restaurant_settings_response.dart';
 import '../../core/models/response_model/analytics/analytics_dashboard_res.dart';
+import '../../core/models/response_model/analytics/menu_analysis.dart';
+import '../../core/models/response_model/analytics/revenue_analytics.dart';
+import '../../core/models/response_model/analytics/order_analytics.dart';
+import '../../core/models/response_model/analytics/payment_stats.dart';
+import '../../core/models/response_model/analytics/hourly_trends.dart';
 
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
@@ -277,6 +282,39 @@ abstract class ApiService {
 
   @GET("/api/analytics/dashboard")
   Future<AnalyticsDashboardResponse> getAnalyticsDashboard({
+    @Query("startDate") String? startDate,
+    @Query("endDate") String? endDate,
+  });
+
+  @GET("/api/analytics/menu-performance")
+  Future<MenuAnalysis> getMenuPerformance({
+    @Query("startDate") String? startDate,
+    @Query("endDate") String? endDate,
+    @Query("limit") int? limit,
+  });
+
+  @GET("/api/analytics/revenue")
+  Future<RevenueAnalytics> getRevenueAnalytics({
+    @Query("startDate") String? startDate,
+    @Query("endDate") String? endDate,
+    @Query("groupBy") String? groupBy,
+  });
+
+  @GET("/api/analytics/orders")
+  Future<OrderAnalytics> getOrderAnalytics({
+    @Query("startDate") String? startDate,
+    @Query("endDate") String? endDate,
+    @Query("groupBy") String? groupBy,
+  });
+
+  @GET("/api/analytics/payment-stats")
+  Future<PaymentStats> getPaymentStats({
+    @Query("startDate") String? startDate,
+    @Query("endDate") String? endDate,
+  });
+
+  @GET("/api/analytics/hourly-trends")
+  Future<HourlyTrends> getHourlyTrends({
     @Query("startDate") String? startDate,
     @Query("endDate") String? endDate,
   });

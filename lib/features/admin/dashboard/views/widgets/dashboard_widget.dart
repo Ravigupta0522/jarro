@@ -43,6 +43,8 @@ class DashboardWidget extends GetView<DashboardController> {
                   _inventorySection(),
                   verticalSpace15,
                   titleText("🔥 Popular This Month"),
+                  verticalSpace5,
+                  _popularItemsSection(),
                 ],
               ),
             ),
@@ -188,5 +190,61 @@ class DashboardWidget extends GetView<DashboardController> {
         ),
       ),
     );
+  }
+
+  /// 🔥 Popular Items Section
+  Widget _popularItemsSection() {
+    return Obx(() {
+      final menuData = analyticsController.menuAnalysisResponse.value?.data;
+      final topItems = menuData?.topItems ?? [];
+
+      if (topItems.isEmpty) {
+        return Container(
+          height: 120,
+          decoration: BoxDecoration(
+            color: Colors.grey.shade100,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Center(
+            child: Text(
+              'No popular items yet',
+              style: TextStyle(
+                color: Colors.grey.shade500,
+                fontSize: 14,
+              ),
+            ),
+          ),
+        );
+      }
+
+      // Take only top 5 items
+      final displayItems = topItems.take(5).toList();
+
+      return SizedBox(
+        height: 120,
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          itemCount: displayItems.length,
+          itemBuilder: (context, index) {
+            final item = displayItems[index];
+            final itemName = item.itemName ?? 'Unknown';
+            final variant = item.variant ?? '';
+            final displayName =
+                variant.isNotEmpty ? '$itemName ($variant)' : itemName;
+            final totalQuantity = item.totalQuantity ?? 0;
+            final orders = '🔥 $totalQuantity sold';
+
+            // Use a placeholder image or default
+            final imageUrl = bannerImageUrl;
+
+            return _popularItemCard(
+              name: displayName,
+              orders: orders,
+              bgImageUrl: imageUrl,
+            );
+          },
+        ),
+      );
+    });
   }
 }
