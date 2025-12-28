@@ -5,7 +5,7 @@ import 'package:vfoods/features/admin/menu/views/menu.dart';
 import 'package:vfoods/features/admin/orders/views/orders.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/tables.dart';
-import '../../../analytics/analytics_controller.dart';
+import '../../../analytics/controller/analytics_controller.dart';
 import '../../../categories/views/categories.dart';
 import '../../../orders/admin_order_controller.dart';
 
@@ -44,7 +44,7 @@ class DashboardWidget extends GetView<DashboardController> {
                   verticalSpace15,
                   titleText("🔥 Popular This Month"),
                   verticalSpace5,
-                  _popularSection(),
+                  _popularItemsSection(),
                 ],
               ),
             ),
@@ -155,38 +155,6 @@ class DashboardWidget extends GetView<DashboardController> {
     });
   }
 
-  /// 🔹 Popular Items Section
-  Widget _popularSection() {
-    return SizedBox(
-      height: 200,
-      child: Obx(() {
-        final topItems = analyticsController.getMostOrderedItems(top: 5);
-
-        return ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: topItems.isEmpty ? 3 : topItems.length,
-          itemBuilder: (context, index) {
-            if (controller.loading.value || topItems.isEmpty) {
-              return _popularItemCard(
-                name: "Loading...",
-                orders: "",
-                bgImageUrl: bannerImageUrl,
-              );
-            }
-
-            final item = topItems[index];
-            return _popularItemCard(
-              name: item["name"],
-              orders: "${item["orders"]} orders",
-              // bgImageUrl: bannerImageUrl,
-              bgImageUrl: item["image"] ?? bannerImageUrl,
-            );
-          },
-        );
-      }),
-    );
-  }
-
   /// 🔹 Popular Item Card
   Widget _popularItemCard({
     required String name,
@@ -222,5 +190,61 @@ class DashboardWidget extends GetView<DashboardController> {
         ),
       ),
     );
+  }
+
+  /// 🔥 Popular Items Section
+  Widget _popularItemsSection() {
+    return Obx(() {
+      final menuData = analyticsController.menuAnalysisResponse.value?.data;
+      final topItems = menuData?.topItems ?? [];
+
+      if (topItems.isEmpty) {
+        return Container(
+          height: 120,
+          decoration: BoxDecoration(
+            color: Colors.grey.shade100,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Center(
+            child: Text(
+              'No popular items yet',
+              style: TextStyle(
+                color: Colors.grey.shade500,
+                fontSize: 14,
+              ),
+            ),
+          ),
+        );
+      }
+
+      // Take only top 5 items
+      final displayItems = topItems.take(5).toList();
+
+      return SizedBox(
+        height: 120,
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          itemCount: displayItems.length,
+          itemBuilder: (context, index) {
+            final item = displayItems[index];
+            final itemName = item.itemName ?? 'Unknown';
+            final variant = item.variant ?? '';
+            final displayName =
+                variant.isNotEmpty ? '$itemName ($variant)' : itemName;
+            final totalQuantity = item.totalQuantity ?? 0;
+            final orders = '🔥 $totalQuantity sold';
+
+            // Use a placeholder image or default
+            final imageUrl = bannerImageUrl;
+
+            return _popularItemCard(
+              name: displayName,
+              orders: orders,
+              bgImageUrl: imageUrl,
+            );
+          },
+        ),
+      );
+    });
   }
 }
