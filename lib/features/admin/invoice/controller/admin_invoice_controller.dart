@@ -186,9 +186,10 @@ class AdminInvoiceController extends GetxController {
 
       Helpers.showSnackBar("Invoice created successfully ✅");
 
-      await _updateOrderStatus();
+      // Refresh orders list to get updated status from backend
+      await _refreshOrders();
 
-      Get.to(() => AdminInvoicePreviewScreen(invoiceResponse: response));
+      Get.offAll(() => AdminInvoicePreviewScreen(invoiceResponse: response));
     } catch (e) {
       ErrorHandler.handleError(e);
     } finally {
@@ -248,11 +249,10 @@ class AdminInvoiceController extends GetxController {
   String _generateTxnId() =>
       'TXN${DateTime.now().millisecondsSinceEpoch}${Random().nextInt(999)}';
 
-  Future<void> _updateOrderStatus() async {
-    if (order.id == null) return;
+  Future<void> _refreshOrders() async {
     try {
       final ctrl = Get.find<AdminOrderController>();
-      await ctrl.updateOrderStatus(order.id!, OrderStatus.delivered);
+      await ctrl.fetchOrders();
     } catch (_) {}
   }
 

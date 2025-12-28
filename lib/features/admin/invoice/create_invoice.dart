@@ -1,10 +1,10 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
-
 import 'package:vfoods/features/admin/invoice/widgets/invoice_textfield.dart';
 
 class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   CreateInvoiceScreen({super.key});
+
   final AuthController auth = Get.find<AuthController>();
 
   @override
@@ -16,57 +16,11 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
           if (Helpers.isDesktop) const AdminHeaderWidget(),
           Expanded(
             child: SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 8),
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final isDesktop = constraints.maxWidth > 900;
-                    return Center(
-                      child: SizedBox(
-                        width: isDesktop ? 750 : double.infinity,
-                        child: Card(
-                          elevation: 2,
-                          shape: const RoundedRectangleBorder(
-                            side: BorderSide(color: Colors.black54, width: 0.5),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 15, vertical: 10),
-                            child: Obx(
-                              () => AbsorbPointer(
-                                absorbing: controller.loading.value,
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    topHeader(auth),
-                                    verticalSpace8,
-                                    orderInfoTextfield(),
-                                    verticalSpace8,
-                                    userInfoTextfield(),
-                                    verticalSpace10,
-                                    tableFields(),
-                                    verticalSpace8,
-                                    menuItemHeader(),
-                                    menuItemList(),
-                                    verticalSpace10,
-                                    chargesSummary(),
-                                    const Divider(thickness: 1.2),
-                                    verticalSpace10,
-                                    paymentStatus(),
-                                    verticalSpace30,
-                                    Align(
-                                      alignment: Alignment.center,
-                                      child: createInvoiceButton(),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 900),
+                  child: _invoiceCard(),
                 ),
               ),
             ),
@@ -76,187 +30,227 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
     );
   }
 
-  // 🔹 Header
-  Widget topHeader(AuthController auth) {
-    return Column(
-      children: [
-        Center(
+  Widget _invoiceCard() {
+    return Container(
+      padding: const EdgeInsets.all(30),
+      decoration: _cardDecoration(),
+      child: Obx(
+        () => AbsorbPointer(
+          absorbing: controller.loading.value,
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(auth.user.value!.username!.capitalizeFirstLetter(),
-                  style: f20BoldBlack),
-              verticalSpace5,
-              const Text(AppStrings.taxInvoice, style: f16BoldGrey),
+              _headerSection(),
+              verticalSpace20,
+              _orderInvoiceRow(),
+              verticalSpace15,
+              _userInfoRow(),
+              verticalSpace15,
+              _tableNumberField(),
+              verticalSpace20,
+              _itemsSection(),
+              verticalSpace20,
+              _chargesSection(),
+              verticalSpace20,
+              _paymentSection(),
+              verticalSpace30,
+              _printButton(),
+              verticalSpace20,
+              _footerSection(),
             ],
           ),
         ),
-        Text(
-            "${AppStrings.date}: ${DateTime.now().toLocal().toString().split(' ')[0]}"),
-        const Divider(thickness: 1.2),
-      ],
+      ),
     );
   }
 
-  // 🔹 Order Info
-  Widget orderInfoTextfield() {
-    final order = controller.order;
+  Widget _headerSection() {
+    return Center(
+      child: Column(
+        children: [
+          Text(
+            auth.user.value!.username!.capitalizeFirstLetter(),
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: Colors.black87,
+            ),
+          ),
+          // Restaurant Address
+          if (auth.restaurant.value?.address != null) ...[
+            Text(
+              auth.restaurant.value!.address!,
+              style: const TextStyle(
+                fontSize: 12,
+                color: Colors.black54,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+          verticalSpace5,
+          const Text(AppStrings.taxInvoice, style: f16BoldPrimary),
+          Text(
+            "Date: ${DateTime.now().toLocal().toString().split(' ')[0]}",
+            style: f12BoldGrey,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _orderInvoiceRow() {
     return Row(
       children: [
         Expanded(
           child: InvoiceField(
             readOnly: true,
             title: AppStrings.orderNo,
-            controller: TextEditingController(text: order.orderNumber ?? ''),
+            controller: TextEditingController(
+              text: controller.order.orderNumber ?? '',
+            ),
           ),
         ),
-        horizontalSpace12,
+        horizontalSpace15,
         Expanded(
           child: InvoiceField(
             readOnly: true,
             title: AppStrings.invoiceId,
             controller: TextEditingController(
-                text: "INV-${order.id?.substring(0, 5) ?? ''}"),
+              text: "INV-${controller.order.id?.substring(0, 5) ?? ''}",
+            ),
           ),
         ),
       ],
     );
   }
 
-  // 🔹 User Fields
-  Widget userInfoTextfield() {
-    final order = controller.order;
+  Widget _userInfoRow() {
     return Row(
       children: [
         Expanded(
           child: InvoiceField(
             readOnly: true,
-            title: AppStrings.customerName,
+            title: AppStrings.name,
             controller: TextEditingController(
-                text: order.user?.name ?? controller.userNameCtrl.text),
+              text: controller.order.user?.name ?? controller.userNameCtrl.text,
+            ),
           ),
         ),
-        horizontalSpace12,
+        horizontalSpace15,
         Expanded(
           child: InvoiceField(
             readOnly: true,
             title: AppStrings.mobile,
             controller: TextEditingController(
-                text: order.user?.mobile ?? controller.userMobileCtrl.text),
-            textAlign: TextAlign.left,
-          ),
-        ),
-      ],
-    );
-  }
-
-  // 🔹 Table Fields
-  Widget tableFields() {
-    final order = controller.order;
-    return Row(
-      children: [
-        Expanded(
-          child: InvoiceField(
-            title: AppStrings.tableNumber,
-            controller: TextEditingController(
-              text:
-                  order.tableId?.tableNumber?.capitalizeFirstLetter() ?? "T01",
+              text: controller.order.user?.mobile ??
+                  controller.userMobileCtrl.text,
             ),
-            textAlign: TextAlign.left,
           ),
         ),
       ],
     );
   }
 
-  // 🔹 Item Header
-  Widget menuItemHeader() {
+  Widget _tableNumberField() {
+    return InvoiceField(
+      title: AppStrings.tableNumber,
+      controller: TextEditingController(
+        text: controller.order.tableId?.tableNumber?.capitalizeFirstLetter() ??
+            "T01",
+      ),
+    );
+  }
+
+  Widget _itemsSection() {
+    return Column(
+      children: [
+        _itemsHeader(),
+        verticalSpace10,
+        _itemsList(),
+      ],
+    );
+  }
+
+  Widget _itemsHeader() {
     return Container(
-      color: AppColors.grey200,
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
-      child: const Row(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+      decoration: BoxDecoration(
+        color: AppColors.grey100,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
         children: [
           Expanded(
-              flex: 3,
-              child: Text(AppStrings.name,
-                  style: TextStyle(fontWeight: FontWeight.bold))),
-          Expanded(
-              flex: 3,
-              child: Text(AppStrings.variant,
-                  style: TextStyle(fontWeight: FontWeight.bold))),
-          Expanded(
-              flex: 1,
-              child: Text(AppStrings.qty,
-                  style: TextStyle(fontWeight: FontWeight.bold))),
+              flex: 3, child: _tableHeader(AppStrings.name, TextAlign.left)),
           Expanded(
               flex: 2,
-              child: Text(AppStrings.price,
-                  style: TextStyle(fontWeight: FontWeight.bold))),
+              child: _tableHeader(AppStrings.variants, TextAlign.left)),
           Expanded(
-              flex: 1,
-              child: Text(AppStrings.total,
-                  style: TextStyle(fontWeight: FontWeight.bold))),
+              flex: 1, child: _tableHeader(AppStrings.qty, TextAlign.center)),
+          Expanded(
+              flex: 2, child: _tableHeader(AppStrings.price, TextAlign.right)),
+          Expanded(
+              flex: 2, child: _tableHeader(AppStrings.total, TextAlign.right)),
         ],
       ),
     );
   }
 
-  Widget menuItemList() {
-    final order = controller.order;
-    if (order.items == null || order.items!.isEmpty) return const SizedBox();
-    return ListView.builder(
-      itemCount: order.items!.length,
+  Widget _itemsList() {
+    final items = controller.order.items;
+    if (items == null || items.isEmpty) return const SizedBox();
+
+    return ListView.separated(
+      itemCount: items.length,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
+      separatorBuilder: (_, __) =>
+          const Divider(color: Colors.transparent, height: 16),
       itemBuilder: (context, index) {
-        final item = order.items![index];
-
+        final item = items[index];
         return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
               Expanded(
                 flex: 3,
-                child: InvoiceField(
-                  readOnly: true,
-                  controller: TextEditingController(
-                      text:
-                          item.menuItemId?.name?.capitalizeFirstLetter() ?? ''),
+                child: Text(
+                  item.menuItemId?.name?.capitalizeFirstLetter() ?? '',
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 13),
                 ),
               ),
-              horizontalSpace5,
               Expanded(
-                flex: Helpers.isDesktop ? 2 : 1,
-                child: InvoiceField(
-                  readOnly: true,
-                  controller: TextEditingController(
-                      text: item.variantLabel?.capitalizeFirstLetter() ?? ''),
+                flex: 2,
+                child: Text(
+                  item.variantLabel?.capitalizeFirstLetter() ?? '',
+                  style: const TextStyle(fontSize: 13, color: Colors.black54),
                 ),
               ),
-              horizontalSpace5,
               Expanded(
-                flex: Helpers.isDesktop ? 2 : 1,
-                child: InvoiceField(
-                  controller: controller.itemQtyCtrls[index],
+                flex: 1,
+                child: Text(
+                  controller.itemQtyCtrls[index].text,
                   textAlign: TextAlign.center,
-                  onChanged: (_) => controller.updateItemTotal(index),
+                  style: const TextStyle(
+                      fontSize: 13, fontWeight: FontWeight.bold),
                 ),
               ),
-              horizontalSpace5,
               Expanded(
-                flex: Helpers.isDesktop ? 2 : 1,
-                child: InvoiceField(
-                  controller: controller.itemPriceCtrls[index],
+                flex: 2,
+                child: Text(
+                  controller.itemPriceCtrls[index].text,
                   textAlign: TextAlign.right,
-                  readOnly: true,
+                  style: const TextStyle(fontSize: 13, color: Colors.black54),
                 ),
               ),
-              horizontalSpace5,
               Expanded(
-                flex: Helpers.isDesktop ? 2 : 1,
-                child: InvoiceField(
-                  controller: controller.itemTotalCtrls[index],
+                flex: 2,
+                child: Text(
+                  controller.itemTotalCtrls[index].text,
                   textAlign: TextAlign.right,
-                  readOnly: true,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 13),
                 ),
               ),
             ],
@@ -266,66 +260,103 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
     );
   }
 
-  // 🔹 Charges Section
-  Widget chargesSummary() {
+  Widget _tableHeader(String text, TextAlign align) {
+    return Text(text, textAlign: align, style: f14BoldPrimary);
+  }
+
+  // =========================
+  // CHARGES SECTION
+  // =========================
+  Widget _chargesSection() {
     return Obx(() {
       final charges = controller.charges.value;
+
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _sectionTitle(AppStrings.chargesSummary),
-          _chargeRow(AppStrings.subTotal, charges.subTotal?.toString() ?? '0',
+          _chargeRow(AppStrings.subtotal, charges.subTotal?.toString() ?? '0',
               readOnly: true),
           if (charges.taxes != null)
-            ...charges.taxes!.map((tax) => _chargeRow(
+            ...charges.taxes!.map(
+              (tax) => _chargeRow(
                 "${tax.name} (${tax.percentage}%)",
                 tax.amount?.toString() ?? '0',
-                readOnly: true)),
-          _chargeRow(
-            AppStrings.serviceCharge,
-            controller.serviceChargeCtrl.text,
-            controller: controller.serviceChargeCtrl,
-            onChanged: (_) => controller.updateCharges(),
-          ),
-          _chargeRow(
-            AppStrings.tableCharge,
-            controller.tableChargeCtrl.text,
-            controller: controller.tableChargeCtrl,
-            onChanged: (_) => controller.updateCharges(),
-          ),
-          _chargeRow(
-            AppStrings.discount,
-            controller.discountCtrl.text,
-            controller: controller.discountCtrl,
-            onChanged: (_) => controller.updateCharges(),
-          ),
-          const Divider(thickness: 1.2),
-          _chargeRow(
-              AppStrings.grandTotal,
-              textStyle: f14BoldBlack,
-              charges.grandTotal?.toString() ?? '0',
-              readOnly: true),
+                readOnly: true,
+              ),
+            ),
+          _editableCharge(
+              AppStrings.serviceCharge, controller.serviceChargeCtrl),
+          _editableCharge(AppStrings.tableCharge, controller.tableChargeCtrl),
+          _editableCharge(AppStrings.discount, controller.discountCtrl),
+          verticalSpace20,
+          _grandTotal(charges.grandTotal),
         ],
       );
     });
   }
 
-  Widget _chargeRow(String title, String value,
-      {TextStyle? textStyle = f14BoldGrey,
-      bool readOnly = false,
-      TextEditingController? controller,
-      Function(String)? onChanged}) {
-    final controllerField = controller ?? TextEditingController(text: value);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+  Widget _editableCharge(String title, TextEditingController controllerField) {
+    return _chargeRow(
+      title,
+      controllerField.text,
+      controller: controllerField,
+      onChanged: (_) => controller.updateCharges(),
+    );
+  }
+
+  Widget _grandTotal(double? total) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(30),
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: textStyle),
+          const Text(AppStrings.grandTotal, style: f16BoldPrimary),
+          Text(
+            total?.toStringAsFixed(2) ?? '0',
+            style: f16BoldPrimary,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _chargeRow(
+    String title,
+    String value, {
+    bool readOnly = false,
+    TextEditingController? controller,
+    Function(String)? onChanged,
+  }) {
+    final ctrl = controller ?? TextEditingController(text: value);
+
+    if (readOnly && controller == null) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(title, style: f14BoldBlack),
+            Text(value, style: f14BoldBlack),
+          ],
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(title, style: f14BoldBlack),
           SizedBox(
             width: 100,
             child: InvoiceField(
-              controller: controllerField,
+              controller: ctrl,
               readOnly: readOnly,
               textAlign: TextAlign.right,
               title: null,
@@ -342,46 +373,118 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
     );
   }
 
-// 🔹 Payment Status Dropdown using AppDropdown
-  Widget paymentStatus() {
+  Widget _paymentSection() {
     return Column(
-      // mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("Payment Method",
-            style: f14BoldBlack.copyWith(color: AppColors.black60)),
+        Row(
+          children: [
+            const Icon(Icons.payment_outlined,
+                size: 18, color: AppColors.primary),
+            horizontalSpace8,
+            const Text(AppStrings.paymentMethod, style: f12BoldPrimary),
+          ],
+        ),
         verticalSpace5,
-        Obx(
-          () => AppDropdown<String>(
-            items: const ['Cash', 'Card', 'UPI'],
-            selectedItem: controller.selectedPaymentMethod.value,
-            itemAsString: (item) => item,
-            onChanged: (val) {
-              controller.selectedPaymentMethod(val);
+        Obx(() => _paymentDropdown()),
+      ],
+    );
+  }
+
+  Widget _paymentDropdown() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: AppColors.textBackgroundColor,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.grey.shade300),
+      ),
+      child: DropdownButton<String>(
+        value: controller.selectedPaymentMethod.value,
+        isExpanded: true,
+        underline: const SizedBox(),
+        icon: const Icon(Icons.keyboard_arrow_down, color: AppColors.primary),
+        items: _paymentItems(),
+        onChanged: (val) {
+          if (val != null) controller.selectedPaymentMethod(val);
+        },
+      ),
+    );
+  }
+
+  List<DropdownMenuItem<String>> _paymentItems() {
+    return [
+      _paymentItem(AppStrings.cash, Icons.money, Colors.green),
+      _paymentItem(AppStrings.card, Icons.credit_card, Colors.blue),
+      _paymentItem(AppStrings.upi, Icons.qr_code_scanner, Colors.purple),
+    ];
+  }
+
+  DropdownMenuItem<String> _paymentItem(
+      String value, IconData icon, Color color) {
+    return DropdownMenuItem(
+      value: value,
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: color),
+          horizontalSpace10,
+          Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
+        ],
+      ),
+    );
+  }
+
+  Widget _printButton() {
+    return SizedBox(
+        width: double.infinity,
+        height: 50,
+        child: PrimaryButton(
+            onPressed: () {
+              controller.handleCreateInvoice();
             },
-            fillColor: AppColors.textBackgroundColor,
-            enableSearch: false,
+            text: AppStrings.printInvoice));
+  }
+
+  Widget _footerSection() {
+    return Column(
+      children: [
+        Center(
+          child: Text(
+            AppStrings.thankYou,
+            style: f12BoldPrimary.copyWith(color: Colors.black54),
+          ),
+        ),
+        Center(
+          child: TextButton(
+            onPressed: () {},
+            child: Text(
+              AppStrings.poweredByJarro,
+              style: f12BoldPrimary.copyWith(color: Colors.grey),
+            ),
           ),
         ),
       ],
     );
   }
 
-  Widget createInvoiceButton() {
-    return Obx(() => PrimaryButton(
-          onPressed: () {
-            controller.handleCreateInvoice();
-          },
-          text: controller.loading.value
-              ? "Processing..."
-              : AppStrings.printInvoice,
-        ));
+  BoxDecoration _cardDecoration() {
+    return BoxDecoration(
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(30),
+      boxShadow: [
+        BoxShadow(
+          color: AppColors.black.withOpacity(0.05),
+          blurRadius: 20,
+          offset: const Offset(0, 5),
+        ),
+      ],
+    );
   }
 
   Widget _sectionTitle(String title) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: Text(title, style: f16BoldPrimary),
+      child: Text(title, style: f14BoldPrimary),
     );
   }
 }

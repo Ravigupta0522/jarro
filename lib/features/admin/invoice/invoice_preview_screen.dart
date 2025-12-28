@@ -1,6 +1,7 @@
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
+import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
@@ -15,7 +16,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
       backgroundColor: AppColors.white,
       body: Column(
         children: [
-          _buildAppBar(context),
+          if (Helpers.isDesktop) const AdminHeaderWidget(),
 
           // Main Content
           Expanded(
@@ -73,7 +74,9 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                 ),
                 child: pw.Center(
                   child: pw.Text(
-                    restaurantName.substring(0, 1).toUpperCase(),
+                    restaurantName.isNotEmpty
+                        ? restaurantName.substring(0, 1).toUpperCase()
+                        : 'R',
                     style: pw.TextStyle(
                       fontSize: 32,
                       fontWeight: pw.FontWeight.bold,
@@ -367,7 +370,9 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
     );
   }
 
-  Widget _buildAppBar(BuildContext context) {
+  Widget _buildHeader(BuildContext context) {
+    final authController = Get.find<AuthController>();
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -412,33 +417,51 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                 ],
               ),
             ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: AppColors.green.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.green.withOpacity(0.3)),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.check_circle,
-                    size: 16,
-                    color: AppColors.green,
+            // Restaurant Logo from API
+            Obx(() {
+              final logoUrl = authController.restaurant.value?.logoUrl;
+              final restaurantName = authController.user.value?.username ?? 'R';
+
+              if (logoUrl != null && logoUrl.isNotEmpty) {
+                final imageUrl = logoUrl.startsWith('http')
+                    ? logoUrl
+                    : '${AppConstants.baseUrl}/$logoUrl';
+                return Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColors.primary, width: 2),
                   ),
-                  SizedBox(width: 4),
-                  Text(
-                    'Generated',
-                    style: TextStyle(
-                      color: AppColors.green,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                  child: CircleAvatar(
+                    radius: 20,
+                    backgroundColor: AppColors.grey200,
+                    backgroundImage: NetworkImage(imageUrl),
+                  ),
+                );
+              }
+
+              return Container(
+                padding: const EdgeInsets.all(2),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.primary, width: 2),
+                ),
+                child: CircleAvatar(
+                  radius: 20,
+                  backgroundColor: AppColors.primary,
+                  child: Text(
+                    restaurantName.isNotEmpty
+                        ? restaurantName[0].toUpperCase()
+                        : 'R',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.white,
                     ),
                   ),
-                ],
-              ),
-            ),
+                ),
+              );
+            }),
           ],
         ),
       ),

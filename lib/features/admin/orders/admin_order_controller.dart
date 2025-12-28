@@ -15,7 +15,9 @@ class AdminOrderController extends GetxController {
   final RxString errorMessage = "".obs;
 
   final Rx<OrderStatus?> selectedStatus = Rx<OrderStatus?>(null);
-  final List<OrderStatus> statusList = OrderStatus.values.toList();
+  final List<OrderStatus> statusList = OrderStatus.values
+      .where((status) => status != OrderStatus.completed)
+      .toList();
   final Rx<Counts?> orderCounts = Rx<Counts?>(null);
 
   RxInt totalItem = 0.obs,

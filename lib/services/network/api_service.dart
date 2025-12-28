@@ -5,6 +5,7 @@ import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
 import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
 import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart';
+import 'package:vfoods/core/models/request_model/manual_billing/manual_billing_req.dart';
 import 'package:vfoods/core/models/request_model/notifications/save_token_request.dart';
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
@@ -12,6 +13,7 @@ import 'package:vfoods/core/models/response_model/admin_order/admin_order_respon
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/get_invoice_res.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
+import 'package:vfoods/core/models/response_model/manual_billing/manual_billing_res.dart';
 import 'package:vfoods/core/models/response_model/auth/send_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart';
 import 'package:vfoods/core/models/response_model/auth/verify_otp_response.dart';
@@ -318,4 +320,8 @@ abstract class ApiService {
     @Query("startDate") String? startDate,
     @Query("endDate") String? endDate,
   });
+  @POST("/api/invoices/manual-order")
+  Future<ManualBillingResponce> createManualBilling(
+    @Body() ManualBillingRequest request,
+  );
 }
