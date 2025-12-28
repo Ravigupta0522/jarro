@@ -1,7 +1,7 @@
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/features/admin/manual_bill/manual_bill.dart';
 import 'package:vfoods/features/admin/settings/settings.dart';
-import 'package:vfoods/features/admin/analytics/analytics_controller.dart';
+import 'package:vfoods/features/admin/analytics/controller/analytics_controller.dart';
 import 'package:vfoods/features/admin/categories/views/categories.dart';
 import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
@@ -13,7 +13,7 @@ import 'package:vfoods/features/admin/tables/tables.dart';
 
 import '../../../../../core/helpers/exports.dart';
 import '../../../settings/controller/admin_profile_controller.dart';
-import '../../../analytics/views/analytics.dart';
+import '../../../analytics/analytics.dart';
 
 class LeftMenuDrawer extends GetWidget<DashboardController> {
   const LeftMenuDrawer({super.key});
