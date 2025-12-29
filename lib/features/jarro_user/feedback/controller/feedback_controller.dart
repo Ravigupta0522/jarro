@@ -1,21 +1,16 @@
 import 'dart:developer';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/user_feedback/user_feedback_req.dart';
+import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-import 'package:vfoods/services/storage_service.dart';
 
 class FeedbackController extends GetxController {
   final apiService = DioClient().apiService;
 
-  // Text Controllers
   TextEditingController nameController = TextEditingController();
   TextEditingController mobileController = TextEditingController();
   TextEditingController featureRequestController = TextEditingController();
   TextEditingController commentsController = TextEditingController();
-
-  // Rating Values
   final foodQuality = 0.obs;
   final foodTaste = 0.obs;
   final serviceQuality = 0.obs;
@@ -23,21 +18,13 @@ class FeedbackController extends GetxController {
   final valueForMoney = 0.obs;
   final deliverySpeed = 0.obs;
   final overallRating = 0.obs;
-
-  // State Management
   RxBool loading = false.obs;
   RxBool isSubmitted = false.obs;
-
-  // Order Details
   String? orderId;
   String? restaurantId;
 
-  /// ----------------- Helper Methods -----------------
-
-  /// Auto-fill user information from UserOrderController or StorageService
   void _autoFillUserInfo() {
     try {
-      // Try to get from UserOrderController first
       if (Get.isRegistered<UserOrderController>()) {
         final userOrderController = Get.find<UserOrderController>();
 
@@ -50,7 +37,6 @@ class FeedbackController extends GetxController {
         }
       }
 
-      // Fallback to StorageService if fields are still empty
       if (nameController.text.isEmpty) {
         final storedName = StorageService().userFullName;
         if (storedName != null && storedName.isNotEmpty) {
@@ -68,7 +54,6 @@ class FeedbackController extends GetxController {
       log("User info auto-filled: ${nameController.text}, ${mobileController.text}");
     } catch (e) {
       log("Error auto-filling user info: $e");
-      // Silent fail - user can manually enter info
     }
   }
 
@@ -84,14 +69,9 @@ class FeedbackController extends GetxController {
   void setOrderDetails({String? orderId, String? restaurantId}) {
     this.orderId = orderId;
     this.restaurantId = restaurantId;
-
-    // Auto-fill user information when order details are set
     _autoFillUserInfo();
-
     log("Order details set - OrderID: $orderId, RestaurantID: $restaurantId");
   }
-
-  /// ----------------- API Calls -----------------
 
   void submitFeedback() async {
     if (nameController.text.trim().isEmpty ||
@@ -112,7 +92,7 @@ class FeedbackController extends GetxController {
       Helpers.showLoading();
 
       final request = UserFeedbackRequest(
-        user: User(
+        user: UserInfo(
           mobile: mobileController.text.trim(),
           name: nameController.text.trim(),
         ),

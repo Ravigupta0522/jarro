@@ -8,7 +8,7 @@ import 'package:vfoods/core/models/response_model/user_order/socket_user_model.d
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
 import 'package:vfoods/features/jarro_user/payment/payment.dart';
-import 'package:vfoods/features/jarro_user/feedback/widgets/feedback_screen.dart';
+import 'package:vfoods/features/jarro_user/feedback/feedback_screen.dart';
 
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
@@ -98,12 +98,11 @@ class UserSocketService extends GetxService {
     }
   }
 
-  /// Show feedback dialog after order is completed
   void _showFeedbackDialog(SocketUserOrderStatus order) {
     log('🎯 Showing feedback dialog for order: ${order.orderId}');
 
     // Small delay to ensure smooth transition
-    Future.delayed(Duration(milliseconds: 500), () {
+    Future.delayed(const Duration(milliseconds: 500), () {
       if (Get.context != null) {
         Get.dialog(
           Dialog(
@@ -111,9 +110,9 @@ class UserSocketService extends GetxService {
               borderRadius: BorderRadius.circular(24),
             ),
             child: Container(
-              padding: EdgeInsets.all(24),
+              padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
+                gradient: const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
@@ -128,20 +127,20 @@ class UserSocketService extends GetxService {
                 children: [
                   // Icon
                   Container(
-                    padding: EdgeInsets.all(16),
-                    decoration: BoxDecoration(
+                    padding: const EdgeInsets.all(16),
+                    decoration: const BoxDecoration(
                       color: Colors.white,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(
+                    child: const Icon(
                       Icons.rate_review_rounded,
                       size: 48,
                       color: Color(0xFF667EEA),
                     ),
                   ),
-                  SizedBox(height: 20),
+                  const SizedBox(height: 20),
                   // Title
-                  Text(
+                  const Text(
                     'Order Completed! 🎉',
                     style: TextStyle(
                       fontSize: 24,
@@ -150,7 +149,7 @@ class UserSocketService extends GetxService {
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
                   // Message
                   Text(
                     'We hope you enjoyed your meal!\nPlease share your feedback.',
@@ -161,7 +160,7 @@ class UserSocketService extends GetxService {
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: 24),
+                  const SizedBox(height: 24),
                   // Buttons
                   Row(
                     children: [
@@ -170,13 +169,14 @@ class UserSocketService extends GetxService {
                           onPressed: () => Get.back(),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: Colors.white,
-                            side: BorderSide(color: Colors.white, width: 2),
-                            padding: EdgeInsets.symmetric(vertical: 14),
+                            side:
+                                const BorderSide(color: Colors.white, width: 2),
+                            padding: const EdgeInsets.symmetric(vertical: 14),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: Text(
+                          child: const Text(
                             'Maybe Later',
                             style: TextStyle(
                               fontSize: 15,
@@ -185,7 +185,7 @@ class UserSocketService extends GetxService {
                           ),
                         ),
                       ),
-                      SizedBox(width: 12),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () {
@@ -201,14 +201,14 @@ class UserSocketService extends GetxService {
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.white,
-                            foregroundColor: Color(0xFF667EEA),
-                            padding: EdgeInsets.symmetric(vertical: 14),
+                            foregroundColor: const Color(0xFF667EEA),
+                            padding: const EdgeInsets.symmetric(vertical: 14),
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: Text(
+                          child: const Text(
                             'Give Feedback',
                             style: TextStyle(
                               fontSize: 15,

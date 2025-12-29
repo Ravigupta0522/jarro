@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
+
 UserFeedbackRequest userFeedbackRequestFromJson(String str) =>
     UserFeedbackRequest.fromJson(json.decode(str));
 
@@ -11,7 +13,7 @@ String userFeedbackRequestToJson(UserFeedbackRequest data) =>
     json.encode(data.toJson());
 
 class UserFeedbackRequest {
-  User? user;
+  UserInfo? user;
   String? restaurantId;
   String? orderId;
   int? foodQuality;
@@ -41,7 +43,7 @@ class UserFeedbackRequest {
 
   factory UserFeedbackRequest.fromJson(Map<String, dynamic> json) =>
       UserFeedbackRequest(
-        user: json["user"] == null ? null : User.fromJson(json["user"]),
+        user: json["user"] == null ? null : UserInfo.fromJson(json["user"]),
         restaurantId: json["restaurantId"],
         orderId: json["orderId"],
         foodQuality: json["foodQuality"],
@@ -68,25 +70,5 @@ class UserFeedbackRequest {
         "overallRating": overallRating,
         "featureRequest": featureRequest,
         "comments": comments,
-      };
-}
-
-class User {
-  String? mobile;
-  String? name;
-
-  User({
-    this.mobile,
-    this.name,
-  });
-
-  factory User.fromJson(Map<String, dynamic> json) => User(
-        mobile: json["mobile"],
-        name: json["name"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "mobile": mobile,
-        "name": name,
       };
 }
