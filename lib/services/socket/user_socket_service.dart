@@ -8,6 +8,7 @@ import 'package:vfoods/core/models/response_model/user_order/socket_user_model.d
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
 import 'package:vfoods/features/jarro_user/payment/payment.dart';
+import 'package:vfoods/features/jarro_user/feedback/widgets/feedback_dialog.dart';
 
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
@@ -83,6 +84,7 @@ class UserSocketService extends GetxService {
       log('Error updating order history: $e');
     }
 
+    // Show payment screen when order is delivered
     if (order.status == OrderStatus.delivered) {
       if (orderHistoryController != null) {
         Get.to(
@@ -90,6 +92,13 @@ class UserSocketService extends GetxService {
           binding: BindingsBuilder.put(() => PaymentController()),
         );
       }
+    }
+
+    // Show feedback dialog when order is completed (after payment)
+    if (order.status == OrderStatus.ready) {
+      Future.delayed(const Duration(milliseconds: 500), () {
+        FeedbackDialog.show();
+      });
     }
   }
 

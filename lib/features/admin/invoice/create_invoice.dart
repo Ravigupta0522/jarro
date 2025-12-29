@@ -450,7 +450,7 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
       children: [
         Center(
           child: Text(
-            AppStrings.thankYou,
+            AppStrings.thankYouForYourOrder,
             style: f12BoldPrimary.copyWith(color: Colors.black54),
           ),
         ),

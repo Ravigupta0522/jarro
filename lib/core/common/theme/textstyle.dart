@@ -44,6 +44,7 @@ const f12SemiboldBlack = AppTextStyle(12, semiBold, AppColors.black);
 const f12SemiboldBlack54 = AppTextStyle(12, semiBold, AppColors.black54);
 const f12SemiboldGrey = AppTextStyle(12, semiBold, AppColors.grey);
 const f12SemiboldWhite = AppTextStyle(12, semiBold, AppColors.white);
+const f12SemiboldGreen = AppTextStyle(12, semiBold, AppColors.green);
 
 const f12BoldBlack = AppTextStyle(12, bold, AppColors.black);
 const f12BoldGreen = AppTextStyle(12, bold, AppColors.green);
@@ -164,6 +165,8 @@ const f30BoldBlack = AppTextStyle(30, bold, AppColors.black);
 const f30BoldWhite = AppTextStyle(30, bold, AppColors.white);
 const f38BoldWhite = AppTextStyle(38, bold, AppColors.white);
 
+// ==================== FONT SIZE 36 ====================
+const f36BoldBlack = AppTextStyle(36, bold, AppColors.black);
 // ==================== FONT SIZE 40 ====================
 const f40BoldBlack = AppTextStyle(40, bold, AppColors.black);
 
