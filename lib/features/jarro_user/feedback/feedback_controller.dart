@@ -1,27 +1,19 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:dio/dio.dart';
+import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/user_feedback/user_feedback_req.dart';
-import 'package:vfoods/services/network/api_service.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/services/storage_service.dart';
 
 class FeedbackController extends GetxController {
-  late final ApiService _apiService;
-
-  @override
-  void onInit() {
-    super.onInit();
-    // Initialize ApiService with Dio instance
-    final dio = Dio();
-    _apiService = ApiService(dio);
-  }
+  final apiService = DioClient().apiService;
 
   // Text Controllers
-  final nameController = TextEditingController();
-  final mobileController = TextEditingController();
-  final featureRequestController = TextEditingController();
-  final commentsController = TextEditingController();
+  TextEditingController nameController = TextEditingController();
+  TextEditingController mobileController = TextEditingController();
+  TextEditingController featureRequestController = TextEditingController();
+  TextEditingController commentsController = TextEditingController();
 
   // Rating Values
   final foodQuality = 0.obs;
@@ -33,12 +25,14 @@ class FeedbackController extends GetxController {
   final overallRating = 0.obs;
 
   // State Management
-  final isLoading = false.obs;
-  final isSubmitted = false.obs;
+  RxBool loading = false.obs;
+  RxBool isSubmitted = false.obs;
 
   // Order Details
   String? orderId;
   String? restaurantId;
+
+  /// ----------------- Helper Methods -----------------
 
   /// Auto-fill user information from UserOrderController or StorageService
   void _autoFillUserInfo() {
@@ -70,7 +64,10 @@ class FeedbackController extends GetxController {
           mobileController.text = storedMobile;
         }
       }
+
+      log("User info auto-filled: ${nameController.text}, ${mobileController.text}");
     } catch (e) {
+      log("Error auto-filling user info: $e");
       // Silent fail - user can manually enter info
     }
   }
@@ -90,28 +87,30 @@ class FeedbackController extends GetxController {
 
     // Auto-fill user information when order details are set
     _autoFillUserInfo();
+
+    log("Order details set - OrderID: $orderId, RestaurantID: $restaurantId");
   }
 
-  Future<void> submitFeedback() async {
-    // Validation
-    if (nameController.text.trim().isEmpty) {
-      _showError('Please enter your name');
+  /// ----------------- API Calls -----------------
+
+  void submitFeedback() async {
+    if (nameController.text.trim().isEmpty ||
+        mobileController.text.trim().length != 10 ||
+        overallRating.value == 0) {
+      if (nameController.text.trim().isEmpty) {
+        Helpers.showSnackBar('Please enter your name');
+      } else if (mobileController.text.trim().length != 10) {
+        Helpers.showSnackBar('Please enter a valid 10-digit mobile number');
+      } else {
+        Helpers.showSnackBar('Please provide an overall rating');
+      }
       return;
     }
 
-    if (mobileController.text.trim().length != 10) {
-      _showError('Please enter a valid 10-digit mobile number');
-      return;
-    }
-
-    if (overallRating.value == 0) {
-      _showError('Please provide an overall rating');
-      return;
-    }
-
-    isLoading.value = true;
-
+    Helpers.hideKeyboard();
     try {
+      Helpers.showLoading();
+
       final request = UserFeedbackRequest(
         user: User(
           mobile: mobileController.text.trim(),
@@ -134,20 +133,24 @@ class FeedbackController extends GetxController {
             : commentsController.text.trim(),
       );
 
-      final response = await _apiService.submitUserFeedback(request);
+      var res = await apiService.submitUserFeedback(request);
 
-      if (response.success == true) {
+      Helpers.dismissLoadingWidget();
+      if (res.success == true) {
         isSubmitted.value = true;
-        _showSuccess('Thank you for your feedback!');
-      } else {
-        _showError(response.message ?? 'Failed to submit feedback');
+        resetForm();
+        Get.back();
+        Helpers.showSnackBar(res.message ?? 'Thank you for your feedback!');
+
+        log("Feedback submitted successfully");
       }
     } catch (e) {
-      _showError('An error occurred: ${e.toString()}');
-    } finally {
-      isLoading.value = false;
+      Helpers.dismissLoadingWidget();
+      ErrorHandler.handleError(e);
     }
   }
+
+  /// ----------------- Reset -----------------
 
   void resetForm() {
     nameController.clear();
@@ -162,34 +165,6 @@ class FeedbackController extends GetxController {
     deliverySpeed.value = 0;
     overallRating.value = 0;
     isSubmitted.value = false;
-    isLoading.value = false;
-  }
-
-  void _showError(String message) {
-    Get.snackbar(
-      'Error',
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Color(0xFFEF4444),
-      colorText: Colors.white,
-      icon: Icon(Icons.error_outline, color: Colors.white),
-      margin: EdgeInsets.all(16),
-      borderRadius: 12,
-      duration: Duration(seconds: 3),
-    );
-  }
-
-  void _showSuccess(String message) {
-    Get.snackbar(
-      'Success',
-      message,
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Color(0xFF10B981),
-      colorText: Colors.white,
-      icon: Icon(Icons.check_circle_outline, color: Colors.white),
-      margin: EdgeInsets.all(16),
-      borderRadius: 12,
-      duration: Duration(seconds: 3),
-    );
+    loading.value = false;
   }
 }

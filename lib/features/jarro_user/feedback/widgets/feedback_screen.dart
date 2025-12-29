@@ -507,7 +507,7 @@ class FeedbackScreen extends GetView<FeedbackController> {
             ],
           ),
           child: ElevatedButton(
-            onPressed: controller.isLoading.value
+            onPressed: controller.loading.value
                 ? null
                 : () => controller.submitFeedback(),
             style: ElevatedButton.styleFrom(
@@ -517,7 +517,7 @@ class FeedbackScreen extends GetView<FeedbackController> {
                 borderRadius: BorderRadius.circular(16),
               ),
             ),
-            child: controller.isLoading.value
+            child: controller.loading.value
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
