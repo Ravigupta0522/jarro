@@ -213,6 +213,39 @@ class AppStrings {
       "If you add something new, it will be added to this order.";
   static const String per = "/-";
 
+  //user feedback
+
+  static const back = 'Back';
+  static const submitting = 'Submitting...';
+  static const shareFeedback = 'Share Feedback';
+  static const opinionMatters = 'Your opinion matters to us';
+  static const rateExperience = 'Rate Your Experience';
+  static const helpImprove = 'Help us improve our service';
+  static const yourInformation = 'Your Information';
+  static const autoFilled = 'Auto-filled';
+  static const fullName = 'Full Name';
+  static const enterName = 'Enter your name';
+  static const enterMobile = '10-digit mobile number';
+  static const rateCategories = 'Rate Categories';
+  static const foodQuality = '🍽️ Food Quality';
+  static const foodTaste = '😋 Food Taste';
+  static const serviceQuality = '🤝 Service Quality';
+  static const cleanliness = '✨ Cleanliness';
+  static const valueForMoney = '💰 Value for Money';
+  static const deliverySpeed = '⚡ Delivery Speed';
+  static const overallRating = '⭐ Overall Rating';
+  static const additionalFeedback = 'Additional Feedback';
+  static const featureRequest = 'Feature Request (Optional)';
+  static const featureHint = 'Any features you\'d like to see?';
+  static const comments = 'Comments (Optional)';
+  static const commentsHint = 'Share your thoughts with us...';
+  static const submitFeedback = 'Submit Feedback';
+  static const thankYou = 'Thank You!';
+  static const feedbackSubmitted =
+      'Your feedback has been submitted\nsuccessfully.';
+  static const submitAnother = 'Submit Another Feedback';
+  static const goBack = 'Go Back';
+
   //Admin order Screen
   static const orderheader = 'Order';
   static const orderId = 'Order ID';
@@ -344,7 +377,7 @@ class AppStrings {
   static const notes = "Notes";
   static const invoicePreview = 'Invoice Preview';
   static const noInvoiceFound = 'No invoice data found';
-  static const thankYou = 'Thank you for your order!';
+  static const thankYouForYourOrder = 'Thank you for your order!';
   static const poweredByJarro = 'Powered by Jarro';
   static const backToBilling = "Back to Billing";
   static const paymentMethod = "Payment Method";

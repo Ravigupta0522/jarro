@@ -30,12 +30,12 @@ class OrderHistoryController extends GetxController {
       orderHistory.assignAll(orders);
       final latestOrder = orderHistory.first;
       connectUserSocket();
-      // If latest order is delivered, cancelled, or completed, stop polling and clear
+      // If latest order is delivered, cancelled, or completed, clear shown status but keep order history
       if (latestOrder.status == OrderStatus.delivered ||
           latestOrder.status == OrderStatus.cancelled ||
           latestOrder.status == OrderStatus.completed) {
         _shownOrderStatus.clear();
-        orderHistory.clear();
+        // Don't clear orderHistory - feedback screen needs it!
         return;
       }
 
