@@ -16,7 +16,10 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
       backgroundColor: AppColors.white,
       body: Column(
         children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          if (Helpers.isDesktop)
+            const AdminHeaderWidget()
+          else
+            _buildHeader(context),
 
           // Main Content
           Expanded(
@@ -566,17 +569,21 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                     onLayout: (format) async => pdfData,
                   ),
                 ),
-                const SizedBox(height: 12),
-                _buildVerticalActionButton(
-                  icon: Icons.share,
-                  label: 'Share',
-                  color: AppColors.green,
-                  onPressed: () => Printing.sharePdf(
-                    bytes: pdfData,
-                    filename: 'invoice_${invoiceResponse.invoice?.id}.pdf',
+                // Share button hidden on desktop
+                if (!Helpers.isDesktop) ...[
+                  const SizedBox(height: 12),
+                  _buildVerticalActionButton(
+                    icon: Icons.share,
+                    label: 'Share',
+                    color: AppColors.green,
+                    onPressed: () => Printing.sharePdf(
+                      bytes: pdfData,
+                      filename: 'invoice_${invoiceResponse.invoice?.id}.pdf',
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
+                  const SizedBox(height: 12),
+                ],
+                if (Helpers.isDesktop) const SizedBox(height: 12),
                 _buildVerticalActionButton(
                   icon: Icons.download,
                   label: 'Download',
@@ -649,14 +656,16 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                   onLayout: (format) async => pdfData,
                 ),
               ),
-              _buildCompactActionButton(
-                icon: Icons.share,
-                label: 'Share',
-                onPressed: () => Printing.sharePdf(
-                  bytes: pdfData,
-                  filename: 'invoice_${invoiceResponse.invoice?.id}.pdf',
+              // Share button only on mobile
+              if (!Helpers.isDesktop)
+                _buildCompactActionButton(
+                  icon: Icons.share,
+                  label: 'Share',
+                  onPressed: () => Printing.sharePdf(
+                    bytes: pdfData,
+                    filename: 'invoice_${invoiceResponse.invoice?.id}.pdf',
+                  ),
                 ),
-              ),
               _buildCompactActionButton(
                 icon: Icons.download,
                 label: 'Download',

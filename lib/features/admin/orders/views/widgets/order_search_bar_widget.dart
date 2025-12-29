@@ -44,7 +44,7 @@ class OrderSearchBarWidget extends GetView<AdminOrderController> {
               value: "All Status",
               child: Text("All", style: f14RegularGrey),
             ),
-            ...controller.statusList.map(
+            ...OrderStatus.values.map(
               (status) => PopupMenuItem(
                 value: status.stringValue,
                 child: Text(

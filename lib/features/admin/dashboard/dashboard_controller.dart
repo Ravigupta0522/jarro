@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 
 import '../../../core/models/response_model/inventory/inventory_response.dart';
 
@@ -17,9 +18,21 @@ class DashboardController extends GetxController {
       prmData = Uri.base.queryParameters['data'];
     } else {
       // comment this line to open admin panel
-      prmData = '322023439939408761575399';
+      // prmData = '322023439939408761575399';
     }
     initializeController();
+
+    // Listen to screen changes and clear order filters when leaving orders screen
+    ever(selectedScreen, (screen) {
+      if (screen != HomeScreenType.order) {
+        try {
+          final orderController = Get.find<AdminOrderController>();
+          orderController.clearAllFilters();
+        } catch (_) {
+          // Controller not initialized yet, ignore
+        }
+      }
+    });
 
     super.onInit();
   }

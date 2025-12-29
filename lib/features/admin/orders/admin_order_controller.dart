@@ -87,6 +87,18 @@ class AdminOrderController extends GetxController {
     fetchOrders();
   }
 
+  // Clear all filters when navigating away from orders screen
+  void clearAllFilters() {
+    _searchDebounce?.cancel();
+    searchController.clear();
+    searchQuery.value = "";
+    selectedStatusFilter.value = "All Status";
+    selectedStatus.value = null;
+    startDate.value = "";
+    endDate.value = "";
+    currentPage.value = 1;
+  }
+
   void applyDateRange(DateTime start, DateTime end) {
     final formatter = DateFormat('yyyy-MM-dd');
     startDate.value = formatter.format(start);
@@ -105,9 +117,11 @@ class AdminOrderController extends GetxController {
 
   // ================= API =================
 
-  Future<void> fetchOrders() async {
+  Future<void> fetchOrders({bool showLoading = true}) async {
     try {
-      Helpers.showLoading();
+      if (showLoading) {
+        Helpers.showLoading();
+      }
       final res = await apiService.getAdminOrders(
         status: selectedStatus.value?.stringValue ??
             (selectedStatusFilter.value == "All Status"
