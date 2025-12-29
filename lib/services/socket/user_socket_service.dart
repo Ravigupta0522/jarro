@@ -95,7 +95,7 @@ class UserSocketService extends GetxService {
     }
 
     // Show feedback dialog when order is completed (after payment)
-    if (order.status == OrderStatus.completed) {
+    if (order.status == OrderStatus.ready) {
       Future.delayed(const Duration(milliseconds: 500), () {
         FeedbackDialog.show();
       });
