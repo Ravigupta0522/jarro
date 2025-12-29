@@ -1,16 +1,16 @@
-import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/user_feedback/user_feedback_req.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 
 class FeedbackController extends GetxController {
   final apiService = DioClient().apiService;
 
-  TextEditingController nameController = TextEditingController();
-  TextEditingController mobileController = TextEditingController();
-  TextEditingController featureRequestController = TextEditingController();
-  TextEditingController commentsController = TextEditingController();
+  OrderHistoryController get orderHistoryCtrl =>
+      Get.find<OrderHistoryController>();
+
+  final featureRequestController = TextEditingController();
+  final commentsController = TextEditingController();
   final foodQuality = 0.obs;
   final foodTaste = 0.obs;
   final serviceQuality = 0.obs;
@@ -18,86 +18,37 @@ class FeedbackController extends GetxController {
   final valueForMoney = 0.obs;
   final deliverySpeed = 0.obs;
   final overallRating = 0.obs;
-  RxBool loading = false.obs;
-  RxBool isSubmitted = false.obs;
-  String? orderId;
-  String? restaurantId;
-
-  void _autoFillUserInfo() {
-    try {
-      if (Get.isRegistered<UserOrderController>()) {
-        final userOrderController = Get.find<UserOrderController>();
-
-        if (userOrderController.userNameController.text.isNotEmpty) {
-          nameController.text = userOrderController.userNameController.text;
-        }
-
-        if (userOrderController.userMobileController.text.isNotEmpty) {
-          mobileController.text = userOrderController.userMobileController.text;
-        }
-      }
-
-      if (nameController.text.isEmpty) {
-        final storedName = StorageService().userFullName;
-        if (storedName != null && storedName.isNotEmpty) {
-          nameController.text = storedName;
-        }
-      }
-
-      if (mobileController.text.isEmpty) {
-        final storedMobile = StorageService().userMobile;
-        if (storedMobile != null && storedMobile.isNotEmpty) {
-          mobileController.text = storedMobile;
-        }
-      }
-
-      log("User info auto-filled: ${nameController.text}, ${mobileController.text}");
-    } catch (e) {
-      log("Error auto-filling user info: $e");
-    }
-  }
 
   @override
   void onClose() {
-    nameController.dispose();
-    mobileController.dispose();
     featureRequestController.dispose();
     commentsController.dispose();
     super.onClose();
   }
 
-  void setOrderDetails({String? orderId, String? restaurantId}) {
-    this.orderId = orderId;
-    this.restaurantId = restaurantId;
-    _autoFillUserInfo();
-    log("Order details set - OrderID: $orderId, RestaurantID: $restaurantId");
-  }
-
-  void submitFeedback() async {
-    if (nameController.text.trim().isEmpty ||
-        mobileController.text.trim().length != 10 ||
-        overallRating.value == 0) {
-      if (nameController.text.trim().isEmpty) {
-        Helpers.showSnackBar('Please enter your name');
-      } else if (mobileController.text.trim().length != 10) {
-        Helpers.showSnackBar('Please enter a valid 10-digit mobile number');
-      } else {
-        Helpers.showSnackBar('Please provide an overall rating');
-      }
-      return;
-    }
-
-    Helpers.hideKeyboard();
+  Future<void> submitFeedback() async {
     try {
-      Helpers.showLoading();
+      if (orderHistoryCtrl.orderHistory.isEmpty) {
+        Helpers.showSnackBar('No recent orders found');
+        return;
+      }
 
+      final latestOrder = orderHistoryCtrl.orderHistory.first;
+
+      if (latestOrder.id == null || latestOrder.restaurantId?.id == null) {
+        Helpers.showSnackBar('Invalid order data');
+        return;
+      }
+
+      Helpers.hideKeyboard();
+      Helpers.showLoading();
       final request = UserFeedbackRequest(
         user: UserInfo(
-          mobile: mobileController.text.trim(),
-          name: nameController.text.trim(),
+          name: orderHistoryCtrl.userName ?? '',
+          mobile: orderHistoryCtrl.userMobile ?? '',
         ),
-        restaurantId: restaurantId ?? "67ccd3ce0ecd779af0229be9",
-        orderId: orderId ?? "694ff79c129d5b9dcfa99a5c",
+        orderId: latestOrder.id!,
+        restaurantId: latestOrder.restaurantId!.id!,
         foodQuality: foodQuality.value,
         foodTaste: foodTaste.value,
         serviceQuality: serviceQuality.value,
@@ -112,29 +63,18 @@ class FeedbackController extends GetxController {
             ? null
             : commentsController.text.trim(),
       );
-
-      var res = await apiService.submitUserFeedback(request);
-
+      await apiService.submitUserFeedback(request);
       Helpers.dismissLoadingWidget();
-      if (res.success == true) {
-        isSubmitted.value = true;
-        resetForm();
-        Get.back();
-        Helpers.showSnackBar(res.message ?? 'Thank you for your feedback!');
-
-        log("Feedback submitted successfully");
-      }
+      Get.back();
+      Helpers.showSnackBar('Thank you for your feedback!');
+      _resetForm();
     } catch (e) {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
   }
 
-  /// ----------------- Reset -----------------
-
-  void resetForm() {
-    nameController.clear();
-    mobileController.clear();
+  void _resetForm() {
     featureRequestController.clear();
     commentsController.clear();
     foodQuality.value = 0;
@@ -144,7 +84,5 @@ class FeedbackController extends GetxController {
     valueForMoney.value = 0;
     deliverySpeed.value = 0;
     overallRating.value = 0;
-    isSubmitted.value = false;
-    loading.value = false;
   }
 }
