@@ -15,13 +15,31 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
         children: [
           // Back button
           if (_shouldShowBackButton()) ...[
-            IconButton(
-              icon: const Icon(Icons.arrow_back_ios, color: AppColors.primary),
-              onPressed: () => Get.back(),
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
+            Builder(
+              builder: (context) => IconButton(
+                icon: Icon(
+                  Icons.arrow_back_ios,
+                  color: AppColors.primary,
+                  size: Helpers.isMobile ? 20 : 24,
+                ),
+                onPressed: () {
+                  if (Navigator.of(context).canPop()) {
+                    Navigator.of(context).pop();
+                  } else {
+                    Get.back();
+                  }
+                },
+                // Proper touch target for mobile (48x48 minimum)
+                padding: Helpers.isMobile
+                    ? const EdgeInsets.all(12)
+                    : const EdgeInsets.all(8),
+                constraints: Helpers.isMobile
+                    ? const BoxConstraints(minWidth: 48, minHeight: 48)
+                    : const BoxConstraints(minWidth: 40, minHeight: 40),
+                tooltip: 'Back',
+              ),
             ),
-            horizontalSpace12,
+            if (!Helpers.isMobile) horizontalSpace12,
           ],
           Obx(() => Text(
                 getHeaderText(),

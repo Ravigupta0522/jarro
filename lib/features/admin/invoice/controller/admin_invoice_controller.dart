@@ -189,7 +189,7 @@ class AdminInvoiceController extends GetxController {
       // Refresh orders list to get updated status from backend
       await _refreshOrders();
 
-      Get.offAll(() => AdminInvoicePreviewScreen(invoiceResponse: response));
+      Get.off(() => AdminInvoicePreviewScreen(invoiceResponse: response));
     } catch (e) {
       ErrorHandler.handleError(e);
     } finally {

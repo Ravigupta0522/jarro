@@ -178,6 +178,13 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
             ),
             const SizedBox(width: 16),
             OrderCard(
+              title: OrderStatus.completed.label,
+              count: counts.completed.toString(),
+              icon: Icons.check_circle_outline,
+              color: Colors.green.shade100,
+            ),
+            const SizedBox(width: 16),
+            OrderCard(
               title: OrderStatus.cancelled.label,
               count: counts.cancelled.toString(),
               icon: Icons.cancel_outlined,

@@ -18,6 +18,6 @@ enum OrderStatus {
   preparing,
   ready,
   delivered,
-  cancelled,
   completed,
+  cancelled,
 }

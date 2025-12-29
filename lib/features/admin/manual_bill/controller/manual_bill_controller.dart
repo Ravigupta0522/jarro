@@ -3,6 +3,8 @@ import 'package:vfoods/core/models/request_model/manual_billing/manual_billing_r
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
+import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/views/orders.dart';
 import '../../../../core/helpers/exports.dart';
 import '../../../../core/models/request_model/users/place_order_request.dart';
 import '../../../../core/models/request_model/users/user_menu_request.dart';
@@ -185,7 +187,27 @@ class ManualBillController extends GetxController {
         cart.refresh();
         userNameController.clear();
         userMobileController.clear();
-        Get.back();
+
+        // Navigate to Order screen to create invoice
+        final dashboardController = Get.find<DashboardController>();
+        dashboardController.selectedScreen(HomeScreenType.order);
+
+        // Close all manual billing screens and go to Orders
+        Get.offAll(
+          () => const OrdersScreen(),
+          binding: BindingsBuilder.put(() => AdminOrderController()),
+        );
+
+        // Refresh orders to show the newly created manual billing order
+        Future.delayed(const Duration(milliseconds: 300), () {
+          try {
+            final orderController = Get.find<AdminOrderController>();
+            orderController.fetchOrders(showLoading: false);
+            orderController.fetchOrderStatusCount();
+          } catch (e) {
+            log("❌ Error refreshing orders: $e");
+          }
+        });
 
         log("✅ Manual Billing Created Successfully");
       } else {

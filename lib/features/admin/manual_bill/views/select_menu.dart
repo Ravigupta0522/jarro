@@ -152,8 +152,12 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
                     // Variant Dropdown
                     if (item.variants != null && item.variants!.isNotEmpty)
                       GestureDetector(
-                        onTap: () =>
-                            _showVariantBottomSheet(item, selectedVariant),
+                        onTap: () {
+                          // Only show variant sheet if multiple variants
+                          if (item.variants!.length > 1) {
+                            _showVariantBottomSheet(item, selectedVariant);
+                          }
+                        },
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 3),
@@ -185,11 +189,13 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
                                 ),
                               ),
                               const SizedBox(width: 2),
-                              const Icon(
-                                Icons.arrow_drop_down,
-                                size: 16,
-                                color: AppColors.primary,
-                              ),
+                              // Only show dropdown arrow if multiple variants
+                              if (item.variants!.length > 1)
+                                const Icon(
+                                  Icons.arrow_drop_down,
+                                  size: 16,
+                                  color: AppColors.primary,
+                                ),
                             ],
                           ),
                         ),
@@ -221,7 +227,15 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
 
   Widget _buildAddButton(item) {
     return GestureDetector(
-      onTap: () => controller.addItem(item),
+      onTap: () {
+        // If item has only one variant, add directly
+        // If multiple variants, show variant selection sheet
+        if (item.variants != null && item.variants!.length > 1) {
+          _showVariantBottomSheet(item, item.variants?.first);
+        } else {
+          controller.addItem(item);
+        }
+      },
       child: Container(
         height: 35,
         decoration: BoxDecoration(
