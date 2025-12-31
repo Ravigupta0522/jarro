@@ -8,6 +8,7 @@ enum HomeScreenType {
   order,
   subscription,
   analytics,
+  feedback,
   settings,
 }
 

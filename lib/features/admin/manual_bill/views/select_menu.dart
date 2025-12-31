@@ -468,7 +468,10 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
                                       controller.menuList.firstWhereOrNull(
                                     (m) => m.id == item.id,
                                   );
-                                  if (menuItem != null) {
+                                  // Only show variant sheet if multiple variants
+                                  if (menuItem != null &&
+                                      menuItem.variants != null &&
+                                      menuItem.variants!.length > 1) {
                                     _showVariantBottomSheet(
                                         menuItem, item.variant);
                                   }
@@ -495,11 +498,19 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
                                         ),
                                       ),
                                       const SizedBox(width: 2),
-                                      const Icon(
-                                        Icons.arrow_drop_down,
-                                        size: 12,
-                                        color: AppColors.primary,
-                                      ),
+                                      // Only show dropdown arrow if multiple variants
+                                      if ((controller.menuList
+                                                  .firstWhereOrNull(
+                                                      (m) => m.id == item.id)
+                                                  ?.variants
+                                                  ?.length ??
+                                              0) >
+                                          1)
+                                        const Icon(
+                                          Icons.arrow_drop_down,
+                                          size: 12,
+                                          color: AppColors.primary,
+                                        ),
                                     ],
                                   ),
                                 ),

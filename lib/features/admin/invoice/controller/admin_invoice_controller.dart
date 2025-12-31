@@ -30,7 +30,7 @@ class AdminInvoiceController extends GetxController {
   RxBool loading = false.obs;
   RxBool hasInvoice = false.obs;
 
-  late AdminOrder order;
+  AdminOrder? order;
 
   Rx<req.Charges> charges = req.Charges(
     subTotal: 0,
@@ -47,9 +47,13 @@ class AdminInvoiceController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    order = Get.arguments as AdminOrder;
-    hasInvoice.value = order.invoiceId != null && order.invoiceId!.isNotEmpty;
-    _initControllers();
+    // Handle both cases: invoice creation from order and invoice preview from manual billing
+    if (Get.arguments != null && Get.arguments is AdminOrder) {
+      order = Get.arguments as AdminOrder;
+      hasInvoice.value =
+          order!.invoiceId != null && order!.invoiceId!.isNotEmpty;
+      _initControllers();
+    }
   }
 
   @override
@@ -72,10 +76,12 @@ class AdminInvoiceController extends GetxController {
 
   // -------------------- Init --------------------
   void _initControllers() {
-    userNameCtrl.text = order.user?.name ?? '';
-    userMobileCtrl.text = order.user?.mobile ?? '';
+    if (order == null) return;
 
-    order.items?.forEach((i) {
+    userNameCtrl.text = order?.user?.name ?? '';
+    userMobileCtrl.text = order?.user?.mobile ?? '';
+
+    order?.items?.forEach((i) {
       final qty = i.quantity ?? 1;
       final price = i.priceAtOrderTime ?? 0;
       final total = qty * price;
@@ -87,9 +93,9 @@ class AdminInvoiceController extends GetxController {
     });
 
     // Initialize charge controllers
-    serviceChargeCtrl.text = (order.charges?.serviceCharge ?? 0).toString();
-    tableChargeCtrl.text = (order.charges?.tableCharge ?? 0).toString();
-    discountCtrl.text = (order.charges?.discount ?? 0).toString();
+    serviceChargeCtrl.text = (order?.charges?.serviceCharge ?? 0).toString();
+    tableChargeCtrl.text = (order?.charges?.tableCharge ?? 0).toString();
+    discountCtrl.text = (order?.charges?.discount ?? 0).toString();
 
     updateCharges();
   }
@@ -136,16 +142,21 @@ class AdminInvoiceController extends GetxController {
 
   // -------------------- Create Invoice --------------------
   Future<void> handleCreateInvoice() async {
+    if (order == null) {
+      Helpers.showSnackBar("Order not found");
+      return;
+    }
+
     try {
       loading(true);
 
-      final invoiceItems = List.generate(order.items!.length, (i) {
-        final item = order.items![i];
+      final invoiceItems = List.generate(order!.items!.length, (i) {
+        final item = order!.items![i];
         final qty = int.tryParse(itemQtyCtrls[i].text) ?? 0;
         final price = (double.tryParse(itemPriceCtrls[i].text) ?? 0).round();
 
         return req.InvoiceOrderItem(
-          orderId: order.id,
+          orderId: order!.id,
           menuItemId: item.menuItemId?.id,
           name: itemNameCtrls[i].text,
           variantLabel: itemNameCtrls[i].text,
@@ -165,8 +176,8 @@ class AdminInvoiceController extends GetxController {
       );
 
       final request = req.CreateInvoicesRequest(
-        parentOrderId: order.id,
-        tableId: order.tableId?.id ?? order.tableId?.tableNumber,
+        parentOrderId: order!.id,
+        tableId: order!.tableId?.id ?? order!.tableId?.tableNumber,
         user: req.User(
           name: userNameCtrl.text,
           mobile: userMobileCtrl.text,
@@ -181,7 +192,7 @@ class AdminInvoiceController extends GetxController {
 
       if (response.invoice?.id != null) {
         hasInvoice(true);
-        order.invoiceId = response.invoice!.id;
+        order!.invoiceId = response.invoice!.id;
       }
 
       Helpers.showSnackBar("Invoice created successfully ✅");

@@ -1,12 +1,18 @@
 import 'dart:developer';
-import 'package:vfoods/core/models/request_model/manual_billing/manual_billing_req.dart';
+import 'package:vfoods/core/models/request_model/manual_billing/manual_billing_req.dart'
+    as manual_billing;
+import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart'
+    as invoice_response;
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
+import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
+import 'package:vfoods/features/admin/invoice/invoice_preview_screen.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/orders.dart';
 import '../../../../core/helpers/exports.dart';
-import '../../../../core/models/request_model/users/place_order_request.dart';
+import '../../../../core/models/request_model/users/place_order_request.dart'
+    as order_request;
 import '../../../../core/models/request_model/users/user_menu_request.dart';
 import '../../../../core/models/response_model/table/table_response.dart';
 
@@ -156,8 +162,8 @@ class ManualBillController extends GetxController {
     try {
       Helpers.showLoading();
 
-      var request = ManualBillingRequest(
-        user: UserInfo(
+      var request = manual_billing.ManualBillingRequest(
+        user: order_request.UserInfo(
           name: userNameController.text.trim().isEmpty
               ? "Admin"
               : userNameController.text.trim(),
@@ -169,7 +175,7 @@ class ManualBillController extends GetxController {
         tableId: selectedTable.value!.id,
         items: cart
             .map(
-              (item) => Item(
+              (item) => manual_billing.Item(
                 menuItemId: item.id,
                 quantity: item.quantity,
                 variantLabel: item.variant?.label,
@@ -188,26 +194,29 @@ class ManualBillController extends GetxController {
         userNameController.clear();
         userMobileController.clear();
 
-        // Navigate to Order screen to create invoice
-        final dashboardController = Get.find<DashboardController>();
-        dashboardController.selectedScreen(HomeScreenType.order);
+        // Navigate directly to invoice preview screen
+        if (response.invoice != null) {
+          // Convert ManualBillingResponce.Invoice to CreateInvoicesResponse
+          final invoiceResponse = invoice_response.CreateInvoicesResponse(
+            message: response.message,
+            invoice:
+                invoice_response.Invoice.fromJson(response.invoice!.toJson()),
+          );
 
-        // Close all manual billing screens and go to Orders
-        Get.offAll(
-          () => const OrdersScreen(),
-          binding: BindingsBuilder.put(() => AdminOrderController()),
-        );
+          Get.to(
+            () => AdminInvoicePreviewScreen(invoiceResponse: invoiceResponse),
+            binding: BindingsBuilder.put(() => AdminInvoiceController()),
+          );
+        } else {
+          // Fallback: Navigate to orders if invoice is not available
+          final dashboardController = Get.find<DashboardController>();
+          dashboardController.selectedScreen(HomeScreenType.order);
 
-        // Refresh orders to show the newly created manual billing order
-        Future.delayed(const Duration(milliseconds: 300), () {
-          try {
-            final orderController = Get.find<AdminOrderController>();
-            orderController.fetchOrders(showLoading: false);
-            orderController.fetchOrderStatusCount();
-          } catch (e) {
-            log("❌ Error refreshing orders: $e");
-          }
-        });
+          Get.offAll(
+            () => const OrdersScreen(),
+            binding: BindingsBuilder.put(() => AdminOrderController()),
+          );
+        }
 
         log("✅ Manual Billing Created Successfully");
       } else {

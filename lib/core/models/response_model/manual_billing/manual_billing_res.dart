@@ -6,7 +6,6 @@ import 'dart:convert';
 
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
-import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 
 ManualBillingResponce manualBillingResponceFromJson(String str) =>
     ManualBillingResponce.fromJson(json.decode(str));
@@ -49,7 +48,7 @@ class Invoice {
   String? restaurantId;
   String? tableId;
   UserInfo? user;
-  List<MenuItem>? items;
+  List<InvoiceItem>? items;
   Charges? charges;
   Payment? payment;
   String? id;
@@ -78,8 +77,8 @@ class Invoice {
         user: json["user"] == null ? null : UserInfo.fromJson(json["user"]),
         items: json["items"] == null
             ? []
-            : List<MenuItem>.from(
-                json["items"]!.map((x) => MenuItem.fromJson(x))),
+            : List<InvoiceItem>.from(
+                json["items"]!.map((x) => InvoiceItem.fromJson(x))),
         charges:
             json["charges"] == null ? null : Charges.fromJson(json["charges"]),
         payment:
@@ -108,6 +107,46 @@ class Invoice {
         "createdAt": createdAt?.toIso8601String(),
         "updatedAt": updatedAt?.toIso8601String(),
         "__v": v,
+      };
+}
+
+class InvoiceItem {
+  String? orderId;
+  String? menuItemId;
+  String? name;
+  String? variantLabel;
+  int? quantity;
+  int? priceAtOrderTime;
+  int? total;
+
+  InvoiceItem({
+    this.orderId,
+    this.menuItemId,
+    this.name,
+    this.variantLabel,
+    this.quantity,
+    this.priceAtOrderTime,
+    this.total,
+  });
+
+  factory InvoiceItem.fromJson(Map<String, dynamic> json) => InvoiceItem(
+        orderId: json["orderId"],
+        menuItemId: json["menuItemId"],
+        name: json["name"],
+        variantLabel: json["variantLabel"],
+        quantity: json["quantity"],
+        priceAtOrderTime: json["priceAtOrderTime"],
+        total: json["total"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "orderId": orderId,
+        "menuItemId": menuItemId,
+        "name": name,
+        "variantLabel": variantLabel,
+        "quantity": quantity,
+        "priceAtOrderTime": priceAtOrderTime,
+        "total": total,
       };
 }
 
