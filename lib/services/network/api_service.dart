@@ -331,4 +331,10 @@ abstract class ApiService {
   Future<UserFeedbackResponse> submitUserFeedback(
     @Body() UserFeedbackRequest request,
   );
+
+  @GET("/api/user/feedback/restaurant")
+  Future<UserFeedbackResponse> getUserFeedback({
+    @Query("page") int? page,
+    @Query("limit") int? limit,
+  });
 }

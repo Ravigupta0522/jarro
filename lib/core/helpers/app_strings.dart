@@ -246,6 +246,23 @@ class AppStrings {
   static const submitAnother = 'Submit Another Feedback';
   static const goBack = 'Go Back';
 
+  // Admin Feedback Screen
+  static const customerFeedback = 'Customer Feedback';
+  static const loadingFeedback = 'Loading feedback...';
+  static const previous = 'Previous';
+  static const next = 'Next';
+  static const page = 'Page';
+  static const of = 'of';
+  static const averageRating = 'Average Rating';
+  static const totalReviews = 'Total Reviews';
+  static const ratings = 'Ratings';
+  static const excellent = 'Excellent';
+  static const good = 'Good';
+  static const poor = 'Poor';
+  static const noFeedbackYet = 'No Feedback Yet';
+  static const customerFeedbackWillAppearHere =
+      'Customer feedback will appear here';
+
   //Admin order Screen
   static const orderheader = 'Order';
   static const orderId = 'Order ID';
