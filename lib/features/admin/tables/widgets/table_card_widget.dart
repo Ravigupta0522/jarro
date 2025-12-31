@@ -48,15 +48,11 @@ class TableCardWidget extends GetWidget<TablesController> {
   // ---------------- HEADER SECTION ----------------
   Widget _buildHeaderSection() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            _buildTableIcon(),
-            horizontalSpace12,
-            Text(table.tableNumber ?? '', style: f18BoldBlack),
-          ],
-        ),
+        _buildTableIcon(),
+        horizontalSpace12,
+        Text(table.tableNumber ?? '', style: f18BoldBlack),
+        const Spacer(),
         _buildStatusDropdown(),
       ],
     );
@@ -119,7 +115,14 @@ class TableCardWidget extends GetWidget<TablesController> {
       children: [
         Icon(icon, size: 16, color: AppColors.grey),
         horizontalSpace8,
-        Text(text, style: f14RegularGrey),
+        Expanded(
+          child: Text(
+            text,
+            style: f14RegularGrey,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          ),
+        ),
       ],
     );
   }
@@ -149,35 +152,38 @@ class TableCardWidget extends GetWidget<TablesController> {
 
   // ---------------- ACTION BUTTONS ----------------
   Widget _buildActionButtons() {
-    return Row(
-      children: [
-        IconButton(
-          onPressed: () => controller.onEditTableTap(table),
-          icon: const Icon(
-            Icons.edit,
-            size: 20,
-            weight: 15,
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          IconButton(
+            onPressed: () => controller.onEditTableTap(table),
+            icon: const Icon(
+              Icons.edit,
+              size: 20,
+              weight: 15,
+            ),
           ),
-        ),
-        horizontalSpace8,
-        IconButton(
-          onPressed: _showDeleteConfirmation,
-          icon: const Icon(
-            Icons.delete,
-            size: 20,
-            weight: 15,
+          horizontalSpace8,
+          IconButton(
+            onPressed: _showDeleteConfirmation,
+            icon: const Icon(
+              Icons.delete,
+              size: 20,
+              weight: 15,
+            ),
           ),
-        ),
-        const SizedBox(width: 8),
-        IconButton(
-          onPressed: _showQrCode,
-          icon: const Icon(
-            Icons.qr_code,
-            size: 20,
-            weight: 15,
+          const SizedBox(width: 8),
+          IconButton(
+            onPressed: _showQrCode,
+            icon: const Icon(
+              Icons.qr_code,
+              size: 20,
+              weight: 15,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -491,8 +497,13 @@ class TableCardWidget extends GetWidget<TablesController> {
           ) ??
           table;
 
+      final isMobile = Helpers.isMobile;
+
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: EdgeInsets.symmetric(
+          horizontal: isMobile ? 4 : 12,
+          vertical: 6,
+        ),
         decoration: BoxDecoration(
           color: Helpers.tableStatusColor(latestTable.status ?? ''),
           borderRadius: BorderRadius.circular(8),
@@ -508,16 +519,29 @@ class TableCardWidget extends GetWidget<TablesController> {
               color: AppColors.white,
               size: 18,
             ),
+            // On mobile, hide the selected status text, show only icon
+            selectedItemBuilder: isMobile
+                ? (BuildContext context) {
+                    return controller.statusList.map((status) {
+                      return const SizedBox.shrink(); // Hide text on mobile
+                    }).toList();
+                  }
+                : null,
             style: f12RegularWhite.copyWith(fontWeight: FontWeight.w600),
             onChanged: _onStatusChanged,
             items: controller.statusList
                 .map(
                   (status) => DropdownMenuItem(
                     value: status.toLowerCase(),
-                    child: Text(
-                      status.capitalizeFirst ?? status,
-                      style:
-                          f14RegularWhite, // White text on primary background
+                    child: SizedBox(
+                      width: 150,
+                      child: Text(
+                        status.capitalizeFirst ?? status,
+                        style:
+                            f14RegularWhite, // White text on primary background
+                        maxLines: 1,
+                        overflow: TextOverflow.visible,
+                      ),
                     ),
                   ),
                 )
