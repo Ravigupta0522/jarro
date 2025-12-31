@@ -12,92 +12,103 @@ class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
     Get.put(AdminFeedbackController());
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios,
-              color: AppColors.black87, size: 20),
+      backgroundColor: AppColors.white,
+      appBar: _buildAppBar(),
+      body: Stack(
+        children: [
+          Column(
+            children: [
+              _buildStatsHeader(),
+              Expanded(
+                child: Obx(() {
+                  if (controller.loading.value) {
+                    return _buildLoadingState();
+                  }
+
+                  if (controller.feedbackList.isEmpty) {
+                    return _buildEmptyState();
+                  }
+
+                  return RefreshIndicator(
+                    onRefresh: controller.getUserFeedback,
+                    color: AppColors.indigo500,
+                    child: ListView.builder(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: controller.feedbackList.length,
+                      itemBuilder: (context, index) {
+                        final feedback = controller.feedbackList[index];
+                        return _buildFeedbackCard(feedback, index);
+                      },
+                    ),
+                  );
+                }),
+              ),
+            ],
+          ),
+          _buildPaginationControls(),
+        ],
+      ),
+    );
+  }
+
+  PreferredSizeWidget _buildAppBar() {
+    return AppBar(
+      backgroundColor: Colors.white,
+      elevation: 0,
+      leading: Container(
+        margin: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: AppColors.slate100,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new,
+              color: Color(0xFF1E293B), size: 18),
           onPressed: () => Get.back(),
         ),
-        title: const Text(
-          'Customer Feedback',
-          style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-            color: AppColors.black87,
-          ),
-        ),
-        centerTitle: true,
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(1),
-          child: Container(
-            height: 1,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Colors.transparent,
-                  AppColors.grey200,
-                  Colors.transparent,
-                ],
-              ),
-            ),
-          ),
+      ),
+      title: const Text(
+        AppStrings.customerFeedback,
+        style: f20BoldBlack,
+      ),
+      centerTitle: true,
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(1),
+        child: Container(
+          height: 1,
+          color: AppColors.slate200,
         ),
       ),
-      body: Column(
+    );
+  }
+
+  Widget _buildLoadingState() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          _buildStatsHeader(),
-          Expanded(
-            child: Obx(() {
-              if (controller.loading.value) {
-                return Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CircularProgressIndicator(
-                        color: AppColors.accentOrange,
-                        strokeWidth: 3,
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        'Loading feedback...',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: AppColors.grey600,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }
-
-              if (controller.feedbackList.isEmpty) {
-                return _buildEmptyState();
-              }
-
-              return Column(
-                children: [
-                  Expanded(
-                    child: RefreshIndicator(
-                      onRefresh: controller.getUserFeedback,
-                      color: AppColors.accentOrange,
-                      child: ListView.builder(
-                        padding: const EdgeInsets.all(16),
-                        itemCount: controller.feedbackList.length,
-                        itemBuilder: (context, index) {
-                          final feedback = controller.feedbackList[index];
-                          return _buildFeedbackCard(feedback, index);
-                        },
-                      ),
-                    ),
-                  ),
-                  _buildPaginationControls(),
-                ],
-              );
-            }),
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.indigo500.withOpacity(0.1),
+                  blurRadius: 20,
+                  spreadRadius: 5,
+                ),
+              ],
+            ),
+            child: const CircularProgressIndicator(
+              color: AppColors.indigo500,
+              strokeWidth: 3,
+            ),
+          ),
+          verticalSpace20,
+          const Text(
+            AppStrings.loadingFeedback,
+            style: f16SemiBoldGrey,
           ),
         ],
       ),
@@ -108,143 +119,74 @@ class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
     return Obx(() {
       if (controller.totalPage.value <= 1) return const SizedBox.shrink();
 
-      return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.08),
-              blurRadius: 20,
-              offset: const Offset(0, -4),
+      return Positioned(
+        right: 20,
+        bottom: 20,
+        child: Material(
+          elevation: 8,
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [AppColors.indigo500, AppColors.purple500],
+              ),
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.indigo500.withOpacity(0.4),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
+                ),
+              ],
             ),
-          ],
-        ),
-        child: SafeArea(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Previous button
-              _buildPaginationButton(
-                label: 'Previous',
-                icon: Icons.chevron_left,
-                isEnabled: controller.currentPage.value > 1,
-                onTap: () {
-                  controller.currentPage.value--;
-                  controller.getUserFeedback();
-                },
-              ),
-
-              // Page info
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      AppColors.accentOrange.withOpacity(0.1),
-                      AppColors.accentOrange.withOpacity(0.05),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: AppColors.accentOrange.withOpacity(0.3),
-                    width: 1.5,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                InkWell(
+                  onTap: controller.currentPage.value > 1
+                      ? () {
+                          controller.currentPage.value--;
+                          controller.getUserFeedback();
+                        }
+                      : null,
+                  child: Icon(
+                    Icons.chevron_left_rounded,
+                    color: controller.currentPage.value > 1
+                        ? AppColors.white
+                        : AppColors.white.withOpacity(0.3),
+                    size: 24,
                   ),
                 ),
-                child: Text(
-                  'Page ${controller.currentPage.value} of ${controller.totalPage.value}',
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.accentOrange,
+                horizontalSpace12,
+                Text(
+                  '${controller.currentPage.value}/${controller.totalPage.value}',
+                  style: f16BoldWhite,
+                ),
+                horizontalSpace12,
+                InkWell(
+                  onTap:
+                      controller.currentPage.value < controller.totalPage.value
+                          ? () {
+                              controller.currentPage.value++;
+                              controller.getUserFeedback();
+                            }
+                          : null,
+                  child: Icon(
+                    Icons.chevron_right_rounded,
+                    color: controller.currentPage.value <
+                            controller.totalPage.value
+                        ? AppColors.white
+                        : AppColors.white.withOpacity(0.3),
+                    size: 24,
                   ),
                 ),
-              ),
-
-              // Next button
-              _buildPaginationButton(
-                label: 'Next',
-                icon: Icons.chevron_right,
-                isEnabled:
-                    controller.currentPage.value < controller.totalPage.value,
-                onTap: () {
-                  controller.currentPage.value++;
-                  controller.getUserFeedback();
-                },
-                isNext: true,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       );
     });
-  }
-
-  Widget _buildPaginationButton({
-    required String label,
-    required IconData icon,
-    required bool isEnabled,
-    required VoidCallback onTap,
-    bool isNext = false,
-  }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: isEnabled ? onTap : null,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            gradient: isEnabled
-                ? const LinearGradient(
-                    colors: [AppColors.primary, Color(0xFF014D5F)],
-                  )
-                : null,
-            color: isEnabled ? null : AppColors.grey200,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: isEnabled
-                ? [
-                    BoxShadow(
-                      color: AppColors.primary.withOpacity(0.3),
-                      blurRadius: 8,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                : null,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (!isNext) ...[
-                Icon(
-                  icon,
-                  size: 18,
-                  color: isEnabled ? Colors.white : AppColors.grey600,
-                ),
-                const SizedBox(width: 6),
-              ],
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: isEnabled ? Colors.white : AppColors.grey600,
-                ),
-              ),
-              if (isNext) ...[
-                const SizedBox(width: 6),
-                Icon(
-                  icon,
-                  size: 18,
-                  color: isEnabled ? Colors.white : AppColors.grey600,
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
   }
 
   Widget _buildStatsHeader() {
@@ -253,215 +195,76 @@ class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
       final avgRating = stats?.avgOverallRating ?? 0.0;
 
       return Container(
-        margin: const EdgeInsets.all(16),
+        margin: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             colors: [
-              Color(0xFFFF6B35),
-              Color(0xFFFF8C42),
-              Color(0xFFFFA552),
+              AppColors.indigo500,
+              AppColors.purple500,
+              AppColors.purple600,
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFFFF6B35).withOpacity(0.4),
-              blurRadius: 20,
-              offset: const Offset(0, 10),
+              color: AppColors.indigo500.withOpacity(0.25),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
-        child: Stack(
-          children: [
-            // Decorative circles
-            Positioned(
-              top: -30,
-              right: -30,
-              child: Container(
-                width: 120,
-                height: 120,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withOpacity(0.1),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              Expanded(
+                child: _buildCompactStatItem(
+                  AppStrings.averageRating,
+                  avgRating.toStringAsFixed(1),
+                  Icons.star_rounded,
                 ),
               ),
-            ),
-            Positioned(
-              bottom: -20,
-              left: -20,
-              child: Container(
-                width: 80,
-                height: 80,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withOpacity(0.1),
+              Container(
+                width: 1,
+                height: 30,
+                color: AppColors.white.withOpacity(0.3),
+              ),
+              Expanded(
+                child: _buildCompactStatItem(
+                  AppStrings.totalReviews,
+                  controller.totalItem.value.toString(),
+                  Icons.rate_review_rounded,
                 ),
               ),
-            ),
-
-            // Content
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      _buildStatItem(
-                        'Average Rating',
-                        avgRating.toStringAsFixed(1),
-                        Icons.star_rounded,
-                      ),
-                      Container(
-                        width: 2,
-                        height: 50,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              Colors.white.withOpacity(0),
-                              Colors.white.withOpacity(0.5),
-                              Colors.white.withOpacity(0),
-                            ],
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                          ),
-                        ),
-                      ),
-                      _buildStatItem(
-                        'Total Reviews',
-                        controller.totalItem.value.toString(),
-                        Icons.rate_review_rounded,
-                      ),
-                    ],
-                  ),
-                  if (stats != null) ...[
-                    const SizedBox(height: 20),
-                    Container(
-                      height: 1,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            Colors.white.withOpacity(0),
-                            Colors.white.withOpacity(0.3),
-                            Colors.white.withOpacity(0),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      alignment: WrapAlignment.center,
-                      children: [
-                        _buildCategoryChip(
-                            'Food Quality', stats.avgFoodQuality),
-                        _buildCategoryChip('Food Taste', stats.avgFoodTaste),
-                        _buildCategoryChip('Service', stats.avgServiceQuality),
-                        _buildCategoryChip('Cleanliness', stats.avgCleanliness),
-                        _buildCategoryChip('Value', stats.avgValueForMoney),
-                        _buildCategoryChip('Speed', stats.avgDeliverySpeed),
-                      ],
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     });
   }
 
-  Widget _buildStatItem(String label, String value, IconData icon) {
-    return Column(
+  Widget _buildCompactStatItem(String label, String value, IconData icon) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.2),
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: Colors.white.withOpacity(0.3),
-              width: 2,
+        Icon(icon, color: AppColors.white, size: 16),
+        horizontalSpace8,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              value,
+              style: f18BoldWhite,
             ),
-          ),
-          child: Icon(icon, color: Colors.white, size: 28),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 32,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-            shadows: [
-              Shadow(
-                color: Colors.black26,
-                blurRadius: 4,
-                offset: Offset(0, 2),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 13,
-            color: Colors.white.withOpacity(0.95),
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.5,
-          ),
+            Text(
+              label,
+              style: f9RegularWhite,
+            ),
+          ],
         ),
       ],
-    );
-  }
-
-  Widget _buildCategoryChip(String label, double rating) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.25),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: Colors.white.withOpacity(0.4),
-          width: 1.5,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 12,
-              color: Colors.white,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(width: 6),
-          const Icon(Icons.star, size: 14, color: Colors.white),
-          const SizedBox(width: 3),
-          Text(
-            rating.toStringAsFixed(1),
-            style: const TextStyle(
-              fontSize: 13,
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -470,11 +273,12 @@ class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
     final dateStr = dateFormat.format(feedback.createdAt);
 
     return TweenAnimationBuilder(
-      duration: Duration(milliseconds: 300 + (index * 50)),
+      duration: Duration(milliseconds: 400 + (index * 60)),
       tween: Tween<double>(begin: 0, end: 1),
+      curve: Curves.easeOutCubic,
       builder: (context, double value, child) {
         return Transform.translate(
-          offset: Offset(0, 20 * (1 - value)),
+          offset: Offset(0, 30 * (1 - value)),
           child: Opacity(
             opacity: value,
             child: child,
@@ -482,90 +286,87 @@ class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
         );
       },
       child: Container(
-        margin: const EdgeInsets.only(bottom: 16),
+        margin: const EdgeInsets.only(bottom: 20),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.06),
-              blurRadius: 15,
-              offset: const Offset(0, 4),
+              color: AppColors.black.withOpacity(0.04),
+              blurRadius: 20,
+              offset: const Offset(0, 8),
+            ),
+            BoxShadow(
+              color: AppColors.black.withOpacity(0.02),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
             ),
           ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header with gradient
+            // Header
             Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
+              padding: const EdgeInsets.all(20),
+              decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    const Color(0xFFF8F9FA),
-                    Colors.white,
+                    AppColors.grey100,
+                    AppColors.white,
                   ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(16),
-                  topRight: Radius.circular(16),
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(20),
+                  topRight: Radius.circular(20),
                 ),
               ),
               child: Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          AppColors.primary.withOpacity(0.1),
-                          AppColors.primary.withOpacity(0.05),
-                        ],
+                      gradient: const LinearGradient(
+                        colors: [AppColors.indigo500, AppColors.purple500],
                       ),
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: AppColors.primary.withOpacity(0.2),
-                        width: 2,
-                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.indigo500.withOpacity(0.3),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
                     child: const Icon(
                       Icons.person_rounded,
-                      color: AppColors.primary,
-                      size: 22,
+                      color: AppColors.white,
+                      size: 24,
                     ),
                   ),
-                  const SizedBox(width: 14),
+                  horizontalSpace16,
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           feedback.user.name,
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.black87,
-                          ),
+                          style: f18BoldBlack,
                         ),
-                        const SizedBox(height: 3),
+                        verticalSpace4,
                         Row(
                           children: [
-                            Icon(
-                              Icons.phone_android,
-                              size: 13,
-                              color: AppColors.grey600,
+                            const Icon(
+                              Icons.phone_android_rounded,
+                              size: 14,
+                              color: AppColors.grey,
                             ),
-                            const SizedBox(width: 4),
+                            horizontalSpace6,
                             Text(
                               feedback.user.mobile,
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: AppColors.grey600,
-                                fontWeight: FontWeight.w500,
-                              ),
+                              style: f14SemiboldGrey,
                             ),
                           ],
                         ),
@@ -577,75 +378,74 @@ class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
               ),
             ),
 
-            // Ratings Grid
+            // Content
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.all(6),
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: AppColors.accentOrange.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(8),
+                          color: AppColors.amber50,
+                          borderRadius: BorderRadius.circular(10),
                         ),
                         child: const Icon(
                           Icons.star_rounded,
-                          size: 16,
-                          color: AppColors.accentOrange,
+                          size: 18,
+                          color: AppColors.amber500,
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      horizontalSpace10,
                       const Text(
-                        'Ratings',
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.black87,
-                        ),
+                        AppStrings.ratings,
+                        style: f16BoldBlack,
                       ),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  verticalSpace16,
                   _buildRatingsGrid(feedback.ratings),
                   if (feedback.featureRequest.isNotEmpty) ...[
-                    const SizedBox(height: 18),
+                    verticalSpace20,
                     _buildSection(
-                      'Feature Request',
+                      AppStrings.featureRequest.replaceAll(' (Optional)', ''),
                       feedback.featureRequest,
-                      Icons.lightbulb_outline,
-                      const Color(0xFFFFA726),
+                      Icons.lightbulb_outline_rounded,
+                      AppColors.amber500,
                     ),
                   ],
                   if (feedback.comments.isNotEmpty) ...[
-                    const SizedBox(height: 18),
+                    verticalSpace20,
                     _buildSection(
-                      'Comments',
+                      AppStrings.comments.replaceAll(' (Optional)', ''),
                       feedback.comments,
-                      Icons.comment_outlined,
-                      AppColors.primary,
+                      Icons.chat_bubble_outline_rounded,
+                      AppColors.indigo500,
                     ),
                   ],
-                  const SizedBox(height: 14),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.access_time_rounded,
-                        size: 14,
-                        color: AppColors.grey600,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        dateStr,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.grey600,
-                          fontWeight: FontWeight.w500,
+                  verticalSpace16,
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: AppColors.grey100,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.access_time_rounded,
+                          size: 16,
+                          color: AppColors.grey,
                         ),
-                      ),
-                    ],
+                        horizontalSpace8,
+                        Text(
+                          dateStr,
+                          style: f13RegularGrey,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -664,31 +464,27 @@ class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
         Row(
           children: [
             Container(
-              padding: const EdgeInsets.all(6),
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: color.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(icon, size: 16, color: color),
+              child: Icon(icon, size: 18, color: color),
             ),
-            const SizedBox(width: 8),
+            horizontalSpace10,
             Text(
               title,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: AppColors.black87,
-              ),
+              style: f15BoldBlack,
             ),
           ],
         ),
-        const SizedBox(height: 10),
+        verticalSpace12,
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFFF8F9FA),
-            borderRadius: BorderRadius.circular(12),
+            color: const Color(0xFFF8FAFC),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: color.withOpacity(0.2),
               width: 1.5,
@@ -696,11 +492,7 @@ class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
           ),
           child: Text(
             content,
-            style: const TextStyle(
-              fontSize: 14,
-              color: AppColors.black87,
-              height: 1.5,
-            ),
+            style: f14RegularGrey,
           ),
         ),
       ],
@@ -712,49 +504,49 @@ class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
     String label;
 
     if (rating >= 4) {
-      bgColor = const Color(0xFF4CAF50);
-      label = 'Excellent';
+      bgColor = const Color(0xFF10B981);
+      label = AppStrings.excellent;
     } else if (rating >= 3) {
-      bgColor = const Color(0xFFFF9800);
-      label = 'Good';
+      bgColor = const Color(0xFFF59E0B);
+      label = AppStrings.good;
     } else {
-      bgColor = const Color(0xFFF44336);
-      label = 'Poor';
+      bgColor = const Color(0xFFEF4444);
+      label = AppStrings.poor;
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [bgColor, bgColor.withOpacity(0.8)],
+          colors: [bgColor, bgColor.withOpacity(0.85)],
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
             color: bgColor.withOpacity(0.4),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.star, color: Colors.white, size: 18),
-          const SizedBox(width: 6),
+          const Icon(Icons.star_rounded, color: Colors.white, size: 20),
+          horizontalSpace6,
           Text(
             rating.toString(),
             style: const TextStyle(
-              fontSize: 16,
+              fontSize: 17,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
           ),
-          const SizedBox(width: 4),
+          horizontalSpace6,
           Text(
             label,
             style: const TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
               color: Colors.white,
             ),
@@ -766,65 +558,110 @@ class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
 
   Widget _buildRatingsGrid(feedback_model.Ratings ratings) {
     final items = [
-      ('Food Quality', ratings.foodQuality, Icons.restaurant_menu),
-      ('Food Taste', ratings.foodTaste, Icons.emoji_food_beverage),
-      ('Service', ratings.serviceQuality, Icons.room_service),
-      ('Cleanliness', ratings.cleanliness, Icons.cleaning_services),
-      ('Value', ratings.valueForMoney, Icons.attach_money),
-      ('Speed', ratings.deliverySpeed, Icons.speed),
+      (
+        AppStrings.foodQuality.replaceAll('🍽️ ', ''),
+        ratings.foodQuality,
+        Icons.restaurant_menu_rounded,
+        const Color(0xFFEF4444)
+      ),
+      (
+        AppStrings.foodTaste.replaceAll('😋 ', ''),
+        ratings.foodTaste,
+        Icons.emoji_food_beverage_rounded,
+        const Color(0xFFF59E0B)
+      ),
+      (
+        AppStrings.serviceQuality.replaceAll('🤝 ', ''),
+        ratings.serviceQuality,
+        Icons.room_service_rounded,
+        const Color(0xFF8B5CF6)
+      ),
+      (
+        AppStrings.cleanliness.replaceAll('✨ ', ''),
+        ratings.cleanliness,
+        Icons.cleaning_services_rounded,
+        const Color(0xFF06B6D4)
+      ),
+      (
+        AppStrings.valueForMoney.replaceAll('💰 ', ''),
+        ratings.valueForMoney,
+        Icons.attach_money_rounded,
+        const Color(0xFF10B981)
+      ),
+      (
+        AppStrings.deliverySpeed.replaceAll('⚡ ', ''),
+        ratings.deliverySpeed,
+        Icons.speed_rounded,
+        const Color(0xFF6366F1)
+      ),
     ];
 
     return Wrap(
-      spacing: 10,
-      runSpacing: 10,
+      spacing: 12,
+      runSpacing: 12,
       children: items.map((item) {
-        return _buildRatingChip(item.$1, item.$2, item.$3);
+        return _buildRatingChip(item.$1, item.$2, item.$3, item.$4);
       }).toList(),
     );
   }
 
-  Widget _buildRatingChip(String label, int rating, IconData icon) {
+  Widget _buildRatingChip(
+      String label, int rating, IconData icon, Color color) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            const Color(0xFFF8F9FA),
-            Colors.white,
-          ],
-        ),
-        borderRadius: BorderRadius.circular(10),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: AppColors.grey200,
+          color: color.withOpacity(0.2),
           width: 1.5,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: color.withOpacity(0.08),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: AppColors.grey600),
-          const SizedBox(width: 6),
+          Icon(icon, size: 16, color: color),
+          horizontalSpace8,
           Text(
             label,
             style: const TextStyle(
-              fontSize: 12,
-              color: AppColors.grey800,
+              fontSize: 13,
+              color: Color(0xFF475569),
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(width: 8),
-          Icon(
-            Icons.star,
-            size: 13,
-            color: AppColors.accentOrange,
-          ),
-          const SizedBox(width: 3),
-          Text(
-            rating.toString(),
-            style: const TextStyle(
-              fontSize: 13,
-              color: AppColors.black87,
-              fontWeight: FontWeight.bold,
+          horizontalSpace10,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: color.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.star_rounded,
+                  size: 14,
+                  color: color,
+                ),
+                horizontalSpace3,
+                Text(
+                  rating.toString(),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: color,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -838,33 +675,31 @@ class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(32),
             decoration: BoxDecoration(
-              color: AppColors.accentOrange.withOpacity(0.1),
+              gradient: LinearGradient(
+                colors: [
+                  const Color(0xFF6366F1).withOpacity(0.1),
+                  const Color(0xFF8B5CF6).withOpacity(0.05),
+                ],
+              ),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.rate_review_outlined,
               size: 80,
-              color: AppColors.accentOrange.withOpacity(0.6),
+              color: const Color(0xFF6366F1).withOpacity(0.6),
             ),
           ),
-          const SizedBox(height: 24),
+          verticalSpace24,
           const Text(
-            'No Feedback Yet',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: AppColors.black87,
-            ),
+            AppStrings.noFeedbackYet,
+            style: f26BoldBlack,
           ),
-          const SizedBox(height: 12),
-          Text(
-            'Customer feedback will appear here',
-            style: TextStyle(
-              fontSize: 15,
-              color: AppColors.grey600,
-            ),
+          verticalSpace12,
+          const Text(
+            AppStrings.customerFeedbackWillAppearHere,
+            style: f16RegularGrey,
           ),
         ],
       ),

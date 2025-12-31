@@ -3,14 +3,23 @@ import 'package:vfoods/core/helpers/exports.dart';
 SizedBox get verticalSpace25 => const SizedBox(
       height: 25,
     );
+SizedBox get verticalSpace24 => const SizedBox(
+      height: 24,
+    );
 SizedBox get verticalSpace20 => const SizedBox(
       height: 20,
+    );
+SizedBox get verticalSpace18 => const SizedBox(
+      height: 18,
     );
 SizedBox get verticalSpace30 => const SizedBox(
       height: 30,
     );
 SizedBox get verticalSpace15 => const SizedBox(
       height: 15,
+    );
+SizedBox get verticalSpace14 => const SizedBox(
+      height: 14,
     );
 SizedBox get verticalSpace10 => const SizedBox(
       height: 10,
@@ -42,6 +51,9 @@ SizedBox get horizontalSpace30 => const SizedBox(
 SizedBox get horizontalSpace20 => const SizedBox(
       width: 20,
     );
+SizedBox get horizontalSpace14 => const SizedBox(
+      width: 14,
+    );
 SizedBox get horizontalSpace10 => const SizedBox(
       width: 10,
     );
@@ -60,6 +72,9 @@ SizedBox get horizontalSpace6 => const SizedBox(
     );
 SizedBox get horizontalSpace4 => const SizedBox(
       width: 4,
+    );
+SizedBox get horizontalSpace3 => const SizedBox(
+      width: 3,
     );
 SizedBox get horizontalSpace8 => const SizedBox(
       width: 8,
