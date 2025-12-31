@@ -3,6 +3,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
 import 'package:vfoods/features/admin/settings/views/widget/customer_support.dart';
+import 'package:vfoods/features/admin/feedback/views/admin_feedback_screen.dart';
 
 import 'widget/admin_info.dart';
 import 'widget/qr_uplode_widget.dart';
@@ -284,11 +285,17 @@ class SettinsWidget extends GetView<AdminProfileController> {
                   value: '₹45.2K',
                   color: AppColors.green,
                 ),
-                _buildStatCard(
-                  icon: Icons.star_rounded,
-                  title: 'Rating',
-                  value: '4.8',
-                  color: AppColors.accentOrange,
+                MouseRegion(
+                  cursor: SystemMouseCursors.click,
+                  child: GestureDetector(
+                    onTap: () => Get.to(() => const AdminFeedbackScreen()),
+                    child: _buildStatCard(
+                      icon: Icons.star_rounded,
+                      title: 'Rating',
+                      value: '4.8',
+                      color: AppColors.accentOrange,
+                    ),
+                  ),
                 ),
                 _buildStatCard(
                   icon: Icons.people_rounded,
