@@ -37,7 +37,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
         String periodText = 'This Period';
         if (period?.start != null && period?.end != null) {
           final start = period!.start!;
-          final end = period!.end!;
+          final end = period.end!;
           final now = DateTime.now();
 
           // Check if it's current month

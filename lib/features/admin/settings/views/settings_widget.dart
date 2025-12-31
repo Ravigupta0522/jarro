@@ -2,8 +2,8 @@ import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
+import 'package:vfoods/features/admin/feedback/admin_feedback_controller.dart';
 import 'package:vfoods/features/admin/settings/views/widget/customer_support.dart';
-import 'package:vfoods/features/admin/feedback/views/admin_feedback_screen.dart';
 
 import 'widget/admin_info.dart';
 import 'widget/qr_uplode_widget.dart';
@@ -12,6 +12,8 @@ import 'widget/operating_hours_widget.dart';
 class SettinsWidget extends GetView<AdminProfileController> {
   SettinsWidget({super.key});
   final AuthController authController = Get.put(AuthController());
+  final AdminFeedbackController feedbackController =
+      Get.put(AdminFeedbackController());
 
   @override
   Widget build(BuildContext context) {
@@ -285,18 +287,16 @@ class SettinsWidget extends GetView<AdminProfileController> {
                   value: '₹45.2K',
                   color: AppColors.green,
                 ),
-                MouseRegion(
-                  cursor: SystemMouseCursors.click,
-                  child: GestureDetector(
-                    onTap: () => Get.to(() => const AdminFeedbackScreen()),
-                    child: _buildStatCard(
-                      icon: Icons.star_rounded,
-                      title: 'Rating',
-                      value: '4.8',
-                      color: AppColors.accentOrange,
-                    ),
-                  ),
-                ),
+                Obx(() {
+                  final rating =
+                      feedbackController.stats.value?.avgOverallRating ?? 0.0;
+                  return _buildStatCard(
+                    icon: Icons.star_rounded,
+                    title: 'Rating',
+                    value: rating.toStringAsFixed(1),
+                    color: AppColors.accentOrange,
+                  );
+                }),
                 _buildStatCard(
                   icon: Icons.people_rounded,
                   title: 'Customers',

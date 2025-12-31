@@ -1,3 +1,4 @@
+import 'package:vfoods/features/admin/feedback/views/adminFeedback.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/features/admin/manual_bill/manual_bill.dart';
 import 'package:vfoods/features/admin/settings/settings.dart';
@@ -10,7 +11,7 @@ import 'package:vfoods/features/admin/subscription/controller/subscription_contr
 import 'package:vfoods/features/admin/subscription/subscription.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/tables.dart';
-
+import 'package:vfoods/features/admin/feedback/admin_feedback_controller.dart';
 import '../../../../../core/helpers/exports.dart';
 import '../../../settings/controller/admin_profile_controller.dart';
 import '../../../analytics/analytics.dart';
@@ -152,6 +153,16 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                     () => AnalyticsController()));
                           },
                         ),
+                        _buildFeedbackRow(
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.feedback,
+                          onTap: () {
+                            controller.selectedScreen(HomeScreenType.feedback);
+                            Get.offAll(() => const AdminFeedbackScreen(),
+                                binding: BindingsBuilder.put(
+                                    () => AdminFeedbackController()));
+                          },
+                        ),
                         iconRow(
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.settings,
@@ -233,6 +244,38 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
               Expanded(
                 child: Text(
                   text,
+                  style: isSelected ? f16SemiBoldWhite : f16BoldGrey,
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFeedbackRow({
+    required bool isSelected,
+    required Function() onTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          color: isSelected ? AppColors.primary : null,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+          child: Row(
+            children: [
+              Icon(
+                Icons.star_rounded,
+                size: 30,
+                color: isSelected ? AppColors.white : AppColors.grey600,
+              ),
+              horizontalSpace10,
+              Expanded(
+                child: Text(
+                  'Feedback',
                   style: isSelected ? f16SemiBoldWhite : f16BoldGrey,
                 ),
               )
