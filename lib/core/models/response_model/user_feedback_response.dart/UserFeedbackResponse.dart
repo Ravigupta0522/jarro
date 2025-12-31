@@ -4,8 +4,6 @@
 
 import 'dart:convert';
 
-import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
-
 UserFeedbackResponse userFeedbackResponseFromJson(String str) =>
     UserFeedbackResponse.fromJson(json.decode(str));
 
@@ -65,7 +63,7 @@ class Data {
 class Feedback {
   String id;
   User user;
-  RestaurantId restaurantId;
+  String restaurantId;
   String orderId;
   Ratings ratings;
   int overallRating;
@@ -92,7 +90,7 @@ class Feedback {
   factory Feedback.fromJson(Map<String, dynamic> json) => Feedback(
         id: json["_id"],
         user: User.fromJson(json["user"]),
-        restaurantId: restaurantIdValues.map[json["restaurantId"]]!,
+        restaurantId: json["restaurantId"],
         orderId: json["orderId"],
         ratings: Ratings.fromJson(json["ratings"]),
         overallRating: json["overallRating"],
@@ -106,7 +104,7 @@ class Feedback {
   Map<String, dynamic> toJson() => {
         "_id": id,
         "user": user.toJson(),
-        "restaurantId": restaurantIdValues.reverse[restaurantId],
+        "restaurantId": restaurantId,
         "orderId": orderId,
         "ratings": ratings.toJson(),
         "overallRating": overallRating,
@@ -154,12 +152,6 @@ class Ratings {
       };
 }
 
-enum RestaurantId { THE_67_CCD3_CE0_ECD779_AF0229_BE9 }
-
-final restaurantIdValues = EnumValues({
-  "67ccd3ce0ecd779af0229be9": RestaurantId.THE_67_CCD3_CE0_ECD779_AF0229_BE9
-});
-
 class User {
   dynamic userId;
   String name;
@@ -181,6 +173,34 @@ class User {
         "userId": userId,
         "name": name,
         "mobile": mobile,
+      };
+}
+
+class Pagination {
+  int page;
+  int limit;
+  int totalPages;
+  int totalCount;
+
+  Pagination({
+    required this.page,
+    required this.limit,
+    required this.totalPages,
+    required this.totalCount,
+  });
+
+  factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
+        page: json["page"],
+        limit: json["limit"],
+        totalPages: json["totalPages"],
+        totalCount: json["totalCount"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "page": page,
+        "limit": limit,
+        "totalPages": totalPages,
+        "totalCount": totalCount,
       };
 }
 
@@ -230,16 +250,4 @@ class Stats {
         "avgOverallRating": avgOverallRating,
         "totalFeedbacks": totalFeedbacks,
       };
-}
-
-class EnumValues<T> {
-  Map<String, T> map;
-  late Map<T, String> reverseMap;
-
-  EnumValues(this.map);
-
-  Map<T, String> get reverse {
-    reverseMap = map.map((k, v) => MapEntry(v, k));
-    return reverseMap;
-  }
 }
