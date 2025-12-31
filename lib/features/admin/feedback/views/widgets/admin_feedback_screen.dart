@@ -1,16 +1,14 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/feedback/controller/admin_feedback_controller.dart';
+import 'package:vfoods/features/admin/feedback/admin_feedback_controller.dart';
 import 'package:vfoods/core/models/response_model/user_feedback_response.dart/UserFeedbackResponse.dart'
     as feedback_model;
 import 'package:intl/intl.dart';
 
-class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
-  const AdminFeedbackScreen({super.key});
+class AdminFeedback extends GetView<AdminFeedbackController> {
+  const AdminFeedback({super.key});
 
   @override
   Widget build(BuildContext context) {
-    Get.put(AdminFeedbackController());
-
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: _buildAppBar(),
