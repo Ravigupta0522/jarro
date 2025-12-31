@@ -106,7 +106,7 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
             readOnly: true,
             title: AppStrings.orderNo,
             controller: TextEditingController(
-              text: controller.order.orderNumber ?? '',
+              text: controller.order?.orderNumber ?? '',
             ),
           ),
         ),
@@ -116,7 +116,7 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
             readOnly: true,
             title: AppStrings.invoiceId,
             controller: TextEditingController(
-              text: "INV-${controller.order.id?.substring(0, 5) ?? ''}",
+              text: "INV-${controller.order?.id?.substring(0, 5) ?? ''}",
             ),
           ),
         ),
@@ -132,7 +132,8 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
             readOnly: true,
             title: AppStrings.name,
             controller: TextEditingController(
-              text: controller.order.user?.name ?? controller.userNameCtrl.text,
+              text:
+                  controller.order?.user?.name ?? controller.userNameCtrl.text,
             ),
           ),
         ),
@@ -142,7 +143,7 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
             readOnly: true,
             title: AppStrings.mobile,
             controller: TextEditingController(
-              text: controller.order.user?.mobile ??
+              text: controller.order?.user?.mobile ??
                   controller.userMobileCtrl.text,
             ),
           ),
@@ -155,7 +156,7 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
     return InvoiceField(
       title: AppStrings.tableNumber,
       controller: TextEditingController(
-        text: controller.order.tableId?.tableNumber?.capitalizeFirstLetter() ??
+        text: controller.order?.tableId?.tableNumber?.capitalizeFirstLetter() ??
             "T01",
       ),
     );
@@ -197,7 +198,7 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   }
 
   Widget _itemsList() {
-    final items = controller.order.items;
+    final items = controller.order?.items;
     if (items == null || items.isEmpty) return const SizedBox();
 
     return ListView.separated(
