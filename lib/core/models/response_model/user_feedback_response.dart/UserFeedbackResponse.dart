@@ -4,6 +4,8 @@
 
 import 'dart:convert';
 
+import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
+
 UserFeedbackResponse userFeedbackResponseFromJson(String str) =>
     UserFeedbackResponse.fromJson(json.decode(str));
 
@@ -179,34 +181,6 @@ class User {
         "userId": userId,
         "name": name,
         "mobile": mobile,
-      };
-}
-
-class Pagination {
-  int page;
-  int limit;
-  int totalPages;
-  int totalCount;
-
-  Pagination({
-    required this.page,
-    required this.limit,
-    required this.totalPages,
-    required this.totalCount,
-  });
-
-  factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
-        page: json["page"],
-        limit: json["limit"],
-        totalPages: json["totalPages"],
-        totalCount: json["totalCount"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "page": page,
-        "limit": limit,
-        "totalPages": totalPages,
-        "totalCount": totalCount,
       };
 }
 
