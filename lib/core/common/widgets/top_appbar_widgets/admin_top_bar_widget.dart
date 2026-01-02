@@ -3,7 +3,8 @@ import 'package:vfoods/core/common/widgets/top_appbar_widgets/profile_icon.dart'
 import '../../../helpers/exports.dart';
 
 class AdminHeaderWidget extends GetWidget<DashboardController> {
-  const AdminHeaderWidget({super.key});
+  const AdminHeaderWidget({super.key, this.showBackButton});
+  final bool? showBackButton;
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +91,9 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
       case HomeScreenType.analytics:
         text = AppStrings.analyticsheader;
         break;
+      case HomeScreenType.payments:
+        text = AppStrings.paymentsHeader;
+        break;
       case HomeScreenType.settings:
         text = AppStrings.settingsHeader;
         break;
@@ -101,17 +105,21 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
   }
 
   bool _shouldShowBackButton() {
+    if (showBackButton != null) return showBackButton!;
+
     final currentRoute = Get.currentRoute;
 
     // List of main navigation routes where back button should NOT show
     final mainRoutes = [
       '/AdminDashboardScreen',
+      '/ManualBillingTableScreen',
       '/OrdersScreen',
       '/MenuScreen',
       '/TablesScreen',
       '/CategoriesScreen',
       '/SubscriptionScreen',
       '/AnalyticsScreen',
+      '/PaymentsScreen',
       '/SettingsScreen',
       '/home',
       '/',

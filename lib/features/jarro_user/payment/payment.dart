@@ -2,8 +2,8 @@ import 'package:vfoods/features/jarro_user/payment/controller/payment_controller
 import 'package:vfoods/features/jarro_user/payment/widgets/qr_code_section.dart';
 import '../../../core/helpers/exports.dart';
 
-class PaymentScreen extends GetView<PaymentController> {
-  const PaymentScreen({super.key});
+class UserPaymentScreen extends GetView<UserPaymentController> {
+  const UserPaymentScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

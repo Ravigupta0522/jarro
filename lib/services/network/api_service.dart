@@ -28,12 +28,14 @@ import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_r
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/notifications/save_token_response.dart';
+import 'package:vfoods/core/models/response_model/payments/get_payment_res.dart';
+import 'package:vfoods/core/models/response_model/payments/payment_approval_response.dart';
 import 'package:vfoods/core/models/response_model/settings/payment_gst_response.dart';
 import 'package:vfoods/core/models/response_model/subscription/get_subscription_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/core/models/response_model/table/update_table_response.dart';
-import 'package:vfoods/core/models/response_model/user_feedback_response.dart/UserFeedbackResponse.dart';
+import 'package:vfoods/core/models/response_model/user_feedback/user_feedback_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/place_order_response.dart';
@@ -82,6 +84,7 @@ abstract class ApiService {
   );
 
   @PUT("/api/category/{id}")
+  @MultiPart()
   Future<UpdateCategoryResponse> updateCategory(
     @Path("id") String categoryId,
     @Part(name: "name") String name,
@@ -102,7 +105,7 @@ abstract class ApiService {
   @POST("/api/table/create")
   Future<CreateTableResponse> createTable(@Body() CreateTableRequest request);
 
-  @POST("/api/category/bulk-upload")
+  @POST("/api/table/bulk-upload")
   @MultiPart()
   Future<BulkUploadResponse> createTableBulkUpload(
     @Part(name: "file") List<MultipartFile> file,
@@ -337,4 +340,23 @@ abstract class ApiService {
     @Query("page") int? page,
     @Query("limit") int? limit,
   });
+
+  @GET("/api/payment/pending")
+  Future<GetPaymentResponse> getPaymentSubmissions({
+    @Query("page") int? page,
+    @Query("limit") int? limit,
+    @Query("status") String? status,
+  });
+
+  @POST("/api/payment/{id}/approve")
+  Future<PaymentApprovalResponce> approvePayment(
+    @Path("id") String id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST("/api/payment/{id}/reject")
+  Future<PaymentApprovalResponce> rejectPayment(
+    @Path("id") String id,
+    @Body() Map<String, dynamic> body,
+  );
 }
