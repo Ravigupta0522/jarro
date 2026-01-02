@@ -186,7 +186,7 @@ class FeedbackScreen extends GetView<FeedbackController> {
             maxLines: 3,
             decoration: InputDecoration(
               hintText: 'Any suggestions or feature requests?',
-              hintStyle: TextStyle(
+              hintStyle: const TextStyle(
                 color: AppColors.grey400,
                 fontSize: 14,
               ),
@@ -205,7 +205,7 @@ class FeedbackScreen extends GetView<FeedbackController> {
             maxLines: 4,
             decoration: InputDecoration(
               hintText: 'Tell us more about your experience...',
-              hintStyle: TextStyle(
+              hintStyle: const TextStyle(
                 color: AppColors.grey400,
                 fontSize: 14,
               ),

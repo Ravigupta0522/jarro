@@ -12,7 +12,7 @@ class MenuWidget extends GetView<AppMenuController> {
       backgroundColor: AppColors.white,
       body: Column(
         children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18),

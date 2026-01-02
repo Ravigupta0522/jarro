@@ -394,7 +394,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
+            const Icon(
               LucideIcons.calendar,
               size: 18,
               color: AppColors.primary,

@@ -88,8 +88,8 @@ class UserSocketService extends GetxService {
     if (order.status == OrderStatus.delivered) {
       if (orderHistoryController != null) {
         Get.to(
-          () => const PaymentScreen(),
-          binding: BindingsBuilder.put(() => PaymentController()),
+          () => const UserPaymentScreen(),
+          binding: BindingsBuilder.put(() => UserPaymentController()),
         );
       }
     }
