@@ -72,7 +72,7 @@ class NewOrderItem {
   factory NewOrderItem.fromJson(Map<String, dynamic> json) => NewOrderItem(
         menuItemId: json["menuItemId"],
         quantity: json["quantity"],
-        menuName: json["name"],
+        menuName: json["menuName"],
         priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
       );
 
