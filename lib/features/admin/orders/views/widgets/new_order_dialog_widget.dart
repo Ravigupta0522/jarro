@@ -77,7 +77,7 @@ class NewOrderDialogWidget extends StatelessWidget {
                                 return ListTile(
                                   dense: true,
                                   title: Text(
-                                    item.name?.capitalizeFirstLetter() ??
+                                    item.menuName?.capitalizeFirstLetter() ??
                                         'Unknown',
                                     style: const TextStyle(
                                       color: Colors.black,

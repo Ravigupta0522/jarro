@@ -59,27 +59,27 @@ class SocketOrderModel {
 class NewOrderItem {
   final String? menuItemId;
   final int? quantity;
-  final String? name;
+  final String? menuName;
   final double? priceAtOrderTime;
 
   NewOrderItem({
     this.menuItemId,
     this.quantity,
-    this.name,
+    this.menuName,
     this.priceAtOrderTime,
   });
 
   factory NewOrderItem.fromJson(Map<String, dynamic> json) => NewOrderItem(
         menuItemId: json["menuItemId"],
         quantity: json["quantity"],
-        name: json["name"],
+        menuName: json["name"],
         priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
         "menuItemId": menuItemId,
         "quantity": quantity,
-        "name": name,
+        "menuName": menuName,
         "priceAtOrderTime": priceAtOrderTime,
       };
 }
