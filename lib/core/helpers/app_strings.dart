@@ -467,6 +467,19 @@ class AppStrings {
   static const String secure100 = "100% Secure";
   static const String payments = "Payments";
   static const String totalAmount = "Total Amount";
+  static const String paymentsHeader = "Payment Submissions";
+  static const String paymentSubmissions = "Payment Submissions";
+  static const String allPayments = "All";
+  static const String pendingVerification = "Pending Verification";
+  static const String verified = "Verified";
+  static const String rejected = "Rejected";
+  static const String accept = "Accept";
+  static const String reject = "Reject";
+  static const String screenshot = "Screenshot";
+  static const String viewScreenshot = "View Screenshot";
+  static const String noPaymentsFound = "No payment submissions found";
+  static const String loadingPayments = "Loading payments...";
+  static const String submittedOn = "Submitted On";
 
   //error handler
   static const String someThingWentWrong =

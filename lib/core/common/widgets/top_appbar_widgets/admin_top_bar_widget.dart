@@ -90,6 +90,9 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
       case HomeScreenType.analytics:
         text = AppStrings.analyticsheader;
         break;
+      case HomeScreenType.payments:
+        text = AppStrings.paymentsHeader;
+        break;
       case HomeScreenType.settings:
         text = AppStrings.settingsHeader;
         break;
@@ -112,6 +115,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
       '/CategoriesScreen',
       '/SubscriptionScreen',
       '/AnalyticsScreen',
+      '/PaymentsScreen',
       '/SettingsScreen',
       '/home',
       '/',

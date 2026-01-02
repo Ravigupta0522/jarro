@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/feedback/admin_feedback_controller.dart';
-import 'package:vfoods/core/models/response_model/user_feedback_response.dart/UserFeedbackResponse.dart'
+import 'package:vfoods/core/models/response_model/user_feedback/user_feedback_response.dart'
     as feedback_model;
 import 'package:intl/intl.dart';
 
