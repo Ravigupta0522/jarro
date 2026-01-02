@@ -132,8 +132,8 @@ class OrderStatusBottomButton extends StatelessWidget {
     if (order == null) return;
 
     Get.off(
-      () => const PaymentScreen(),
-      binding: BindingsBuilder.put(() => PaymentController()),
+      () => const UserPaymentScreen(),
+      binding: BindingsBuilder.put(() => UserPaymentController()),
     );
   }
 

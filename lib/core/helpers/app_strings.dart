@@ -469,7 +469,6 @@ class AppStrings {
   static const String totalAmount = "Total Amount";
   static const String paymentsHeader = "Payment Submissions";
   static const String paymentSubmissions = "Payment Submissions";
-  static const String allPayments = "All";
   static const String pendingVerification = "Pending Verification";
   static const String verified = "Verified";
   static const String rejected = "Rejected";

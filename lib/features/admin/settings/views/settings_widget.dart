@@ -2,7 +2,7 @@ import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
-import 'package:vfoods/features/admin/feedback/admin_feedback_controller.dart';
+import 'package:vfoods/features/admin/feedback/controller/admin_feedback_controller.dart';
 import 'package:vfoods/features/admin/settings/views/widget/customer_support.dart';
 
 import 'widget/admin_info.dart';
@@ -31,7 +31,10 @@ class SettinsWidget extends GetView<AdminProfileController> {
 
         return Column(
           children: [
-            if (Helpers.isDesktop) const AdminHeaderWidget(),
+            if (Helpers.isDesktop)
+              const AdminHeaderWidget(
+                showBackButton: false,
+              ),
             Expanded(
               child: SingleChildScrollView(
                 child: Column(

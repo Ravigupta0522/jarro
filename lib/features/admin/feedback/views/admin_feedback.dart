@@ -1,8 +1,8 @@
-import 'package:vfoods/features/admin/feedback/views/widgets/admin_feedback_screen.dart';
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/features/admin/feedback/controller/admin_feedback_controller.dart';
+import 'package:vfoods/features/admin/feedback/views/widgets/feedback_widgets.dart';
 import '../../../../core/helpers/exports.dart';
 
-class AdminFeedbackScreen extends GetView<AdminOrderController> {
+class AdminFeedbackScreen extends GetView<AdminFeedbackController> {
   const AdminFeedbackScreen({super.key});
 
   @override
@@ -10,7 +10,7 @@ class AdminFeedbackScreen extends GetView<AdminOrderController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const AdminFeedback();
+          return const AdminFeedbackWidgets();
         },
       ),
     );

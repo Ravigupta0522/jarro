@@ -11,7 +11,7 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
       backgroundColor: AppColors.white,
       body: Column(
         children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
           Expanded(
             child: Obx(() {
               if (controller.loading.value) {

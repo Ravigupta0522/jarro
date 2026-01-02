@@ -14,7 +14,9 @@ class AdminPaymentsController extends GetxController {
       currentPage = 1.obs,
       limit = 10.obs;
   // Selected status filter
-  final Rxn<PaymentStatus> selectedStatus = Rxn<PaymentStatus>();
+  // Selected status filter
+  final Rxn<PaymentStatus> selectedStatus =
+      Rxn<PaymentStatus>(PaymentStatus.pending);
 
   @override
   void onReady() {
@@ -38,9 +40,9 @@ class AdminPaymentsController extends GetxController {
 
   /// ----------------- API Calls -----------------
 
-  Future<void> getPaymentSubmissions() async {
+  Future<void> getPaymentSubmissions({bool isRefresh = false}) async {
     try {
-      loading(true);
+      if (!isRefresh) loading(true);
 
       var res = await apiService.getPaymentSubmissions(
         page: currentPage(),
@@ -72,5 +74,53 @@ class AdminPaymentsController extends GetxController {
   void onPageChanged(int page) {
     currentPage(page);
     getPaymentSubmissions();
+  }
+
+  Future<void> approvePayment(String id) async {
+    try {
+      loading(true);
+      var res = await apiService.approvePayment(id, {});
+
+      if (res.success == true) {
+        Helpers.showSnackBar(
+          res.message ?? "Payment approved successfully",
+        );
+        await getPaymentSubmissions(isRefresh: true);
+      } else {
+        Helpers.showSnackBar(
+          res.message ?? "Failed to approve payment",
+        );
+      }
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    } finally {
+      loading(false);
+    }
+  }
+
+  Future<void> rejectPayment(String id, String reason) async {
+    try {
+      loading(true);
+
+      var res = await apiService.rejectPayment(
+        id,
+        {"rejectionReason": reason},
+      );
+
+      if (res.success == true) {
+        Helpers.showSnackBar(
+          res.message ?? "Payment rejected successfully",
+        );
+        await getPaymentSubmissions(isRefresh: true);
+      } else {
+        Helpers.showSnackBar(
+          res.message ?? "Failed to reject payment",
+        );
+      }
+    } catch (e) {
+      ErrorHandler.handleError(e);
+    } finally {
+      loading(false);
+    }
   }
 }

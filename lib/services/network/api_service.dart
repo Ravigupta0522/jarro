@@ -29,6 +29,7 @@ import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/notifications/save_token_response.dart';
 import 'package:vfoods/core/models/response_model/payments/get_payment_res.dart';
+import 'package:vfoods/core/models/response_model/payments/payment_approval_response.dart';
 import 'package:vfoods/core/models/response_model/settings/payment_gst_response.dart';
 import 'package:vfoods/core/models/response_model/subscription/get_subscription_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
@@ -346,4 +347,16 @@ abstract class ApiService {
     @Query("limit") int? limit,
     @Query("status") String? status,
   });
+
+  @POST("/api/payment/{id}/approve")
+  Future<PaymentApprovalResponce> approvePayment(
+    @Path("id") String id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @POST("/api/payment/{id}/reject")
+  Future<PaymentApprovalResponce> rejectPayment(
+    @Path("id") String id,
+    @Body() Map<String, dynamic> body,
+  );
 }

@@ -1,7 +1,7 @@
 import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
 import '../../../../core/helpers/exports.dart';
 
-class QrCodeSectionWithButton extends GetView<PaymentController> {
+class QrCodeSectionWithButton extends GetView<UserPaymentController> {
   const QrCodeSectionWithButton({super.key});
 
   @override
@@ -10,7 +10,7 @@ class QrCodeSectionWithButton extends GetView<PaymentController> {
   }
 }
 
-class _QrCodeContent extends GetView<PaymentController> {
+class _QrCodeContent extends GetView<UserPaymentController> {
   const _QrCodeContent();
 
   @override
