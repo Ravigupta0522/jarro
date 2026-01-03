@@ -1,8 +1,7 @@
 import 'dart:developer' as dev;
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 import 'package:vfoods/core/models/response_model/payments/get_payment_res.dart';
-import 'package:vfoods/features/admin/invoice/invoice_preview_screen.dart';
+import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
 
 class AdminPaymentsController extends GetxController {
   final apiService = DioClient().apiService;
@@ -82,105 +81,71 @@ class AdminPaymentsController extends GetxController {
     try {
       loading(true);
 
-      // Approve payment via API - backend will auto-generate invoice and update order status to completed
+      dev.log("🔵 Approving payment for submission ID: ${submission.id}");
+
+      // Approve payment via API
       var res = await apiService.approvePayment(submission.id!, {});
 
-      if (res.success == true) {
-        Helpers.showSnackBar(
-            res.message ?? "Payment approved and order completed");
+      dev.log(
+          "🔵 Payment approval response - Success: ${res.success}, Invoice ID: ${res.data?.invoiceId}");
 
-        // If backend returned invoice ID, fetch and show invoice
-        if (res.data?.invoiceId != null) {
+      if (res.success == true) {
+        Helpers.showSnackBar(res.message ?? "Payment approved successfully");
+
+        // Fetch the order associated with this payment to generate invoice
+        if (submission.tableId?.id != null) {
+          dev.log("🟢 Fetching order for table: ${submission.tableId!.id}");
+
           try {
-            // Fetch the generated invoice details
-            final invoiceRes = await apiService.getInvoices(
-              userName: submission.user?.name,
-              userMobile: submission.user?.mobile,
+            // Fetch orders for this user (by mobile number)
+            final ordersRes = await apiService.getAdminOrders(
+              search: submission.user?.mobile,
               page: 1,
-              limit: 1,
+              limit: 10,
             );
 
-            if (invoiceRes.data != null && invoiceRes.data!.isNotEmpty) {
-              // Find the invoice that matches the returned invoice ID
-              final datumInvoice = invoiceRes.data!.firstWhere(
-                (inv) => inv.id == res.data!.invoiceId,
-                orElse: () => invoiceRes.data!.first,
-              );
+            dev.log(
+                "🟢 Orders fetch response - Total orders: ${ordersRes.data?.length}");
 
-              // Convert Datum to Invoice
-              final invoice = Invoice(
-                id: datumInvoice.id,
-                parentOrderId: datumInvoice.parentOrderId,
-                restaurantId: datumInvoice.restaurantId,
-                tableId: datumInvoice.tableId,
-                user: datumInvoice.user != null
-                    ? User(
-                        name: datumInvoice.user!.name,
-                        mobile: datumInvoice.user!.mobile,
-                      )
-                    : null,
-                items: datumInvoice.items
-                    ?.map((item) => Item(
-                          orderId: item.orderId,
-                          menuItemId: item.menuItemId,
-                          name: item.name,
-                          variantLabel: item.variantLabel,
-                          quantity: item.quantity,
-                          priceAtOrderTime: item.priceAtOrderTime,
-                          total: item.total,
-                        ))
-                    .toList(),
-                charges: datumInvoice.charges != null
-                    ? Charges(
-                        subTotal: datumInvoice.charges!.subTotal,
-                        taxes: datumInvoice.charges!.taxes
-                            ?.map((tax) => Tax(
-                                  name: tax.name,
-                                  percentage: tax.percentage,
-                                  amount: tax.amount,
-                                  id: tax.id,
-                                ))
-                            .toList(),
-                        serviceCharge: datumInvoice.charges!.serviceCharge,
-                        tableCharge: datumInvoice.charges!.tableCharge,
-                        discount: datumInvoice.charges!.discount,
-                        grandTotal: datumInvoice.charges!.grandTotal,
-                      )
-                    : null,
-                payment: datumInvoice.payment != null
-                    ? Payment(
-                        method: datumInvoice.payment!.method,
-                        status: datumInvoice.payment!.status,
-                        transactionId: datumInvoice.payment!.transactionId,
-                        paidAmount: datumInvoice.payment!.paidAmount?.toInt(),
-                        paidAt: datumInvoice.payment!.paidAt,
-                      )
-                    : null,
-                createdAt: datumInvoice.createdAt,
-                updatedAt: datumInvoice.updatedAt,
-                v: datumInvoice.v,
-              );
+            if (ordersRes.data != null && ordersRes.data!.isNotEmpty) {
+              // Find the order that matches this payment (most recent order for this table)
+              final order = ordersRes.data!.first;
 
-              // Navigate to invoice preview
-              Get.to(() => AdminInvoicePreviewScreen(
-                    invoiceResponse: CreateInvoicesResponse(
-                      message: "Invoice generated",
-                      invoice: invoice,
-                    ),
-                  ));
+              dev.log("🟢 Found order: ${order.id}, creating invoice...");
+
+              // Initialize AdminInvoiceController with the order
+              final invoiceController = Get.put(AdminInvoiceController());
+              invoiceController.order = order;
+              invoiceController.hasInvoice.value = false;
+              invoiceController.initControllers();
+
+              // Call handleCreateInvoice to generate the invoice
+              await invoiceController.handleCreateInvoice();
+
+              dev.log("🟢 Invoice creation completed");
+            } else {
+              dev.log("🔴 No orders found for this table");
+              Helpers.showSnackBar(
+                  "Payment approved but order not found. Please create invoice manually.");
             }
           } catch (e) {
-            dev.log("Error fetching invoice: $e");
+            dev.log("🔴 Error creating invoice: $e");
             Helpers.showSnackBar(
-                "Payment approved but couldn't load invoice. Check invoices section.");
+                "Payment approved but couldn't create invoice. Please create manually.");
           }
+        } else {
+          dev.log("🔴 No table ID in payment submission");
+          Helpers.showSnackBar(
+              "Payment approved but table ID not found. Please create invoice manually.");
         }
 
         await getPaymentSubmissions(isRefresh: true);
       } else {
+        dev.log("🔴 Payment approval failed: ${res.message}");
         Helpers.showSnackBar(res.message ?? "Failed to approve payment");
       }
     } catch (e) {
+      dev.log("🔴 Exception in approvePayment: $e");
       ErrorHandler.handleError(e);
     } finally {
       loading(false);
