@@ -111,7 +111,7 @@ class AdminPaymentsController extends GetxController {
               // Find the order that matches this payment (most recent order for this table)
               final order = ordersRes.data!.first;
 
-              dev.log("🟢 Found order: ${order.id}, creating invoice...");
+              dev.log("🟢 Found order: ${order.id}, generating invoice...");
 
               // Initialize AdminInvoiceController with the order
               final invoiceController = Get.put(AdminInvoiceController());
@@ -119,19 +119,19 @@ class AdminPaymentsController extends GetxController {
               invoiceController.hasInvoice.value = false;
               invoiceController.initControllers();
 
-              // Call handleCreateInvoice to generate the invoice
+              // Directly generate invoice (same as orders flow)
               await invoiceController.handleCreateInvoice();
 
-              dev.log("🟢 Invoice creation completed");
+              dev.log("🟢 Invoice generated and navigated to preview");
             } else {
-              dev.log("🔴 No orders found for this table");
+              dev.log("🔴 No orders found for this user");
               Helpers.showSnackBar(
                   "Payment approved but order not found. Please create invoice manually.");
             }
           } catch (e) {
-            dev.log("🔴 Error creating invoice: $e");
+            dev.log("🔴 Error generating invoice: $e");
             Helpers.showSnackBar(
-                "Payment approved but couldn't create invoice. Please create manually.");
+                "Payment approved but couldn't generate invoice. Please create manually.");
           }
         } else {
           dev.log("🔴 No table ID in payment submission");
