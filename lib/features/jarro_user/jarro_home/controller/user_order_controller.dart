@@ -8,7 +8,6 @@ import 'package:vfoods/core/models/response_model/user_order/user_menu_response.
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
 import 'package:vfoods/features/jarro_user/feedback/widgets/feedback_dialog.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/order_placed_fullscreen.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bottom_sheet.dart';
 
 class UserOrderController extends GetxController {
@@ -132,6 +131,22 @@ class UserOrderController extends GetxController {
     try {
       Helpers.showLoading();
 
+      // Auto-set parent order ID if there's an active order
+      if (parentOrderId.value == null &&
+          orderHistoryController.isAnyOrderPending) {
+        final activeOrder =
+            orderHistoryController.orderHistory.firstWhereOrNull(
+          (order) =>
+              order.status == OrderStatus.pending ||
+              order.status == OrderStatus.preparing ||
+              order.status == OrderStatus.ready,
+        );
+        if (activeOrder != null) {
+          parentOrderId.value = activeOrder.id;
+          log("🔄 Auto-set parent order ID: ${parentOrderId.value}");
+        }
+      }
+
       log("🔍 Parent Order ID: ${parentOrderId.value}");
 
       var request = PlaceOrderRequest(
@@ -154,20 +169,21 @@ class UserOrderController extends GetxController {
 
       log("🔍 Place Order Request: ${placeOrderRequestToJson(request)}");
 
-      await apiService.placeOrder(request);
+      var response = await apiService.placeOrder(request);
       Helpers.dismissLoadingWidget();
       Get.back();
-      Future.delayed(const Duration(milliseconds: 250), () {
-        Get.to(() => const OrderPlacedFullScreen());
-      });
 
-      Future.delayed(const Duration(milliseconds: 500), () {
-        FeedbackDialog.show();
-      });
+      // Show feedback dialog only for first-time orders (not for additional items)
+      if (parentOrderId.value == null) {
+        Future.delayed(const Duration(milliseconds: 500), () {
+          FeedbackDialog.show(orderId: response.order?.id);
+        });
+        // Set parent order ID for future orders
+        parentOrderId.value = response.order?.id;
+      }
 
       menuCartList.clear();
       menuList.refresh();
-      parentOrderId.value = null;
       orderHistoryController.getOrderHistory();
     } catch (e) {
       Helpers.dismissLoadingWidget();
