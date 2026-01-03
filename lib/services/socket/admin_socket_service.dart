@@ -7,6 +7,8 @@ import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:vfoods/core/models/response_model/user_order/socket_order_model.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/new_order_dialog_widget.dart';
+import 'package:vfoods/features/admin/admin_payments/controller/payments_controller.dart';
+import 'package:vfoods/core/models/response_model/payments/socket_payment_model.dart';
 
 class AdminSocketService extends GetxService {
   static AdminSocketService get instance => Get.find<AdminSocketService>();
@@ -79,6 +81,16 @@ class AdminSocketService extends GetxService {
           // Clear flag when dialog is closed
           isNewOrderDialogOpen.value = false;
         });
+        break;
+      case 'new_payment_submission':
+        final payment = NewPaymentSubmissionSocketModel.fromJson(data);
+        if (Get.isRegistered<AdminPaymentsController>()) {
+          Get.find<AdminPaymentsController>()
+              .getPaymentSubmissions(isRefresh: true);
+        }
+        Helpers.showSnackBar(
+          payment.message ?? "New payment submission received",
+        );
         break;
       default:
     }

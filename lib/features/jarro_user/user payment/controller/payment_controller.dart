@@ -4,7 +4,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
 import 'package:vfoods/features/jarro_user/user%20payment/services/qr_code_service.dart';
 
 class UserPaymentController extends GetxController {
@@ -22,6 +21,8 @@ class UserPaymentController extends GetxController {
   // Payment submission fields
   Rxn<XFile> selectedScreenshot = Rxn<XFile>();
   TextEditingController commentsController = TextEditingController();
+  RxString paymentVerificationStatus =
+      'initial'.obs; // 'initial', 'pending', 'verified', 'rejected'
 
   @override
   void onInit() {
@@ -191,12 +192,11 @@ class UserPaymentController extends GetxController {
       );
 
       if (response.success == true) {
-        Helpers.showSnackBar(
-          "Payment submission received successfully",
-        );
+        Helpers.showSnackBar("Payment submission received successfully");
+        paymentVerificationStatus.value = 'pending';
+
         Get.close(1);
-        Get.offAll(() => const JarroHomeScreen(),
-            binding: BindingsBuilder.put(() => UserOrderController()));
+
         selectedScreenshot.value = null;
         commentsController.clear();
       } else {

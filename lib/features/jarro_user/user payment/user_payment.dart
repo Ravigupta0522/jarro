@@ -361,11 +361,77 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
   // -------------------- SUBMIT BUTTON --------------------
 
   Widget _buildSubmitButton() {
-    return PrimaryButton(
+    return Obx(() {
+      final status = controller.paymentVerificationStatus.value;
+
+      if (status == 'verified') {
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          decoration: BoxDecoration(
+            color: AppColors.green.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.green),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.check_circle_rounded, color: AppColors.green),
+              horizontalSpace8,
+              const Text(
+                "Payment Verified - Order Completed",
+                style: TextStyle(
+                  color: AppColors.green,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+
+      if (status == 'pending') {
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          decoration: BoxDecoration(
+            color: AppColors.orange.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.orange),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.orange),
+                ),
+              ),
+              horizontalSpace12,
+              const Text(
+                "Verification Pending...",
+                style: TextStyle(
+                  color: AppColors.orange,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+
+      return PrimaryButton(
         onPressed: () {
           _showPaymentSubmissionBottomSheet();
         },
-        text: AppStrings.submitPaymentProof);
+        text: AppStrings.submitPaymentProof,
+      );
+    });
   }
 
   void _showPaymentSubmissionBottomSheet() {
