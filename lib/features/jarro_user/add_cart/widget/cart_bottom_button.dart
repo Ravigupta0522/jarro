@@ -3,8 +3,8 @@ import 'package:vfoods/features/jarro_user/add_cart/my_cart.dart';
 import 'package:vfoods/features/jarro_user/add_cart/views/prepration_details.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-import 'package:vfoods/features/jarro_user/payment/payment.dart';
-import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
+import 'package:vfoods/features/jarro_user/user%20payment/user_payment.dart';
+import 'package:vfoods/features/jarro_user/user%20payment/controller/payment_controller.dart';
 
 class CartBottomButton extends StatelessWidget {
   const CartBottomButton({super.key});
@@ -131,7 +131,7 @@ class OrderStatusBottomButton extends StatelessWidget {
     final order = controller.orderHistory.firstOrNull;
     if (order == null) return;
 
-    Get.off(
+    Get.to(
       () => const UserPaymentScreen(),
       binding: BindingsBuilder.put(() => UserPaymentController()),
     );

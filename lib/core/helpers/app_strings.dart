@@ -459,16 +459,11 @@ class AppStrings {
   static const enterQrImage = "Enter Your QR Image";
 
 //payment screen
-  static const String secureFooter = 'Secure payment powered by Jarro';
   static const String scanQrToPay = "Scan QR Code to Pay";
   static const String useAnyUpiApp = "Use any UPI app to scan and pay";
-  static const String downloadQrCode = "Download";
-  static const String shareQrCode = "Share";
-  static const String secure100 = "100% Secure";
   static const String payments = "Payments";
   static const String totalAmount = "Total Amount";
   static const String paymentsHeader = "Payment Submissions";
-  static const String paymentSubmissions = "Payment Submissions";
   static const String pendingVerification = "Pending Verification";
   static const String verified = "Verified";
   static const String rejected = "Rejected";
@@ -479,6 +474,8 @@ class AppStrings {
   static const String noPaymentsFound = "No payment submissions found";
   static const String loadingPayments = "Loading payments...";
   static const String submittedOn = "Submitted On";
+  static const String submitPaymentProof = "Submit Payment Proof";
+  static const String payment = "Payment";
 
   //error handler
   static const String someThingWentWrong =

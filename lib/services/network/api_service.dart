@@ -30,6 +30,7 @@ import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:vfoods/core/models/response_model/notifications/save_token_response.dart';
 import 'package:vfoods/core/models/response_model/payments/get_payment_res.dart';
 import 'package:vfoods/core/models/response_model/payments/payment_approval_response.dart';
+import 'package:vfoods/core/models/response_model/payments/submit_payment_response.dart';
 import 'package:vfoods/core/models/response_model/settings/payment_gst_response.dart';
 import 'package:vfoods/core/models/response_model/subscription/get_subscription_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
@@ -358,5 +359,17 @@ abstract class ApiService {
   Future<PaymentApprovalResponce> rejectPayment(
     @Path("id") String id,
     @Body() Map<String, dynamic> body,
+  );
+
+  @POST("/api/user/payment/submit")
+  @MultiPart()
+  Future<SubmitPaymentResponse> submitPayment(
+    @Part(name: "username") String username,
+    @Part(name: "mobile") String mobile,
+    @Part(name: "restaurantId") String restaurantId,
+    @Part(name: "tableId") String tableId,
+    @Part(name: "amount") String amount,
+    @Part(name: "screenshot") List<MultipartFile> screenshot,
+    @Part(name: "comments") String? comments,
   );
 }

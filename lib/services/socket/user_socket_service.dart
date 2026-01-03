@@ -6,8 +6,8 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
-import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
-import 'package:vfoods/features/jarro_user/payment/payment.dart';
+import 'package:vfoods/features/jarro_user/user%20payment/controller/payment_controller.dart';
+import 'package:vfoods/features/jarro_user/user%20payment/user_payment.dart';
 import 'package:vfoods/features/jarro_user/feedback/widgets/feedback_dialog.dart';
 
 class UserSocketService extends GetxService {
