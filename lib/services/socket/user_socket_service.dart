@@ -74,25 +74,19 @@ class UserSocketService extends GetxService {
         currentOrder.value = order; // Store current order
         log('Order status update: ${order.status}');
 
-        // Update OrderHistoryController to refresh button
-        OrderHistoryController? orderHistoryController;
-        try {
-          if (Get.isRegistered<OrderHistoryController>()) {
-            orderHistoryController = Get.find<OrderHistoryController>();
-            await orderHistoryController.getOrderHistory(isFirstTime: true);
-          }
-        } catch (e) {
-          log('Error updating order history: $e');
-        }
+        OrderHistoryController orderHistoryController =
+            Get.isRegistered<OrderHistoryController>()
+                ? Get.find<OrderHistoryController>()
+                : Get.put(OrderHistoryController());
+        await orderHistoryController.getOrderHistory(isFirstTime: true);
 
         // Show payment screen when order is delivered
-        if (order.status == OrderStatus.delivered) {
-          if (orderHistoryController != null) {
-            Get.to(
-              () => const UserPaymentScreen(),
-              binding: BindingsBuilder.put(() => UserPaymentController()),
-            );
-          }
+        if (order.status == OrderStatus.delivered &&
+            !orderHistoryController.isAnyOrderPending) {
+          Get.to(
+            () => const UserPaymentScreen(),
+            binding: BindingsBuilder.put(() => UserPaymentController()),
+          );
         }
         break;
 
