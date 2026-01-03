@@ -8,54 +8,88 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
 
   @override
   Widget build(BuildContext context) {
-    final latestOrder = controller.orderHistory.first;
-    final items = latestOrder.items ?? [];
-    final specialInstructions = latestOrder.specialInstructions ?? "";
-    final charges = latestOrder.charges;
-
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: appBar(),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: AnimatedShimmer(
-          child: Column(
-            children: [
-              orderStatus(),
-              Lottie.asset(
-                Assets.lottie.coking.path,
-                width: 200,
-                height: 150,
-                repeat: true,
-              ),
-              verticalSpace10,
-              orderItems(items),
-              verticalSpace10,
-              summary(specialInstructions),
-              buildCard(
-                child: Column(
-                  children: [
-                    buildPriceRow(
-                        AppStrings.subtotal, "₹${charges?.subTotal ?? 0}"),
-                    buildPriceRow(AppStrings.serviceCharge,
-                        "₹${charges?.serviceCharge ?? 0}"),
-                    buildPriceRow(AppStrings.tableCharge,
-                        "₹${charges?.tableCharge ?? 0}"),
-                    buildPriceRow(
-                        AppStrings.discount, "₹${charges?.discount ?? 0}"),
-                    const Divider(),
-                    buildPriceRow(
-                      AppStrings.grandTotal,
-                      "₹${charges?.grandTotal ?? 0}",
-                      bold: true,
-                    ),
-                  ],
+      body: Obx(() {
+        if (controller.orderHistory.isEmpty) {
+          return const Center(child: Text('No orders found'));
+        }
+
+        // Calculate overall totals
+        double totalSubtotal = 0;
+        double totalServiceCharge = 0;
+        double totalTableCharge = 0;
+        double totalDiscount = 0;
+        double totalGrandTotal = 0;
+
+        for (var order in controller.orderHistory) {
+          totalSubtotal += order.charges?.subTotal ?? 0;
+          totalServiceCharge += order.charges?.serviceCharge ?? 0;
+          totalTableCharge += order.charges?.tableCharge ?? 0;
+          totalDiscount += order.charges?.discount ?? 0;
+          totalGrandTotal += order.charges?.grandTotal ?? 0;
+        }
+
+        return SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: AnimatedShimmer(
+            child: Column(
+              children: [
+                orderStatus(),
+                Lottie.asset(
+                  Assets.lottie.coking.path,
+                  width: 200,
+                  height: 150,
+                  repeat: true,
                 ),
-              ),
-            ],
+                verticalSpace10,
+
+                // Loop through all orders
+                ...controller.orderHistory.map((order) {
+                  return Column(
+                    children: [
+                      orderItemsGrouped(order),
+                      verticalSpace10,
+                      if (order.specialInstructions != null &&
+                          order.specialInstructions!.trim().isNotEmpty)
+                        summary(order.specialInstructions!),
+                    ],
+                  );
+                }).toList(),
+
+                // Add more items button (only show once)
+                buildCard(
+                  child: addMoreItems(),
+                ),
+                verticalSpace10,
+
+                // Overall total summary
+                buildCard(
+                  child: Column(
+                    children: [
+                      buildPriceRow(AppStrings.subtotal,
+                          "₹${totalSubtotal.toStringAsFixed(1)}"),
+                      buildPriceRow(AppStrings.serviceCharge,
+                          "₹${totalServiceCharge.toStringAsFixed(1)}"),
+                      buildPriceRow(AppStrings.tableCharge,
+                          "₹${totalTableCharge.toStringAsFixed(1)}"),
+                      buildPriceRow(AppStrings.discount,
+                          "₹${totalDiscount.toStringAsFixed(1)}"),
+                      const Divider(),
+                      buildPriceRow(
+                        AppStrings.grandTotal,
+                        "₹${totalGrandTotal.toStringAsFixed(1)}",
+                        bold: true,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 
@@ -81,6 +115,63 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
         ),
         verticalSpace20,
       ],
+    );
+  }
+
+  Widget orderItemsGrouped(OrderHistory order) {
+    final items = order.items ?? [];
+    final charges = order.charges;
+
+    return buildCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Order header with order number
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  "#${order.orderNumber ?? 'N/A'}",
+                  style: f18BoldBlack.copyWith(color: AppColors.primary),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: AppColors.green.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  order.status?.label ?? '',
+                  style: f14BoldBlack.copyWith(color: AppColors.green),
+                ),
+              ),
+            ],
+          ),
+          verticalSpace12,
+          const Divider(),
+          verticalSpace12,
+
+          // Items list
+          priceSummaryDetails(items),
+
+          verticalSpace12,
+          const Divider(),
+
+          // Order total
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text("Order Total", style: f16BoldBlack),
+              Text(
+                "₹${charges?.grandTotal?.toStringAsFixed(1) ?? '0'}",
+                style: f16BoldBlack.copyWith(color: AppColors.green),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -140,10 +231,6 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             );
           },
         ),
-        verticalSpace12,
-
-        // === Add More Items Row ===
-        addMoreItems(),
       ],
     );
   }

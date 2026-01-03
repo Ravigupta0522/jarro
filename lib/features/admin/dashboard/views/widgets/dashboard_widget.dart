@@ -24,7 +24,7 @@ class DashboardWidget extends GetView<DashboardController> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(

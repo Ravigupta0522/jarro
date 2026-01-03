@@ -9,8 +9,8 @@ import 'widget/admin_info.dart';
 import 'widget/qr_uplode_widget.dart';
 import 'widget/operating_hours_widget.dart';
 
-class SettinsWidget extends GetView<AdminProfileController> {
-  SettinsWidget({super.key});
+class AdminSetting extends GetView<AdminProfileController> {
+  AdminSetting({super.key});
   final AuthController authController = Get.put(AuthController());
   final AdminFeedbackController feedbackController =
       Get.put(AdminFeedbackController());

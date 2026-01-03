@@ -1,6 +1,7 @@
-import 'dart:developer';
+import 'dart:developer' as dev;
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/payments/get_payment_res.dart';
+import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
 
 class AdminPaymentsController extends GetxController {
   final apiService = DioClient().apiService;
@@ -64,7 +65,7 @@ class AdminPaymentsController extends GetxController {
 
       loading(false);
 
-      log("Payment submissions fetched: ${paymentsList.length}");
+      dev.log("Payment submissions fetched: ${paymentsList.length}");
     } catch (e) {
       loading(false);
       ErrorHandler.handleError(e);
@@ -76,22 +77,75 @@ class AdminPaymentsController extends GetxController {
     getPaymentSubmissions();
   }
 
-  Future<void> approvePayment(String id) async {
+  Future<void> approvePayment(PaymentSubmission submission) async {
     try {
       loading(true);
-      var res = await apiService.approvePayment(id, {});
+
+      dev.log("🔵 Approving payment for submission ID: ${submission.id}");
+
+      // Approve payment via API
+      var res = await apiService.approvePayment(submission.id!, {});
+
+      dev.log(
+          "🔵 Payment approval response - Success: ${res.success}, Invoice ID: ${res.data?.invoiceId}");
 
       if (res.success == true) {
-        Helpers.showSnackBar(
-          res.message ?? "Payment approved successfully",
-        );
+        Helpers.showSnackBar(res.message ?? "Payment approved successfully");
+
+        // Fetch the order associated with this payment to generate invoice
+        if (submission.tableId?.id != null) {
+          dev.log("🟢 Fetching order for table: ${submission.tableId!.id}");
+
+          try {
+            // Fetch orders for this user (by mobile number)
+            final ordersRes = await apiService.getAdminOrders(
+              search: submission.user?.mobile,
+              page: 1,
+              limit: 10,
+            );
+
+            dev.log(
+                "🟢 Orders fetch response - Total orders: ${ordersRes.data?.length}");
+
+            if (ordersRes.data != null && ordersRes.data!.isNotEmpty) {
+              // Find the order that matches this payment (most recent order for this table)
+              final order = ordersRes.data!.first;
+
+              dev.log("🟢 Found order: ${order.id}, generating invoice...");
+
+              // Initialize AdminInvoiceController with the order
+              final invoiceController = Get.put(AdminInvoiceController());
+              invoiceController.order = order;
+              invoiceController.hasInvoice.value = false;
+              invoiceController.initControllers();
+
+              // Directly generate invoice (same as orders flow)
+              await invoiceController.handleCreateInvoice();
+
+              dev.log("🟢 Invoice generated and navigated to preview");
+            } else {
+              dev.log("🔴 No orders found for this user");
+              Helpers.showSnackBar(
+                  "Payment approved but order not found. Please create invoice manually.");
+            }
+          } catch (e) {
+            dev.log("🔴 Error generating invoice: $e");
+            Helpers.showSnackBar(
+                "Payment approved but couldn't generate invoice. Please create manually.");
+          }
+        } else {
+          dev.log("🔴 No table ID in payment submission");
+          Helpers.showSnackBar(
+              "Payment approved but table ID not found. Please create invoice manually.");
+        }
+
         await getPaymentSubmissions(isRefresh: true);
       } else {
-        Helpers.showSnackBar(
-          res.message ?? "Failed to approve payment",
-        );
+        dev.log("🔴 Payment approval failed: ${res.message}");
+        Helpers.showSnackBar(res.message ?? "Failed to approve payment");
       }
     } catch (e) {
+      dev.log("🔴 Exception in approvePayment: $e");
       ErrorHandler.handleError(e);
     } finally {
       loading(false);

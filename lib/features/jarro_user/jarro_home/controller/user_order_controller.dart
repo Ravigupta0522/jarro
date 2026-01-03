@@ -6,6 +6,7 @@ import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
+import 'package:vfoods/features/jarro_user/feedback/widgets/feedback_dialog.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/order_placed_fullscreen.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bottom_sheet.dart';
@@ -131,7 +132,6 @@ class UserOrderController extends GetxController {
     try {
       Helpers.showLoading();
 
-      // ✅ Debug: Log parent order ID
       log("🔍 Parent Order ID: ${parentOrderId.value}");
 
       var request = PlaceOrderRequest(
@@ -141,7 +141,7 @@ class UserOrderController extends GetxController {
         ),
         restaurantId: qrInfoResponse.value?.table?.restaurant?.id,
         tableId: qrInfoResponse.value?.table?.id,
-        parentOrderId: parentOrderId.value, // ✅ Include parent order ID
+        parentOrderId: parentOrderId.value,
         items: menuCartList
             .map((item) => OrderItem(
                   menuItemId: item.id,
@@ -152,7 +152,6 @@ class UserOrderController extends GetxController {
         specialInstructions: instructionCntr.text.trim(),
       );
 
-      // ✅ Debug: Log the complete request
       log("🔍 Place Order Request: ${placeOrderRequestToJson(request)}");
 
       await apiService.placeOrder(request);
@@ -161,9 +160,14 @@ class UserOrderController extends GetxController {
       Future.delayed(const Duration(milliseconds: 250), () {
         Get.to(() => const OrderPlacedFullScreen());
       });
+
+      Future.delayed(const Duration(milliseconds: 500), () {
+        FeedbackDialog.show();
+      });
+
       menuCartList.clear();
       menuList.refresh();
-      parentOrderId.value = null; // ✅ Clear parent order ID after placing order
+      parentOrderId.value = null;
       orderHistoryController.getOrderHistory();
     } catch (e) {
       Helpers.dismissLoadingWidget();

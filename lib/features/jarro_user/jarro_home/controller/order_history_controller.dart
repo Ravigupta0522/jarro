@@ -220,4 +220,11 @@ class OrderHistoryController extends GetxController {
       barrierDismissible: false,
     );
   }
+
+  bool get isAnyOrderPending {
+    return orderHistory.any((order) =>
+        order.status == OrderStatus.pending ||
+        order.status == OrderStatus.preparing ||
+        order.status == OrderStatus.ready);
+  }
 }

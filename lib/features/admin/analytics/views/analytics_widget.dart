@@ -59,7 +59,8 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (Helpers.isDesktop) const AdminHeaderWidget(),
+            if (Helpers.isDesktop)
+              const AdminHeaderWidget(showBackButton: false),
             Expanded(
               child: Stack(
                 children: [

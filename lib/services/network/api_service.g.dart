@@ -1412,8 +1412,7 @@ class _ApiService implements ApiService {
   Future<PaymentGstResponse> paymentGST(
     String? upiId,
     String? gstNumber,
-    int? cgstPercentage,
-    int? sgstPercentage,
+    String? charges,
     List<MultipartFile>? qrCode,
   ) async {
     final _extra = <String, dynamic>{};
@@ -1433,16 +1432,10 @@ class _ApiService implements ApiService {
         gstNumber,
       ));
     }
-    if (cgstPercentage != null) {
+    if (charges != null) {
       _data.fields.add(MapEntry(
-        'cgstPercentage',
-        cgstPercentage.toString(),
-      ));
-    }
-    if (sgstPercentage != null) {
-      _data.fields.add(MapEntry(
-        'sgstPercentage',
-        sgstPercentage.toString(),
+        'charges',
+        charges,
       ));
     }
     if (qrCode != null) {
@@ -1456,7 +1449,7 @@ class _ApiService implements ApiService {
     )
         .compose(
           _dio.options,
-          '/api/auth/settings/payment-gst',
+          '/api/auth/settings/payment',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -1489,7 +1482,7 @@ class _ApiService implements ApiService {
     )
         .compose(
           _dio.options,
-          '/api/auth/settings/payment-gst',
+          '/api/auth/settings/payment',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -2044,6 +2037,76 @@ class _ApiService implements ApiService {
     late PaymentApprovalResponce _value;
     try {
       _value = PaymentApprovalResponce.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<SubmitPaymentResponse> submitPayment(
+    String username,
+    String mobile,
+    String restaurantId,
+    String tableId,
+    String amount,
+    List<MultipartFile> screenshot,
+    String? comments,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = FormData();
+    _data.fields.add(MapEntry(
+      'username',
+      username,
+    ));
+    _data.fields.add(MapEntry(
+      'mobile',
+      mobile,
+    ));
+    _data.fields.add(MapEntry(
+      'restaurantId',
+      restaurantId,
+    ));
+    _data.fields.add(MapEntry(
+      'tableId',
+      tableId,
+    ));
+    _data.fields.add(MapEntry(
+      'amount',
+      amount,
+    ));
+    _data.files.addAll(screenshot.map((i) => MapEntry('screenshot', i)));
+    if (comments != null) {
+      _data.fields.add(MapEntry(
+        'comments',
+        comments,
+      ));
+    }
+    final _options = _setStreamType<SubmitPaymentResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+      contentType: 'multipart/form-data',
+    )
+        .compose(
+          _dio.options,
+          '/api/user/payment/submit',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late SubmitPaymentResponse _value;
+    try {
+      _value = SubmitPaymentResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

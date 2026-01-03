@@ -52,7 +52,7 @@ class AdminInvoiceController extends GetxController {
       order = Get.arguments as AdminOrder;
       hasInvoice.value =
           order!.invoiceId != null && order!.invoiceId!.isNotEmpty;
-      _initControllers();
+      initControllers();
     }
   }
 
@@ -75,7 +75,7 @@ class AdminInvoiceController extends GetxController {
   }
 
   // -------------------- Init --------------------
-  void _initControllers() {
+  void initControllers() {
     if (order == null) return;
 
     userNameCtrl.text = order?.user?.name ?? '';

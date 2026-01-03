@@ -1,15 +1,51 @@
+import 'dart:convert';
 import 'package:dio/dio.dart' as dio;
 
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/settings/payment_gst_response.dart';
 import '../../../../core/models/response_model/restaurant/common_restaurent.dart';
 
+// Model for dynamic charge item
+class ChargeItem {
+  final TextEditingController nameCtrl;
+  final TextEditingController valueCtrl;
+  final Rx<String> type; // 'percentage' or 'amount'
+  final RxBool isActive;
+
+  ChargeItem({
+    String? name,
+    String? value,
+    String? chargeType,
+    bool? active,
+  })  : nameCtrl = TextEditingController(text: name ?? ''),
+        valueCtrl = TextEditingController(text: value ?? ''),
+        type = (chargeType ?? 'percentage').obs,
+        isActive = (active ?? true).obs;
+
+  void dispose() {
+    nameCtrl.dispose();
+    valueCtrl.dispose();
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "name": nameCtrl.text.trim(),
+      "type": type.value,
+      "value": num.tryParse(valueCtrl.text.trim()) ?? 0,
+      "isActive": isActive.value,
+    };
+  }
+}
+
 class AdminProfileController extends GetxController {
   final apiService = DioClient().apiService;
 
   final TextEditingController gstNumberCtrl = TextEditingController();
-  final TextEditingController gstPercentageCtrl = TextEditingController();
   final TextEditingController upiIdCtrl = TextEditingController();
+
+  // Dynamic charges list
+  final RxList<ChargeItem> chargesList = <ChargeItem>[].obs;
+
   final RxList<String> existingQrUrls = <String>[].obs;
   final RxList<PlatformFile> selectedQrImages = <PlatformFile>[].obs;
   final RxList<GstUpiQrConfig> paymentGSTList = <GstUpiQrConfig>[].obs;
@@ -31,8 +67,40 @@ class AdminProfileController extends GetxController {
   @override
   void onReady() {
     super.onReady();
+    // Don't add default charges here - let getPaymentGST handle it
     getPaymentGST();
     loadRestaurantData();
+  }
+
+  @override
+  void onClose() {
+    // Dispose all charge controllers
+    for (var charge in chargesList) {
+      charge.dispose();
+    }
+    super.onClose();
+  }
+
+  /// Add default charges (only Service Charge by default)
+  void addDefaultCharges() {
+    chargesList.add(
+      ChargeItem(name: 'Service Charge', value: '0', chargeType: 'percentage'),
+    );
+  }
+
+  /// Add a new empty charge item
+  void addCharge() {
+    chargesList.add(ChargeItem());
+  }
+
+  /// Remove a charge at specific index
+  void removeCharge(int index) {
+    if (chargesList.length > 1) {
+      chargesList[index].dispose();
+      chargesList.removeAt(index);
+    } else {
+      Helpers.showSnackBar('At least one charge is required');
+    }
   }
 
   /// Load restaurant data from AuthController (from login response)
@@ -151,15 +219,47 @@ class AdminProfileController extends GetxController {
         paymentGSTList.add(res.settings!);
         upiIdCtrl.text = res.settings!.upiId ?? '';
         gstNumberCtrl.text = res.settings!.gstNumber ?? '';
-        gstPercentageCtrl.text = res.settings!.cgstPercentage?.toString() ?? '';
+
+        // Clear existing charges and populate from response
+        for (var charge in chargesList) {
+          charge.dispose();
+        }
+        chargesList.clear();
+
+        if (res.settings!.charges != null &&
+            res.settings!.charges!.isNotEmpty) {
+          for (var charge in res.settings!.charges!) {
+            chargesList.add(
+              ChargeItem(
+                name: charge.name,
+                value: charge.value?.toString(),
+                chargeType: charge.type,
+                active: charge.isActive,
+              ),
+            );
+          }
+        } else {
+          // If no charges in response, add default
+          addDefaultCharges();
+        }
+
         if (res.settings!.upiQrCodeUrl != null &&
             res.settings!.upiQrCodeUrl!.isNotEmpty) {
           existingQrUrls.clear();
           existingQrUrls.add(res.settings!.upiQrCodeUrl!);
         }
+      } else {
+        // If no settings found, add default charge
+        if (chargesList.isEmpty) {
+          addDefaultCharges();
+        }
       }
       Helpers.dismissLoadingWidget();
     } catch (e) {
+      // On error, ensure at least default charge exists
+      if (chargesList.isEmpty) {
+        addDefaultCharges();
+      }
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e);
     }
@@ -192,11 +292,15 @@ class AdminProfileController extends GetxController {
         }
       }
 
+      // Build charges array from dynamic list
+      final chargesJsonList =
+          chargesList.map((charge) => charge.toJson()).toList();
+      final chargesJson = jsonEncode(chargesJsonList);
+
       final res = await apiService.paymentGST(
         upiIdCtrl.text.trim(),
         gstNumberCtrl.text.trim(),
-        int.tryParse(gstPercentageCtrl.text.trim()) ?? 0,
-        int.tryParse(gstPercentageCtrl.text.trim()) ?? 0,
+        chargesJson,
         qrMultipartFile != null ? [qrMultipartFile] : null,
       );
 
@@ -204,10 +308,32 @@ class AdminProfileController extends GetxController {
         paymentGSTList.clear();
         paymentGSTList.add(res.settings!);
 
-        // Update text fields and image after successful save
+        // Update text fields after successful save
         upiIdCtrl.text = res.settings!.upiId ?? '';
         gstNumberCtrl.text = res.settings!.gstNumber ?? '';
-        gstPercentageCtrl.text = res.settings!.cgstPercentage?.toString() ?? '';
+
+        // Clear and update charges list from response
+        for (var charge in chargesList) {
+          charge.dispose();
+        }
+        chargesList.clear();
+
+        if (res.settings!.charges != null &&
+            res.settings!.charges!.isNotEmpty) {
+          for (var charge in res.settings!.charges!) {
+            chargesList.add(
+              ChargeItem(
+                name: charge.name,
+                value: charge.value?.toString(),
+                chargeType: charge.type,
+                active: charge.isActive,
+              ),
+            );
+          }
+        } else {
+          // If no charges in response, add default
+          addDefaultCharges();
+        }
 
         // Update existing QR image URL and clear selected images
         if (res.settings!.upiQrCodeUrl != null &&

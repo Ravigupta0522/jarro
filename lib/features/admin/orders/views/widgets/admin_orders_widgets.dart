@@ -22,7 +22,8 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
           children: [
             Column(
               children: [
-                if (Helpers.isDesktop) const AdminHeaderWidget(),
+                if (Helpers.isDesktop)
+                  const AdminHeaderWidget(showBackButton: false),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
