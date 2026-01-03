@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/core/common/controllers/notification_controller.dart';
 
 import '../../../core/models/response_model/inventory/inventory_response.dart';
 
@@ -18,7 +19,7 @@ class DashboardController extends GetxController {
       prmData = Uri.base.queryParameters['data'];
     } else {
       // comment this line to open admin panel
-      //prmData = '322023439939408761575399';
+      prmData = '322023439939408761575399';
     }
     initializeController();
 
@@ -43,6 +44,8 @@ class DashboardController extends GetxController {
     } else {
       Get.put(UserSocketService(), permanent: true);
     }
+    // Initialize notification controller for both admin and user
+    Get.put(NotificationController(), permanent: true);
   }
 
   void fetchInventory() async {

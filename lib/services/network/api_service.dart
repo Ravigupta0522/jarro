@@ -52,6 +52,8 @@ import '../../core/models/response_model/analytics/revenue_analytics.dart';
 import '../../core/models/response_model/analytics/order_analytics.dart';
 import '../../core/models/response_model/analytics/payment_stats.dart';
 import '../../core/models/response_model/analytics/hourly_trends.dart';
+import '../../core/common/models/CountNotification.dart';
+import '../../core/common/models/NotificationHistory.dart';
 
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
@@ -359,4 +361,14 @@ abstract class ApiService {
     @Path("id") String id,
     @Body() Map<String, dynamic> body,
   );
+
+  @GET("/api/public/notifications/unread-count")
+  Future<CountNotification> getUnreadNotificationCount({
+    @Query("mobileNumber") required String mobileNumber,
+  });
+
+  @GET("/api/public/notifications/history")
+  Future<NotificationHistory> getNotificationHistory({
+    @Query("mobileNumber") required String mobileNumber,
+  });
 }

@@ -1,0 +1,101 @@
+import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/common/controllers/notification_controller.dart';
+import 'package:vfoods/features/notifications/notification_list_screen.dart';
+
+class NotificationIconWithBadge extends StatefulWidget {
+  const NotificationIconWithBadge({
+    super.key,
+    this.onTap,
+    this.iconColor,
+    this.badgeColor,
+    this.iconSize,
+  });
+
+  final VoidCallback? onTap;
+  final Color? iconColor;
+  final Color? badgeColor;
+  final double? iconSize;
+
+  @override
+  State<NotificationIconWithBadge> createState() =>
+      _NotificationIconWithBadgeState();
+}
+
+class _NotificationIconWithBadgeState extends State<NotificationIconWithBadge> {
+  final controller = Get.find<NotificationController>();
+
+  @override
+  void initState() {
+    super.initState();
+    // Fetch notification count when widget is built
+    controller.getUnreadNotificationCount();
+  }
+
+  void _handleTap() {
+    if (widget.onTap != null) {
+      widget.onTap!();
+    } else {
+      // Default action: Open notification list screen
+      Get.to(() => const NotificationListScreen());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: _handleTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Icon(
+              Icons.notifications,
+              color: widget.iconColor ?? AppColors.primary,
+              size: widget.iconSize ?? 24,
+            ),
+            // Unread count badge - Show only when count > 0
+            Obx(() {
+              final count = controller.unreadCount.value;
+
+              // Hide badge if count is 0
+              if (count == 0) return const SizedBox.shrink();
+
+              return Positioned(
+                right: -6,
+                top: -6,
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  constraints: const BoxConstraints(
+                    minWidth: 18,
+                    minHeight: 18,
+                  ),
+                  decoration: BoxDecoration(
+                    color: widget.badgeColor ?? AppColors.red,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColors.white,
+                      width: 1.5,
+                    ),
+                  ),
+                  child: Center(
+                    child: Text(
+                      count > 99 ? '99+' : count.toString(),
+                      style: const TextStyle(
+                        color: AppColors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        height: 1,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+}
