@@ -15,7 +15,7 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
       body: Column(
         children: [
           // Fixed Admin Header (desktop only)
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
 
           // Scrollable content below header
           Expanded(

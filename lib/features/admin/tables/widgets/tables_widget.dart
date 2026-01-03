@@ -13,7 +13,7 @@ class TablesWidget extends GetView<TablesController> {
       backgroundColor: AppColors.white,
       body: Column(
         children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
           Expanded(
             child: SingleChildScrollView(
               child: Column(
