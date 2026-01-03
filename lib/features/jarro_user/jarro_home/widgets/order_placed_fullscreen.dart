@@ -10,14 +10,14 @@ class OrderPlacedFullScreen extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 _buildAnimation(),
-                verticalSpace30,
+                verticalSpace24,
                 _buildTitle(),
-                verticalSpace10,
+                verticalSpace8,
                 _buildSubtitle(),
                 verticalSpace30,
                 _buildContinueButton(context),
@@ -32,41 +32,50 @@ class OrderPlacedFullScreen extends StatelessWidget {
   /// ---------------- UI METHODS ----------------
 
   Widget _buildAnimation() {
-    return Lottie.asset(
-      Assets.lottie.orderPlaced.path,
-      width: 240,
-      height: 240,
-      repeat: false,
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.primary.withOpacity(0.08),
+      ),
+      child: Lottie.asset(
+        Assets.lottie.orderPlaced.path,
+        width: 200,
+        height: 200,
+        repeat: false,
+      ),
     );
   }
 
   Widget _buildTitle() {
-    return const Text(
-      'Order Placed 🎉',
-      style: TextStyle(
-        fontSize: 30,
-        fontWeight: FontWeight.bold,
-        color: Colors.black87,
-        letterSpacing: 0.5,
-      ),
+    return Text(
+      'Order Placed Successfully 🎉',
       textAlign: TextAlign.center,
+      style: f24BoldBlack.copyWith(
+        letterSpacing: 0.4,
+      ),
     );
   }
 
   Widget _buildSubtitle() {
     return Text(
-      'Woohoo! Your delicious order is on its way 🍴\nSit back & relax while we prepare it.',
+      'Thank you for your order!\nWe’re preparing it fresh and it’ll reach you soon 🍽️',
       textAlign: TextAlign.center,
-      style: f16RegularBlack.copyWith(color: AppColors.black54, height: 1.4),
+      style: f14RegularGrey.copyWith(
+        height: 1.5,
+      ),
     );
   }
 
   Widget _buildContinueButton(BuildContext context) {
     return SizedBox(
       width: double.infinity,
+      height: 52,
       child: PrimaryButton(
-        text: 'Continue',
-        onPressed: () => Navigator.of(context).pop(),
+        text: 'Back to Home',
+        onPressed: () {
+          Navigator.of(context).popUntil((route) => route.isFirst);
+        },
       ),
     );
   }

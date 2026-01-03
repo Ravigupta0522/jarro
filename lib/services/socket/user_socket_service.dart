@@ -8,7 +8,6 @@ import 'package:vfoods/core/models/response_model/user_order/socket_user_model.d
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/user%20payment/controller/payment_controller.dart';
 import 'package:vfoods/features/jarro_user/user%20payment/user_payment.dart';
-import 'package:vfoods/features/jarro_user/feedback/widgets/feedback_dialog.dart';
 
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
@@ -92,13 +91,6 @@ class UserSocketService extends GetxService {
           binding: BindingsBuilder.put(() => UserPaymentController()),
         );
       }
-    }
-
-    // Show feedback dialog when order is completed (after payment)
-    if (order.status == OrderStatus.ready) {
-      Future.delayed(const Duration(milliseconds: 500), () {
-        FeedbackDialog.show();
-      });
     }
   }
 
