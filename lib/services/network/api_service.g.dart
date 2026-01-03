@@ -1412,8 +1412,7 @@ class _ApiService implements ApiService {
   Future<PaymentGstResponse> paymentGST(
     String? upiId,
     String? gstNumber,
-    int? cgstPercentage,
-    int? sgstPercentage,
+    String? charges,
     List<MultipartFile>? qrCode,
   ) async {
     final _extra = <String, dynamic>{};
@@ -1433,16 +1432,10 @@ class _ApiService implements ApiService {
         gstNumber,
       ));
     }
-    if (cgstPercentage != null) {
+    if (charges != null) {
       _data.fields.add(MapEntry(
-        'cgstPercentage',
-        cgstPercentage.toString(),
-      ));
-    }
-    if (sgstPercentage != null) {
-      _data.fields.add(MapEntry(
-        'sgstPercentage',
-        sgstPercentage.toString(),
+        'charges',
+        charges,
       ));
     }
     if (qrCode != null) {
@@ -1456,7 +1449,7 @@ class _ApiService implements ApiService {
     )
         .compose(
           _dio.options,
-          '/api/auth/settings/payment-gst',
+          '/api/auth/settings/payment',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -1489,7 +1482,7 @@ class _ApiService implements ApiService {
     )
         .compose(
           _dio.options,
-          '/api/auth/settings/payment-gst',
+          '/api/auth/settings/payment',
           queryParameters: queryParameters,
           data: _data,
         )

@@ -265,17 +265,16 @@ abstract class ApiService {
     @Body() Map<String, dynamic> body,
   );
 
-  @POST("/api/auth/settings/payment-gst")
+  @POST("/api/auth/settings/payment")
   @MultiPart()
   Future<PaymentGstResponse> paymentGST(
     @Part(name: "upiId") String? upiId,
     @Part(name: "gstNumber") String? gstNumber,
-    @Part(name: "cgstPercentage") int? cgstPercentage,
-    @Part(name: "sgstPercentage") int? sgstPercentage,
+    @Part(name: "charges") String? charges,
     @Part(name: "qrCode") List<MultipartFile>? qrCode,
   );
 
-  @GET("/api/auth/settings/payment-gst")
+  @GET("/api/auth/settings/payment")
   Future<PaymentGstResponse> getPaymentGST();
 
   @POST("/api/auth/settings/logo")

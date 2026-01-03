@@ -11,7 +11,7 @@ class SettingScreen extends GetView<AdminProfileController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return SettinsWidget();
+          return AdminSetting();
         },
       ),
     );
