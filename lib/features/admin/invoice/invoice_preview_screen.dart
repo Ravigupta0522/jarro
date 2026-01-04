@@ -16,11 +16,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
       backgroundColor: AppColors.white,
       body: Column(
         children: [
-          if (Helpers.isDesktop)
-            const AdminHeaderWidget()
-          else
-            _buildHeader(context),
-
+          if (Helpers.isDesktop) const AdminHeaderWidget(),
           // Main Content
           Expanded(
             child: FutureBuilder<Uint8List>(
@@ -62,7 +58,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
     pdf.addPage(
       pw.Page(
         pageFormat:
-            const PdfPageFormat(80 * 2.83, double.infinity, marginAll: 12),
+            const PdfPageFormat(80 * 2.83, double.infinity, marginAll: 5),
         build: (context) {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.center,
@@ -622,6 +618,8 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                   borderRadius: BorderRadius.circular(12),
                   child: PdfPreview(
                     build: (format) async => pdfData,
+                    maxPageWidth: 350,
+                    dpi: 300,
                     canChangePageFormat: false,
                     canChangeOrientation: false,
                     allowPrinting: false,
@@ -700,6 +698,8 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
               borderRadius: BorderRadius.circular(12),
               child: PdfPreview(
                 build: (format) async => pdfData,
+                maxPageWidth: 350,
+                dpi: 300,
                 canChangePageFormat: false,
                 canChangeOrientation: false,
                 allowPrinting: false,

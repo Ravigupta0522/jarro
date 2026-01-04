@@ -10,6 +10,8 @@ import 'package:vfoods/features/jarro_user/user%20payment/controller/payment_con
 import 'package:vfoods/features/jarro_user/user%20payment/user_payment.dart';
 import 'package:vfoods/core/models/response_model/payments/socket_payment_model.dart';
 import 'package:vfoods/features/jarro_user/user%20payment/widgets/payment_status_dialog.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/user_invoice_screen.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/controller/user_invoice_controller.dart';
 
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
@@ -112,9 +114,63 @@ class UserSocketService extends GetxService {
         }
         break;
 
+      case 'invoice_generated':
+        // Call getUserOrders API to refresh order data
+        if (Get.isRegistered<OrderHistoryController>()) {
+          await Get.find<OrderHistoryController>()
+              .getOrderHistory(isFirstTime: true);
+        }
+
+        // Show invoice generated dialog
+        _showInvoiceGeneratedDialog(
+          message: data['message'] ?? 'Your invoice has been generated',
+          orderId: data['orderId'],
+          invoiceId: data['invoiceId'],
+        );
+        break;
+
       default:
         break;
     }
+  }
+
+  void _showInvoiceGeneratedDialog({
+    required String message,
+    String? orderId,
+    String? invoiceId,
+  }) {
+    Get.dialog(
+      AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Row(
+          children: [
+            const Icon(Icons.receipt_long, color: AppColors.green, size: 28),
+            horizontalSpace8,
+            const Expanded(
+              child: Text(
+                AppStrings.invoiceGenerated,
+                style: TextStyle(fontSize: 18),
+              ),
+            ),
+          ],
+        ),
+        content: Text(message, style: f16RegularBlack),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Get.back(); // Close dialog
+              // Navigate to invoice screen
+              Get.to(
+                () => const UserInvoiceScreen(),
+                binding: BindingsBuilder.put(() => UserInvoiceController()),
+              );
+            },
+            child: const Text(AppStrings.showInvoice),
+          ),
+        ],
+      ),
+      barrierDismissible: false,
+    );
   }
 
   void reconnectWithNewCredentials(String mobile, String name) {
