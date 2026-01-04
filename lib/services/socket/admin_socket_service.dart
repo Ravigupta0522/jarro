@@ -136,6 +136,8 @@ class AdminSocketService extends GetxService {
         tableNumber: socketPayment.tableName,
       ),
       amount: double.tryParse(socketPayment.amount ?? '0')?.toInt() ?? 0,
+      screenshotUrl: socketPayment.screenshotUrl,
+      comments: socketPayment.comments,
       status: 'pending_verification',
       submittedAt: DateTime.now(),
     );
