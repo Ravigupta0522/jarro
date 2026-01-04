@@ -56,7 +56,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
                         summary(order.specialInstructions!),
                     ],
                   );
-                }).toList(),
+                }),
 
                 // Add more items button (only show once)
                 buildCard(

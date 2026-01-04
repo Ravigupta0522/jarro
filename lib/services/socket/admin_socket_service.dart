@@ -8,13 +8,17 @@ import 'package:vfoods/core/models/response_model/user_order/socket_order_model.
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/new_order_dialog_widget.dart';
 import 'package:vfoods/features/admin/admin_payments/controller/payments_controller.dart';
+import 'package:vfoods/features/admin/admin_payments/views/widgets/new_payment_dialog_widget.dart';
 import 'package:vfoods/core/models/response_model/payments/socket_payment_model.dart';
+import 'package:vfoods/core/models/response_model/payments/get_payment_res.dart';
 
 class AdminSocketService extends GetxService {
   static AdminSocketService get instance => Get.find<AdminSocketService>();
   late IO.Socket socket;
   RxBool isConnected = false.obs;
   RxBool isNewOrderDialogOpen = false.obs;
+  RxBool isNewPaymentDialogOpen = false.obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -82,17 +86,58 @@ class AdminSocketService extends GetxService {
           isNewOrderDialogOpen.value = false;
         });
         break;
+
       case 'new_payment_submission':
-        final payment = NewPaymentSubmissionSocketModel.fromJson(data);
+        // Prevent duplicate dialogs
+        if (isNewPaymentDialogOpen.value) {
+          log('Payment dialog already open, ignoring duplicate event');
+          return;
+        }
+
+        // Refresh payment list if controller is registered
         if (Get.isRegistered<AdminPaymentsController>()) {
+          Get.find<AdminPaymentsController>().selectedStatus.value = null;
           Get.find<AdminPaymentsController>()
               .getPaymentSubmissions(isRefresh: true);
         }
-        Helpers.showSnackBar(
-          payment.message ?? "New payment submission received",
-        );
+
+        NewPaymentSubmissionSocketModel socketPayment =
+            NewPaymentSubmissionSocketModel.fromJson(data);
+
+        // Set flag before showing dialog
+        isNewPaymentDialogOpen.value = true;
+
+        // Show dialog with socket data only
+        Get.dialog(
+          NewPaymentDialogWidget(
+            payment: _createPaymentFromSocket(socketPayment),
+          ),
+          barrierDismissible: false,
+        ).then((_) {
+          // Clear flag when dialog is closed
+          isNewPaymentDialogOpen.value = false;
+        });
         break;
       default:
     }
+  }
+
+  // Helper method to create PaymentSubmission from socket data
+  PaymentSubmission _createPaymentFromSocket(
+      NewPaymentSubmissionSocketModel socketPayment) {
+    return PaymentSubmission(
+      id: socketPayment.submissionId,
+      user: PaymentUser(
+        name: socketPayment.userName,
+        mobile: socketPayment.userMobile,
+      ),
+      tableId: PaymentTableId(
+        id: socketPayment.tableId,
+        tableNumber: socketPayment.tableName,
+      ),
+      amount: double.tryParse(socketPayment.amount ?? '0')?.toInt() ?? 0,
+      status: 'pending_verification',
+      submittedAt: DateTime.now(),
+    );
   }
 }

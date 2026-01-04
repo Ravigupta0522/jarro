@@ -154,12 +154,7 @@ class MyCartScreen extends GetView<UserOrderController> {
                         style: f14RegularGrey),
                     verticalSpace5,
                     if (menuItem.variant != null)
-                      Text(
-                        " ${menuItem.variant!.label} / ${menuItem.variant!.quantityDesc} ",
-                        style: f14RegularGrey,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      _buildVariantSection(menuItem),
                     verticalSpace5,
                     Text(
                       "₹${menuItem.price.toStringAsFixed(2)}",
@@ -233,6 +228,61 @@ class MyCartScreen extends GetView<UserOrderController> {
         ),
       ],
     );
+  }
+
+  // ------------------- Variant Section -------------------
+  Widget _buildVariantSection(CartMenuItem menuItem) {
+    // Check if the original menu item has multiple variants
+    final originalMenuItem =
+        controller.menuList.firstWhereOrNull((item) => item.id == menuItem.id);
+    final hasMultipleVariants = originalMenuItem?.variants != null &&
+        originalMenuItem!.variants!.length > 1;
+
+    if (hasMultipleVariants) {
+      // Show editable variant with green background and edit icon
+      return GestureDetector(
+        onTap: () => controller.openVariantSheetForCartItem(menuItem),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: AppColors.green.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(
+              color: AppColors.green.withOpacity(0.3),
+              width: 1,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                "${menuItem.variant!.label} / ${menuItem.variant!.quantityDesc}",
+                style: f14RegularGrey.copyWith(
+                  color: AppColors.green,
+                  fontWeight: FontWeight.w600,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              horizontalSpace4,
+              const Icon(
+                Icons.edit_outlined,
+                size: 14,
+                color: AppColors.green,
+              ),
+            ],
+          ),
+        ),
+      );
+    } else {
+      // Show simple text for single variant items
+      return Text(
+        "${menuItem.variant!.label} / ${menuItem.variant!.quantityDesc}",
+        style: f14RegularGrey,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      );
+    }
   }
 
   // ------------------- Add More Item Row -------------------
