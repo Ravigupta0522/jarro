@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
-import 'package:vfoods/core/common/controllers/notification_controller.dart';
+import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
 
 import '../../../core/models/response_model/inventory/inventory_response.dart';
 

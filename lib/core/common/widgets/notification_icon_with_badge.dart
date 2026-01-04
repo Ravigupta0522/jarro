@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/common/controllers/notification_controller.dart';
-import 'package:vfoods/features/notifications/notification_list_screen.dart';
+import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/widgets/notification_widgets.dart';
 
 class NotificationIconWithBadge extends StatefulWidget {
   const NotificationIconWithBadge({
@@ -40,8 +40,8 @@ class _NotificationIconWithBadgeState extends State<NotificationIconWithBadge> {
     if (widget.onTap != null) {
       widget.onTap!();
     } else {
-      // Default action: Open notification list screen
-      Get.to(() => const NotificationListScreen());
+      // Default action: Open notification screen
+      Get.to(() => const NotificationScreen());
     }
   }
 
