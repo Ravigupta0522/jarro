@@ -38,7 +38,7 @@ class SocketUserOrderStatus {
         orderNumber: json["orderNumber"],
         status: OrderStatusX.fromString(json["status"] ?? ""),
         message: json["message"],
-        amount: json["amount"]?.toDouble(),
+        amount: (json["amount"] as num?)?.toDouble(),
         tableNumber: json["tableNumber"],
         timestamp: json["timestamp"] == null
             ? null

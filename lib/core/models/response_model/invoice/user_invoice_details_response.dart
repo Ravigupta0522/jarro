@@ -110,16 +110,43 @@ class Charges {
     this.grandTotal,
   });
 
-  factory Charges.fromJson(Map<String, dynamic> json) => Charges(
-        subTotal: json["subTotal"],
-        taxes: json["taxes"] == null
-            ? []
-            : List<Tax>.from(json["taxes"]!.map((x) => Tax.fromJson(x))),
-        serviceCharge: json["serviceCharge"],
-        tableCharge: json["tableCharge"],
-        discount: json["discount"],
-        grandTotal: json["grandTotal"],
-      );
+  factory Charges.fromJson(Map<String, dynamic> json) {
+    // Parse appliedCharges and convert to taxes
+    List<Tax>? parsedTaxes;
+    num? parsedServiceCharge;
+
+    if (json["appliedCharges"] != null) {
+      parsedTaxes = [];
+      for (var charge in json["appliedCharges"]) {
+        // Convert percentage type charges to Tax objects
+        if (charge["type"] == "percentage") {
+          parsedTaxes.add(Tax(
+            name: charge["name"],
+            percentage: charge["value"],
+            amount: charge["amount"],
+            id: charge["_id"],
+          ));
+        }
+        // Extract service charge
+        else if (charge["type"] == "amount" &&
+            charge["name"]?.toString().toLowerCase().contains("service") ==
+                true) {
+          parsedServiceCharge = charge["amount"];
+        }
+      }
+    } else if (json["taxes"] != null) {
+      parsedTaxes = List<Tax>.from(json["taxes"]!.map((x) => Tax.fromJson(x)));
+    }
+
+    return Charges(
+      subTotal: json["subTotal"],
+      taxes: parsedTaxes,
+      serviceCharge: parsedServiceCharge ?? json["serviceCharge"],
+      tableCharge: json["tableCharge"],
+      discount: json["discount"],
+      grandTotal: json["grandTotal"],
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         "subTotal": subTotal,

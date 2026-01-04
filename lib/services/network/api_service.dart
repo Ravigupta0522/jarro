@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
-import 'package:vfoods/core/common/models/common_response.dart';
+import 'package:vfoods/core/models/common_response.dart';
 import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
 import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
@@ -20,7 +20,7 @@ import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart
 import 'package:vfoods/core/models/response_model/auth/verify_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
-import 'package:vfoods/core/common/models/bulk_upload_response.dart';
+import 'package:vfoods/core/models/bulk_upload_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
 import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
 import 'package:vfoods/core/models/response_model/inventory/inventory_response.dart';

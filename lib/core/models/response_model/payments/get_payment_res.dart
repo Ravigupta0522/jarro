@@ -73,10 +73,26 @@ class PaymentPagination {
 
   factory PaymentPagination.fromJson(Map<String, dynamic> json) =>
       PaymentPagination(
-        page: json["page"],
-        limit: json["limit"],
-        totalPages: json["totalPages"],
-        totalCount: json["totalCount"],
+        page: json["page"] == null
+            ? null
+            : (json["page"] is int
+                ? json["page"]
+                : (json["page"] as num).toInt()),
+        limit: json["limit"] == null
+            ? null
+            : (json["limit"] is int
+                ? json["limit"]
+                : (json["limit"] as num).toInt()),
+        totalPages: json["totalPages"] == null
+            ? null
+            : (json["totalPages"] is int
+                ? json["totalPages"]
+                : (json["totalPages"] as num).toInt()),
+        totalCount: json["totalCount"] == null
+            ? null
+            : (json["totalCount"] is int
+                ? json["totalCount"]
+                : (json["totalCount"] as num).toInt()),
       );
 
   Map<String, dynamic> toJson() => {
@@ -132,7 +148,7 @@ class PaymentSubmission {
         tableId: json["tableId"] == null
             ? null
             : PaymentTableId.fromJson(json["tableId"]),
-        amount: json["amount"]?.toDouble(),
+        amount: (json["amount"] as num?)?.toDouble(),
         screenshotUrl: json["screenshotUrl"],
         comments: json["comments"],
         status: json["status"],

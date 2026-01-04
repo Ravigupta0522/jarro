@@ -80,10 +80,18 @@ class UserSocketService extends GetxService {
                 : Get.put(OrderHistoryController());
         await orderHistoryController.getOrderHistory(isFirstTime: true);
 
-        // Show payment screen when order is delivered
-        if (order.status == OrderStatus.delivered &&
+        // Show dialog when order is cancelled
+        if (order.status == OrderStatus.cancelled) {
+          _showOrderCancelledDialog(
+            message: order.message ?? 'Your order has been cancelled',
+            amount: order.amount,
+            tableNumber: order.tableNumber,
+          );
+        }
+        // Show payment screen when order is delivered and no orders are pending
+        else if (order.status == OrderStatus.delivered &&
             !orderHistoryController.isAnyOrderPending) {
-          Get.to(
+          Get.offAll(
             () => const UserPaymentScreen(),
             binding: BindingsBuilder.put(() => UserPaymentController()),
           );
@@ -99,22 +107,107 @@ class UserSocketService extends GetxService {
               statusUpdate.status ?? 'pending';
         }
 
-        // Show verification dialog
+        // Refresh order history to reflect changes
+        OrderHistoryController orderHistoryController =
+            Get.isRegistered<OrderHistoryController>()
+                ? Get.find<OrderHistoryController>()
+                : Get.put(OrderHistoryController());
+        await orderHistoryController.getOrderHistory(isFirstTime: true);
+
+        // Show dialog for both verified and rejected
         PaymentStatusDialog.show(
           status: statusUpdate.status ?? 'pending',
           message: statusUpdate.message ?? "Payment status updated",
           rejectionReason: statusUpdate.rejectionReason,
         );
+        break;
 
-        // Refresh order history to reflect changes (like order completion)
+      case 'invoiceGenerated':
+        // Call getUserOrders API to refresh order data
         if (Get.isRegistered<OrderHistoryController>()) {
-          Get.find<OrderHistoryController>().getOrderHistory(isFirstTime: true);
+          await Get.find<OrderHistoryController>()
+              .getOrderHistory(isFirstTime: true);
         }
+
+        // Close any existing dialog
+        if (Get.isDialogOpen ?? false) {
+          Get.back();
+        }
+
+        // Show payment verified dialog with invoice button
+        PaymentStatusDialog.show(
+          status: 'verified',
+          message: data['message'] ??
+              'Your payment has been verified and invoice generated!',
+          invoiceId: data['invoiceId'],
+        );
         break;
 
       default:
         break;
     }
+  }
+
+  void _showOrderCancelledDialog({
+    required String message,
+    num? amount,
+    String? tableNumber,
+  }) {
+    Get.dialog(
+      barrierDismissible: false,
+      PopScope(
+        canPop: false,
+        child: AlertDialog(
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: Row(
+            children: [
+              const Icon(Icons.cancel, color: AppColors.red, size: 28),
+              horizontalSpace8,
+              const Expanded(
+                child: Text(
+                  'Order Cancelled',
+                  style: TextStyle(fontSize: 18),
+                ),
+              ),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(message, style: f16RegularBlack),
+              if (amount != null) ...[
+                verticalSpace12,
+                Text(
+                  'Amount: ₹${amount.toStringAsFixed(2)}',
+                  style: f14RegularBlack,
+                ),
+              ],
+              if (tableNumber != null) ...[
+                verticalSpace8,
+                Text(
+                  'Table: $tableNumber',
+                  style: f14RegularBlack,
+                ),
+              ],
+            ],
+          ),
+          actions: [
+            ElevatedButton(
+              onPressed: () {
+                Get.back(); // Close dialog
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: AppColors.white,
+              ),
+              child: const Text('OK'),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void reconnectWithNewCredentials(String mobile, String name) {

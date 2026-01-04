@@ -75,7 +75,7 @@ class Data {
         user: json["user"] == null ? null : User.fromJson(json["user"]),
         restaurantId: json["restaurantId"],
         tableId: json["tableId"],
-        amount: json["amount"]?.toDouble(),
+        amount: (json["amount"] as num?)?.toDouble(),
         screenshotUrl: json["screenshotUrl"],
         comments: json["comments"],
         status: json["status"],

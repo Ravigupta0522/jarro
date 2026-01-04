@@ -127,14 +127,14 @@ class Charges {
   });
 
   factory Charges.fromJson(Map<String, dynamic> json) => Charges(
-        subTotal: json["subTotal"]?.toDouble(),
+        subTotal: (json["subTotal"] as num?)?.toDouble(),
         taxes: json["taxes"] == null
             ? []
             : List<Tax>.from(json["taxes"]!.map((x) => Tax.fromJson(x))),
-        serviceCharge: json["serviceCharge"]?.toDouble(),
-        tableCharge: json["tableCharge"]?.toDouble(),
-        discount: json["discount"]?.toDouble(),
-        grandTotal: json["grandTotal"]?.toDouble(),
+        serviceCharge: (json["serviceCharge"] as num?)?.toDouble(),
+        tableCharge: (json["tableCharge"] as num?)?.toDouble(),
+        discount: (json["discount"] as num?)?.toDouble(),
+        grandTotal: (json["grandTotal"] as num?)?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -164,8 +164,8 @@ class Tax {
 
   factory Tax.fromJson(Map<String, dynamic> json) => Tax(
         name: json["name"],
-        percentage: json["percentage"],
-        amount: json["amount"]?.toDouble(),
+        percentage: (json["percentage"] as num?)?.toInt(),
+        amount: (json["amount"] as num?)?.toDouble(),
         id: json["_id"],
       );
 
@@ -201,9 +201,9 @@ class Item {
         menuItemId: json["menuItemId"],
         name: json["name"],
         variantLabel: json["variantLabel"],
-        quantity: json["quantity"],
-        priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
-        total: json["total"]?.toDouble(),
+        quantity: (json["quantity"] as num?)?.toInt(),
+        priceAtOrderTime: (json["priceAtOrderTime"] as num?)?.toDouble(),
+        total: (json["total"] as num?)?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -287,10 +287,18 @@ class Pagination {
   });
 
   factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
-        page: json["page"],
-        limit: json["limit"],
-        totalPages: json["totalPages"],
-        totalCount: json["totalCount"],
+        page: json["page"] is int
+            ? json["page"]
+            : (json["page"] as num?)?.toInt(),
+        limit: json["limit"] is int
+            ? json["limit"]
+            : (json["limit"] as num?)?.toInt(),
+        totalPages: json["totalPages"] is int
+            ? json["totalPages"]
+            : (json["totalPages"] as num?)?.toInt(),
+        totalCount: json["totalCount"] is int
+            ? json["totalCount"]
+            : (json["totalCount"] as num?)?.toInt(),
       );
 
   Map<String, dynamic> toJson() => {

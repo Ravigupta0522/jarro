@@ -152,7 +152,7 @@ class InvoiceItem {
 
 class Charges {
   double? subTotal;
-  List<dynamic>? taxes;
+  List<Tax>? taxes;
   double? serviceCharge;
   double? tableCharge;
   double? discount;
@@ -168,23 +168,53 @@ class Charges {
   });
 
   factory Charges.fromJson(Map<String, dynamic> json) => Charges(
-        subTotal: json["subTotal"]?.toDouble(),
+        subTotal: (json["subTotal"] as num?)?.toDouble(),
         taxes: json["taxes"] == null
             ? []
-            : List<dynamic>.from(json["taxes"]!.map((x) => x)),
-        serviceCharge: json["serviceCharge"]?.toDouble(),
-        tableCharge: json["tableCharge"]?.toDouble(),
-        discount: json["discount"]?.toDouble(),
-        grandTotal: json["grandTotal"]?.toDouble(),
+            : List<Tax>.from(json["taxes"]!.map((x) => Tax.fromJson(x))),
+        serviceCharge: (json["serviceCharge"] as num?)?.toDouble(),
+        tableCharge: (json["tableCharge"] as num?)?.toDouble(),
+        discount: (json["discount"] as num?)?.toDouble(),
+        grandTotal: (json["grandTotal"] as num?)?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
         "subTotal": subTotal,
-        "taxes": taxes == null ? [] : List<dynamic>.from(taxes!.map((x) => x)),
+        "taxes": taxes == null
+            ? []
+            : List<dynamic>.from(taxes!.map((x) => x.toJson())),
         "serviceCharge": serviceCharge,
         "tableCharge": tableCharge,
         "discount": discount,
         "grandTotal": grandTotal,
+      };
+}
+
+class Tax {
+  String? name;
+  num? percentage;
+  num? amount;
+  String? id;
+
+  Tax({
+    this.name,
+    this.percentage,
+    this.amount,
+    this.id,
+  });
+
+  factory Tax.fromJson(Map<String, dynamic> json) => Tax(
+        name: json["name"],
+        percentage: json["percentage"],
+        amount: json["amount"],
+        id: json["_id"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "percentage": percentage,
+        "amount": amount,
+        "_id": id,
       };
 }
 

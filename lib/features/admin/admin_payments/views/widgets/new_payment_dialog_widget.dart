@@ -40,6 +40,16 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
             ),
             child: Column(
               children: [
+                // ❌ Close Button
+                Align(
+                  alignment: Alignment.topRight,
+                  child: IconButton(
+                    icon: const Icon(Icons.close, color: Colors.grey),
+                    onPressed: () => Get.back(),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
+                  ),
+                ),
                 // 🔼 Scrollable Content
                 Expanded(
                   child: SingleChildScrollView(

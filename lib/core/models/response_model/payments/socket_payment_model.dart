@@ -7,6 +7,8 @@ class NewPaymentSubmissionSocketModel {
   final String? tableName;
   final String? amount;
   final String? message;
+  final String? screenshotUrl;
+  final String? comments;
 
   NewPaymentSubmissionSocketModel({
     this.submissionId,
@@ -16,6 +18,8 @@ class NewPaymentSubmissionSocketModel {
     this.tableName,
     this.amount,
     this.message,
+    this.screenshotUrl,
+    this.comments,
   });
 
   factory NewPaymentSubmissionSocketModel.fromJson(Map<String, dynamic> json) =>
@@ -27,6 +31,8 @@ class NewPaymentSubmissionSocketModel {
         tableName: json["tableName"],
         amount: json["amount"],
         message: json["message"],
+        screenshotUrl: json["screenshotUrl"],
+        comments: json["comments"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -37,6 +43,8 @@ class NewPaymentSubmissionSocketModel {
         "tableName": tableName,
         "amount": amount,
         "message": message,
+        "screenshotUrl": screenshotUrl,
+        "comments": comments,
       };
 }
 

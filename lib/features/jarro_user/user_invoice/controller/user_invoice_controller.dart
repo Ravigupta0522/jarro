@@ -9,6 +9,15 @@ class UserInvoiceController extends GetxController {
   final selectedInvoiceDetails = Rxn<InvoiceData>();
   final loading = false.obs;
 
+  @override
+  void onInit() {
+    super.onInit();
+    final mobile = StorageService().userMobile;
+    if (mobile != null) {
+      fetchInvoices(mobile);
+    }
+  }
+
   Future<void> fetchInvoices(String mobile) async {
     try {
       loading.value = true;

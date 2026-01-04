@@ -477,6 +477,8 @@ class AppStrings {
   static const String submittedOn = "Submitted On";
   static const String submitPaymentProof = "Submit Payment Proof";
   static const String payment = "Payment";
+  static const String invoiceGenerated = "Invoice Generated";
+  static const String showInvoice = "Show Invoice";
 
   //error handler
   static const String someThingWentWrong =
