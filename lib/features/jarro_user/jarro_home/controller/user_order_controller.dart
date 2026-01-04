@@ -39,6 +39,25 @@ class UserOrderController extends GetxController {
   void onReady() {
     super.onReady();
     getQrResponse();
+    _checkAndSetParentOrderId();
+  }
+
+  /// Automatically set parent order ID if there's an active order
+  void _checkAndSetParentOrderId() {
+    if (orderHistoryController.isAnyOrderPending) {
+      final activeOrder = orderHistoryController.orderHistory.firstWhereOrNull(
+        (order) =>
+            order.status == OrderStatus.pending ||
+            order.status == OrderStatus.preparing ||
+            order.status == OrderStatus.ready,
+      );
+      if (activeOrder != null) {
+        final correctParentOrderId =
+            activeOrder.parentOrderId ?? activeOrder.id;
+        parentOrderId.value = correctParentOrderId;
+        log("🔄 Auto-detected active order, set parent order ID: ${parentOrderId.value}");
+      }
+    }
   }
 
   Future<void> getMenuList({String? categoryId}) async {
@@ -108,7 +127,9 @@ class UserOrderController extends GetxController {
       log("📌 prmData: ${dashboardController.prmData}");
       log("📌 Table Info Response: $res");
       getMenuList();
-      orderHistoryController.getOrderHistory();
+      await orderHistoryController.getOrderHistory();
+      // Check and set parent order ID after order history is fetched
+      _checkAndSetParentOrderId();
     } catch (e) {
       loading(false);
       ErrorHandler.handleError(e);
@@ -142,7 +163,8 @@ class UserOrderController extends GetxController {
               order.status == OrderStatus.ready,
         );
         if (activeOrder != null) {
-          parentOrderId.value = activeOrder.id;
+          // Use the parent order ID if it exists, otherwise use the order ID itself
+          parentOrderId.value = activeOrder.parentOrderId ?? activeOrder.id;
           log("🔄 Auto-set parent order ID: ${parentOrderId.value}");
         }
       }
@@ -193,6 +215,9 @@ class UserOrderController extends GetxController {
   }
 
   void onAddPressed(MenuItem menuItem) {
+    // Ensure parent order ID is set if there's an active order
+    _checkAndSetParentOrderId();
+
     // Check if item has variants
     if (menuItem.variants == null || menuItem.variants!.isEmpty) {
       log("⚠️ No variants available for ${menuItem.name}");

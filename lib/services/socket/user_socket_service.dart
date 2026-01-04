@@ -82,7 +82,7 @@ class UserSocketService extends GetxService {
                 : Get.put(OrderHistoryController());
         await orderHistoryController.getOrderHistory(isFirstTime: true);
 
-        // Show payment screen when order is delivered
+        // Show payment screen when order is delivered and no orders are pending
         if (order.status == OrderStatus.delivered &&
             !orderHistoryController.isAnyOrderPending) {
           Get.offAll(
