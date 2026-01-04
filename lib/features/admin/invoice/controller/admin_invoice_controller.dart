@@ -131,14 +131,14 @@ class AdminInvoiceController extends GetxController {
       );
 
       final request = req.CreateInvoicesRequest(
-        parentOrderId: order!.id,
-        tableId: order!.tableId?.id ?? order!.tableId?.tableNumber,
-        user: req.User(
-          name: userNameCtrl.text,
-          mobile: userMobileCtrl.text,
-        ),
-        payment: payment,
-      );
+          parentOrderId: order!.id,
+          tableId: order!.tableId?.id ?? order!.tableId?.tableNumber,
+          user: req.User(
+            name: userNameCtrl.text,
+            mobile: userMobileCtrl.text,
+          ),
+          payment: payment,
+          discount: double.tryParse(discountCtrl.text) ?? 0.0);
 
       final response = await apiService.createInvoice(request);
       invoices.add(response);

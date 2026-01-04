@@ -16,6 +16,7 @@ class CreateInvoicesRequest {
   User? user;
   List<InvoiceOrderItem>? items;
   Payment? payment;
+  double? discount;
 
   CreateInvoicesRequest({
     this.parentOrderId,
@@ -23,6 +24,7 @@ class CreateInvoicesRequest {
     this.user,
     this.items,
     this.payment,
+    this.discount,
   });
 
   factory CreateInvoicesRequest.fromJson(Map<String, dynamic> json) =>
@@ -36,6 +38,7 @@ class CreateInvoicesRequest {
                 json["items"]!.map((x) => InvoiceOrderItem.fromJson(x))),
         payment:
             json["payment"] == null ? null : Payment.fromJson(json["payment"]),
+        discount: json["discount"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -46,6 +49,7 @@ class CreateInvoicesRequest {
             ? []
             : List<dynamic>.from(items!.map((x) => x.toJson())),
         "payment": payment?.toJson(),
+        "discount": discount,
       };
 }
 
