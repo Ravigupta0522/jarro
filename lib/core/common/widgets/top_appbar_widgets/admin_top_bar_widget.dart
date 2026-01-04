@@ -51,7 +51,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
               child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: const [
-              NotificationIconWithBadge(),
+              NotificationIconWithBadge(enableNavigation: false),
               AppBarProfileIcon(),
             ],
           ))

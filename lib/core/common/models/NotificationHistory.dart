@@ -13,7 +13,7 @@ String notificationHistoryToJson(NotificationHistory data) =>
 class NotificationHistory {
   bool? success;
   String? message;
-  List<NotificationItem>? data;
+  NotificationData? data;
 
   NotificationHistory({
     this.success,
@@ -26,17 +26,65 @@ class NotificationHistory {
         success: json["success"],
         message: json["message"],
         data: json["data"] == null
-            ? []
-            : List<NotificationItem>.from(
-                json["data"]!.map((x) => NotificationItem.fromJson(x))),
+            ? null
+            : NotificationData.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
         "success": success,
         "message": message,
-        "data": data == null
-            ? []
-            : List<dynamic>.from(data!.map((x) => x.toJson())),
+        "data": data?.toJson(),
+      };
+}
+
+class NotificationData {
+  List<NotificationItem> notifications;
+  Pagination pagination;
+
+  NotificationData({
+    required this.notifications,
+    required this.pagination,
+  });
+
+  factory NotificationData.fromJson(Map<String, dynamic> json) =>
+      NotificationData(
+        notifications: List<NotificationItem>.from(
+            json["notifications"].map((x) => NotificationItem.fromJson(x))),
+        pagination: Pagination.fromJson(json["pagination"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "notifications":
+            List<dynamic>.from(notifications.map((x) => x.toJson())),
+        "pagination": pagination.toJson(),
+      };
+}
+
+class Pagination {
+  int page;
+  int limit;
+  int totalPages;
+  int totalCount;
+
+  Pagination({
+    required this.page,
+    required this.limit,
+    required this.totalPages,
+    required this.totalCount,
+  });
+
+  factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
+        page: json["page"],
+        limit: json["limit"],
+        totalPages: json["totalPages"],
+        totalCount: json["totalCount"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "page": page,
+        "limit": limit,
+        "totalPages": totalPages,
+        "totalCount": totalCount,
       };
 }
 

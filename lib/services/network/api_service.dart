@@ -370,5 +370,7 @@ abstract class ApiService {
   @GET("/api/public/notifications/history")
   Future<NotificationHistory> getNotificationHistory({
     @Query("mobileNumber") required String mobileNumber,
+    @Query("page") int? page,
+    @Query("limit") int? limit,
   });
 }

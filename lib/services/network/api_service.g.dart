@@ -2086,10 +2086,18 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<NotificationHistory> getNotificationHistory(
-      {required String mobileNumber}) async {
+  Future<NotificationHistory> getNotificationHistory({
+    required String mobileNumber,
+    int? page,
+    int? limit,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'mobileNumber': mobileNumber};
+    final queryParameters = <String, dynamic>{
+      r'mobileNumber': mobileNumber,
+      r'page': page,
+      r'limit': limit,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<NotificationHistory>(Options(

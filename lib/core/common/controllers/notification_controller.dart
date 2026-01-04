@@ -12,6 +12,12 @@ class NotificationController extends GetxController {
   RxBool isLoadingCount = false.obs;
   RxBool isLoadingHistory = false.obs;
 
+  // Pagination
+  RxInt totalItem = 0.obs,
+      totalPage = 0.obs,
+      currentPage = 1.obs,
+      limit = 20.obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -59,9 +65,20 @@ class NotificationController extends GetxController {
 
       var res = await apiService.getNotificationHistory(
         mobileNumber: mobileNumber,
+        page: currentPage(),
+        limit: limit(),
       );
 
-      notifications(res.data ?? []);
+      notifications(res.data?.notifications ?? []);
+
+      // Update pagination info from response
+      if (res.data?.pagination != null) {
+        totalItem(res.data!.pagination.totalCount);
+        totalPage(res.data!.pagination.totalPages);
+        currentPage(res.data!.pagination.page);
+        limit(res.data!.pagination.limit);
+      }
+
       isLoadingHistory(false);
 
       log("Notifications fetched: ${notifications.length}",

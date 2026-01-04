@@ -9,12 +9,14 @@ class NotificationIconWithBadge extends StatefulWidget {
     this.iconColor,
     this.badgeColor,
     this.iconSize,
+    this.enableNavigation = true,
   });
 
   final VoidCallback? onTap;
   final Color? iconColor;
   final Color? badgeColor;
   final double? iconSize;
+  final bool enableNavigation;
 
   @override
   State<NotificationIconWithBadge> createState() =>
@@ -32,6 +34,9 @@ class _NotificationIconWithBadgeState extends State<NotificationIconWithBadge> {
   }
 
   void _handleTap() {
+    // If navigation is disabled, do nothing
+    if (!widget.enableNavigation) return;
+
     if (widget.onTap != null) {
       widget.onTap!();
     } else {
