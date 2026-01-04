@@ -373,4 +373,10 @@ abstract class ApiService {
     @Query("page") int? page,
     @Query("limit") int? limit,
   });
+
+  @DELETE("/api/public/notifications/{id}")
+  Future<CommonResponse> deleteNotification(
+    @Path("id") String notificationId,
+    @Query("mobileNumber") String mobileNumber,
+  );
 }

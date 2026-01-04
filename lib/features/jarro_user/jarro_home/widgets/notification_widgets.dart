@@ -17,23 +17,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
   @override
   void initState() {
     super.initState();
-    // Get or create controller
     controller = Get.find<NotificationController>();
-
-    // Manually fetch notifications when screen opens
-    // This ensures mobile number is already saved in storage
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      print('🔔 NotificationScreen opened, fetching notifications...');
-      controller.getNotificationHistory();
-      controller.getUnreadNotificationCount();
+      controller.refreshAll();
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    // Get controller instance
-    // final controller = Get.find<NotificationController>(); // This line is now handled in initState
-
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AppBar(
@@ -49,10 +40,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
         ],
       ),
       body: Obx(() {
-        // Debug log
-        print('📱 Notifications count: ${controller.notifications.length}');
-        print('📱 Loading: ${controller.isLoadingHistory.value}');
-
         if (controller.isLoadingHistory.value) {
           return const Center(
             child: CircularProgressIndicator(),
@@ -94,6 +81,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     return NotificationCard(
                       notification: notification,
                       onTap: () => controller.markAsRead(notification.id ?? ''),
+                      onDelete: () =>
+                          controller.deleteNotification(notification.id ?? ''),
                     );
                   },
                 ),
@@ -119,103 +108,192 @@ class _NotificationScreenState extends State<NotificationScreen> {
 class NotificationCard extends StatelessWidget {
   final NotificationItem notification;
   final VoidCallback onTap;
+  final VoidCallback? onDelete;
 
   const NotificationCard({
     super.key,
     required this.notification,
     required this.onTap,
+    this.onDelete,
   });
 
   @override
   Widget build(BuildContext context) {
     final isRead = notification.isRead ?? false;
 
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: isRead ? AppColors.white : AppColors.green.withOpacity(0.05),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: isRead
-                ? AppColors.grey.withOpacity(0.2)
-                : AppColors.green.withOpacity(0.3),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 4,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  backgroundColor:
-                      _getTypeColor(notification.type).withOpacity(0.15),
-                  child: Icon(
-                    _getTypeIcon(notification.type),
-                    color: _getTypeColor(notification.type),
-                  ),
+    return Dismissible(
+      key: Key(notification.id ?? ''),
+      direction: DismissDirection.endToStart,
+      confirmDismiss: (direction) async {
+        return await showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              title: const Text('Delete Notification'),
+              content: const Text(
+                  'Are you sure you want to delete this notification?'),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(false),
+                  child: const Text('Cancel'),
                 ),
-                horizontalSpace10,
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              notification.title ?? 'Notification',
-                              style: f16BoldBlack.copyWith(
-                                color:
-                                    isRead ? AppColors.grey : AppColors.black,
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(true),
+                  child: const Text('Delete',
+                      style: TextStyle(color: AppColors.red)),
+                ),
+              ],
+            );
+          },
+        );
+      },
+      onDismissed: (direction) {
+        if (onDelete != null) onDelete!();
+      },
+      background: Container(
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.only(right: 20),
+        decoration: BoxDecoration(
+          color: AppColors.red,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: const Icon(
+          Icons.delete,
+          color: AppColors.white,
+          size: 30,
+        ),
+      ),
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: isRead ? AppColors.white : AppColors.green.withOpacity(0.05),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: isRead
+                  ? AppColors.grey.withOpacity(0.2)
+                  : AppColors.green.withOpacity(0.3),
+              width: 1,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 4,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  CircleAvatar(
+                    backgroundColor:
+                        _getTypeColor(notification.type).withOpacity(0.15),
+                    child: Icon(
+                      _getTypeIcon(notification.type),
+                      color: _getTypeColor(notification.type),
+                    ),
+                  ),
+                  horizontalSpace10,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                notification.title ?? 'Notification',
+                                style: f16BoldBlack.copyWith(
+                                  color:
+                                      isRead ? AppColors.grey : AppColors.black,
+                                ),
                               ),
                             ),
-                          ),
-                          if (!isRead)
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: AppColors.green,
-                                borderRadius: BorderRadius.circular(12),
+                            if (!isRead)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: AppColors.green,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Text(
+                                  "New",
+                                  style: f12BoldWhite,
+                                ),
                               ),
-                              child: const Text(
-                                "New",
-                                style: f12BoldWhite,
-                              ),
+                          ],
+                        ),
+                        verticalSpace5,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              _formatDate(notification.createdAt),
+                              style: f12RegularGrey,
                             ),
-                        ],
-                      ),
-                      verticalSpace5,
-                      Text(
-                        _formatDate(notification.createdAt),
-                        style: f12RegularGrey,
-                      ),
-                    ],
+                            if (onDelete != null)
+                              GestureDetector(
+                                onTap: () async {
+                                  final confirm = await showDialog(
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return AlertDialog(
+                                        title:
+                                            const Text('Delete Notification'),
+                                        content: const Text(
+                                            'Are you sure you want to delete this notification?'),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () =>
+                                                Navigator.of(context)
+                                                    .pop(false),
+                                            child: const Text('Cancel'),
+                                          ),
+                                          TextButton(
+                                            onPressed: () =>
+                                                Navigator.of(context).pop(true),
+                                            child: const Text('Delete',
+                                                style: TextStyle(
+                                                    color: AppColors.red)),
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  );
+                                  if (confirm == true) {
+                                    onDelete!();
+                                  }
+                                },
+                                child: Icon(
+                                  Icons.delete_outline,
+                                  color: AppColors.red.withOpacity(0.7),
+                                  size: 20,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              if (notification.body != null) ...[
+                verticalSpace10,
+                Text(
+                  notification.body!,
+                  style: f14RegularBlack.copyWith(
+                    color: isRead ? AppColors.grey : AppColors.black,
                   ),
                 ),
               ],
-            ),
-            if (notification.body != null) ...[
-              verticalSpace10,
-              Text(
-                notification.body!,
-                style: f14RegularBlack.copyWith(
-                  color: isRead ? AppColors.grey : AppColors.black,
-                ),
-              ),
             ],
-          ],
+          ),
         ),
       ),
     );

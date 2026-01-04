@@ -6,13 +6,11 @@ import 'package:vfoods/core/models/response_model/notifications/CountNotificatio
 class NotificationController extends GetxController {
   final apiService = DioClient().apiService;
 
-  // Observables
   final RxInt unreadCount = 0.obs;
   final RxList<NotificationItem> notifications = <NotificationItem>[].obs;
   final RxBool isLoadingCount = false.obs;
   final RxBool isLoadingHistory = false.obs;
 
-  // Pagination
   final RxInt totalItem = 0.obs;
   final RxInt totalPage = 0.obs;
   final RxInt currentPage = 1.obs;
@@ -24,12 +22,11 @@ class NotificationController extends GetxController {
     log('NotificationController initialized', name: 'NotificationController');
   }
 
-  /// Fetch unread notification count from API
+  String? get _mobileNumber => StorageService().userMobile;
+
   Future<void> getUnreadNotificationCount() async {
     try {
-      final String? mobileNumber = StorageService().userMobile;
-
-      if (mobileNumber == null || mobileNumber.isEmpty) {
+      if (_mobileNumber == null || _mobileNumber!.isEmpty) {
         log('Mobile number not available', name: 'NotificationCount');
         return;
       }
@@ -37,25 +34,22 @@ class NotificationController extends GetxController {
       isLoadingCount(true);
 
       final CountNotification res = await apiService.getUnreadNotificationCount(
-        mobileNumber: mobileNumber,
+        mobileNumber: _mobileNumber!,
       );
 
       unreadCount(res.data?.unreadCount ?? 0);
       log('Unread count: ${unreadCount.value}', name: 'NotificationCount');
     } catch (e) {
-      log('Error fetching unread count: $e', name: 'NotificationCount');
+      log('Error: $e', name: 'NotificationCount');
       ErrorHandler.handleError(e);
     } finally {
       isLoadingCount(false);
     }
   }
 
-  /// Fetch notification history from API
   Future<void> getNotificationHistory() async {
     try {
-      final String? mobileNumber = StorageService().userMobile;
-
-      if (mobileNumber == null || mobileNumber.isEmpty) {
+      if (_mobileNumber == null || _mobileNumber!.isEmpty) {
         log('Mobile number not available', name: 'NotificationHistory');
         return;
       }
@@ -63,7 +57,7 @@ class NotificationController extends GetxController {
       isLoadingHistory(true);
 
       final NotificationHistory res = await apiService.getNotificationHistory(
-        mobileNumber: mobileNumber,
+        mobileNumber: _mobileNumber!,
         page: currentPage.value,
         limit: limit.value,
       );
@@ -77,17 +71,15 @@ class NotificationController extends GetxController {
         limit(res.pagination!.limit ?? 20);
       }
 
-      log('Notifications fetched: ${notifications.length}',
-          name: 'NotificationHistory');
+      log('Fetched: ${notifications.length}', name: 'NotificationHistory');
     } catch (e) {
-      log('Error fetching notifications: $e', name: 'NotificationHistory');
+      log('Error: $e', name: 'NotificationHistory');
       ErrorHandler.handleError(e);
     } finally {
       isLoadingHistory(false);
     }
   }
 
-  /// Mark notification as read in local list
   void markAsRead(String notificationId) {
     final index = notifications.indexWhere((n) => n.id == notificationId);
     if (index != -1) {
@@ -96,7 +88,31 @@ class NotificationController extends GetxController {
     }
   }
 
-  /// Refresh both count and history
+  Future<void> deleteNotification(String notificationId) async {
+    try {
+      if (_mobileNumber == null || _mobileNumber!.isEmpty) {
+        log('Mobile number not available', name: 'DeleteNotification');
+        return;
+      }
+
+      final response = await apiService.deleteNotification(
+        notificationId,
+        _mobileNumber!,
+      );
+
+      if (response.success == true) {
+        notifications.removeWhere((n) => n.id == notificationId);
+        await getUnreadNotificationCount();
+
+        log('Deleted successfully', name: 'DeleteNotification');
+        _showSuccessMessage('Notification deleted successfully');
+      }
+    } catch (e) {
+      log('Error: $e', name: 'DeleteNotification');
+      ErrorHandler.handleError(e);
+    }
+  }
+
   Future<void> refreshAll() async {
     await Future.wait([
       getUnreadNotificationCount(),
@@ -104,10 +120,20 @@ class NotificationController extends GetxController {
     ]);
   }
 
-  /// Handle page change for pagination
   void onPageChanged(int page) {
     if (page == currentPage.value) return;
     currentPage(page);
     getNotificationHistory();
+  }
+
+  void _showSuccessMessage(String message) {
+    Get.snackbar(
+      'Success',
+      message,
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: AppColors.green,
+      colorText: AppColors.white,
+      duration: const Duration(seconds: 2),
+    );
   }
 }
