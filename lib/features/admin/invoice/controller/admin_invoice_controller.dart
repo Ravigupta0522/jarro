@@ -29,20 +29,21 @@ class AdminInvoiceController extends GetxController {
   RxString selectedPaymentMethod = 'Cash'.obs;
   RxBool loading = false.obs;
   RxBool hasInvoice = false.obs;
+  RxInt refreshTrigger = 0.obs; // Add this to trigger UI updates
 
   AdminOrder? order;
 
-  Rx<req.Charges> charges = req.Charges(
-    subTotal: 0,
-    serviceCharge: 0,
-    tableCharge: 0,
-    discount: 0,
-    taxes: [
-      req.Tax(name: "GST", percentage: 5, amount: 0),
-      req.Tax(name: "Service Tax", percentage: 2, amount: 0),
-    ],
-    grandTotal: 0,
-  ).obs;
+  // Rx<req.Charges> charges = req.Charges(
+  //   subTotal: 0,
+  //   serviceCharge: 0,
+  //   tableCharge: 0,
+  //   discount: 0,
+  //   taxes: [
+  //     req.Tax(name: "GST", percentage: 5, amount: 0),
+  //     req.Tax(name: "Service Tax", percentage: 2, amount: 0),
+  //   ],
+  //   grandTotal: 0,
+  // ).obs;
 
   @override
   void onInit() {
@@ -110,34 +111,8 @@ class AdminInvoiceController extends GetxController {
   }
 
   void updateCharges() {
-    double subTotal = 0;
-
-    for (final t in itemTotalCtrls) {
-      subTotal += double.tryParse(t.text) ?? 0;
-    }
-
-    charges.update((c) {
-      if (c == null) return;
-
-      c.subTotal = subTotal;
-
-      // Read from controllers
-      c.serviceCharge = double.tryParse(serviceChargeCtrl.text) ?? 0;
-      c.tableCharge = double.tryParse(tableChargeCtrl.text) ?? 0;
-      c.discount = double.tryParse(discountCtrl.text) ?? 0;
-
-      double taxAmount = 0;
-      c.taxes?.forEach((t) {
-        t.amount = subTotal * (t.percentage ?? 0) / 100;
-        taxAmount += t.amount ?? 0;
-      });
-
-      c.grandTotal = subTotal +
-          (c.serviceCharge ?? 0) +
-          (c.tableCharge ?? 0) +
-          taxAmount -
-          (c.discount ?? 0);
-    });
+    // Trigger UI refresh when discount or any charge is updated
+    refreshTrigger.value++;
   }
 
   // -------------------- Create Invoice --------------------
@@ -150,29 +125,9 @@ class AdminInvoiceController extends GetxController {
     try {
       loading(true);
 
-      final invoiceItems = List.generate(order!.items!.length, (i) {
-        final item = order!.items![i];
-        final qty = int.tryParse(itemQtyCtrls[i].text) ?? 0;
-        final price = (double.tryParse(itemPriceCtrls[i].text) ?? 0).round();
-
-        return req.InvoiceOrderItem(
-          orderId: order!.id,
-          menuItemId: item.menuItemId?.id,
-          name: itemNameCtrls[i].text,
-          variantLabel: itemNameCtrls[i].text,
-          quantity: qty,
-          priceAtOrderTime: price,
-          total: qty * price,
-        );
-      });
-
       final payment = req.Payment(
         method: selectedPaymentMethod.value.toLowerCase(),
-        status: selectedPaymentMethod.value.toLowerCase() == 'cash'
-            ? 'paid'
-            : 'pending',
         transactionId: _generateTxnId(),
-        paidAmount: charges.value.grandTotal?.round(),
       );
 
       final request = req.CreateInvoicesRequest(
@@ -182,8 +137,6 @@ class AdminInvoiceController extends GetxController {
           name: userNameCtrl.text,
           mobile: userMobileCtrl.text,
         ),
-        items: invoiceItems,
-        charges: charges.value,
         payment: payment,
       );
 

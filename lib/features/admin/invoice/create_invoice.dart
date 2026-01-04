@@ -270,31 +270,87 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   // =========================
   Widget _chargesSection() {
     return Obx(() {
-      final charges = controller.charges.value;
+      // This will rebuild when discount changes
+      controller.refreshTrigger.value;
+
+      final paymentSettings = auth.paymentSettings.value;
+      final charges = paymentSettings?.charges;
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _sectionTitle(AppStrings.chargesSummary),
-          _chargeRow(AppStrings.subtotal, charges.subTotal?.toString() ?? '0',
+
+          // Subtotal
+          _chargeRow(AppStrings.subtotal, _calculateSubtotal().toString(),
               readOnly: true),
-          if (charges.taxes != null)
-            ...charges.taxes!.map(
-              (tax) => _chargeRow(
-                "${tax.name} (${tax.percentage}%)",
-                tax.amount?.toString() ?? '0',
-                readOnly: true,
-              ),
+
+          verticalSpace10,
+
+          // Dynamic charges from payment settings
+          if (charges != null && charges.isNotEmpty)
+            ...charges.where((charge) => charge.isActive == true).map(
+              (charge) {
+                final displayValue = charge.type == 'percentage'
+                    ? '${charge.value}%'
+                    : '₹${charge.value}';
+                final calculatedAmount = _calculateChargeAmount(charge);
+
+                return _chargeRow(
+                  '${charge.name} ($displayValue)',
+                  calculatedAmount.toStringAsFixed(2),
+                  readOnly: true,
+                );
+              },
             ),
-          _editableCharge(
-              AppStrings.serviceCharge, controller.serviceChargeCtrl),
-          _editableCharge(AppStrings.tableCharge, controller.tableChargeCtrl),
+
+          verticalSpace10,
+
+          // Discount field
           _editableCharge(AppStrings.discount, controller.discountCtrl),
+
           verticalSpace20,
-          _grandTotal(charges.grandTotal),
+
+          _grandTotal(_calculateGrandTotal()),
         ],
       );
     });
+  }
+
+  double _calculateSubtotal() {
+    double total = 0;
+    for (var ctrl in controller.itemTotalCtrls) {
+      total += double.tryParse(ctrl.text) ?? 0;
+    }
+    return total;
+  }
+
+  double _calculateChargeAmount(charge) {
+    final subtotal = _calculateSubtotal();
+    if (charge.type == 'percentage') {
+      return subtotal * (charge.value ?? 0) / 100;
+    } else {
+      return (charge.value ?? 0).toDouble();
+    }
+  }
+
+  double _calculateGrandTotal() {
+    final paymentSettings = auth.paymentSettings.value;
+    final charges = paymentSettings?.charges;
+    double total = _calculateSubtotal();
+
+    // Add all active charges
+    if (charges != null) {
+      for (var charge in charges.where((c) => c.isActive == true)) {
+        total += _calculateChargeAmount(charge);
+      }
+    }
+
+    // Subtract discount
+    final discount = double.tryParse(controller.discountCtrl.text) ?? 0;
+    total -= discount;
+
+    return total;
   }
 
   Widget _editableCharge(String title, TextEditingController controllerField) {
