@@ -247,6 +247,7 @@ class AppStrings {
   static const goBack = 'Go Back';
 
   // Admin Feedback Screen
+  static const feedbackHeader = 'Feedback';
   static const customerFeedback = 'Customer Feedback';
   static const loadingFeedback = 'Loading feedback...';
   static const previous = 'Previous';

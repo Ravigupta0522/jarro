@@ -8,7 +8,6 @@ import 'package:vfoods/core/models/response_model/user_order/user_menu_response.
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
 import 'package:vfoods/features/jarro_user/feedback/widgets/feedback_dialog.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/order_placed_fullscreen.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bottom_sheet.dart';
 
 class UserOrderController extends GetxController {
@@ -132,6 +131,22 @@ class UserOrderController extends GetxController {
     try {
       Helpers.showLoading();
 
+      // Auto-set parent order ID if there's an active order
+      if (parentOrderId.value == null &&
+          orderHistoryController.isAnyOrderPending) {
+        final activeOrder =
+            orderHistoryController.orderHistory.firstWhereOrNull(
+          (order) =>
+              order.status == OrderStatus.pending ||
+              order.status == OrderStatus.preparing ||
+              order.status == OrderStatus.ready,
+        );
+        if (activeOrder != null) {
+          parentOrderId.value = activeOrder.id;
+          log("🔄 Auto-set parent order ID: ${parentOrderId.value}");
+        }
+      }
+
       log("🔍 Parent Order ID: ${parentOrderId.value}");
 
       var request = PlaceOrderRequest(
@@ -154,20 +169,21 @@ class UserOrderController extends GetxController {
 
       log("🔍 Place Order Request: ${placeOrderRequestToJson(request)}");
 
-      await apiService.placeOrder(request);
+      var response = await apiService.placeOrder(request);
       Helpers.dismissLoadingWidget();
       Get.back();
-      Future.delayed(const Duration(milliseconds: 250), () {
-        Get.to(() => const OrderPlacedFullScreen());
-      });
 
-      Future.delayed(const Duration(milliseconds: 500), () {
-        FeedbackDialog.show();
-      });
+      // Show feedback dialog only for first-time orders (not for additional items)
+      if (parentOrderId.value == null) {
+        Future.delayed(const Duration(milliseconds: 500), () {
+          FeedbackDialog.show(orderId: response.order?.id);
+        });
+        // Set parent order ID for future orders
+        parentOrderId.value = response.order?.id;
+      }
 
       menuCartList.clear();
       menuList.refresh();
-      parentOrderId.value = null;
       orderHistoryController.getOrderHistory();
     } catch (e) {
       Helpers.dismissLoadingWidget();
@@ -177,6 +193,32 @@ class UserOrderController extends GetxController {
   }
 
   void onAddPressed(MenuItem menuItem) {
+    // Check if item has variants
+    if (menuItem.variants == null || menuItem.variants!.isEmpty) {
+      log("⚠️ No variants available for ${menuItem.name}");
+      return;
+    }
+
+    // If only one variant exists, add directly to cart
+    if (menuItem.variants!.length == 1) {
+      final variant = menuItem.variants!.first;
+      menuCartList.add(CartMenuItem(
+        id: menuItem.id,
+        name: menuItem.name,
+        description: menuItem.description,
+        imageUrls: menuItem.imageUrls,
+        quantity: 1,
+        price: variant.price!,
+        variant: variant,
+        preparationTime: menuItem.preparationTime ?? 0,
+      ));
+      menuCartList.refresh();
+      updateUI.toggle();
+      log("✅ Added ${menuItem.name} with single variant: ${variant.label}");
+      return;
+    }
+
+    // If multiple variants exist, show bottom sheet for selection
     Get.bottomSheet(SelectItemVariantBottomSheetWidget(
       menuItem: menuItem,
     ));
@@ -189,6 +231,35 @@ class UserOrderController extends GetxController {
       menuCartList.firstWhere((item) => item.id == id).quantity = quantity;
     }
     menuCartList.refresh();
+  }
+
+  void updateCartItemVariant(CartMenuItem cartItem, MenuVariants newVariant) {
+    final index = menuCartList.indexWhere((item) => item.id == cartItem.id);
+    if (index != -1) {
+      menuCartList[index].variant = newVariant;
+      menuCartList[index].price = newVariant.price!;
+      menuCartList.refresh();
+      updateUI.toggle();
+      log("✅ Updated variant for ${cartItem.name} to ${newVariant.label}");
+    }
+  }
+
+  void openVariantSheetForCartItem(CartMenuItem cartItem) {
+    // Find the original menu item to get all variants
+    final menuItem =
+        menuList.firstWhereOrNull((item) => item.id == cartItem.id);
+    if (menuItem == null ||
+        menuItem.variants == null ||
+        menuItem.variants!.length <= 1) {
+      log("⚠️ Cannot change variant - menu item not found or has no multiple variants");
+      return;
+    }
+
+    Get.bottomSheet(SelectItemVariantBottomSheetWidget(
+      menuItem: menuItem,
+      cartItem: cartItem,
+      isCartUpdate: true,
+    ));
   }
 
   RxBool isQuantitySelected(MenuItem menuItem) {

@@ -2,11 +2,29 @@ import 'package:intl/intl.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 
-class OrderSearchBarWidget extends GetView<AdminOrderController> {
+class OrderSearchBarWidget extends StatefulWidget {
   const OrderSearchBarWidget({super.key});
 
   @override
+  State<OrderSearchBarWidget> createState() => _OrderSearchBarWidgetState();
+}
+
+class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
+    with AutomaticKeepAliveClientMixin {
+  late final AdminOrderController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.find<AdminOrderController>();
+  }
+
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context); // Required for AutomaticKeepAliveClientMixin
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Row(
@@ -26,6 +44,7 @@ class OrderSearchBarWidget extends GetView<AdminOrderController> {
       child: SizedBox(
         height: 40,
         child: AppTextField(
+          key: const ValueKey('order_search_field'),
           textEditingController: controller.searchController,
           focusNode: controller.searchFocusNode,
           hintText: "Search orders...",

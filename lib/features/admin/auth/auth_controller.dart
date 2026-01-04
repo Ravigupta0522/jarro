@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/auth/forget_pass_request.dart';
@@ -67,10 +69,10 @@ class AuthController extends GetxController {
       loading(true);
       var res = await apiService.getBanners();
       banners(res.banners);
-      loading(false);
     } catch (e) {
-      loading(false);
       ErrorHandler.handleError(e);
+    } finally {
+      loading(false);
     }
   }
 
