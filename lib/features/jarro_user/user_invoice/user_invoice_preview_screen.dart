@@ -58,7 +58,7 @@ class UserInvoicePreviewScreen extends StatelessWidget {
     pdf.addPage(
       pw.Page(
         pageFormat:
-            const PdfPageFormat(80 * 2.83, double.infinity, marginAll: 12),
+            const PdfPageFormat(80 * 2.83, double.infinity, marginAll: 5),
         build: (context) {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.center,
@@ -620,6 +620,8 @@ class UserInvoicePreviewScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                   child: PdfPreview(
                     build: (format) async => pdfData,
+                    maxPageWidth: 350,
+                    dpi: 300,
                     canChangePageFormat: false,
                     canChangeOrientation: false,
                     allowPrinting: false,
@@ -707,6 +709,8 @@ class UserInvoicePreviewScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               child: PdfPreview(
                 build: (format) async => pdfData,
+                maxPageWidth: 350,
+                dpi: 300,
                 canChangePageFormat: false,
                 canChangeOrientation: false,
                 allowPrinting: false,

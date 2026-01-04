@@ -4,13 +4,13 @@ import 'dart:convert';
 /// Restaurant Common Model
 /// =======================
 
-CommonRestaurent commonRestaurentFromJson(String str) =>
-    CommonRestaurent.fromJson(json.decode(str));
+CommonRestaurant commonRestaurentFromJson(String str) =>
+    CommonRestaurant.fromJson(json.decode(str));
 
-String commonRestaurentToJson(CommonRestaurent data) =>
+String commonRestaurentToJson(CommonRestaurant data) =>
     json.encode(data.toJson());
 
-class CommonRestaurent {
+class CommonRestaurant {
   String? id;
   String? name;
   String? address;
@@ -25,7 +25,7 @@ class CommonRestaurent {
   DateTime? updatedAt;
   int? v;
 
-  CommonRestaurent({
+  CommonRestaurant({
     this.id,
     this.name,
     this.address,
@@ -41,8 +41,8 @@ class CommonRestaurent {
     this.v,
   });
 
-  factory CommonRestaurent.fromJson(Map<String, dynamic> json) =>
-      CommonRestaurent(
+  factory CommonRestaurant.fromJson(Map<String, dynamic> json) =>
+      CommonRestaurant(
         id: json["_id"],
         name: json["name"],
         address: json["address"],

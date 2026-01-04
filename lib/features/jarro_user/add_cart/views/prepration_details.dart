@@ -8,88 +8,78 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      appBar: appBar(),
-      body: Obx(() {
-        if (controller.orderHistory.isEmpty) {
-          return const Center(child: Text('No orders found'));
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop && controller.orderHistory.isNotEmpty) {
+          // Set parent order ID when user goes back
+          final userOrderController = Get.find<UserOrderController>();
+          final latestOrder = controller.orderHistory.first;
+          final correctParentOrderId =
+              latestOrder.parentOrderId ?? latestOrder.id;
+          userOrderController.parentOrderId.value = correctParentOrderId;
         }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.white,
+        appBar: appBar(),
+        body: Obx(() {
+          if (controller.orderHistory.isEmpty) {
+            return const Center(child: Text('No orders found'));
+          }
 
-        // Calculate overall totals
-        double totalSubtotal = 0;
-        double totalServiceCharge = 0;
-        double totalTableCharge = 0;
-        double totalDiscount = 0;
-        double totalGrandTotal = 0;
-
-        for (var order in controller.orderHistory) {
-          totalSubtotal += order.charges?.subTotal ?? 0;
-          totalServiceCharge += order.charges?.serviceCharge ?? 0;
-          totalTableCharge += order.charges?.tableCharge ?? 0;
-          totalDiscount += order.charges?.discount ?? 0;
-          totalGrandTotal += order.charges?.grandTotal ?? 0;
-        }
-
-        return SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: AnimatedShimmer(
-            child: Column(
-              children: [
-                orderStatus(),
-                Lottie.asset(
-                  Assets.lottie.coking.path,
-                  width: 200,
-                  height: 150,
-                  repeat: true,
-                ),
-                verticalSpace10,
-
-                // Loop through all orders
-                ...controller.orderHistory.map((order) {
-                  return Column(
-                    children: [
-                      orderItemsGrouped(order),
-                      verticalSpace10,
-                      if (order.specialInstructions != null &&
-                          order.specialInstructions!.trim().isNotEmpty)
-                        summary(order.specialInstructions!),
-                    ],
-                  );
-                }),
-
-                // Add more items button (only show once)
-                buildCard(
-                  child: addMoreItems(),
-                ),
-                verticalSpace10,
-
-                // Overall total summary
-                buildCard(
-                  child: Column(
-                    children: [
-                      buildPriceRow(AppStrings.subtotal,
-                          "₹${totalSubtotal.toStringAsFixed(1)}"),
-                      buildPriceRow(AppStrings.serviceCharge,
-                          "₹${totalServiceCharge.toStringAsFixed(1)}"),
-                      buildPriceRow(AppStrings.tableCharge,
-                          "₹${totalTableCharge.toStringAsFixed(1)}"),
-                      buildPriceRow(AppStrings.discount,
-                          "₹${totalDiscount.toStringAsFixed(1)}"),
-                      const Divider(),
-                      buildPriceRow(
-                        AppStrings.grandTotal,
-                        "₹${totalGrandTotal.toStringAsFixed(1)}",
-                        bold: true,
-                      ),
-                    ],
+          return SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: AnimatedShimmer(
+              child: Column(
+                children: [
+                  orderStatus(),
+                  Lottie.asset(
+                    Assets.lottie.coking.path,
+                    width: 200,
+                    height: 150,
+                    repeat: true,
                   ),
-                ),
-              ],
+                  verticalSpace10,
+                  ...controller.orderHistory.map((order) {
+                    return Column(
+                      children: [
+                        orderItemsGrouped(order),
+                        verticalSpace10,
+                        if (order.specialInstructions != null &&
+                            order.specialInstructions!.trim().isNotEmpty)
+                          summary(order.specialInstructions!),
+                      ],
+                    );
+                  }),
+                  buildCard(
+                    child: addMoreItems(),
+                  ),
+                  verticalSpace10,
+                  buildCard(
+                    child: Column(
+                      children: [
+                        buildPriceRow(AppStrings.subtotal,
+                            "₹${controller.totalSubtotal.toStringAsFixed(2)}"),
+                        ...controller.totalCharges.entries.map((entry) =>
+                            buildPriceRow(entry.key,
+                                "₹${entry.value.toStringAsFixed(2)}")),
+                        buildPriceRow(AppStrings.discount,
+                            "₹${controller.totalDiscount.toStringAsFixed(2)}"),
+                        const Divider(),
+                        buildPriceRow(
+                          AppStrings.grandTotal,
+                          "₹${controller.totalGrandTotal.toStringAsFixed(2)}",
+                          bold: true,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        );
-      }),
+          );
+        }),
+      ),
     );
   }
 
@@ -240,29 +230,13 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
       children: [
         GestureDetector(
           onTap: () {
-            // ✅ Get UserOrderController and set parent order ID
             final userOrderController = Get.find<UserOrderController>();
             final latestOrder = controller.orderHistory.first;
-
-            // ✅ Determine the correct parent order ID
-            // If the latest order is already a child order, use its parentOrderId
-            // Otherwise, use the latest order's own ID as the parent
             final correctParentOrderId =
                 latestOrder.parentOrderId ?? latestOrder.id;
 
-            // ✅ Debug: Log the order ID being set
-            if (kDebugMode) {
-              print("🔍 Latest Order ID: ${latestOrder.id}");
-              print(
-                  "🔍 Latest Order's Parent ID: ${latestOrder.parentOrderId}");
-              print("🔍 Setting Parent Order ID: $correctParentOrderId");
-              print("🔍 Order Number: ${latestOrder.orderNumber}");
-            }
-
             userOrderController.parentOrderId.value = correctParentOrderId;
-
             Get.close(1);
-            // Get.back();
           },
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
@@ -290,9 +264,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             ),
           ),
         ),
-
         verticalSpace5,
-        // === Info message ===
         Row(
           children: [
             const Icon(Icons.info_outline, size: 18, color: Colors.grey),

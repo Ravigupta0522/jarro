@@ -1,7 +1,6 @@
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
-import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
@@ -16,11 +15,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
       backgroundColor: AppColors.white,
       body: Column(
         children: [
-          if (Helpers.isDesktop)
-            const AdminHeaderWidget()
-          else
-            _buildHeader(context),
-
+          if (Helpers.isDesktop) const AdminHeaderWidget(),
           // Main Content
           Expanded(
             child: FutureBuilder<Uint8List>(
@@ -62,7 +57,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
     pdf.addPage(
       pw.Page(
         pageFormat:
-            const PdfPageFormat(80 * 2.83, double.infinity, marginAll: 12),
+            const PdfPageFormat(80 * 2.83, double.infinity, marginAll: 5),
         build: (context) {
           return pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.center,
@@ -295,11 +290,17 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                         'Discount:', '${invoice.charges?.discount ?? 0}'),
                     _buildChargeRow(
                         'Sub Total:', '${invoice.charges?.subTotal ?? 0}'),
-                    ...?invoice.charges?.taxes?.map(
-                      (tax) => _buildChargeRow(
-                        '${tax.name} (${tax.percentage}%):',
-                        tax.amount?.toStringAsFixed(2) ?? '0.00',
-                      ),
+                    ...?invoice.charges?.appliedCharges?.map(
+                      (charge) {
+                        String label = charge.name ?? '';
+                        if (charge.type == 'percentage') {
+                          label += ' (${charge.value}%)';
+                        }
+                        return _buildChargeRow(
+                          '$label:',
+                          charge.amount?.toStringAsFixed(2) ?? '0.00',
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -369,104 +370,6 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
             style: const pw.TextStyle(fontSize: 10),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildHeader(BuildContext context) {
-    final authController = Get.find<AuthController>();
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Row(
-          children: [
-            IconButton(
-              icon: const Icon(Icons.arrow_back),
-              onPressed: () => Get.back(),
-              tooltip: 'Back',
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text(
-                    'Invoice Preview',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  Text(
-                    'Invoice ID: ${invoiceResponse.invoice?.id?.substring(0, 8) ?? 'N/A'}',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey.shade600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            // Restaurant Logo from API
-            Obx(() {
-              final logoUrl = authController.restaurant.value?.logoUrl;
-              final restaurantName = authController.user.value?.username ?? 'R';
-
-              if (logoUrl != null && logoUrl.isNotEmpty) {
-                final imageUrl = logoUrl.startsWith('http')
-                    ? logoUrl
-                    : '${AppConstants.baseUrl}/$logoUrl';
-                return Container(
-                  padding: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.primary, width: 2),
-                  ),
-                  child: CircleAvatar(
-                    radius: 20,
-                    backgroundColor: AppColors.grey200,
-                    backgroundImage: NetworkImage(imageUrl),
-                  ),
-                );
-              }
-
-              return Container(
-                padding: const EdgeInsets.all(2),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.primary, width: 2),
-                ),
-                child: CircleAvatar(
-                  radius: 20,
-                  backgroundColor: AppColors.primary,
-                  child: Text(
-                    restaurantName.isNotEmpty
-                        ? restaurantName[0].toUpperCase()
-                        : 'R',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.white,
-                    ),
-                  ),
-                ),
-              );
-            }),
-          ],
-        ),
       ),
     );
   }
@@ -622,6 +525,8 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                   borderRadius: BorderRadius.circular(12),
                   child: PdfPreview(
                     build: (format) async => pdfData,
+                    maxPageWidth: 350,
+                    dpi: 300,
                     canChangePageFormat: false,
                     canChangeOrientation: false,
                     allowPrinting: false,
@@ -700,6 +605,8 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
               borderRadius: BorderRadius.circular(12),
               child: PdfPreview(
                 build: (format) async => pdfData,
+                maxPageWidth: 350,
+                dpi: 300,
                 canChangePageFormat: false,
                 canChangeOrientation: false,
                 allowPrinting: false,

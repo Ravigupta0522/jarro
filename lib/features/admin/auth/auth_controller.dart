@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/auth/forget_pass_request.dart';
@@ -31,7 +29,8 @@ class AuthController extends GetxController {
   RxBool isPasswordVisible = false.obs;
   Rx<User?> user = Rx<User?>(null);
   Rx<Subscription?> subscriptionUser = Rx<Subscription?>(null);
-  Rx<CommonRestaurent?> restaurant = Rx<CommonRestaurent?>(null);
+  Rx<CommonRestaurant?> restaurant = Rx<CommonRestaurant?>(null);
+  Rx<PaymentSettings?> paymentSettings = Rx<PaymentSettings?>(null);
   Rx<SendOtpResponse?> otpResponse = Rx<SendOtpResponse?>(null);
   Rx<Banners?> banners = Rx<Banners?>(null);
   String forgotPasswordToken = '';
@@ -113,6 +112,7 @@ class AuthController extends GetxController {
         user(res.user);
         subscriptionUser(res.subscription);
         restaurant(res.restaurant);
+        paymentSettings(res.paymentSettings);
         if (AdminSocketService.instance.isConnected.isFalse) {
           AdminSocketService.instance.initialize();
         }

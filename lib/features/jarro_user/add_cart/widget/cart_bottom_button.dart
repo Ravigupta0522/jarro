@@ -118,8 +118,13 @@ class OrderStatusBottomButton extends StatelessWidget {
   /// Handle button tap based on order status
   void _handleTap(OrderStatus status) {
     if (status == OrderStatus.delivered) {
-      // Navigate to payment screen for delivered orders
-      _navigateToPayment();
+      // Only navigate to payment if no orders are pending/preparing/ready
+      if (!controller.isAnyOrderPending) {
+        _navigateToPayment();
+      } else {
+        // Still have active orders, show preparation details
+        Get.to(() => const PrepaarationDetails());
+      }
     } else {
       // Navigate to preparation details for other statuses
       Get.to(() => const PrepaarationDetails());
@@ -147,6 +152,11 @@ class OrderStatusBottomButton extends StatelessWidget {
       case OrderStatus.ready:
         return "Order Ready";
       case OrderStatus.delivered:
+        // Show "Pay Now" only if no orders are pending
+        if (controller.isAnyOrderPending) {
+          final count = controller.deliveredOrdersCount;
+          return count == 1 ? "1 Order Delivered" : "$count Orders Delivered";
+        }
         return "Pay Now";
       default:
         return "";
@@ -162,6 +172,10 @@ class OrderStatusBottomButton extends StatelessWidget {
       case OrderStatus.ready:
         return "All set! Your food is ready to serve 🔥";
       case OrderStatus.delivered:
+        if (controller.isAnyOrderPending) {
+          final pending = controller.pendingOrdersCount;
+          return "$pending orders still in process ⏳";
+        }
         return "Tap here to complete payment 💰";
       default:
         return "";

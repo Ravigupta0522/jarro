@@ -283,8 +283,20 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
             children: [
               const Text(AppStrings.charges, style: f15BoldPrimary),
               chargeRow(AppStrings.subtotal, "₹${charges?.subTotal ?? 0}"),
-              chargeRow(AppStrings.tax, "₹${charges?.taxes ?? 0}"),
-              chargeRow(AppStrings.discount, "₹${charges?.discount ?? 0}"),
+              if (charges?.appliedCharges != null &&
+                  charges!.appliedCharges!.isNotEmpty)
+                ...charges.appliedCharges!.map((charge) {
+                  // Format charge name with value
+                  String chargeLabel = charge.name ?? '';
+                  if (charge.type == 'percentage') {
+                    chargeLabel += ' (${charge.value}%)';
+                  }
+                  return chargeRow(
+                    chargeLabel,
+                    "₹${charge.amount?.toStringAsFixed(2) ?? '0.00'}",
+                  );
+                }),
+              chargeRow(AppStrings.discount, "-₹${charges?.discount ?? 0}"),
               const Divider(),
               chargeRow(AppStrings.grandTotal, "₹$totalAmount", isBold: true),
             ],
@@ -352,7 +364,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                     ErrorHandler.handleError(e);
                   }
                 },
-                text: AppStrings.printInvoice,
+                text: AppStrings.invoicePreview,
                 backgroundColor: AppColors.green,
               ),
             ),
@@ -450,17 +462,25 @@ class OrderStatusProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final steps = [
-      OrderStatus.pending,
-      OrderStatus.preparing,
-      OrderStatus.ready,
-      OrderStatus.delivered,
-    ];
-
     return Obx(() {
       final currentStatus =
           controller.selectedOrder.value?.status ?? OrderStatus.pending;
+
+      final steps = [
+        OrderStatus.pending,
+        OrderStatus.preparing,
+        OrderStatus.ready,
+        OrderStatus.delivered,
+      ];
+
+      // Only show completed step if the order is actually completed
+      if (currentStatus == OrderStatus.completed) {
+        steps.add(OrderStatus.completed);
+      }
+
       final currentIndex = steps.indexOf(currentStatus);
+      final hasInvoice =
+          controller.selectedOrder.value?.invoiceId?.isNotEmpty ?? false;
 
       return Container(
         width: double.infinity,
@@ -480,95 +500,124 @@ class OrderStatusProgress extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Row(
+            Row(
               children: [
-                Icon(Icons.timeline, color: AppColors.primary, size: 20),
-                SizedBox(width: 8),
-                Text(AppStrings.orderProgress, style: f16BoldPrimary),
+                const Icon(Icons.timeline, color: AppColors.primary, size: 20),
+                const SizedBox(width: 8),
+                const Text(AppStrings.orderProgress, style: f16BoldPrimary),
+                if (hasInvoice) ...[
+                  const SizedBox(width: 8),
+                  const Icon(Icons.lock, color: Colors.orange, size: 16),
+                  const SizedBox(width: 4),
+                  Text(
+                    '(Locked)',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.orange.shade700,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ],
             ),
             const SizedBox(height: 20),
             // Progress bar
-            Row(
-              children: List.generate(steps.length, (index) {
-                final isLast = index == steps.length - 1;
-                final isActive = index <= currentIndex;
-                final step = steps[index];
+            Opacity(
+              opacity: hasInvoice ? 0.6 : 1.0,
+              child: Row(
+                children: List.generate(steps.length, (index) {
+                  final isLast = index == steps.length - 1;
+                  final isActive = index <= currentIndex;
+                  final step = steps[index];
 
-                return Expanded(
-                  child: Row(
-                    children: [
-                      // Step circle
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () async {
-                            await controller.updateOrderStatus(
-                              controller.selectedOrder.value?.id ?? "",
-                              step,
-                            );
-                          },
-                          child: Column(
-                            children: [
-                              // Circle
-                              Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: isActive
-                                      ? AppColors.primary
-                                      : Colors.grey.shade200,
-                                  border: Border.all(
-                                    color: isActive
-                                        ? AppColors.primary
-                                        : Colors.grey.shade300,
-                                    width: 2,
-                                  ),
-                                ),
-                                child: Icon(
-                                  index < currentIndex
-                                      ? Icons.check
-                                      : _getStepIcon(step),
-                                  color: isActive
-                                      ? Colors.white
-                                      : Colors.grey.shade400,
-                                  size: 20,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              // Label
-                              Text(
-                                step.label,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: isActive
-                                      ? FontWeight.w600
-                                      : FontWeight.w400,
-                                  color: isActive
-                                      ? AppColors.primary
-                                      : Colors.grey.shade600,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      // Connecting line
-                      if (!isLast)
+                  return Expanded(
+                    child: Row(
+                      children: [
+                        // Step circle
                         Expanded(
-                          child: Container(
-                            height: 2,
-                            margin: const EdgeInsets.only(bottom: 30),
-                            color: isActive
-                                ? AppColors.primary
-                                : Colors.grey.shade300,
+                          child: GestureDetector(
+                            onTap: () async {
+                              // Prevent updates if order is locked (invoice exists or already completed)
+                              if (hasInvoice ||
+                                  currentStatus == OrderStatus.completed) {
+                                return;
+                              }
+
+                              await controller.updateOrderStatus(
+                                controller.selectedOrder.value?.id ?? "",
+                                step,
+                              );
+                            },
+                            child: MouseRegion(
+                              cursor: (hasInvoice ||
+                                      currentStatus == OrderStatus.completed ||
+                                      step == OrderStatus.completed)
+                                  ? SystemMouseCursors.forbidden
+                                  : SystemMouseCursors.click,
+                              child: Column(
+                                children: [
+                                  // Circle
+                                  Container(
+                                    width: 40,
+                                    height: 40,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: isActive
+                                          ? AppColors.primary
+                                          : Colors.grey.shade200,
+                                      border: Border.all(
+                                        color: isActive
+                                            ? AppColors.primary
+                                            : Colors.grey.shade300,
+                                        width: 2,
+                                      ),
+                                    ),
+                                    child: Icon(
+                                      index < currentIndex
+                                          ? Icons.check
+                                          : _getStepIcon(step),
+                                      color: isActive
+                                          ? Colors.white
+                                          : Colors.grey.shade400,
+                                      size: 20,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  // Label
+                                  Text(
+                                    step.label,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: isActive
+                                          ? FontWeight.w600
+                                          : FontWeight.w400,
+                                      color: isActive
+                                          ? AppColors.primary
+                                          : Colors.grey.shade600,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
-                    ],
-                  ),
-                );
-              }),
+                        // Connecting line
+                        if (!isLast)
+                          Expanded(
+                            child: Container(
+                              height: 2,
+                              margin: const EdgeInsets.only(bottom: 30),
+                              color: isActive
+                                  ? AppColors.primary
+                                  : Colors.grey.shade300,
+                            ),
+                          ),
+                      ],
+                    ),
+                  );
+                }),
+              ),
             ),
           ],
         ),
@@ -586,6 +635,8 @@ class OrderStatusProgress extends StatelessWidget {
         return Icons.done_all;
       case OrderStatus.delivered:
         return Icons.table_bar;
+      case OrderStatus.completed:
+        return Icons.verified_user;
       default:
         return Icons.circle;
     }

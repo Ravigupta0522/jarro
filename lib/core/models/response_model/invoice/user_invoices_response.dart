@@ -124,10 +124,18 @@ class Pagination {
   });
 
   factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
-        page: json["page"],
-        limit: json["limit"],
-        totalPages: json["totalPages"],
-        totalCount: json["totalCount"],
+        page: json["page"] is int
+            ? json["page"]
+            : (json["page"] as num?)?.toInt(),
+        limit: json["limit"] is int
+            ? json["limit"]
+            : (json["limit"] as num?)?.toInt(),
+        totalPages: json["totalPages"] is int
+            ? json["totalPages"]
+            : (json["totalPages"] as num?)?.toInt(),
+        totalCount: json["totalCount"] is int
+            ? json["totalCount"]
+            : (json["totalCount"] as num?)?.toInt(),
       );
 
   Map<String, dynamic> toJson() => {

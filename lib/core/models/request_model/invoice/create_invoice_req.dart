@@ -15,7 +15,6 @@ class CreateInvoicesRequest {
   String? tableId;
   User? user;
   List<InvoiceOrderItem>? items;
-  Charges? charges;
   Payment? payment;
 
   CreateInvoicesRequest({
@@ -23,7 +22,6 @@ class CreateInvoicesRequest {
     this.tableId,
     this.user,
     this.items,
-    this.charges,
     this.payment,
   });
 
@@ -36,8 +34,6 @@ class CreateInvoicesRequest {
             ? []
             : List<InvoiceOrderItem>.from(
                 json["items"]!.map((x) => InvoiceOrderItem.fromJson(x))),
-        charges:
-            json["charges"] == null ? null : Charges.fromJson(json["charges"]),
         payment:
             json["payment"] == null ? null : Payment.fromJson(json["payment"]),
       );
@@ -49,48 +45,7 @@ class CreateInvoicesRequest {
         "items": items == null
             ? []
             : List<dynamic>.from(items!.map((x) => x.toJson())),
-        "charges": charges?.toJson(),
         "payment": payment?.toJson(),
-      };
-}
-
-class Charges {
-  double? subTotal;
-  List<Tax>? taxes;
-  double? serviceCharge;
-  double? tableCharge;
-  double? discount;
-  double? grandTotal;
-
-  Charges({
-    this.subTotal,
-    this.taxes,
-    this.serviceCharge,
-    this.tableCharge,
-    this.discount,
-    this.grandTotal,
-  });
-
-  factory Charges.fromJson(Map<String, dynamic> json) => Charges(
-        subTotal: json["subTotal"],
-        taxes: json["taxes"] == null
-            ? []
-            : List<Tax>.from(json["taxes"]!.map((x) => Tax.fromJson(x))),
-        serviceCharge: json["serviceCharge"],
-        tableCharge: json["tableCharge"],
-        discount: json["discount"],
-        grandTotal: json["grandTotal"]?.toDouble(),
-      );
-
-  Map<String, dynamic> toJson() => {
-        "subTotal": subTotal,
-        "taxes": taxes == null
-            ? []
-            : List<dynamic>.from(taxes!.map((x) => x.toJson())),
-        "serviceCharge": serviceCharge,
-        "tableCharge": tableCharge,
-        "discount": discount,
-        "grandTotal": grandTotal,
       };
 }
 
@@ -161,29 +116,21 @@ class InvoiceOrderItem {
 
 class Payment {
   String? method;
-  String? status;
   String? transactionId;
-  int? paidAmount;
 
   Payment({
     this.method,
-    this.status,
     this.transactionId,
-    this.paidAmount,
   });
 
   factory Payment.fromJson(Map<String, dynamic> json) => Payment(
         method: json["method"],
-        status: json["status"],
         transactionId: json["transactionId"],
-        paidAmount: json["paidAmount"],
       );
 
   Map<String, dynamic> toJson() => {
         "method": method,
-        "status": status,
         "transactionId": transactionId,
-        "paidAmount": paidAmount,
       };
 }
 

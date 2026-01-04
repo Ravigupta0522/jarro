@@ -64,7 +64,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
                 name: details.customerName,
                 mobile: details.customerMobile,
               ),
-              restaurant: CommonRestaurent(
+              restaurant: CommonRestaurant(
                 name: details.restaurantName,
                 address: details.restaurantAddress,
               ),
