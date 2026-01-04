@@ -27,6 +27,8 @@ import 'package:vfoods/core/models/response_model/inventory/inventory_response.d
 import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_response.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
+import 'package:vfoods/core/models/response_model/notifications/CountNotification.dart';
+import 'package:vfoods/core/models/response_model/notifications/NotificationHistory.dart';
 import 'package:vfoods/core/models/response_model/notifications/save_token_response.dart';
 import 'package:vfoods/core/models/response_model/payments/get_payment_res.dart';
 import 'package:vfoods/core/models/response_model/payments/payment_approval_response.dart';
@@ -52,8 +54,6 @@ import '../../core/models/response_model/analytics/revenue_analytics.dart';
 import '../../core/models/response_model/analytics/order_analytics.dart';
 import '../../core/models/response_model/analytics/payment_stats.dart';
 import '../../core/models/response_model/analytics/hourly_trends.dart';
-import '../../core/common/models/CountNotification.dart';
-import '../../core/common/models/NotificationHistory.dart';
 
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs

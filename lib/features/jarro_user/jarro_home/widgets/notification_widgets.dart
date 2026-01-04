@@ -1,13 +1,39 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/common/models/NotificationHistory.dart';
+import 'package:vfoods/core/models/response_model/notifications/NotificationHistory.dart';
 import 'package:intl/intl.dart';
 import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
+import 'package:vfoods/core/common/widgets/common_pagination_widget.dart';
 
-class NotificationScreen extends GetView<NotificationController> {
+class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
 
   @override
+  State<NotificationScreen> createState() => _NotificationScreenState();
+}
+
+class _NotificationScreenState extends State<NotificationScreen> {
+  late final NotificationController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    // Get or create controller
+    controller = Get.find<NotificationController>();
+
+    // Manually fetch notifications when screen opens
+    // This ensures mobile number is already saved in storage
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      print('🔔 NotificationScreen opened, fetching notifications...');
+      controller.getNotificationHistory();
+      controller.getUnreadNotificationCount();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // Get controller instance
+    // final controller = Get.find<NotificationController>(); // This line is now handled in initState
+
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AppBar(
@@ -23,6 +49,10 @@ class NotificationScreen extends GetView<NotificationController> {
         ],
       ),
       body: Obx(() {
+        // Debug log
+        print('📱 Notifications count: ${controller.notifications.length}');
+        print('📱 Loading: ${controller.isLoadingHistory.value}');
+
         if (controller.isLoadingHistory.value) {
           return const Center(
             child: CircularProgressIndicator(),
@@ -49,20 +79,37 @@ class NotificationScreen extends GetView<NotificationController> {
           );
         }
 
-        return RefreshIndicator(
-          onRefresh: () => controller.refreshAll(),
-          child: ListView.separated(
-            padding: const EdgeInsets.all(16),
-            itemCount: controller.notifications.length,
-            separatorBuilder: (context, index) => verticalSpace10,
-            itemBuilder: (context, index) {
-              final notification = controller.notifications[index];
-              return NotificationCard(
-                notification: notification,
-                onTap: () => controller.markAsRead(notification.id ?? ''),
-              );
-            },
-          ),
+        return Column(
+          children: [
+            // Notification List
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () => controller.refreshAll(),
+                child: ListView.separated(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: controller.notifications.length,
+                  separatorBuilder: (context, index) => verticalSpace10,
+                  itemBuilder: (context, index) {
+                    final notification = controller.notifications[index];
+                    return NotificationCard(
+                      notification: notification,
+                      onTap: () => controller.markAsRead(notification.id ?? ''),
+                    );
+                  },
+                ),
+              ),
+            ),
+
+            // Pagination Widget
+            if (controller.totalPage.value > 1)
+              CommonPaginationWidget(
+                totalPage: controller.totalPage.value,
+                currentPage: controller.currentPage.value,
+                totalItem: controller.totalItem.value,
+                limit: controller.limit.value,
+                onPageChanged: controller.onPageChanged,
+              ),
+          ],
         );
       }),
     );

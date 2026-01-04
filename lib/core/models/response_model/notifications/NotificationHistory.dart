@@ -13,12 +13,14 @@ String notificationHistoryToJson(NotificationHistory data) =>
 class NotificationHistory {
   bool? success;
   String? message;
-  NotificationData? data;
+  List<NotificationItem>? data;
+  Pagination? pagination;
 
   NotificationHistory({
     this.success,
     this.message,
     this.data,
+    this.pagination,
   });
 
   factory NotificationHistory.fromJson(Map<String, dynamic> json) =>
@@ -27,64 +29,52 @@ class NotificationHistory {
         message: json["message"],
         data: json["data"] == null
             ? null
-            : NotificationData.fromJson(json["data"]),
+            : List<NotificationItem>.from(
+                json["data"].map((x) => NotificationItem.fromJson(x))),
+        pagination: json["pagination"] == null
+            ? null
+            : Pagination.fromJson(json["pagination"]),
       );
 
   Map<String, dynamic> toJson() => {
         "success": success,
         "message": message,
-        "data": data?.toJson(),
-      };
-}
-
-class NotificationData {
-  List<NotificationItem> notifications;
-  Pagination pagination;
-
-  NotificationData({
-    required this.notifications,
-    required this.pagination,
-  });
-
-  factory NotificationData.fromJson(Map<String, dynamic> json) =>
-      NotificationData(
-        notifications: List<NotificationItem>.from(
-            json["notifications"].map((x) => NotificationItem.fromJson(x))),
-        pagination: Pagination.fromJson(json["pagination"]),
-      );
-
-  Map<String, dynamic> toJson() => {
-        "notifications":
-            List<dynamic>.from(notifications.map((x) => x.toJson())),
-        "pagination": pagination.toJson(),
+        "data": data == null
+            ? null
+            : List<dynamic>.from(data!.map((x) => x.toJson())),
+        "pagination": pagination?.toJson(),
       };
 }
 
 class Pagination {
-  int page;
-  int limit;
-  int totalPages;
-  int totalCount;
+  int? page;
+  int? limit;
+  int? totalPages;
+  int? totalNotifications; // Changed from totalCount to match API
+  int? unreadCount;
 
   Pagination({
-    required this.page,
-    required this.limit,
-    required this.totalPages,
-    required this.totalCount,
+    this.page,
+    this.limit,
+    this.totalPages,
+    this.totalNotifications,
+    this.unreadCount,
   });
 
   factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
         page: json["page"],
         limit: json["limit"],
         totalPages: json["totalPages"],
-        totalCount: json["totalCount"],
+        totalNotifications: json["totalNotifications"], // Match API field
+        unreadCount: json["unreadCount"],
       );
 
   Map<String, dynamic> toJson() => {
         "page": page,
         "limit": limit,
         "totalPages": totalPages,
-        "totalCount": totalCount,
+        "totalNotifications": totalNotifications,
+        "unreadCount": unreadCount,
       };
 }
 

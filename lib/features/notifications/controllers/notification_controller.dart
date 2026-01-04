@@ -1,33 +1,33 @@
 import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/common/models/NotificationHistory.dart';
+import 'package:vfoods/core/models/response_model/notifications/NotificationHistory.dart';
+import 'package:vfoods/core/models/response_model/notifications/CountNotification.dart';
 
 class NotificationController extends GetxController {
   final apiService = DioClient().apiService;
-  final AuthController authController = Get.find<AuthController>();
 
   // Observables
-  RxInt unreadCount = 0.obs;
-  RxList<NotificationItem> notifications = <NotificationItem>[].obs;
-  RxBool isLoadingCount = false.obs;
-  RxBool isLoadingHistory = false.obs;
+  final RxInt unreadCount = 0.obs;
+  final RxList<NotificationItem> notifications = <NotificationItem>[].obs;
+  final RxBool isLoadingCount = false.obs;
+  final RxBool isLoadingHistory = false.obs;
 
   // Pagination
-  RxInt totalItem = 0.obs,
-      totalPage = 0.obs,
-      currentPage = 1.obs,
-      limit = 20.obs;
+  final RxInt totalItem = 0.obs;
+  final RxInt totalPage = 0.obs;
+  final RxInt currentPage = 1.obs;
+  final RxInt limit = 20.obs;
 
   @override
   void onInit() {
     super.onInit();
-    getNotificationHistory();
+    log('NotificationController initialized', name: 'NotificationController');
   }
 
   /// Fetch unread notification count from API
   Future<void> getUnreadNotificationCount() async {
     try {
-      String? mobileNumber = authController.user.value?.mobile;
+      final String? mobileNumber = StorageService().userMobile;
 
       if (mobileNumber == null || mobileNumber.isEmpty) {
         log('Mobile number not available', name: 'NotificationCount');
@@ -36,25 +36,24 @@ class NotificationController extends GetxController {
 
       isLoadingCount(true);
 
-      var res = await apiService.getUnreadNotificationCount(
+      final CountNotification res = await apiService.getUnreadNotificationCount(
         mobileNumber: mobileNumber,
       );
 
       unreadCount(res.data?.unreadCount ?? 0);
-      isLoadingCount(false);
-
-      log("Unread count fetched: ${unreadCount.value}",
-          name: 'NotificationCount');
+      log('Unread count: ${unreadCount.value}', name: 'NotificationCount');
     } catch (e) {
-      isLoadingCount(false);
+      log('Error fetching unread count: $e', name: 'NotificationCount');
       ErrorHandler.handleError(e);
+    } finally {
+      isLoadingCount(false);
     }
   }
 
   /// Fetch notification history from API
   Future<void> getNotificationHistory() async {
     try {
-      String? mobileNumber = authController.user.value?.mobile;
+      final String? mobileNumber = StorageService().userMobile;
 
       if (mobileNumber == null || mobileNumber.isEmpty) {
         log('Mobile number not available', name: 'NotificationHistory');
@@ -63,29 +62,28 @@ class NotificationController extends GetxController {
 
       isLoadingHistory(true);
 
-      var res = await apiService.getNotificationHistory(
+      final NotificationHistory res = await apiService.getNotificationHistory(
         mobileNumber: mobileNumber,
-        page: currentPage(),
-        limit: limit(),
+        page: currentPage.value,
+        limit: limit.value,
       );
 
-      notifications(res.data?.notifications ?? []);
+      notifications(res.data ?? []);
 
-      // Update pagination info from response
-      if (res.data?.pagination != null) {
-        totalItem(res.data!.pagination.totalCount);
-        totalPage(res.data!.pagination.totalPages);
-        currentPage(res.data!.pagination.page);
-        limit(res.data!.pagination.limit);
+      if (res.pagination != null) {
+        totalItem(res.pagination!.totalNotifications ?? 0);
+        totalPage(res.pagination!.totalPages ?? 0);
+        currentPage(res.pagination!.page ?? 1);
+        limit(res.pagination!.limit ?? 20);
       }
 
-      isLoadingHistory(false);
-
-      log("Notifications fetched: ${notifications.length}",
+      log('Notifications fetched: ${notifications.length}',
           name: 'NotificationHistory');
     } catch (e) {
-      isLoadingHistory(false);
+      log('Error fetching notifications: $e', name: 'NotificationHistory');
       ErrorHandler.handleError(e);
+    } finally {
+      isLoadingHistory(false);
     }
   }
 
@@ -104,5 +102,12 @@ class NotificationController extends GetxController {
       getUnreadNotificationCount(),
       getNotificationHistory(),
     ]);
+  }
+
+  /// Handle page change for pagination
+  void onPageChanged(int page) {
+    if (page == currentPage.value) return;
+    currentPage(page);
+    getNotificationHistory();
   }
 }

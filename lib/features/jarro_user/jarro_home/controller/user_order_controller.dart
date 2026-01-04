@@ -38,6 +38,8 @@ class UserOrderController extends GetxController {
   @override
   void onReady() {
     super.onReady();
+    // Save test mobile number for notifications
+    StorageService().setUserInfo(['Test User', '8874327867']);
     getQrResponse();
   }
 

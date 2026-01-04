@@ -24,11 +24,13 @@ class NotificationIconWithBadge extends StatefulWidget {
 }
 
 class _NotificationIconWithBadgeState extends State<NotificationIconWithBadge> {
-  final controller = Get.find<NotificationController>();
+  late final NotificationController controller;
 
   @override
   void initState() {
     super.initState();
+    // Initialize controller if not already exists
+    controller = Get.put(NotificationController(), permanent: true);
     // Fetch notification count when widget is built
     controller.getUnreadNotificationCount();
   }
@@ -40,8 +42,13 @@ class _NotificationIconWithBadgeState extends State<NotificationIconWithBadge> {
     if (widget.onTap != null) {
       widget.onTap!();
     } else {
-      // Default action: Open notification screen
-      Get.to(() => const NotificationScreen());
+      // Default action: Open notification screen with binding
+      Get.to(
+        () => const NotificationScreen(),
+        binding: BindingsBuilder(() {
+          Get.lazyPut<NotificationController>(() => NotificationController());
+        }),
+      );
     }
   }
 
