@@ -101,32 +101,38 @@ class UserSocketService extends GetxService {
               statusUpdate.status ?? 'pending';
         }
 
-        // Show verification dialog
-        PaymentStatusDialog.show(
-          status: statusUpdate.status ?? 'pending',
-          message: statusUpdate.message ?? "Payment status updated",
-          rejectionReason: statusUpdate.rejectionReason,
-        );
-
-        // Refresh order history to reflect changes (like order completion)
+        // Refresh order history to reflect changes
         OrderHistoryController orderHistoryController =
             Get.isRegistered<OrderHistoryController>()
                 ? Get.find<OrderHistoryController>()
                 : Get.put(OrderHistoryController());
         await orderHistoryController.getOrderHistory(isFirstTime: true);
+
+        // Show dialog for both verified and rejected
+        PaymentStatusDialog.show(
+          status: statusUpdate.status ?? 'pending',
+          message: statusUpdate.message ?? "Payment status updated",
+          rejectionReason: statusUpdate.rejectionReason,
+        );
         break;
 
-      case 'invoice_generated':
+      case 'invoiceGenerated':
         // Call getUserOrders API to refresh order data
         if (Get.isRegistered<OrderHistoryController>()) {
           await Get.find<OrderHistoryController>()
               .getOrderHistory(isFirstTime: true);
         }
 
-        // Show invoice generated dialog
-        _showInvoiceGeneratedDialog(
-          message: data['message'] ?? 'Your invoice has been generated',
-          orderId: data['orderId'],
+        // Close any existing dialog
+        if (Get.isDialogOpen ?? false) {
+          Get.back();
+        }
+
+        // Show payment verified dialog with invoice button
+        PaymentStatusDialog.show(
+          status: 'verified',
+          message: data['message'] ??
+              'Your payment has been verified and invoice generated!',
           invoiceId: data['invoiceId'],
         );
         break;
@@ -142,6 +148,7 @@ class UserSocketService extends GetxService {
     String? invoiceId,
   }) {
     Get.dialog(
+      barrierDismissible: false,
       PopScope(
         canPop: false,
         child: AlertDialog(
@@ -175,7 +182,6 @@ class UserSocketService extends GetxService {
           ],
         ),
       ),
-      barrierDismissible: false,
     );
   }
 

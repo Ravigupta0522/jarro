@@ -1,132 +1,260 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/user_invoice_preview_screen.dart';
+import 'package:vfoods/services/network/dio_client.dart';
 
 class PaymentStatusDialog {
   static void show({
     required String status,
     required String message,
     String? rejectionReason,
+    String? invoiceId,
   }) {
     if (Get.context == null) return;
 
     final bool isVerified = status.toLowerCase() == 'verified';
 
     Get.dialog(
-      Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: isVerified
-                  ? [
-                      const Color(0xFF11998e),
-                      const Color(0xFF38ef7d)
-                    ] // Greenish for success
-                  : [
-                      const Color(0xFFcb2d3e),
-                      const Color(0xFFef473a)
-                    ], // Reddish for rejection
-            ),
+      PopScope(
+        canPop: false,
+        child: Dialog(
+          shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Icon
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  isVerified
-                      ? Icons.check_circle_rounded
-                      : Icons.cancel_rounded,
-                  size: 48,
-                  color: isVerified
-                      ? const Color(0xFF11998e)
-                      : const Color(0xFFcb2d3e),
-                ),
+          child: Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: isVerified
+                    ? [
+                        const Color(0xFF11998e),
+                        const Color(0xFF38ef7d)
+                      ] // Greenish for success
+                    : [
+                        const Color(0xFFcb2d3e),
+                        const Color(0xFFef473a)
+                      ], // Reddish for rejection
               ),
-              const SizedBox(height: 20),
-              // Title
-              Text(
-                isVerified ? 'Payment Verified! 🎉' : 'Payment Rejected',
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Icon
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    isVerified
+                        ? Icons.check_circle_rounded
+                        : Icons.cancel_rounded,
+                    size: 48,
+                    color: isVerified
+                        ? const Color(0xFF11998e)
+                        : const Color(0xFFcb2d3e),
+                  ),
                 ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              // Message
-              Text(
-                message,
-                style: TextStyle(
-                  fontSize: 15,
-                  color: Colors.white.withOpacity(0.9),
-                  height: 1.5,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              if (!isVerified &&
-                  rejectionReason != null &&
-                  rejectionReason.isNotEmpty) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: 20),
+                // Title
                 Text(
-                  'Reason: $rejectionReason',
+                  isVerified ? 'Payment Verified! 🎉' : 'Payment Rejected',
                   style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),
                   textAlign: TextAlign.center,
                 ),
-              ],
-              const SizedBox(height: 24),
-              // Button
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Get.offAll(() => const JarroHomeScreen(),
-                        binding:
-                            BindingsBuilder.put(() => UserOrderController()));
-                    Get.back();
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: isVerified
-                        ? const Color(0xFF11998e)
-                        : const Color(0xFFcb2d3e),
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                const SizedBox(height: 12),
+                // Message
+                Text(
+                  message,
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: Colors.white.withOpacity(0.9),
+                    height: 1.5,
                   ),
-                  child: const Text(
-                    'OK',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                  textAlign: TextAlign.center,
                 ),
-              ),
-            ],
+                if (!isVerified &&
+                    rejectionReason != null &&
+                    rejectionReason.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    'Reason: $rejectionReason',
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+                const SizedBox(height: 24),
+                // Buttons
+                if (isVerified && invoiceId != null) ...[
+                  // View Invoice Button for verified payment
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () async {
+                        Get.back(); // Close payment dialog
+
+                        // Show single loading dialog
+                        Get.dialog(
+                          PopScope(
+                            canPop: false,
+                            child: Container(
+                              color: Colors.black54,
+                              child: const Center(
+                                child: Card(
+                                  child: Padding(
+                                    padding: EdgeInsets.all(20),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        CircularProgressIndicator(),
+                                        SizedBox(height: 16),
+                                        Text('Loading invoice...'),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          barrierDismissible: false,
+                        );
+
+                        try {
+                          // Fetch invoice details
+                          final apiService = DioClient().apiService;
+                          final response = await apiService
+                              .getUserInvoicesDetails(invoiceId);
+
+                          // Wait for PDF generation to complete (covers API + PDF time)
+                          await Future.delayed(
+                              const Duration(milliseconds: 1000));
+
+                          // Close loading dialog
+                          Get.back();
+
+                          // Navigate directly to invoice preview
+                          // The preview screen will handle PDF generation
+                          Get.to(
+                            () => UserInvoicePreviewScreen(
+                              invoiceResponse: response,
+                            ),
+                          );
+                        } catch (e) {
+                          // Close loading dialog
+                          Get.back();
+
+                          Helpers.showSnackBar('Failed to load invoice: $e');
+
+                          // Navigate to home on error
+                          Get.offAll(
+                            () => const JarroHomeScreen(),
+                            binding: BindingsBuilder.put(
+                                () => UserOrderController()),
+                          );
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: const Color(0xFF11998e),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      icon: const Icon(Icons.receipt_long),
+                      label: const Text(
+                        'View Invoice',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  // Close Button
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      onPressed: () {
+                        Get.back(); // Close dialog
+                        Get.offAll(
+                          () => const JarroHomeScreen(),
+                          binding:
+                              BindingsBuilder.put(() => UserOrderController()),
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: const BorderSide(color: Colors.white, width: 2),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: const Text(
+                        'Close',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ] else ...[
+                  // OK Button for rejected or verified without invoice
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Get.back(); // Close dialog
+                        Get.offAll(
+                          () => const JarroHomeScreen(),
+                          binding:
+                              BindingsBuilder.put(() => UserOrderController()),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: isVerified
+                            ? const Color(0xFF11998e)
+                            : const Color(0xFFcb2d3e),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: const Text(
+                        'OK',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
         ),
       ),
-      barrierDismissible: true,
+      barrierDismissible: false,
     );
   }
 }

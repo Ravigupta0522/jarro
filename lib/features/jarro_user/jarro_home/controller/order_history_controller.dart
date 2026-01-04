@@ -221,6 +221,25 @@ class OrderHistoryController extends GetxController {
         order.status == OrderStatus.ready);
   }
 
+  int get deliveredOrdersCount {
+    return orderHistory
+        .where((order) => order.status == OrderStatus.delivered)
+        .length;
+  }
+
+  int get totalOrdersCount {
+    return orderHistory.length;
+  }
+
+  int get pendingOrdersCount {
+    return orderHistory
+        .where((order) =>
+            order.status == OrderStatus.pending ||
+            order.status == OrderStatus.preparing ||
+            order.status == OrderStatus.ready)
+        .length;
+  }
+
   double get totalSubtotal {
     return orderHistory.fold(
         0.0, (sum, order) => sum + (order.charges?.subTotal ?? 0));
