@@ -130,7 +130,7 @@ class Table {
   DateTime? updatedAt;
   int? v;
   List<String>? amenities;
-  int? pricePerHour;
+  double? pricePerHour;
   CommonRestaurant? restaurant;
   String? qrCodeUrl;
 
@@ -167,7 +167,7 @@ class Table {
         amenities: json["amenities"] == null
             ? []
             : List<String>.from(json["amenities"]!.map((x) => x)),
-        pricePerHour: json["pricePerHour"],
+        pricePerHour: json["pricePerHour"]?.toDouble(),
         restaurant: json["restaurant"] == null
             ? null
             : CommonRestaurant.fromJson(json["restaurant"]),

@@ -110,11 +110,11 @@ class Datum {
 }
 
 class Charges {
-  int? subTotal;
+  double? subTotal;
   List<Tax>? taxes;
-  int? serviceCharge;
-  int? tableCharge;
-  int? discount;
+  double? serviceCharge;
+  double? tableCharge;
+  double? discount;
   double? grandTotal;
 
   Charges({
@@ -127,13 +127,13 @@ class Charges {
   });
 
   factory Charges.fromJson(Map<String, dynamic> json) => Charges(
-        subTotal: json["subTotal"],
+        subTotal: json["subTotal"]?.toDouble(),
         taxes: json["taxes"] == null
             ? []
             : List<Tax>.from(json["taxes"]!.map((x) => Tax.fromJson(x))),
-        serviceCharge: json["serviceCharge"],
-        tableCharge: json["tableCharge"],
-        discount: json["discount"],
+        serviceCharge: json["serviceCharge"]?.toDouble(),
+        tableCharge: json["tableCharge"]?.toDouble(),
+        discount: json["discount"]?.toDouble(),
         grandTotal: json["grandTotal"]?.toDouble(),
       );
 
@@ -183,8 +183,8 @@ class Item {
   String? name;
   String? variantLabel;
   int? quantity;
-  int? priceAtOrderTime;
-  int? total;
+  double? priceAtOrderTime;
+  double? total;
 
   Item({
     this.orderId,
@@ -202,8 +202,8 @@ class Item {
         name: json["name"],
         variantLabel: json["variantLabel"],
         quantity: json["quantity"],
-        priceAtOrderTime: json["priceAtOrderTime"],
-        total: json["total"],
+        priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
+        total: json["total"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {

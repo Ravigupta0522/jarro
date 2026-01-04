@@ -204,8 +204,8 @@ class UserPaymentController extends GetxController {
           response.message ?? "Failed to submit payment",
         );
       }
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       isSubmitting.value = false;
     }

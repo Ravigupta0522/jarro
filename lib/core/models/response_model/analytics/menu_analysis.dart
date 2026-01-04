@@ -67,7 +67,7 @@ class CategoryPerformance {
   String? id;
   String? categoryName;
   int? totalQuantity;
-  int? totalRevenue;
+  double? totalRevenue;
 
   CategoryPerformance({
     this.id,
@@ -81,7 +81,7 @@ class CategoryPerformance {
         id: json["_id"],
         categoryName: json["categoryName"],
         totalQuantity: json["totalQuantity"],
-        totalRevenue: json["totalRevenue"],
+        totalRevenue: json["totalRevenue"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -115,12 +115,12 @@ class Period {
 class TopItem {
   Id? id;
   int? totalQuantity;
-  int? totalRevenue;
+  double? totalRevenue;
   int? orderCount;
   String? itemId;
   String? itemName;
   String? variant;
-  int? avgPricePerUnit;
+  double? avgPricePerUnit;
 
   TopItem({
     this.id,
@@ -136,12 +136,12 @@ class TopItem {
   factory TopItem.fromJson(Map<String, dynamic> json) => TopItem(
         id: json["_id"] == null ? null : Id.fromJson(json["_id"]),
         totalQuantity: json["totalQuantity"],
-        totalRevenue: json["totalRevenue"],
+        totalRevenue: json["totalRevenue"]?.toDouble(),
         orderCount: json["orderCount"],
         itemId: json["itemId"],
         itemName: json["itemName"],
         variant: json["variant"],
-        avgPricePerUnit: json["avgPricePerUnit"],
+        avgPricePerUnit: json["avgPricePerUnit"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {

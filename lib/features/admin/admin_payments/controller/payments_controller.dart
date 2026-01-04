@@ -66,9 +66,9 @@ class AdminPaymentsController extends GetxController {
       loading(false);
 
       dev.log("Payment submissions fetched: ${paymentsList.length}");
-    } catch (e) {
+    } catch (e, stackTrace) {
       loading(false);
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -144,9 +144,9 @@ class AdminPaymentsController extends GetxController {
         dev.log("🔴 Payment approval failed: ${res.message}");
         Helpers.showSnackBar(res.message ?? "Failed to approve payment");
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       dev.log("🔴 Exception in approvePayment: $e");
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading(false);
     }
@@ -171,8 +171,8 @@ class AdminPaymentsController extends GetxController {
           res.message ?? "Failed to reject payment",
         );
       }
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading(false);
     }

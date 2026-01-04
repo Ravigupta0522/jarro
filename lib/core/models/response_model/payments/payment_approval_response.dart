@@ -40,7 +40,7 @@ class Data {
   User? user;
   String? restaurantId;
   String? tableId;
-  int? amount;
+  double? amount;
   String? screenshotUrl;
   String? comments;
   String? status;
@@ -75,7 +75,7 @@ class Data {
         user: json["user"] == null ? null : User.fromJson(json["user"]),
         restaurantId: json["restaurantId"],
         tableId: json["tableId"],
-        amount: json["amount"],
+        amount: json["amount"]?.toDouble(),
         screenshotUrl: json["screenshotUrl"],
         comments: json["comments"],
         status: json["status"],

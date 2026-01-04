@@ -18,7 +18,7 @@ class OrderHistoryResponse {
   List<OrderHistory>? orders;
   int? page;
   int? limit;
-  int? total;
+  double? total;
   int? totalPages;
 
   OrderHistoryResponse({
@@ -37,7 +37,7 @@ class OrderHistoryResponse {
                 json["orders"]!.map((x) => OrderHistory.fromJson(x))),
         page: json["page"],
         limit: json["limit"],
-        total: json["total"],
+        total: json["total"]?.toDouble(),
         totalPages: json["totalPages"],
       );
 
@@ -141,9 +141,9 @@ class OrderHistory {
 class Charges {
   double? subTotal;
   List<dynamic>? taxes;
-  int? serviceCharge;
-  int? tableCharge;
-  int? discount;
+  double? serviceCharge;
+  double? tableCharge;
+  double? discount;
   double? grandTotal;
 
   Charges({
@@ -160,9 +160,9 @@ class Charges {
         taxes: json["taxes"] == null
             ? []
             : List<dynamic>.from(json["taxes"]!.map((x) => x)),
-        serviceCharge: json["serviceCharge"],
-        tableCharge: json["tableCharge"],
-        discount: json["discount"],
+        serviceCharge: json["serviceCharge"]?.toDouble(),
+        tableCharge: json["tableCharge"]?.toDouble(),
+        discount: json["discount"]?.toDouble(),
         grandTotal: json["grandTotal"]?.toDouble(),
       );
 
@@ -180,7 +180,7 @@ class Item {
   String? name;
   int? quantity;
   String? variantLabel;
-  int? priceAtOrderTime;
+  double? priceAtOrderTime;
 
   Item({
     this.name,
@@ -193,7 +193,7 @@ class Item {
         name: json["name"],
         quantity: json["quantity"],
         variantLabel: json["variantLabel"],
-        priceAtOrderTime: json["priceAtOrderTime"],
+        priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -206,7 +206,7 @@ class Item {
 
 class Payment {
   String? status;
-  int? paidAmount;
+  double? paidAmount;
   dynamic paidAt;
 
   Payment({
@@ -217,7 +217,7 @@ class Payment {
 
   factory Payment.fromJson(Map<String, dynamic> json) => Payment(
         status: json["status"],
-        paidAmount: json["paidAmount"],
+        paidAmount: json["paidAmount"]?.toDouble(),
         paidAt: json["paidAt"],
       );
 

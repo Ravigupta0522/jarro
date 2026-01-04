@@ -72,8 +72,8 @@ class AppMenuController extends GetxController {
       totalItem(res.totalItems);
       totalPage(res.totalPages);
       currentPage(res.page);
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       Helpers.dismissLoadingWidget();
     }
@@ -110,9 +110,9 @@ class AppMenuController extends GetxController {
       Get.back();
 
       Helpers.showSnackBar(AppStrings.menuItmeCreatedSuccess);
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -165,8 +165,8 @@ class AppMenuController extends GetxController {
       Helpers.dismissLoadingWidget();
       Get.back();
       Helpers.showSnackBar(AppStrings.menuItemUpdatedSuccess);
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       Helpers.dismissLoadingWidget();
     }
@@ -180,8 +180,8 @@ class AppMenuController extends GetxController {
       applyFilters(showLoader: false);
       Helpers.dismissLoadingWidget();
       Helpers.showSnackBar(res.message ?? AppStrings.success);
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       Helpers.dismissLoadingWidget();
     }
@@ -202,8 +202,8 @@ class AppMenuController extends GetxController {
 
       if (Get.isOverlaysOpen) Get.back();
       Helpers.showSnackBar(res.message ?? "");
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       Helpers.dismissLoadingWidget();
     }
@@ -274,8 +274,8 @@ class AppMenuController extends GetxController {
       totalItem(res.totalItems);
       totalPage(res.totalPages);
       currentPage(res.page);
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       Helpers.dismissLoadingWidget();
     }
@@ -286,8 +286,8 @@ class AppMenuController extends GetxController {
       Helpers.showLoading();
       var res = await apiService.getCategoryList();
       categories.assignAll(res.categories ?? []);
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       Helpers.dismissLoadingWidget();
     }
@@ -299,8 +299,8 @@ class AppMenuController extends GetxController {
       if (result != null && result.files.single.path != null) {
         selectedImages.add(result.files.single);
       }
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -325,11 +325,11 @@ class AppMenuController extends GetxController {
           .updateMenuAvailability(menu.id!, {"isAvailable": newStatus});
       Helpers.showSnackBar(
           newStatus ? "Marked as Available" : "Marked as Not Available");
-    } catch (e) {
+    } catch (e, stackTrace) {
       // revert on error
       menuList[index].isAvailable = !newStatus;
       menuList.refresh();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 

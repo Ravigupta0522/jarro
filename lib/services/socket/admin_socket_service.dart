@@ -135,7 +135,7 @@ class AdminSocketService extends GetxService {
         id: socketPayment.tableId,
         tableNumber: socketPayment.tableName,
       ),
-      amount: double.tryParse(socketPayment.amount ?? '0')?.toInt() ?? 0,
+      amount: double.tryParse(socketPayment.amount ?? '0') ?? 0,
       status: 'pending_verification',
       submittedAt: DateTime.now(),
     );

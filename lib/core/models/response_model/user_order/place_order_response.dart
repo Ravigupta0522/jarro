@@ -114,9 +114,9 @@ class OrderResponse {
 class Charges {
   double? subTotal;
   List<dynamic>? taxes;
-  int? serviceCharge;
-  int? tableCharge;
-  int? discount;
+  double? serviceCharge;
+  double? tableCharge;
+  double? discount;
   double? grandTotal;
 
   Charges({
@@ -133,9 +133,9 @@ class Charges {
         taxes: json["taxes"] == null
             ? []
             : List<dynamic>.from(json["taxes"]!.map((x) => x)),
-        serviceCharge: json["serviceCharge"],
-        tableCharge: json["tableCharge"],
-        discount: json["discount"],
+        serviceCharge: json["serviceCharge"]?.toDouble(),
+        tableCharge: json["tableCharge"]?.toDouble(),
+        discount: json["discount"]?.toDouble(),
         grandTotal: json["grandTotal"]?.toDouble(),
       );
 
@@ -179,7 +179,7 @@ class Item {
 
 class Payment {
   String? status;
-  int? paidAmount;
+  double? paidAmount;
   dynamic paidAt;
 
   Payment({
@@ -190,7 +190,7 @@ class Payment {
 
   factory Payment.fromJson(Map<String, dynamic> json) => Payment(
         status: json["status"],
-        paidAmount: json["paidAmount"],
+        paidAmount: json["paidAmount"]?.toDouble(),
         paidAt: json["paidAt"],
       );
 

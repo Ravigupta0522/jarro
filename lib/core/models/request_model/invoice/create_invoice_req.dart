@@ -83,8 +83,8 @@ class InvoiceOrderItem {
   String? name;
   String? variantLabel;
   int? quantity;
-  int? priceAtOrderTime;
-  int? total;
+  double? priceAtOrderTime;
+  double? total;
 
   InvoiceOrderItem({
     this.orderId,
@@ -103,8 +103,8 @@ class InvoiceOrderItem {
         name: json["name"],
         variantLabel: json["variantLabel"],
         quantity: json["quantity"],
-        priceAtOrderTime: json["priceAtOrderTime"],
-        total: json["total"],
+        priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
+        total: json["total"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {

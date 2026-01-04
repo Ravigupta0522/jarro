@@ -241,7 +241,7 @@ class MenuItemId {
 
 class Payment {
   String? status;
-  int? paidAmount;
+  double? paidAmount;
   dynamic paidAt;
 
   Payment({
@@ -252,7 +252,7 @@ class Payment {
 
   factory Payment.fromJson(Map<String, dynamic> json) => Payment(
         status: json["status"],
-        paidAmount: json["paidAmount"],
+        paidAmount: json["paidAmount"]?.toDouble(),
         paidAt: json["paidAt"],
       );
 

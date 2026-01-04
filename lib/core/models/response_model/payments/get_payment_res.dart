@@ -92,7 +92,7 @@ class PaymentSubmission {
   PaymentUser? user;
   String? restaurantId;
   PaymentTableId? tableId;
-  int? amount;
+  double? amount;
   String? screenshotUrl;
   String? comments;
   String? status;
@@ -132,7 +132,7 @@ class PaymentSubmission {
         tableId: json["tableId"] == null
             ? null
             : PaymentTableId.fromJson(json["tableId"]),
-        amount: json["amount"],
+        amount: json["amount"]?.toDouble(),
         screenshotUrl: json["screenshotUrl"],
         comments: json["comments"],
         status: json["status"],

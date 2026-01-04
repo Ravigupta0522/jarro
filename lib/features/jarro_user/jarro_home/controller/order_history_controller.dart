@@ -62,8 +62,8 @@ class OrderHistoryController extends GetxController {
           }
         }
       }
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 

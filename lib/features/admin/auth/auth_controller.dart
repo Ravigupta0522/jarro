@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/auth/forget_pass_request.dart';
@@ -69,8 +67,8 @@ class AuthController extends GetxController {
       loading(true);
       var res = await apiService.getBanners();
       banners(res.banners);
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading(false);
     }
@@ -126,9 +124,9 @@ class AuthController extends GetxController {
         checkLoginStatus(isFirstTime: true);
         resetControllers();
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -154,8 +152,8 @@ class AuthController extends GetxController {
         StorageService().setAccessToken(res.token!);
         return res.token;
       }
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
     return null;
   }
@@ -177,9 +175,9 @@ class AuthController extends GetxController {
       Helpers.dismissLoadingWidget();
       otpResponse(res);
       Helpers.showSnackBar(res.message ?? ""); // Use the message from the API
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -200,9 +198,9 @@ class AuthController extends GetxController {
       forgotPasswordToken = res.token ?? "";
       Get.to(() => const SetNewPasswordScreen());
       resetAllControllers();
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -221,9 +219,9 @@ class AuthController extends GetxController {
         message: '${AppStrings.passwordChangedMessage} ${res.password}',
         confirmText: AppStrings.ok,
       ));
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 

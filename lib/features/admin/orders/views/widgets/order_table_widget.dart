@@ -356,9 +356,9 @@ class OrderTable extends GetView<AdminOrderController> {
                 } else {
                   Helpers.showSnackBar('Invoice not found');
                 }
-              } catch (e) {
+              } catch (e, stackTrace) {
                 Get.back(); // Close loading
-                ErrorHandler.handleError(e);
+                ErrorHandler.handleError(e, stackTrace: stackTrace);
               }
             } else {
               // No invoice - go to create screen

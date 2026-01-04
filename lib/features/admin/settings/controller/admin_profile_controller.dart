@@ -190,7 +190,7 @@ class AdminProfileController extends GetxController {
       debugPrint('Error updating operating hours: $e');
       debugPrint('Stack trace: $stackTrace');
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -255,13 +255,13 @@ class AdminProfileController extends GetxController {
         }
       }
       Helpers.dismissLoadingWidget();
-    } catch (e) {
+    } catch (e, stackTrace) {
       // On error, ensure at least default charge exists
       if (chargesList.isEmpty) {
         addDefaultCharges();
       }
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -346,9 +346,9 @@ class AdminProfileController extends GetxController {
 
       Helpers.dismissLoadingWidget();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -412,10 +412,10 @@ class AdminProfileController extends GetxController {
       Helpers.dismissLoadingWidget();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
       Get.back(); // Close the dialog
-    } catch (e) {
+    } catch (e, stackTrace) {
       debugPrint('Error uploading logo: $e');
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 }

@@ -154,8 +154,8 @@ class AdminInvoiceController extends GetxController {
       await _refreshOrders();
 
       Get.off(() => AdminInvoicePreviewScreen(invoiceResponse: response));
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading(false);
     }

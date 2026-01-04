@@ -44,8 +44,8 @@ class ManualBillController extends GetxController {
       loading(true);
       var res = await apiService.getTableList();
       tableList.assignAll(res.tables ?? []);
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading(false);
     }
@@ -224,9 +224,9 @@ class ManualBillController extends GetxController {
           response.message ?? "Failed to create manual billing",
         );
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
       log("❌ Error creating manual billing: $e");
     }
   }

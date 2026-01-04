@@ -75,7 +75,7 @@ class DayOfWeekData {
   int? day;
   String? dayName;
   int? orderCount;
-  int? totalRevenue;
+  double? totalRevenue;
 
   DayOfWeekData({
     this.day,
@@ -88,7 +88,7 @@ class DayOfWeekData {
         day: json["day"],
         dayName: json["dayName"],
         orderCount: json["orderCount"],
-        totalRevenue: json["totalRevenue"],
+        totalRevenue: json["totalRevenue"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -102,7 +102,7 @@ class DayOfWeekData {
 class HourlyDataPoint {
   int? hour;
   int? orderCount;
-  int? totalRevenue;
+  double? totalRevenue;
   double? avgOrderValue;
 
   HourlyDataPoint({
@@ -116,7 +116,7 @@ class HourlyDataPoint {
       HourlyDataPoint(
         hour: json["hour"],
         orderCount: json["orderCount"],
-        totalRevenue: json["totalRevenue"],
+        totalRevenue: json["totalRevenue"]?.toDouble(),
         avgOrderValue: json["avgOrderValue"]?.toDouble(),
       );
 
@@ -149,7 +149,7 @@ class HourlyInsights {
 class PeakHour {
   int? hour;
   int? orderCount;
-  int? revenue;
+  double? revenue;
 
   PeakHour({
     this.hour,
@@ -160,7 +160,7 @@ class PeakHour {
   factory PeakHour.fromJson(Map<String, dynamic> json) => PeakHour(
         hour: json["hour"],
         orderCount: json["orderCount"],
-        revenue: json["revenue"],
+        revenue: json["revenue"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {

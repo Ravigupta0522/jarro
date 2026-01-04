@@ -5,14 +5,18 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:vfoods/core/helpers/exports.dart'; // Required for kIsWeb
 
 class ErrorHandler {
-  static void handleError(dynamic error) {
+  static void handleError(dynamic error, {StackTrace? stackTrace}) {
     Helpers.dismissLoadingWidget();
     String errorMessage = AppStrings.someThingWentWrong;
     print('*****************************************');
     print('❌Error Handler $error');
+
+    // Log error to Firebase Crashlytics
+    _logToCrashlytics(error, stackTrace);
 
     if (error is DioException) {
       errorMessage = _handleDioError(error);
@@ -35,6 +39,49 @@ class ErrorHandler {
     }
     print('*****************************************');
     Helpers.showSnackBar(errorMessage);
+  }
+
+  /// Logs error to Firebase Crashlytics
+  static void _logToCrashlytics(dynamic error, StackTrace? stackTrace) {
+    try {
+      // Record error to Crashlytics
+      FirebaseCrashlytics.instance.recordError(
+        error,
+        stackTrace ?? StackTrace.current,
+        reason: 'Error caught by ErrorHandler',
+        fatal: false,
+      );
+
+      // Add custom keys for better debugging
+      if (error is DioException) {
+        FirebaseCrashlytics.instance.setCustomKey('error_type', 'DioException');
+        FirebaseCrashlytics.instance.setCustomKey(
+          'dio_error_type',
+          error.type.toString(),
+        );
+        if (error.response != null) {
+          FirebaseCrashlytics.instance.setCustomKey(
+            'status_code',
+            error.response?.statusCode ?? 0,
+          );
+          FirebaseCrashlytics.instance.setCustomKey(
+            'endpoint',
+            error.requestOptions.path,
+          );
+        }
+      } else if (error is SocketException) {
+        FirebaseCrashlytics.instance
+            .setCustomKey('error_type', 'SocketException');
+      } else {
+        FirebaseCrashlytics.instance.setCustomKey(
+          'error_type',
+          error.runtimeType.toString(),
+        );
+      }
+    } catch (e) {
+      // Silently fail if Crashlytics logging fails
+      log('Failed to log to Crashlytics: $e');
+    }
   }
 
   static String _handleDioError(DioException error) {

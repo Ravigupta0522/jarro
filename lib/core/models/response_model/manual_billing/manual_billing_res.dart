@@ -116,8 +116,8 @@ class InvoiceItem {
   String? name;
   String? variantLabel;
   int? quantity;
-  int? priceAtOrderTime;
-  int? total;
+  double? priceAtOrderTime;
+  double? total;
 
   InvoiceItem({
     this.orderId,
@@ -135,8 +135,8 @@ class InvoiceItem {
         name: json["name"],
         variantLabel: json["variantLabel"],
         quantity: json["quantity"],
-        priceAtOrderTime: json["priceAtOrderTime"],
-        total: json["total"],
+        priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
+        total: json["total"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -151,12 +151,12 @@ class InvoiceItem {
 }
 
 class Charges {
-  int? subTotal;
+  double? subTotal;
   List<dynamic>? taxes;
-  int? serviceCharge;
-  int? tableCharge;
-  int? discount;
-  int? grandTotal;
+  double? serviceCharge;
+  double? tableCharge;
+  double? discount;
+  double? grandTotal;
 
   Charges({
     this.subTotal,
@@ -168,14 +168,14 @@ class Charges {
   });
 
   factory Charges.fromJson(Map<String, dynamic> json) => Charges(
-        subTotal: json["subTotal"],
+        subTotal: json["subTotal"]?.toDouble(),
         taxes: json["taxes"] == null
             ? []
             : List<dynamic>.from(json["taxes"]!.map((x) => x)),
-        serviceCharge: json["serviceCharge"],
-        tableCharge: json["tableCharge"],
-        discount: json["discount"],
-        grandTotal: json["grandTotal"],
+        serviceCharge: json["serviceCharge"]?.toDouble(),
+        tableCharge: json["tableCharge"]?.toDouble(),
+        discount: json["discount"]?.toDouble(),
+        grandTotal: json["grandTotal"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -277,7 +277,7 @@ class OrderItem {
   String? menuItemId;
   int? quantity;
   String? variantLabel;
-  int? priceAtOrderTime;
+  double? priceAtOrderTime;
 
   OrderItem({
     this.menuItemId,
@@ -290,7 +290,7 @@ class OrderItem {
         menuItemId: json["menuItemId"],
         quantity: json["quantity"],
         variantLabel: json["variantLabel"],
-        priceAtOrderTime: json["priceAtOrderTime"],
+        priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {

@@ -50,8 +50,8 @@ class DashboardController extends GetxController {
       loading(true);
       final response = await apiService.getInventory();
       inventoryData(response);
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading(false);
     }

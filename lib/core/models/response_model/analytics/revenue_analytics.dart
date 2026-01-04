@@ -77,7 +77,7 @@ class RevenueData {
 
 class PaymentMethodRevenue {
   String? id;
-  int? totalRevenue;
+  double? totalRevenue;
   int? count;
 
   PaymentMethodRevenue({
@@ -89,7 +89,7 @@ class PaymentMethodRevenue {
   factory PaymentMethodRevenue.fromJson(Map<String, dynamic> json) =>
       PaymentMethodRevenue(
         id: json["_id"],
-        totalRevenue: json["totalRevenue"],
+        totalRevenue: json["totalRevenue"]?.toDouble(),
         count: json["count"],
       );
 
@@ -126,12 +126,12 @@ class RevenuePeriod {
 
 class TimeSeries {
   DateInfo? date;
-  int? totalRevenue;
-  int? subTotal;
-  int? taxes;
-  int? serviceCharge;
-  int? tableCharge;
-  int? discount;
+  double? totalRevenue;
+  double? subTotal;
+  double? taxes;
+  double? serviceCharge;
+  double? tableCharge;
+  double? discount;
   int? orderCount;
 
   TimeSeries({
@@ -147,12 +147,12 @@ class TimeSeries {
 
   factory TimeSeries.fromJson(Map<String, dynamic> json) => TimeSeries(
         date: json["date"] == null ? null : DateInfo.fromJson(json["date"]),
-        totalRevenue: json["totalRevenue"],
-        subTotal: json["subTotal"],
-        taxes: json["taxes"],
-        serviceCharge: json["serviceCharge"],
-        tableCharge: json["tableCharge"],
-        discount: json["discount"],
+        totalRevenue: json["totalRevenue"]?.toDouble(),
+        subTotal: json["subTotal"]?.toDouble(),
+        taxes: json["taxes"]?.toDouble(),
+        serviceCharge: json["serviceCharge"]?.toDouble(),
+        tableCharge: json["tableCharge"]?.toDouble(),
+        discount: json["discount"]?.toDouble(),
         orderCount: json["orderCount"],
       );
 

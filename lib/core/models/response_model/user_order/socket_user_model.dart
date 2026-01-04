@@ -18,7 +18,7 @@ class SocketUserOrderStatus {
   final String? orderNumber;
   final OrderStatus? status;
   final String? message;
-  final int? amount;
+  final double? amount;
   final String? tableNumber;
   final DateTime? timestamp;
 
@@ -38,7 +38,7 @@ class SocketUserOrderStatus {
         orderNumber: json["orderNumber"],
         status: OrderStatusX.fromString(json["status"] ?? ""),
         message: json["message"],
-        amount: json["amount"],
+        amount: json["amount"]?.toDouble(),
         tableNumber: json["tableNumber"],
         timestamp: json["timestamp"] == null
             ? null

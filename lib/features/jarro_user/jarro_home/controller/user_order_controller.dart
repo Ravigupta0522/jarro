@@ -114,13 +114,13 @@ class UserOrderController extends GetxController {
       if (res.table?.pricePerHour != null && res.table!.pricePerHour! > 0) {
         _showTableChargeDialog(res.table!.pricePerHour!);
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       loading(false);
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
-  void _showTableChargeDialog(int pricePerHour) {
+  void _showTableChargeDialog(double pricePerHour) {
     Get.dialog(
       AlertDialog(
         shape: RoundedRectangleBorder(
@@ -128,9 +128,9 @@ class UserOrderController extends GetxController {
         ),
         title: Row(
           children: [
-            Icon(Icons.info_outline, color: AppColors.primary, size: 28),
+            const Icon(Icons.info_outline, color: AppColors.primary, size: 28),
             horizontalSpace10,
-            Expanded(
+            const Expanded(
               child: Text(
                 'Table Charges Apply',
                 style: TextStyle(
@@ -155,7 +155,7 @@ class UserOrderController extends GetxController {
             ),
             verticalSpace10,
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
                 color: AppColors.primary.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(12),
@@ -164,11 +164,11 @@ class UserOrderController extends GetxController {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.currency_rupee,
+                  const Icon(Icons.currency_rupee,
                       color: AppColors.primary, size: 24),
                   Text(
-                    '$pricePerHour',
-                    style: TextStyle(
+                    pricePerHour.toStringAsFixed(0),
+                    style: const TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
                       color: AppColors.primary,
@@ -201,13 +201,13 @@ class UserOrderController extends GetxController {
           TextButton(
             onPressed: () => Get.back(),
             style: TextButton.styleFrom(
-              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
               backgroundColor: AppColors.primary,
             ),
-            child: Text(
+            child: const Text(
               'Got it!',
               style: TextStyle(
                 color: Colors.white,
@@ -217,7 +217,7 @@ class UserOrderController extends GetxController {
             ),
           ),
         ],
-        actionsPadding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       ),
       barrierDismissible: false,
     );
@@ -229,9 +229,9 @@ class UserOrderController extends GetxController {
       var res = await apiService.getMenuDetails(menuDetails.value!.id!);
       menuDetails(res);
       loading(false);
-    } catch (e) {
+    } catch (e, stackTrace) {
       loading(false);
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -293,10 +293,10 @@ class UserOrderController extends GetxController {
       menuCartList.clear();
       menuList.refresh();
       orderHistoryController.getOrderHistory();
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
 
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
