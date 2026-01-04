@@ -141,6 +141,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/delivered.svg
   SvgGenImage get delivered => const SvgGenImage('assets/svg/delivered.svg');
 
+  /// File path: assets/svg/feedback.svg
+  SvgGenImage get feedback => const SvgGenImage('assets/svg/feedback.svg');
+
   /// File path: assets/svg/food.svg
   SvgGenImage get food => const SvgGenImage('assets/svg/food.svg');
 
@@ -172,6 +175,9 @@ class $AssetsSvgGen {
 
   /// File path: assets/svg/order.svg
   SvgGenImage get order => const SvgGenImage('assets/svg/order.svg');
+
+  /// File path: assets/svg/payment.svg
+  SvgGenImage get payment => const SvgGenImage('assets/svg/payment.svg');
 
   /// File path: assets/svg/profile.svg
   SvgGenImage get profile => const SvgGenImage('assets/svg/profile.svg');
@@ -207,6 +213,7 @@ class $AssetsSvgGen {
         clock,
         customerSupport,
         delivered,
+        feedback,
         food,
         foodProducts,
         home,
@@ -217,6 +224,7 @@ class $AssetsSvgGen {
         newOrder,
         notification,
         order,
+        payment,
         profile,
         qrCode,
         setNewPassword,

@@ -6,11 +6,15 @@ import '../../../../core/models/response_model/menu/menu_cart_item.dart';
 
 class SelectItemVariantBottomSheetWidget extends StatelessWidget {
   final MenuItem menuItem;
+  final CartMenuItem? cartItem; // For updating existing cart item
+  final bool isCartUpdate; // Flag to indicate if updating cart item
   final controller = Get.find<UserOrderController>();
 
   SelectItemVariantBottomSheetWidget({
     super.key,
     required this.menuItem,
+    this.cartItem,
+    this.isCartUpdate = false,
   });
 
   @override
@@ -74,7 +78,9 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
                             style: f15BoldBlack),
                         Radio<MenuVariants>(
                           value: variant,
-                          groupValue: controller.selectedVariant[menuItem.id],
+                          groupValue: isCartUpdate && cartItem != null
+                              ? cartItem!.variant
+                              : controller.selectedVariant[menuItem.id],
                           activeColor: AppColors.green,
                           onChanged: (value) {
                             if (value != null) {
@@ -95,15 +101,21 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
   }
 
   Column subTitleText() {
-    return const Column(
+    return Column(
       children: [
         Align(
           alignment: Alignment.centerLeft,
-          child: Text('Quantity', style: f16BoldBlack),
+          child: Text(
+            isCartUpdate ? 'Change Variant' : 'Quantity',
+            style: f16BoldBlack,
+          ),
         ),
         Align(
           alignment: Alignment.centerLeft,
-          child: Text('Select any 1', style: f13RegularGrey),
+          child: Text(
+            isCartUpdate ? 'Select a different variant' : 'Select any 1',
+            style: f13RegularGrey,
+          ),
         ),
       ],
     );
@@ -147,19 +159,32 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
   }
 
   void _onVariantSelected(MenuVariants variant) {
-    controller.menuCartList.add(CartMenuItem(
-      id: menuItem.id,
-      name: menuItem.name,
-      description: menuItem.description,
-      imageUrls: menuItem.imageUrls,
-      quantity: 1,
-      price: variant.price!,
-      variant: variant,
-      preparationTime: menuItem.preparationTime ?? 0,
-    ));
+    if (isCartUpdate && cartItem != null) {
+      // Update existing cart item variant
+      controller.updateCartItemVariant(cartItem!, variant);
+    } else {
+      // Add new item to cart
+      controller.menuCartList.add(CartMenuItem(
+        id: menuItem.id,
+        name: menuItem.name,
+        description: menuItem.description,
+        imageUrls: menuItem.imageUrls,
+        quantity: 1,
+        price: variant.price!,
+        variant: variant,
+        preparationTime: menuItem.preparationTime ?? 0,
+      ));
 
-    controller.menuCartList.refresh();
-    controller.updateUI.toggle();
+      controller.menuCartList.refresh();
+      controller.updateUI.toggle();
+    }
+
+    // Close variant sheet
     Get.back();
+
+    // If adding new item (not updating cart), also close the details sheet
+    if (!isCartUpdate) {
+      Get.back();
+    }
   }
 }
