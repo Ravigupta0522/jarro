@@ -2,8 +2,21 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro_user/feedback/feedback_screen.dart';
 
 class FeedbackDialog {
-  static void show() {
+  // Track order IDs for which feedback dialog has been shown
+  static final Set<String> _shownOrderIds = {};
+
+  static void show({String? orderId}) {
     if (Get.context == null) return;
+
+    // If orderId is provided and dialog already shown for this order, skip
+    if (orderId != null && _shownOrderIds.contains(orderId)) {
+      return;
+    }
+
+    // Mark this order as shown
+    if (orderId != null) {
+      _shownOrderIds.add(orderId);
+    }
 
     Get.dialog(
       Dialog(
@@ -42,7 +55,7 @@ class FeedbackDialog {
               const SizedBox(height: 20),
               // Title
               const Text(
-                'Order Completed! 🎉',
+                'Order Placed! 🎉',
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,

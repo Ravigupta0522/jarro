@@ -68,11 +68,45 @@ extension OrderStatusX on OrderStatus {
       case OrderStatus.ready:
         return Colors.blue;
       case OrderStatus.delivered:
-        return Colors.green;
+        return AppColors.primary;
       case OrderStatus.cancelled:
         return Colors.red;
       case OrderStatus.completed:
-        return Colors.green.shade700;
+        return AppColors.green;
+    }
+  }
+
+  static Color statusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'paid':
+        return Colors.green;
+      case 'pending':
+        return Colors.orange;
+      case 'cancelled':
+        return Colors.red;
+      case 'completed':
+        return AppColors.primary;
+      case 'delivered':
+        return Colors.green;
+      case 'preparing':
+        return Colors.yellow.shade700;
+      case 'ready':
+        return Colors.blue;
+      default:
+        return Colors.grey;
+    }
+  }
+
+  static Color tableStatusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'available':
+        return AppColors.green;
+      case 'occupied':
+        return AppColors.red;
+      case 'reserved':
+        return AppColors.orange;
+      default:
+        return AppColors.grey;
     }
   }
 
@@ -89,5 +123,29 @@ extension OrderStatusX on OrderStatus {
       (e) => e.stringValue == normalized,
       orElse: () => OrderStatus.pending,
     );
+  }
+}
+
+extension PaymentStatusExtension on PaymentStatus {
+  String get value {
+    switch (this) {
+      case PaymentStatus.pending:
+        return 'pending_verification';
+      case PaymentStatus.verified:
+        return 'verified';
+      case PaymentStatus.rejected:
+        return 'rejected';
+    }
+  }
+
+  String get label {
+    switch (this) {
+      case PaymentStatus.pending:
+        return 'Pending Verification';
+      case PaymentStatus.verified:
+        return 'Verified';
+      case PaymentStatus.rejected:
+        return 'Rejected';
+    }
   }
 }

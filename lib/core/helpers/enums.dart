@@ -29,27 +29,3 @@ enum PaymentStatus {
   verified,
   rejected,
 }
-
-extension PaymentStatusExtension on PaymentStatus {
-  String get value {
-    switch (this) {
-      case PaymentStatus.pending:
-        return 'pending_verification';
-      case PaymentStatus.verified:
-        return 'verified';
-      case PaymentStatus.rejected:
-        return 'rejected';
-    }
-  }
-
-  String get label {
-    switch (this) {
-      case PaymentStatus.pending:
-        return 'Pending Verification';
-      case PaymentStatus.verified:
-        return 'Verified';
-      case PaymentStatus.rejected:
-        return 'Rejected';
-    }
-  }
-}

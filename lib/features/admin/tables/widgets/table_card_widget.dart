@@ -30,7 +30,7 @@ class TableCardWidget extends GetWidget<TablesController> {
 
   // ---------------- CARD DECORATION ----------------
   BoxDecoration _buildCardDecoration() {
-    final color = Helpers.tableStatusColor(table.status ?? '');
+    final color = OrderStatusX.tableStatusColor(table.status ?? '');
     return BoxDecoration(
       color: AppColors.white,
       borderRadius: BorderRadius.circular(16),
@@ -59,7 +59,7 @@ class TableCardWidget extends GetWidget<TablesController> {
   }
 
   Widget _buildTableIcon() {
-    final color = Helpers.tableStatusColor(table.status ?? '');
+    final color = OrderStatusX.tableStatusColor(table.status ?? '');
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -505,7 +505,7 @@ class TableCardWidget extends GetWidget<TablesController> {
           vertical: 6,
         ),
         decoration: BoxDecoration(
-          color: Helpers.tableStatusColor(latestTable.status ?? ''),
+          color: OrderStatusX.tableStatusColor(latestTable.status ?? ''),
           borderRadius: BorderRadius.circular(8),
         ),
         child: DropdownButtonHideUnderline(
