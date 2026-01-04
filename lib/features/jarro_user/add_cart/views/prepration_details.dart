@@ -22,13 +22,31 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
         double totalTableCharge = 0;
         double totalDiscount = 0;
         double totalGrandTotal = 0;
+        Map<String, double> totalTaxes = {};
 
         for (var order in controller.orderHistory) {
           totalSubtotal += order.charges?.subTotal ?? 0;
-          totalServiceCharge += order.charges?.serviceCharge ?? 0;
-          totalTableCharge += order.charges?.tableCharge ?? 0;
-          totalDiscount += order.charges?.discount ?? 0;
+          totalServiceCharge += (order.charges?.serviceCharge is int
+              ? (order.charges?.serviceCharge as int).toDouble()
+              : order.charges?.serviceCharge?.toDouble() ?? 0);
+          totalTableCharge += (order.charges?.tableCharge is int
+              ? (order.charges?.tableCharge as int).toDouble()
+              : order.charges?.tableCharge?.toDouble() ?? 0);
+          totalDiscount += (order.charges?.discount is int
+              ? (order.charges?.discount as int).toDouble()
+              : order.charges?.discount?.toDouble() ?? 0);
           totalGrandTotal += order.charges?.grandTotal ?? 0;
+
+          if (order.charges?.taxes != null) {
+            for (var tax in order.charges!.taxes!) {
+              final taxName = tax.name ?? 'Tax';
+              final taxAmount = (tax.amount is int
+                      ? (tax.amount as int).toDouble()
+                      : tax.amount?.toDouble()) ??
+                  0;
+              totalTaxes[taxName] = (totalTaxes[taxName] ?? 0) + taxAmount;
+            }
+          }
         }
 
         return SingleChildScrollView(
@@ -69,17 +87,19 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
                   child: Column(
                     children: [
                       buildPriceRow(AppStrings.subtotal,
-                          "₹${totalSubtotal.toStringAsFixed(1)}"),
+                          "₹${totalSubtotal.toStringAsFixed(2)}"),
+                      ...totalTaxes.entries.map((entry) => buildPriceRow(
+                          entry.key, "₹${entry.value.toStringAsFixed(2)}")),
                       buildPriceRow(AppStrings.serviceCharge,
-                          "₹${totalServiceCharge.toStringAsFixed(1)}"),
+                          "₹${totalServiceCharge.toStringAsFixed(2)}"),
                       buildPriceRow(AppStrings.tableCharge,
-                          "₹${totalTableCharge.toStringAsFixed(1)}"),
+                          "₹${totalTableCharge.toStringAsFixed(2)}"),
                       buildPriceRow(AppStrings.discount,
-                          "₹${totalDiscount.toStringAsFixed(1)}"),
+                          "₹${totalDiscount.toStringAsFixed(2)}"),
                       const Divider(),
                       buildPriceRow(
                         AppStrings.grandTotal,
-                        "₹${totalGrandTotal.toStringAsFixed(1)}",
+                        "₹${totalGrandTotal.toStringAsFixed(2)}",
                         bold: true,
                       ),
                     ],

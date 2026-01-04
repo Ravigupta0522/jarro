@@ -140,7 +140,7 @@ class OrderHistory {
 
 class Charges {
   double? subTotal;
-  List<dynamic>? taxes;
+  List<Tax>? taxes;
   int? serviceCharge;
   int? tableCharge;
   int? discount;
@@ -159,7 +159,7 @@ class Charges {
         subTotal: (json["subTotal"] as num?)?.toDouble(),
         taxes: json["taxes"] == null
             ? []
-            : List<dynamic>.from(json["taxes"]!.map((x) => x)),
+            : List<Tax>.from(json["taxes"]!.map((x) => Tax.fromJson(x))),
         serviceCharge: (json["serviceCharge"] as num?)?.toInt(),
         tableCharge: (json["tableCharge"] as num?)?.toInt(),
         discount: (json["discount"] as num?)?.toInt(),
@@ -168,11 +168,41 @@ class Charges {
 
   Map<String, dynamic> toJson() => {
         "subTotal": subTotal,
-        "taxes": taxes == null ? [] : List<dynamic>.from(taxes!.map((x) => x)),
+        "taxes": taxes == null
+            ? []
+            : List<dynamic>.from(taxes!.map((x) => x.toJson())),
         "serviceCharge": serviceCharge,
         "tableCharge": tableCharge,
         "discount": discount,
         "grandTotal": grandTotal,
+      };
+}
+
+class Tax {
+  String? name;
+  num? percentage;
+  num? amount;
+  String? id;
+
+  Tax({
+    this.name,
+    this.percentage,
+    this.amount,
+    this.id,
+  });
+
+  factory Tax.fromJson(Map<String, dynamic> json) => Tax(
+        name: json["name"],
+        percentage: json["percentage"],
+        amount: json["amount"],
+        id: json["_id"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "percentage": percentage,
+        "amount": amount,
+        "_id": id,
       };
 }
 
