@@ -31,6 +31,8 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    _buildTotalAmountDisplay(),
+                    verticalSpace20,
                     _buildScreenshotSection(),
                     verticalSpace20,
                     _buildCommentsSection(),
@@ -82,6 +84,39 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
           IconButton(
             onPressed: () => Get.back(),
             icon: const Icon(Icons.close, color: AppColors.grey),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTotalAmountDisplay() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+      decoration: BoxDecoration(
+        color: AppColors.green.withOpacity(0.05),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.green.withOpacity(0.2)),
+      ),
+      child: Column(
+        children: [
+          const Text(
+            "Total Amount to Pay",
+            style: TextStyle(
+              fontSize: 14,
+              color: AppColors.grey,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            "₹${controller.totalAmount.value.toStringAsFixed(2)}",
+            style: const TextStyle(
+              fontSize: 24,
+              color: AppColors.green,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ],
       ),

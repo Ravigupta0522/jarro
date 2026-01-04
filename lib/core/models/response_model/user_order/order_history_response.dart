@@ -156,14 +156,14 @@ class Charges {
   });
 
   factory Charges.fromJson(Map<String, dynamic> json) => Charges(
-        subTotal: json["subTotal"]?.toDouble(),
+        subTotal: (json["subTotal"] as num?)?.toDouble(),
         taxes: json["taxes"] == null
             ? []
             : List<dynamic>.from(json["taxes"]!.map((x) => x)),
-        serviceCharge: json["serviceCharge"],
-        tableCharge: json["tableCharge"],
-        discount: json["discount"],
-        grandTotal: json["grandTotal"]?.toDouble(),
+        serviceCharge: (json["serviceCharge"] as num?)?.toInt(),
+        tableCharge: (json["tableCharge"] as num?)?.toInt(),
+        discount: (json["discount"] as num?)?.toInt(),
+        grandTotal: (json["grandTotal"] as num?)?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -191,9 +191,9 @@ class Item {
 
   factory Item.fromJson(Map<String, dynamic> json) => Item(
         name: json["name"],
-        quantity: json["quantity"],
+        quantity: (json["quantity"] as num?)?.toInt(),
         variantLabel: json["variantLabel"],
-        priceAtOrderTime: json["priceAtOrderTime"],
+        priceAtOrderTime: (json["priceAtOrderTime"] as num?)?.toInt(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -217,7 +217,7 @@ class Payment {
 
   factory Payment.fromJson(Map<String, dynamic> json) => Payment(
         status: json["status"],
-        paidAmount: json["paidAmount"],
+        paidAmount: (json["paidAmount"] as num?)?.toInt(),
         paidAt: json["paidAt"],
       );
 

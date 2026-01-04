@@ -85,7 +85,7 @@ class UserSocketService extends GetxService {
         // Show payment screen when order is delivered
         if (order.status == OrderStatus.delivered &&
             !orderHistoryController.isAnyOrderPending) {
-          Get.to(
+          Get.offAll(
             () => const UserPaymentScreen(),
             binding: BindingsBuilder.put(() => UserPaymentController()),
           );
@@ -109,9 +109,11 @@ class UserSocketService extends GetxService {
         );
 
         // Refresh order history to reflect changes (like order completion)
-        if (Get.isRegistered<OrderHistoryController>()) {
-          Get.find<OrderHistoryController>().getOrderHistory(isFirstTime: true);
-        }
+        OrderHistoryController orderHistoryController =
+            Get.isRegistered<OrderHistoryController>()
+                ? Get.find<OrderHistoryController>()
+                : Get.put(OrderHistoryController());
+        await orderHistoryController.getOrderHistory(isFirstTime: true);
         break;
 
       case 'invoice_generated':
@@ -140,34 +142,38 @@ class UserSocketService extends GetxService {
     String? invoiceId,
   }) {
     Get.dialog(
-      AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Row(
-          children: [
-            const Icon(Icons.receipt_long, color: AppColors.green, size: 28),
-            horizontalSpace8,
-            const Expanded(
-              child: Text(
-                AppStrings.invoiceGenerated,
-                style: TextStyle(fontSize: 18),
+      PopScope(
+        canPop: false,
+        child: AlertDialog(
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: Row(
+            children: [
+              const Icon(Icons.receipt_long, color: AppColors.green, size: 28),
+              horizontalSpace8,
+              const Expanded(
+                child: Text(
+                  AppStrings.invoiceGenerated,
+                  style: TextStyle(fontSize: 18),
+                ),
               ),
+            ],
+          ),
+          content: Text(message, style: f16RegularBlack),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Get.back(); // Close dialog
+                // Navigate to invoice screen
+                Get.to(
+                  () => const UserInvoiceScreen(),
+                  binding: BindingsBuilder.put(() => UserInvoiceController()),
+                );
+              },
+              child: const Text(AppStrings.showInvoice),
             ),
           ],
         ),
-        content: Text(message, style: f16RegularBlack),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Get.back(); // Close dialog
-              // Navigate to invoice screen
-              Get.to(
-                () => const UserInvoiceScreen(),
-                binding: BindingsBuilder.put(() => UserInvoiceController()),
-              );
-            },
-            child: const Text(AppStrings.showInvoice),
-          ),
-        ],
       ),
       barrierDismissible: false,
     );
