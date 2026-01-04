@@ -19,7 +19,6 @@ class NotificationController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    log('NotificationController initialized', name: 'NotificationController');
   }
 
   String? get _mobileNumber => StorageService().userMobile;
@@ -27,7 +26,6 @@ class NotificationController extends GetxController {
   Future<void> getUnreadNotificationCount() async {
     try {
       if (_mobileNumber == null || _mobileNumber!.isEmpty) {
-        log('Mobile number not available', name: 'NotificationCount');
         return;
       }
 
@@ -38,9 +36,7 @@ class NotificationController extends GetxController {
       );
 
       unreadCount(res.data?.unreadCount ?? 0);
-      log('Unread count: ${unreadCount.value}', name: 'NotificationCount');
     } catch (e) {
-      log('Error: $e', name: 'NotificationCount');
       ErrorHandler.handleError(e);
     } finally {
       isLoadingCount(false);
@@ -50,7 +46,6 @@ class NotificationController extends GetxController {
   Future<void> getNotificationHistory() async {
     try {
       if (_mobileNumber == null || _mobileNumber!.isEmpty) {
-        log('Mobile number not available', name: 'NotificationHistory');
         return;
       }
 
@@ -70,8 +65,6 @@ class NotificationController extends GetxController {
         currentPage(res.pagination!.page ?? 1);
         limit(res.pagination!.limit ?? 20);
       }
-
-      log('Fetched: ${notifications.length}', name: 'NotificationHistory');
     } catch (e) {
       log('Error: $e', name: 'NotificationHistory');
       ErrorHandler.handleError(e);
@@ -80,18 +73,31 @@ class NotificationController extends GetxController {
     }
   }
 
-  void markAsRead(String notificationId) {
-    final index = notifications.indexWhere((n) => n.id == notificationId);
-    if (index != -1) {
-      notifications[index].isRead = true;
-      notifications.refresh();
+  Future<void> markAsRead(String notificationId) async {
+    try {
+      if (_mobileNumber == null || _mobileNumber!.isEmpty) {
+        return;
+      }
+
+      final index = notifications.indexWhere((n) => n.id == notificationId);
+      if (index != -1) {
+        notifications[index].isRead = true;
+        notifications.refresh();
+      }
+
+      await apiService.markNotificationAsRead(
+        notificationId,
+        {'mobileNumber': _mobileNumber!},
+      );
+      await getUnreadNotificationCount();
+    } catch (e) {
+      // Don't show error to user as local state is already updated
     }
   }
 
   Future<void> deleteNotification(String notificationId) async {
     try {
       if (_mobileNumber == null || _mobileNumber!.isEmpty) {
-        log('Mobile number not available', name: 'DeleteNotification');
         return;
       }
 
@@ -103,12 +109,9 @@ class NotificationController extends GetxController {
       if (response.success == true) {
         notifications.removeWhere((n) => n.id == notificationId);
         await getUnreadNotificationCount();
-
-        log('Deleted successfully', name: 'DeleteNotification');
         _showSuccessMessage('Notification deleted successfully');
       }
     } catch (e) {
-      log('Error: $e', name: 'DeleteNotification');
       ErrorHandler.handleError(e);
     }
   }

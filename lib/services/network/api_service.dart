@@ -379,4 +379,10 @@ abstract class ApiService {
     @Path("id") String notificationId,
     @Query("mobileNumber") String mobileNumber,
   );
+
+  @PATCH("/api/public/notifications/{id}/read")
+  Future<CommonResponse> markNotificationAsRead(
+    @Path("id") String notificationId,
+    @Body() Map<String, dynamic> body,
+  );
 }
