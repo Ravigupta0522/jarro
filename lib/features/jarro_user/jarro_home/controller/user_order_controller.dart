@@ -109,10 +109,118 @@ class UserOrderController extends GetxController {
       log("📌 Table Info Response: $res");
       getMenuList();
       orderHistoryController.getOrderHistory();
+
+      // Show table charge dialog if price per hour exists
+      if (res.table?.pricePerHour != null && res.table!.pricePerHour! > 0) {
+        _showTableChargeDialog(res.table!.pricePerHour!);
+      }
     } catch (e) {
       loading(false);
       ErrorHandler.handleError(e);
     }
+  }
+
+  void _showTableChargeDialog(int pricePerHour) {
+    Get.dialog(
+      AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: Row(
+          children: [
+            Icon(Icons.info_outline, color: AppColors.primary, size: 28),
+            horizontalSpace10,
+            Expanded(
+              child: Text(
+                'Table Charges Apply',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'This table has an hourly charge of:',
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.grey[700],
+              ),
+            ),
+            verticalSpace10,
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.primary.withOpacity(0.3)),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.currency_rupee,
+                      color: AppColors.primary, size: 24),
+                  Text(
+                    '$pricePerHour',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  Text(
+                    ' / hour',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey[600],
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            verticalSpace15,
+            Text(
+              'Please note that this charge will be added to your final bill based on your table usage time.',
+              style: TextStyle(
+                fontSize: 13,
+                color: Colors.grey[600],
+                height: 1.4,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              backgroundColor: AppColors.primary,
+            ),
+            child: Text(
+              'Got it!',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+                fontSize: 15,
+              ),
+            ),
+          ),
+        ],
+        actionsPadding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+      ),
+      barrierDismissible: false,
+    );
   }
 
   void getMenuDetails() async {
