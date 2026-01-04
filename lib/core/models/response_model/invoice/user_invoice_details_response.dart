@@ -38,7 +38,7 @@ class Data {
   String? orderId;
   DateTime? invoiceDate;
   Customer? customer;
-  CommonRestaurent? restaurant;
+  CommonRestaurant? restaurant;
   Table? table;
   List<Item>? items;
   Charges? charges;
@@ -67,7 +67,7 @@ class Data {
             : Customer.fromJson(json["customer"]),
         restaurant: json["restaurant"] == null
             ? null
-            : CommonRestaurent.fromJson(json["restaurant"]),
+            : CommonRestaurant.fromJson(json["restaurant"]),
         table: json["table"] == null ? null : Table.fromJson(json["table"]),
         items: json["items"] == null
             ? []

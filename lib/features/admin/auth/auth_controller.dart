@@ -31,7 +31,7 @@ class AuthController extends GetxController {
   RxBool isPasswordVisible = false.obs;
   Rx<User?> user = Rx<User?>(null);
   Rx<Subscription?> subscriptionUser = Rx<Subscription?>(null);
-  Rx<CommonRestaurent?> restaurant = Rx<CommonRestaurent?>(null);
+  Rx<CommonRestaurant?> restaurant = Rx<CommonRestaurant?>(null);
   Rx<PaymentSettings?> paymentSettings = Rx<PaymentSettings?>(null);
   Rx<SendOtpResponse?> otpResponse = Rx<SendOtpResponse?>(null);
   Rx<Banners?> banners = Rx<Banners?>(null);

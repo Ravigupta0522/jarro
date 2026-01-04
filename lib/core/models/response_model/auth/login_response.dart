@@ -15,7 +15,7 @@ class LoginResponse {
   final String? token;
   final User? user;
   final Subscription? subscription;
-  final CommonRestaurent? restaurant;
+  final CommonRestaurant? restaurant;
   final PaymentSettings? paymentSettings;
 
   LoginResponse({
@@ -34,7 +34,7 @@ class LoginResponse {
             : Subscription.fromJson(json["subscription"]),
         restaurant: json["restaurant"] == null
             ? null
-            : CommonRestaurent.fromJson(json["restaurant"]),
+            : CommonRestaurant.fromJson(json["restaurant"]),
         paymentSettings: json["paymentSettings"] == null
             ? null
             : PaymentSettings.fromJson(json["paymentSettings"]),
