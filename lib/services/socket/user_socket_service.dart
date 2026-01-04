@@ -10,8 +10,6 @@ import 'package:vfoods/features/jarro_user/user%20payment/controller/payment_con
 import 'package:vfoods/features/jarro_user/user%20payment/user_payment.dart';
 import 'package:vfoods/core/models/response_model/payments/socket_payment_model.dart';
 import 'package:vfoods/features/jarro_user/user%20payment/widgets/payment_status_dialog.dart';
-import 'package:vfoods/features/jarro_user/user_invoice/user_invoice_screen.dart';
-import 'package:vfoods/features/jarro_user/user_invoice/controller/user_invoice_controller.dart';
 
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
@@ -82,8 +80,16 @@ class UserSocketService extends GetxService {
                 : Get.put(OrderHistoryController());
         await orderHistoryController.getOrderHistory(isFirstTime: true);
 
+        // Show dialog when order is cancelled
+        if (order.status == OrderStatus.cancelled) {
+          _showOrderCancelledDialog(
+            message: order.message ?? 'Your order has been cancelled',
+            amount: order.amount,
+            tableNumber: order.tableNumber,
+          );
+        }
         // Show payment screen when order is delivered and no orders are pending
-        if (order.status == OrderStatus.delivered &&
+        else if (order.status == OrderStatus.delivered &&
             !orderHistoryController.isAnyOrderPending) {
           Get.offAll(
             () => const UserPaymentScreen(),
@@ -142,10 +148,10 @@ class UserSocketService extends GetxService {
     }
   }
 
-  void _showInvoiceGeneratedDialog({
+  void _showOrderCancelledDialog({
     required String message,
-    String? orderId,
-    String? invoiceId,
+    num? amount,
+    String? tableNumber,
   }) {
     Get.dialog(
       barrierDismissible: false,
@@ -156,28 +162,47 @@ class UserSocketService extends GetxService {
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Row(
             children: [
-              const Icon(Icons.receipt_long, color: AppColors.green, size: 28),
+              const Icon(Icons.cancel, color: AppColors.red, size: 28),
               horizontalSpace8,
               const Expanded(
                 child: Text(
-                  AppStrings.invoiceGenerated,
+                  'Order Cancelled',
                   style: TextStyle(fontSize: 18),
                 ),
               ),
             ],
           ),
-          content: Text(message, style: f16RegularBlack),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(message, style: f16RegularBlack),
+              if (amount != null) ...[
+                verticalSpace12,
+                Text(
+                  'Amount: ₹${amount.toStringAsFixed(2)}',
+                  style: f14RegularBlack,
+                ),
+              ],
+              if (tableNumber != null) ...[
+                verticalSpace8,
+                Text(
+                  'Table: $tableNumber',
+                  style: f14RegularBlack,
+                ),
+              ],
+            ],
+          ),
           actions: [
-            TextButton(
+            ElevatedButton(
               onPressed: () {
                 Get.back(); // Close dialog
-                // Navigate to invoice screen
-                Get.to(
-                  () => const UserInvoiceScreen(),
-                  binding: BindingsBuilder.put(() => UserInvoiceController()),
-                );
               },
-              child: const Text(AppStrings.showInvoice),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: AppColors.white,
+              ),
+              child: const Text('OK'),
             ),
           ],
         ),

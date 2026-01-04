@@ -2,7 +2,6 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
 import 'package:vfoods/features/jarro_user/user_invoice/user_invoice_preview_screen.dart';
-import 'package:vfoods/services/network/dio_client.dart';
 
 class PaymentStatusDialog {
   static void show({
