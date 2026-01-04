@@ -283,10 +283,19 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
             children: [
               const Text(AppStrings.charges, style: f15BoldPrimary),
               chargeRow(AppStrings.subtotal, "₹${charges?.subTotal ?? 0}"),
-              if (charges?.taxes != null && charges!.taxes!.isNotEmpty)
-                ...charges.taxes!.map((tax) => chargeRow(
-                    "${tax.name} (${tax.percentage}%)",
-                    "₹${tax.amount?.toStringAsFixed(2) ?? 0}")),
+              if (charges?.appliedCharges != null &&
+                  charges!.appliedCharges!.isNotEmpty)
+                ...charges.appliedCharges!.map((charge) {
+                  // Format charge name with value
+                  String chargeLabel = charge.name ?? '';
+                  if (charge.type == 'percentage') {
+                    chargeLabel += ' (${charge.value}%)';
+                  }
+                  return chargeRow(
+                    chargeLabel,
+                    "₹${charge.amount?.toStringAsFixed(2) ?? '0.00'}",
+                  );
+                }),
               chargeRow(AppStrings.discount, "-₹${charges?.discount ?? 0}"),
               const Divider(),
               chargeRow(AppStrings.grandTotal, "₹$totalAmount", isBold: true),

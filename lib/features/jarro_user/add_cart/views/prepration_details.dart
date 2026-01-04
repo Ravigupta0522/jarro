@@ -16,39 +16,6 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
           return const Center(child: Text('No orders found'));
         }
 
-        // Calculate overall totals
-        double totalSubtotal = 0;
-        double totalServiceCharge = 0;
-        double totalTableCharge = 0;
-        double totalDiscount = 0;
-        double totalGrandTotal = 0;
-        Map<String, double> totalTaxes = {};
-
-        for (var order in controller.orderHistory) {
-          totalSubtotal += order.charges?.subTotal ?? 0;
-          totalServiceCharge += (order.charges?.serviceCharge is int
-              ? (order.charges?.serviceCharge as int).toDouble()
-              : order.charges?.serviceCharge?.toDouble() ?? 0);
-          totalTableCharge += (order.charges?.tableCharge is int
-              ? (order.charges?.tableCharge as int).toDouble()
-              : order.charges?.tableCharge?.toDouble() ?? 0);
-          totalDiscount += (order.charges?.discount is int
-              ? (order.charges?.discount as int).toDouble()
-              : order.charges?.discount?.toDouble() ?? 0);
-          totalGrandTotal += order.charges?.grandTotal ?? 0;
-
-          if (order.charges?.taxes != null) {
-            for (var tax in order.charges!.taxes!) {
-              final taxName = tax.name ?? 'Tax';
-              final taxAmount = (tax.amount is int
-                      ? (tax.amount as int).toDouble()
-                      : tax.amount?.toDouble()) ??
-                  0;
-              totalTaxes[taxName] = (totalTaxes[taxName] ?? 0) + taxAmount;
-            }
-          }
-        }
-
         return SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: AnimatedShimmer(
@@ -62,8 +29,6 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
                   repeat: true,
                 ),
                 verticalSpace10,
-
-                // Loop through all orders
                 ...controller.orderHistory.map((order) {
                   return Column(
                     children: [
@@ -75,31 +40,24 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
                     ],
                   );
                 }),
-
-                // Add more items button (only show once)
                 buildCard(
                   child: addMoreItems(),
                 ),
                 verticalSpace10,
-
-                // Overall total summary
                 buildCard(
                   child: Column(
                     children: [
                       buildPriceRow(AppStrings.subtotal,
-                          "₹${totalSubtotal.toStringAsFixed(2)}"),
-                      ...totalTaxes.entries.map((entry) => buildPriceRow(
-                          entry.key, "₹${entry.value.toStringAsFixed(2)}")),
-                      buildPriceRow(AppStrings.serviceCharge,
-                          "₹${totalServiceCharge.toStringAsFixed(2)}"),
-                      buildPriceRow(AppStrings.tableCharge,
-                          "₹${totalTableCharge.toStringAsFixed(2)}"),
+                          "₹${controller.totalSubtotal.toStringAsFixed(2)}"),
+                      ...controller.totalCharges.entries.map((entry) =>
+                          buildPriceRow(
+                              entry.key, "₹${entry.value.toStringAsFixed(2)}")),
                       buildPriceRow(AppStrings.discount,
-                          "₹${totalDiscount.toStringAsFixed(2)}"),
+                          "₹${controller.totalDiscount.toStringAsFixed(2)}"),
                       const Divider(),
                       buildPriceRow(
                         AppStrings.grandTotal,
-                        "₹${totalGrandTotal.toStringAsFixed(2)}",
+                        "₹${controller.totalGrandTotal.toStringAsFixed(2)}",
                         bold: true,
                       ),
                     ],
@@ -260,29 +218,13 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
       children: [
         GestureDetector(
           onTap: () {
-            // ✅ Get UserOrderController and set parent order ID
             final userOrderController = Get.find<UserOrderController>();
             final latestOrder = controller.orderHistory.first;
-
-            // ✅ Determine the correct parent order ID
-            // If the latest order is already a child order, use its parentOrderId
-            // Otherwise, use the latest order's own ID as the parent
             final correctParentOrderId =
                 latestOrder.parentOrderId ?? latestOrder.id;
 
-            // ✅ Debug: Log the order ID being set
-            if (kDebugMode) {
-              print("🔍 Latest Order ID: ${latestOrder.id}");
-              print(
-                  "🔍 Latest Order's Parent ID: ${latestOrder.parentOrderId}");
-              print("🔍 Setting Parent Order ID: $correctParentOrderId");
-              print("🔍 Order Number: ${latestOrder.orderNumber}");
-            }
-
             userOrderController.parentOrderId.value = correctParentOrderId;
-
             Get.close(1);
-            // Get.back();
           },
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
@@ -310,9 +252,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             ),
           ),
         ),
-
         verticalSpace5,
-        // === Info message ===
         Row(
           children: [
             const Icon(Icons.info_outline, size: 18, color: Colors.grey),

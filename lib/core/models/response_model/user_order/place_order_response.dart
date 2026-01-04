@@ -113,44 +113,70 @@ class OrderResponse {
 
 class Charges {
   double? subTotal;
-  List<Tax>? taxes;
-  int? serviceCharge;
-  int? tableCharge;
-  int? discount;
+  List<AppliedCharge>? appliedCharges;
+  double? discount;
   double? grandTotal;
 
   Charges({
     this.subTotal,
-    this.taxes,
-    this.serviceCharge,
-    this.tableCharge,
+    this.appliedCharges,
     this.discount,
     this.grandTotal,
   });
 
   factory Charges.fromJson(Map<String, dynamic> json) => Charges(
         subTotal: json["subTotal"]?.toDouble(),
-        taxes: json["taxes"] == null
+        appliedCharges: json["appliedCharges"] == null
             ? []
-            : List<Tax>.from(json["taxes"]!.map((x) => Tax.fromJson(x))),
-        serviceCharge: json["serviceCharge"],
-        tableCharge: json["tableCharge"],
-        discount: json["discount"],
+            : List<AppliedCharge>.from(
+                json["appliedCharges"]!.map((x) => AppliedCharge.fromJson(x))),
+        discount: json["discount"]?.toDouble(),
         grandTotal: json["grandTotal"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
         "subTotal": subTotal,
-        "taxes": taxes == null
+        "appliedCharges": appliedCharges == null
             ? []
-            : List<dynamic>.from(taxes!.map((x) => x.toJson())),
-        "serviceCharge": serviceCharge,
-        "tableCharge": tableCharge,
+            : List<dynamic>.from(appliedCharges!.map((x) => x.toJson())),
         "discount": discount,
         "grandTotal": grandTotal,
       };
 }
 
+class AppliedCharge {
+  String? name;
+  String? type;
+  num? value;
+  double? amount;
+  String? id;
+
+  AppliedCharge({
+    this.name,
+    this.type,
+    this.value,
+    this.amount,
+    this.id,
+  });
+
+  factory AppliedCharge.fromJson(Map<String, dynamic> json) => AppliedCharge(
+        name: json["name"],
+        type: json["type"],
+        value: json["value"],
+        amount: json["amount"]?.toDouble(),
+        id: json["_id"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "type": type,
+        "value": value,
+        "amount": amount,
+        "_id": id,
+      };
+}
+
+// Keep Tax class for backward compatibility
 class Tax {
   String? name;
   num? percentage;

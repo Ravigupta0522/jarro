@@ -99,42 +99,67 @@ class Invoice {
 }
 
 class Charges {
-  int? subTotal;
-  List<Tax>? taxes;
-  int? serviceCharge;
-  int? tableCharge;
-  int? discount;
+  double? subTotal;
+  List<AppliedCharge>? appliedCharges;
+  double? discount;
   double? grandTotal;
 
   Charges({
     this.subTotal,
-    this.taxes,
-    this.serviceCharge,
-    this.tableCharge,
+    this.appliedCharges,
     this.discount,
     this.grandTotal,
   });
 
   factory Charges.fromJson(Map<String, dynamic> json) => Charges(
-        subTotal: (json["subTotal"] as num?)?.toInt(),
-        taxes: json["taxes"] == null
+        subTotal: (json["subTotal"] as num?)?.toDouble(),
+        appliedCharges: json["appliedCharges"] == null
             ? []
-            : List<Tax>.from(json["taxes"]!.map((x) => Tax.fromJson(x))),
-        serviceCharge: (json["serviceCharge"] as num?)?.toInt(),
-        tableCharge: (json["tableCharge"] as num?)?.toInt(),
-        discount: (json["discount"] as num?)?.toInt(),
+            : List<AppliedCharge>.from(
+                json["appliedCharges"]!.map((x) => AppliedCharge.fromJson(x))),
+        discount: (json["discount"] as num?)?.toDouble(),
         grandTotal: (json["grandTotal"] as num?)?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
         "subTotal": subTotal,
-        "taxes": taxes == null
+        "appliedCharges": appliedCharges == null
             ? []
-            : List<dynamic>.from(taxes!.map((x) => x.toJson())),
-        "serviceCharge": serviceCharge,
-        "tableCharge": tableCharge,
+            : List<dynamic>.from(appliedCharges!.map((x) => x.toJson())),
         "discount": discount,
         "grandTotal": grandTotal,
+      };
+}
+
+class AppliedCharge {
+  String? name;
+  String? type;
+  num? value;
+  double? amount;
+  String? id;
+
+  AppliedCharge({
+    this.name,
+    this.type,
+    this.value,
+    this.amount,
+    this.id,
+  });
+
+  factory AppliedCharge.fromJson(Map<String, dynamic> json) => AppliedCharge(
+        name: json["name"],
+        type: json["type"],
+        value: json["value"],
+        amount: (json["amount"] as num?)?.toDouble(),
+        id: json["_id"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "type": type,
+        "value": value,
+        "amount": amount,
+        "_id": id,
       };
 }
 

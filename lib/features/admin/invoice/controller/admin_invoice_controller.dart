@@ -93,9 +93,22 @@ class AdminInvoiceController extends GetxController {
       itemTotalCtrls.add(TextEditingController(text: total.toString()));
     });
 
-    // Initialize charge controllers
-    serviceChargeCtrl.text = (order?.charges?.serviceCharge ?? 0).toString();
-    tableChargeCtrl.text = (order?.charges?.tableCharge ?? 0).toString();
+    // Initialize charge controllers from appliedCharges
+    double serviceCharge = 0;
+    double tableCharge = 0;
+
+    if (order?.charges?.appliedCharges != null) {
+      for (var charge in order!.charges!.appliedCharges!) {
+        if (charge.name?.toLowerCase().contains('service') ?? false) {
+          serviceCharge = charge.amount ?? 0;
+        } else if (charge.name?.toLowerCase().contains('table') ?? false) {
+          tableCharge = charge.amount ?? 0;
+        }
+      }
+    }
+
+    serviceChargeCtrl.text = serviceCharge.toString();
+    tableChargeCtrl.text = tableCharge.toString();
     discountCtrl.text = (order?.charges?.discount ?? 0).toString();
 
     updateCharges();
@@ -187,15 +200,14 @@ class AdminInvoiceController extends GetxController {
           [],
       charges: {
         'subTotal': invoice.charges?.subTotal,
-        'taxes': invoice.charges?.taxes
-            ?.map((t) => {
-                  'name': t.name,
-                  'percentage': t.percentage,
-                  'amount': t.amount,
+        'appliedCharges': invoice.charges?.appliedCharges
+            ?.map((c) => {
+                  'name': c.name,
+                  'type': c.type,
+                  'value': c.value,
+                  'amount': c.amount,
                 })
             .toList(),
-        'serviceCharge': invoice.charges?.serviceCharge,
-        'tableCharge': invoice.charges?.tableCharge,
         'discount': invoice.charges?.discount,
         'grandTotal': invoice.charges?.grandTotal,
       },

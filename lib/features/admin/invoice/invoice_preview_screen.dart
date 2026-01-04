@@ -291,11 +291,17 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                         'Discount:', '${invoice.charges?.discount ?? 0}'),
                     _buildChargeRow(
                         'Sub Total:', '${invoice.charges?.subTotal ?? 0}'),
-                    ...?invoice.charges?.taxes?.map(
-                      (tax) => _buildChargeRow(
-                        '${tax.name} (${tax.percentage}%):',
-                        tax.amount?.toStringAsFixed(2) ?? '0.00',
-                      ),
+                    ...?invoice.charges?.appliedCharges?.map(
+                      (charge) {
+                        String label = charge.name ?? '';
+                        if (charge.type == 'percentage') {
+                          label += ' (${charge.value}%)';
+                        }
+                        return _buildChargeRow(
+                          '$label:',
+                          charge.amount?.toStringAsFixed(2) ?? '0.00',
+                        );
+                      },
                     ),
                   ],
                 ),

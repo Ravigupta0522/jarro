@@ -95,7 +95,7 @@ class PaymentMetrics {
 
 class PendingPayments {
   int? count;
-  int? totalAmount;
+  double? totalAmount;
 
   PendingPayments({
     this.count,
@@ -105,7 +105,7 @@ class PendingPayments {
   factory PendingPayments.fromJson(Map<String, dynamic> json) =>
       PendingPayments(
         count: json["count"],
-        totalAmount: json["totalAmount"],
+        totalAmount: json["totalAmount"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -117,7 +117,7 @@ class PendingPayments {
 class PaymentMethodStat {
   String? method;
   int? count;
-  int? totalAmount;
+  double? totalAmount;
   double? avgTransactionValue;
 
   PaymentMethodStat({
@@ -131,7 +131,7 @@ class PaymentMethodStat {
       PaymentMethodStat(
         method: json["method"],
         count: json["count"],
-        totalAmount: json["totalAmount"],
+        totalAmount: json["totalAmount"]?.toDouble(),
         avgTransactionValue: json["avgTransactionValue"]?.toDouble(),
       );
 
@@ -166,7 +166,7 @@ class PaymentPeriod {
 class PaymentStatusStat {
   String? status;
   int? count;
-  int? totalAmount;
+  double? totalAmount;
 
   PaymentStatusStat({
     this.status,
@@ -178,7 +178,7 @@ class PaymentStatusStat {
       PaymentStatusStat(
         status: json["status"],
         count: json["count"],
-        totalAmount: json["totalAmount"],
+        totalAmount: json["totalAmount"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
