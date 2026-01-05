@@ -1,4 +1,4 @@
-import 'package:vfoods/core/models/response_model/notifications/NotificationHistory.dart';
+import 'package:vfoods/core/models/response_model/notifications/notification_history.dart';
 
 import '../../../../../core/helpers/exports.dart';
 

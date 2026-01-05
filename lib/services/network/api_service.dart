@@ -27,8 +27,8 @@ import 'package:vfoods/core/models/response_model/inventory/inventory_response.d
 import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_response.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
-import 'package:vfoods/core/models/response_model/notifications/CountNotification.dart';
-import 'package:vfoods/core/models/response_model/notifications/NotificationHistory.dart';
+import 'package:vfoods/core/models/response_model/notifications/count_notification.dart';
+import 'package:vfoods/core/models/response_model/notifications/notification_history.dart';
 import 'package:vfoods/core/models/response_model/notifications/save_token_response.dart';
 import 'package:vfoods/core/models/response_model/payments/get_payment_res.dart';
 import 'package:vfoods/core/models/response_model/payments/payment_approval_response.dart';

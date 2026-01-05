@@ -68,7 +68,7 @@ Future<Uint8List> generateCommonInvoicePdf({
           children: [
             _col('$i', flex: 2),
             _col(item['name'] ?? '', flex: 8),
-            _col('${item['quantity'] ?? 0}',
+            _col((item['quantity'] ?? 0).toString(),
                 flex: 3, align: pw.TextAlign.right),
             _col(fmt(item['price']), flex: 3, align: pw.TextAlign.right),
             _col(fmt(item['total']), flex: 3, align: pw.TextAlign.right),
@@ -83,8 +83,8 @@ Future<Uint8List> generateCommonInvoicePdf({
 
     if (charges['taxes'] is List) {
       for (var tax in charges['taxes']) {
-        widgets.add(
-            _amountRow('${tax['name']} (${tax['percentage']})', tax['amount']));
+        widgets.add(_amountRow(
+            '${tax['name']} (${tax['percentage'] ?? ''})', tax['amount']));
       }
     }
 

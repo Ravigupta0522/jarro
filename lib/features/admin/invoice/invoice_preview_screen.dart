@@ -257,7 +257,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                       pw.Expanded(
                         flex: 2,
                         child: pw.Text(
-                          '${rate.toStringAsFixed(0)}',
+                          rate.toStringAsFixed(0),
                           textAlign: pw.TextAlign.right,
                           style: const pw.TextStyle(fontSize: 10),
                         ),
@@ -265,7 +265,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                       pw.Expanded(
                         flex: 2,
                         child: pw.Text(
-                          '${total.toStringAsFixed(0)}',
+                          total.toStringAsFixed(0),
                           textAlign: pw.TextAlign.right,
                           style: const pw.TextStyle(fontSize: 10),
                         ),
@@ -305,7 +305,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                     pw.Expanded(
                       flex: 2,
                       child: pw.Text(
-                        '${invoice.charges?.subTotal?.toStringAsFixed(0) ?? '0'}',
+                        invoice.charges?.subTotal?.toStringAsFixed(0) ?? '0',
                         textAlign: pw.TextAlign.right,
                         style: pw.TextStyle(
                           fontSize: 11,
@@ -326,8 +326,10 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                   crossAxisAlignment: pw.CrossAxisAlignment.end,
                   children: [
                     // Sub Total
-                    _buildChargeRow('Sub Total:',
-                        '${invoice.charges?.subTotal?.toStringAsFixed(2) ?? '0.00'}'),
+                    _buildChargeRow(
+                        'Sub Total:',
+                        invoice.charges?.subTotal?.toStringAsFixed(2) ??
+                            '0.00'),
                     // Discount
                     _buildChargeRow(
                         'Discount:',

@@ -46,13 +46,6 @@ class UserPaymentController extends GetxController {
     paymentVerificationStatus.value = status;
   }
 
-  /// Clear payment status from storage
-  void _clearPaymentStatus() {
-    final storage = GetStorage();
-    storage.remove('payment_verification_status');
-    paymentVerificationStatus.value = 'initial';
-  }
-
   @override
   void onClose() {
     commentsController.dispose();
