@@ -2045,6 +2045,76 @@ class _ApiService implements ApiService {
   }
 
   @override
+  Future<SubmitPaymentResponse> submitPayment(
+    String userName,
+    String userMobile,
+    String restaurantId,
+    String tableId,
+    String amount,
+    List<MultipartFile> screenshot,
+    String? comments,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = FormData();
+    _data.fields.add(MapEntry(
+      'userName',
+      userName,
+    ));
+    _data.fields.add(MapEntry(
+      'userMobile',
+      userMobile,
+    ));
+    _data.fields.add(MapEntry(
+      'restaurantId',
+      restaurantId,
+    ));
+    _data.fields.add(MapEntry(
+      'tableId',
+      tableId,
+    ));
+    _data.fields.add(MapEntry(
+      'amount',
+      amount,
+    ));
+    _data.files.addAll(screenshot.map((i) => MapEntry('screenshot', i)));
+    if (comments != null) {
+      _data.fields.add(MapEntry(
+        'comments',
+        comments,
+      ));
+    }
+    final _options = _setStreamType<SubmitPaymentResponse>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+      contentType: 'multipart/form-data',
+    )
+        .compose(
+          _dio.options,
+          '/api/payment/submit',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late SubmitPaymentResponse _value;
+    try {
+      _value = SubmitPaymentResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<CountNotificationResponce> getUnreadNotificationCount(
       {required String mobileNumber}) async {
     final _extra = <String, dynamic>{};
