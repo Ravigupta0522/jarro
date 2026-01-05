@@ -19,6 +19,36 @@ class UserSocketService extends GetxService {
 
   String? userMobile;
   String? userName;
+  bool _isInitialized = false;
+
+  /// Ensures socket connection exists. If already connected with same credentials, reuses it.
+  /// If credentials changed, reconnects with new credentials.
+  Future<void> ensureConnection({
+    required String mobile,
+    required String name,
+  }) async {
+    // If already initialized with same credentials and connected, do nothing
+    if (_isInitialized &&
+        userMobile == mobile &&
+        userName == name &&
+        isConnected.value) {
+      log('Socket already connected with same credentials, reusing connection');
+      return;
+    }
+
+    // If credentials changed, disconnect and reinitialize
+    if (_isInitialized && (userMobile != mobile || userName != name)) {
+      log('Credentials changed, reconnecting with new credentials');
+      disconnect();
+      _isInitialized = false;
+    }
+
+    // Initialize if not already initialized
+    if (!_isInitialized) {
+      await initialize(mobile: mobile, name: name);
+      connect();
+    }
+  }
 
   Future<void> initialize(
       {required String mobile, required String name}) async {
@@ -47,6 +77,7 @@ class UserSocketService extends GetxService {
       log('user disconnected from socket');
     });
     socket.onAny(handleEvent);
+    _isInitialized = true;
   }
 
   void connect() async {
@@ -212,6 +243,7 @@ class UserSocketService extends GetxService {
 
   void reconnectWithNewCredentials(String mobile, String name) {
     disconnect();
+    _isInitialized = false;
     initialize(mobile: mobile, name: name);
     connect();
   }

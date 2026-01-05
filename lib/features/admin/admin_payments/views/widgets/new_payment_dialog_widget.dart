@@ -134,9 +134,8 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                                     const BorderRadius.all(Radius.circular(12)),
                                 child: Image.network(
                                   widget.payment.screenshotUrl!,
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.fitWidth,
                                   width: double.infinity,
-                                  height: 250,
                                   loadingBuilder:
                                       (context, child, loadingProgress) {
                                     if (loadingProgress == null) return child;
@@ -209,9 +208,11 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                       flex: 2,
                       child: PrimaryButton(
                         backgroundColor: AppColors.green,
-                        onPressed: () {
+                        onPressed: () async {
+                          // Close dialog first
                           Get.back();
-                          Get.find<AdminPaymentsController>()
+                          // Then approve payment and navigate to invoice
+                          await Get.find<AdminPaymentsController>()
                               .approvePayment(widget.payment);
                         },
                         text: "Accept",
@@ -270,78 +271,81 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
       context: context,
       builder: (context) => Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Reject Payment",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.red.shade900,
-                ),
-              ),
-              const SizedBox(height: 15),
-              const Text(
-                "Please provide a reason for rejection:",
-                style: f14RegularGrey,
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: _rejectionReasonController,
-                maxLines: 3,
-                decoration: InputDecoration(
-                  hintText: "Enter rejection reason...",
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+        child: SizedBox(
+          width: 350,
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Reject Payment",
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.red.shade900,
                   ),
-                  filled: true,
-                  fillColor: Colors.grey.shade100,
                 ),
-              ),
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {
-                        Get.back();
-                      },
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                const SizedBox(height: 15),
+                const Text(
+                  "Please provide a reason for rejection:",
+                  style: f14RegularGrey,
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: _rejectionReasonController,
+                  maxLines: 3,
+                  decoration: InputDecoration(
+                    hintText: "Enter rejection reason...",
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    filled: true,
+                    fillColor: Colors.grey.shade100,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () {
+                          Get.back();
+                        },
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
+                        child: const Text("Cancel"),
                       ),
-                      child: const Text("Cancel"),
                     ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: PrimaryButton(
-                      backgroundColor: AppColors.red,
-                      onPressed: () {
-                        if (_rejectionReasonController.text.trim().isEmpty) {
-                          Helpers.showSnackBar(
-                              "Please provide a rejection reason");
-                          return;
-                        }
-                        Get.back(); // Close rejection dialog
-                        Get.back(); // Close payment dialog
-                        Get.find<AdminPaymentsController>().rejectPayment(
-                          widget.payment.id!,
-                          _rejectionReasonController.text.trim(),
-                        );
-                      },
-                      text: "Reject",
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: PrimaryButton(
+                        backgroundColor: AppColors.red,
+                        onPressed: () {
+                          if (_rejectionReasonController.text.trim().isEmpty) {
+                            Helpers.showSnackBar(
+                                "Please provide a rejection reason");
+                            return;
+                          }
+                          Get.back(); // Close rejection dialog
+                          Get.back(); // Close payment dialog
+                          Get.find<AdminPaymentsController>().rejectPayment(
+                            widget.payment.id!,
+                            _rejectionReasonController.text.trim(),
+                          );
+                        },
+                        text: "Reject",
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

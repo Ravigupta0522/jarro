@@ -67,7 +67,7 @@ class OrderHistoryController extends GetxController {
     if (userMobile != null &&
         UserSocketService.instance.isConnected.value == false) {
       UserSocketService.instance
-          .initialize(mobile: userMobile!, name: userName ?? '');
+          .ensureConnection(mobile: userMobile!, name: userName ?? '');
     }
   }
 

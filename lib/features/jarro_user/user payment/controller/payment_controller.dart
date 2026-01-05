@@ -49,7 +49,6 @@ class UserPaymentController extends GetxController {
     }
   }
 
-  /// Capture QR code as image (uses shareable blue gradient widget)
   Future<Uint8List?> _captureQrImage() async {
     return await QrCodeService.captureWidget(shareableQrKey);
   }
@@ -114,7 +113,6 @@ class UserPaymentController extends GetxController {
 
       if (image != null) {
         selectedScreenshot.value = image;
-        Helpers.showSnackBar("Screenshot selected successfully");
       }
     } catch (e) {
       Helpers.showSnackBar("Failed to pick image: $e");
@@ -133,7 +131,6 @@ class UserPaymentController extends GetxController {
 
       if (image != null) {
         selectedScreenshot.value = image;
-        Helpers.showSnackBar("Screenshot captured successfully");
       }
     } catch (e) {
       Helpers.showSnackBar("Failed to capture image: $e");
@@ -181,7 +178,7 @@ class UserPaymentController extends GetxController {
       );
 
       if (response.success == true) {
-        Helpers.showSnackBar("Payment submission received successfully");
+        Helpers.showSnackBar("Payment submission send successfully");
         paymentVerificationStatus.value = 'pending';
 
         Get.close(1);
