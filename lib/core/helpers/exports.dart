@@ -17,7 +17,7 @@ export "package:vfoods/core/common/theme/colors.dart";
 export 'package:vfoods/gen/assets.gen.dart';
 export '../../core/helpers/enums.dart';
 export 'package:vfoods/features/admin/dashboard/dashboard_controller.dart';
-export 'package:vfoods/core/common/widgets/top_appbar_widgets/admin_top_bar_widget.dart';
+export 'package:vfoods/core/common/widgets/top_appbar_widgets/admin_bar_widget.dart';
 export 'package:vfoods/features/admin/dashboard/views/admin_dashboard.dart';
 export 'package:vfoods/features/admin/dashboard/views/widgets/left_menu_drawer.dart';
 export 'package:vfoods/core/common/widgets/action_button_widget.dart';

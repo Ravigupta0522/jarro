@@ -499,53 +499,70 @@ class TableCardWidget extends GetWidget<TablesController> {
 
       final isMobile = Helpers.isMobile;
 
-      return Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: isMobile ? 4 : 12,
-          vertical: 6,
-        ),
-        decoration: BoxDecoration(
-          color: OrderStatusX.tableStatusColor(latestTable.status ?? ''),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<String>(
-            value: latestTable.status?.toLowerCase(),
-            isDense: true,
-            dropdownColor:
-                AppColors.primary, // Primary color background for white text
-            icon: const Icon(
-              Icons.arrow_drop_down,
-              color: AppColors.white,
-              size: 18,
-            ),
-            // On mobile, hide the selected status text, show only icon
-            selectedItemBuilder: isMobile
-                ? (BuildContext context) {
-                    return controller.statusList.map((status) {
-                      return const SizedBox.shrink(); // Hide text on mobile
-                    }).toList();
-                  }
-                : null,
-            style: f12RegularWhite.copyWith(fontWeight: FontWeight.w600),
-            onChanged: _onStatusChanged,
-            items: controller.statusList
-                .map(
-                  (status) => DropdownMenuItem(
-                    value: status.toLowerCase(),
-                    child: SizedBox(
-                      width: 150,
-                      child: Text(
-                        status.capitalizeFirst ?? status,
-                        style:
-                            f14RegularWhite, // White text on primary background
-                        maxLines: 1,
-                        overflow: TextOverflow.visible,
+      return IntrinsicWidth(
+        child: Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: isMobile ? 4 : 12,
+            vertical: 6,
+          ),
+          decoration: BoxDecoration(
+            color: OrderStatusX.tableStatusColor(latestTable.status ?? ''),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+              value: latestTable.status?.toLowerCase(),
+              isDense: true,
+              dropdownColor:
+                  AppColors.primary, // Primary color background for white text
+              icon: const Icon(
+                Icons.arrow_drop_down,
+                color: AppColors.white,
+                size: 18,
+              ),
+              // Custom builder for selected item to control spacing
+              selectedItemBuilder: isMobile
+                  ? (BuildContext context) {
+                      return controller.statusList.map((status) {
+                        return const SizedBox
+                            .shrink(); // Hide text on mobile button
+                      }).toList();
+                    }
+                  : (BuildContext context) {
+                      return controller.statusList.map((status) {
+                        return Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              status.capitalizeFirst ?? status,
+                              style: f12RegularWhite.copyWith(
+                                  fontWeight: FontWeight.w600),
+                            ),
+                            const SizedBox(width: 2), // Minimal gap
+                          ],
+                        );
+                      }).toList();
+                    },
+              style: f12RegularWhite.copyWith(fontWeight: FontWeight.w600),
+              onChanged: _onStatusChanged,
+              items: controller.statusList
+                  .map(
+                    (status) => DropdownMenuItem(
+                      value: status.toLowerCase(),
+                      child: SizedBox(
+                        width: 150,
+                        child: Text(
+                          status.capitalizeFirst ?? status,
+                          style:
+                              f14RegularWhite, // White text on primary background
+                          maxLines: 1,
+                          overflow: TextOverflow.visible,
+                        ),
                       ),
                     ),
-                  ),
-                )
-                .toList(),
+                  )
+                  .toList(),
+            ),
           ),
         ),
       );
@@ -575,6 +592,6 @@ class TableCardWidget extends GetWidget<TablesController> {
         latestTable.pricePerHour?.toString() ?? '';
     controller.selectedAmenities.assignAll(latestTable.amenities ?? []);
 
-    controller.editTable();
+    controller.editTable(shouldNavigateBack: false);
   }
 }
