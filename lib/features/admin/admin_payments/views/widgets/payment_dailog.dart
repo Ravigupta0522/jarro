@@ -74,31 +74,27 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                         padding: const EdgeInsets.all(16),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxHeight: 400),
-                            child: Image.network(
-                              widget.payment.screenshotUrl!,
-                              width: double.infinity,
-                              fit: BoxFit.contain,
-                              loadingBuilder:
-                                  (context, child, loadingProgress) {
-                                if (loadingProgress == null) return child;
-                                return const SizedBox(
-                                  height: 200,
-                                  child: Center(
-                                    child: CircularProgressIndicator(),
-                                  ),
-                                );
-                              },
-                              errorBuilder: (context, error, stackTrace) {
-                                return const SizedBox(
-                                  height: 200,
-                                  child: Center(
-                                    child: Text('Failed to load image'),
-                                  ),
-                                );
-                              },
-                            ),
+                          child: Image.network(
+                            widget.payment.screenshotUrl!,
+                            width: double.infinity,
+                            fit: BoxFit.fitWidth,
+                            loadingBuilder: (context, child, loadingProgress) {
+                              if (loadingProgress == null) return child;
+                              return const SizedBox(
+                                height: 200,
+                                child: Center(
+                                  child: CircularProgressIndicator(),
+                                ),
+                              );
+                            },
+                            errorBuilder: (context, error, stackTrace) {
+                              return const SizedBox(
+                                height: 200,
+                                child: Center(
+                                  child: Text('Failed to load image'),
+                                ),
+                              );
+                            },
                           ),
                         ),
                       ),

@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/common/widgets/notification_icon_with_badge.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/notification_widgets.dart';
+import 'package:vfoods/features/jarro_user/notifications/user_notification_widgets.dart';
 import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_appbar.dart';
 
@@ -28,7 +28,7 @@ class UserNotificationIcon extends StatelessWidget {
 
             // Navigate to notification screen
             Get.to(
-              () => const NotificationScreen(),
+              () => const UserNotificationScreen(),
               binding: BindingsBuilder(() {
                 Get.lazyPut<NotificationController>(
                     () => NotificationController());

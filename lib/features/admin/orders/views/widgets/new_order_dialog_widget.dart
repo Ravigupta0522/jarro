@@ -93,7 +93,9 @@ class NewOrderDialogWidget extends StatelessWidget {
                                       style: f16BoldBlack),
                                   subtitle: Row(
                                     children: [
-                                      Text("Qty: ${item.quantity ?? 0} "),
+                                      Text(
+                                        "Qty: ${item.quantity ?? 0}${item.variantLabel != null ? ' / ${item.variantLabel!.capitalizeFirstLetter()}' : ''}",
+                                      ),
                                     ],
                                   ),
                                   trailing: Text(

@@ -192,6 +192,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
               0: FlexColumnWidth(2),
               1: FlexColumnWidth(1),
               2: FlexColumnWidth(1),
+              3: FlexColumnWidth(1),
             },
             border: const TableBorder.symmetric(
               inside: BorderSide(color: AppColors.grey600),
@@ -200,6 +201,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
               TableRow(
                 children: [
                   _tableCell(AppStrings.items, isHeader: true),
+                  _tableCell('Variant', isHeader: true),
                   _tableCell(AppStrings.quantity, isHeader: true),
                   _tableCell(AppStrings.subtotalTable, isHeader: true),
                 ],
@@ -210,6 +212,10 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                   children: [
                     // Item name → readonly
                     _tableCell(items[i].menuItemId?.name ?? ''),
+                    // Variant label → readonly
+                    _tableCell(
+                      items[i].variantLabel?.capitalizeFirstLetter() ?? '-',
+                    ),
                     // Quantity → editable TextField
                     SizedBox(
                       width: 60,
@@ -245,13 +251,12 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   Widget _tableCell(String text, {bool isHeader = false}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 8.0),
-      child: AutoSizeText(
+      child: Text(
         text,
         style: isHeader ? f14SemiboldBlack : f14RegularGrey,
-        maxLines: 2,
-        minFontSize: text.length > 20 ? 8 : 12,
-        maxFontSize: text.length > 20 ? 12 : 14,
-        overflow: TextOverflow.ellipsis,
+        maxLines: 5,
+        overflow: TextOverflow.visible,
+        softWrap: true,
       ),
     );
   }

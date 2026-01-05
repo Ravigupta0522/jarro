@@ -2060,11 +2060,11 @@ class _ApiService implements ApiService {
     final _headers = <String, dynamic>{};
     final _data = FormData();
     _data.fields.add(MapEntry(
-      'userName',
+      'username',
       userName,
     ));
     _data.fields.add(MapEntry(
-      'userMobile',
+      'mobile',
       userMobile,
     ));
     _data.fields.add(MapEntry(
@@ -2094,7 +2094,7 @@ class _ApiService implements ApiService {
     )
         .compose(
           _dio.options,
-          '/api/payment/submit',
+          '/api/user/payment/submit',
           queryParameters: queryParameters,
           data: _data,
         )

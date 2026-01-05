@@ -119,7 +119,11 @@ class AdminPaymentsController extends GetxController {
               invoiceController.hasInvoice.value = false;
               invoiceController.initControllers();
 
+              // Refresh payments list before navigating
+              await getPaymentSubmissions(isRefresh: true);
+
               // Directly generate invoice (same as orders flow)
+              // This will navigate to invoice preview screen
               await invoiceController.handleCreateInvoice();
 
               dev.log("🟢 Invoice generated and navigated to preview");
@@ -127,19 +131,20 @@ class AdminPaymentsController extends GetxController {
               dev.log("🔴 No orders found for this user");
               Helpers.showSnackBar(
                   "Payment approved but order not found. Please create invoice manually.");
+              await getPaymentSubmissions(isRefresh: true);
             }
           } catch (e) {
             dev.log("🔴 Error generating invoice: $e");
             Helpers.showSnackBar(
                 "Payment approved but couldn't generate invoice. Please create manually.");
+            await getPaymentSubmissions(isRefresh: true);
           }
         } else {
           dev.log("🔴 No table ID in payment submission");
           Helpers.showSnackBar(
               "Payment approved but table ID not found. Please create invoice manually.");
+          await getPaymentSubmissions(isRefresh: true);
         }
-
-        await getPaymentSubmissions(isRefresh: true);
       } else {
         dev.log("🔴 Payment approval failed: ${res.message}");
         Helpers.showSnackBar(res.message ?? "Failed to approve payment");

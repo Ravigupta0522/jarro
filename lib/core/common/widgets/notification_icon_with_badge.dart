@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/notification_widgets.dart';
+import 'package:vfoods/features/jarro_user/notifications/user_notification_widgets.dart';
 
 class NotificationIconWithBadge extends StatefulWidget {
   const NotificationIconWithBadge({
@@ -44,7 +44,7 @@ class _NotificationIconWithBadgeState extends State<NotificationIconWithBadge> {
     } else {
       // Default action: Open notification screen with binding
       Get.to(
-        () => const NotificationScreen(),
+        () => const UserNotificationScreen(),
         binding: BindingsBuilder(() {
           Get.lazyPut<NotificationController>(() => NotificationController());
         }),

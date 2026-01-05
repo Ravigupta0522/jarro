@@ -1,4 +1,3 @@
-import 'package:intl/intl.dart';
 import 'package:vfoods/features/admin/admin_payments/controller/payments_controller.dart';
 import 'package:vfoods/features/admin/admin_payments/views/widgets/payment_dailog.dart';
 import 'package:vfoods/features/admin/admin_payments/views/widgets/status_chip_pagination.dart';
@@ -89,7 +88,8 @@ DataRow _buildRow(
       DataCell(
         Text(
           payment.submittedAt != null
-              ? DateFormat('dd MMM yyyy, hh:mm a').format(payment.submittedAt!)
+              ? Helpers.format(payment.submittedAt,
+                  pattern: 'dd MMM yyyy, hh:mm a')
               : 'N/A',
         ),
       ),
