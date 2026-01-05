@@ -70,9 +70,6 @@ class _NotificationIconWithBadgeState extends State<NotificationIconWithBadge> {
             Obx(() {
               final count = controller.unreadCount.value;
 
-              // Hide badge if count is 0
-              if (count == 0) return const SizedBox.shrink();
-
               // Get socket connection status
               bool isConnected = false;
               if (Get.isRegistered<UserSocketService>()) {
@@ -87,10 +84,12 @@ class _NotificationIconWithBadgeState extends State<NotificationIconWithBadge> {
                 right: -6,
                 top: -6,
                 child: Container(
-                  padding: const EdgeInsets.all(3),
-                  constraints: const BoxConstraints(
-                    minWidth: 18,
-                    minHeight: 18,
+                  padding: count == 0
+                      ? const EdgeInsets.all(4)
+                      : const EdgeInsets.all(3),
+                  constraints: BoxConstraints(
+                    minWidth: count == 0 ? 12 : 18,
+                    minHeight: count == 0 ? 12 : 18,
                   ),
                   decoration: BoxDecoration(
                     color: widget.badgeColor ?? badgeColor,
@@ -100,18 +99,20 @@ class _NotificationIconWithBadgeState extends State<NotificationIconWithBadge> {
                       width: 1.5,
                     ),
                   ),
-                  child: Center(
-                    child: Text(
-                      count > 99 ? '99+' : count.toString(),
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        height: 1,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
+                  child: count == 0
+                      ? const SizedBox.shrink() // Empty badge (just a dot)
+                      : Center(
+                          child: Text(
+                            count > 99 ? '99+' : count.toString(),
+                            style: const TextStyle(
+                              color: AppColors.white,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              height: 1,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
                 ),
               );
             }),
