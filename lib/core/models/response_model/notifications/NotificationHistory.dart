@@ -4,27 +4,27 @@
 
 import 'dart:convert';
 
-NotificationHistory notificationHistoryFromJson(String str) =>
-    NotificationHistory.fromJson(json.decode(str));
+NotificationHistoryResponce notificationHistoryFromJson(String str) =>
+    NotificationHistoryResponce.fromJson(json.decode(str));
 
-String notificationHistoryToJson(NotificationHistory data) =>
+String notificationHistoryToJson(NotificationHistoryResponce data) =>
     json.encode(data.toJson());
 
-class NotificationHistory {
+class NotificationHistoryResponce {
   bool? success;
   String? message;
   List<NotificationItem>? data;
   Pagination? pagination;
 
-  NotificationHistory({
+  NotificationHistoryResponce({
     this.success,
     this.message,
     this.data,
     this.pagination,
   });
 
-  factory NotificationHistory.fromJson(Map<String, dynamic> json) =>
-      NotificationHistory(
+  factory NotificationHistoryResponce.fromJson(Map<String, dynamic> json) =>
+      NotificationHistoryResponce(
         success: json["success"],
         message: json["message"],
         data: json["data"] == null

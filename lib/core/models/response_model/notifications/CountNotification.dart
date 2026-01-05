@@ -4,25 +4,25 @@
 
 import 'dart:convert';
 
-CountNotification countNotificationFromJson(String str) =>
-    CountNotification.fromJson(json.decode(str));
+CountNotificationResponce countNotificationFromJson(String str) =>
+    CountNotificationResponce.fromJson(json.decode(str));
 
-String countNotificationToJson(CountNotification data) =>
+String countNotificationToJson(CountNotificationResponce data) =>
     json.encode(data.toJson());
 
-class CountNotification {
+class CountNotificationResponce {
   bool? success;
   String? message;
   Data? data;
 
-  CountNotification({
+  CountNotificationResponce({
     this.success,
     this.message,
     this.data,
   });
 
-  factory CountNotification.fromJson(Map<String, dynamic> json) =>
-      CountNotification(
+  factory CountNotificationResponce.fromJson(Map<String, dynamic> json) =>
+      CountNotificationResponce(
         success: json["success"],
         message: json["message"],
         data: json["data"] == null ? null : Data.fromJson(json["data"]),

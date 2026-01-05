@@ -66,24 +66,34 @@ class _NotificationIconWithBadgeState extends State<NotificationIconWithBadge> {
               color: widget.iconColor ?? AppColors.primary,
               size: widget.iconSize ?? 24,
             ),
-            // Unread count badge - Show only when count > 0
+            // Unread count badge - Color changes based on socket connection
             Obx(() {
               final count = controller.unreadCount.value;
 
               // Hide badge if count is 0
               if (count == 0) return const SizedBox.shrink();
 
+              // Get socket connection status
+              bool isConnected = false;
+              if (Get.isRegistered<UserSocketService>()) {
+                final socketService = Get.find<UserSocketService>();
+                isConnected = socketService.isConnected.value;
+              }
+
+              // Badge color: green if connected, red if disconnected
+              final badgeColor = isConnected ? AppColors.green : AppColors.red;
+
               return Positioned(
                 right: -6,
                 top: -6,
                 child: Container(
-                  padding: const EdgeInsets.all(4),
+                  padding: const EdgeInsets.all(3),
                   constraints: const BoxConstraints(
                     minWidth: 18,
                     minHeight: 18,
                   ),
                   decoration: BoxDecoration(
-                    color: widget.badgeColor ?? AppColors.red,
+                    color: widget.badgeColor ?? badgeColor,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: AppColors.white,

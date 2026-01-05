@@ -31,7 +31,8 @@ class NotificationController extends GetxController {
 
       isLoadingCount(true);
 
-      final CountNotification res = await apiService.getUnreadNotificationCount(
+      final CountNotificationResponce res =
+          await apiService.getUnreadNotificationCount(
         mobileNumber: _mobileNumber!,
       );
 
@@ -51,7 +52,8 @@ class NotificationController extends GetxController {
 
       isLoadingHistory(true);
 
-      final NotificationHistory res = await apiService.getNotificationHistory(
+      final NotificationHistoryResponce res =
+          await apiService.getNotificationHistory(
         mobileNumber: _mobileNumber!,
         page: currentPage.value,
         limit: limit.value,

@@ -363,12 +363,12 @@ abstract class ApiService {
   );
 
   @GET("/api/public/notifications/unread-count")
-  Future<CountNotification> getUnreadNotificationCount({
+  Future<CountNotificationResponce> getUnreadNotificationCount({
     @Query("mobileNumber") required String mobileNumber,
   });
 
   @GET("/api/public/notifications/history")
-  Future<NotificationHistory> getNotificationHistory({
+  Future<NotificationHistoryResponce> getNotificationHistory({
     @Query("mobileNumber") required String mobileNumber,
     @Query("page") int? page,
     @Query("limit") int? limit,

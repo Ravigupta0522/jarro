@@ -2052,13 +2052,13 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<CountNotification> getUnreadNotificationCount(
+  Future<CountNotificationResponce> getUnreadNotificationCount(
       {required String mobileNumber}) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'mobileNumber': mobileNumber};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<CountNotification>(Options(
+    final _options = _setStreamType<CountNotificationResponce>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -2075,9 +2075,9 @@ class _ApiService implements ApiService {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late CountNotification _value;
+    late CountNotificationResponce _value;
     try {
-      _value = CountNotification.fromJson(_result.data!);
+      _value = CountNotificationResponce.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -2086,7 +2086,7 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<NotificationHistory> getNotificationHistory({
+  Future<NotificationHistoryResponce> getNotificationHistory({
     required String mobileNumber,
     int? page,
     int? limit,
@@ -2100,7 +2100,7 @@ class _ApiService implements ApiService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<NotificationHistory>(Options(
+    final _options = _setStreamType<NotificationHistoryResponce>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -2117,9 +2117,9 @@ class _ApiService implements ApiService {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late NotificationHistory _value;
+    late NotificationHistoryResponce _value;
     try {
-      _value = NotificationHistory.fromJson(_result.data!);
+      _value = NotificationHistoryResponce.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
