@@ -11,24 +11,30 @@ void main() async {
         options: DefaultFirebaseOptions.currentPlatform);
     await GetStorage.init();
 
-    // Pass all uncaught Flutter errors to Crashlytics
-    FlutterError.onError = (errorDetails) {
-      FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
-    };
+    try {
+      if (!kIsWeb) {
+        FlutterError.onError = (errorDetails) {
+          FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+        };
 
-    // Pass all uncaught asynchronous errors to Crashlytics
-    PlatformDispatcher.instance.onError = (error, stack) {
-      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-      return true;
-    };
-
-    // final fcmController = FcmController();
-    // await fcmController.initialize();
+        PlatformDispatcher.instance.onError = (error, stack) {
+          FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+          return true;
+        };
+      }
+    } catch (e) {
+      // Ignore crashlytics errors
+    }
 
     runApp(const MyApp());
   }, (error, stack) {
-    // Catch errors that occur outside of the Flutter framework
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    try {
+      if (!kIsWeb) {
+        FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      }
+    } catch (e) {
+      // Ignore crashlytics errors
+    }
   });
 }
 

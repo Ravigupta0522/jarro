@@ -30,35 +30,33 @@ class MyCartScreen extends GetView<UserOrderController> {
         return emptyCart();
       }
 
-      return Column(
-        children: [
-          SingleChildScrollView(
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-              margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.08),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  cartItemsList(),
-                  verticalSpace15,
-                  addMoreItemRow(),
-                  verticalSpace10,
-                  addInstructionsButton(),
-                ],
-              ),
+      return Expanded(
+        child: SingleChildScrollView(
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+            margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.08),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
+              children: [
+                cartItemsList(),
+                verticalSpace15,
+                addMoreItemRow(),
+                verticalSpace10,
+                addInstructionsButton(),
+              ],
             ),
           ),
-        ],
+        ),
       );
     });
   }
@@ -107,7 +105,7 @@ class MyCartScreen extends GetView<UserOrderController> {
                 ? menuItem.imageUrls!.first
                 : null;
         return Container(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 5),
+          padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(12),
@@ -127,21 +125,22 @@ class MyCartScreen extends GetView<UserOrderController> {
                 child: imageUrl != null
                     ? Image.network(
                         imageUrl,
-                        width: 80,
-                        height: 80,
+                        width: 65,
+                        height: 65,
                         fit: BoxFit.cover,
                       )
                     : Image.asset(
                         Assets.icons.pizza.path,
-                        width: 80,
-                        height: 80,
+                        width: 65,
+                        height: 65,
                         fit: BoxFit.cover,
                       ),
               ),
-              horizontalSpace12,
+              horizontalSpace10,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
                       menuItem.name?.capitalizeFirstLetter() ?? '',
@@ -149,21 +148,26 @@ class MyCartScreen extends GetView<UserOrderController> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    Text(
-                        "${AppStrings.preparedIn} ${menuItem.preparationTime} min",
-                        style: f14RegularGrey),
-                    verticalSpace5,
-                    if (menuItem.variant != null)
-                      _buildVariantSection(menuItem),
-                    verticalSpace5,
-                    Text(
-                      "₹${menuItem.price.toStringAsFixed(2)}",
-                      style: f15BoldBlack.copyWith(color: AppColors.green),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Text(
+                          "₹${menuItem.price.toStringAsFixed(2)}",
+                          style: f15BoldBlack.copyWith(color: AppColors.green),
+                        ),
+                        if (menuItem.variant != null) ...[
+                          horizontalSpace8,
+                          _buildVariantSection(menuItem),
+                        ],
+                      ],
                     ),
                   ],
                 ),
               ),
+              horizontalSpace8,
               Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   SizedBox(
                     width: 70,
@@ -184,10 +188,10 @@ class MyCartScreen extends GetView<UserOrderController> {
                       },
                     ),
                   ),
-                  verticalSpace5,
+                  const SizedBox(height: 4),
                   Text(
                     "Total: ₹${(menuItem.price * menuItem.quantity).toStringAsFixed(2)}",
-                    style: f14BoldBlack,
+                    style: f12BoldBlack,
                   ),
                 ],
               ),
@@ -239,17 +243,16 @@ class MyCartScreen extends GetView<UserOrderController> {
         originalMenuItem!.variants!.length > 1;
 
     if (hasMultipleVariants) {
-      // Show editable variant with green background and edit icon
       return GestureDetector(
         onTap: () => controller.openVariantSheetForCartItem(menuItem),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
           decoration: BoxDecoration(
-            color: AppColors.green.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(6),
+            color: AppColors.grey.withOpacity(0.08),
+            borderRadius: BorderRadius.circular(4),
             border: Border.all(
-              color: AppColors.green.withOpacity(0.3),
-              width: 1,
+              color: AppColors.grey.withOpacity(0.25),
+              width: 0.8,
             ),
           ),
           child: Row(
@@ -257,28 +260,26 @@ class MyCartScreen extends GetView<UserOrderController> {
             children: [
               Text(
                 "${menuItem.variant!.label} / ${menuItem.variant!.quantityDesc}",
-                style: f14RegularGrey.copyWith(
-                  color: AppColors.green,
-                  fontWeight: FontWeight.w600,
+                style: f12RegularGrey.copyWith(
+                  fontWeight: FontWeight.w500,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              horizontalSpace4,
-              const Icon(
+              const SizedBox(width: 3),
+              Icon(
                 Icons.edit_outlined,
-                size: 14,
-                color: AppColors.green,
+                size: 11,
+                color: AppColors.grey.withOpacity(0.7),
               ),
             ],
           ),
         ),
       );
     } else {
-      // Show simple text for single variant items
       return Text(
         "${menuItem.variant!.label} / ${menuItem.variant!.quantityDesc}",
-        style: f14RegularGrey,
+        style: f12RegularGrey,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       );
@@ -355,9 +356,46 @@ class MyCartScreen extends GetView<UserOrderController> {
   // ------------------- Bottom Summary -------------------
   Widget bottomSummary() {
     return Obx(() {
-      final totalPrice = controller.menuCartList.fold<double>(0, (sum, item) {
+      final subtotal = controller.menuCartList.fold<double>(0, (sum, item) {
         return sum + (item.price * item.quantity);
       });
+
+      final charges = controller.paymentSettings.value?.charges ?? [];
+
+      final tableCharge =
+          controller.qrInfoResponse.value?.table?.pricePerHour ?? 0.0;
+
+      double totalCharges = 0.0;
+      List<Widget> chargeWidgets = [];
+
+      for (var charge in charges) {
+        if (charge.isActive == true) {
+          double chargeAmount = 0.0;
+
+          if (charge.type == 'percentage') {
+            chargeAmount = subtotal * (charge.value?.toDouble() ?? 0) / 100;
+          } else if (charge.type == 'fixed' || charge.type == 'amount') {
+            chargeAmount = charge.value?.toDouble() ?? 0;
+          }
+
+          totalCharges += chargeAmount;
+          chargeWidgets.add(_buildChargeRow(
+            charge.name ?? 'Charge',
+            chargeAmount,
+            isPercentage: charge.type == 'percentage',
+            percentValue: charge.value?.toDouble(),
+          ));
+          chargeWidgets.add(verticalSpace5);
+        }
+      }
+
+      if (tableCharge > 0) {
+        totalCharges += tableCharge;
+        chargeWidgets.add(_buildChargeRow("Table Charge", tableCharge));
+        chargeWidgets.add(verticalSpace5);
+      }
+
+      final totalPrice = subtotal + totalCharges;
 
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -369,18 +407,68 @@ class MyCartScreen extends GetView<UserOrderController> {
           ],
           borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              "₹${totalPrice.toStringAsFixed(2)} • ${controller.menuCartList.length} item(s)",
-              style: f16BoldBlack,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text("Item Total", style: f14BoldBlack),
+                Text("₹${subtotal.toStringAsFixed(2)}", style: f14BoldBlack),
+              ],
             ),
-            _placeOrderButton(),
+            if (chargeWidgets.isNotEmpty) ...[
+              verticalSpace5,
+              ...chargeWidgets,
+            ],
+            const Divider(height: 20, thickness: 1),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      "To Pay: ",
+                      style: f16BoldBlack,
+                    ),
+                    horizontalSpace5,
+                    Text(
+                      "₹${totalPrice.toStringAsFixed(1)}",
+                      style: f16BoldBlack.copyWith(color: AppColors.green),
+                    ),
+                  ],
+                ),
+                _placeOrderButton(),
+              ],
+            ),
           ],
         ),
       );
     });
+  }
+
+  Widget _buildChargeRow(
+    String label,
+    double amount, {
+    bool isPercentage = false,
+    double? percentValue,
+  }) {
+    String displayLabel = label;
+    if (isPercentage && percentValue != null) {
+      displayLabel = "$label (${percentValue.toStringAsFixed(1)}%)";
+    }
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(displayLabel, style: f14RegularGrey),
+        Text(
+          "₹${amount.toStringAsFixed(2)}",
+          style: f14RegularGrey,
+        ),
+      ],
+    );
   }
 
   Widget _placeOrderButton() {

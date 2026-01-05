@@ -12,6 +12,10 @@ class PaymentStatusDialog {
   }) {
     if (Get.context == null) return;
 
+    // Clear payment pending status from storage
+    final storage = GetStorage();
+    storage.remove('payment_verification_status');
+
     final bool isVerified = status.toLowerCase() == 'verified';
 
     Get.dialog(

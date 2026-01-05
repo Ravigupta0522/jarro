@@ -270,24 +270,20 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   // =========================
   Widget _chargesSection() {
     return Obx(() {
-      // This will rebuild when discount changes
       controller.refreshTrigger.value;
 
       final paymentSettings = auth.paymentSettings.value;
       final charges = paymentSettings?.charges;
+      final tableCharge =
+          double.tryParse(controller.tableChargeCtrl.text) ?? 0.0;
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _sectionTitle(AppStrings.chargesSummary),
-
-          // Subtotal
           _chargeRow(AppStrings.subtotal, _calculateSubtotal().toString(),
               readOnly: true),
-
           verticalSpace10,
-
-          // Dynamic charges from payment settings
           if (charges != null && charges.isNotEmpty)
             ...charges.where((charge) => charge.isActive == true).map(
               (charge) {
@@ -303,14 +299,16 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
                 );
               },
             ),
-
+          if (tableCharge > 0) ...[
+            _chargeRow(
+              'Table Charge',
+              tableCharge.toStringAsFixed(2),
+              readOnly: true,
+            ),
+          ],
           verticalSpace10,
-
-          // Discount field
           _editableCharge(AppStrings.discount, controller.discountCtrl),
-
           verticalSpace20,
-
           _grandTotal(_calculateGrandTotal()),
         ],
       );
@@ -345,6 +343,10 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
         total += _calculateChargeAmount(charge);
       }
     }
+
+    // Add table charge
+    final tableCharge = double.tryParse(controller.tableChargeCtrl.text) ?? 0;
+    total += tableCharge;
 
     // Subtract discount
     final discount = double.tryParse(controller.discountCtrl.text) ?? 0;

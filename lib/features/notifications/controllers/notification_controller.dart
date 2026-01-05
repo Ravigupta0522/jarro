@@ -18,6 +18,13 @@ class NotificationController extends GetxController {
 
   String? get _mobileNumber => StorageService().userMobile;
 
+  @override
+  void onInit() {
+    super.onInit();
+    // Automatically fetch notifications when controller initializes
+    refreshAll();
+  }
+
   Future<void> getUnreadNotificationCount() async {
     try {
       if (_mobileNumber == null || _mobileNumber!.isEmpty) {

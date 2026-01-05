@@ -158,13 +158,18 @@ class UserFoodCard extends GetView<UserOrderController> {
 
     if (firstVariant == null) return const SizedBox();
 
-    return Text(
-      "₹ ${firstVariant.price?.toStringAsFixed(2)}",
-      style: const TextStyle(
-        fontSize: 14,
-        fontWeight: FontWeight.w700,
-        color: AppColors.black87,
-      ),
+    return Row(
+      children: [
+        Text(
+          "₹ ${firstVariant.price?.toStringAsFixed(2)}",
+          style: f14BoldBlack,
+        ),
+        horizontalSpace5,
+        Text(
+          "(${firstVariant.label})",
+          style: f12BoldGrey,
+        ),
+      ],
     );
   }
 

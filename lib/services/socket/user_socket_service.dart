@@ -10,6 +10,7 @@ import 'package:vfoods/features/jarro_user/user%20payment/controller/payment_con
 import 'package:vfoods/features/jarro_user/user%20payment/user_payment.dart';
 import 'package:vfoods/core/models/response_model/payments/socket_payment_model.dart';
 import 'package:vfoods/features/jarro_user/user%20payment/widgets/payment_status_dialog.dart';
+import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
 
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
@@ -172,6 +173,14 @@ class UserSocketService extends GetxService {
               'Your payment has been verified and invoice generated!',
           invoiceId: data['invoiceId'],
         );
+        break;
+
+      case 'newNotification':
+        // Refresh notification controller if it's registered
+        if (Get.isRegistered<NotificationController>()) {
+          final controller = Get.find<NotificationController>();
+          await controller.refreshAll();
+        }
         break;
 
       default:
