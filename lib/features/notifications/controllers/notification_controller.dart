@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/models/response_model/notifications/NotificationHistory.dart';
-import 'package:vfoods/core/models/response_model/notifications/CountNotification.dart';
+import 'package:vfoods/core/models/response_model/notifications/notification_history.dart';
+import 'package:vfoods/core/models/response_model/notifications/count_notification.dart';
 
 class NotificationController extends GetxController {
   final apiService = DioClient().apiService;
@@ -17,6 +17,13 @@ class NotificationController extends GetxController {
   final RxInt limit = 20.obs;
 
   String? get _mobileNumber => StorageService().userMobile;
+
+  @override
+  void onInit() {
+    super.onInit();
+    // Automatically fetch notifications when controller initializes
+    refreshAll();
+  }
 
   Future<void> getUnreadNotificationCount() async {
     try {

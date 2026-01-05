@@ -132,7 +132,7 @@ class TablesController extends GetxController {
   }
 
   // Update table
-  void editTable() async {
+  void editTable({bool shouldNavigateBack = true}) async {
     if (selectedTable.value == null) return;
 
     try {
@@ -162,7 +162,9 @@ class TablesController extends GetxController {
         tableList.refresh();
 
         resetController();
-        Get.back();
+        if (shouldNavigateBack) {
+          Get.back();
+        }
         Helpers.showSnackBar("Table updated successfully!");
       }
     } catch (e, stackTrace) {

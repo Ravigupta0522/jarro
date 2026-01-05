@@ -51,6 +51,12 @@ class AdminOrderController extends GetxController {
     // Add debouncing to prevent rapid API calls and keyboard event issues
     _searchDebounce = Timer(const Duration(milliseconds: 500), () {
       if (searchQuery().length > 2) {
+        // Reset all filters when searching
+        selectedStatusFilter.value = "All Status";
+        selectedStatus.value = null;
+        startDate.value = "";
+        endDate.value = "";
+
         // When searching, only send search query without filters
         fetchOrdersBySearchOnly();
       } else if (searchQuery().isEmpty) {

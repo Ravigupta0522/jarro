@@ -332,9 +332,10 @@ class QrUploadWidget extends GetView<AdminProfileController> {
     return PrimaryButton(
       width: Helpers.isDesktop ? 400 : double.infinity,
       text: AppStrings.saveQrAndUpi,
-      onPressed: () {
+      onPressed: () async {
         if (validate()) {
-          controller.createPaymentGST();
+          await controller.createPaymentGST();
+          Get.close(1);
         }
       },
     );

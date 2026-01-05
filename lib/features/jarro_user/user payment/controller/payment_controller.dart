@@ -27,6 +27,23 @@ class UserPaymentController extends GetxController {
   void onInit() {
     super.onInit();
     _calculateTotalAmount();
+    _loadPaymentStatus();
+  }
+
+  /// Load saved payment status from storage
+  void _loadPaymentStatus() {
+    final storage = GetStorage();
+    final savedStatus = storage.read('payment_verification_status');
+    if (savedStatus != null) {
+      paymentVerificationStatus.value = savedStatus;
+    }
+  }
+
+  /// Save payment status to storage
+  void _savePaymentStatus(String status) {
+    final storage = GetStorage();
+    storage.write('payment_verification_status', status);
+    paymentVerificationStatus.value = status;
   }
 
   @override
@@ -179,7 +196,7 @@ class UserPaymentController extends GetxController {
 
       if (response.success == true) {
         Helpers.showSnackBar("Payment submission send successfully");
-        paymentVerificationStatus.value = 'pending';
+        _savePaymentStatus('pending'); // Save to storage
 
         Get.close(1);
 
