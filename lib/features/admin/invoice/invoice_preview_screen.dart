@@ -43,6 +43,16 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
     final pdf = pw.Document();
     if (invoice == null) return pdf.save();
 
+    // Debug: Check applied charges
+    debugPrint(
+        '🔍 Applied Charges Count: ${invoice.charges?.appliedCharges?.length ?? 0}');
+    if (invoice.charges?.appliedCharges != null) {
+      for (var charge in invoice.charges!.appliedCharges!) {
+        debugPrint(
+            '💰 Charge: ${charge.name}, Type: ${charge.type}, Value: ${charge.value}, Amount: ${charge.amount}');
+      }
+    }
+
     final authController = Get.find<AuthController>();
     final restaurantName =
         authController.user.value?.username?.capitalizeFirstLetter() ??
@@ -219,6 +229,10 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
 
               // Items
               ...((invoice.items ?? []).map((item) {
+                final qty = item.quantity ?? 0;
+                final rate = item.priceAtOrderTime ?? 0;
+                final total = qty * rate;
+
                 return pw.Padding(
                   padding: const pw.EdgeInsets.symmetric(vertical: 3),
                   child: pw.Row(
@@ -228,12 +242,14 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                         child: pw.Text(
                           item.name ?? '',
                           style: const pw.TextStyle(fontSize: 10),
+                          maxLines: 2,
+                          softWrap: true,
                         ),
                       ),
                       pw.Expanded(
                         flex: 1,
                         child: pw.Text(
-                          '${item.quantity ?? 0}',
+                          '$qty',
                           textAlign: pw.TextAlign.center,
                           style: const pw.TextStyle(fontSize: 10),
                         ),
@@ -241,7 +257,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                       pw.Expanded(
                         flex: 2,
                         child: pw.Text(
-                          '${item.priceAtOrderTime ?? 0}',
+                          '${rate.toStringAsFixed(0)}',
                           textAlign: pw.TextAlign.right,
                           style: const pw.TextStyle(fontSize: 10),
                         ),
@@ -249,7 +265,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                       pw.Expanded(
                         flex: 2,
                         child: pw.Text(
-                          '${item.total ?? 0}',
+                          '${total.toStringAsFixed(0)}',
                           textAlign: pw.TextAlign.right,
                           style: const pw.TextStyle(fontSize: 10),
                         ),
@@ -261,47 +277,78 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
 
               pw.SizedBox(height: 4),
 
-              // Total Items
-              pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.center,
-                children: [
-                  pw.Text(
-                    '${invoice.items?.length ?? 0}',
-                    style: pw.TextStyle(
-                      fontSize: 12,
-                      fontWeight: pw.FontWeight.bold,
-                    ),
+              // Summary Row: Total Items (under QTY) and Total Amount (under TOTAL)
+              pw.Container(
+                decoration: const pw.BoxDecoration(
+                  border: pw.Border(
+                    top: pw.BorderSide(width: 1, color: PdfColors.grey400),
                   ),
-                ],
+                ),
+                padding: const pw.EdgeInsets.symmetric(vertical: 4),
+                child: pw.Row(
+                  children: [
+                    pw.Expanded(flex: 4, child: pw.SizedBox()),
+                    // Total items count under QTY column
+                    pw.Expanded(
+                      flex: 1,
+                      child: pw.Text(
+                        '${invoice.items?.length ?? 0}',
+                        textAlign: pw.TextAlign.center,
+                        style: pw.TextStyle(
+                          fontSize: 11,
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    pw.Expanded(flex: 2, child: pw.SizedBox()),
+                    // Total amount under TOTAL column
+                    pw.Expanded(
+                      flex: 2,
+                      child: pw.Text(
+                        '${invoice.charges?.subTotal?.toStringAsFixed(0) ?? '0'}',
+                        textAlign: pw.TextAlign.right,
+                        style: pw.TextStyle(
+                          fontSize: 11,
+                          fontWeight: pw.FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              pw.SizedBox(height: 8),
+
+              pw.SizedBox(height: 5),
 
               // Charges Section
               pw.Container(
-                padding: const pw.EdgeInsets.only(top: 4),
-                decoration: const pw.BoxDecoration(
-                  border: pw.Border(
-                    top: pw.BorderSide(width: 1),
-                  ),
-                ),
+                padding: const pw.EdgeInsets.symmetric(horizontal: 0),
                 child: pw.Column(
+                  crossAxisAlignment: pw.CrossAxisAlignment.end,
                   children: [
+                    // Sub Total
+                    _buildChargeRow('Sub Total:',
+                        '${invoice.charges?.subTotal?.toStringAsFixed(2) ?? '0.00'}'),
+                    // Discount
                     _buildChargeRow(
-                        'Discount:', '${invoice.charges?.discount ?? 0}'),
-                    _buildChargeRow(
-                        'Sub Total:', '${invoice.charges?.subTotal ?? 0}'),
-                    ...?invoice.charges?.appliedCharges?.map(
-                      (charge) {
-                        String label = charge.name ?? '';
-                        if (charge.type == 'percentage') {
-                          label += ' (${charge.value}%)';
-                        }
-                        return _buildChargeRow(
-                          '$label:',
-                          charge.amount?.toStringAsFixed(2) ?? '0.00',
-                        );
-                      },
-                    ),
+                        'Discount:',
+                        invoice.charges?.discount != null &&
+                                invoice.charges!.discount! > 0
+                            ? '-${invoice.charges!.discount!.toStringAsFixed(2)}'
+                            : '0'),
+                    // Applied Charges (CGST, SGST, Service Charge, etc.)
+                    if (invoice.charges?.appliedCharges != null)
+                      ...invoice.charges!.appliedCharges!.map(
+                        (charge) {
+                          String label = charge.name ?? '';
+                          if (charge.type == 'percentage') {
+                            label += ' (${charge.value}%)';
+                          }
+                          return _buildChargeRow(
+                            '$label:',
+                            charge.amount?.toStringAsFixed(2) ?? '0.00',
+                          );
+                        },
+                      ),
                   ],
                 ),
               ),
@@ -356,18 +403,26 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
 
   pw.Widget _buildChargeRow(String label, String value) {
     return pw.Padding(
-      padding: const pw.EdgeInsets.symmetric(vertical: 2),
+      padding: const pw.EdgeInsets.symmetric(vertical: 2, horizontal: 8),
       child: pw.Row(
         mainAxisAlignment: pw.MainAxisAlignment.end,
         children: [
-          pw.Text(
-            label,
-            style: const pw.TextStyle(fontSize: 10),
+          pw.Container(
+            width: 120,
+            child: pw.Text(
+              label,
+              style: const pw.TextStyle(fontSize: 10),
+              textAlign: pw.TextAlign.right,
+            ),
           ),
           pw.SizedBox(width: 8),
-          pw.Text(
-            value,
-            style: const pw.TextStyle(fontSize: 10),
+          pw.Container(
+            width: 50,
+            child: pw.Text(
+              value,
+              style: const pw.TextStyle(fontSize: 10),
+              textAlign: pw.TextAlign.right,
+            ),
           ),
         ],
       ),
