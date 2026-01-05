@@ -14,8 +14,8 @@ String restaurantSettingsResponseToJson(RestaurantSettingsResponse data) =>
 
 class RestaurantSettingsResponse {
   String? message;
-  CommonRestaurent? restaurant;
-  List<CommonRestaurent>? restaurants;
+  CommonRestaurant? restaurant;
+  List<CommonRestaurant>? restaurants;
   int? page;
   int? limit;
   int? totalRestaurants;
@@ -37,12 +37,12 @@ class RestaurantSettingsResponse {
         // Handle single restaurant response (for update/create)
         restaurant: json["restaurant"] == null
             ? null
-            : CommonRestaurent.fromJson(json["restaurant"]),
+            : CommonRestaurant.fromJson(json["restaurant"]),
         // Handle array of restaurants response (for get all)
         restaurants: json["restaurants"] == null
             ? null
-            : List<CommonRestaurent>.from(
-                json["restaurants"].map((x) => CommonRestaurent.fromJson(x))),
+            : List<CommonRestaurant>.from(
+                json["restaurants"].map((x) => CommonRestaurant.fromJson(x))),
         page: json["page"],
         limit: json["limit"],
         totalRestaurants: json["totalRestaurants"],

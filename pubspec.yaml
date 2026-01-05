@@ -45,6 +45,7 @@ dependencies:
   loadmore_listview: ^1.0.7
   get_storage: ^2.1.1
   firebase_core: ^3.10.1
+  firebase_crashlytics: ^4.3.7
   lucide_icons: ^0.257.0
   vector_graphics: any
   dio: ^5.8.0+1
@@ -54,7 +55,6 @@ dependencies:
   desktop_drop: ^0.5.0
   socket_io_client: ^3.1.1
   intl: ^0.20.2
-  deepcopy: ^1.1.2
   readmore: ^3.0.0
   connectivity_plus: ^6.1.5
   sembast: ^3.8.2

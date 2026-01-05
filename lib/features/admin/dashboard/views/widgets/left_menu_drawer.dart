@@ -132,15 +132,14 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                         ),
                         iconRow(
                           isSelected: controller.selectedScreen() ==
-                              HomeScreenType.subscription,
-                          Assets.svg.subscription.path,
-                          AppStrings.subscriptionHeader,
+                              HomeScreenType.payments,
+                          Assets.svg.payment.path,
+                          AppStrings.payments,
                           () {
-                            controller
-                                .selectedScreen(HomeScreenType.subscription);
-                            Get.offAll(() => const SubscriptionScreen(),
+                            controller.selectedScreen(HomeScreenType.payments);
+                            Get.offAll(() => const AdminPaymentsScreen(),
                                 binding: BindingsBuilder.put(
-                                    () => SubscriptionController()));
+                                    () => AdminPaymentsController()));
                           },
                         ),
                         iconRow(
@@ -155,26 +154,29 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                     () => AnalyticsController()));
                           },
                         ),
-                        _buildFeedbackRow(
+                        iconRow(
                           isSelected: controller.selectedScreen() ==
-                              HomeScreenType.feedback,
-                          onTap: () {
-                            controller.selectedScreen(HomeScreenType.feedback);
-                            Get.offAll(() => const AdminFeedbackScreen(),
+                              HomeScreenType.subscription,
+                          Assets.svg.subscription.path,
+                          AppStrings.subscriptionHeader,
+                          () {
+                            controller
+                                .selectedScreen(HomeScreenType.subscription);
+                            Get.offAll(() => const SubscriptionScreen(),
                                 binding: BindingsBuilder.put(
-                                    () => AdminFeedbackController()));
+                                    () => SubscriptionController()));
                           },
                         ),
                         iconRow(
                           isSelected: controller.selectedScreen() ==
-                              HomeScreenType.payments,
-                          Assets.svg.order.path,
-                          AppStrings.payments,
+                              HomeScreenType.feedback,
+                          Assets.svg.feedback.path,
+                          AppStrings.feedbackHeader,
                           () {
-                            controller.selectedScreen(HomeScreenType.payments);
-                            Get.offAll(() => const AdminPaymentsScreen(),
+                            controller.selectedScreen(HomeScreenType.feedback);
+                            Get.offAll(() => const AdminFeedbackScreen(),
                                 binding: BindingsBuilder.put(
-                                    () => AdminPaymentsController()));
+                                    () => AdminFeedbackController()));
                           },
                         ),
                         iconRow(
@@ -258,38 +260,6 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
               Expanded(
                 child: Text(
                   text,
-                  style: isSelected ? f16SemiBoldWhite : f16BoldGrey,
-                ),
-              )
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFeedbackRow({
-    required bool isSelected,
-    required Function() onTap,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          color: isSelected ? AppColors.primary : null,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-          child: Row(
-            children: [
-              Icon(
-                Icons.star_rounded,
-                size: 30,
-                color: isSelected ? AppColors.white : AppColors.grey600,
-              ),
-              horizontalSpace10,
-              Expanded(
-                child: Text(
-                  'Feedback',
                   style: isSelected ? f16SemiBoldWhite : f16BoldGrey,
                 ),
               )

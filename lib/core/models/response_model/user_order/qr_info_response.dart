@@ -37,25 +37,23 @@ class PaymentSettings {
   String? id;
   String? restaurantId;
   int? v;
-  int? cgstPercentage;
   DateTime? createdAt;
   String? gstNumber;
-  int? sgstPercentage;
   DateTime? updatedAt;
   String? upiId;
   String? upiQrCodeUrl;
+  List<Charge>? charges;
 
   PaymentSettings({
     this.id,
     this.restaurantId,
     this.v,
-    this.cgstPercentage,
     this.createdAt,
     this.gstNumber,
-    this.sgstPercentage,
     this.updatedAt,
     this.upiId,
     this.upiQrCodeUrl,
+    this.charges,
   });
 
   factory PaymentSettings.fromJson(Map<String, dynamic> json) =>
@@ -63,30 +61,61 @@ class PaymentSettings {
         id: json["_id"],
         restaurantId: json["restaurantId"],
         v: json["__v"],
-        cgstPercentage: json["cgstPercentage"],
         createdAt: json["createdAt"] == null
             ? null
             : DateTime.parse(json["createdAt"]),
         gstNumber: json["gstNumber"],
-        sgstPercentage: json["sgstPercentage"],
         updatedAt: json["updatedAt"] == null
             ? null
             : DateTime.parse(json["updatedAt"]),
         upiId: json["upiId"],
         upiQrCodeUrl: json["upiQrCodeUrl"],
+        charges: json["charges"] == null
+            ? []
+            : List<Charge>.from(
+                json["charges"]!.map((x) => Charge.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
         "_id": id,
         "restaurantId": restaurantId,
         "__v": v,
-        "cgstPercentage": cgstPercentage,
         "createdAt": createdAt?.toIso8601String(),
         "gstNumber": gstNumber,
-        "sgstPercentage": sgstPercentage,
         "updatedAt": updatedAt?.toIso8601String(),
         "upiId": upiId,
         "upiQrCodeUrl": upiQrCodeUrl,
+        "charges": charges == null
+            ? []
+            : List<dynamic>.from(charges!.map((x) => x.toJson())),
+      };
+}
+
+class Charge {
+  String? name;
+  String? type;
+  num? value;
+  bool? isActive;
+
+  Charge({
+    this.name,
+    this.type,
+    this.value,
+    this.isActive,
+  });
+
+  factory Charge.fromJson(Map<String, dynamic> json) => Charge(
+        name: json["name"],
+        type: json["type"],
+        value: json["value"],
+        isActive: json["isActive"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "type": type,
+        "value": value,
+        "isActive": isActive,
       };
 }
 
@@ -101,8 +130,8 @@ class Table {
   DateTime? updatedAt;
   int? v;
   List<String>? amenities;
-  int? pricePerHour;
-  CommonRestaurent? restaurant;
+  double? pricePerHour;
+  CommonRestaurant? restaurant;
   String? qrCodeUrl;
 
   Table({
@@ -138,10 +167,10 @@ class Table {
         amenities: json["amenities"] == null
             ? []
             : List<String>.from(json["amenities"]!.map((x) => x)),
-        pricePerHour: json["pricePerHour"],
+        pricePerHour: json["pricePerHour"]?.toDouble(),
         restaurant: json["restaurant"] == null
             ? null
-            : CommonRestaurent.fromJson(json["restaurant"]),
+            : CommonRestaurant.fromJson(json["restaurant"]),
         qrCodeUrl: json["qrCodeUrl"],
       );
 

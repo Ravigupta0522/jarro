@@ -142,13 +142,14 @@ class QrUploadWidget extends GetView<AdminProfileController> {
   // -------------------- MOBILE FIELDS --------------------
 
   Widget _mobileFields() {
-    return Wrap(
-      spacing: 20,
-      runSpacing: 20,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _upiField(),
+        verticalSpace20,
         _gstNumberField(),
-        _gstPercentageField(),
+        verticalSpace20,
+        _buildChargesList(),
       ],
     );
   }
@@ -161,14 +162,138 @@ class QrUploadWidget extends GetView<AdminProfileController> {
       children: [
         _upiField(),
         verticalSpace20,
-        Row(
-          children: [
-            Expanded(child: _gstNumberField()),
-            Helpers.isDesktop ? horizontalSpace30 : horizontalSpace20,
-            Expanded(child: _gstPercentageField()),
-          ],
-        ),
+        _gstNumberField(),
+        verticalSpace20,
+        _buildChargesList(),
       ],
+    );
+  }
+
+  // -------------------- DYNAMIC CHARGES LIST --------------------
+
+  Widget _buildChargesList() {
+    return Obx(
+      () => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text('Charges', style: f18BoldBlack),
+              IconButton(
+                onPressed: controller.addCharge,
+                icon: const Icon(Icons.add_circle, color: AppColors.primary),
+                tooltip: 'Add Charge',
+              ),
+            ],
+          ),
+          verticalSpace10,
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: controller.chargesList.length,
+            separatorBuilder: (_, __) => verticalSpace15,
+            itemBuilder: (context, index) {
+              final charge = controller.chargesList[index];
+              return _buildChargeItem(charge, index);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildChargeItem(ChargeItem charge, int index) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade50,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.grey300),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                flex: 2,
+                child: AppTextField(
+                  titleText: 'Charge Name',
+                  hintText: 'e.g., CGST, Service Charge',
+                  textEditingController: charge.nameCtrl,
+                  prefixIcon: Icons.label,
+                ),
+              ),
+              horizontalSpace10,
+              Expanded(
+                child: AppTextField(
+                  titleText: 'Value',
+                  hintText: '0',
+                  textEditingController: charge.valueCtrl,
+                  keyboardType: TextInputType.number,
+                  prefixIcon: Icons.numbers,
+                ),
+              ),
+              horizontalSpace10,
+              Column(
+                children: [
+                  const Text('Type', style: f12BoldGrey),
+                  verticalSpace5,
+                  Obx(
+                    () => Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: AppColors.grey300),
+                      ),
+                      child: DropdownButton<String>(
+                        value: charge.type.value,
+                        underline: const SizedBox(),
+                        isDense: true,
+                        items: const [
+                          DropdownMenuItem(
+                              value: 'percentage', child: Text('%')),
+                          DropdownMenuItem(value: 'amount', child: Text('₹')),
+                        ],
+                        onChanged: (value) {
+                          if (value != null) {
+                            charge.type.value = value;
+                          }
+                        },
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              horizontalSpace10,
+              Column(
+                children: [
+                  const Text('Active', style: f12BoldGrey),
+                  verticalSpace5,
+                  Obx(
+                    () => Checkbox(
+                      value: charge.isActive.value,
+                      onChanged: (value) {
+                        if (value != null) {
+                          charge.isActive.value = value;
+                        }
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              if (controller.chargesList.length > 1)
+                IconButton(
+                  onPressed: () => controller.removeCharge(index),
+                  icon: const Icon(Icons.delete, color: AppColors.red),
+                  tooltip: 'Remove',
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -201,20 +326,6 @@ class QrUploadWidget extends GetView<AdminProfileController> {
     );
   }
 
-  Widget _gstPercentageField() {
-    return AppTextField(
-      titleText: AppStrings.gstPercentage,
-      hintText: '18',
-      keyboardType: TextInputType.number,
-      textInputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp('[0-9]')),
-        LengthLimitingTextInputFormatter(15),
-      ],
-      textEditingController: controller.gstPercentageCtrl,
-      prefixIcon: Icons.percent,
-    );
-  }
-
   // -------------------- SAVE BUTTON --------------------
 
   Widget _buildSaveButton() {
@@ -238,11 +349,27 @@ class QrUploadWidget extends GetView<AdminProfileController> {
       Helpers.showSnackBar(AppStrings.enterGstNumber);
       return false;
     }
-    if (controller.gstPercentageCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterGstPercentage);
+
+    // Validate charges
+    if (controller.chargesList.isEmpty) {
+      Helpers.showSnackBar('Please add at least one charge');
       return false;
     }
-    if (controller.selectedQrImages.isEmpty) {
+
+    for (var i = 0; i < controller.chargesList.length; i++) {
+      final charge = controller.chargesList[i];
+      if (charge.nameCtrl.text.trim().isEmpty) {
+        Helpers.showSnackBar('Please enter name for charge ${i + 1}');
+        return false;
+      }
+      if (charge.valueCtrl.text.trim().isEmpty) {
+        Helpers.showSnackBar('Please enter value for ${charge.nameCtrl.text}');
+        return false;
+      }
+    }
+
+    if (controller.selectedQrImages.isEmpty &&
+        controller.existingQrUrls.isEmpty) {
       Helpers.showSnackBar(AppStrings.enterQrImage);
       return false;
     }

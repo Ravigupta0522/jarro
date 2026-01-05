@@ -68,9 +68,9 @@ class FeedbackController extends GetxController {
       Get.back();
       Helpers.showSnackBar('Thank you for your feedback!');
       _resetForm();
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 

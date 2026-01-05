@@ -3,8 +3,8 @@ import 'package:vfoods/features/jarro_user/add_cart/my_cart.dart';
 import 'package:vfoods/features/jarro_user/add_cart/views/prepration_details.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-import 'package:vfoods/features/jarro_user/payment/payment.dart';
-import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
+import 'package:vfoods/features/jarro_user/user%20payment/user_payment.dart';
+import 'package:vfoods/features/jarro_user/user%20payment/controller/payment_controller.dart';
 
 class CartBottomButton extends StatelessWidget {
   const CartBottomButton({super.key});
@@ -118,8 +118,13 @@ class OrderStatusBottomButton extends StatelessWidget {
   /// Handle button tap based on order status
   void _handleTap(OrderStatus status) {
     if (status == OrderStatus.delivered) {
-      // Navigate to payment screen for delivered orders
-      _navigateToPayment();
+      // Only navigate to payment if no orders are pending/preparing/ready
+      if (!controller.isAnyOrderPending) {
+        _navigateToPayment();
+      } else {
+        // Still have active orders, show preparation details
+        Get.to(() => const PrepaarationDetails());
+      }
     } else {
       // Navigate to preparation details for other statuses
       Get.to(() => const PrepaarationDetails());
@@ -131,7 +136,7 @@ class OrderStatusBottomButton extends StatelessWidget {
     final order = controller.orderHistory.firstOrNull;
     if (order == null) return;
 
-    Get.off(
+    Get.to(
       () => const UserPaymentScreen(),
       binding: BindingsBuilder.put(() => UserPaymentController()),
     );
@@ -147,6 +152,11 @@ class OrderStatusBottomButton extends StatelessWidget {
       case OrderStatus.ready:
         return "Order Ready";
       case OrderStatus.delivered:
+        // Show "Pay Now" only if no orders are pending
+        if (controller.isAnyOrderPending) {
+          final count = controller.deliveredOrdersCount;
+          return count == 1 ? "1 Order Delivered" : "$count Orders Delivered";
+        }
         return "Pay Now";
       default:
         return "";
@@ -162,6 +172,10 @@ class OrderStatusBottomButton extends StatelessWidget {
       case OrderStatus.ready:
         return "All set! Your food is ready to serve 🔥";
       case OrderStatus.delivered:
+        if (controller.isAnyOrderPending) {
+          final pending = controller.pendingOrdersCount;
+          return "$pending orders still in process ⏳";
+        }
         return "Tap here to complete payment 💰";
       default:
         return "";

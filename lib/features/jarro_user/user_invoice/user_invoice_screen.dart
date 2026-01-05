@@ -41,7 +41,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
     final date = Helpers.format(invoice.invoiceDate, pattern: 'dd MMM yyyy');
     final amount = '₹${invoice.totalAmount ?? 0}';
     const status = 'Paid';
-    final statusColor = Helpers.statusColor(status);
+    final statusColor = OrderStatusX.statusColor(status);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
@@ -64,7 +64,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
                 name: details.customerName,
                 mobile: details.customerMobile,
               ),
-              restaurant: CommonRestaurent(
+              restaurant: CommonRestaurant(
                 name: details.restaurantName,
                 address: details.restaurantAddress,
               ),

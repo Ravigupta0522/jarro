@@ -121,7 +121,7 @@ DataRow _buildRow(
                       icon: Icons.check_circle_outline,
                       onTap: () {
                         if (payment.id != null) {
-                          controller.approvePayment(payment.id!);
+                          controller.approvePayment(payment);
                         }
                       }),
                   horizontalSpace10,

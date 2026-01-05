@@ -48,9 +48,9 @@ class CategoriesController extends GetxController {
       loading(false);
 
       log("Categories fetched: ${res.categories?.length}");
-    } catch (e) {
+    } catch (e, stackTrace) {
       loading(false);
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -103,9 +103,9 @@ class CategoriesController extends GetxController {
         Get.back();
         Helpers.showSnackBar(AppStrings.categoryCreatedSuccess);
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -145,11 +145,11 @@ class CategoriesController extends GetxController {
         Get.back();
         Helpers.showSnackBar(AppStrings.categoryUpdatedSuccess);
 
-        log("Category updated: ${res.category!.name}");
+        log("Category created: ${res.category!.name}");
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -163,8 +163,8 @@ class CategoriesController extends GetxController {
       Helpers.showSnackBar(res.message ?? AppStrings.success);
       categories.remove(category);
       categories.refresh();
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -185,9 +185,9 @@ class CategoriesController extends GetxController {
       resetController();
       Helpers.showSnackBar(res.message ?? "");
       getCategoryList();
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -203,8 +203,8 @@ class CategoriesController extends GetxController {
       if (result != null && result.files.isNotEmpty) {
         selectedFile(result.files.first);
       }
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 

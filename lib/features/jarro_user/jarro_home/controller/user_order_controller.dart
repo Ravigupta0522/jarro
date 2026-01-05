@@ -6,8 +6,8 @@ import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
+import 'package:vfoods/features/jarro_user/feedback/widgets/feedback_dialog.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/order_placed_fullscreen.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bottom_sheet.dart';
 
 class UserOrderController extends GetxController {
@@ -39,6 +39,25 @@ class UserOrderController extends GetxController {
   void onReady() {
     super.onReady();
     getQrResponse();
+    _checkAndSetParentOrderId();
+  }
+
+  /// Automatically set parent order ID if there's an active order
+  void _checkAndSetParentOrderId() {
+    if (orderHistoryController.isAnyOrderPending) {
+      final activeOrder = orderHistoryController.orderHistory.firstWhereOrNull(
+        (order) =>
+            order.status == OrderStatus.pending ||
+            order.status == OrderStatus.preparing ||
+            order.status == OrderStatus.ready,
+      );
+      if (activeOrder != null) {
+        final correctParentOrderId =
+            activeOrder.parentOrderId ?? activeOrder.id;
+        parentOrderId.value = correctParentOrderId;
+        log("🔄 Auto-detected active order, set parent order ID: ${parentOrderId.value}");
+      }
+    }
   }
 
   Future<void> getMenuList({String? categoryId}) async {
@@ -108,11 +127,121 @@ class UserOrderController extends GetxController {
       log("📌 prmData: ${dashboardController.prmData}");
       log("📌 Table Info Response: $res");
       getMenuList();
-      orderHistoryController.getOrderHistory();
-    } catch (e) {
+      await orderHistoryController.getOrderHistory();
+      // Check and set parent order ID after order history is fetched
+      _checkAndSetParentOrderId();
+
+      // Show table charge dialog if price per hour exists
+      if (res.table?.pricePerHour != null && res.table!.pricePerHour! > 0) {
+        _showTableChargeDialog(res.table!.pricePerHour!);
+      }
+    } catch (e, stackTrace) {
       loading(false);
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
+  }
+
+  void _showTableChargeDialog(double pricePerHour) {
+    Get.dialog(
+      AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: Row(
+          children: [
+            const Icon(Icons.info_outline, color: AppColors.primary, size: 28),
+            horizontalSpace10,
+            const Expanded(
+              child: Text(
+                'Table Charges Apply',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'This table has an hourly charge of:',
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.grey[700],
+              ),
+            ),
+            verticalSpace10,
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.primary.withOpacity(0.3)),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.currency_rupee,
+                      color: AppColors.primary, size: 24),
+                  Text(
+                    pricePerHour.toStringAsFixed(0),
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  Text(
+                    ' / hour',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey[600],
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            verticalSpace15,
+            Text(
+              'Please note that this charge will be added to your final bill based on your table usage time.',
+              style: TextStyle(
+                fontSize: 13,
+                color: Colors.grey[600],
+                height: 1.4,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              backgroundColor: AppColors.primary,
+            ),
+            child: const Text(
+              'Got it!',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+                fontSize: 15,
+              ),
+            ),
+          ),
+        ],
+        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      ),
+      barrierDismissible: false,
+    );
   }
 
   void getMenuDetails() async {
@@ -121,9 +250,9 @@ class UserOrderController extends GetxController {
       var res = await apiService.getMenuDetails(menuDetails.value!.id!);
       menuDetails(res);
       loading(false);
-    } catch (e) {
+    } catch (e, stackTrace) {
       loading(false);
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -131,7 +260,23 @@ class UserOrderController extends GetxController {
     try {
       Helpers.showLoading();
 
-      // ✅ Debug: Log parent order ID
+      // Auto-set parent order ID if there's an active order
+      if (parentOrderId.value == null &&
+          orderHistoryController.isAnyOrderPending) {
+        final activeOrder =
+            orderHistoryController.orderHistory.firstWhereOrNull(
+          (order) =>
+              order.status == OrderStatus.pending ||
+              order.status == OrderStatus.preparing ||
+              order.status == OrderStatus.ready,
+        );
+        if (activeOrder != null) {
+          // Use the parent order ID if it exists, otherwise use the order ID itself
+          parentOrderId.value = activeOrder.parentOrderId ?? activeOrder.id;
+          log("🔄 Auto-set parent order ID: ${parentOrderId.value}");
+        }
+      }
+
       log("🔍 Parent Order ID: ${parentOrderId.value}");
 
       var request = PlaceOrderRequest(
@@ -141,7 +286,7 @@ class UserOrderController extends GetxController {
         ),
         restaurantId: qrInfoResponse.value?.table?.restaurant?.id,
         tableId: qrInfoResponse.value?.table?.id,
-        parentOrderId: parentOrderId.value, // ✅ Include parent order ID
+        parentOrderId: parentOrderId.value,
         items: menuCartList
             .map((item) => OrderItem(
                   menuItemId: item.id,
@@ -152,27 +297,61 @@ class UserOrderController extends GetxController {
         specialInstructions: instructionCntr.text.trim(),
       );
 
-      // ✅ Debug: Log the complete request
       log("🔍 Place Order Request: ${placeOrderRequestToJson(request)}");
 
-      await apiService.placeOrder(request);
+      var response = await apiService.placeOrder(request);
       Helpers.dismissLoadingWidget();
       Get.back();
-      Future.delayed(const Duration(milliseconds: 250), () {
-        Get.to(() => const OrderPlacedFullScreen());
-      });
+
+      // Show feedback dialog only for first-time orders (not for additional items)
+      if (parentOrderId.value == null) {
+        Future.delayed(const Duration(milliseconds: 500), () {
+          FeedbackDialog.show(orderId: response.order?.id);
+        });
+        // Set parent order ID for future orders
+        parentOrderId.value = response.order?.id;
+      }
+
       menuCartList.clear();
       menuList.refresh();
-      parentOrderId.value = null; // ✅ Clear parent order ID after placing order
       orderHistoryController.getOrderHistory();
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
 
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
   void onAddPressed(MenuItem menuItem) {
+    // Ensure parent order ID is set if there's an active order
+    _checkAndSetParentOrderId();
+
+    // Check if item has variants
+    if (menuItem.variants == null || menuItem.variants!.isEmpty) {
+      log("⚠️ No variants available for ${menuItem.name}");
+      return;
+    }
+
+    // If only one variant exists, add directly to cart
+    if (menuItem.variants!.length == 1) {
+      final variant = menuItem.variants!.first;
+      menuCartList.add(CartMenuItem(
+        id: menuItem.id,
+        name: menuItem.name,
+        description: menuItem.description,
+        imageUrls: menuItem.imageUrls,
+        quantity: 1,
+        price: variant.price!,
+        variant: variant,
+        preparationTime: menuItem.preparationTime ?? 0,
+      ));
+      menuCartList.refresh();
+      updateUI.toggle();
+      log("✅ Added ${menuItem.name} with single variant: ${variant.label}");
+      return;
+    }
+
+    // If multiple variants exist, show bottom sheet for selection
     Get.bottomSheet(SelectItemVariantBottomSheetWidget(
       menuItem: menuItem,
     ));
@@ -185,6 +364,35 @@ class UserOrderController extends GetxController {
       menuCartList.firstWhere((item) => item.id == id).quantity = quantity;
     }
     menuCartList.refresh();
+  }
+
+  void updateCartItemVariant(CartMenuItem cartItem, MenuVariants newVariant) {
+    final index = menuCartList.indexWhere((item) => item.id == cartItem.id);
+    if (index != -1) {
+      menuCartList[index].variant = newVariant;
+      menuCartList[index].price = newVariant.price!;
+      menuCartList.refresh();
+      updateUI.toggle();
+      log("✅ Updated variant for ${cartItem.name} to ${newVariant.label}");
+    }
+  }
+
+  void openVariantSheetForCartItem(CartMenuItem cartItem) {
+    // Find the original menu item to get all variants
+    final menuItem =
+        menuList.firstWhereOrNull((item) => item.id == cartItem.id);
+    if (menuItem == null ||
+        menuItem.variants == null ||
+        menuItem.variants!.length <= 1) {
+      log("⚠️ Cannot change variant - menu item not found or has no multiple variants");
+      return;
+    }
+
+    Get.bottomSheet(SelectItemVariantBottomSheetWidget(
+      menuItem: menuItem,
+      cartItem: cartItem,
+      isCartUpdate: true,
+    ));
   }
 
   RxBool isQuantitySelected(MenuItem menuItem) {

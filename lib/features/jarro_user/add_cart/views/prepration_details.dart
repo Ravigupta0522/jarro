@@ -8,53 +8,77 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
 
   @override
   Widget build(BuildContext context) {
-    final latestOrder = controller.orderHistory.first;
-    final items = latestOrder.items ?? [];
-    final specialInstructions = latestOrder.specialInstructions ?? "";
-    final charges = latestOrder.charges;
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop && controller.orderHistory.isNotEmpty) {
+          // Set parent order ID when user goes back
+          final userOrderController = Get.find<UserOrderController>();
+          final latestOrder = controller.orderHistory.first;
+          final correctParentOrderId =
+              latestOrder.parentOrderId ?? latestOrder.id;
+          userOrderController.parentOrderId.value = correctParentOrderId;
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.white,
+        appBar: appBar(),
+        body: Obx(() {
+          if (controller.orderHistory.isEmpty) {
+            return const Center(child: Text('No orders found'));
+          }
 
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      appBar: appBar(),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        child: AnimatedShimmer(
-          child: Column(
-            children: [
-              orderStatus(),
-              Lottie.asset(
-                Assets.lottie.coking.path,
-                width: 200,
-                height: 150,
-                repeat: true,
-              ),
-              verticalSpace10,
-              orderItems(items),
-              verticalSpace10,
-              summary(specialInstructions),
-              buildCard(
-                child: Column(
-                  children: [
-                    buildPriceRow(
-                        AppStrings.subtotal, "₹${charges?.subTotal ?? 0}"),
-                    buildPriceRow(AppStrings.serviceCharge,
-                        "₹${charges?.serviceCharge ?? 0}"),
-                    buildPriceRow(AppStrings.tableCharge,
-                        "₹${charges?.tableCharge ?? 0}"),
-                    buildPriceRow(
-                        AppStrings.discount, "₹${charges?.discount ?? 0}"),
-                    const Divider(),
-                    buildPriceRow(
-                      AppStrings.grandTotal,
-                      "₹${charges?.grandTotal ?? 0}",
-                      bold: true,
+          return SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: AnimatedShimmer(
+              child: Column(
+                children: [
+                  orderStatus(),
+                  Lottie.asset(
+                    Assets.lottie.coking.path,
+                    width: 200,
+                    height: 150,
+                    repeat: true,
+                  ),
+                  verticalSpace10,
+                  ...controller.orderHistory.map((order) {
+                    return Column(
+                      children: [
+                        orderItemsGrouped(order),
+                        verticalSpace10,
+                        if (order.specialInstructions != null &&
+                            order.specialInstructions!.trim().isNotEmpty)
+                          summary(order.specialInstructions!),
+                      ],
+                    );
+                  }),
+                  buildCard(
+                    child: addMoreItems(),
+                  ),
+                  verticalSpace10,
+                  buildCard(
+                    child: Column(
+                      children: [
+                        buildPriceRow(AppStrings.subtotal,
+                            "₹${controller.totalSubtotal.toStringAsFixed(2)}"),
+                        ...controller.totalCharges.entries.map((entry) =>
+                            buildPriceRow(entry.key,
+                                "₹${entry.value.toStringAsFixed(2)}")),
+                        buildPriceRow(AppStrings.discount,
+                            "₹${controller.totalDiscount.toStringAsFixed(2)}"),
+                        const Divider(),
+                        buildPriceRow(
+                          AppStrings.grandTotal,
+                          "₹${controller.totalGrandTotal.toStringAsFixed(2)}",
+                          bold: true,
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        }),
       ),
     );
   }
@@ -81,6 +105,63 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
         ),
         verticalSpace20,
       ],
+    );
+  }
+
+  Widget orderItemsGrouped(OrderHistory order) {
+    final items = order.items ?? [];
+    final charges = order.charges;
+
+    return buildCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Order header with order number
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(
+                  "#${order.orderNumber ?? 'N/A'}",
+                  style: f18BoldBlack.copyWith(color: AppColors.primary),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: AppColors.green.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  order.status?.label ?? '',
+                  style: f14BoldBlack.copyWith(color: AppColors.green),
+                ),
+              ),
+            ],
+          ),
+          verticalSpace12,
+          const Divider(),
+          verticalSpace12,
+
+          // Items list
+          priceSummaryDetails(items),
+
+          verticalSpace12,
+          const Divider(),
+
+          // Order total
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text("Order Total", style: f16BoldBlack),
+              Text(
+                "₹${charges?.grandTotal?.toStringAsFixed(1) ?? '0'}",
+                style: f16BoldBlack.copyWith(color: AppColors.green),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -140,10 +221,6 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             );
           },
         ),
-        verticalSpace12,
-
-        // === Add More Items Row ===
-        addMoreItems(),
       ],
     );
   }
@@ -153,29 +230,13 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
       children: [
         GestureDetector(
           onTap: () {
-            // ✅ Get UserOrderController and set parent order ID
             final userOrderController = Get.find<UserOrderController>();
             final latestOrder = controller.orderHistory.first;
-
-            // ✅ Determine the correct parent order ID
-            // If the latest order is already a child order, use its parentOrderId
-            // Otherwise, use the latest order's own ID as the parent
             final correctParentOrderId =
                 latestOrder.parentOrderId ?? latestOrder.id;
 
-            // ✅ Debug: Log the order ID being set
-            if (kDebugMode) {
-              print("🔍 Latest Order ID: ${latestOrder.id}");
-              print(
-                  "🔍 Latest Order's Parent ID: ${latestOrder.parentOrderId}");
-              print("🔍 Setting Parent Order ID: $correctParentOrderId");
-              print("🔍 Order Number: ${latestOrder.orderNumber}");
-            }
-
             userOrderController.parentOrderId.value = correctParentOrderId;
-
             Get.close(1);
-            // Get.back();
           },
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
@@ -203,9 +264,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             ),
           ),
         ),
-
         verticalSpace5,
-        // === Info message ===
         Row(
           children: [
             const Icon(Icons.info_outline, size: 18, color: Colors.grey),

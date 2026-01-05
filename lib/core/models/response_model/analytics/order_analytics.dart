@@ -196,7 +196,7 @@ class StatusDistribution {
 class OrderTimeSeries {
   TimeSeriesId? id;
   int? count;
-  int? totalValue;
+  double? totalValue;
 
   OrderTimeSeries({
     this.id,
@@ -208,7 +208,7 @@ class OrderTimeSeries {
       OrderTimeSeries(
         id: json["_id"] == null ? null : TimeSeriesId.fromJson(json["_id"]),
         count: json["count"],
-        totalValue: json["totalValue"],
+        totalValue: json["totalValue"]?.toDouble(),
       );
 
   Map<String, dynamic> toJson() => {

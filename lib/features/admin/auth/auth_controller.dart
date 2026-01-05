@@ -29,7 +29,8 @@ class AuthController extends GetxController {
   RxBool isPasswordVisible = false.obs;
   Rx<User?> user = Rx<User?>(null);
   Rx<Subscription?> subscriptionUser = Rx<Subscription?>(null);
-  Rx<CommonRestaurent?> restaurant = Rx<CommonRestaurent?>(null);
+  Rx<CommonRestaurant?> restaurant = Rx<CommonRestaurant?>(null);
+  Rx<PaymentSettings?> paymentSettings = Rx<PaymentSettings?>(null);
   Rx<SendOtpResponse?> otpResponse = Rx<SendOtpResponse?>(null);
   Rx<Banners?> banners = Rx<Banners?>(null);
   String forgotPasswordToken = '';
@@ -66,10 +67,10 @@ class AuthController extends GetxController {
       loading(true);
       var res = await apiService.getBanners();
       banners(res.banners);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
+    } finally {
       loading(false);
-    } catch (e) {
-      loading(false);
-      ErrorHandler.handleError(e);
     }
   }
 
@@ -111,6 +112,7 @@ class AuthController extends GetxController {
         user(res.user);
         subscriptionUser(res.subscription);
         restaurant(res.restaurant);
+        paymentSettings(res.paymentSettings);
         if (AdminSocketService.instance.isConnected.isFalse) {
           AdminSocketService.instance.initialize();
         }
@@ -122,9 +124,9 @@ class AuthController extends GetxController {
         checkLoginStatus(isFirstTime: true);
         resetControllers();
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -150,8 +152,8 @@ class AuthController extends GetxController {
         StorageService().setAccessToken(res.token!);
         return res.token;
       }
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
     return null;
   }
@@ -173,9 +175,9 @@ class AuthController extends GetxController {
       Helpers.dismissLoadingWidget();
       otpResponse(res);
       Helpers.showSnackBar(res.message ?? ""); // Use the message from the API
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -196,9 +198,9 @@ class AuthController extends GetxController {
       forgotPasswordToken = res.token ?? "";
       Get.to(() => const SetNewPasswordScreen());
       resetAllControllers();
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -217,9 +219,9 @@ class AuthController extends GetxController {
         message: '${AppStrings.passwordChangedMessage} ${res.password}',
         confirmText: AppStrings.ok,
       ));
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 

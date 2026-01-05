@@ -195,8 +195,7 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                         onPressed: () {
                           if (widget.payment.id != null) {
                             Get.back();
-                            widget.controller
-                                .approvePayment(widget.payment.id!);
+                            widget.controller.approvePayment(widget.payment);
                           }
                         },
                         style: ElevatedButton.styleFrom(

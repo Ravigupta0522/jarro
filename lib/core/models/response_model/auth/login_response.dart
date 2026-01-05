@@ -15,13 +15,15 @@ class LoginResponse {
   final String? token;
   final User? user;
   final Subscription? subscription;
-  final CommonRestaurent? restaurant;
+  final CommonRestaurant? restaurant;
+  final PaymentSettings? paymentSettings;
 
   LoginResponse({
     this.token,
     this.user,
     this.subscription,
     this.restaurant,
+    this.paymentSettings,
   });
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) => LoginResponse(
@@ -32,7 +34,10 @@ class LoginResponse {
             : Subscription.fromJson(json["subscription"]),
         restaurant: json["restaurant"] == null
             ? null
-            : CommonRestaurent.fromJson(json["restaurant"]),
+            : CommonRestaurant.fromJson(json["restaurant"]),
+        paymentSettings: json["paymentSettings"] == null
+            ? null
+            : PaymentSettings.fromJson(json["paymentSettings"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -40,6 +45,7 @@ class LoginResponse {
         "user": user?.toJson(),
         "subscription": subscription?.toJson(),
         "restaurant": restaurant?.toJson(),
+        "paymentSettings": paymentSettings?.toJson(),
       };
 }
 
@@ -143,5 +149,63 @@ class Subscription {
         "createdAt": createdAt?.toIso8601String(),
         "updatedAt": updatedAt?.toIso8601String(),
         "__v": v,
+      };
+}
+
+class PaymentSettings {
+  String? upiId;
+  String? gstNumber;
+  List<Charge>? charges;
+
+  PaymentSettings({
+    this.upiId,
+    this.gstNumber,
+    this.charges,
+  });
+
+  factory PaymentSettings.fromJson(Map<String, dynamic> json) =>
+      PaymentSettings(
+        upiId: json["upiId"],
+        gstNumber: json["gstNumber"],
+        charges: json["charges"] == null
+            ? []
+            : List<Charge>.from(
+                json["charges"]!.map((x) => Charge.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "upiId": upiId,
+        "gstNumber": gstNumber,
+        "charges": charges == null
+            ? []
+            : List<dynamic>.from(charges!.map((x) => x.toJson())),
+      };
+}
+
+class Charge {
+  String? name;
+  String? type;
+  num? value;
+  bool? isActive;
+
+  Charge({
+    this.name,
+    this.type,
+    this.value,
+    this.isActive,
+  });
+
+  factory Charge.fromJson(Map<String, dynamic> json) => Charge(
+        name: json["name"],
+        type: json["type"],
+        value: json["value"],
+        isActive: json["isActive"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
+        "type": type,
+        "value": value,
+        "isActive": isActive,
       };
 }

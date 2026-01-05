@@ -83,7 +83,7 @@ class SubscriptionPlans {
   String? type;
   String? name;
   int? basePrice;
-  int? price;
+  double? price;
   int? discountPercentage;
   String? currency;
   String? duration;
@@ -113,7 +113,7 @@ class SubscriptionPlans {
         type: json["type"],
         name: json["name"],
         basePrice: json["basePrice"],
-        price: json["price"],
+        price: json["price"]?.toDouble(),
         discountPercentage: json["discountPercentage"],
         currency: json["currency"],
         duration: json["duration"],

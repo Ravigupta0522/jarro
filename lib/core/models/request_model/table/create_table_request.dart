@@ -16,7 +16,7 @@ class CreateTableRequest {
   String? location;
   String status;
   int capacity;
-  int? pricePerHour;
+  double? pricePerHour;
   List<String>? amenities;
 
   CreateTableRequest({
@@ -36,7 +36,7 @@ class CreateTableRequest {
         location: json["location"],
         status: json["status"],
         capacity: json["capacity"],
-        pricePerHour: json["pricePerHour"],
+        pricePerHour: json["pricePerHour"]?.toDouble(),
         amenities: json["amenities"] == null
             ? []
             : List<String>.from(json["amenities"]!.map((x) => x)),

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
-import 'package:vfoods/core/common/models/common_response.dart';
+import 'package:vfoods/core/models/common_response.dart';
 import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
 import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
@@ -20,7 +20,7 @@ import 'package:vfoods/core/models/response_model/auth/forget_pass_response.dart
 import 'package:vfoods/core/models/response_model/auth/verify_otp_response.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
-import 'package:vfoods/core/common/models/bulk_upload_response.dart';
+import 'package:vfoods/core/models/bulk_upload_response.dart';
 import 'package:vfoods/core/models/response_model/category/create_category_response.dart';
 import 'package:vfoods/core/models/response_model/category/update_category_response.dart';
 import 'package:vfoods/core/models/response_model/inventory/inventory_response.dart';
@@ -32,6 +32,7 @@ import 'package:vfoods/core/models/response_model/notifications/NotificationHist
 import 'package:vfoods/core/models/response_model/notifications/save_token_response.dart';
 import 'package:vfoods/core/models/response_model/payments/get_payment_res.dart';
 import 'package:vfoods/core/models/response_model/payments/payment_approval_response.dart';
+import 'package:vfoods/core/models/response_model/payments/submit_payment_response.dart';
 import 'package:vfoods/core/models/response_model/settings/payment_gst_response.dart';
 import 'package:vfoods/core/models/response_model/subscription/get_subscription_response.dart';
 import 'package:vfoods/core/models/response_model/table/create_table_response.dart';
@@ -266,17 +267,16 @@ abstract class ApiService {
     @Body() Map<String, dynamic> body,
   );
 
-  @POST("/api/auth/settings/payment-gst")
+  @POST("/api/auth/settings/payment")
   @MultiPart()
   Future<PaymentGstResponse> paymentGST(
     @Part(name: "upiId") String? upiId,
     @Part(name: "gstNumber") String? gstNumber,
-    @Part(name: "cgstPercentage") int? cgstPercentage,
-    @Part(name: "sgstPercentage") int? sgstPercentage,
+    @Part(name: "charges") String? charges,
     @Part(name: "qrCode") List<MultipartFile>? qrCode,
   );
 
-  @GET("/api/auth/settings/payment-gst")
+  @GET("/api/auth/settings/payment")
   Future<PaymentGstResponse> getPaymentGST();
 
   @POST("/api/auth/settings/logo")

@@ -1,6 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/socket_order_model.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/views/orders.dart';
 
 class NewOrderDialogWidget extends StatelessWidget {
   const NewOrderDialogWidget({super.key, required this.order});
@@ -26,6 +27,16 @@ class NewOrderDialogWidget extends StatelessWidget {
             ),
             child: Column(
               children: [
+                // ❌ Close Button
+                Align(
+                  alignment: Alignment.topRight,
+                  child: IconButton(
+                    icon: const Icon(Icons.close, color: Colors.grey),
+                    onPressed: () => Get.back(),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
+                  ),
+                ),
                 // 🔼 Scrollable Content
                 Expanded(
                   child: SingleChildScrollView(
@@ -77,14 +88,9 @@ class NewOrderDialogWidget extends StatelessWidget {
                                 return ListTile(
                                   dense: true,
                                   title: Text(
-                                    item.menuName?.capitalizeFirstLetter() ??
-                                        'Unknown',
-                                    style: const TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
+                                      item.menuName?.capitalizeFirstLetter() ??
+                                          'Unknown',
+                                      style: f16BoldBlack),
                                   subtitle: Row(
                                     children: [
                                       Text("Qty: ${item.quantity ?? 0} "),
@@ -126,7 +132,7 @@ class NewOrderDialogWidget extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 15),
+                verticalSpace15,
 
                 // 🔽 Fixed Buttons at Bottom
                 Row(
@@ -140,6 +146,10 @@ class NewOrderDialogWidget extends StatelessWidget {
                           Get.back();
                           Get.find<AdminOrderController>().updateOrderStatus(
                               order.orderId!, OrderStatus.preparing);
+
+                          Get.to(() => const OrdersScreen(),
+                              binding: BindingsBuilder.put(
+                                  () => AdminOrderController()));
                         },
                         text: "Accept",
                       ),

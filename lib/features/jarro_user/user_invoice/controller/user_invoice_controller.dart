@@ -9,13 +9,22 @@ class UserInvoiceController extends GetxController {
   final selectedInvoiceDetails = Rxn<InvoiceData>();
   final loading = false.obs;
 
+  @override
+  void onInit() {
+    super.onInit();
+    final mobile = StorageService().userMobile;
+    if (mobile != null) {
+      fetchInvoices(mobile);
+    }
+  }
+
   Future<void> fetchInvoices(String mobile) async {
     try {
       loading.value = true;
       final response = await apiService.getUserInvoices(mobile: mobile);
       invoices.assignAll(response.data ?? []);
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading.value = false;
     }
@@ -41,8 +50,8 @@ class UserInvoiceController extends GetxController {
           totalAmount: response.data!.charges?.grandTotal,
         );
       }
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading.value = false;
     }

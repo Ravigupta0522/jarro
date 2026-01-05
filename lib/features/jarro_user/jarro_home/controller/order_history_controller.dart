@@ -12,7 +12,6 @@ class OrderHistoryController extends GetxController {
   String? userName;
 
   Future<void> getOrderHistory({bool isFirstTime = false}) async {
-    // Removed duplicate polling logic at the top
     userMobile = StorageService().userMobile;
     userName = StorageService().userFullName;
     try {
@@ -21,7 +20,6 @@ class OrderHistoryController extends GetxController {
       var res = await apiService.getUserOrders(mobile: userMobile);
       final orders = res.orders ?? [];
 
-      // If no orders, stop polling and clear
       if (orders.isEmpty) {
         orderHistory.clear();
         return;
@@ -30,12 +28,12 @@ class OrderHistoryController extends GetxController {
       orderHistory.assignAll(orders);
       final latestOrder = orderHistory.first;
       connectUserSocket();
-      // If latest order is delivered, cancelled, or completed, clear shown status but keep order history
+
       if (latestOrder.status == OrderStatus.delivered ||
           latestOrder.status == OrderStatus.cancelled ||
           latestOrder.status == OrderStatus.completed) {
         _shownOrderStatus.clear();
-        // Don't clear orderHistory - feedback screen needs it!
+
         return;
       }
 
@@ -43,7 +41,6 @@ class OrderHistoryController extends GetxController {
           "${latestOrder.orderNumber}-${latestOrder.status?.stringValue}";
       final lastSavedKey = StorageService().lastShownOrder;
 
-      // ✅ Dialog show karna hai ya nahi decide
       bool shouldShowDialog = !_shownOrderStatus.contains(key) &&
           (latestOrder.status != OrderStatus.delivered &&
                   latestOrder.status != OrderStatus.cancelled &&
@@ -54,7 +51,6 @@ class OrderHistoryController extends GetxController {
         if (handleOrderStatusDialog(latestOrder)) {
           _shownOrderStatus.add(key);
 
-          // Delivered/Cancelled/Completed → ek baar save
           if (latestOrder.status == OrderStatus.delivered ||
               latestOrder.status == OrderStatus.cancelled ||
               latestOrder.status == OrderStatus.completed) {
@@ -62,8 +58,8 @@ class OrderHistoryController extends GetxController {
           }
         }
       }
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -91,13 +87,11 @@ class OrderHistoryController extends GetxController {
   }
 
   bool handleOrderStatusDialog(OrderHistory order) {
-    // Agar pehle se dialog open hai → close it
     if (_isDialogShowing) {
       Get.back();
       _isDialogShowing = false;
     }
 
-    // Dialog show karo (current status ke liye)
     showOrderStatusDialog(
       title: getTitle(order.status),
       message: "Your order #${order.orderNumber} ${getMessage(order.status)}",
@@ -109,7 +103,6 @@ class OrderHistoryController extends GetxController {
     return true;
   }
 
-  // 🔹 Helper functions for title, message, icon, color
   String getTitle(OrderStatus? status) {
     switch (status) {
       case OrderStatus.pending:
@@ -219,5 +212,62 @@ class OrderHistoryController extends GetxController {
       ),
       barrierDismissible: false,
     );
+  }
+
+  bool get isAnyOrderPending {
+    return orderHistory.any((order) =>
+        order.status == OrderStatus.pending ||
+        order.status == OrderStatus.preparing ||
+        order.status == OrderStatus.ready);
+  }
+
+  int get deliveredOrdersCount {
+    return orderHistory
+        .where((order) => order.status == OrderStatus.delivered)
+        .length;
+  }
+
+  int get totalOrdersCount {
+    return orderHistory.length;
+  }
+
+  int get pendingOrdersCount {
+    return orderHistory
+        .where((order) =>
+            order.status == OrderStatus.pending ||
+            order.status == OrderStatus.preparing ||
+            order.status == OrderStatus.ready)
+        .length;
+  }
+
+  double get totalSubtotal {
+    return orderHistory.fold(
+        0.0, (sum, order) => sum + (order.charges?.subTotal ?? 0));
+  }
+
+  double get totalDiscount {
+    return orderHistory.fold(
+        0.0, (sum, order) => sum + (order.charges?.discount ?? 0));
+  }
+
+  double get totalGrandTotal {
+    return orderHistory.fold(
+        0.0, (sum, order) => sum + (order.charges?.grandTotal ?? 0));
+  }
+
+  Map<String, double> get totalCharges {
+    Map<String, double> charges = {};
+
+    for (var order in orderHistory) {
+      if (order.charges?.appliedCharges != null) {
+        for (var charge in order.charges!.appliedCharges!) {
+          final chargeName = charge.name ?? 'Charge';
+          final chargeAmount = charge.amount ?? 0;
+          charges[chargeName] = (charges[chargeName] ?? 0) + chargeAmount;
+        }
+      }
+    }
+
+    return charges;
   }
 }

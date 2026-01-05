@@ -5,7 +5,6 @@ import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:io';
 import 'package:printing/printing.dart';
-import 'package:vfoods/core/common/models/qr_model.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
@@ -57,8 +56,8 @@ class TablesController extends GetxController {
       loading.value = true;
       var res = await apiService.getTableList();
       tableList.assignAll(res.tables ?? []);
-    } catch (e) {
-      ErrorHandler.handleError(e);
+    } catch (e, stackTrace) {
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading.value = false;
     }
@@ -76,7 +75,7 @@ class TablesController extends GetxController {
         capacity: capacity.value,
         pricePerHour: pricePerHourCtrl.text.trim().isEmpty
             ? null
-            : int.tryParse(pricePerHourCtrl.text.trim()),
+            : double.tryParse(pricePerHourCtrl.text.trim()),
         amenities: selectedAmenities.isEmpty ? null : selectedAmenities,
       );
 
@@ -90,9 +89,9 @@ class TablesController extends GetxController {
         Get.back();
         Helpers.showSnackBar("Table created successfully!");
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -107,9 +106,9 @@ class TablesController extends GetxController {
       tableList.refresh();
 
       Helpers.showSnackBar(res.message ?? "Table deleted successfully!");
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -146,7 +145,7 @@ class TablesController extends GetxController {
         capacity: capacity.value,
         pricePerHour: pricePerHourCtrl.text.trim().isEmpty
             ? 0
-            : int.tryParse(pricePerHourCtrl.text.trim()),
+            : double.tryParse(pricePerHourCtrl.text.trim()),
         amenities: selectedAmenities.isEmpty ? [] : selectedAmenities,
       );
 
@@ -166,9 +165,9 @@ class TablesController extends GetxController {
         Get.back();
         Helpers.showSnackBar("Table updated successfully!");
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -191,9 +190,9 @@ class TablesController extends GetxController {
       selectedFiles.clear();
       Helpers.showSnackBar(res.message ?? "");
       getTableList(); // refresh list after bulk upload
-    } catch (e) {
+    } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
@@ -206,12 +205,6 @@ class TablesController extends GetxController {
     capacity.value = 1;
     selectedAmenities.clear();
     selectedTable.value = null;
-  }
-
-  final qrModel = QrModel(data: 'Hello, world in QR form!').obs;
-
-  void updateQrData(String newData) {
-    qrModel.value = QrModel(data: newData);
   }
 
   Future<void> captureAndSaveQr() async {

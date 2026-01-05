@@ -6,9 +6,10 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:vfoods/core/models/response_model/user_order/socket_user_model.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
-import 'package:vfoods/features/jarro_user/payment/controller/payment_controller.dart';
-import 'package:vfoods/features/jarro_user/payment/payment.dart';
-import 'package:vfoods/features/jarro_user/feedback/widgets/feedback_dialog.dart';
+import 'package:vfoods/features/jarro_user/user%20payment/controller/payment_controller.dart';
+import 'package:vfoods/features/jarro_user/user%20payment/user_payment.dart';
+import 'package:vfoods/core/models/response_model/payments/socket_payment_model.dart';
+import 'package:vfoods/features/jarro_user/user%20payment/widgets/payment_status_dialog.dart';
 
 class UserSocketService extends GetxService {
   static UserSocketService get instance => Get.find<UserSocketService>();
@@ -67,39 +68,146 @@ class UserSocketService extends GetxService {
   void handleEvent(String event, dynamic data) async {
     log('user socket event: $event, data: $data, type: ${data.runtimeType}');
 
-    if (event != 'orderStatus') return;
+    switch (event) {
+      case 'orderStatus':
+        final order = SocketUserOrderStatus.fromJson(data);
+        currentOrder.value = order; // Store current order
+        log('Order status update: ${order.status}');
 
-    final order = SocketUserOrderStatus.fromJson(data);
-    currentOrder.value = order; // Store current order
-    log('Order status update: ${order.status}');
-
-    // Update OrderHistoryController to refresh button
-    OrderHistoryController? orderHistoryController;
-    try {
-      if (Get.isRegistered<OrderHistoryController>()) {
-        orderHistoryController = Get.find<OrderHistoryController>();
+        OrderHistoryController orderHistoryController =
+            Get.isRegistered<OrderHistoryController>()
+                ? Get.find<OrderHistoryController>()
+                : Get.put(OrderHistoryController());
         await orderHistoryController.getOrderHistory(isFirstTime: true);
-      }
-    } catch (e) {
-      log('Error updating order history: $e');
-    }
 
-    // Show payment screen when order is delivered
-    if (order.status == OrderStatus.delivered) {
-      if (orderHistoryController != null) {
-        Get.to(
-          () => const UserPaymentScreen(),
-          binding: BindingsBuilder.put(() => UserPaymentController()),
+        // Show dialog when order is cancelled
+        if (order.status == OrderStatus.cancelled) {
+          _showOrderCancelledDialog(
+            message: order.message ?? 'Your order has been cancelled',
+            amount: order.amount,
+            tableNumber: order.tableNumber,
+          );
+        }
+        // Show payment screen when order is delivered and no orders are pending
+        else if (order.status == OrderStatus.delivered &&
+            !orderHistoryController.isAnyOrderPending) {
+          Get.offAll(
+            () => const UserPaymentScreen(),
+            binding: BindingsBuilder.put(() => UserPaymentController()),
+          );
+        }
+        break;
+
+      case 'payment_status_updated':
+        final statusUpdate = PaymentStatusUpdatedSocketModel.fromJson(data);
+
+        // Update UserPaymentController if it's active
+        if (Get.isRegistered<UserPaymentController>()) {
+          Get.find<UserPaymentController>().paymentVerificationStatus.value =
+              statusUpdate.status ?? 'pending';
+        }
+
+        // Refresh order history to reflect changes
+        OrderHistoryController orderHistoryController =
+            Get.isRegistered<OrderHistoryController>()
+                ? Get.find<OrderHistoryController>()
+                : Get.put(OrderHistoryController());
+        await orderHistoryController.getOrderHistory(isFirstTime: true);
+
+        // Show dialog for both verified and rejected
+        PaymentStatusDialog.show(
+          status: statusUpdate.status ?? 'pending',
+          message: statusUpdate.message ?? "Payment status updated",
+          rejectionReason: statusUpdate.rejectionReason,
         );
-      }
-    }
+        break;
 
-    // Show feedback dialog when order is completed (after payment)
-    if (order.status == OrderStatus.ready) {
-      Future.delayed(const Duration(milliseconds: 500), () {
-        FeedbackDialog.show();
-      });
+      case 'invoiceGenerated':
+        // Call getUserOrders API to refresh order data
+        if (Get.isRegistered<OrderHistoryController>()) {
+          await Get.find<OrderHistoryController>()
+              .getOrderHistory(isFirstTime: true);
+        }
+
+        // Close any existing dialog
+        if (Get.isDialogOpen ?? false) {
+          Get.back();
+        }
+
+        // Show payment verified dialog with invoice button
+        PaymentStatusDialog.show(
+          status: 'verified',
+          message: data['message'] ??
+              'Your payment has been verified and invoice generated!',
+          invoiceId: data['invoiceId'],
+        );
+        break;
+
+      default:
+        break;
     }
+  }
+
+  void _showOrderCancelledDialog({
+    required String message,
+    num? amount,
+    String? tableNumber,
+  }) {
+    Get.dialog(
+      barrierDismissible: false,
+      PopScope(
+        canPop: false,
+        child: AlertDialog(
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: Row(
+            children: [
+              const Icon(Icons.cancel, color: AppColors.red, size: 28),
+              horizontalSpace8,
+              const Expanded(
+                child: Text(
+                  'Order Cancelled',
+                  style: TextStyle(fontSize: 18),
+                ),
+              ),
+            ],
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(message, style: f16RegularBlack),
+              if (amount != null) ...[
+                verticalSpace12,
+                Text(
+                  'Amount: ₹${amount.toStringAsFixed(2)}',
+                  style: f14RegularBlack,
+                ),
+              ],
+              if (tableNumber != null) ...[
+                verticalSpace8,
+                Text(
+                  'Table: $tableNumber',
+                  style: f14RegularBlack,
+                ),
+              ],
+            ],
+          ),
+          actions: [
+            ElevatedButton(
+              onPressed: () {
+                Get.back(); // Close dialog
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: AppColors.white,
+              ),
+              child: const Text('OK'),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void reconnectWithNewCredentials(String mobile, String name) {

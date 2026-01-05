@@ -45,9 +45,9 @@ class AdminFeedbackController extends GetxController {
       loading(false);
 
       log("Feedback fetched: ${feedbackList.length}");
-    } catch (e) {
+    } catch (e, stackTrace) {
       loading(false);
-      ErrorHandler.handleError(e);
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 }
