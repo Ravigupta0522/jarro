@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:dio/dio.dart' as dio;
 import 'package:image_picker/image_picker.dart';
 import 'package:vfoods/core/helpers/exports.dart';
@@ -159,16 +158,6 @@ class UserPaymentController extends GetxController {
 
     try {
       isSubmitting.value = true;
-
-      // Prepare user data
-      json.encode({
-        "name": orderHistoryController.userName ??
-            StorageService().userFullName ??
-            "",
-        "mobile": orderHistoryController.userMobile ??
-            StorageService().userMobile ??
-            "",
-      });
 
       // Prepare screenshot file
       final screenshotBytes = await selectedScreenshot.value!.readAsBytes();

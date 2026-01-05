@@ -47,10 +47,10 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                 getHeaderText(),
                 style: f16BoldGrey,
               )),
-          Expanded(
+          const Expanded(
               child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
-            children: const [
+            children: [
               NotificationIconWithBadge(enableNavigation: false),
               AppBarProfileIcon(),
             ],
