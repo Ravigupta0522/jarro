@@ -2045,56 +2045,20 @@ class _ApiService implements ApiService {
   }
 
   @override
-  Future<SubmitPaymentResponse> submitPayment(
-    String username,
-    String mobile,
-    String restaurantId,
-    String tableId,
-    String amount,
-    List<MultipartFile> screenshot,
-    String? comments,
-  ) async {
+  Future<CountNotificationResponce> getUnreadNotificationCount(
+      {required String mobileNumber}) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    queryParameters.removeWhere((k, v) => v == null);
+    final queryParameters = <String, dynamic>{r'mobileNumber': mobileNumber};
     final _headers = <String, dynamic>{};
-    final _data = FormData();
-    _data.fields.add(MapEntry(
-      'username',
-      username,
-    ));
-    _data.fields.add(MapEntry(
-      'mobile',
-      mobile,
-    ));
-    _data.fields.add(MapEntry(
-      'restaurantId',
-      restaurantId,
-    ));
-    _data.fields.add(MapEntry(
-      'tableId',
-      tableId,
-    ));
-    _data.fields.add(MapEntry(
-      'amount',
-      amount,
-    ));
-    _data.files.addAll(screenshot.map((i) => MapEntry('screenshot', i)));
-    if (comments != null) {
-      _data.fields.add(MapEntry(
-        'comments',
-        comments,
-      ));
-    }
-    final _options = _setStreamType<SubmitPaymentResponse>(Options(
-      method: 'POST',
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<CountNotificationResponce>(Options(
+      method: 'GET',
       headers: _headers,
       extra: _extra,
-      contentType: 'multipart/form-data',
     )
         .compose(
           _dio.options,
-          '/api/user/payment/submit',
+          '/api/public/notifications/unread-count',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -2104,9 +2068,124 @@ class _ApiService implements ApiService {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late SubmitPaymentResponse _value;
+    late CountNotificationResponce _value;
     try {
-      _value = SubmitPaymentResponse.fromJson(_result.data!);
+      _value = CountNotificationResponce.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<NotificationHistoryResponce> getNotificationHistory({
+    required String mobileNumber,
+    int? page,
+    int? limit,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'mobileNumber': mobileNumber,
+      r'page': page,
+      r'limit': limit,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<NotificationHistoryResponce>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          '/api/public/notifications/history',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late NotificationHistoryResponce _value;
+    try {
+      _value = NotificationHistoryResponce.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<CommonResponse> deleteNotification(
+    String notificationId,
+    String mobileNumber,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'mobileNumber': mobileNumber};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<CommonResponse>(Options(
+      method: 'DELETE',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          '/api/public/notifications/${notificationId}',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late CommonResponse _value;
+    try {
+      _value = CommonResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<CommonResponse> markNotificationAsRead(
+    String notificationId,
+    Map<String, dynamic> body,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body);
+    final _options = _setStreamType<CommonResponse>(Options(
+      method: 'PATCH',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          '/api/public/notifications/${notificationId}/read',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late CommonResponse _value;
+    try {
+      _value = CommonResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

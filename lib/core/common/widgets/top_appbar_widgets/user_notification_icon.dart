@@ -1,34 +1,43 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/common/widgets/notification_icon_with_badge.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/notification_widgets.dart';
+import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
+import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_appbar.dart';
 
-class UserNotificationIcon extends GetView<UserSocketService> {
+class UserNotificationIcon extends StatelessWidget {
   const UserNotificationIcon({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => Get.to(() => const NotificationScreen()),
-      child: Stack(
-        children: [
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 10),
-            child: Icon(
-              Icons.notifications_none,
-              color: AppColors.primary,
-            ),
-          ),
-          Positioned(
-            right: 10,
-            top: 0,
-            child: Obx(() => CircleAvatar(
-                  radius: 4,
-                  backgroundColor: controller.isConnected()
-                      ? AppColors.green
-                      : AppColors.red,
-                )),
-          ),
-        ],
-      ),
+    return NotificationIconWithBadge(
+      onTap: () {
+        final savedName = StorageService().userFullName;
+        final savedMobile = StorageService().userMobile;
+
+        // Use the same dialog as invoice and place order
+        showUserDetailsDialog(
+          savedName: savedName,
+          savedMobile: savedMobile,
+          messageText: ' to receive notifications',
+          onConfirm: (name, mobile) {
+            // Connect socket with user details
+            UserSocketService.instance.initialize(
+              mobile: mobile,
+              name: name,
+            );
+
+            // Navigate to notification screen
+            Get.to(
+              () => const NotificationScreen(),
+              binding: BindingsBuilder(() {
+                Get.lazyPut<NotificationController>(
+                    () => NotificationController());
+              }),
+            );
+          },
+        );
+      },
+      iconColor: AppColors.primary,
     );
   }
 }

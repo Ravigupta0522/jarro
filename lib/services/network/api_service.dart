@@ -27,6 +27,8 @@ import 'package:vfoods/core/models/response_model/inventory/inventory_response.d
 import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_response.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
+import 'package:vfoods/core/models/response_model/notifications/CountNotification.dart';
+import 'package:vfoods/core/models/response_model/notifications/NotificationHistory.dart';
 import 'package:vfoods/core/models/response_model/notifications/save_token_response.dart';
 import 'package:vfoods/core/models/response_model/payments/get_payment_res.dart';
 import 'package:vfoods/core/models/response_model/payments/payment_approval_response.dart';
@@ -360,15 +362,27 @@ abstract class ApiService {
     @Body() Map<String, dynamic> body,
   );
 
-  @POST("/api/user/payment/submit")
-  @MultiPart()
-  Future<SubmitPaymentResponse> submitPayment(
-    @Part(name: "username") String username,
-    @Part(name: "mobile") String mobile,
-    @Part(name: "restaurantId") String restaurantId,
-    @Part(name: "tableId") String tableId,
-    @Part(name: "amount") String amount,
-    @Part(name: "screenshot") List<MultipartFile> screenshot,
-    @Part(name: "comments") String? comments,
+  @GET("/api/public/notifications/unread-count")
+  Future<CountNotificationResponce> getUnreadNotificationCount({
+    @Query("mobileNumber") required String mobileNumber,
+  });
+
+  @GET("/api/public/notifications/history")
+  Future<NotificationHistoryResponce> getNotificationHistory({
+    @Query("mobileNumber") required String mobileNumber,
+    @Query("page") int? page,
+    @Query("limit") int? limit,
+  });
+
+  @DELETE("/api/public/notifications/{id}")
+  Future<CommonResponse> deleteNotification(
+    @Path("id") String notificationId,
+    @Query("mobileNumber") String mobileNumber,
+  );
+
+  @PATCH("/api/public/notifications/{id}/read")
+  Future<CommonResponse> markNotificationAsRead(
+    @Path("id") String notificationId,
+    @Body() Map<String, dynamic> body,
   );
 }
