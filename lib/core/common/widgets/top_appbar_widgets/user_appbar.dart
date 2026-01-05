@@ -126,7 +126,7 @@ void showUserDetailsDialogForInvoice(UserInvoiceController controller) {
                       ]);
 
                       // Connect socket immediately after saving details
-                      UserSocketService.instance.initialize(
+                      UserSocketService.instance.ensureConnection(
                         mobile: controller.userMobileController.text.trim(),
                         name: controller.userNameController.text.trim(),
                       );

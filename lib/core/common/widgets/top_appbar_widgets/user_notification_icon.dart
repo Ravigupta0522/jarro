@@ -21,7 +21,7 @@ class UserNotificationIcon extends StatelessWidget {
           messageText: ' to receive notifications',
           onConfirm: (name, mobile) {
             // Connect socket with user details
-            UserSocketService.instance.initialize(
+            UserSocketService.instance.ensureConnection(
               mobile: mobile,
               name: name,
             );
