@@ -148,6 +148,96 @@ void showUserDetailsDialogForInvoice(UserInvoiceController controller) {
   );
 }
 
+/// Generic dialog for user details - can be used for notifications, invoices, etc.
+void showUserDetailsDialog({
+  String? savedName,
+  String? savedMobile,
+  required String messageText,
+  required Function(String name, String mobile) onConfirm,
+}) {
+  final nameController = TextEditingController(text: savedName ?? '');
+  final mobileController = TextEditingController(text: savedMobile ?? '');
+
+  Get.dialog(
+    AlertDialog(
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text.rich(
+              TextSpan(
+                children: [
+                  const TextSpan(text: AppStrings.enterYour),
+                  const TextSpan(
+                    text: AppStrings.whatsAppNumber,
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: AppColors.primary),
+                  ),
+                  TextSpan(text: messageText),
+                ],
+              ),
+              textAlign: TextAlign.center,
+              style: f14RegularGrey,
+            ),
+            verticalSpace20,
+            AppTextField(
+              textEditingController: nameController,
+              hintText: AppStrings.name,
+              titleText: AppStrings.name,
+              textCapitalization: TextCapitalization.words,
+            ),
+            verticalSpace20,
+            AppTextField(
+              textEditingController: mobileController,
+              hintText: AppStrings.whatsAppNumber,
+              titleText: AppStrings.whatsAppNumber,
+              keyboardType: TextInputType.phone,
+              textMaxLength: 10,
+            ),
+            verticalSpace20,
+            Row(
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    height: 50,
+                    child: PrimaryButton(
+                      onPressed: () {
+                        final name = nameController.text.trim();
+                        final mobile = mobileController.text.trim();
+
+                        if (name.isEmpty || mobile.isEmpty) {
+                          Helpers.showSnackBar(
+                              'Please enter both name and mobile number');
+                          return;
+                        }
+
+                        if (mobile.length != 10) {
+                          Helpers.showSnackBar(
+                              'Please enter a valid 10-digit mobile number');
+                          return;
+                        }
+
+                        Get.back(); // Close dialog
+
+                        // Save user info
+                        StorageService().setUserInfo([name, mobile]);
+
+                        // Call the confirm callback
+                        onConfirm(name, mobile);
+                      },
+                      text: AppStrings.confirm,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 /// ================= CART ICON WITH BADGE =================
 class _CartIconWithBadge extends GetView<UserOrderController> {
   const _CartIconWithBadge();

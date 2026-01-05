@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
 
 import '../../../core/models/response_model/inventory/inventory_response.dart';
 
@@ -43,6 +44,8 @@ class DashboardController extends GetxController {
     } else {
       Get.put(UserSocketService(), permanent: true);
     }
+    // Initialize notification controller for both admin and user
+    Get.put(NotificationController(), permanent: true);
   }
 
   void fetchInventory() async {
