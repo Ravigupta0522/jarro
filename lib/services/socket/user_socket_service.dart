@@ -146,6 +146,17 @@ class UserSocketService extends GetxService {
                 : Get.put(OrderHistoryController());
         await orderHistoryController.getOrderHistory(isFirstTime: true);
 
+        // If payment is verified, close payment screen first
+        if (statusUpdate.status?.toLowerCase() == 'verified') {
+          // Close payment screen if it's open
+          if (Get.currentRoute.contains('UserPaymentScreen')) {
+            Get.back();
+          }
+
+          // Wait a bit for screen to close and bottom button to shrink
+          await Future.delayed(const Duration(milliseconds: 300));
+        }
+
         // Show dialog for both verified and rejected
         PaymentStatusDialog.show(
           status: statusUpdate.status ?? 'pending',
@@ -161,10 +172,18 @@ class UserSocketService extends GetxService {
               .getOrderHistory(isFirstTime: true);
         }
 
+        // Close payment screen if it's open
+        if (Get.currentRoute.contains('UserPaymentScreen')) {
+          Get.back();
+        }
+
         // Close any existing dialog
         if (Get.isDialogOpen ?? false) {
           Get.back();
         }
+
+        // Wait a bit for screen to close and bottom button to shrink
+        await Future.delayed(const Duration(milliseconds: 300));
 
         // Show payment verified dialog with invoice button
         PaymentStatusDialog.show(
