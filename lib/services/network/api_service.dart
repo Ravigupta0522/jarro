@@ -362,6 +362,18 @@ abstract class ApiService {
     @Body() Map<String, dynamic> body,
   );
 
+  @POST("/api/payment/submit")
+  @MultiPart()
+  Future<SubmitPaymentResponse> submitPayment(
+    @Part(name: "userName") String userName,
+    @Part(name: "userMobile") String userMobile,
+    @Part(name: "restaurantId") String restaurantId,
+    @Part(name: "tableId") String tableId,
+    @Part(name: "amount") String amount,
+    @Part(name: "screenshot") List<MultipartFile> screenshot,
+    @Part(name: "comments") String? comments,
+  );
+
   @GET("/api/public/notifications/unread-count")
   Future<CountNotificationResponce> getUnreadNotificationCount({
     @Query("mobileNumber") required String mobileNumber,

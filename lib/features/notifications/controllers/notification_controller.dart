@@ -16,11 +16,6 @@ class NotificationController extends GetxController {
   final RxInt currentPage = 1.obs;
   final RxInt limit = 20.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
   String? get _mobileNumber => StorageService().userMobile;
 
   Future<void> getUnreadNotificationCount() async {

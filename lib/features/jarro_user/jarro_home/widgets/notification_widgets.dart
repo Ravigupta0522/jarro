@@ -2,7 +2,6 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/notifications/NotificationHistory.dart';
 import 'package:intl/intl.dart';
 import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
-import 'package:vfoods/core/common/widgets/common_pagination_widget.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
