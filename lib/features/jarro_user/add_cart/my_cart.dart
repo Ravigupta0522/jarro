@@ -30,31 +30,29 @@ class MyCartScreen extends GetView<UserOrderController> {
         return emptyCart();
       }
 
-      return Expanded(
-        child: SingleChildScrollView(
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-            margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                cartItemsList(),
-                verticalSpace15,
-                addMoreItemRow(),
-                verticalSpace10,
-                addInstructionsButton(),
-              ],
-            ),
+      return SingleChildScrollView(
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+          margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            children: [
+              cartItemsList(),
+              verticalSpace15,
+              addMoreItemRow(),
+              verticalSpace10,
+              addInstructionsButton(),
+            ],
           ),
         ),
       );
