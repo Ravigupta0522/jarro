@@ -4,6 +4,8 @@ import 'package:intl/intl.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
+import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
+import 'package:vfoods/features/admin/invoice/create_invoice.dart';
 
 class AdminOrderController extends GetxController {
   final apiService = DioClient().apiService;
@@ -253,6 +255,31 @@ class AdminOrderController extends GetxController {
     } catch (e) {
       log("❌ checkInvoiceExists error: $e");
       order.invoiceId = null;
+    }
+  }
+
+  Future<void> handleInvoiceButtonClick(AdminOrder order) async {
+    try {
+      Get.dialog(
+        const Center(child: CircularProgressIndicator()),
+        barrierDismissible: false,
+      );
+
+      final response = await apiService.getOrderById(order.id ?? '');
+      Get.back();
+
+      if (response.data != null) {
+        Get.to(
+          () => CreateInvoiceScreen(),
+          binding: BindingsBuilder.put(() => AdminInvoiceController()),
+          arguments: response.data,
+        );
+      } else {
+        Helpers.showSnackBar('Order not found');
+      }
+    } catch (e, stackTrace) {
+      Get.back();
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 

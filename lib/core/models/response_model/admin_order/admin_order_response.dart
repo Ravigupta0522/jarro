@@ -50,6 +50,32 @@ class AdminOrderResponse {
       };
 }
 
+// Response model for single order API
+class SingleOrderResponse {
+  bool? success;
+  String? message;
+  AdminOrder? data;
+
+  SingleOrderResponse({
+    this.success,
+    this.message,
+    this.data,
+  });
+
+  factory SingleOrderResponse.fromJson(Map<String, dynamic> json) =>
+      SingleOrderResponse(
+        success: json["success"],
+        message: json["message"],
+        data: json["data"] == null ? null : AdminOrder.fromJson(json["data"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "success": success,
+        "message": message,
+        "data": data?.toJson(),
+      };
+}
+
 class AdminOrder {
   String? id;
   String? orderNumber;
@@ -239,6 +265,7 @@ class Item {
   double? priceAtOrderTime;
   String? id;
   String? variantLabel;
+  String? name; // Direct name field for some API responses
 
   Item({
     this.menuItemId,
@@ -246,17 +273,34 @@ class Item {
     this.priceAtOrderTime,
     this.id,
     this.variantLabel,
+    this.name,
   });
 
-  factory Item.fromJson(Map<String, dynamic> json) => Item(
-        menuItemId: json["menuItemId"] == null
-            ? null
-            : MenuItemId.fromJson(json["menuItemId"]),
-        quantity: json["quantity"],
-        priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
-        id: json["_id"],
-        variantLabel: json["variantLabel"],
-      );
+  factory Item.fromJson(Map<String, dynamic> json) {
+    // Handle both cases: when menuItemId is an object or when name is directly in item
+    MenuItemId? menuItem;
+    String? itemName;
+
+    if (json["menuItemId"] != null) {
+      if (json["menuItemId"] is Map<String, dynamic>) {
+        menuItem = MenuItemId.fromJson(json["menuItemId"]);
+      }
+    }
+
+    // If name is directly in the item, use it
+    if (json["name"] != null) {
+      itemName = json["name"];
+    }
+
+    return Item(
+      menuItemId: menuItem,
+      quantity: json["quantity"],
+      priceAtOrderTime: json["priceAtOrderTime"]?.toDouble(),
+      id: json["_id"],
+      variantLabel: json["variantLabel"],
+      name: itemName,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         "menuItemId": menuItemId?.toJson(),
@@ -264,6 +308,7 @@ class Item {
         "priceAtOrderTime": priceAtOrderTime,
         "_id": id,
         "variantLabel": variantLabel,
+        "name": name,
       };
 }
 

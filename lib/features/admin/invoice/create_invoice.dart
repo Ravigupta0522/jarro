@@ -216,7 +216,9 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
               Expanded(
                 flex: 3,
                 child: Text(
-                  item.menuItemId?.name?.capitalizeFirstLetter() ?? '',
+                  item.menuItemId?.name?.capitalizeFirstLetter() ??
+                      item.name?.capitalizeFirstLetter() ??
+                      '',
                   style: const TextStyle(
                       fontWeight: FontWeight.bold, fontSize: 13),
                 ),

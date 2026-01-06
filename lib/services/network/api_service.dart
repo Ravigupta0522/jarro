@@ -228,6 +228,11 @@ abstract class ApiService {
   @GET("/api/orders/count")
   Future<OrderCountResponse> getOrdersCount();
 
+  @GET("/api/orders/{orderId}")
+  Future<SingleOrderResponse> getOrderById(
+    @Path("orderId") String orderId,
+  );
+
   @GET("/api/subscriptions/plan")
   Future<GetSubscriptionResponse> getSubscriptionPlans();
 

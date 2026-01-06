@@ -1,10 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
-import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
-import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
-import 'package:vfoods/features/admin/invoice/create_invoice.dart';
-import 'package:vfoods/features/admin/invoice/invoice_preview_screen.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/admin_order_details.dart';
 import '../../../../../core/helpers/exports.dart';
@@ -310,65 +306,7 @@ class OrderTable extends GetView<AdminOrderController> {
           ),
           icon: const Icon(Icons.receipt_long, size: 18),
           label: const Text('Invoice'),
-          onPressed: () async {
-            // Check if invoice exists first
-            await controller.checkInvoiceExists(order);
-
-            final hasInvoice = order.invoiceId?.isNotEmpty ?? false;
-
-            if (hasInvoice) {
-              // Invoice exists - fetch and show preview directly
-              try {
-                Get.dialog(
-                  const Center(child: CircularProgressIndicator()),
-                  barrierDismissible: false,
-                );
-
-                final response = await controller.apiService.getInvoices(
-                  userName: order.user?.name,
-                  userMobile: order.user?.mobile,
-                  page: 1,
-                  limit: 10,
-                );
-
-                Get.back(); // Close loading
-
-                if (response.data != null && response.data!.isNotEmpty) {
-                  final matchingInvoice = response.data!.firstWhere(
-                    (invoice) => invoice.parentOrderId == order.id,
-                    orElse: () => response.data!.first,
-                  );
-
-                  if (matchingInvoice.parentOrderId == order.id) {
-                    // Convert to Invoice type
-                    final invoice = Invoice.fromJson(matchingInvoice.toJson());
-                    final invoiceResponse = CreateInvoicesResponse(
-                      message: 'Invoice fetched successfully',
-                      invoice: invoice,
-                    );
-
-                    Get.to(() => AdminInvoicePreviewScreen(
-                          invoiceResponse: invoiceResponse,
-                        ));
-                  } else {
-                    Helpers.showSnackBar('Invoice not found');
-                  }
-                } else {
-                  Helpers.showSnackBar('Invoice not found');
-                }
-              } catch (e, stackTrace) {
-                Get.back(); // Close loading
-                ErrorHandler.handleError(e, stackTrace: stackTrace);
-              }
-            } else {
-              // No invoice - go to create screen
-              Get.to(
-                () => CreateInvoiceScreen(),
-                binding: BindingsBuilder.put(() => AdminInvoiceController()),
-                arguments: order,
-              );
-            }
-          },
+          onPressed: () => controller.handleInvoiceButtonClick(order),
         ),
       ],
     );

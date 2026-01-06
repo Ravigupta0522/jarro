@@ -87,7 +87,9 @@ class AdminInvoiceController extends GetxController {
       final price = i.priceAtOrderTime ?? 0;
       final total = qty * price;
 
-      itemNameCtrls.add(TextEditingController(text: i.menuItemId?.name ?? ''));
+      // Use menuItemId.name if available, otherwise use direct name field
+      final itemName = i.menuItemId?.name ?? i.name ?? '';
+      itemNameCtrls.add(TextEditingController(text: itemName));
       itemQtyCtrls.add(TextEditingController(text: qty.toString()));
       itemPriceCtrls.add(TextEditingController(text: price.toString()));
       itemTotalCtrls.add(TextEditingController(text: total.toString()));
