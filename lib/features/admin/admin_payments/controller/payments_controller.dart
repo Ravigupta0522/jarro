@@ -106,6 +106,7 @@ class AdminPaymentsController extends GetxController {
         return;
       }
 
+      // First, get orders to find the order ID
       final ordersRes = await apiService.getAdminOrders(
         search: submission.user?.mobile,
         page: 1,
@@ -117,11 +118,27 @@ class AdminPaymentsController extends GetxController {
         return;
       }
 
-      final order = ordersRes.data!.first;
+      final orderId = ordersRes.data!.first.id;
+      if (orderId == null) {
+        await getPaymentSubmissions(isRefresh: true);
+        return;
+      }
+
+      // Fetch latest order data using getOrderById API
+      final orderResponse = await apiService.getOrderById(orderId);
+
+      if (orderResponse.data == null) {
+        await getPaymentSubmissions(isRefresh: true);
+        return;
+      }
 
       final invoiceController = Get.put(AdminInvoiceController());
-      invoiceController.order = order;
+      invoiceController.order = orderResponse.data;
       invoiceController.hasInvoice.value = false;
+
+      // Set payment method to UPI since payment was done via UPI
+      invoiceController.selectedPaymentMethod.value = 'UPI';
+
       invoiceController.initControllers();
 
       await invoiceController.handleCreateInvoice();

@@ -479,6 +479,8 @@ class AppStrings {
   static const String payment = "Payment";
   static const String invoiceGenerated = "Invoice Generated";
   static const String showInvoice = "Show Invoice";
+  static const String paymentInfoMessage =
+      "ℹ️ We do not store payment records permanently. All records are automatically deleted after 15 days for security and privacy.";
 
   //error handler
   static const String someThingWentWrong =

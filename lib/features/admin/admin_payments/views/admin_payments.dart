@@ -20,6 +20,32 @@ class AdminPaymentsScreen extends GetView<AdminPaymentsController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Info Message Banner - At Top
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Colors.blue.shade50,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Colors.blue.shade200),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.info_outline,
+                            color: Colors.blue.shade700, size: 20),
+                        horizontalSpace10,
+                        Expanded(
+                          child: Text(
+                            AppStrings.paymentInfoMessage,
+                            style: f14RegularBlack.copyWith(
+                              color: Colors.blue.shade900,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  verticalSpace15,
+
                   buildFilterChips(controller),
                   verticalSpace20,
 
