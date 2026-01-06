@@ -123,7 +123,11 @@ class UserSocketService extends GetxService {
         // Show payment screen when order is delivered and no orders are pending
         else if (order.status == OrderStatus.delivered &&
             !orderHistoryController.isAnyOrderPending) {
-          Get.offAll(
+          // Clear any old payment status for the new order
+          final storage = GetStorage();
+          storage.remove('payment_verification_status');
+
+          Get.to(
             () => const UserPaymentScreen(),
             binding: BindingsBuilder.put(() => UserPaymentController()),
           );
@@ -135,8 +139,18 @@ class UserSocketService extends GetxService {
 
         // Update UserPaymentController if it's active
         if (Get.isRegistered<UserPaymentController>()) {
-          Get.find<UserPaymentController>().paymentVerificationStatus.value =
+          final controller = Get.find<UserPaymentController>();
+          controller.paymentVerificationStatus.value =
               statusUpdate.status ?? 'pending';
+          // Save to storage to persist across app restarts
+          final storage = GetStorage();
+          storage.write(
+              'payment_verification_status', statusUpdate.status ?? 'pending');
+        } else {
+          // Even if controller is not registered, save to storage
+          final storage = GetStorage();
+          storage.write(
+              'payment_verification_status', statusUpdate.status ?? 'pending');
         }
 
         // Refresh order history to reflect changes
@@ -166,6 +180,16 @@ class UserSocketService extends GetxService {
         break;
 
       case 'invoiceGenerated':
+        // Clear payment status from storage as payment is complete
+        final storage = GetStorage();
+        storage.remove('payment_verification_status');
+
+        // Clear controller status if it's registered
+        if (Get.isRegistered<UserPaymentController>()) {
+          Get.find<UserPaymentController>().paymentVerificationStatus.value =
+              'verified';
+        }
+
         // Call getUserOrders API to refresh order data
         if (Get.isRegistered<OrderHistoryController>()) {
           await Get.find<OrderHistoryController>()

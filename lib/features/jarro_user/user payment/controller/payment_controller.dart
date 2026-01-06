@@ -52,6 +52,13 @@ class UserPaymentController extends GetxController {
     super.onClose();
   }
 
+  /// Clear payment status from storage
+  void clearPaymentStatus() {
+    final storage = GetStorage();
+    storage.remove('payment_verification_status');
+    paymentVerificationStatus.value = 'initial';
+  }
+
   /// Calculate total amount from order history
   void _calculateTotalAmount() {
     if (orderHistoryController.orderHistory.isNotEmpty) {
