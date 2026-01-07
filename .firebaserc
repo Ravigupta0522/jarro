@@ -1,5 +1,20 @@
 {
   "projects": {
     "default": "vfoods88"
+  },
+  "targets": {
+    "vfoods88": {
+      "hosting": {
+        "dev": [
+          "vfoods88"
+        ],
+        "qa": [
+          "jarro-qa"
+        ],
+        "prod": [
+          "jarro-prod"
+        ]
+      }
+    }
   }
 }
