@@ -334,33 +334,44 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                       barrierDismissible: false,
                     );
 
+                    // Use parent order ID if it exists, otherwise use current order ID
+                    final orderIdToCheck = order.parentOrderId ?? order.id;
+
                     // Fetch invoice using getInvoices API
                     final response = await controller.apiService.getInvoices(
                       userName: order.user?.name,
                       userMobile: order.user?.mobile,
                       page: 1,
-                      limit: 1,
+                      limit: 10,
                     );
 
                     Get.back(); // Close loading
 
                     // Check if invoice exists in response
                     if (response.data != null && response.data!.isNotEmpty) {
-                      final datumInvoice = response.data!.first;
-
-                      // Convert Datum to Invoice using JSON
-                      final invoice = Invoice.fromJson(datumInvoice.toJson());
-
-                      // Convert to CreateInvoicesResponse format for preview
-                      final invoiceResponse = CreateInvoicesResponse(
-                        message: 'Invoice fetched successfully',
-                        invoice: invoice,
+                      final matchingInvoice = response.data!.firstWhere(
+                        (invoice) => invoice.parentOrderId == orderIdToCheck,
+                        orElse: () => response.data!.first,
                       );
 
-                      // Navigate directly to preview screen
-                      Get.to(() => AdminInvoicePreviewScreen(
-                            invoiceResponse: invoiceResponse,
-                          ));
+                      if (matchingInvoice.parentOrderId == orderIdToCheck) {
+                        // Convert Datum to Invoice using JSON
+                        final invoice =
+                            Invoice.fromJson(matchingInvoice.toJson());
+
+                        // Convert to CreateInvoicesResponse format for preview
+                        final invoiceResponse = CreateInvoicesResponse(
+                          message: 'Invoice fetched successfully',
+                          invoice: invoice,
+                        );
+
+                        // Navigate directly to preview screen
+                        Get.to(() => AdminInvoicePreviewScreen(
+                              invoiceResponse: invoiceResponse,
+                            ));
+                      } else {
+                        Helpers.showSnackBar('Invoice not found');
+                      }
                     } else {
                       Helpers.showSnackBar('Invoice not found');
                     }

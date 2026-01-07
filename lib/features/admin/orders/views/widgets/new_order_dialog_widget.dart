@@ -65,7 +65,32 @@ class NewOrderDialogWidget extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 10),
+
+                        // Total Price - Always Visible
+                        Container(
+                          padding: const EdgeInsets.all(15),
+                          decoration: BoxDecoration(
+                            color: Colors.green.shade50,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Colors.green.shade200),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text(
+                                "Total Amount",
+                                style: f16BoldBlack,
+                              ),
+                              Text(
+                                "₹${order.totalAmount ?? 0}",
+                                style: f16BoldBlack.copyWith(
+                                    color: AppColors.green),
+                              ),
+                            ],
+                          ),
+                        ),
                         const SizedBox(height: 15),
+
                         ExpansionTile(
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -105,28 +130,6 @@ class NewOrderDialogWidget extends StatelessWidget {
                                 );
                               },
                             ),
-                            const Divider(),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 15,
-                                vertical: 8,
-                              ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  const Text(
-                                    "Total",
-                                    style: f16BoldBlack,
-                                  ),
-                                  Text(
-                                    "₹${order.totalAmount ?? 0}",
-                                    style: f16BoldBlack.copyWith(
-                                        color: AppColors.green),
-                                  ),
-                                ],
-                              ),
-                            )
                           ],
                         ),
                       ],
@@ -148,6 +151,10 @@ class NewOrderDialogWidget extends StatelessWidget {
                           Get.back();
                           Get.find<AdminOrderController>().updateOrderStatus(
                               order.orderId!, OrderStatus.preparing);
+
+                          // Update drawer selection
+                          Get.find<DashboardController>()
+                              .selectedScreen(HomeScreenType.order);
 
                           Get.to(() => const OrdersScreen(),
                               binding: BindingsBuilder.put(

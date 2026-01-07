@@ -23,15 +23,12 @@ class DashboardController extends GetxController {
     }
     initializeController();
 
-    // Listen to screen changes and clear order filters when leaving orders screen
     ever(selectedScreen, (screen) {
       if (screen != HomeScreenType.order) {
         try {
           final orderController = Get.find<AdminOrderController>();
           orderController.clearAllFilters();
-        } catch (_) {
-          // Controller not initialized yet, ignore
-        }
+        } catch (_) {}
       }
     });
 
@@ -44,7 +41,6 @@ class DashboardController extends GetxController {
     } else {
       Get.put(UserSocketService(), permanent: true);
     }
-    // Initialize notification controller for both admin and user
     Get.put(NotificationController(), permanent: true);
   }
 
