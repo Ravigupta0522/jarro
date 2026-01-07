@@ -59,7 +59,7 @@ import '../../core/models/response_model/analytics/hourly_trends.dart';
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
 
-@RestApi(baseUrl: AppConstants.baseUrl)
+@RestApi()
 abstract class ApiService {
   factory ApiService(Dio dio, {String baseUrl}) = _ApiService;
 
