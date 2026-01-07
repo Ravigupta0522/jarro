@@ -279,9 +279,8 @@ class AppStrings {
   static const status = 'Status';
   static const time = 'Time';
   static const actions = 'Actions';
-  static const subscriptionExpired = 'Your Subscription Has Expired!';
-  static const pleaseBuyPlan =
-      "Please buy a plan to continue using admin panel.\nFor any help or plan activation, kindly contact us.";
+  static const companyName = 'Jarro.in';
+  static const companyContact = "+91 8874327867";
 
   //Admin order details
   static const orderProgress = "Order Progress";
@@ -329,7 +328,7 @@ class AppStrings {
   static const chooseyoursubscription = "Choose Your Subscription Plans";
   static const subscriptionSubHeader =
       "Select a plan that suits your restaurant needs.";
-  static const upgrade = "Upgrade";
+  static const contactUs = "Contact Us";
   static const rupee = "₹";
   static const slash = "/";
   static const currency = "INR";
