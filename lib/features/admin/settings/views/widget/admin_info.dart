@@ -300,10 +300,10 @@ class AdminInfoWidget extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Duration', style: f12RegularGrey),
+                    const Text('Expiry Date', style: f12RegularGrey),
                     verticalSpace4,
                     Text(
-                      '${Helpers.format(subscription.startDate)} - ${Helpers.format(subscription.endDate)}',
+                      Helpers.format(subscription.endDate),
                       style: f14BoldBlack,
                     ),
                   ],

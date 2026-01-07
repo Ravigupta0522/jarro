@@ -85,21 +85,16 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
                       size: 55, color: Colors.redAccent),
                   verticalSpace12,
                   const Text(
-                    AppStrings.subscriptionExpired,
+                    AppStrings.companyName,
                     style: f20BoldBlack,
                     textAlign: TextAlign.center,
                   ),
                   verticalSpace10,
                   const Text(
-                    AppStrings.pleaseBuyPlan,
+                    AppStrings.companyContact,
                     style: f15RegularBlack,
                     textAlign: TextAlign.center,
                   ),
-                  verticalSpace15,
-                  PrimaryButton(
-                    onPressed: () {},
-                    text: "Buy Plan",
-                  )
                 ],
               ),
             ),

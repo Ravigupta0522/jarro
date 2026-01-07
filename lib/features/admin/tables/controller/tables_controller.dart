@@ -9,6 +9,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:dio/dio.dart' as dio;
+import 'package:vfoods/core/services/web_share_service.dart';
 import 'package:vfoods/features/admin/tables/widgets/add_table.dart';
 
 class TablesController extends GetxController {
@@ -231,8 +232,20 @@ class TablesController extends GetxController {
       Helpers.dismissLoadingWidget();
 
       // ================= PLATFORM HANDLING =================
-      if (kIsWeb || !GetPlatform.isMobile) {
-        // Web / Desktop
+      if (kIsWeb) {
+        Helpers.showLoading(text: "Downloading QR...");
+
+        await Future.delayed(const Duration(milliseconds: 300));
+
+        WebShareService.downloadImage(
+          bytes: pngBytes,
+          filename: "QR_${DateTime.now().millisecondsSinceEpoch}.png",
+        );
+
+        Helpers.dismissLoadingWidget();
+        Helpers.showSnackBar("QR downloaded!");
+      } else if (!GetPlatform.isMobile) {
+        // Desktop (non-web)
         await Printing.sharePdf(
           bytes: pngBytes,
           filename: "QR_${DateTime.now().millisecondsSinceEpoch}.png",
@@ -281,7 +294,8 @@ class TablesController extends GetxController {
       Helpers.dismissLoadingWidget();
 
       if (kIsWeb) {
-        await Printing.sharePdf(
+        // Web - Use WebShareService for sharing
+        await WebShareService.shareImage(
           bytes: pngBytes,
           filename: "QR_${DateTime.now().millisecondsSinceEpoch}.png",
         );
