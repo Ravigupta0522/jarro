@@ -5,6 +5,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
+import 'package:vfoods/core/models/response_model/admin_order/get_invoice_res.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
 import 'package:vfoods/features/admin/invoice/create_invoice.dart';
 import 'package:vfoods/features/admin/invoice/invoice_preview_screen.dart';
@@ -223,8 +224,8 @@ class AdminOrderController extends GetxController {
     }
   }
 
-  Future<void> checkInvoiceExists(AdminOrder order) async {
-    if (order.user == null || order.id == null) return;
+  Future<GetInvoicesResponce?> checkInvoiceExists(AdminOrder order) async {
+    if (order.user == null || order.id == null) return null;
 
     try {
       // If order has a parent order ID, check invoice for parent order
@@ -256,12 +257,17 @@ class AdminOrderController extends GetxController {
         if (selectedOrder.value?.id == order.id) {
           selectedOrder.value = order;
         }
+
+        // Return the response for reuse
+        return response;
       } else {
         order.invoiceId = null;
+        return null;
       }
     } catch (e) {
       log("❌ checkInvoiceExists error: $e");
       order.invoiceId = null;
+      return null;
     }
   }
 
@@ -273,54 +279,41 @@ class AdminOrderController extends GetxController {
         barrierDismissible: false,
       );
 
-      // First, check if invoice exists for this order (or its parent)
-      await checkInvoiceExists(order);
+      // Check if invoice exists and get the response
+      final invoiceResponse = await checkInvoiceExists(order);
 
       final hasInvoice = order.invoiceId?.isNotEmpty ?? false;
 
       // Use parent order ID if it exists, otherwise use current order ID
       final orderIdToCheck = order.parentOrderId ?? order.id;
 
-      if (hasInvoice) {
-        // Invoice exists - fetch it and navigate to preview screen
-        try {
-          final invoiceResponse = await apiService.getInvoices(
-            userName: order.user?.name,
-            userMobile: order.user?.mobile,
-            page: 1,
-            limit: 10,
+      if (hasInvoice && invoiceResponse != null) {
+        // Invoice exists - use the response we already have
+        Get.back(); // Close loading
+
+        if (invoiceResponse.data != null && invoiceResponse.data!.isNotEmpty) {
+          final matchingInvoice = invoiceResponse.data!.firstWhere(
+            (invoice) => invoice.parentOrderId == orderIdToCheck,
+            orElse: () => invoiceResponse.data!.first,
           );
 
-          Get.back(); // Close loading
-
-          if (invoiceResponse.data != null &&
-              invoiceResponse.data!.isNotEmpty) {
-            final matchingInvoice = invoiceResponse.data!.firstWhere(
-              (invoice) => invoice.parentOrderId == orderIdToCheck,
-              orElse: () => invoiceResponse.data!.first,
+          if (matchingInvoice.parentOrderId == orderIdToCheck) {
+            // Convert to Invoice type
+            final invoice = Invoice.fromJson(matchingInvoice.toJson());
+            final invoiceResponseData = CreateInvoicesResponse(
+              message: 'Invoice fetched successfully',
+              invoice: invoice,
             );
 
-            if (matchingInvoice.parentOrderId == orderIdToCheck) {
-              // Convert to Invoice type
-              final invoice = Invoice.fromJson(matchingInvoice.toJson());
-              final invoiceResponseData = CreateInvoicesResponse(
-                message: 'Invoice fetched successfully',
-                invoice: invoice,
-              );
-
-              // Navigate to preview screen
-              Get.to(() => AdminInvoicePreviewScreen(
-                    invoiceResponse: invoiceResponseData,
-                  ));
-            } else {
-              Helpers.showSnackBar('Invoice not found');
-            }
+            // Navigate to preview screen
+            Get.to(() => AdminInvoicePreviewScreen(
+                  invoiceResponse: invoiceResponseData,
+                ));
           } else {
             Helpers.showSnackBar('Invoice not found');
           }
-        } catch (e, stackTrace) {
-          Get.back(); // Close loading
-          ErrorHandler.handleError(e, stackTrace: stackTrace);
+        } else {
+          Helpers.showSnackBar('Invoice not found');
         }
       } else {
         // Invoice doesn't exist - navigate to create screen
