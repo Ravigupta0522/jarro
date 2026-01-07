@@ -80,6 +80,7 @@ class AdminOrder {
   String? id;
   String? orderNumber;
   UserInfo? user;
+  String? parentOrderId;
   String? restaurantId;
   TableId? tableId;
   List<Item>? items;
@@ -97,6 +98,7 @@ class AdminOrder {
     this.id,
     this.orderNumber,
     this.user,
+    this.parentOrderId,
     this.restaurantId,
     this.tableId,
     this.items,
@@ -115,6 +117,7 @@ class AdminOrder {
         id: json["_id"],
         orderNumber: json["orderNumber"],
         user: json["user"] == null ? null : UserInfo.fromJson(json["user"]),
+        parentOrderId: json["parentOrderId"],
         restaurantId: json["restaurantId"],
         tableId:
             json["tableId"] == null ? null : TableId.fromJson(json["tableId"]),
@@ -148,6 +151,7 @@ class AdminOrder {
         "_id": id,
         "orderNumber": orderNumber,
         "user": user?.toJson(),
+        "parentOrderId": parentOrderId,
         "restaurantId": restaurantId,
         "tableId": tableId?.toJson(),
         "items": items == null
