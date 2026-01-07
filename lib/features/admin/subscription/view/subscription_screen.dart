@@ -14,10 +14,7 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
       backgroundColor: AppColors.white,
       body: Column(
         children: [
-          // Fixed Admin Header (desktop only)
           if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
-
-          // Scrollable content below header
           Expanded(
             child: SingleChildScrollView(
               padding:
@@ -27,7 +24,7 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    headerText(), // optional extra header text
+                    headerText(),
                     verticalSpace8,
                     Obx(() => priceCards(context, isWide, authController)),
                     Obx(() => recommendations()),
@@ -125,8 +122,8 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
       return SubscriptionCard(
         plan: plan,
         planDetails: controller.subscriptionPlanDetails.value,
+        expiryDate: authController.subscriptionUser.value?.endDate,
         isActive: isActive,
-        onTap: isActive ? null : () {},
       );
     }).toList();
 
@@ -287,14 +284,14 @@ class SubscriptionCard extends StatefulWidget {
   final SubscriptionPlans plan;
   final PlanDetails? planDetails;
   final bool isActive;
-  final VoidCallback? onTap;
+  final DateTime? expiryDate;
 
   const SubscriptionCard({
     super.key,
     required this.plan,
     this.planDetails,
+    this.expiryDate,
     this.isActive = false,
-    this.onTap,
   });
 
   @override
@@ -336,7 +333,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          topplansTypeButton(),
+          _buildHeader(),
           verticalSpace10,
           Text(widget.plan.name ?? "",
               style: f20BoldBlack.copyWith(color: AppColors.accentPurple)),
@@ -401,12 +398,15 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
           ],
           const Divider(color: AppColors.grey400),
           ...featureList(features),
-          if (!widget.isActive && widget.onTap != null) ...[
+          if (!widget.isActive) ...[
             verticalSpace20,
             SizedBox(
               width: double.infinity,
               child: PrimaryButton(
-                  text: AppStrings.upgrade, onPressed: widget.onTap),
+                  text: "Upgrade",
+                  onPressed: () {
+                    _showContactDialog(context);
+                  }),
             ),
           ],
         ],
@@ -414,7 +414,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
     );
   }
 
-  Widget topplansTypeButton() {
+  Widget _buildHeader() {
     String label;
     Color bgColor;
 
@@ -432,19 +432,54 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
       bgColor = AppColors.accentBlue;
     }
 
-    return Align(
-      alignment: Alignment.topLeft,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(12),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        /// PLAN TAG
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            label,
+            style: f12SemiboldBlack.copyWith(color: AppColors.white),
+          ),
         ),
-        child: Text(
-          label,
-          style: f12SemiboldBlack.copyWith(color: AppColors.white),
-        ),
-      ),
+
+        /// EXPIRY CHIP
+        if (widget.isActive && widget.expiryDate != null)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.dangerRed.withOpacity(0.08),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: AppColors.dangerRed.withOpacity(0.3),
+              ),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.access_time_rounded,
+                  size: 14,
+                  color: AppColors.dangerRed,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  "Expiry Date: ${Helpers.format(
+                    widget.expiryDate!,
+                    pattern: 'd MMM yyyy',
+                  )}",
+                  style: f12SemiboldBlack.copyWith(
+                    color: AppColors.dangerRed,
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 
@@ -500,6 +535,48 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showContactDialog(BuildContext context) {
+    Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: Container(
+          width: Helpers.isDesktop ? 400 : double.infinity,
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(AppStrings.contactUs, style: f20BoldBlack),
+              verticalSpace10,
+              const Text(
+                AppStrings.companyName,
+                style: f16SemiboldBlack,
+              ),
+              verticalSpace5,
+              const Text(
+                AppStrings.companyContact,
+                style: f16RegularBlack,
+              ),
+              verticalSpace15,
+              const Text(
+                "Please contact our support team to upgrade your subscription plan.",
+                textAlign: TextAlign.center,
+                style: f14RegularGrey,
+              ),
+              verticalSpace20,
+              SizedBox(
+                width: double.infinity,
+                child: PrimaryButton(
+                  text: AppStrings.ok,
+                  onPressed: () => Get.back(),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

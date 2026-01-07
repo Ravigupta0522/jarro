@@ -4,6 +4,7 @@ import 'package:printing/printing.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_response.dart'
     as invoice_model;
+import 'package:vfoods/core/services/web_share_service.dart';
 import 'package:vfoods/features/jarro_user/user_widgets/user_common_appbar.dart';
 
 class UserInvoicePreviewScreen extends StatelessWidget {
@@ -25,23 +26,9 @@ class UserInvoicePreviewScreen extends StatelessWidget {
       appBar: const UserCommonAppBar(title: AppStrings.invoicePreview),
       body: Column(
         children: [
-          // Main Content
+          // Main Content - Direct widget preview (no PDF generation on load)
           Expanded(
-            child: FutureBuilder<Uint8List>(
-              future: _generatePdf(invoice),
-              builder: (context, snapshot) {
-                if (snapshot.hasError) {
-                  debugPrint('❌ PDF Generation Error: ${snapshot.error}');
-                  return _buildErrorState(snapshot.error.toString());
-                }
-
-                if (!snapshot.hasData) {
-                  return _buildLoadingState();
-                }
-
-                return _buildPreviewContent(context, snapshot.data!);
-              },
-            ),
+            child: _buildPreviewContent(context, invoice),
           ),
         ],
       ),
@@ -470,73 +457,48 @@ class UserInvoicePreviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildLoadingState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const CircularProgressIndicator(),
-          const SizedBox(height: 16),
-          Text(
-            'Generating invoice...',
-            style: TextStyle(
-              color: Colors.grey.shade600,
-              fontSize: 14,
+  // Helper to generate PDF with loading indicator
+  Future<Uint8List?> _generatePdfWithLoading(invoice_model.Data invoice) async {
+    try {
+      // Show loading dialog
+      Get.dialog(
+        const Center(
+          child: Card(
+            child: Padding(
+              padding: EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(height: 16),
+                  Text('Generating PDF...'),
+                ],
+              ),
             ),
           ),
-        ],
-      ),
-    );
+        ),
+        barrierDismissible: false,
+      );
+
+      // Generate PDF
+      final pdfData = await _generatePdf(invoice);
+
+      // Close loading dialog
+      Get.back();
+
+      return pdfData;
+    } catch (e) {
+      // Close loading dialog if open
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+      Helpers.showSnackBar('Failed to generate PDF: $e');
+      return null;
+    }
   }
 
-  Widget _buildErrorState(String error) {
-    return Center(
-      child: Container(
-        margin: const EdgeInsets.all(24),
-        padding: const EdgeInsets.all(24),
-        decoration: BoxDecoration(
-          color: Colors.red.shade50,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.red.shade200),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.error_outline, size: 48, color: Colors.red.shade400),
-            const SizedBox(height: 16),
-            const Text(
-              'Failed to generate invoice',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              error,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.grey.shade700,
-                fontSize: 12,
-              ),
-            ),
-            const SizedBox(height: 16),
-            ElevatedButton.icon(
-              onPressed: () => Get.back(),
-              icon: const Icon(Icons.arrow_back),
-              label: const Text('Go Back'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red.shade400,
-                foregroundColor: Colors.white,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPreviewContent(BuildContext context, Uint8List pdfData) {
+  Widget _buildPreviewContent(
+      BuildContext context, invoice_model.Data invoice) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     final isMobile = Helpers.isMobile;
@@ -565,20 +527,44 @@ class UserInvoicePreviewScreen extends StatelessWidget {
                   icon: Icons.print,
                   label: 'Print Invoice',
                   color: AppColors.primary,
-                  onPressed: () => Printing.layoutPdf(
-                    onLayout: (format) async => pdfData,
-                  ),
+                  onPressed: () async {
+                    final pdfData = await _generatePdfWithLoading(invoice);
+                    if (pdfData != null) {
+                      await Printing.layoutPdf(
+                        onLayout: (format) async => pdfData,
+                      );
+                    }
+                  },
                 ),
                 const SizedBox(height: 12),
                 _buildVerticalActionButton(
                   icon: Icons.share,
                   label: 'Share',
                   color: AppColors.green,
-                  onPressed: () => Printing.sharePdf(
-                    bytes: pdfData,
-                    filename:
-                        'invoice_${invoiceResponse.data?.invoiceId ?? 'receipt'}.pdf',
-                  ),
+                  onPressed: () async {
+                    final pdfData = await _generatePdfWithLoading(invoice);
+                    if (pdfData != null) {
+                      final filename =
+                          'invoice_${invoice.invoiceId ?? 'receipt'}.pdf';
+
+                      // Use Web Share API on web platform
+                      if (kIsWeb) {
+                        final success = await WebShareService.sharePdf(
+                          bytes: pdfData,
+                          filename: filename,
+                        );
+                        if (!success) {
+                          Helpers.showSnackBar('Failed to share invoice');
+                        }
+                      } else {
+                        // Use printing package on mobile/desktop apps
+                        await Printing.sharePdf(
+                          bytes: pdfData,
+                          filename: filename,
+                        );
+                      }
+                    }
+                  },
                 ),
                 const SizedBox(height: 12),
                 _buildVerticalActionButton(
@@ -586,19 +572,56 @@ class UserInvoicePreviewScreen extends StatelessWidget {
                   label: 'Download',
                   color: Colors.blue,
                   onPressed: () async {
-                    await Printing.sharePdf(
-                      bytes: pdfData,
-                      filename:
-                          'invoice_${invoiceResponse.data?.invoiceId ?? 'receipt'}.pdf',
-                    );
-                    Helpers.showSnackBar('Invoice downloaded');
+                    final pdfData = await _generatePdfWithLoading(invoice);
+                    if (pdfData != null) {
+                      final filename =
+                          'invoice_${invoice.invoiceId ?? 'receipt'}.pdf';
+
+                      if (kIsWeb) {
+                        // Show loading while download happens
+                        Get.dialog(
+                          const Center(
+                            child: Card(
+                              child: Padding(
+                                padding: EdgeInsets.all(24.0),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    CircularProgressIndicator(),
+                                    SizedBox(height: 16),
+                                    Text('Downloading...'),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          barrierDismissible: false,
+                        );
+
+                        await Future.delayed(const Duration(milliseconds: 300));
+
+                        WebShareService.downloadPdf(
+                          bytes: pdfData,
+                          filename: filename,
+                        );
+
+                        Get.back();
+                      } else {
+                        // Use printing package on mobile/desktop apps
+                        await Printing.sharePdf(
+                          bytes: pdfData,
+                          filename: filename,
+                        );
+                      }
+                      Helpers.showSnackBar('Invoice downloaded');
+                    }
                   },
                 ),
               ],
             ),
           ),
 
-          // Right side: Receipt preview
+          // Right side: Receipt preview (Flutter Widget)
           Expanded(
             child: Center(
               child: Container(
@@ -618,21 +641,7 @@ class UserInvoicePreviewScreen extends StatelessWidget {
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: PdfPreview(
-                    build: (format) async => pdfData,
-                    maxPageWidth: 350,
-                    dpi: 300,
-                    canChangePageFormat: false,
-                    canChangeOrientation: false,
-                    allowPrinting: false,
-                    allowSharing: false,
-                    pdfFileName:
-                        'invoice_${invoiceResponse.data?.invoiceId ?? 'receipt'}.pdf',
-                    scrollViewDecoration: const BoxDecoration(
-                      color: Colors.white,
-                    ),
-                    actions: const [], // Remove default action buttons
-                  ),
+                  child: _buildInvoiceWidget(invoice),
                 ),
               ),
             ),
@@ -656,36 +665,88 @@ class UserInvoicePreviewScreen extends StatelessWidget {
               _buildCompactActionButton(
                 icon: Icons.print,
                 label: 'Print',
-                onPressed: () => Printing.layoutPdf(
-                  onLayout: (format) async => pdfData,
-                ),
-              ),
-              _buildCompactActionButton(
-                icon: Icons.share,
-                label: 'Share',
-                onPressed: () => Printing.sharePdf(
-                  bytes: pdfData,
-                  filename:
-                      'invoice_${invoiceResponse.data?.invoiceId ?? 'receipt'}.pdf',
-                ),
-              ),
-              _buildCompactActionButton(
-                icon: Icons.download,
-                label: 'Download',
                 onPressed: () async {
-                  await Printing.sharePdf(
-                    bytes: pdfData,
-                    filename:
-                        'invoice_${invoiceResponse.data?.invoiceId ?? 'receipt'}.pdf',
-                  );
-                  Helpers.showSnackBar('Invoice downloaded');
+                  final pdfData = await _generatePdfWithLoading(invoice);
+                  if (pdfData != null) {
+                    await Printing.layoutPdf(
+                      onLayout: (format) async => pdfData,
+                    );
+                  }
+                },
+              ),
+              // Mobile: Show Share button | Desktop: Show Download button
+              _buildCompactActionButton(
+                icon: isMobile ? Icons.share : Icons.download,
+                label: isMobile ? 'Share' : 'Download',
+                onPressed: () async {
+                  final pdfData = await _generatePdfWithLoading(invoice);
+                  if (pdfData != null) {
+                    final filename =
+                        'invoice_${invoice.invoiceId ?? 'receipt'}.pdf';
+
+                    if (kIsWeb) {
+                      if (isMobile) {
+                        // Mobile Web: Share using Web Share API
+                        final success = await WebShareService.sharePdf(
+                          bytes: pdfData,
+                          filename: filename,
+                        );
+                        if (!success) {
+                          Helpers.showSnackBar('Failed to share invoice');
+                        }
+                      } else {
+                        // Desktop Web: Download
+                        // Show loading while download happens
+                        Get.dialog(
+                          const Center(
+                            child: Card(
+                              child: Padding(
+                                padding: EdgeInsets.all(24.0),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    CircularProgressIndicator(),
+                                    SizedBox(height: 16),
+                                    Text('Downloading...'),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          barrierDismissible: false,
+                        );
+
+                        // Small delay to show loading
+                        await Future.delayed(const Duration(milliseconds: 300));
+
+                        WebShareService.downloadPdf(
+                          bytes: pdfData,
+                          filename: filename,
+                        );
+
+                        // Close loading dialog
+                        Get.back();
+
+                        Helpers.showSnackBar('Invoice downloaded');
+                      }
+                    } else {
+                      // Native apps: Use printing package for share
+                      await Printing.sharePdf(
+                        bytes: pdfData,
+                        filename: filename,
+                      );
+                      if (!isMobile) {
+                        Helpers.showSnackBar('Invoice downloaded');
+                      }
+                    }
+                  }
                 },
               ),
             ],
           ),
         ),
 
-        // PDF Preview - fits in remaining space
+        // Flutter Widget Preview - fits in remaining space
         Expanded(
           child: Container(
             margin: EdgeInsets.fromLTRB(
@@ -707,25 +768,390 @@ class UserInvoicePreviewScreen extends StatelessWidget {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: PdfPreview(
-                build: (format) async => pdfData,
-                maxPageWidth: 350,
-                dpi: 300,
-                canChangePageFormat: false,
-                canChangeOrientation: false,
-                allowPrinting: false,
-                allowSharing: false,
-                pdfFileName:
-                    'invoice_${invoiceResponse.data?.invoiceId ?? 'receipt'}.pdf',
-                scrollViewDecoration: const BoxDecoration(
-                  color: Colors.white,
-                ),
-                actions: const [], // Remove default action buttons
-              ),
+              child: _buildInvoiceWidget(invoice),
             ),
           ),
         ),
       ],
+    );
+  }
+
+  // Flutter Widget version of invoice (for instant preview)
+  Widget _buildInvoiceWidget(invoice_model.Data invoice) {
+    final restaurantName = invoice.restaurant?.name ?? 'Restaurant';
+    final restaurantAddress = invoice.restaurant?.address ?? '';
+    final restaurantPhone = invoice.restaurant?.phone ?? '';
+
+    return Container(
+      color: Colors.white,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // Logo Circle
+            Container(
+              width: 60,
+              height: 60,
+              decoration: const BoxDecoration(
+                color: Colors.grey,
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: Text(
+                  restaurantName.substring(0, 1).toUpperCase(),
+                  style: const TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+
+            // Restaurant Name
+            Center(
+              child: Text(
+                restaurantName,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
+
+            // Restaurant Details
+            Text(
+              restaurantAddress.replaceAll('\n', ', '),
+              style: const TextStyle(fontSize: 9),
+              textAlign: TextAlign.center,
+            ),
+            if (restaurantPhone.isNotEmpty)
+              Text(
+                'Tel: $restaurantPhone',
+                style: const TextStyle(fontSize: 9),
+              ),
+            const SizedBox(height: 8),
+
+            // INVOICE Header
+            const Text(
+              'INVOICE',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+
+            // Invoice Details Row
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Name: ${invoice.customer?.name ?? 'Guest'}',
+                      style: const TextStyle(fontSize: 9),
+                    ),
+                    Text(
+                      'Invoice: ${invoice.invoiceId?.substring(0, 8) ?? 'N/A'}',
+                      style: const TextStyle(fontSize: 9),
+                    ),
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      'Mobile: ${invoice.customer?.mobile ?? 'N/A'}',
+                      style: const TextStyle(fontSize: 9),
+                    ),
+                    Text(
+                      Helpers.format(invoice.invoiceDate,
+                          pattern: 'dd-MM-yyyy hh:mm a'),
+                      style: const TextStyle(fontSize: 9),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+
+            // Table Header
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              decoration: const BoxDecoration(
+                border: Border(
+                  top: BorderSide(width: 1),
+                  bottom: BorderSide(width: 1),
+                ),
+              ),
+              child: Row(
+                children: const [
+                  Expanded(
+                    flex: 4,
+                    child: Text(
+                      'ITEM',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      'QTY',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      'RATE',
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      'TOTAL',
+                      textAlign: TextAlign.right,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // Items
+            ...((invoice.items ?? []).map((item) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 4,
+                      child: Text(
+                        item.name ?? '',
+                        style: const TextStyle(fontSize: 10),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        '${item.quantity ?? 0}',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 10),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        '${item.priceAtOrderTime ?? 0}',
+                        textAlign: TextAlign.right,
+                        style: const TextStyle(fontSize: 10),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        '${item.total ?? 0}',
+                        textAlign: TextAlign.right,
+                        style: const TextStyle(fontSize: 10),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            })),
+
+            const SizedBox(height: 8),
+
+            // Divider line
+            Container(
+              height: 1,
+              color: Colors.grey,
+            ),
+            const SizedBox(height: 6),
+
+            Row(
+              children: [
+                const Expanded(
+                  flex: 4,
+                  child: SizedBox(),
+                ),
+                // Total Quantity under QTY column
+                Expanded(
+                  flex: 1,
+                  child: Text(
+                    '${invoice.items?.fold<num>(0, (sum, item) => sum + (item.quantity ?? 0)) ?? 0}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                // Empty space for RATE column
+                const Expanded(
+                  flex: 2,
+                  child: SizedBox(),
+                ),
+                // Total Amount under TOTAL column
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    '${invoice.items?.fold<num>(0, (sum, item) => sum + (item.total ?? 0)) ?? 0}',
+                    textAlign: TextAlign.right,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+
+            // Charges Section - Right aligned
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                if ((invoice.charges?.discount ?? 0) > 0)
+                  _buildChargeRowWidget(
+                    'Discount :',
+                    '-${invoice.charges?.discount?.toStringAsFixed(2) ?? '0.00'}',
+                  ),
+                _buildChargeRowWidget(
+                  'Sub Total :',
+                  invoice.charges?.subTotal?.toStringAsFixed(2) ?? '0.00',
+                ),
+                ...?invoice.charges?.taxes?.map(
+                  (tax) => _buildChargeRowWidget(
+                    '${tax.name} (${tax.percentage}%) :',
+                    tax.amount?.toStringAsFixed(2) ?? '0.00',
+                  ),
+                ),
+                if ((invoice.charges?.serviceCharge ?? 0) > 0)
+                  _buildChargeRowWidget(
+                    'Service Charge :',
+                    invoice.charges?.serviceCharge?.toStringAsFixed(2) ??
+                        '0.00',
+                  ),
+                if ((invoice.charges?.tableCharge ?? 0) > 0)
+                  _buildChargeRowWidget(
+                    'Table Charge :',
+                    invoice.charges?.tableCharge?.toStringAsFixed(2) ?? '0.00',
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+
+            // Grand Total with border
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              decoration: const BoxDecoration(
+                border: Border(
+                  top: BorderSide(width: 1.5),
+                  bottom: BorderSide(width: 1.5),
+                ),
+              ),
+              child: Center(
+                child: Text(
+                  'Grand Total : ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+
+            // Payment Mode
+            const Center(
+              child: Text(
+                'Payment Mode',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Center(
+              child: Text(
+                '${invoice.payment?.method?.capitalizeFirstLetter() ?? 'Cash'} : ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
+                style: const TextStyle(fontSize: 10),
+              ),
+            ),
+            const SizedBox(height: 14),
+
+            // Footer
+            const Center(
+              child: Text(
+                'Thank You! Visit Again',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
+            const Center(
+              child: Text(
+                'Powered by Jarro',
+                style: TextStyle(fontSize: 9),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Helper for Flutter widget charge rows
+  Widget _buildChargeRowWidget(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 1.5),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          SizedBox(
+            width: 120,
+            child: Text(
+              label,
+              style: const TextStyle(fontSize: 10),
+              textAlign: TextAlign.right,
+            ),
+          ),
+          const SizedBox(width: 12),
+          SizedBox(
+            width: 50,
+            child: Text(
+              value,
+              style: const TextStyle(fontSize: 10),
+              textAlign: TextAlign.right,
+            ),
+          ),
+        ],
+      ),
     );
   }
 

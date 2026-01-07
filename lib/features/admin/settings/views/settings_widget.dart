@@ -25,6 +25,7 @@ class AdminSetting extends GetView<AdminProfileController> {
         }
 
         final user = authController.user.value;
+        final plan = authController.subscriptionUser.value;
         if (user == null) {
           return const Center(child: Text(AppStrings.noUserFound));
         }
@@ -61,7 +62,7 @@ class AdminSetting extends GetView<AdminProfileController> {
                               children: [
                                 Expanded(
                                   flex: 2,
-                                  child: _buildProfileInfo(user),
+                                  child: _buildProfileInfo(user, plan),
                                 ),
                                 horizontalSpace20,
                                 Expanded(
@@ -373,7 +374,10 @@ class AdminSetting extends GetView<AdminProfileController> {
   }
 
   // Profile Information Card
-  Widget _buildProfileInfo(User user) {
+  Widget _buildProfileInfo(
+    User user,
+    Subscription? plan,
+  ) {
     bool isMobile = !Helpers.isDesktop;
 
     return Container(
@@ -416,9 +420,9 @@ class AdminSetting extends GetView<AdminProfileController> {
           ),
           Divider(height: isMobile ? 20 : 32),
           _buildInfoRow(
-            icon: Icons.store_rounded,
-            label: 'Store ID',
-            value: user.id ?? 'N/A',
+            icon: Icons.calendar_today_rounded,
+            label: 'Plan End Date',
+            value: Helpers.format(plan?.endDate ?? DateTime.now()),
           ),
         ],
       ),

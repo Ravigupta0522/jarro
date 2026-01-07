@@ -37,26 +37,33 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
       child: Obx(
         () => AbsorbPointer(
           absorbing: controller.loading.value,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Stack(
             children: [
-              _headerSection(),
-              verticalSpace20,
-              _orderInvoiceRow(),
-              verticalSpace15,
-              _userInfoRow(),
-              verticalSpace15,
-              _tableNumberField(),
-              verticalSpace20,
-              _itemsSection(),
-              verticalSpace20,
-              _chargesSection(),
-              verticalSpace20,
-              _paymentSection(),
-              verticalSpace30,
-              _printButton(),
-              verticalSpace20,
-              _footerSection(),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _headerSection(),
+                  verticalSpace20,
+                  _orderInvoiceRow(),
+                  verticalSpace15,
+                  _userInfoRow(),
+                  verticalSpace15,
+                  _tableNumberField(),
+                  verticalSpace20,
+                  _itemsSection(),
+                  verticalSpace20,
+                  _chargesSection(),
+                  verticalSpace20,
+                  _paymentSection(),
+                  verticalSpace20,
+                  _footerSection(),
+                ],
+              ),
+              Positioned(
+                right: 0,
+                top: 0,
+                child: _printButton(),
+              ),
             ],
           ),
         ),
@@ -496,14 +503,30 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   }
 
   Widget _printButton() {
-    return SizedBox(
-        width: double.infinity,
-        height: 50,
-        child: PrimaryButton(
-            onPressed: () {
-              controller.handleCreateInvoice();
-            },
-            text: AppStrings.printInvoice));
+    return Material(
+      color: AppColors.primary,
+      borderRadius: BorderRadius.circular(20),
+      elevation: 2,
+      shadowColor: AppColors.primary.withOpacity(0.3),
+      child: InkWell(
+        onTap: () => controller.handleCreateInvoice(),
+        borderRadius: BorderRadius.circular(20),
+        child: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.receipt_long_rounded, color: Colors.white, size: 18),
+              SizedBox(width: 8),
+              Text(
+                AppStrings.createInvoice,
+                style: f14BoldWhite,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _footerSection() {

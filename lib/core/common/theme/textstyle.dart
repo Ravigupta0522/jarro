@@ -108,6 +108,7 @@ const f16RegularRed = AppTextStyle(16, regular, AppColors.red);
 
 const f16SemiBoldWhite = AppTextStyle(16, semiBold, AppColors.white);
 const f16SemiBoldGrey = AppTextStyle(16, semiBold, AppColors.grey);
+const f16SemiboldBlack = AppTextStyle(16, semiBold, AppColors.black);
 
 const f16BoldBlack = AppTextStyle(16, bold, AppColors.black);
 const f16BoldBlack54 = AppTextStyle(16, bold, AppColors.black54);
