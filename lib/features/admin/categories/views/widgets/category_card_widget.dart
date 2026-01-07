@@ -77,7 +77,7 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
   /// 🔹 Category Image with fallback
   Widget buildCategoryImage(String? imageUrl) {
     if (imageUrl != null && imageUrl.isNotEmpty) {
-      final fullUrl = "https://dev-api.jarro.in/$imageUrl";
+      final fullUrl = "${AppConstants.baseUrl}/$imageUrl";
       return ClipRRect(
         borderRadius: BorderRadius.circular(24),
         child: Image.network(

@@ -10,6 +10,7 @@ export 'package:flutter/services.dart';
 export 'package:vfoods/firebase_options.dart';
 export 'package:vfoods/core/common/theme/textstyle.dart';
 export 'package:vfoods/core/helpers/app_strings.dart';
+export 'package:vfoods/core/helpers/constants.dart';
 export 'package:vfoods/core/common/widgets/buttons.dart';
 export 'package:vfoods/core/common/widgets/textfield.dart';
 export 'package:flutter_svg/flutter_svg.dart';

@@ -106,6 +106,6 @@ class DioClient {
       },
     ));
 
-    apiService = ApiService(_dio);
+    apiService = ApiService(_dio, baseUrl: AppConstants.baseUrl);
   }
 }

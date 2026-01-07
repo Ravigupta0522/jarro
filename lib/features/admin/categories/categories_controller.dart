@@ -213,7 +213,7 @@ class CategoriesController extends GetxController {
     categoryNameController.text = category.name ?? '';
 
     if (category.imageUrl != null && category.imageUrl!.isNotEmpty) {
-      existingImageUrl.value = "https://dev-api.jarro.in/${category.imageUrl}";
+      existingImageUrl.value = "${AppConstants.baseUrl}/${category.imageUrl}";
     } else {
       existingImageUrl.value = '';
     }

@@ -227,7 +227,7 @@ class AppMenuController extends GetxController {
 
     if (menu.imageUrls != null && menu.imageUrls!.isNotEmpty) {
       existingImageUrls.assignAll(
-          menu.imageUrls!.map((img) => "https://dev-api.jarro.in/$img"));
+          menu.imageUrls!.map((img) => "${AppConstants.baseUrl}/$img"));
     }
 
     final cat = categories.firstWhereOrNull((c) => c.id == menu.categoryId?.id);
