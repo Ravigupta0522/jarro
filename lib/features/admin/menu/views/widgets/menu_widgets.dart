@@ -107,21 +107,20 @@ class MenuWidget extends GetView<AppMenuController> {
                 child: filterChip(
                   AppStrings.all,
                   controller.filterCategory.value == null,
-                  count: controller.menuList.length,
+                  count: controller.totalItem.value,
                 ),
               ),
               horizontalSpace10,
               Expanded(
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
+                  clipBehavior: Clip.none,
                   child: Row(
                     children: controller.categories.map((cat) {
                       final isSelected =
                           controller.filterCategory.value?.id == cat.id;
 
-                      final count = controller.menuList
-                          .where((m) => m.categoryId?.id == cat.id)
-                          .length;
+                      final count = cat.menuItemCount ?? 0;
 
                       return Padding(
                         padding: const EdgeInsets.only(right: 8.0),
@@ -206,7 +205,7 @@ class MenuWidget extends GetView<AppMenuController> {
             ),
           ),
         ),
-        if (isSelected && count != null)
+        if (count != null)
           Positioned(
             top: -6,
             right: -6,
