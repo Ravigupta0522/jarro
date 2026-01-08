@@ -2,7 +2,9 @@
 
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
-import 'package:vfoods/features/admin/orders/views/widgets/admin_order_details.dart';
+import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
+import 'package:vfoods/features/admin/orders/views/order_details/admin_order_details.dart';
+
 import '../../../../../core/helpers/exports.dart';
 
 class OrderTable extends GetView<AdminOrderController> {
@@ -226,10 +228,10 @@ class OrderTable extends GetView<AdminOrderController> {
   /// Build order status chip only
   Widget _buildStatusChip(OrderStatus? status) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
         color: status?.color ?? AppColors.grey,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Text(status?.label ?? "-", style: f12RegularWhite),
     );
@@ -237,6 +239,8 @@ class OrderTable extends GetView<AdminOrderController> {
 
   /// Build row action buttons (dropdown + view)
   Widget _buildActions(AdminOrder order) {
+    final isCancelled =
+        order.status?.toString().toLowerCase().contains('cancelled') ?? false;
     return Row(
       children: [
         Obx(() {
@@ -246,8 +250,12 @@ class OrderTable extends GetView<AdminOrderController> {
               idx != -1 ? controller.orders[idx].status : order.status;
 
           // Check if current status is in the editable statusList
+          final isCancelledStatus =
+              currentStatus?.toString().toLowerCase().contains('cancelled') ??
+                  false;
           final isStatusEditable =
-              controller.statusList.contains(currentStatus);
+              controller.statusList.contains(currentStatus) &&
+                  !isCancelledStatus;
 
           // If status is not editable (like completed or ready), show as text only
           if (!isStatusEditable) {
@@ -279,7 +287,25 @@ class OrderTable extends GetView<AdminOrderController> {
                 .toList(),
             onChanged: (value) async {
               if (value != null) {
-                await controller.updateOrderStatus(order.id ?? "", value);
+                if (value.toString().toLowerCase().contains('cancelled')) {
+                  Get.dialog(
+                    ConfirmationDialog(
+                      title: 'Cancel Order',
+                      message: 'Are you sure you want to cancel this order?',
+                      confirmText: 'Yes, Cancel',
+                      cancelText: 'No',
+                      confirmColor: Colors.red,
+                      icon: Icons.cancel_outlined,
+                      iconColor: Colors.red,
+                      onConfirm: () async {
+                        await controller.updateOrderStatus(
+                            order.id ?? "", value);
+                      },
+                    ),
+                  );
+                } else {
+                  await controller.updateOrderStatus(order.id ?? "", value);
+                }
               }
             },
           );
@@ -297,7 +323,10 @@ class OrderTable extends GetView<AdminOrderController> {
         OutlinedButton.icon(
           style: OutlinedButton.styleFrom(
             foregroundColor: AppColors.primary,
-            side: BorderSide(color: AppColors.primary.withOpacity(0.7)),
+            side: BorderSide(
+                color: isCancelled
+                    ? AppColors.grey
+                    : AppColors.primary.withOpacity(0.7)),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -306,7 +335,9 @@ class OrderTable extends GetView<AdminOrderController> {
           ),
           icon: const Icon(Icons.receipt_long, size: 18),
           label: const Text('Invoice'),
-          onPressed: () => controller.handleInvoiceButtonClick(order),
+          onPressed: isCancelled
+              ? null
+              : () => controller.handleInvoiceButtonClick(order),
         ),
       ],
     );
