@@ -1,6 +1,7 @@
 import 'package:vfoods/features/admin/feedback/views/admin_feedback.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/features/admin/manual_bill/manual_bill.dart';
+import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/settings/settings.dart';
 import 'package:vfoods/features/admin/analytics/controller/analytics_controller.dart';
 import 'package:vfoods/features/admin/categories/views/categories.dart';
@@ -112,6 +113,8 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           () {
                             controller.selectedScreen(HomeScreenType.menu);
                             Get.offAll(() => const AdminMenuScreen());
+                            Get.find<AppMenuController>()
+                                .getMenuList(showLoader: false);
                           },
                         ),
                         iconRow(

@@ -60,7 +60,9 @@ class AppMenuController extends GetxController {
   // ------------------- Menu CRUD -------------------
   void getMenuList({bool showLoader = true}) async {
     try {
-      Helpers.showLoading();
+      if (showLoader) {
+        Helpers.showLoading();
+      }
 
       var res = await apiService.getMenuList(
         page: currentPage(),
@@ -75,7 +77,9 @@ class AppMenuController extends GetxController {
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
-      Helpers.dismissLoadingWidget();
+      if (showLoader) {
+        Helpers.dismissLoadingWidget();
+      }
     }
   }
 
