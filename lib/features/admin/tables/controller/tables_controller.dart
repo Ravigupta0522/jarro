@@ -70,7 +70,6 @@ class TablesController extends GetxController {
     try {
       var request = CreateTableRequest(
         tableNumber: tableNameCtrl.text.trim(),
-        qrCode: null,
         location: locationCtrl.text.trim(),
         status: selectedStatus.value ?? AppStrings.available,
         capacity: capacity.value,
@@ -82,13 +81,13 @@ class TablesController extends GetxController {
 
       Helpers.showLoading();
       var res = await apiService.createTable(request);
+      Get.back();
       Helpers.dismissLoadingWidget();
 
       if (res.table != null) {
         tableList.add(res.table!);
         resetController();
         Get.back();
-        Helpers.showSnackBar("Table created successfully!");
       }
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
@@ -140,19 +139,18 @@ class TablesController extends GetxController {
       Helpers.hideKeyboard();
       var request = CreateTableRequest(
         tableNumber: tableNameCtrl.text.trim(),
-        qrCode: selectedTable.value!.qrCode,
         location: locationCtrl.text.trim(),
         status: selectedStatus.value ?? AppStrings.available,
         capacity: capacity.value,
         pricePerHour: pricePerHourCtrl.text.trim().isEmpty
-            ? 0
+            ? null
             : double.tryParse(pricePerHourCtrl.text.trim()),
         amenities: selectedAmenities.isEmpty ? [] : selectedAmenities,
       );
 
       Helpers.showLoading();
       var res = await apiService.updateTable(selectedTable.value!.id!, request);
-      Helpers.dismissLoadingWidget();
+      Get.back();
 
       if (res.table != null) {
         // Update in tableList
@@ -166,7 +164,7 @@ class TablesController extends GetxController {
         if (shouldNavigateBack) {
           Get.back();
         }
-        Helpers.showSnackBar("Table updated successfully!");
+        // Helpers.showSnackBar("Table updated successfully!");
       }
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();

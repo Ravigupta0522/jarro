@@ -26,7 +26,7 @@ class ManualBillController extends GetxController {
   RxList<FoodCategory> foodCategoryList = RxList.empty();
   RxList<MenuItem> menuList = RxList.empty();
   RxList<CartMenuItem> cart = RxList<CartMenuItem>.empty();
-  bool isCategoryListRequired = false;
+  bool isCategoryListRequired = true; // Set to true to fetch categories
   RxString selectedCategoryId = ''.obs;
   RxString searchQuery = ''.obs;
   TextEditingController userNameController = TextEditingController();
@@ -71,8 +71,9 @@ class ManualBillController extends GetxController {
 
       menuList.assignAll(res.menuItems ?? []);
 
-      if (categoryId == null) {
+      if (categoryId == null && isCategoryListRequired) {
         foodCategoryList.assignAll(res.categories ?? []);
+        isCategoryListRequired = false; // Only fetch once
       }
     } catch (e) {
       log("❌ Error fetching menu list: $e");
@@ -97,6 +98,7 @@ class ManualBillController extends GetxController {
           quantity: 1,
           price: item.variants?.first.price?.toDouble() ?? 0.0,
           variant: item.variants?.first,
+          categoryId: item.categoryId?.id, // Store categoryId
           imageUrls: item.imageUrls?.first.toString() != null
               ? [item.imageUrls!.first.toString()]
               : [],

@@ -230,10 +230,15 @@ class AppMenuController extends GetxController {
           menu.imageUrls!.map((img) => "${AppConstants.baseUrl}/$img"));
     }
 
-    final cat = categories.firstWhereOrNull((c) => c.id == menu.categoryId?.id);
-    selectedCategory.value = cat != null
-        ? Category(id: cat.id, name: cat.name)
-        : Category(id: menu.categoryId?.id, name: 'Unknown');
+    final cat =
+        categories.firstWhereOrNull((c) => c.id == menu.categoryId?.id) ??
+            categories.firstWhereOrNull((c) => c.name == menu.categoryId?.name);
+
+    selectedCategory.value = cat ??
+        Category(
+          id: menu.categoryId?.id,
+          name: menu.categoryId?.name ?? 'Unknown',
+        );
 
     variants.clear();
     if ((menu.variants ?? []).isNotEmpty) {

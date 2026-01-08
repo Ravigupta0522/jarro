@@ -6,49 +6,58 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
 
   @override
   Widget build(BuildContext context) {
-    return AppScaffold(
-      backgroundColor: AppColors.white,
-      body: ListView(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: AnimatedShimmer(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  topActionButtons(),
-                  verticalSpace20,
-                  Wrap(
-                    spacing: 20,
-                    runSpacing: 20,
-                    alignment: WrapAlignment.start,
-                    children: [
-                      SizedBox(
-                        width: Helpers.isDesktop ? 400 : double.infinity,
-                        child: nameTextfield(),
-                      ),
-                      SizedBox(
-                        width: Helpers.isDesktop ? 400 : double.infinity,
-                        child: customFilePicker(),
-                      ),
-                    ],
-                  ),
-                  verticalSpace20,
-                  SizedBox(
-                    width: Helpers.isDesktop ? 150 : double.infinity,
-                    child: Obx(
-                      () => PrimaryButton(
-                        onPressed: onSave,
-                        text: isEdit ? AppStrings.update : AppStrings.save,
+    return PopScope(
+      canPop: true,
+      onPopInvoked: (didPop) async {
+        if (didPop) {
+          await Future.delayed(const Duration(milliseconds: 300));
+          controller.resetController();
+        }
+      },
+      child: AppScaffold(
+        backgroundColor: AppColors.white,
+        body: ListView(
+          children: [
+            if (Helpers.isDesktop) const AdminHeaderWidget(),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: AnimatedShimmer(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    topActionButtons(),
+                    verticalSpace20,
+                    Wrap(
+                      spacing: 20,
+                      runSpacing: 20,
+                      alignment: WrapAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: Helpers.isDesktop ? 400 : double.infinity,
+                          child: nameTextfield(),
+                        ),
+                        SizedBox(
+                          width: Helpers.isDesktop ? 400 : double.infinity,
+                          child: customFilePicker(),
+                        ),
+                      ],
+                    ),
+                    verticalSpace20,
+                    SizedBox(
+                      width: Helpers.isDesktop ? 150 : double.infinity,
+                      child: Obx(
+                        () => PrimaryButton(
+                          onPressed: onSave,
+                          text: isEdit ? AppStrings.update : AppStrings.save,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

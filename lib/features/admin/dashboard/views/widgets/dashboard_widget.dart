@@ -1,7 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_button.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
-import 'package:vfoods/features/admin/menu/views/menu.dart';
+import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
 import 'package:vfoods/features/admin/orders/views/orders.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/tables.dart';
@@ -131,7 +131,7 @@ class DashboardWidget extends GetView<DashboardController> {
               onTap: () {
                 controller.selectedScreen(HomeScreenType.menu);
                 Get.to(
-                  () => const MenuScreen(),
+                  () => const AdminMenuScreen(),
                   binding: BindingsBuilder.put(() => AppMenuController()),
                 );
               },

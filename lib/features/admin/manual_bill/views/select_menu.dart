@@ -1,5 +1,6 @@
 import 'package:vfoods/core/common/widgets/item_counter_button.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
+import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/manual_bill/views/mobile_cart.dart';
@@ -22,6 +23,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
                     child: Column(
                       children: [
                         _buildSearchBar(),
+                        _buildCategoryList(),
                         Expanded(child: _buildMenuGrid()),
                       ],
                     ),
@@ -66,6 +68,114 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
         ),
       ),
     );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 🔵 3. CATEGORY LIST
+  // ---------------------------------------------------------------------------
+  Widget _buildCategoryList() {
+    return Obx(() {
+      if (controller.foodCategoryList.isEmpty) return const SizedBox();
+
+      return SizedBox(
+        height: 50,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemCount: controller.foodCategoryList.length + 1,
+          separatorBuilder: (_, __) => const SizedBox(width: 8),
+          itemBuilder: (context, index) {
+            String? catId;
+            String catName;
+
+            if (index == 0) {
+              catId = '';
+              catName = "All";
+            } else {
+              final cat = controller.foodCategoryList[index - 1];
+              catId = cat.id;
+              catName = cat.name ?? "";
+            }
+
+            final isSelected = controller.selectedCategoryId.value == catId;
+
+            return Obx(() {
+              // Re-calculate count inside Obx to update when cart changes
+              int currentCount = 0;
+              if (index == 0) {
+                currentCount =
+                    controller.cart.fold(0, (sum, item) => sum + item.quantity);
+              } else {
+                currentCount = controller.cart
+                    .where((item) => item.categoryId == catId)
+                    .fold(0, (sum, item) => sum + item.quantity);
+              }
+
+              return GestureDetector(
+                onTap: () {
+                  controller.selectedCategoryId.value = catId!;
+                  controller.getMenuList(
+                    categoryId: catId.isEmpty ? null : catId,
+                  );
+                },
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 8),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: isSelected ? AppColors.primary : Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: isSelected
+                              ? AppColors.primary
+                              : Colors.grey.shade300,
+                        ),
+                      ),
+                      child: Text(
+                        catName,
+                        style: TextStyle(
+                          color: isSelected ? Colors.white : Colors.black,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    if (currentCount > 0)
+                      Positioned(
+                        top: -5,
+                        right: -5,
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: const BoxDecoration(
+                            color: Colors.red,
+                            shape: BoxShape.circle,
+                          ),
+                          constraints: const BoxConstraints(
+                            minWidth: 16,
+                            minHeight: 16,
+                          ),
+                          child: Center(
+                            child: Text(
+                              '$currentCount',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            });
+          },
+        ),
+      );
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -307,6 +417,8 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
                         name: item.name,
                         imageUrls: item.imageUrls,
                         variants: [variant],
+                        categoryId: item
+                            .categoryId, // item here is MenuItem, so this is correct (Category?)
                       ),
                     );
                   }
@@ -537,6 +649,9 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
                               imageUrls: item.imageUrls,
                               variants:
                                   item.variant != null ? [item.variant!] : null,
+                              categoryId: item.categoryId != null
+                                  ? Category(id: item.categoryId)
+                                  : null,
                             ),
                           );
                         },
@@ -548,6 +663,9 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
                               imageUrls: item.imageUrls,
                               variants:
                                   item.variant != null ? [item.variant!] : null,
+                              categoryId: item.categoryId != null
+                                  ? Category(id: item.categoryId)
+                                  : null,
                             ),
                           );
                         },

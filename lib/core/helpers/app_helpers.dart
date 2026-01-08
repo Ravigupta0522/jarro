@@ -29,7 +29,7 @@ class Helpers {
       snackPosition: isDesktop ? SnackPosition.TOP : SnackPosition.BOTTOM,
       maxWidth: isDesktop ? width * .5 : width,
       mainButton: InkWell(
-        onTap: Get.back,
+        onTap: () => Get.closeCurrentSnackbar(),
         child: Container(
           width: 30,
           height: 30,

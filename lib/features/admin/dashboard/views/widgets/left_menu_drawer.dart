@@ -1,10 +1,11 @@
 import 'package:vfoods/features/admin/feedback/views/admin_feedback.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/features/admin/manual_bill/manual_bill.dart';
+import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
 import 'package:vfoods/features/admin/settings/settings.dart';
 import 'package:vfoods/features/admin/analytics/controller/analytics_controller.dart';
 import 'package:vfoods/features/admin/categories/views/categories.dart';
-import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
+
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/orders.dart';
 import 'package:vfoods/features/admin/subscription/controller/subscription_controller.dart';

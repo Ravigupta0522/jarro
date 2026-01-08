@@ -56,7 +56,7 @@ class Header extends StatelessWidget {
   final bool center;
   final bool end;
 
-  const Header(this.text, {this.center = false, this.end = false});
+  const Header(this.text, {super.key, this.center = false, this.end = false});
 
   @override
   Widget build(BuildContext context) {

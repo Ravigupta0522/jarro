@@ -7,10 +7,19 @@ class AddTableScreen extends GetView<TablesController> {
 
   @override
   Widget build(BuildContext context) {
-    return AppScaffold(body: LayoutBuilder(
-      builder: (context, constraints) {
-        return const AddTableContent();
+    return PopScope(
+      canPop: true,
+      onPopInvoked: (didPop) async {
+        if (didPop) {
+          await Future.delayed(const Duration(milliseconds: 300));
+          controller.resetController();
+        }
       },
-    ));
+      child: AppScaffold(body: LayoutBuilder(
+        builder: (context, constraints) {
+          return const AddTableContent();
+        },
+      )),
+    );
   }
 }

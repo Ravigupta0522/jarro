@@ -9,6 +9,7 @@ class CartMenuItem {
   int quantity = 0;
   double price = 0.0;
   int preparationTime = 0;
+  String? categoryId; // Added categoryId
 
   CartMenuItem({
     this.id,
@@ -19,6 +20,7 @@ class CartMenuItem {
     this.quantity = 0,
     this.price = 0.0,
     this.preparationTime = 0,
+    this.categoryId,
   });
 
   factory CartMenuItem.fromJson(Map<String, dynamic> json) => CartMenuItem(

@@ -150,59 +150,6 @@ Widget orderItemRow(item) {
   );
 }
 
-Widget _orderItemRow(item) {
-  final qty = item.quantity ?? 0;
-  final price = item.priceAtOrderTime ?? 0;
-
-  return Container(
-    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-    decoration: const BoxDecoration(
-      border: Border(bottom: BorderSide(color: AppColors.grey300)),
-    ),
-    child: Row(
-      children: [
-        Expanded(
-          flex: 3,
-          child: Text(
-            item.menuItemId?.name ?? '',
-            style: f14SemiboldBlack,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        Expanded(
-          flex: 2,
-          child: Text(
-            item.variantLabel ?? '-',
-            style: f14RegularGrey,
-          ),
-        ),
-        Expanded(
-          flex: 1,
-          child: Center(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppColors.grey200,
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Text("$qty", style: f14SemiboldBlack),
-            ),
-          ),
-        ),
-        Expanded(
-          flex: 2,
-          child: Text(
-            "₹${qty * price}",
-            textAlign: TextAlign.end,
-            style: f14SemiboldBlack,
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
 // ===================== RIGHT =====================
 Widget _rightColumn(AdminOrderController controller) {
   return Column(
