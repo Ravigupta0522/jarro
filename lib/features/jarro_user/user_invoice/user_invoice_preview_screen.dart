@@ -890,8 +890,8 @@ class UserInvoicePreviewScreen extends StatelessWidget {
                   bottom: BorderSide(width: 1),
                 ),
               ),
-              child: Row(
-                children: const [
+              child: const Row(
+                children: [
                   Expanded(
                     flex: 4,
                     child: Text(

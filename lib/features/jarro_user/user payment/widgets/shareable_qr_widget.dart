@@ -1,6 +1,5 @@
 import 'package:vfoods/features/jarro_user/user%20payment/controller/payment_controller.dart';
 import '../../../../core/helpers/exports.dart';
-import '../../../../core/helpers/constants.dart';
 
 /// Shareable QR widget - used for capture and share
 /// This widget has blue gradient background like table QR

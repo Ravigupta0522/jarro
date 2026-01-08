@@ -4,8 +4,6 @@ import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 
-import '../../../../core/helpers/constants.dart';
-
 class TableCardWidget extends GetWidget<TablesController> {
   final TableModel table;
   const TableCardWidget({super.key, required this.table});

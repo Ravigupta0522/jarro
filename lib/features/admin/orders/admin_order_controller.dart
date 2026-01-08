@@ -8,7 +8,7 @@ import 'package:vfoods/core/models/response_model/admin_order/create_invoice_res
 import 'package:vfoods/core/models/response_model/admin_order/get_invoice_res.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
 import 'package:vfoods/features/admin/invoice/create_invoice.dart';
-import 'package:vfoods/features/admin/invoice/invoice_preview_screen.dart';
+import 'package:vfoods/features/admin/invoice/views/invoice_preview_screen.dart';
 
 class AdminOrderController extends GetxController {
   final apiService = DioClient().apiService;
@@ -306,9 +306,12 @@ class AdminOrderController extends GetxController {
             );
 
             // Navigate to preview screen
-            Get.to(() => AdminInvoicePreviewScreen(
-                  invoiceResponse: invoiceResponseData,
-                ));
+            Get.to(
+              () => AdminInvoicePreviewScreen(
+                invoiceResponse: invoiceResponseData,
+              ),
+              binding: BindingsBuilder.put(() => AdminInvoiceController()),
+            );
           } else {
             Helpers.showSnackBar('Invoice not found');
           }

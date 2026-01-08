@@ -403,7 +403,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
             SizedBox(
               width: double.infinity,
               child: PrimaryButton(
-                  text: "Upgrade",
+                  text: "Contact Us",
                   onPressed: () {
                     _showContactDialog(context);
                   }),
@@ -461,7 +461,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
             ),
             child: Row(
               children: [
-                Icon(
+                const Icon(
                   Icons.access_time_rounded,
                   size: 14,
                   color: AppColors.dangerRed,
@@ -570,7 +570,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
               SizedBox(
                 width: double.infinity,
                 child: PrimaryButton(
-                  text: AppStrings.ok,
+                  text: AppStrings.done,
                   onPressed: () => Get.back(),
                 ),
               ),
