@@ -3,7 +3,7 @@ name: Deploy to Firebase Hosting
 on:
   push:
     branches:
-      - main  # Change this if you want to trigger on another branch
+      - develop  # Changed from main to deploy only dev flutter web
   workflow_dispatch:
 
 permissions:
@@ -36,4 +36,5 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VFOODS88 }}
           projectId: vfoods88
+          target: dev
           channelId: live
