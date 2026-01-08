@@ -1,11 +1,11 @@
 {
-    "name": "vfoods",
-    "short_name": "vfoods",
+    "name": "JARRO - Scan Order Eat",
+    "short_name": "JARRO",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#FF6B35",
+    "description": "Experience seamless restaurant ordering and management with QR code technology. Scan, order, and enjoy!",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

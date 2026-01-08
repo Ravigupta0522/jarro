@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart'
@@ -5,9 +6,15 @@ import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart'
     as res;
-import 'package:vfoods/features/admin/invoice/invoice_preview_screen.dart';
+import 'package:vfoods/features/admin/invoice/views/invoice_preview_screen.dart';
 import 'package:vfoods/features/admin/invoice/utils/common_invoice_pdf_utils.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'dart:ui' as ui;
+import 'package:flutter/rendering.dart';
+import 'package:dio/dio.dart' as dio;
+import 'package:printing/printing.dart';
+import 'package:vfoods/core/services/web_share_service.dart';
+import 'package:vfoods/features/admin/invoice/utils/invoice_pdf_helper.dart';
 
 class AdminInvoiceController extends GetxController {
   final apiService = DioClient().apiService;
@@ -29,21 +36,14 @@ class AdminInvoiceController extends GetxController {
   RxString selectedPaymentMethod = 'Cash'.obs;
   RxBool loading = false.obs;
   RxBool hasInvoice = false.obs;
-  RxInt refreshTrigger = 0.obs; // Add this to trigger UI updates
+  RxInt refreshTrigger = 0.obs;
+
+  // WhatsApp Cooldown
+  RxBool isWhatsAppCooldown = false.obs;
+  RxInt whatsappCooldownSeconds = 0.obs;
+  Timer? _cooldownTimer;
 
   AdminOrder? order;
-
-  // Rx<req.Charges> charges = req.Charges(
-  //   subTotal: 0,
-  //   serviceCharge: 0,
-  //   tableCharge: 0,
-  //   discount: 0,
-  //   taxes: [
-  //     req.Tax(name: "GST", percentage: 5, amount: 0),
-  //     req.Tax(name: "Service Tax", percentage: 2, amount: 0),
-  //   ],
-  //   grandTotal: 0,
-  // ).obs;
 
   @override
   void onInit() {
@@ -72,6 +72,7 @@ class AdminInvoiceController extends GetxController {
     ]) {
       c.dispose();
     }
+    _cooldownTimer?.cancel();
     super.onClose();
   }
 
@@ -168,7 +169,10 @@ class AdminInvoiceController extends GetxController {
       // Refresh orders list to get updated status from backend
       await _refreshOrders();
 
-      Get.off(() => AdminInvoicePreviewScreen(invoiceResponse: response));
+      Get.off(
+        () => AdminInvoicePreviewScreen(invoiceResponse: response),
+        binding: BindingsBuilder.put(() => AdminInvoiceController()),
+      );
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
@@ -234,6 +238,154 @@ class AdminInvoiceController extends GetxController {
     } catch (_) {}
   }
 
+  // -------------------- WhatsApp Invoice --------------------
+
+  /// Capture invoice widget as image
+  Future<Uint8List?> captureInvoiceAsImage(GlobalKey invoiceKey) async {
+    try {
+      // Show loading dialog
+      Get.dialog(
+        const Center(
+          child: Card(
+            child: Padding(
+              padding: EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(height: 16),
+                  Text('Preparing invoice...'),
+                ],
+              ),
+            ),
+          ),
+        ),
+        barrierDismissible: false,
+      );
+
+      // Wait a bit for the widget to render
+      await Future.delayed(const Duration(milliseconds: 500));
+
+      // Find the RenderRepaintBoundary
+      final boundary = invoiceKey.currentContext?.findRenderObject()
+          as RenderRepaintBoundary?;
+
+      if (boundary == null) {
+        throw Exception('Could not capture invoice');
+      }
+
+      // Capture the image
+      final image = await boundary.toImage(pixelRatio: 3.0);
+      final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+
+      // Close loading dialog
+      Get.back();
+
+      if (byteData == null) {
+        throw Exception('Failed to convert image to bytes');
+      }
+
+      return byteData.buffer.asUint8List();
+    } catch (e) {
+      // Close loading dialog if open
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+      Helpers.showSnackBar('Failed to capture invoice: $e');
+      return null;
+    }
+  }
+
+  /// Send invoice via WhatsApp
+  Future<void> sendInvoiceViaWhatsApp(
+    res.Invoice? invoice,
+    GlobalKey invoiceKey,
+  ) async {
+    if (invoice == null) {
+      Helpers.showSnackBar('No invoice data available');
+      return;
+    }
+
+    if (isWhatsAppCooldown.value) {
+      Helpers.showSnackBar(
+          'Please wait ${whatsappCooldownSeconds.value} seconds before sending again');
+      return;
+    }
+
+    try {
+      // Capture invoice as image
+      final imageBytes = await captureInvoiceAsImage(invoiceKey);
+      if (imageBytes == null) return;
+
+      // Show sending dialog
+      Get.dialog(
+        const Center(
+          child: Card(
+            child: Padding(
+              padding: EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(height: 16),
+                  Text('Sending invoice via WhatsApp...'),
+                ],
+              ),
+            ),
+          ),
+        ),
+        barrierDismissible: false,
+      );
+
+      // Prepare multipart file
+      final multipartFile = dio.MultipartFile.fromBytes(
+        imageBytes,
+        filename: 'invoice_${invoice.id}.png',
+        contentType: MediaType('image', 'png'),
+      );
+
+      // Call API
+      // Format mobile number: Add +91 if length is 10
+      String mobile = invoice.user?.mobile ?? '';
+      if (mobile.length == 10) {
+        mobile = '+91$mobile';
+      }
+
+      // Use order number from order object if available, otherwise use invoice ID
+      String orderNo = order?.orderNumber ?? invoice.id ?? '';
+
+      // Call API
+      final response = await apiService.sendInvoiceOnWhatsapp(
+        mobile,
+        invoice.user?.name ?? 'Customer',
+        orderNo,
+        invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00',
+        [multipartFile],
+      );
+
+      // Close loading dialog
+      Get.back();
+
+      if (response.success == true) {
+        Helpers.showSnackBar(
+          response.message ?? 'Invoice sent successfully via WhatsApp',
+        );
+        _startWhatsAppCooldown();
+      } else {
+        Helpers.showSnackBar(
+          response.message ?? 'Failed to send invoice',
+        );
+      }
+    } catch (e) {
+      // Close loading dialog if open
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+      Helpers.showSnackBar('Error sending invoice: $e');
+      debugPrint('WhatsApp send error: $e');
+    }
+  }
+
   void resetForm() {
     userNameCtrl.clear();
     userMobileCtrl.clear();
@@ -242,5 +394,140 @@ class AdminInvoiceController extends GetxController {
     itemPriceCtrls.clear();
     itemTotalCtrls.clear();
     selectedPaymentMethod('Cash');
+  }
+
+  void _startWhatsAppCooldown() {
+    isWhatsAppCooldown.value = true;
+    whatsappCooldownSeconds.value = 300; // 5 minutes
+    _cooldownTimer?.cancel();
+    _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (whatsappCooldownSeconds.value > 0) {
+        whatsappCooldownSeconds.value--;
+      } else {
+        isWhatsAppCooldown.value = false;
+        timer.cancel();
+      }
+    });
+  }
+
+  // -------------------- Invoice Actions (Print, Share, Download) --------------------
+
+  Future<Uint8List?> _generatePdfWithLoading(res.Invoice? invoice) async {
+    try {
+      // Show loading dialog
+      Get.dialog(
+        const Center(
+          child: Card(
+            child: Padding(
+              padding: EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(height: 16),
+                  Text('Generating PDF...'),
+                ],
+              ),
+            ),
+          ),
+        ),
+        barrierDismissible: false,
+      );
+
+      // Generate PDF
+      final pdfData = await InvoicePdfHelper.generatePdf(invoice);
+
+      // Close loading dialog
+      Get.back();
+
+      return pdfData;
+    } catch (e) {
+      // Close loading dialog if open
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+      Helpers.showSnackBar('Failed to generate PDF: $e');
+      return null;
+    }
+  }
+
+  Future<void> printInvoice(res.Invoice? invoice) async {
+    final pdfData = await _generatePdfWithLoading(invoice);
+    if (pdfData != null) {
+      await Printing.layoutPdf(
+        onLayout: (format) async => pdfData,
+      );
+    }
+  }
+
+  Future<void> shareInvoice(res.Invoice? invoice) async {
+    final pdfData = await _generatePdfWithLoading(invoice);
+    if (pdfData != null) {
+      final filename = 'invoice_${invoice?.id}.pdf';
+
+      // Use Web Share API on web platform
+      if (kIsWeb) {
+        final success = await WebShareService.sharePdf(
+          bytes: pdfData,
+          filename: filename,
+        );
+        if (!success) {
+          Helpers.showSnackBar('Failed to share invoice');
+        }
+      } else {
+        // Use printing package on mobile/desktop apps
+        await Printing.sharePdf(
+          bytes: pdfData,
+          filename: filename,
+        );
+      }
+    }
+  }
+
+  Future<void> downloadInvoice(res.Invoice? invoice) async {
+    final pdfData = await _generatePdfWithLoading(invoice);
+    if (pdfData != null) {
+      final filename = 'invoice_${invoice?.id}.pdf';
+
+      if (kIsWeb) {
+        // Show loading while download happens
+        Get.dialog(
+          const Center(
+            child: Card(
+              child: Padding(
+                padding: EdgeInsets.all(24.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CircularProgressIndicator(),
+                    SizedBox(height: 16),
+                    Text('Downloading...'),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          barrierDismissible: false,
+        );
+
+        await Future.delayed(const Duration(milliseconds: 300));
+
+        WebShareService.downloadPdf(
+          bytes: pdfData,
+          filename: filename,
+        );
+
+        Get.back();
+      } else {
+        // Use printing package on mobile/desktop apps
+        await Printing.sharePdf(
+          bytes: pdfData,
+          filename: filename,
+        );
+      }
+      if (!Helpers.isMobile) {
+        Helpers.showSnackBar('Invoice downloaded');
+      }
+    }
   }
 }

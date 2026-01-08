@@ -19,6 +19,7 @@ class AppStrings {
   static const String yes = "Yes";
   static const String no = "No";
   static const String ok = "OK";
+  static const String done = "Done";
   static const String deleteConfirmMessage = 'Are you sure you want to delete';
   static const String passwordChangedMessage =
       'Your Password changed successfully. Please Login with your new password. your new password is ';

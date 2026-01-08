@@ -2,7 +2,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 import 'package:vfoods/features/admin/invoice/create_invoice.dart';
-import 'package:vfoods/features/admin/invoice/invoice_preview_screen.dart';
+import 'package:vfoods/features/admin/invoice/views/invoice_preview_screen.dart';
 import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 
 class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
@@ -366,9 +366,13 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                         );
 
                         // Navigate directly to preview screen
-                        Get.to(() => AdminInvoicePreviewScreen(
-                              invoiceResponse: invoiceResponse,
-                            ));
+                        Get.to(
+                          () => AdminInvoicePreviewScreen(
+                            invoiceResponse: invoiceResponse,
+                          ),
+                          binding: BindingsBuilder.put(
+                              () => AdminInvoiceController()),
+                        );
                       } else {
                         Helpers.showSnackBar('Invoice not found');
                       }

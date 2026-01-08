@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
-import 'package:vfoods/features/admin/invoice/widgets/invoice_textfield.dart';
+import 'package:vfoods/features/admin/invoice/views/widgets/invoice_textfield.dart';
 
 class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   CreateInvoiceScreen({super.key});

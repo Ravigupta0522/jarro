@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:vfoods/core/models/common_response.dart';
-import 'package:vfoods/core/helpers/constants.dart';
 import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
 import 'package:vfoods/core/models/request_model/auth/verify_otp_requset.dart';
 import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart';
@@ -55,6 +54,7 @@ import '../../core/models/response_model/analytics/revenue_analytics.dart';
 import '../../core/models/response_model/analytics/order_analytics.dart';
 import '../../core/models/response_model/analytics/payment_stats.dart';
 import '../../core/models/response_model/analytics/hourly_trends.dart';
+import '../../core/models/response_model/whatsapp/whatsapp_invoice_response.dart';
 
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
@@ -401,5 +401,15 @@ abstract class ApiService {
   Future<CommonResponse> markNotificationAsRead(
     @Path("id") String notificationId,
     @Body() Map<String, dynamic> body,
+  );
+
+  @POST("/api/whatsapp/send-invoice")
+  @MultiPart()
+  Future<WhatsappInvoiceResponse> sendInvoiceOnWhatsapp(
+    @Part(name: "customerMobile") String customerMobile,
+    @Part(name: "customerName") String customerName,
+    @Part(name: "orderNumber") String orderNumber,
+    @Part(name: "totalAmount") String totalAmount,
+    @Part(name: "invoiceImage") List<MultipartFile> invoiceImage,
   );
 }

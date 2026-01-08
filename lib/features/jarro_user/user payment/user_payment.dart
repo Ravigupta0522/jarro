@@ -2,7 +2,6 @@ import 'package:vfoods/features/jarro_user/user%20payment/controller/payment_con
 import 'package:vfoods/features/jarro_user/user%20payment/widgets/payment_submission_form.dart';
 import 'package:vfoods/features/jarro_user/user%20payment/widgets/shareable_qr_widget.dart';
 import '../../../core/helpers/exports.dart';
-import '../../../core/helpers/constants.dart';
 
 class UserPaymentScreen extends GetView<UserPaymentController> {
   const UserPaymentScreen({super.key});
