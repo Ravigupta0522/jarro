@@ -13,9 +13,7 @@ class _ApiService implements ApiService {
     this._dio, {
     this.baseUrl,
     this.errorLogger,
-  }) {
-    baseUrl ??= 'https://dev-api.jarro.in';
-  }
+  });
 
   final Dio _dio;
 

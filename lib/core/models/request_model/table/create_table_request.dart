@@ -12,7 +12,6 @@ String createTableRequestToJson(CreateTableRequest data) =>
 
 class CreateTableRequest {
   String tableNumber;
-  String? qrCode;
   String? location;
   String status;
   int capacity;
@@ -21,7 +20,6 @@ class CreateTableRequest {
 
   CreateTableRequest({
     required this.tableNumber,
-    this.qrCode,
     this.location,
     required this.status,
     required this.capacity,
@@ -32,7 +30,6 @@ class CreateTableRequest {
   factory CreateTableRequest.fromJson(Map<String, dynamic> json) =>
       CreateTableRequest(
         tableNumber: json["tableNumber"],
-        qrCode: json["qrCode"],
         location: json["location"],
         status: json["status"],
         capacity: json["capacity"],
@@ -44,11 +41,10 @@ class CreateTableRequest {
 
   Map<String, dynamic> toJson() => {
         "tableNumber": tableNumber,
-        "qrCode": qrCode,
         "location": location,
         "status": status,
         "capacity": capacity,
-        "pricePerHour": pricePerHour,
+        if (pricePerHour != null) "pricePerHour": pricePerHour,
         "amenities": amenities,
       };
 }

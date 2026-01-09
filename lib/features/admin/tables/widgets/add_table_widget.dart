@@ -17,14 +17,15 @@ class AddTableContent extends GetView<TablesController> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Row(
+              const Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
+                  Text(
                     AppStrings.addTables,
                     style: f22SemiboldPrimary,
                   ),
-                  const Spacer(),
-                  _importButton()
+                  // const Spacer(),
+                  // _importButton()
                 ],
               ),
               verticalSpace20,

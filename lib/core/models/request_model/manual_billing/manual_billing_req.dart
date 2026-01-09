@@ -17,12 +17,18 @@ class ManualBillingRequest {
   String? restaurantId;
   String? tableId;
   List<Item>? items;
+  double? discount;
+  String? discountType;
+  String? paymentMethod;
 
   ManualBillingRequest({
     this.user,
     this.restaurantId,
     this.tableId,
     this.items,
+    this.discount,
+    this.discountType,
+    this.paymentMethod,
   });
 
   factory ManualBillingRequest.fromJson(Map<String, dynamic> json) =>
@@ -33,6 +39,9 @@ class ManualBillingRequest {
         items: json["items"] == null
             ? []
             : List<Item>.from(json["items"]!.map((x) => Item.fromJson(x))),
+        discount: json["discount"]?.toDouble(),
+        discountType: json["discountType"],
+        paymentMethod: json["paymentMethod"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -42,6 +51,9 @@ class ManualBillingRequest {
         "items": items == null
             ? []
             : List<dynamic>.from(items!.map((x) => x.toJson())),
+        "discount": discount,
+        "discountType": discountType,
+        "paymentMethod": paymentMethod,
       };
 }
 

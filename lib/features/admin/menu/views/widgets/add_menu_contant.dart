@@ -44,6 +44,7 @@ class AddMenuContent extends GetView<AppMenuController> {
   /// Top action with title + bulk import button
   Widget _topActionButton() {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Obx(() => Text(
               controller.isEditMode.value
@@ -51,15 +52,15 @@ class AddMenuContent extends GetView<AppMenuController> {
                   : AppStrings.addMenu,
               style: f22SemiboldPrimary,
             )),
-        const Spacer(),
-        SizedBox(
-          width: 100,
-          height: 30,
-          child: PrimaryButton(
-            onPressed: _importMenuExcel,
-            text: AppStrings.import,
-          ),
-        ),
+        // const Spacer(),
+        // SizedBox(
+        //   width: 100,
+        //   height: 30,
+        //   child: PrimaryButton(
+        //     onPressed: _importMenuExcel,
+        //     text: AppStrings.import,
+        //   ),
+        // ),
       ],
     );
   }

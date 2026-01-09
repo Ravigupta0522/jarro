@@ -8,8 +8,9 @@ class ConfirmationDialog extends StatelessWidget {
     this.message = AppStrings.confirmationMessage,
     this.confirmText = AppStrings.yes,
     this.cancelText = AppStrings.no,
-    this.confirmColor = AppColors.primary,
-    this.cancelColor = AppColors.red,
+    this.confirmColor = AppColors.red,
+    this.icon = Icons.priority_high_rounded,
+    this.iconColor = AppColors.red,
   });
 
   final VoidCallback onConfirm;
@@ -18,64 +19,102 @@ class ConfirmationDialog extends StatelessWidget {
   final String confirmText;
   final String cancelText;
   final Color confirmColor;
-  final Color cancelColor;
+  final IconData icon;
+  final Color iconColor;
 
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      backgroundColor: Colors.transparent,
+      elevation: 0,
       child: Container(
-        padding: const EdgeInsets.all(16),
-        width: Helpers.isDesktop ? 400 : double.infinity,
+        width: 380, // Fixed width for nice presentation
+        padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.black.withOpacity(0.15),
+              blurRadius: 20,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            headerText(),
-            const SizedBox(height: 10),
-            messageText(),
-            const SizedBox(height: 20),
-            actionButtons(),
+            // Icon Badge
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: iconColor.withOpacity(0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 32, color: iconColor),
+            ),
+
+            verticalSpace20,
+
+            // Title
+            Text(
+              title,
+              style: f20BoldBlack,
+              textAlign: TextAlign.center,
+            ),
+
+            verticalSpace8,
+
+            // Message
+            Text(
+              message,
+              style: f14RegularGrey,
+              textAlign: TextAlign.center,
+            ),
+
+            verticalSpace24,
+
+            // Buttons
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Get.back(),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      side: BorderSide(color: AppColors.grey.withOpacity(0.3)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      foregroundColor: AppColors.black,
+                    ),
+                    child: Text(cancelText, style: f14BoldBlack),
+                  ),
+                ),
+                horizontalSpace12,
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Get.back();
+                      onConfirm();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: confirmColor,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text(confirmText, style: f14BoldWhite),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),
-    );
-  }
-
-  Text headerText() {
-    return Text(
-      title,
-      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-      textAlign: TextAlign.center,
-    );
-  }
-
-  Text messageText() {
-    return Text(
-      message,
-      style: const TextStyle(fontSize: 16),
-      textAlign: TextAlign.center,
-    );
-  }
-
-  Row actionButtons() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        OutlinedPrimaryButton(
-          onPressed: Get.back,
-          text: cancelText,
-          width: 80,
-        ),
-        PrimaryButton(
-          width: 80,
-          onPressed: () {
-            Get.back();
-            onConfirm();
-          },
-          text: confirmText,
-          backgroundColor: confirmColor,
-        ),
-      ],
     );
   }
 }

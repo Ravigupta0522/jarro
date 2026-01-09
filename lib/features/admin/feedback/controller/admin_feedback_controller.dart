@@ -36,12 +36,12 @@ class AdminFeedbackController extends GetxController {
         limit: limit(),
       );
 
-      feedbackList(res.data.feedbacks);
-      stats(res.data.stats);
-      totalItem(res.data.pagination.totalCount);
-      totalPage(res.data.pagination.totalPages);
-      currentPage(res.data.pagination.page);
-      limit(res.data.pagination.limit);
+      feedbackList(res.data?.feedbacks ?? []);
+      stats(res.data?.stats);
+      totalItem(res.data?.pagination?.totalCount ?? 0);
+      totalPage(res.data?.pagination?.totalPages ?? 0);
+      currentPage(res.data?.pagination?.page ?? 1);
+      limit(res.data?.pagination?.limit ?? 20);
       loading(false);
 
       log("Feedback fetched: ${feedbackList.length}");

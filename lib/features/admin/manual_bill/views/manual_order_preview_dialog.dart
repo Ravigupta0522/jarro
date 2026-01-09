@@ -1,6 +1,4 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
-import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 
 class ManualOrderPreviewDialog extends GetView<ManualBillController> {
@@ -11,491 +9,297 @@ class ManualOrderPreviewDialog extends GetView<ManualBillController> {
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Container(
-        width: Helpers.isMobile ? Helpers.width * 0.9 : 500,
-        constraints: BoxConstraints(
-          maxHeight: Helpers.height * 0.85,
-        ),
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text("Order Preview", style: f20BoldBlack),
-                IconButton(
-                  onPressed: () => Get.back(),
-                  icon: const Icon(Icons.close),
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                ),
-              ],
-            ),
-            const Divider(),
-            verticalSpace10,
-
-            // Table Info (Fixed)
-            _buildTableInfo(),
-            verticalSpace15,
-
-            // Scrollable Section (Customer Details + Cart Items)
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // User Details Section
-                    _buildUserDetailsSection(),
-                    verticalSpace15,
-
-                    // Cart Items
-                    const Text("Order Items", style: f16BoldBlack),
-                    verticalSpace10,
-                    _buildCartList(),
-                  ],
-                ),
-              ),
-            ),
-            verticalSpace10,
-
-            // Total (Fixed at bottom)
-            const Divider(),
-            verticalSpace10,
-            _buildTotalSection(),
-            verticalSpace15,
-
-            // Place Order Button (Fixed at bottom)
-            SizedBox(
-              width: double.infinity,
-              child: PrimaryButton(
-                onPressed: () {
-                  Get.back(); // Close dialog
-                  controller.createManualBilling();
-                },
-                text: "Place Order",
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTableInfo() {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.primary.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.primary.withOpacity(0.3)),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.table_restaurant,
-              color: AppColors.primary, size: 24),
-          horizontalSpace10,
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  controller.selectedTable.value?.tableNumber ?? "Table",
-                  style: f16BoldBlack,
-                ),
-                Text(
-                  "Location: ${controller.selectedTable.value?.location ?? 'N/A'}",
-                  style: f12RegularGrey,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildUserDetailsSection() {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade50,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey.shade300),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text("Customer Details", style: f14BoldBlack),
-          verticalSpace10,
-
-          // Name Field
-          TextField(
-            controller: controller.userNameController,
-            decoration: InputDecoration(
-              labelText: "Customer Name",
-              hintText: "Enter customer name (optional)",
-              prefixIcon: const Icon(Icons.person_outline, size: 20),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-            ),
-          ),
-          verticalSpace10,
-
-          // Mobile Field
-          TextField(
-            controller: controller.userMobileController,
-            keyboardType: TextInputType.phone,
-            maxLength: 10,
-            decoration: InputDecoration(
-              labelText: "Mobile Number",
-              hintText: "Enter mobile number (optional)",
-              prefixIcon: const Icon(Icons.phone_outlined, size: 20),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-              counterText: "",
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCartList() {
-    return Obx(() {
-      if (controller.cart.isEmpty) {
-        // Auto-close dialog if cart becomes empty
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (Get.isDialogOpen ?? false) {
-            Get.back();
-          }
-        });
-        return const Center(
+        width: 500,
+        padding: const EdgeInsets.all(24),
+        child: SingleChildScrollView(
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.shopping_cart_outlined, size: 48, color: Colors.grey),
-              SizedBox(height: 10),
-              Text("Cart is empty", style: f14RegularGrey),
-            ],
-          ),
-        );
-      }
-
-      return ListView.separated(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: controller.cart.length,
-        separatorBuilder: (_, __) => Divider(color: Colors.grey.shade200),
-        itemBuilder: (_, index) {
-          final item = controller.cart[index];
-          return _buildCartItem(item);
-        },
-      );
-    });
-  }
-
-  Widget _buildCartItem(CartMenuItem item) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Image
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: Image.network(
-              item.imageUrls?.first ?? "",
-              width: 60,
-              height: 60,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Container(
-                width: 60,
-                height: 60,
-                color: Colors.grey.shade200,
-                child: const Icon(Icons.fastfood, color: Colors.grey),
-              ),
-            ),
-          ),
-          horizontalSpace10,
-
-          // Item Details
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.name ?? "",
-                  style: f14BoldBlack,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                verticalSpace3,
-                Row(
-                  children: [
-                    Text(
-                      "₹${item.price.toInt()}",
-                      style: f12RegularGrey,
-                    ),
-                    horizontalSpace5,
-                    if (item.variant != null)
-                      GestureDetector(
-                        onTap: () {
-                          // Get original menu item to show all variants
-                          final menuItem = controller.menuList.firstWhereOrNull(
-                            (m) => m.id == item.id,
-                          );
-                          if (menuItem != null) {
-                            _showVariantBottomSheet(menuItem, item.variant);
-                          }
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: AppColors.primary.withOpacity(0.1),
-                            borderRadius: BorderRadius.circular(4),
-                            border: Border.all(
-                              color: AppColors.primary.withOpacity(0.3),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                item.variant!.label ?? "",
-                                style: f10RegularGrey.copyWith(
-                                    color: AppColors.primary),
-                              ),
-                              const SizedBox(width: 2),
-                              const Icon(
-                                Icons.arrow_drop_down,
-                                size: 14,
-                                color: AppColors.primary,
-                              ),
-                            ],
-                          ),
-                        ),
+              // Header
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    "Collect Payment & Generate Invoice",
+                    style: f20BoldBlack,
+                  ),
+                  IconButton(
+                    onPressed: () => Get.back(),
+                    icon: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Colors.grey.shade300),
                       ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-
-          horizontalSpace10,
-
-          // Quantity Controls & Price
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              // Quantity Counter
-              Container(
-                height: 32,
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.primary),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Decrease Button
-                    InkWell(
-                      onTap: () {
-                        final menuItem = controller.menuList.firstWhereOrNull(
-                          (m) => m.id == item.id,
-                        );
-                        if (menuItem != null) {
-                          controller.decreaseItem(menuItem);
-                        }
-                      },
-                      child: Container(
-                        width: 32,
-                        height: 32,
-                        alignment: Alignment.center,
-                        child: const Icon(
-                          Icons.remove,
-                          size: 16,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ),
-
-                    // Quantity Display
-                    Container(
-                      constraints: const BoxConstraints(minWidth: 32),
-                      alignment: Alignment.center,
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Text(
-                        '${item.quantity}',
-                        style: f14BoldPrimary,
-                      ),
-                    ),
-
-                    // Increase Button
-                    InkWell(
-                      onTap: () {
-                        final menuItem = controller.menuList.firstWhereOrNull(
-                          (m) => m.id == item.id,
-                        );
-                        if (menuItem != null) {
-                          controller.addItem(menuItem);
-                        }
-                      },
-                      child: Container(
-                        width: 32,
-                        height: 32,
-                        alignment: Alignment.center,
-                        child: const Icon(
-                          Icons.add,
-                          size: 16,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              verticalSpace5,
-
-              // Total Price
-              Text(
-                "₹${(item.price.toInt() * item.quantity)}",
-                style: f14BoldPrimary,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTotalSection() {
-    return Obx(() {
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text("Total Amount", style: f18BoldBlack),
-          Text(
-            "₹${controller.totalAmount}",
-            style: f18BoldPrimary,
-          ),
-        ],
-      );
-    });
-  }
-
-  // Show variant selection bottom sheet
-  void _showVariantBottomSheet(MenuItem item, MenuVariants? currentVariant) {
-    Get.bottomSheet(
-      Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  "Select Variant",
-                  style: f18BoldBlack,
-                ),
-                IconButton(
-                  onPressed: () => Get.back(),
-                  icon: const Icon(Icons.close),
-                ),
-              ],
-            ),
-            verticalSpace10,
-            Text(
-              item.name ?? "",
-              style: f16RegularGrey,
-            ),
-            verticalSpace20,
-
-            // Variant List
-            ...?item.variants?.map((variant) {
-              final isSelected = currentVariant?.label == variant.label;
-
-              return GestureDetector(
-                onTap: () {
-                  // Change variant in cart
-                  controller.changeVariant(item.id!, variant);
-                  Get.back();
-                },
-                child: Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? AppColors.primary.withOpacity(0.1)
-                        : Colors.grey.shade50,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color:
-                          isSelected ? AppColors.primary : Colors.grey.shade300,
-                      width: isSelected ? 2 : 1,
+                      child: const Icon(Icons.close, size: 20),
                     ),
                   ),
-                  child: Row(
+                ],
+              ),
+              verticalSpace20,
+
+              // 1. Items Net Total
+              _buildSummaryRow(
+                "Items Net Total",
+                "₹${controller.itemTotal.toStringAsFixed(2)}",
+                isBold: true,
+              ),
+              verticalSpace10,
+
+              // 2. Dynamic Charges List
+              Obx(
+                () => Column(
+                  children: controller.chargesList.map(
+                    (charge) {
+                      double amount = 0;
+                      if (charge.type == 'percentage') {
+                        amount =
+                            (controller.itemTotal * (charge.value ?? 0) / 100);
+                      } else {
+                        amount = (charge.value ?? 0).toDouble();
+                      }
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                SizedBox(
+                                  height: 24,
+                                  width: 24,
+                                  child: Checkbox(
+                                    value: charge.isActive ?? false,
+                                    onChanged: (val) {
+                                      charge.isActive = val;
+                                      controller.chargesList.refresh();
+                                    },
+                                    activeColor: AppColors.primary,
+                                  ),
+                                ),
+                                horizontalSpace10,
+                                Text(
+                                  "${charge.name ?? 'Charge'} ${charge.type == 'percentage' ? '(${charge.value}%)' : ''}",
+                                  style: f16RegularGrey.copyWith(
+                                      color: Colors.black87),
+                                ),
+                              ],
+                            ),
+                            Text(
+                              "+₹${amount.toStringAsFixed(2)}",
+                              style: f16RegularGrey.copyWith(
+                                  color: Colors.black87),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ).toList(),
+                ),
+              ),
+
+              verticalSpace10,
+
+              // 3. Discount Section
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text("Discount", style: f16BoldBlack),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade100,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Obx(() => Row(
+                          children: [
+                            _buildDiscountTypeBtn(
+                              "₹ Amount",
+                              controller.discountType.value == 'amount',
+                              () => controller.discountType.value = 'amount',
+                            ),
+                            _buildDiscountTypeBtn(
+                              "% Percent",
+                              controller.discountType.value == 'percentage',
+                              () =>
+                                  controller.discountType.value = 'percentage',
+                            ),
+                          ],
+                        )),
+                  ),
+                ],
+              ),
+              verticalSpace10,
+              TextField(
+                controller: controller.discountController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  hintText: "Enter amount",
+                  prefixIcon: const Icon(Icons.currency_rupee, size: 18),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: BorderSide(color: Colors.grey.shade300),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                ),
+              ),
+              verticalSpace10,
+
+              // Discount Applied
+              Obx(() => _buildSummaryRow(
+                    "Discount applied",
+                    "- ₹${controller.calculatedDiscount.toStringAsFixed(2)}",
+                    isBold: false,
+                  )),
+              const Divider(height: 30),
+
+              // 4. Payable Total
+              Obx(() => Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            variant.label?.capitalizeFirstLetter() ?? "",
-                            style: f16BoldBlack.copyWith(
-                              color:
-                                  isSelected ? AppColors.primary : Colors.black,
-                            ),
-                          ),
-                          if (variant.quantityDesc != null)
-                            Text(
-                              variant.quantityDesc!,
-                              style: f12RegularGrey,
-                            ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            "₹${variant.price?.toInt() ?? 0}",
-                            style: f16BoldPrimary,
-                          ),
-                          if (isSelected)
-                            const Padding(
-                              padding: EdgeInsets.only(left: 8),
-                              child: Icon(
-                                Icons.check_circle,
-                                color: AppColors.primary,
-                                size: 24,
-                              ),
-                            ),
-                        ],
+                      const Text("Payable total", style: f20BoldBlack),
+                      Text(
+                        "₹${controller.grandTotal.toStringAsFixed(2)}",
+                        style: f20BoldBlack.copyWith(
+                            fontSize: 24, color: AppColors.primary),
                       ),
                     ],
+                  )),
+              verticalSpace20,
+
+              // 5. Payment Method
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildPaymentMethodCard(
+                      icon: Icons.money,
+                      label: "Cash",
+                      value: "Cash",
+                    ),
                   ),
-                ),
-              );
-            }),
-          ],
+                  horizontalSpace10,
+                  Expanded(
+                    child: _buildPaymentMethodCard(
+                      icon: Icons.qr_code,
+                      label: "Online",
+                      value: "Online",
+                    ),
+                  ),
+                ],
+              ),
+              verticalSpace20,
+
+              // 6. Action Button
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: Obx(() => ElevatedButton(
+                      onPressed: controller.loading.value
+                          ? null
+                          : () {
+                              Get.back();
+                              controller.createManualBilling();
+                            },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.green,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: controller.loading.value
+                          ? const CircularProgressIndicator(color: Colors.white)
+                          : const Text(
+                              "Collect Payment & Generate Invoice",
+                              style: f16BoldWhite,
+                            ),
+                    )),
+              ),
+            ],
+          ),
         ),
       ),
-      isScrollControlled: true,
     );
+  }
+
+  Widget _buildSummaryRow(String label, String value, {bool isBold = false}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: isBold
+              ? f16BoldBlack
+              : f16RegularGrey.copyWith(color: Colors.black87),
+        ),
+        Text(
+          value,
+          style: isBold
+              ? f16BoldBlack
+              : f16RegularGrey.copyWith(color: Colors.black87),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDiscountTypeBtn(
+      String label, bool isSelected, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.primary : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: isSelected ? Colors.white : Colors.black,
+            fontWeight: FontWeight.w500,
+            fontSize: 13,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPaymentMethodCard({
+    required IconData icon,
+    required String label,
+    required String value,
+  }) {
+    return Obx(() {
+      final isSelected = controller.paymentMethod.value == value;
+      return GestureDetector(
+        onTap: () => controller.paymentMethod.value = value,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: isSelected ? AppColors.primary : Colors.grey.shade300,
+              width: isSelected ? 2 : 1,
+            ),
+          ),
+          child: Column(
+            children: [
+              Icon(
+                icon,
+                color: isSelected ? AppColors.primary : Colors.grey,
+              ),
+              verticalSpace5,
+              Text(
+                label,
+                style: TextStyle(
+                  color: isSelected ? AppColors.primary : Colors.grey,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    });
   }
 }

@@ -5,6 +5,8 @@ import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/order_card_widget.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/order_search_bar_widget.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/order_table_widget.dart';
+import 'package:vfoods/features/admin/subscription/controller/subscription_controller.dart';
+import 'package:vfoods/features/admin/subscription/subscription.dart';
 
 class AdminOrdersScreen extends GetView<AdminOrderController> {
   const AdminOrdersScreen({super.key});
@@ -54,56 +56,108 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
     return Positioned.fill(
       child: Stack(
         children: [
-          Blur(
-            blur: 8,
-            blurColor: AppColors.black,
-            colorOpacity: 0.2,
-            child: Container(
-              color: AppColors.transparent,
+          // 🔹 Background Blur (Blocked interactions)
+          AbsorbPointer(
+            child: Blur(
+              blur: 8,
+              blurColor: AppColors.black,
+              colorOpacity: 0.25,
+              child: Container(color: AppColors.transparent),
             ),
           ),
 
+          // 🔒 Center Dialog (Interactive)
           Center(
             child: Container(
-              padding: const EdgeInsets.all(22),
+              width: 380,
+              padding: const EdgeInsets.all(24),
               margin: const EdgeInsets.symmetric(horizontal: 20),
               decoration: BoxDecoration(
                 color: AppColors.white,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.black.withOpacity(0.2),
-                    blurRadius: 12,
-                    offset: const Offset(0, 5),
+                    color: AppColors.black.withOpacity(0.25),
+                    blurRadius: 20,
+                    offset: const Offset(0, 8),
                   )
                 ],
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.lock_outline,
-                      size: 55, color: Colors.redAccent),
-                  verticalSpace12,
+                  // 🔐 Icon Badge
+                  Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: Colors.orange.withOpacity(0.12),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.subscriptions_outlined,
+                      size: 48,
+                      color: Colors.orange,
+                    ),
+                  ),
+
+                  verticalSpace16,
+
+                  // Title
                   const Text(
-                    AppStrings.companyName,
+                    "Subscription Inactive",
                     style: f20BoldBlack,
                     textAlign: TextAlign.center,
                   ),
-                  verticalSpace10,
+
+                  verticalSpace8,
+
+                  // Message
                   const Text(
-                    AppStrings.companyContact,
-                    style: f15RegularBlack,
+                    "Your subscription is currently inactive.\n"
+                    "Please activate your plan to continue using all features.\n"
+                    "Contact our support team.",
+                    style: f14RegularGrey,
                     textAlign: TextAlign.center,
                   ),
+
+                  verticalSpace16,
+                  const Divider(height: 1),
+                  verticalSpace16,
+
+                  // Company Info
+                  Column(
+                    children: [
+                      const Text(
+                        AppStrings.companyName,
+                        style: f16BoldBlack,
+                      ),
+                      verticalSpace4,
+                      const Text(
+                        AppStrings.companyContact,
+                        style: f14BoldPrimary,
+                      ),
+                    ],
+                  ),
+
+                  verticalSpace20,
+
+                  SizedBox(
+                      width: double.infinity,
+                      child: RoundedButton(
+                          onPressed: () {
+                            Get.off(() => const SubscriptionScreen(),
+                                binding: BindingsBuilder.put(
+                                    () => SubscriptionController()));
+                          },
+                          text: "View Subscription Plans",
+                          width: double.infinity,
+                          height: 50,
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: AppColors.white)),
                 ],
               ),
             ),
           ),
-
-          // 🔐 3. Block all taps
-          const Positioned.fill(
-            child: AbsorbPointer(),
-          )
         ],
       ),
     );

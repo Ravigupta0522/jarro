@@ -13,6 +13,7 @@ class AppMenuController extends GetxController {
       totalPage = 0.obs,
       currentPage = 1.obs,
       limit = 20.obs;
+  RxInt totalMenuItemCount = 0.obs; // Total count for "All" chip (unfiltered)
   RxBool loading = false.obs;
   RxBool isAvailable = false.obs;
   RxString searchQuery = ''.obs;
@@ -72,6 +73,7 @@ class AppMenuController extends GetxController {
       menuList.assignAll(res.menuItems ?? []);
       filteredMenuList.assignAll(res.menuItems ?? []);
       totalItem(res.totalItems);
+      totalMenuItemCount(res.totalItems); // Store total count for "All" chip
       totalPage(res.totalPages);
       currentPage(res.page);
     } catch (e, stackTrace) {
@@ -234,10 +236,15 @@ class AppMenuController extends GetxController {
           menu.imageUrls!.map((img) => "${AppConstants.baseUrl}/$img"));
     }
 
-    final cat = categories.firstWhereOrNull((c) => c.id == menu.categoryId?.id);
-    selectedCategory.value = cat != null
-        ? Category(id: cat.id, name: cat.name)
-        : Category(id: menu.categoryId?.id, name: 'Unknown');
+    final cat =
+        categories.firstWhereOrNull((c) => c.id == menu.categoryId?.id) ??
+            categories.firstWhereOrNull((c) => c.name == menu.categoryId?.name);
+
+    selectedCategory.value = cat ??
+        Category(
+          id: menu.categoryId?.id,
+          name: menu.categoryId?.name ?? 'Unknown',
+        );
 
     variants.clear();
     if ((menu.variants ?? []).isNotEmpty) {
@@ -290,6 +297,13 @@ class AppMenuController extends GetxController {
       Helpers.showLoading();
       var res = await apiService.getCategoryList();
       categories.assignAll(res.categories ?? []);
+
+      // Calculate total count from all categories for "All" chip
+      final total = categories.fold<int>(
+          0, (sum, category) => sum + (category.menuItemCount ?? 0));
+      if (total > 0) {
+        totalMenuItemCount(total);
+      }
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
