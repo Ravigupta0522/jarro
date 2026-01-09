@@ -256,11 +256,15 @@ class AdminProfileController extends GetxController {
       }
       Helpers.dismissLoadingWidget();
     } catch (e, stackTrace) {
-      // On error, ensure at least default charge exists
       if (chargesList.isEmpty) {
         addDefaultCharges();
       }
       Helpers.dismissLoadingWidget();
+
+      if (e is dio.DioException && e.response?.statusCode == 404) {
+        return;
+      }
+
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }

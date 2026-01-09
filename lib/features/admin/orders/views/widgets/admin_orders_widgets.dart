@@ -56,15 +56,17 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
     return Positioned.fill(
       child: Stack(
         children: [
-          // 🔹 Background Blur
-          Blur(
-            blur: 8,
-            blurColor: AppColors.black,
-            colorOpacity: 0.25,
-            child: Container(color: AppColors.transparent),
+          // 🔹 Background Blur (Blocked interactions)
+          AbsorbPointer(
+            child: Blur(
+              blur: 8,
+              blurColor: AppColors.black,
+              colorOpacity: 0.25,
+              child: Container(color: AppColors.transparent),
+            ),
           ),
 
-          // 🔒 Center Dialog
+          // 🔒 Center Dialog (Interactive)
           Center(
             child: Container(
               width: 380,
@@ -132,44 +134,29 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
                       verticalSpace4,
                       const Text(
                         AppStrings.companyContact,
-                        style: f14RegularGrey,
+                        style: f14BoldPrimary,
                       ),
                     ],
                   ),
 
                   verticalSpace20,
 
-                  // 👉 CTA BUTTON
                   SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        elevation: 0,
-                      ),
-                      onPressed: () {
-                        Get.to(() => const SubscriptionScreen(),
-                            binding: BindingsBuilder.put(
-                                () => SubscriptionController()));
-                      },
-                      child: const Text(
-                        "View Subscription Plans",
-                        style: f15BoldWhite,
-                      ),
-                    ),
-                  ),
+                      width: double.infinity,
+                      child: RoundedButton(
+                          onPressed: () {
+                            Get.off(() => const SubscriptionScreen(),
+                                binding: BindingsBuilder.put(
+                                    () => SubscriptionController()));
+                          },
+                          text: "View Subscription Plans",
+                          width: double.infinity,
+                          height: 50,
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: AppColors.white)),
                 ],
               ),
             ),
-          ),
-
-          // 🚫 Block all interactions behind overlay
-          const Positioned.fill(
-            child: AbsorbPointer(),
           ),
         ],
       ),

@@ -153,7 +153,9 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
 
   Widget _buildFeedbackCard(feedback_model.Feedback feedback, int index) {
     final dateFormat = DateFormat('MMM dd, yyyy • hh:mm a');
-    final dateStr = dateFormat.format(feedback.createdAt);
+    final dateStr = feedback.createdAt != null
+        ? dateFormat.format(feedback.createdAt!)
+        : 'Unknown Date';
 
     return TweenAnimationBuilder(
       duration: Duration(milliseconds: 300 + (index * 50)),
@@ -192,8 +194,9 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
                     radius: 22,
                     backgroundColor: AppColors.primary.withOpacity(0.1),
                     child: Text(
-                      feedback.user.name.isNotEmpty
-                          ? feedback.user.name[0].toUpperCase()
+                      (feedback.user?.name != null &&
+                              feedback.user!.name!.isNotEmpty)
+                          ? feedback.user!.name![0].toUpperCase()
                           : 'U',
                       style: const TextStyle(
                         fontSize: 18,
@@ -208,7 +211,7 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          feedback.user.name,
+                          feedback.user?.name ?? 'Unknown User',
                           style: f16BoldBlack,
                         ),
                         verticalSpace4,
@@ -229,7 +232,7 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
                       ],
                     ),
                   ),
-                  _buildOverallRatingBadge(feedback.overallRating),
+                  _buildOverallRatingBadge(feedback.overallRating ?? 0),
                 ],
               ),
             ),
@@ -240,21 +243,22 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildRatingsGrid(feedback.ratings),
-                  if (feedback.featureRequest.isNotEmpty) ...[
+                  if (feedback.ratings != null)
+                    _buildRatingsGrid(feedback.ratings!),
+                  if (feedback.featureRequest?.isNotEmpty ?? false) ...[
                     verticalSpace16,
                     _buildContentSection(
                       'Feature Request',
-                      feedback.featureRequest,
+                      feedback.featureRequest ?? '',
                       Icons.lightbulb_outline_rounded,
                       Colors.amber[700]!,
                     ),
                   ],
-                  if (feedback.comments.isNotEmpty) ...[
+                  if (feedback.comments?.isNotEmpty ?? false) ...[
                     verticalSpace16,
                     _buildContentSection(
                       'Comments',
-                      feedback.comments,
+                      feedback.comments ?? '',
                       Icons.chat_bubble_outline_rounded,
                       AppColors.primary,
                     ),
@@ -341,12 +345,12 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
 
   Widget _buildRatingsGrid(feedback_model.Ratings ratings) {
     final items = [
-      ('Food', ratings.foodQuality, Icons.restaurant_menu_rounded),
-      ('Taste', ratings.foodTaste, Icons.emoji_food_beverage_rounded),
-      ('Service', ratings.serviceQuality, Icons.room_service_rounded),
-      ('Clean', ratings.cleanliness, Icons.cleaning_services_rounded),
-      ('Value', ratings.valueForMoney, Icons.attach_money_rounded),
-      ('Speed', ratings.deliverySpeed, Icons.speed_rounded),
+      ('Food', ratings.foodQuality ?? 0, Icons.restaurant_menu_rounded),
+      ('Taste', ratings.foodTaste ?? 0, Icons.emoji_food_beverage_rounded),
+      ('Service', ratings.serviceQuality ?? 0, Icons.room_service_rounded),
+      ('Clean', ratings.cleanliness ?? 0, Icons.cleaning_services_rounded),
+      ('Value', ratings.valueForMoney ?? 0, Icons.attach_money_rounded),
+      ('Speed', ratings.deliverySpeed ?? 0, Icons.speed_rounded),
     ];
 
     return Wrap(

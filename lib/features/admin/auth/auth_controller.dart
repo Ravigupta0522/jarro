@@ -159,6 +159,15 @@ class AuthController extends GetxController {
   }
 
   void logOut() {
+    // Disconnect socket
+    if (Get.isRegistered<AdminSocketService>()) {
+      AdminSocketService.instance.disconnect();
+    }
+
+    // Delete controllers to ensure fresh state on next login
+    Get.delete<AdminOrderController>(force: true);
+    Get.delete<AppMenuController>(force: true);
+
     StorageService().clearStorage();
     checkLoginStatus();
   }

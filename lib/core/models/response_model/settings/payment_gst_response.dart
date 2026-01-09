@@ -106,7 +106,9 @@ class Charge {
   factory Charge.fromJson(Map<String, dynamic> json) => Charge(
         name: json["name"],
         type: json["type"],
-        value: json["value"],
+        value: json["value"] is String
+            ? num.tryParse(json["value"])
+            : json["value"],
         isActive: json["isActive"],
       );
 

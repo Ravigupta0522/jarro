@@ -97,24 +97,30 @@ class MenuWidget extends GetView<AppMenuController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Obx(() {
+          // Use totalMenuItemCount for "All" chip - this never changes with filters
+          final totalCount = controller.totalMenuItemCount.value;
+
           return Row(
             children: [
               GestureDetector(
                 onTap: () {
-                  controller.filterCategory.value = null;
-                  controller.applyFilters();
+                  // Always allow clicking "All" to reset filters
+                  if (controller.filterCategory.value != null) {
+                    controller.filterCategory.value = null;
+                    controller.applyFilters();
+                  }
                 },
                 child: filterChip(
                   AppStrings.all,
                   controller.filterCategory.value == null,
-                  count: controller.totalItem.value,
+                  count: totalCount,
                 ),
               ),
               horizontalSpace10,
               Expanded(
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  clipBehavior: Clip.none,
+                  clipBehavior: Clip.hardEdge,
                   child: Row(
                     children: controller.categories.map((cat) {
                       final isSelected =
@@ -126,8 +132,13 @@ class MenuWidget extends GetView<AppMenuController> {
                         padding: const EdgeInsets.only(right: 8.0),
                         child: GestureDetector(
                           onTap: () {
-                            controller.filterCategory.value =
-                                isSelected ? null : cat;
+                            // Toggle behavior: if already selected, deselect (set to null)
+                            // This will automatically make "All" selected
+                            if (isSelected) {
+                              controller.filterCategory.value = null;
+                            } else {
+                              controller.filterCategory.value = cat;
+                            }
                             controller.applyFilters();
                           },
                           child: filterChip(cat.name ?? '', isSelected,
