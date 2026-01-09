@@ -2,7 +2,6 @@
 
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
-import '../../../../../core/common/widgets/import_file_widget.dart';
 import 'image_picker.dart';
 import '../../../../../core/models/response_model/category/category_response.dart';
 import '../../../../../core/models/response_model/menu/common_menu_res.dart';
@@ -112,29 +111,6 @@ class AddMenuContent extends GetView<AppMenuController> {
           ],
         );
       },
-    );
-  }
-
-  /// Open import dialog
-  void _importMenuExcel() {
-    Get.dialog(
-      AnimatedShimmer(
-        child: Dialog(
-          child: ImportFileWidget(
-            height: 300,
-            width: 300,
-            onConfirm: (file) {
-              if (file != null) {
-                controller.selectedFiles.add(file);
-              }
-            },
-            allowedExtensions: const ["xlsx", "xls"],
-            isActionButtonRequired: true,
-            isFileDetailVisible: false,
-            title: AppStrings.importMenuExcel,
-          ),
-        ),
-      ),
     );
   }
 

@@ -1,4 +1,3 @@
-import 'package:vfoods/core/common/widgets/import_file_widget.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/widgets/table_visual_widget.dart';
@@ -115,38 +114,38 @@ class AddTableContent extends GetView<TablesController> {
     );
   }
 
-  SizedBox _importButton() {
-    return SizedBox(
-        width: 100,
-        height: 30,
-        child: PrimaryButton(
-            onPressed: () {
-              if (Helpers.isRequiredPlatformForExcelUpload) {
-                Get.dialog(
-                  Dialog(
-                    child: ImportFileWidget(
-                      height: 300,
-                      width: 300,
-                      onConfirm: (p0) {
-                        if (p0 != null) {
-                          controller.selectedFiles.add(p0);
-                          controller.createTableBulkUpload();
-                        }
-                      },
-                      allowedExtensions: const [
-                        "xlsx",
-                        "xls",
-                      ],
-                      isActionButtonRequired: true,
-                      isFileDetailVisible: false,
-                      title: AppStrings.importTablesExcel,
-                    ),
-                  ),
-                );
-              }
-            },
-            text: AppStrings.import));
-  }
+  // SizedBox _importButton() {
+  //   return SizedBox(
+  //       width: 100,
+  //       height: 30,
+  //       child: PrimaryButton(
+  //           onPressed: () {
+  //             if (Helpers.isRequiredPlatformForExcelUpload) {
+  //               Get.dialog(
+  //                 Dialog(
+  //                   child: ImportFileWidget(
+  //                     height: 300,
+  //                     width: 300,
+  //                     onConfirm: (p0) {
+  //                       if (p0 != null) {
+  //                         controller.selectedFiles.add(p0);
+  //                         controller.createTableBulkUpload();
+  //                       }
+  //                     },
+  //                     allowedExtensions: const [
+  //                       "xlsx",
+  //                       "xls",
+  //                     ],
+  //                     isActionButtonRequired: true,
+  //                     isFileDetailVisible: false,
+  //                     title: AppStrings.importTablesExcel,
+  //                   ),
+  //                 ),
+  //               );
+  //             }
+  //           },
+  //           text: AppStrings.import));
+  // }
 
   Widget _buildFormFields() {
     return Wrap(
