@@ -102,6 +102,7 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
   /// 🔹 Top buttons (Download & Import)
   Row topActionButtons() {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Obx(
           () => Expanded(
@@ -111,23 +112,23 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
             ),
           ),
         ),
-        SizedBox(
-          width: 150,
-          height: 30,
-          child: PrimaryButton(
-            onPressed: () {},
-            text: AppStrings.downloadExcelSample,
-          ),
-        ),
-        horizontalSpace10,
-        SizedBox(
-          width: 100,
-          height: 30,
-          child: PrimaryButton(
-            onPressed: openImportDialog,
-            text: AppStrings.import,
-          ),
-        ),
+        // SizedBox(
+        //   width: 150,
+        //   height: 30,
+        //   child: PrimaryButton(
+        //     onPressed: () {},
+        //     text: AppStrings.downloadExcelSample,
+        //   ),
+        // ),
+        // horizontalSpace10,
+        // SizedBox(
+        //   width: 100,
+        //   height: 30,
+        //   child: PrimaryButton(
+        //     onPressed: openImportDialog,
+        //     text: AppStrings.import,
+        //   ),
+        // ),
       ],
     );
   }

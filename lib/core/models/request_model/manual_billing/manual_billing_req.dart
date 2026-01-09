@@ -20,7 +20,6 @@ class ManualBillingRequest {
   double? discount;
   String? discountType;
   String? paymentMethod;
-  List<AppliedCharge>? appliedCharges;
 
   ManualBillingRequest({
     this.user,
@@ -30,7 +29,6 @@ class ManualBillingRequest {
     this.discount,
     this.discountType,
     this.paymentMethod,
-    this.appliedCharges,
   });
 
   factory ManualBillingRequest.fromJson(Map<String, dynamic> json) =>
@@ -44,10 +42,6 @@ class ManualBillingRequest {
         discount: json["discount"]?.toDouble(),
         discountType: json["discountType"],
         paymentMethod: json["paymentMethod"],
-        appliedCharges: json["appliedCharges"] == null
-            ? []
-            : List<AppliedCharge>.from(
-                json["appliedCharges"]!.map((x) => AppliedCharge.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -60,37 +54,6 @@ class ManualBillingRequest {
         "discount": discount,
         "discountType": discountType,
         "paymentMethod": paymentMethod,
-        "appliedCharges": appliedCharges == null
-            ? []
-            : List<dynamic>.from(appliedCharges!.map((x) => x.toJson())),
-      };
-}
-
-class AppliedCharge {
-  String? name;
-  String? type;
-  num? value;
-  bool? isActive;
-
-  AppliedCharge({
-    this.name,
-    this.type,
-    this.value,
-    this.isActive,
-  });
-
-  factory AppliedCharge.fromJson(Map<String, dynamic> json) => AppliedCharge(
-        name: json["name"],
-        type: json["type"],
-        value: json["value"],
-        isActive: json["isActive"],
-      );
-
-  Map<String, dynamic> toJson() => {
-        "name": name,
-        "type": type,
-        "value": value,
-        "isActive": isActive,
       };
 }
 

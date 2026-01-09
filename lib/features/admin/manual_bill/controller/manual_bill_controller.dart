@@ -441,17 +441,6 @@ class ManualBillController extends GetxController {
         discount: discountValue.value,
         discountType: discountType.value,
         paymentMethod: paymentMethod.value,
-        appliedCharges: chargesList
-            .where((c) => c.isActive == true)
-            .map(
-              (c) => manual_billing.AppliedCharge(
-                name: c.name,
-                type: c.type,
-                value: c.value,
-                isActive: c.isActive,
-              ),
-            )
-            .toList(),
       );
       final response = await apiService.createManualBilling(request);
       Helpers.dismissLoadingWidget();
