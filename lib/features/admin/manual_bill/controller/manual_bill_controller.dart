@@ -9,8 +9,8 @@ import 'package:vfoods/core/models/response_model/user_order/user_menu_response.
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
 import 'package:vfoods/features/admin/invoice/views/invoice_preview_screen.dart';
 import 'package:vfoods/features/admin/manual_bill/views/manual_order_preview_dialog.dart';
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
-import 'package:vfoods/features/admin/orders/views/orders.dart';
+import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/orders.dart';
 import '../../../../core/helpers/exports.dart';
 import '../../../../core/models/request_model/users/place_order_request.dart'
     as order_request;

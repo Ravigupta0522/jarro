@@ -1,5 +1,5 @@
 import '../../../../../../core/helpers/exports.dart';
-import '../../../admin_order_controller.dart';
+import '../../../controller/admin_order_controller.dart';
 
 class OrderStatusProgress extends StatelessWidget {
   final AdminOrderController controller = Get.find<AdminOrderController>();
@@ -28,6 +28,8 @@ class OrderStatusProgress extends StatelessWidget {
       final hasInvoice =
           controller.selectedOrder.value?.invoiceId?.isNotEmpty ?? false;
 
+      final isLocked = currentStatus == OrderStatus.completed && hasInvoice;
+
       return Container(
         width: double.infinity,
         padding: const EdgeInsets.all(20),
@@ -51,7 +53,7 @@ class OrderStatusProgress extends StatelessWidget {
                 const Icon(Icons.timeline, color: AppColors.primary, size: 20),
                 const SizedBox(width: 8),
                 const Text(AppStrings.orderProgress, style: f16BoldPrimary),
-                if (hasInvoice) ...[
+                if (isLocked) ...[
                   const SizedBox(width: 8),
                   const Icon(Icons.lock, color: Colors.orange, size: 16),
                   const SizedBox(width: 4),
@@ -69,7 +71,7 @@ class OrderStatusProgress extends StatelessWidget {
             const SizedBox(height: 20),
             // Progress bar
             Opacity(
-              opacity: hasInvoice ? 0.6 : 1.0,
+              opacity: isLocked ? 0.6 : 1.0,
               child: Row(
                 children: List.generate(steps.length, (index) {
                   final isLast = index == steps.length - 1;
@@ -83,9 +85,8 @@ class OrderStatusProgress extends StatelessWidget {
                         Expanded(
                           child: GestureDetector(
                             onTap: () async {
-                              // Prevent updates if order is locked (invoice exists or already completed)
-                              if (hasInvoice ||
-                                  currentStatus == OrderStatus.completed) {
+                              // Prevent updates if order is locked (completed with invoice)
+                              if (isLocked) {
                                 return;
                               }
 
@@ -95,11 +96,10 @@ class OrderStatusProgress extends StatelessWidget {
                               );
                             },
                             child: MouseRegion(
-                              cursor: (hasInvoice ||
-                                      currentStatus == OrderStatus.completed ||
-                                      step == OrderStatus.completed)
-                                  ? SystemMouseCursors.forbidden
-                                  : SystemMouseCursors.click,
+                              cursor:
+                                  (isLocked || step == OrderStatus.completed)
+                                      ? SystemMouseCursors.forbidden
+                                      : SystemMouseCursors.click,
                               child: Column(
                                 children: [
                                   // Circle

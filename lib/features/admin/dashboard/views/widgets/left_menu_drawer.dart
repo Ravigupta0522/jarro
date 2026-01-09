@@ -7,8 +7,8 @@ import 'package:vfoods/features/admin/settings/settings.dart';
 import 'package:vfoods/features/admin/analytics/controller/analytics_controller.dart';
 import 'package:vfoods/features/admin/categories/views/categories.dart';
 
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
-import 'package:vfoods/features/admin/orders/views/orders.dart';
+import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/orders.dart';
 import 'package:vfoods/features/admin/subscription/controller/subscription_controller.dart';
 import 'package:vfoods/features/admin/subscription/subscription.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';

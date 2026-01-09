@@ -1,7 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/socket_order_model.dart';
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
-import 'package:vfoods/features/admin/orders/views/orders.dart';
+import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/orders.dart';
 
 class NewOrderDialogWidget extends StatelessWidget {
   const NewOrderDialogWidget({super.key, required this.order});

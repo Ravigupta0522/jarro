@@ -2,12 +2,12 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_button.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
-import 'package:vfoods/features/admin/orders/views/orders.dart';
+import 'package:vfoods/features/admin/orders/orders.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/tables.dart';
 import '../../../analytics/controller/analytics_controller.dart';
 import '../../../categories/views/categories.dart';
-import '../../../orders/admin_order_controller.dart';
+import '../../../orders/controller/admin_order_controller.dart';
 
 class DashboardWidget extends GetView<DashboardController> {
   DashboardWidget({super.key});

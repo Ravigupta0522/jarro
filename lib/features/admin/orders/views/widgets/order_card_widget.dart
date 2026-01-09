@@ -1,7 +1,62 @@
 // ✅ Dashboard Card Widget
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
+import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 
 import '../../../../../core/helpers/exports.dart';
+
+Widget orderMenuCard(Counts counts) {
+  return SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      child: Row(
+        children: [
+          OrderCard(
+            title: OrderStatus.pending.label,
+            count: counts.pending.toString(),
+            icon: Icons.access_time,
+            color: Colors.purple.shade100,
+          ),
+          const SizedBox(width: 16),
+          OrderCard(
+            title: OrderStatus.preparing.label,
+            count: counts.preparing.toString(),
+            icon: Icons.remove_circle_outline,
+            color: Colors.yellow.shade100,
+          ),
+          const SizedBox(width: 16),
+          OrderCard(
+            title: OrderStatus.ready.label,
+            count: counts.ready.toString(),
+            icon: Icons.local_dining_outlined,
+            color: Colors.orange.shade100,
+          ),
+          const SizedBox(width: 16),
+          OrderCard(
+            title: OrderStatus.delivered.label,
+            count: counts.delivered.toString(),
+            icon: Icons.delivery_dining,
+            color: Colors.blue.shade100,
+          ),
+          const SizedBox(width: 16),
+          OrderCard(
+            title: OrderStatus.completed.label,
+            count: counts.completed.toString(),
+            icon: Icons.check_circle_outline,
+            color: Colors.green.shade100,
+          ),
+          const SizedBox(width: 16),
+          OrderCard(
+            title: OrderStatus.cancelled.label,
+            count: counts.cancelled.toString(),
+            icon: Icons.cancel_outlined,
+            color: Colors.red.shade100,
+          ),
+        ],
+      ),
+    ),
+  );
+}
 
 class OrderCard extends StatelessWidget {
   final String title, count;

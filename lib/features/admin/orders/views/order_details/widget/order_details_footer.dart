@@ -1,4 +1,4 @@
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/order_details/widget/order_details_action.dart';
 
 import '../../../../../../core/helpers/exports.dart';

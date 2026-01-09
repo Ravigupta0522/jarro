@@ -1,6 +1,6 @@
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/order_details/widget/card_header_widgets.dart';
-import 'package:vfoods/features/admin/orders/views/order_details/widget/order_status_widget.dart';
+import 'package:vfoods/features/admin/orders/views/order_details/widget/order_status_progress.dart';
 
 import '../../../../../../core/helpers/exports.dart';
 

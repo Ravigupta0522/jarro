@@ -11,7 +11,7 @@ import 'package:vfoods/features/admin/auth/view/set_new_password.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 
 import '../../../core/models/response_model/auth/auth_banner_response.dart';
 import '../../../core/models/response_model/restaurant/common_restaurent.dart';

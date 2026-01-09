@@ -8,7 +8,7 @@ import 'package:vfoods/core/models/response_model/admin_order/create_invoice_res
     as res;
 import 'package:vfoods/features/admin/invoice/views/invoice_preview_screen.dart';
 import 'package:vfoods/features/admin/invoice/utils/common_invoice_pdf_utils.dart';
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:dio/dio.dart' as dio;
@@ -38,7 +38,6 @@ class AdminInvoiceController extends GetxController {
   RxBool hasInvoice = false.obs;
   RxInt refreshTrigger = 0.obs;
 
-  // WhatsApp Cooldown
   RxBool isWhatsAppCooldown = false.obs;
   RxInt whatsappCooldownSeconds = 0.obs;
   Timer? _cooldownTimer;
@@ -48,7 +47,7 @@ class AdminInvoiceController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // Handle both cases: invoice creation from order and invoice preview from manual billing
+
     if (Get.arguments != null && Get.arguments is AdminOrder) {
       order = Get.arguments as AdminOrder;
       hasInvoice.value =
@@ -88,7 +87,6 @@ class AdminInvoiceController extends GetxController {
       final price = i.priceAtOrderTime ?? 0;
       final total = qty * price;
 
-      // Use menuItemId.name if available, otherwise use direct name field
       final itemName = i.menuItemId?.name ?? i.name ?? '';
       itemNameCtrls.add(TextEditingController(text: itemName));
       itemQtyCtrls.add(TextEditingController(text: qty.toString()));
@@ -96,7 +94,6 @@ class AdminInvoiceController extends GetxController {
       itemTotalCtrls.add(TextEditingController(text: total.toString()));
     });
 
-    // Initialize charge controllers from appliedCharges
     double serviceCharge = 0;
     double tableCharge = 0;
 
@@ -117,7 +114,6 @@ class AdminInvoiceController extends GetxController {
     updateCharges();
   }
 
-  // -------------------- Calculations --------------------
   void updateItemTotal(int index) {
     final qty = double.tryParse(itemQtyCtrls[index].text) ?? 0;
     final price = double.tryParse(itemPriceCtrls[index].text) ?? 0;
@@ -127,11 +123,9 @@ class AdminInvoiceController extends GetxController {
   }
 
   void updateCharges() {
-    // Trigger UI refresh when discount or any charge is updated
     refreshTrigger.value++;
   }
 
-  // -------------------- Create Invoice --------------------
   Future<void> handleCreateInvoice() async {
     if (order == null) {
       Helpers.showSnackBar("Order not found");
@@ -180,7 +174,6 @@ class AdminInvoiceController extends GetxController {
     }
   }
 
-  // -------------------- PDF --------------------
   Future<Uint8List> generatePdf(
       res.CreateInvoicesResponse invoiceResponse) async {
     final invoice = invoiceResponse.invoice;
@@ -224,7 +217,6 @@ class AdminInvoiceController extends GetxController {
     );
   }
 
-  // -------------------- Helpers --------------------
   String formatAmount(num? value) =>
       value == null ? '0.00' : value.toStringAsFixed(2);
 
@@ -238,12 +230,8 @@ class AdminInvoiceController extends GetxController {
     } catch (_) {}
   }
 
-  // -------------------- WhatsApp Invoice --------------------
-
-  /// Capture invoice widget as image
   Future<Uint8List?> captureInvoiceAsImage(GlobalKey invoiceKey) async {
     try {
-      // Show loading dialog
       Get.dialog(
         const Center(
           child: Card(
@@ -263,10 +251,8 @@ class AdminInvoiceController extends GetxController {
         barrierDismissible: false,
       );
 
-      // Wait a bit for the widget to render
       await Future.delayed(const Duration(milliseconds: 500));
 
-      // Find the RenderRepaintBoundary
       final boundary = invoiceKey.currentContext?.findRenderObject()
           as RenderRepaintBoundary?;
 
@@ -274,11 +260,9 @@ class AdminInvoiceController extends GetxController {
         throw Exception('Could not capture invoice');
       }
 
-      // Capture the image
       final image = await boundary.toImage(pixelRatio: 3.0);
       final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
 
-      // Close loading dialog
       Get.back();
 
       if (byteData == null) {
@@ -287,7 +271,6 @@ class AdminInvoiceController extends GetxController {
 
       return byteData.buffer.asUint8List();
     } catch (e) {
-      // Close loading dialog if open
       if (Get.isDialogOpen ?? false) {
         Get.back();
       }
@@ -296,7 +279,6 @@ class AdminInvoiceController extends GetxController {
     }
   }
 
-  /// Send invoice via WhatsApp
   Future<void> sendInvoiceViaWhatsApp(
     res.Invoice? invoice,
     GlobalKey invoiceKey,
@@ -313,11 +295,9 @@ class AdminInvoiceController extends GetxController {
     }
 
     try {
-      // Capture invoice as image
       final imageBytes = await captureInvoiceAsImage(invoiceKey);
       if (imageBytes == null) return;
 
-      // Show sending dialog
       Get.dialog(
         const Center(
           child: Card(
@@ -337,24 +317,19 @@ class AdminInvoiceController extends GetxController {
         barrierDismissible: false,
       );
 
-      // Prepare multipart file
       final multipartFile = dio.MultipartFile.fromBytes(
         imageBytes,
         filename: 'invoice_${invoice.id}.png',
         contentType: MediaType('image', 'png'),
       );
 
-      // Call API
-      // Format mobile number: Add +91 if length is 10
       String mobile = invoice.user?.mobile ?? '';
       if (mobile.length == 10) {
         mobile = '+91$mobile';
       }
 
-      // Use order number from order object if available, otherwise use invoice ID
       String orderNo = order?.orderNumber ?? invoice.id ?? '';
 
-      // Call API
       final response = await apiService.sendInvoiceOnWhatsapp(
         mobile,
         invoice.user?.name ?? 'Customer',
@@ -363,7 +338,6 @@ class AdminInvoiceController extends GetxController {
         [multipartFile],
       );
 
-      // Close loading dialog
       Get.back();
 
       if (response.success == true) {
@@ -377,7 +351,6 @@ class AdminInvoiceController extends GetxController {
         );
       }
     } catch (e) {
-      // Close loading dialog if open
       if (Get.isDialogOpen ?? false) {
         Get.back();
       }
@@ -398,7 +371,7 @@ class AdminInvoiceController extends GetxController {
 
   void _startWhatsAppCooldown() {
     isWhatsAppCooldown.value = true;
-    whatsappCooldownSeconds.value = 300; // 5 minutes
+    whatsappCooldownSeconds.value = 300;
     _cooldownTimer?.cancel();
     _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (whatsappCooldownSeconds.value > 0) {
@@ -410,11 +383,8 @@ class AdminInvoiceController extends GetxController {
     });
   }
 
-  // -------------------- Invoice Actions (Print, Share, Download) --------------------
-
   Future<Uint8List?> _generatePdfWithLoading(res.Invoice? invoice) async {
     try {
-      // Show loading dialog
       Get.dialog(
         const Center(
           child: Card(
@@ -434,15 +404,12 @@ class AdminInvoiceController extends GetxController {
         barrierDismissible: false,
       );
 
-      // Generate PDF
       final pdfData = await InvoicePdfHelper.generatePdf(invoice);
 
-      // Close loading dialog
       Get.back();
 
       return pdfData;
     } catch (e) {
-      // Close loading dialog if open
       if (Get.isDialogOpen ?? false) {
         Get.back();
       }
@@ -465,7 +432,6 @@ class AdminInvoiceController extends GetxController {
     if (pdfData != null) {
       final filename = 'invoice_${invoice?.id}.pdf';
 
-      // Use Web Share API on web platform
       if (kIsWeb) {
         final success = await WebShareService.sharePdf(
           bytes: pdfData,
@@ -475,7 +441,6 @@ class AdminInvoiceController extends GetxController {
           Helpers.showSnackBar('Failed to share invoice');
         }
       } else {
-        // Use printing package on mobile/desktop apps
         await Printing.sharePdf(
           bytes: pdfData,
           filename: filename,
@@ -490,7 +455,6 @@ class AdminInvoiceController extends GetxController {
       final filename = 'invoice_${invoice?.id}.pdf';
 
       if (kIsWeb) {
-        // Show loading while download happens
         Get.dialog(
           const Center(
             child: Card(
@@ -519,7 +483,6 @@ class AdminInvoiceController extends GetxController {
 
         Get.back();
       } else {
-        // Use printing package on mobile/desktop apps
         await Printing.sharePdf(
           bytes: pdfData,
           filename: filename,

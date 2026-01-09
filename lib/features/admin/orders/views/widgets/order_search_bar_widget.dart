@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 
 class OrderSearchBarWidget extends StatefulWidget {
   const OrderSearchBarWidget({super.key});

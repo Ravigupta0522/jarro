@@ -1,5 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/orders/admin_order_controller.dart';
+import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/order_details/widget/card_header_widgets.dart';
 import 'package:vfoods/features/admin/orders/views/order_details/widget/order_details_footer.dart';
 import 'package:vfoods/features/admin/orders/views/order_details/widget/order_responsive_widget.dart';
@@ -100,13 +100,11 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   // ===================== STATUS =====================
   Widget _statusCard() {
     final statusRaw = controller.selectedOrder.value?.status?.toString() ?? '';
-    // Extract actual status from enum (e.g., "OrderStatus.preparing" -> "preparing")
     final status = statusRaw.contains('.')
         ? statusRaw.split('.').last.toLowerCase()
         : statusRaw.toLowerCase();
     final isCompleted = status == 'completed';
 
-    // Format status for display
     String getStatusDisplay(String s) {
       if (s.isEmpty) return 'Unknown';
       return s[0].toUpperCase() + s.substring(1);
@@ -193,8 +191,4 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       ),
     );
   }
-
-  // ===================== CHARGES =====================
-
-  // ===================== FOOTER =====================
 }
