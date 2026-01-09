@@ -351,6 +351,12 @@ class AppMenuController extends GetxController {
     }
   }
 
+  void resetFilters() {
+    filterCategory.value = null;
+    filterAvailability.value = '';
+    searchQuery.value = '';
+  }
+
   void resetController() {
     menuNameCtrl.clear();
     descriptionCtrl.clear();

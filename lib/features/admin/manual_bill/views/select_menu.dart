@@ -12,6 +12,11 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
 
   @override
   Widget build(BuildContext context) {
+    // Reset filters when widget is built
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.resetFilters();
+    });
+
     return AppScaffold(
         backgroundColor: AppColors.white,
         body: Column(

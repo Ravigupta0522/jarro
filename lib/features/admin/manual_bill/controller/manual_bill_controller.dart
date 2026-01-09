@@ -261,6 +261,11 @@ class ManualBillController extends GetxController {
     getMenuList();
   }
 
+  void resetFilters() {
+    selectedCategoryId.value = '';
+    searchQuery.value = '';
+  }
+
   void showVariantSelection(MenuItem item, MenuVariants? currentVariant) {
     Get.bottomSheet(
       Container(
