@@ -82,9 +82,14 @@ class AppMenuController extends GetxController {
 
       menuList.assignAll(res.menuItems ?? []);
       filteredMenuList.assignAll(res.menuItems ?? []);
-      totalItem(res.totalItems);
-      totalPage(res.totalPages);
-      currentPage(res.page);
+      totalItem(res.totalItems ?? 0);
+      totalPage(res.totalPages ?? 0);
+      currentPage(res.page ?? 1);
+
+      // Update totalMenuItemCount for "All" chip when no filters are applied
+      if (categoryId == null && availability == null && searchQuery().isEmpty) {
+        totalMenuItemCount(res.totalItems ?? 0);
+      }
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
@@ -282,13 +287,6 @@ class AppMenuController extends GetxController {
       Helpers.showLoading();
       var res = await apiService.getCategoryList();
       categories.assignAll(res.categories ?? []);
-
-      // Calculate total count from all categories for "All" chip
-      final total = categories.fold<int>(
-          0, (sum, category) => sum + (category.menuItemCount ?? 0));
-      if (total > 0) {
-        totalMenuItemCount(total);
-      }
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
