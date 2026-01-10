@@ -92,7 +92,6 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                 binding: BindingsBuilder.put(
                                     () => CategoriesController()));
                           },
-                          size: 24,
                         ),
                         iconRow(
                           isSelected: controller.selectedScreen() ==
@@ -241,7 +240,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
     String text,
     Function() onTap, {
     bool isSelected = false,
-    double size = 30,
+    double size = 27,
   }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
@@ -252,13 +251,18 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
           child: Row(
             children: [
-              SvgPicture.asset(
-                icon,
+              SizedBox(
                 width: size,
                 height: size,
-                colorFilter: isSelected
-                    ? const ColorFilter.mode(AppColors.white, BlendMode.srcIn)
-                    : null,
+                child: SvgPicture.asset(
+                  icon,
+                  width: size,
+                  height: size,
+                  fit: BoxFit.contain,
+                  colorFilter: isSelected
+                      ? const ColorFilter.mode(AppColors.white, BlendMode.srcIn)
+                      : null,
+                ),
               ),
               horizontalSpace10,
               Expanded(

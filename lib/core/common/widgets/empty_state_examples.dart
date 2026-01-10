@@ -1,12 +1,6 @@
-/// Example usage of EmptyStateWidget
-///
-/// This file demonstrates different ways to use the EmptyStateWidget
-/// throughout the application.
-
 import 'package:vfoods/core/helpers/exports.dart';
 
 class EmptyStateExamples {
-  /// Example 1: Basic usage with default icon
   Widget basicExample() {
     return const EmptyStateWidget(
       title: 'No Menu Items Found',
