@@ -352,10 +352,6 @@ class DesktopCartWidget extends GetView<ManualBillController> {
                     keyboardType: TextInputType.phone,
                     maxLength: 10,
                     prefixText: "+91 ",
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 15,
-                      vertical: 10,
-                    ),
                   ),
                 ),
               ],
@@ -379,7 +375,7 @@ class DesktopCartWidget extends GetView<ManualBillController> {
                     ),
                   ],
                 ),
-                horizontalSpace12,
+                horizontalSpace30,
                 Expanded(
                   child: SizedBox(
                     height: 45,

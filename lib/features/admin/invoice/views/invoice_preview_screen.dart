@@ -8,7 +8,6 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
   final CreateInvoicesResponse invoiceResponse;
   const AdminInvoicePreviewScreen({super.key, required this.invoiceResponse});
 
-  // GlobalKey for capturing the invoice widget as image
   static final GlobalKey _invoiceKey = GlobalKey();
 
   @override
@@ -18,7 +17,6 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
       body: Column(
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(),
-          // Main Content
           Expanded(
             child: _buildPreviewContent(context),
           ),
@@ -34,10 +32,8 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
     final invoice = invoiceResponse.invoice;
 
     if (isDesktop) {
-      // Desktop: Show receipt-like compact view
       return Row(
         children: [
-          // Left side: Action buttons
           Container(
             width: 200,
             padding: const EdgeInsets.all(24),

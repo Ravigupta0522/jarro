@@ -418,6 +418,14 @@ class ManualBillController extends GetxController {
     try {
       Helpers.showLoading();
 
+      // Capture current state values before they are cleared/modified
+      final currentItemTotal = itemTotal;
+      final currentCalculatedDiscount = calculatedDiscount;
+      final currentGrandTotal = grandTotal;
+      // create a deep copy or list copy of active charges if needed,
+      // though chargesList itself likely doesn't change, we should be safe using it directly
+      // if we iterate it. But for consistency, let's just use it inside the loop.
+
       var request = manual_billing.ManualBillingRequest(
         user: order_request.UserInfo(
           name: userNameController.text.trim().isEmpty
@@ -445,11 +453,6 @@ class ManualBillController extends GetxController {
       final response = await apiService.createManualBilling(request);
       Helpers.dismissLoadingWidget();
       if (response.success == true) {
-        cart.clear();
-        cart.refresh();
-        userNameController.clear();
-        userMobileController.clear();
-
         // Navigate directly to invoice preview screen
         if (response.invoice != null) {
           // Convert ManualBillingResponce.Invoice to CreateInvoicesResponse
@@ -459,11 +462,52 @@ class ManualBillController extends GetxController {
                 invoice_response.Invoice.fromJson(response.invoice!.toJson()),
           );
 
+          // Manually populate charges ALWAYS (ignoring API response charges as per request)
+          // Use captured values (currentItemTotal, currentCalculatedDiscount, etc.)
+          if (invoiceResponse.invoice != null) {
+            List<invoice_response.AppliedCharge> appliedCharges = [];
+            for (var charge in chargesList) {
+              if (charge.isActive == true) {
+                double amount = 0;
+                if (charge.type == 'percentage') {
+                  amount = (currentItemTotal * (charge.value ?? 0) / 100);
+                } else {
+                  amount = (charge.value?.toDouble() ?? 0);
+                }
+                appliedCharges.add(invoice_response.AppliedCharge(
+                  name: charge.name,
+                  type: charge.type,
+                  value: charge.value,
+                  amount: amount,
+                ));
+              }
+            }
+
+            invoiceResponse.invoice!.charges = invoice_response.Charges(
+              subTotal: currentItemTotal,
+              appliedCharges: appliedCharges,
+              discount: currentCalculatedDiscount,
+              grandTotal: currentGrandTotal,
+            );
+          }
+
+          // Clear cart and controllers AFTER capturing data and preparing response
+          cart.clear();
+          cart.refresh();
+          userNameController.clear();
+          userMobileController.clear();
+
           Get.to(
             () => AdminInvoicePreviewScreen(invoiceResponse: invoiceResponse),
             binding: BindingsBuilder.put(() => AdminInvoiceController()),
           );
         } else {
+          // If no invoice, just clear and go back
+          cart.clear();
+          cart.refresh();
+          userNameController.clear();
+          userMobileController.clear();
+
           final dashboardController = Get.find<DashboardController>();
           dashboardController.selectedScreen(HomeScreenType.order);
 
