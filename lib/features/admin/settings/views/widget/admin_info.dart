@@ -51,8 +51,10 @@ class AdminInfoWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(child: _buildUserCard(user, context)),
-                        horizontalSpace30,
-                        Expanded(child: _buildSubscriptionCard(subscription!)),
+                        if (subscription != null) ...[
+                          horizontalSpace30,
+                          Expanded(child: _buildSubscriptionCard(subscription)),
+                        ],
                       ],
                     );
                   },

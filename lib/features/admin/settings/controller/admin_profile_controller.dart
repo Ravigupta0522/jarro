@@ -362,8 +362,9 @@ class AdminProfileController extends GetxController {
 
   /// Upload restaurant logo
   Future<void> uploadLogo() async {
+    // If no new image selected, just close the dialog
     if (selectedLogo.isEmpty) {
-      Helpers.showSnackBar('Please select a logo image');
+      Get.back();
       return;
     }
 
