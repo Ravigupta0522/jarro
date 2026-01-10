@@ -48,15 +48,10 @@ class MenuWidget extends GetView<AppMenuController> {
   Widget buildMenuList() {
     return Obx(() {
       if (controller.filteredMenuList.isEmpty) {
-        return const Center(
+        return const EmptyStateWidget(
           key: ValueKey('empty'),
-          child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Text(
-              AppStrings.noMenuItemFound,
-              style: f16BoldGrey,
-            ),
-          ),
+          title: 'No Menu Items Found',
+          subtitle: 'Start by adding your first menu item to get started',
         );
       }
 
@@ -102,6 +97,11 @@ class MenuWidget extends GetView<AppMenuController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Obx(() {
+          // Hide category filters if no menu items exist
+          if (controller.menuList.isEmpty) {
+            return const SizedBox.shrink();
+          }
+
           // Use totalMenuItemCount for "All" chip - this never changes with filters
           final totalCount = controller.totalMenuItemCount.value;
 
@@ -158,45 +158,53 @@ class MenuWidget extends GetView<AppMenuController> {
           );
         }),
 
-        verticalSpace10,
-
-        // Availability Filter
+        // Availability Filter - Only show if there are menu items
         Obx(() {
+          // Hide availability filters if no menu items exist
+          if (controller.menuList.isEmpty) {
+            return const SizedBox.shrink();
+          }
+
           final options = [AppStrings.available, AppStrings.unavailable];
 
-          return SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: options.map((option) {
-                final isSelected =
-                    controller.filterAvailability.value == option &&
-                        controller.filterAvailability.value.isNotEmpty;
+          return Column(
+            children: [
+              verticalSpace10,
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: options.map((option) {
+                    final isSelected =
+                        controller.filterAvailability.value == option &&
+                            controller.filterAvailability.value.isNotEmpty;
 
-                final count = option == AppStrings.available
-                    ? controller.menuList
-                        .where((m) => m.isAvailable == true)
-                        .length
-                    : controller.menuList
-                        .where((m) => m.isAvailable == false)
-                        .length;
+                    final count = option == AppStrings.available
+                        ? controller.menuList
+                            .where((m) => m.isAvailable == true)
+                            .length
+                        : controller.menuList
+                            .where((m) => m.isAvailable == false)
+                            .length;
 
-                return Padding(
-                  padding: const EdgeInsets.only(right: 8.0),
-                  child: GestureDetector(
-                    onTap: () {
-                      if (isSelected) {
-                        controller.filterAvailability.value = '';
-                      } else {
-                        controller.filterAvailability.value = option;
-                      }
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 8.0),
+                      child: GestureDetector(
+                        onTap: () {
+                          if (isSelected) {
+                            controller.filterAvailability.value = '';
+                          } else {
+                            controller.filterAvailability.value = option;
+                          }
 
-                      controller.applyFilters();
-                    },
-                    child: filterChip(option, isSelected, count: count),
-                  ),
-                );
-              }).toList(),
-            ),
+                          controller.applyFilters();
+                        },
+                        child: filterChip(option, isSelected, count: count),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ),
+            ],
           );
         })
       ],

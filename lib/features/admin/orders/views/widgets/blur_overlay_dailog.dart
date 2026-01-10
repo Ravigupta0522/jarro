@@ -93,6 +93,9 @@ Widget blurOverlay() {
                     width: double.infinity,
                     child: RoundedButton(
                         onPressed: () {
+                          // Update selected screen in dashboard controller
+                          Get.find<DashboardController>()
+                              .selectedScreen(HomeScreenType.subscription);
                           Get.off(() => const SubscriptionScreen(),
                               binding: BindingsBuilder.put(
                                   () => SubscriptionController()));

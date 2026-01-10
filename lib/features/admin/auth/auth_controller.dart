@@ -1,4 +1,3 @@
-import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/auth/forget_pass_request.dart';
 import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
@@ -108,6 +107,13 @@ class AuthController extends GetxController {
       );
       var res = await apiService.login(request);
       if (res.token != null) {
+        // Clear old data first to prevent mixing of user sessions
+        user.value = null;
+        subscriptionUser.value = null;
+        restaurant.value = null;
+        paymentSettings.value = null;
+
+        // Set new data
         StorageService().setAccessToken(res.token!);
         user(res.user);
         subscriptionUser(res.subscription);
@@ -149,7 +155,12 @@ class AuthController extends GetxController {
       );
       var res = await apiService.login(request);
       if (res.token != null) {
+        // Update all user data along with token
         StorageService().setAccessToken(res.token!);
+        user(res.user);
+        subscriptionUser(res.subscription);
+        restaurant(res.restaurant);
+        paymentSettings(res.paymentSettings);
         return res.token;
       }
     } catch (e, stackTrace) {
@@ -167,7 +178,13 @@ class AuthController extends GetxController {
     // Delete controllers to ensure fresh state on next login
     Get.delete<AdminOrderController>(force: true);
     Get.delete<AppMenuController>(force: true);
-
+    user.value = null;
+    subscriptionUser.value = null;
+    restaurant.value = null;
+    paymentSettings.value = null;
+    banners.value = null;
+    otpResponse.value = null;
+    forgotPasswordToken = '';
     StorageService().clearStorage();
     checkLoginStatus();
   }

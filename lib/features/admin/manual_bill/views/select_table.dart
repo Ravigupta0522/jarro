@@ -2,58 +2,71 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/features/admin/manual_bill/views/select_menu.dart';
 import 'package:vfoods/features/admin/manual_bill/views/widgets/table_card.dart';
+import 'package:vfoods/features/admin/orders/views/widgets/blur_overlay_dailog.dart';
 
 class ManualBillingTableScreen extends GetView<ManualBillController> {
   const ManualBillingTableScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
-          Expanded(
-            child: Obx(() {
-              if (controller.loading.value) {
-                return Center(child: Helpers.getLoadingWidget());
-              }
+    final authController = Get.find<AuthController>();
 
-              if (controller.tableList.isEmpty) {
-                return const Center(child: Text("No table found"));
-              }
+    return Obx(() {
+      final isSubscribed = authController.hasActiveSubscription;
 
-              final cardWidth = Helpers.isMobile
-                  ? (Helpers.width - 48) / 2 // 16*3 spacing/padding
-                  : 180.0;
+      return Scaffold(
+        backgroundColor: AppColors.white,
+        body: Stack(
+          children: [
+            Column(
+              children: [
+                if (Helpers.isDesktop)
+                  const AdminHeaderWidget(showBackButton: false),
+                Expanded(
+                  child: Obx(() {
+                    if (controller.loading.value) {
+                      return Center(child: Helpers.getLoadingWidget());
+                    }
 
-              return SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: Wrap(
-                    alignment: WrapAlignment.start,
-                    spacing: 16,
-                    runSpacing: 16,
-                    children: controller.tableList.map((table) {
-                      return TableCard(
-                        table: table,
-                        width: cardWidth,
-                        onTap: () {
-                          controller.setSelectedTable(table);
-                          // setSelectedTable already calls getMenuList()
-                          // Navigate to menu selection screen
-                          Get.to(() => const ManualBillingMenuScreen());
-                        },
-                      );
-                    }).toList(),
-                  ),
+                    if (controller.tableList.isEmpty) {
+                      return const Center(child: Text("No table found"));
+                    }
+
+                    final cardWidth = Helpers.isMobile
+                        ? (Helpers.width - 48) / 2 // 16*3 spacing/padding
+                        : 180.0;
+
+                    return SingleChildScrollView(
+                      padding: const EdgeInsets.all(16),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: Wrap(
+                          alignment: WrapAlignment.start,
+                          spacing: 16,
+                          runSpacing: 16,
+                          children: controller.tableList.map((table) {
+                            return TableCard(
+                              table: table,
+                              width: cardWidth,
+                              onTap: () {
+                                controller.setSelectedTable(table);
+                                // setSelectedTable already calls getMenuList()
+                                // Navigate to menu selection screen
+                                Get.to(() => const ManualBillingMenuScreen());
+                              },
+                            );
+                          }).toList(),
+                        ),
+                      ),
+                    );
+                  }),
                 ),
-              );
-            }),
-          ),
-        ],
-      ),
-    );
+              ],
+            ),
+            if (!isSubscribed) blurOverlay(),
+          ],
+        ),
+      );
+    });
   }
 }

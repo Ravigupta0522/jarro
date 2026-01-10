@@ -541,42 +541,16 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
 
   void _showContactDialog(BuildContext context) {
     Get.dialog(
-      Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        child: Container(
-          width: Helpers.isDesktop ? 400 : double.infinity,
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text(AppStrings.contactUs, style: f20BoldBlack),
-              verticalSpace10,
-              const Text(
-                AppStrings.companyName,
-                style: f16SemiboldBlack,
-              ),
-              verticalSpace5,
-              const Text(
-                AppStrings.companyContact,
-                style: f16RegularBlack,
-              ),
-              verticalSpace15,
-              const Text(
-                "Please contact our support team to upgrade your subscription plan.",
-                textAlign: TextAlign.center,
-                style: f14RegularGrey,
-              ),
-              verticalSpace20,
-              SizedBox(
-                width: double.infinity,
-                child: PrimaryButton(
-                  text: AppStrings.done,
-                  onPressed: () => Get.back(),
-                ),
-              ),
-            ],
-          ),
-        ),
+      ConfirmationDialog(
+        title: AppStrings.contactUs,
+        message:
+            '${AppStrings.companyName}\n${AppStrings.companyContact}\n\nPlease contact our support team to upgrade your subscription plan.',
+        confirmText: AppStrings.done,
+        onConfirm: () {},
+        icon: Icons.info_outline,
+        iconColor: AppColors.primary,
+        confirmColor: AppColors.primary,
+        showCancelButton: false,
       ),
     );
   }

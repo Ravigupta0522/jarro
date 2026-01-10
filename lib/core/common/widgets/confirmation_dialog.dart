@@ -11,6 +11,7 @@ class ConfirmationDialog extends StatelessWidget {
     this.confirmColor = AppColors.red,
     this.icon = Icons.priority_high_rounded,
     this.iconColor = AppColors.red,
+    this.showCancelButton = true,
   });
 
   final VoidCallback onConfirm;
@@ -21,6 +22,7 @@ class ConfirmationDialog extends StatelessWidget {
   final Color confirmColor;
   final IconData icon;
   final Color iconColor;
+  final bool showCancelButton;
 
   @override
   Widget build(BuildContext context) {
@@ -76,42 +78,62 @@ class ConfirmationDialog extends StatelessWidget {
             verticalSpace24,
 
             // Buttons
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Get.back(),
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      side: BorderSide(color: AppColors.grey.withOpacity(0.3)),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+            showCancelButton
+                ? Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Get.back(),
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            side: BorderSide(
+                                color: AppColors.grey.withOpacity(0.3)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            foregroundColor: AppColors.black,
+                          ),
+                          child: Text(cancelText, style: f14BoldBlack),
+                        ),
                       ),
-                      foregroundColor: AppColors.black,
-                    ),
-                    child: Text(cancelText, style: f14BoldBlack),
-                  ),
-                ),
-                horizontalSpace12,
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Get.back();
-                      onConfirm();
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: confirmColor,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                      horizontalSpace12,
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Get.back();
+                            onConfirm();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: confirmColor,
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: Text(confirmText, style: f14BoldWhite),
+                        ),
                       ),
+                    ],
+                  )
+                : SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Get.back();
+                        onConfirm();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: confirmColor,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: Text(confirmText, style: f14BoldWhite),
                     ),
-                    child: Text(confirmText, style: f14BoldWhite),
                   ),
-                ),
-              ],
-            ),
           ],
         ),
       ),
