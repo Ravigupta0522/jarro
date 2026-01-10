@@ -9,6 +9,7 @@ import 'package:vfoods/features/jarro_user/user%20payment/controller/payment_con
 import 'package:vfoods/features/jarro_user/user%20payment/user_payment.dart';
 import 'package:vfoods/core/models/response_model/payments/socket_payment_model.dart';
 import 'package:vfoods/features/jarro_user/user%20payment/widgets/payment_status_dialog.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
 
 class UserSocketService extends GetxService {
@@ -109,7 +110,19 @@ class UserSocketService extends GetxService {
             Get.isRegistered<OrderHistoryController>()
                 ? Get.find<OrderHistoryController>()
                 : Get.put(OrderHistoryController());
-        await orderHistoryController.getOrderHistory(isFirstTime: true);
+
+        String? restaurantId;
+        if (Get.isRegistered<UserOrderController>()) {
+          restaurantId = Get.find<UserOrderController>()
+              .qrInfoResponse
+              .value
+              ?.table
+              ?.restaurant
+              ?.id;
+        }
+
+        await orderHistoryController.getOrderHistory(
+            isFirstTime: true, restaurantId: restaurantId);
 
         // Show dialog when order is cancelled
         if (order.status == OrderStatus.cancelled) {
@@ -157,7 +170,19 @@ class UserSocketService extends GetxService {
             Get.isRegistered<OrderHistoryController>()
                 ? Get.find<OrderHistoryController>()
                 : Get.put(OrderHistoryController());
-        await orderHistoryController.getOrderHistory(isFirstTime: true);
+
+        String? restaurantId;
+        if (Get.isRegistered<UserOrderController>()) {
+          restaurantId = Get.find<UserOrderController>()
+              .qrInfoResponse
+              .value
+              ?.table
+              ?.restaurant
+              ?.id;
+        }
+
+        await orderHistoryController.getOrderHistory(
+            isFirstTime: true, restaurantId: restaurantId);
 
         // If payment is verified, close payment screen first
         if (statusUpdate.status?.toLowerCase() == 'verified') {
@@ -191,8 +216,17 @@ class UserSocketService extends GetxService {
 
         // Call getUserOrders API to refresh order data
         if (Get.isRegistered<OrderHistoryController>()) {
+          String? restaurantId;
+          if (Get.isRegistered<UserOrderController>()) {
+            restaurantId = Get.find<UserOrderController>()
+                .qrInfoResponse
+                .value
+                ?.table
+                ?.restaurant
+                ?.id;
+          }
           await Get.find<OrderHistoryController>()
-              .getOrderHistory(isFirstTime: true);
+              .getOrderHistory(isFirstTime: true, restaurantId: restaurantId);
         }
 
         // Close payment screen if it's open

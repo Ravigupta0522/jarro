@@ -206,6 +206,7 @@ abstract class ApiService {
     @Query("userId") String? userId,
     @Query("status") String? status,
     @Query("mobile") String? mobile,
+    @Query("restaurantId") String? restaurantId,
   });
 
   @GET("/api/orders")

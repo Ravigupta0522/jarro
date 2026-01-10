@@ -990,12 +990,14 @@ class _ApiService implements ApiService {
     String? userId,
     String? status,
     String? mobile,
+    String? restaurantId,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'userId': userId,
       r'status': status,
       r'mobile': mobile,
+      r'restaurantId': restaurantId,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
