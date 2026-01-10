@@ -20,20 +20,20 @@ class ManualTableCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: width ?? 180,
+        width: width ?? 200,
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: statusColor,
+            color: statusColor.withOpacity(0.5),
             width: 2,
           ),
-          boxShadow: const [
+          boxShadow: [
             BoxShadow(
-              color: Colors.black12,
-              spreadRadius: 1,
-              blurRadius: 5,
+              color: statusColor.withOpacity(0.1),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
@@ -41,38 +41,46 @@ class ManualTableCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Cap: ${table.capacity.toString()}",
-              style: f14RegularGrey,
+              table.tableNumber ?? "Table",
+              style: f20BoldBlack,
             ),
             const Icon(Icons.table_restaurant,
                 size: 45, color: AppColors.primary),
             verticalSpace5,
-            Text(
-              table.tableNumber ?? "Table",
-              style: f20BoldBlack,
-            ),
-            RichText(
-              textAlign: TextAlign.center,
-              text: TextSpan(
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const TextSpan(
-                    text: "Loc: ",
-                    style: f14BoldGrey,
+                  const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("Cap :"),
+                      Text("Loc :"),
+                    ],
                   ),
-                  TextSpan(
-                    text: table.location.toString(),
-                    style: f14RegularGrey,
-                  ),
+                  horizontalSpace5,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "${table.capacity.toString()} ${table.capacity! > 1 ? "Seats" : "Seat"}",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        Text(
+                          table.location.toString(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        )
+                      ],
+                    ),
+                  )
                 ],
               ),
             ),
-            verticalSpace5,
-            Text(
-              " ${(table.status ?? '').capitalizeFirstLetter()}",
-              style: f14RegularGrey.copyWith(
-                color: statusColor,
-              ),
-            ),
+            verticalSpace8,
           ],
         ),
       ),

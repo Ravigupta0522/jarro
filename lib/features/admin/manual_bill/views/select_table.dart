@@ -22,6 +22,20 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
               children: [
                 if (Helpers.isDesktop)
                   const AdminHeaderWidget(showBackButton: false),
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      _statusItem('available'),
+                      horizontalSpace16,
+                      _statusItem('occupied'),
+                      horizontalSpace16,
+                      _statusItem('reserved'),
+                    ],
+                  ),
+                ),
                 Expanded(
                   child: Obx(() {
                     if (controller.loading.value) {
@@ -68,5 +82,27 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
         ),
       );
     });
+  }
+
+  Widget _statusItem(String status) {
+    final color = OrderStatusX.tableStatusColor(status);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 12,
+          height: 12,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+          ),
+        ),
+        horizontalSpace8,
+        Text(
+          status.capitalizeFirstLetter(),
+          style: f14RegularBlack,
+        ),
+      ],
+    );
   }
 }
