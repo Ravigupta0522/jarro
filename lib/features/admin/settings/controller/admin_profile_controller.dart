@@ -151,7 +151,6 @@ class AdminProfileController extends GetxController {
 
     try {
       Helpers.showLoading();
-
       final operatingHoursReq = OperatingHours(
         is24x7: is24x7.value,
         schedule: is24x7.value ? [] : weekSchedule,
@@ -185,6 +184,7 @@ class AdminProfileController extends GetxController {
       }
 
       Helpers.dismissLoadingWidget();
+      Get.back();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
     } catch (e, stackTrace) {
       debugPrint('Error updating operating hours: $e');

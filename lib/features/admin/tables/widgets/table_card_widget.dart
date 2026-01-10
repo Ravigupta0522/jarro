@@ -9,54 +9,58 @@ class TableCardWidget extends GetWidget<TablesController> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: _buildCardDecoration(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildHeaderSection(),
-          verticalSpace16,
-          _buildTableInfoSection(),
-          verticalSpace16,
-          _buildActionButtons(),
-        ],
-      ),
-    );
-  }
+    return Obx(() {
+      // Get latest table data from controller's list
+      final latestTable = controller.tableList.firstWhereOrNull(
+            (t) => t.id == table.id,
+          ) ??
+          table;
 
-  // ---------------- CARD DECORATION ----------------
-  BoxDecoration _buildCardDecoration() {
-    final color = OrderStatusX.tableStatusColor(table.status ?? '');
-    return BoxDecoration(
-      color: AppColors.white,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: color.withOpacity(0.3), width: 2),
-      boxShadow: [
-        BoxShadow(
-          color: color.withOpacity(0.1),
-          blurRadius: 12,
-          offset: const Offset(0, 4),
+      final color = OrderStatusX.tableStatusColor(latestTable.status ?? '');
+
+      return Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: color.withOpacity(0.3), width: 2),
+          boxShadow: [
+            BoxShadow(
+              color: color.withOpacity(0.1),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
-      ],
-    );
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildHeaderSection(latestTable),
+            verticalSpace16,
+            _buildTableInfoSection(),
+            verticalSpace16,
+            _buildActionButtons(),
+          ],
+        ),
+      );
+    });
   }
 
   // ---------------- HEADER SECTION ----------------
-  Widget _buildHeaderSection() {
+  Widget _buildHeaderSection(TableModel latestTable) {
     return Row(
       children: [
-        _buildTableIcon(),
+        _buildTableIcon(latestTable),
         horizontalSpace12,
-        Text(table.tableNumber ?? '', style: f18BoldBlack),
+        Text(latestTable.tableNumber ?? '', style: f18BoldBlack),
         const Spacer(),
         _buildStatusDropdown(),
       ],
     );
   }
 
-  Widget _buildTableIcon() {
-    final color = OrderStatusX.tableStatusColor(table.status ?? '');
+  Widget _buildTableIcon(TableModel latestTable) {
+    final color = OrderStatusX.tableStatusColor(latestTable.status ?? '');
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(

@@ -27,9 +27,9 @@ class ManualMenuCard extends StatelessWidget {
       return Container(
         width: width ?? 180,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.grey.shade300),
+          border: Border.all(color: AppColors.grey300),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,9 +48,9 @@ class ManualMenuCard extends StatelessWidget {
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
-                      color: Colors.grey.shade200,
+                      color: AppColors.grey200,
                       child: const Icon(Icons.restaurant,
-                          size: 40, color: Colors.grey),
+                          size: 40, color: AppColors.grey),
                     );
                   },
                 ),
@@ -70,7 +70,7 @@ class ManualMenuCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 4),
+                  verticalSpace4,
 
                   // Variant Dropdown
                   if (item.variants != null && item.variants!.isNotEmpty)
@@ -93,22 +93,18 @@ class ManualMenuCard extends StatelessWidget {
                               "₹$price",
                               style: f12BoldPrimary,
                             ),
-                            const Text(
-                              " / ",
-                              style:
-                                  TextStyle(fontSize: 10, color: Colors.grey),
-                            ),
+                            const Text(" / ", style: f10RegularGrey),
                             Flexible(
                               child: Text(
-                                selectedVariant?.label ?? "",
-                                style: const TextStyle(
-                                    fontSize: 10, color: Colors.grey),
+                                selectedVariant?.label!
+                                        .capitalizeFirstLetter() ??
+                                    "",
+                                style: f10RegularGrey,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            const SizedBox(width: 2),
-                            // Only show dropdown arrow if multiple variants
+                            horizontalSpace2,
                             if (item.variants!.length > 1)
                               const Icon(
                                 Icons.arrow_drop_down,
@@ -120,13 +116,10 @@ class ManualMenuCard extends StatelessWidget {
                       ),
                     ),
 
-                  const SizedBox(
-                      height:
-                          10), // Replaced Spacer with fixed size or just space
+                  verticalSpace10,
 
                   qty == 0
-                      ? _buildAddButton(
-                          item) // Should be local or called from controller if it was just logic. But it's UI.
+                      ? _buildAddButton(item)
                       : Center(
                           child: SizedBox(
                             height: 32,
@@ -157,8 +150,8 @@ class ManualMenuCard extends StatelessWidget {
         ),
         child: const Center(
           child: Text(
-            "Add",
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            AppStrings.add,
+            style: f14BoldWhite,
           ),
         ),
       ),

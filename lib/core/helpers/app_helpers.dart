@@ -171,6 +171,51 @@ class Helpers {
     }
   }
 
+  /// Parse a time string (HH:mm) to TimeOfDay
+  /// Example: "09:30" -> TimeOfDay(hour: 9, minute: 30)
+  static TimeOfDay parseTime(String time) {
+    final parts = time.split(':');
+    return TimeOfDay(
+      hour: int.parse(parts[0]),
+      minute: int.parse(parts[1]),
+    );
+  }
+
+  /// Format TimeOfDay to string (HH:mm)
+  /// Example: TimeOfDay(hour: 9, minute: 30) -> "09:30"
+  static String formatTime(TimeOfDay time) {
+    return '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+  }
+
+  /// Format time string to 12-hour format
+  /// Example: "09:30" -> "9:30 AM"
+  static String formatTime12Hour(String time) {
+    final timeOfDay = parseTime(time);
+    final hour = timeOfDay.hour;
+    final minute = timeOfDay.minute;
+    final period = hour >= 12 ? 'PM' : 'AM';
+    final hour12 = hour > 12 ? hour - 12 : (hour == 0 ? 12 : hour);
+    return '$hour12:${minute.toString().padLeft(2, '0')} $period';
+  }
+
+  /// Get current time as TimeOfDay
+  static TimeOfDay getCurrentTime() {
+    final now = DateTime.now();
+    return TimeOfDay(hour: now.hour, minute: now.minute);
+  }
+
+  /// Compare two time strings (HH:mm format)
+  /// Returns: -1 if time1 < time2, 0 if equal, 1 if time1 > time2
+  static int compareTime(String time1, String time2) {
+    final t1 = parseTime(time1);
+    final t2 = parseTime(time2);
+
+    if (t1.hour != t2.hour) {
+      return t1.hour.compareTo(t2.hour);
+    }
+    return t1.minute.compareTo(t2.minute);
+  }
+
   static void copyToClipboard(String value) {
     Clipboard.setData(ClipboardData(text: value));
   }

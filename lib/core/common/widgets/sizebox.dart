@@ -39,6 +39,9 @@ SizedBox get verticalSpace4 => const SizedBox(
 SizedBox get verticalSpace3 => const SizedBox(
       height: 3,
     );
+SizedBox get verticalSpace2 => const SizedBox(
+      height: 2,
+    );
 SizedBox get verticalSpace8 => const SizedBox(
       height: 8,
     );
@@ -75,6 +78,9 @@ SizedBox get horizontalSpace4 => const SizedBox(
     );
 SizedBox get horizontalSpace3 => const SizedBox(
       width: 3,
+    );
+SizedBox get horizontalSpace2 => const SizedBox(
+      width: 2,
     );
 SizedBox get horizontalSpace8 => const SizedBox(
       width: 8,

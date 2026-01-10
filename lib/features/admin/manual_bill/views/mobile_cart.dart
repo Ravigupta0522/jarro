@@ -126,7 +126,8 @@ class ManualBillingCartScreen extends GetView<ManualBillController> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      item.variant!.label ?? "",
+                                      item.variant!.label!
+                                          .capitalizeFirstLetter(),
                                       style: f12RegularGrey.copyWith(
                                         color: AppColors.primary,
                                         fontSize: 10,

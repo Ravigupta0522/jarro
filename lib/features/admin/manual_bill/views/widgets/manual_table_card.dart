@@ -15,6 +15,8 @@ class ManualTableCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final statusColor = OrderStatusX.tableStatusColor(table.status ?? '');
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -24,7 +26,7 @@ class ManualTableCard extends StatelessWidget {
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: _getBorderColor(table.status),
+            color: statusColor,
             width: 2,
           ),
           boxShadow: const [
@@ -68,25 +70,12 @@ class ManualTableCard extends StatelessWidget {
             Text(
               " ${(table.status ?? '').capitalizeFirstLetter()}",
               style: f14RegularGrey.copyWith(
-                color: _getBorderColor(table.status),
+                color: statusColor,
               ),
             ),
           ],
         ),
       ),
     );
-  }
-
-  Color _getBorderColor(String? status) {
-    switch (status?.toLowerCase()) {
-      case "available":
-        return AppColors.green;
-      case "occupied":
-        return AppColors.red;
-      case "reserved":
-        return AppColors.yellow;
-      default:
-        return AppColors.grey.withOpacity(.3);
-    }
   }
 }

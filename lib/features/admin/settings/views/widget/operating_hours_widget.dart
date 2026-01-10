@@ -18,10 +18,10 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
   }
 
   Widget _buildBody() {
-    final scrollController = ScrollController();
+    // final scrollController = ScrollController();
 
     return SingleChildScrollView(
-      controller: scrollController,
+      // controller: scrollController,
       padding: EdgeInsets.symmetric(
         horizontal: Helpers.isDesktop ? 40 : 16,
         vertical: 20,
@@ -36,7 +36,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
             children: [
               _buildOperatingHoursCard(),
               verticalSpace30,
-              _buildSaveButton(scrollController),
+              _buildSaveButton(),
             ],
           ),
         ),
@@ -350,7 +350,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
           onTap: () async {
             final TimeOfDay? picked = await showTimePicker(
               context: Get.context!,
-              initialTime: _parseTime(time),
+              initialTime: Helpers.parseTime(time),
               builder: (context, child) {
                 return Theme(
                   data: ThemeData.light().copyWith(
@@ -364,7 +364,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
               },
             );
             if (picked != null) {
-              onChanged(_formatTime(picked));
+              onChanged(Helpers.formatTime(picked));
             }
           },
           child: Container(
@@ -394,35 +394,13 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
     );
   }
 
-  TimeOfDay _parseTime(String time) {
-    final parts = time.split(':');
-    return TimeOfDay(
-      hour: int.parse(parts[0]),
-      minute: int.parse(parts[1]),
-    );
-  }
-
-  String _formatTime(TimeOfDay time) {
-    return '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
-  }
-
-  Widget _buildSaveButton(ScrollController scrollController) {
+  Widget _buildSaveButton() {
     return Center(
       child: PrimaryButton(
         width: Helpers.isDesktop ? 400 : double.infinity,
         text: 'Save Settings',
         onPressed: () async {
-          debugPrint('Save Settings button clicked');
           await controller.updateRestaurantWorkingHours();
-
-          // Scroll to top after save
-          if (scrollController.hasClients) {
-            scrollController.animateTo(
-              0,
-              duration: const Duration(milliseconds: 500),
-              curve: Curves.easeInOut,
-            );
-          }
         },
       ),
     );

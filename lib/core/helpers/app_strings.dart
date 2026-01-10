@@ -69,6 +69,11 @@ class AppStrings {
   static const tables = "Tables";
   static const product = "Product";
 
+//manual bill
+  static const yourCart = 'Your Cart';
+  static const yourCartEmpty = 'Your Cart is Empty';
+  static const yourCartEmptyMessage = "Add items from the menu to get started";
+
   // Categories screen
   static const categoryHeader = 'Food Categories';
   static const categoryTextfield = 'Search Categories...';
@@ -215,7 +220,6 @@ class AppStrings {
   static const String per = "/-";
 
   //user feedback
-
   static const back = 'Back';
   static const submitting = 'Submitting...';
   static const shareFeedback = 'Share Feedback';
