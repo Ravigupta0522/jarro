@@ -1,6 +1,6 @@
 {
-    "name": "JARRO - Scan Order Eat",
-    "short_name": "JARRO",
+    "name": "Jarro Admin",
+    "short_name": "Jarro Admin",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
