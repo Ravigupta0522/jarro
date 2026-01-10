@@ -5,7 +5,7 @@ import 'package:vfoods/core/models/response_model/category/category_response.dar
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/manual_bill/views/mobile_cart.dart';
-import 'package:vfoods/features/admin/manual_bill/views/widgets/menu_card.dart';
+import 'package:vfoods/features/admin/manual_bill/views/widgets/manual_menu_card.dart';
 
 class ManualBillingMenuScreen extends GetView<ManualBillController> {
   const ManualBillingMenuScreen({super.key});
@@ -149,7 +149,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
             spacing: 16,
             runSpacing: 16,
             children: controller.menuList.map((item) {
-              return MenuCard(
+              return ManualMenuCard(
                   item: item, controller: controller, width: cardWidth);
             }).toList(),
           ),

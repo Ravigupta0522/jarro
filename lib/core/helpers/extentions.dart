@@ -104,7 +104,7 @@ extension OrderStatusX on OrderStatus {
       case 'occupied':
         return AppColors.red;
       case 'reserved':
-        return AppColors.orange;
+        return AppColors.blue;
       default:
         return AppColors.grey;
     }
