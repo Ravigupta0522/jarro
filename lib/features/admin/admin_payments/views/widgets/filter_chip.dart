@@ -4,26 +4,32 @@ import '../../../../../core/helpers/exports.dart';
 
 Widget buildFilterChips(AdminPaymentsController controller) {
   return Obx(() {
-    return Wrap(
-      spacing: 10,
-      runSpacing: 10,
-      children: [
-        buildFilterChip(
-          label: AppStrings.pendingVerification,
-          isSelected: controller.selectedStatus.value == PaymentStatus.pending,
-          onTap: () => controller.filterByStatus(PaymentStatus.pending),
-        ),
-        buildFilterChip(
-          label: AppStrings.verified,
-          isSelected: controller.selectedStatus.value == PaymentStatus.verified,
-          onTap: () => controller.filterByStatus(PaymentStatus.verified),
-        ),
-        buildFilterChip(
-          label: AppStrings.rejected,
-          isSelected: controller.selectedStatus.value == PaymentStatus.rejected,
-          onTap: () => controller.filterByStatus(PaymentStatus.rejected),
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 15),
+      child: Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [
+          buildFilterChip(
+            label: AppStrings.pendingVerification,
+            isSelected:
+                controller.selectedStatus.value == PaymentStatus.pending,
+            onTap: () => controller.filterByStatus(PaymentStatus.pending),
+          ),
+          buildFilterChip(
+            label: AppStrings.verified,
+            isSelected:
+                controller.selectedStatus.value == PaymentStatus.verified,
+            onTap: () => controller.filterByStatus(PaymentStatus.verified),
+          ),
+          buildFilterChip(
+            label: AppStrings.rejected,
+            isSelected:
+                controller.selectedStatus.value == PaymentStatus.rejected,
+            onTap: () => controller.filterByStatus(PaymentStatus.rejected),
+          ),
+        ],
+      ),
     );
   });
 }

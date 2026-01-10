@@ -86,6 +86,15 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
       case HomeScreenType.order:
         text = AppStrings.orderheader;
         break;
+      case HomeScreenType.manualBill:
+        text = AppStrings.manualBill;
+        break;
+      case HomeScreenType.inventory:
+        text = AppStrings.inventory;
+        break;
+      case HomeScreenType.feedback:
+        text = AppStrings.feedbackHeader;
+        break;
       case HomeScreenType.subscription:
         text = AppStrings.subscribedHeader;
         break;
@@ -111,20 +120,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
     final currentRoute = Get.currentRoute;
 
     // List of main navigation routes where back button should NOT show
-    final mainRoutes = [
-      '/AdminDashboardScreen',
-      '/ManualBillingTableScreen',
-      '/OrdersScreen',
-      '/MenuScreen',
-      '/TablesScreen',
-      '/CategoriesScreen',
-      '/SubscriptionScreen',
-      '/AnalyticsScreen',
-      '/PaymentsScreen',
-      '/SettingsScreen',
-      '/home',
-      '/',
-    ];
+    const mainRoutes = AppConstants.mainRoutes;
 
     return !mainRoutes.contains(currentRoute);
   }

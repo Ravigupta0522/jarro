@@ -154,6 +154,7 @@ class AppStrings {
   static const chooseCategories = 'Choose a category';
   static const selectCategories = 'Select Category';
   static const noMenuItemFound = "No menu items found";
+  static const noItemFound = "No items found";
 
 //add menu content
   static const String foodImage = "Food Image";
@@ -514,4 +515,6 @@ class AppStrings {
       'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. '
       'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi '
       'ut aliquip ex ea commodo consequat.';
+
+  static var baseUrl;
 }

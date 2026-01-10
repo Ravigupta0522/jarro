@@ -42,7 +42,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
             ? FloatingActionButton(
                 child: const Icon(Icons.shopping_cart_rounded),
                 onPressed: () {
-                  Get.to(() => const ManualBillingCartScreen());
+                  Get.to(() => const MobileCartScreen());
                 })
             : const SizedBox());
   }

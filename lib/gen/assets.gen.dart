@@ -38,6 +38,10 @@ class $AssetsIconsGen {
   /// File path: assets/icons/logo.png
   AssetGenImage get logo => const AssetGenImage('assets/icons/logo.png');
 
+  /// File path: assets/icons/payment_empty_state.png
+  AssetGenImage get paymentEmptyState =>
+      const AssetGenImage('assets/icons/payment_empty_state.png');
+
   /// File path: assets/icons/pizza.png
   AssetGenImage get pizza => const AssetGenImage('assets/icons/pizza.png');
 
@@ -61,6 +65,7 @@ class $AssetsIconsGen {
         emptyState,
         emptyTables,
         logo,
+        paymentEmptyState,
         pizza,
         poster1,
         poster2,

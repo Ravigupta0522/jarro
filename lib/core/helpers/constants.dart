@@ -5,4 +5,19 @@ class AppConstants {
     defaultValue: 'https://dev-api.jarro.in',
   );
   static const currency = '₹';
+  static const List<String> mainRoutes = [
+    '/AdminDashboardScreen',
+    '/ManualBilling',
+    '/OrdersScreen',
+    '/AdminMenuScreen',
+    '/TablesScreen',
+    '/CategoriesScreen',
+    '/SubscriptionScreen',
+    '/AnalyticsScreen',
+    '/AdminPaymentScreen',
+    '/AdminFeedbackScreen',
+    '/SettingScreen',
+    '/home',
+    '/',
+  ];
 }
