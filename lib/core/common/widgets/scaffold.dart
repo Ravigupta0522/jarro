@@ -32,6 +32,16 @@ class AppScaffold extends StatelessWidget {
       appBar: appBar ??
           (Helpers.isMobile && isShowAppBar
               ? AppBar(
+                  automaticallyImplyLeading: isUserApp,
+                  leading: (!isUserApp &&
+                          AppConstants.mainRoutes.contains(Get.currentRoute))
+                      ? Builder(
+                          builder: (context) => IconButton(
+                            icon: const Icon(Icons.menu),
+                            onPressed: () => Scaffold.of(context).openDrawer(),
+                          ),
+                        )
+                      : null,
                   title: isUserApp
                       ? const UserHeaderWidget()
                       : const AdminHeaderWidget(),

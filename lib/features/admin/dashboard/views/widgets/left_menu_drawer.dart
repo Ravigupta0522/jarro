@@ -1,3 +1,4 @@
+import 'package:vfoods/features/admin/admin_payments/admin_payment.dart';
 import 'package:vfoods/features/admin/feedback/views/admin_feedback.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/features/admin/manual_bill/manual_bill.dart';
@@ -15,7 +16,6 @@ import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/tables.dart';
 import 'package:vfoods/features/admin/feedback/controller/admin_feedback_controller.dart';
 import 'package:vfoods/features/admin/admin_payments/controller/payments_controller.dart';
-import 'package:vfoods/features/admin/admin_payments/views/admin_payments.dart';
 import '../../../../../core/helpers/exports.dart';
 import '../../../settings/controller/admin_profile_controller.dart';
 import '../../../analytics/analytics.dart';
@@ -140,7 +140,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           AppStrings.payments,
                           () {
                             controller.selectedScreen(HomeScreenType.payments);
-                            Get.offAll(() => const AdminPaymentsScreen(),
+                            Get.offAll(() => const AdminPaymentScreen(),
                                 binding: BindingsBuilder.put(
                                     () => AdminPaymentsController()));
                           },

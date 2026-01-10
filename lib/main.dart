@@ -44,6 +44,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
+      title: 'Jarro Admin',
       home: const SplashScreen(),
       initialBinding: BindingsBuilder(() {
         Get.put(AuthController(), permanent: true);
