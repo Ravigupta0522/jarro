@@ -48,8 +48,9 @@ class MenuWidget extends GetView<AppMenuController> {
   Widget buildMenuList() {
     return Obx(() {
       if (controller.filteredMenuList.isEmpty) {
-        return const EmptyStateWidget(
-          key: ValueKey('empty'),
+        return EmptyStateWidget(
+          key: const ValueKey('empty'),
+          imagePath: Assets.icons.emptyMenu.path,
           title: 'No Menu Items Found',
           subtitle: 'Start by adding your first menu item to get started',
         );
@@ -97,8 +98,10 @@ class MenuWidget extends GetView<AppMenuController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Obx(() {
-          // Hide category filters if no menu items exist
-          if (controller.menuList.isEmpty) {
+          // Hide category filters ONLY if there are no categories and no total items
+          // This allows filters to persist even if the current filtered view is empty
+          if (controller.categories.isEmpty &&
+              controller.totalMenuItemCount.value == 0) {
             return const SizedBox.shrink();
           }
 
@@ -160,8 +163,9 @@ class MenuWidget extends GetView<AppMenuController> {
 
         // Availability Filter - Only show if there are menu items
         Obx(() {
-          // Hide availability filters if no menu items exist
-          if (controller.menuList.isEmpty) {
+          // Hide availability filters ONLY if there are no categories and no total items
+          if (controller.categories.isEmpty &&
+              controller.totalMenuItemCount.value == 0) {
             return const SizedBox.shrink();
           }
 
@@ -178,14 +182,6 @@ class MenuWidget extends GetView<AppMenuController> {
                         controller.filterAvailability.value == option &&
                             controller.filterAvailability.value.isNotEmpty;
 
-                    final count = option == AppStrings.available
-                        ? controller.menuList
-                            .where((m) => m.isAvailable == true)
-                            .length
-                        : controller.menuList
-                            .where((m) => m.isAvailable == false)
-                            .length;
-
                     return Padding(
                       padding: const EdgeInsets.only(right: 8.0),
                       child: GestureDetector(
@@ -198,7 +194,7 @@ class MenuWidget extends GetView<AppMenuController> {
 
                           controller.applyFilters();
                         },
-                        child: filterChip(option, isSelected, count: count),
+                        child: filterChip(option, isSelected),
                       ),
                     );
                   }).toList(),

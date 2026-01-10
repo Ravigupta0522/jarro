@@ -2,7 +2,6 @@
 
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
-import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/features/admin/orders/views/order_details/admin_order_details.dart';
 
 import '../../../../../core/helpers/exports.dart';
@@ -34,48 +33,14 @@ class OrderTable extends GetView<AdminOrderController> {
         constraints: BoxConstraints(
           minHeight: Get.height * 0.9,
         ),
-        child: Container(
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(0),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.04),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
-            border: Border.all(color: AppColors.primary.withOpacity(0.15)),
-          ),
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.receipt_long_outlined,
-                  size: 80,
-                  color: AppColors.grey.withOpacity(0.5),
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  'No orders found',
-                  style: f16BoldBlack.copyWith(color: AppColors.grey),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  controller.searchQuery.value.isNotEmpty ||
-                          controller.startDate.value.isNotEmpty ||
-                          controller.selectedStatusFilter.value != "All Status"
-                      ? 'Try adjusting your filters'
-                      : 'Orders will appear here once placed',
-                  style: f14RegularGrey,
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ),
+        child: EmptyStateWidget(
+          imagePath: Assets.icons.emptyOrders.path,
+          title: 'No Orders Found',
+          subtitle: controller.searchQuery.value.isNotEmpty ||
+                  controller.startDate.value.isNotEmpty ||
+                  controller.selectedStatusFilter.value != "All Status"
+              ? 'Try adjusting your filters'
+              : 'Orders will appear here once placed',
         ),
       );
     }

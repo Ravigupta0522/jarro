@@ -65,15 +65,24 @@ class AppMenuController extends GetxController {
         Helpers.showLoading();
       }
 
+      final categoryId = filterCategory.value?.id;
+      final availability = filterAvailability.value == AppStrings.available
+          ? true
+          : filterAvailability.value == AppStrings.unavailable
+              ? false
+              : null;
+
       var res = await apiService.getMenuList(
         page: currentPage(),
         limit: limit(),
+        categoryId: categoryId,
+        isAvailable: availability,
+        query: searchQuery(),
       );
 
       menuList.assignAll(res.menuItems ?? []);
       filteredMenuList.assignAll(res.menuItems ?? []);
       totalItem(res.totalItems);
-      totalMenuItemCount(res.totalItems); // Store total count for "All" chip
       totalPage(res.totalPages);
       currentPage(res.page);
     } catch (e, stackTrace) {
@@ -108,7 +117,8 @@ class AppMenuController extends GetxController {
 
       menuList.add(res.menuItem);
 
-      applyFilters(showLoader: false);
+      getMenuList(showLoader: false);
+      getCategoryList();
 
       resetController();
 
@@ -166,11 +176,11 @@ class AppMenuController extends GetxController {
         menuList.refresh();
       }
 
-      applyFilters(showLoader: false);
+      getMenuList(showLoader: false);
+      getCategoryList();
 
       Helpers.dismissLoadingWidget();
       Get.back();
-      Helpers.showSnackBar(AppStrings.menuItemUpdatedSuccess);
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
@@ -183,7 +193,8 @@ class AppMenuController extends GetxController {
       Helpers.showLoading();
       var res = await apiService.deleteMenu(menu.id!);
       menuList.remove(menu);
-      applyFilters(showLoader: false);
+      getMenuList(showLoader: false);
+      getCategoryList();
       Helpers.dismissLoadingWidget();
       Helpers.showSnackBar(res.message ?? AppStrings.success);
     } catch (e, stackTrace) {
@@ -262,34 +273,8 @@ class AppMenuController extends GetxController {
   }
 
   void applyFilters({bool showLoader = true}) async {
-    if (showLoader) Helpers.showLoading();
-
-    try {
-      final categoryId = filterCategory.value?.id;
-      final availability = filterAvailability.value == AppStrings.available
-          ? true
-          : filterAvailability.value == AppStrings.unavailable
-              ? false
-              : null;
-
-      var res = await apiService.getMenuList(
-        page: currentPage(),
-        limit: limit(),
-        categoryId: categoryId,
-        isAvailable: availability,
-        query: searchQuery(),
-      );
-
-      menuList.assignAll(res.menuItems ?? []);
-      filteredMenuList.assignAll(res.menuItems ?? []);
-      totalItem(res.totalItems);
-      totalPage(res.totalPages);
-      currentPage(res.page);
-    } catch (e, stackTrace) {
-      ErrorHandler.handleError(e, stackTrace: stackTrace);
-    } finally {
-      Helpers.dismissLoadingWidget();
-    }
+    currentPage(1); // Reset to first page when applying new filters
+    getMenuList(showLoader: showLoader);
   }
 
   void getCategoryList() async {

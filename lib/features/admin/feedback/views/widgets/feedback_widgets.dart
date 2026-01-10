@@ -399,22 +399,10 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
   }
 
   Widget _buildEmptyState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(
-            Icons.chat_bubble_outline_rounded,
-            size: 64,
-            color: AppColors.grey300,
-          ),
-          verticalSpace16,
-          const Text(
-            AppStrings.noFeedbackYet,
-            style: f18BoldGrey,
-          ),
-        ],
-      ),
+    return EmptyStateWidget(
+      imagePath: Assets.icons.emptyState.path,
+      title: 'No Feedback Yet',
+      subtitle: 'Customer feedback will be displayed here once received',
     );
   }
 }

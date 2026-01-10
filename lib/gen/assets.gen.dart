@@ -16,32 +16,30 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
-  /// File path: assets/icons/bhim.png
-  AssetGenImage get bhim => const AssetGenImage('assets/icons/bhim.png');
+  /// File path: assets/icons/burger.png
+  AssetGenImage get burger => const AssetGenImage('assets/icons/burger.png');
 
-  /// File path: assets/icons/burger.jpg
-  AssetGenImage get burger => const AssetGenImage('assets/icons/burger.jpg');
+  /// File path: assets/icons/empty_menu.png
+  AssetGenImage get emptyMenu =>
+      const AssetGenImage('assets/icons/empty_menu.png');
 
-  /// File path: assets/icons/forgot_password-banner.webp
-  AssetGenImage get forgotPasswordBanner =>
-      const AssetGenImage('assets/icons/forgot_password-banner.webp');
+  /// File path: assets/icons/empty_orders.png
+  AssetGenImage get emptyOrders =>
+      const AssetGenImage('assets/icons/empty_orders.png');
 
-  /// File path: assets/icons/goglepay.png
-  AssetGenImage get goglepay =>
-      const AssetGenImage('assets/icons/goglepay.png');
+  /// File path: assets/icons/empty_state.png
+  AssetGenImage get emptyState =>
+      const AssetGenImage('assets/icons/empty_state.png');
+
+  /// File path: assets/icons/empty_tables.png
+  AssetGenImage get emptyTables =>
+      const AssetGenImage('assets/icons/empty_tables.png');
 
   /// File path: assets/icons/logo.png
   AssetGenImage get logo => const AssetGenImage('assets/icons/logo.png');
 
-  /// File path: assets/icons/paytm.png
-  AssetGenImage get paytm => const AssetGenImage('assets/icons/paytm.png');
-
-  /// File path: assets/icons/phonePay.png
-  AssetGenImage get phonePay =>
-      const AssetGenImage('assets/icons/phonePay.png');
-
-  /// File path: assets/icons/pizza.jpg
-  AssetGenImage get pizza => const AssetGenImage('assets/icons/pizza.jpg');
+  /// File path: assets/icons/pizza.png
+  AssetGenImage get pizza => const AssetGenImage('assets/icons/pizza.png');
 
   /// File path: assets/icons/poster1.png
   AssetGenImage get poster1 => const AssetGenImage('assets/icons/poster1.png');
@@ -55,28 +53,19 @@ class $AssetsIconsGen {
   /// File path: assets/icons/poster4.png
   AssetGenImage get poster4 => const AssetGenImage('assets/icons/poster4.png');
 
-  /// File path: assets/icons/qr.png
-  AssetGenImage get qr => const AssetGenImage('assets/icons/qr.png');
-
-  /// File path: assets/icons/user.jpg
-  AssetGenImage get user => const AssetGenImage('assets/icons/user.jpg');
-
   /// List of all assets
   List<AssetGenImage> get values => [
-        bhim,
         burger,
-        forgotPasswordBanner,
-        goglepay,
+        emptyMenu,
+        emptyOrders,
+        emptyState,
+        emptyTables,
         logo,
-        paytm,
-        phonePay,
         pizza,
         poster1,
         poster2,
         poster3,
-        poster4,
-        qr,
-        user
+        poster4
       ];
 }
 
@@ -144,9 +133,6 @@ class $AssetsSvgGen {
   /// File path: assets/svg/feedback.svg
   SvgGenImage get feedback => const SvgGenImage('assets/svg/feedback.svg');
 
-  /// File path: assets/svg/food.svg
-  SvgGenImage get food => const SvgGenImage('assets/svg/food.svg');
-
   /// File path: assets/svg/foodProducts.svg
   SvgGenImage get foodProducts =>
       const SvgGenImage('assets/svg/foodProducts.svg');
@@ -157,8 +143,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/inventory.svg
   SvgGenImage get inventory => const SvgGenImage('assets/svg/inventory.svg');
 
-  /// File path: assets/svg/jarro.svg
-  SvgGenImage get jarro => const SvgGenImage('assets/svg/jarro.svg');
+  /// File path: assets/svg/item-not-found.svg
+  SvgGenImage get itemNotFound =>
+      const SvgGenImage('assets/svg/item-not-found.svg');
 
   /// File path: assets/svg/login_girl.svg
   SvgGenImage get loginGirl => const SvgGenImage('assets/svg/login_girl.svg');
@@ -214,11 +201,10 @@ class $AssetsSvgGen {
         customerSupport,
         delivered,
         feedback,
-        food,
         foodProducts,
         home,
         inventory,
-        jarro,
+        itemNotFound,
         loginGirl,
         manual,
         newOrder,

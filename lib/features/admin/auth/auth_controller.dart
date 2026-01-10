@@ -11,6 +11,13 @@ import 'package:vfoods/features/jarro_user/jarro_home/jarro_home.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
+import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
+import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
+import 'package:vfoods/features/admin/admin_payments/controller/payments_controller.dart';
+import 'package:vfoods/features/admin/analytics/controller/analytics_controller.dart';
+import 'package:vfoods/features/admin/subscription/controller/subscription_controller.dart';
+import 'package:vfoods/features/admin/feedback/controller/admin_feedback_controller.dart';
+import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
 
 import '../../../core/models/response_model/auth/auth_banner_response.dart';
 import '../../../core/models/response_model/restaurant/common_restaurent.dart';
@@ -175,9 +182,25 @@ class AuthController extends GetxController {
       AdminSocketService.instance.disconnect();
     }
 
+    // Reset Dashboard State
+    if (Get.isRegistered<DashboardController>()) {
+      var dash = Get.find<DashboardController>();
+      dash.selectedScreen(HomeScreenType.dashboard);
+      dash.inventoryData.value = null;
+    }
+
     // Delete controllers to ensure fresh state on next login
     Get.delete<AdminOrderController>(force: true);
     Get.delete<AppMenuController>(force: true);
+    Get.delete<CategoriesController>(force: true);
+    Get.delete<ManualBillController>(force: true);
+    Get.delete<TablesController>(force: true);
+    Get.delete<AdminPaymentsController>(force: true);
+    Get.delete<AnalyticsController>(force: true);
+    Get.delete<SubscriptionController>(force: true);
+    Get.delete<AdminFeedbackController>(force: true);
+    Get.delete<AdminProfileController>(force: true);
+
     user.value = null;
     subscriptionUser.value = null;
     restaurant.value = null;

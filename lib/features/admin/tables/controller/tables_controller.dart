@@ -99,42 +99,32 @@ class TablesController extends GetxController {
   void deleteTable(TableModel table) async {
     try {
       Helpers.showLoading();
-      var res = await apiService.deleteTable(table.id!);
+      await apiService.deleteTable(table.id!);
       Helpers.dismissLoadingWidget();
-
       tableList.removeWhere((t) => t.id == table.id);
       tableList.refresh();
-
-      Helpers.showSnackBar(res.message ?? "Table deleted successfully!");
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
-  // Tap on table to edit
   void onEditTableTap(TableModel table) {
-    // Get latest table data from list
     final latestTable =
         tableList.firstWhereOrNull((t) => t.id == table.id) ?? table;
     selectedTable.value = latestTable;
 
-    // Fill UI form controllers with latest data
     tableNameCtrl.text = latestTable.tableNumber ?? '';
     locationCtrl.text = latestTable.location ?? '';
     selectedStatus.value = latestTable.status ?? AppStrings.available;
     capacity.value = latestTable.capacity ?? 1;
     pricePerHourCtrl.text = latestTable.pricePerHour?.toString() ?? '';
     selectedAmenities.assignAll(latestTable.amenities ?? []);
-
-    // Navigate to Add/Edit screen
     Get.to(() => const AddTableScreen());
   }
 
-  // Update table
   void editTable({bool shouldNavigateBack = true}) async {
     if (selectedTable.value == null) return;
-
     try {
       Helpers.hideKeyboard();
       var request = CreateTableRequest(
@@ -153,18 +143,14 @@ class TablesController extends GetxController {
       Get.back();
 
       if (res.table != null) {
-        // Update in tableList
         int index =
             tableList.indexWhere((t) => t.id == selectedTable.value!.id);
         if (index != -1) tableList[index] = res.table!;
-
         tableList.refresh();
-
         resetController();
         if (shouldNavigateBack) {
           Get.back();
         }
-        // Helpers.showSnackBar("Table updated successfully!");
       }
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
@@ -172,7 +158,6 @@ class TablesController extends GetxController {
     }
   }
 
-// Bulk upload function
   void createTableBulkUpload() async {
     Helpers.hideKeyboard();
     try {
@@ -210,47 +195,33 @@ class TablesController extends GetxController {
 
   Future<void> captureAndSaveQr() async {
     try {
-      // 🔹 Hide download button
       isPrintingQr.value = true;
 
       await Future.delayed(const Duration(milliseconds: 200));
-
       Helpers.showLoading(text: "Capturing QR...");
-
       RenderRepaintBoundary boundary =
           qrKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
-
       ui.Image image = await boundary.toImage(pixelRatio: 3.0);
-
       ByteData? byteData =
           await image.toByteData(format: ui.ImageByteFormat.png);
-
       Uint8List pngBytes = byteData!.buffer.asUint8List();
-
       Helpers.dismissLoadingWidget();
-
-      // ================= PLATFORM HANDLING =================
       if (kIsWeb) {
         Helpers.showLoading(text: "Downloading QR...");
-
         await Future.delayed(const Duration(milliseconds: 300));
-
         WebShareService.downloadImage(
           bytes: pngBytes,
           filename: "QR_${DateTime.now().millisecondsSinceEpoch}.png",
         );
-
         Helpers.dismissLoadingWidget();
         Helpers.showSnackBar("QR downloaded!");
       } else if (!GetPlatform.isMobile) {
-        // Desktop (non-web)
         await Printing.sharePdf(
           bytes: pngBytes,
           filename: "QR_${DateTime.now().millisecondsSinceEpoch}.png",
         );
         Helpers.showSnackBar("QR sent for download!");
       } else {
-        // Mobile
         final result = await ImageGallerySaver.saveImage(
           pngBytes,
           quality: 100,
@@ -267,7 +238,6 @@ class TablesController extends GetxController {
       Helpers.dismissLoadingWidget();
       Helpers.showSnackBar("Error saving QR");
     } finally {
-      // 🔹 Show download button again
       isPrintingQr.value = false;
     }
   }
