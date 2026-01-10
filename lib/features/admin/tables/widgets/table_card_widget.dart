@@ -2,7 +2,6 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
-import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 
 class TableCardWidget extends GetWidget<TablesController> {
   final TableModel table;
@@ -406,8 +405,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                           right: 16,
                           child: Obx(() {
                             if (controller.isPrintingQr.value) {
-                              return const SizedBox
-                                  .shrink(); // ❌ capture/print ke time hide
+                              return const SizedBox.shrink();
                             }
 
                             return Material(
@@ -489,7 +487,6 @@ class TableCardWidget extends GetWidget<TablesController> {
   // ---------------- STATUS DROPDOWN ----------------
   Widget _buildStatusDropdown() {
     return Obx(() {
-      // Get latest table data from controller's list
       final latestTable = controller.tableList.firstWhereOrNull(
             (t) => t.id == table.id,
           ) ??
@@ -511,19 +508,16 @@ class TableCardWidget extends GetWidget<TablesController> {
             child: DropdownButton<String>(
               value: latestTable.status?.toLowerCase(),
               isDense: true,
-              dropdownColor:
-                  AppColors.primary, // Primary color background for white text
+              dropdownColor: AppColors.primary,
               icon: const Icon(
                 Icons.arrow_drop_down,
                 color: AppColors.white,
                 size: 18,
               ),
-              // Custom builder for selected item to control spacing
               selectedItemBuilder: isMobile
                   ? (BuildContext context) {
                       return controller.statusList.map((status) {
-                        return const SizedBox
-                            .shrink(); // Hide text on mobile button
+                        return const SizedBox.shrink();
                       }).toList();
                     }
                   : (BuildContext context) {
@@ -536,7 +530,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                               style: f12RegularWhite.copyWith(
                                   fontWeight: FontWeight.w600),
                             ),
-                            const SizedBox(width: 2), // Minimal gap
+                            const SizedBox(width: 2),
                           ],
                         );
                       }).toList();
@@ -551,8 +545,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                         width: 150,
                         child: Text(
                           status.capitalizeFirst ?? status,
-                          style:
-                              f14RegularWhite, // White text on primary background
+                          style: f14RegularWhite,
                           maxLines: 1,
                           overflow: TextOverflow.visible,
                         ),
@@ -569,14 +562,11 @@ class TableCardWidget extends GetWidget<TablesController> {
 
   void _onStatusChanged(String? value) {
     if (value == null) return;
-
-    // Get latest table data to check current status
     final latestTable = controller.tableList.firstWhereOrNull(
           (t) => t.id == table.id,
         ) ??
         table;
 
-    // Don't call API if status hasn't changed
     if (latestTable.status?.toLowerCase() == value.toLowerCase()) {
       return;
     }

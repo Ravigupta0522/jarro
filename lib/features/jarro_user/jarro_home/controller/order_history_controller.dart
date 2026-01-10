@@ -11,13 +11,15 @@ class OrderHistoryController extends GetxController {
   String? userMobile;
   String? userName;
 
-  Future<void> getOrderHistory({bool isFirstTime = false}) async {
+  Future<void> getOrderHistory(
+      {bool isFirstTime = false, String? restaurantId}) async {
     userMobile = StorageService().userMobile;
     userName = StorageService().userFullName;
     try {
       if (userMobile == null) return;
 
-      var res = await apiService.getUserOrders(mobile: userMobile);
+      var res = await apiService.getUserOrders(
+          mobile: userMobile, restaurantId: restaurantId);
       final orders = res.orders ?? [];
 
       if (orders.isEmpty) {

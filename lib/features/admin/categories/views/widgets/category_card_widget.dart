@@ -1,32 +1,28 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 import 'package:vfoods/features/admin/categories/views/widgets/add_category_widget.dart';
-
 import '../../../../../core/models/response_model/category/category_response.dart';
 
 class CategoryCardWidget extends GetWidget<CategoriesController> {
-  final Rx<Category> category;
+  final Category category;
   final double? width;
 
-  CategoryCardWidget({
+  const CategoryCardWidget({
     super.key,
-    required Category category,
+    required this.category,
     this.width = 220,
-  }) : category = category.obs;
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: width,
-      margin: const EdgeInsets.symmetric(
-        horizontal: 5,
-      ),
+      margin: const EdgeInsets.symmetric(horizontal: 5),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: category.value.isActive == true
+          color: (category.isActive == true)
               ? AppColors.enableBorderColor
               : AppColors.primaryAmazon.withOpacity(0.5),
         ),
@@ -40,41 +36,36 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
       ),
       child: Row(
         children: [
-          buildCategoryImage(category.value.imageUrl),
-
+          buildCategoryImage(category.imageUrl),
           horizontalSpace12,
-
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Obx(() => Text(
-                      category.value.name ?? "",
-                      style: f16BoldGrey,
-                      overflow: TextOverflow.ellipsis,
-                    )),
                 Text(
-                  "${category.value.menuItemCount ?? 0} items",
+                  category.name ?? "",
+                  style: f16BoldGrey,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  "${category.menuItemCount ?? 0} items",
                   style: f14RegularGrey,
                 ),
                 verticalSpace5,
-                buildStatusIndicator(category.value.isActive ?? false),
+                buildStatusIndicator(category.isActive ?? false),
               ],
             ),
           ),
 
-          // 🔹 Edit / Delete Actions
-          if (category.value.restaurantId != null)
-            buildEditDeleteActions(category.value),
+          // ✅ Edit / Delete
+          if (category.restaurantId != null) buildEditDeleteActions(category),
         ],
       ),
     );
   }
 
-  // ---------------- Common Methods ----------------
-
-  /// 🔹 Category Image with fallback
+  /// ✅ Category Image with fallback
   Widget buildCategoryImage(String? imageUrl) {
     if (imageUrl != null && imageUrl.isNotEmpty) {
       final fullUrl = "${AppConstants.baseUrl}/$imageUrl";
@@ -93,7 +84,7 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
     }
   }
 
-  /// 🔹 Fallback Icon
+  /// ✅ Fallback Icon
   CircleAvatar buildFallbackIcon() {
     return const CircleAvatar(
       backgroundColor: AppColors.green,
@@ -106,7 +97,7 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
     );
   }
 
-  /// 🔹 Status Indicator
+  /// ✅ Status Indicator
   Widget buildStatusIndicator(bool isActive) {
     return Row(
       children: [
@@ -127,7 +118,7 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
     );
   }
 
-  /// 🔹 Edit / Delete Actions
+  /// ✅ Edit / Delete Actions
   Widget buildEditDeleteActions(Category category) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -148,7 +139,10 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
           onTap: () {
             Get.dialog(
               ConfirmationDialog(
-                onConfirm: () => controller.deleteCategory(category),
+                onConfirm: () {
+                  Get.back();
+                  controller.deleteCategory(category);
+                },
                 message: AppStrings.deleteConfirmMessage,
               ),
             );

@@ -61,8 +61,11 @@ class TablesWidget extends GetView<TablesController> {
       }
 
       if (controller.tableList.isEmpty) {
-        return const Center(
-            child: Column(children: [Text('No tables found.')]));
+        return EmptyStateWidget(
+          imagePath: Assets.icons.emptyTables.path,
+          title: 'No Tables Found',
+          subtitle: 'Add tables to start managing your restaurant seating',
+        );
       }
 
       return Padding(

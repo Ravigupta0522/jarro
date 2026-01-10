@@ -1,6 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/categories/views/widgets/add_category_widget.dart';
-
 import 'category_card_widget.dart';
 
 class CategoriesWidget extends GetView<CategoriesController> {
@@ -23,8 +22,15 @@ class CategoriesWidget extends GetView<CategoriesController> {
                   Expanded(
                     child: SingleChildScrollView(
                       child: Obx(() {
-                        if (controller.loading()) {
+                        if (controller.loading.value) {
                           return Helpers.getLoadingWidget();
+                        } else if (controller.categories.isEmpty) {
+                          return EmptyStateWidget(
+                            imagePath: Assets.icons.emptyState.path,
+                            title: 'No Categories Found',
+                            subtitle:
+                                'Create your first category to organize your menu items',
+                          );
                         } else {
                           return AnimatedShimmer(
                             isLoading: controller.loading.value,
@@ -34,8 +40,10 @@ class CategoriesWidget extends GetView<CategoriesController> {
                                   ? WrapAlignment.start
                                   : WrapAlignment.spaceEvenly,
                               runSpacing: 10,
+                              spacing: 10,
                               children: controller.categories
                                   .map((e) => CategoryCardWidget(
+                                        key: ValueKey(e.id), // ✅ IMPORTANT
                                         width: Helpers.isMobile
                                             ? double.infinity
                                             : 220,
@@ -50,16 +58,18 @@ class CategoriesWidget extends GetView<CategoriesController> {
                   ),
                   Align(
                     alignment: Alignment.centerLeft,
-                    child: Obx(() => CommonPaginationWidget(
-                          totalPage: controller.totalPage(),
-                          currentPage: controller.currentPage(),
-                          totalItem: controller.totalItem(),
-                          limit: controller.limit(),
-                          onPageChanged: (page) {
-                            controller.currentPage(page);
-                            controller.getCategoryList();
-                          },
-                        )),
+                    child: Obx(
+                      () => CommonPaginationWidget(
+                        totalPage: controller.totalPage.value,
+                        currentPage: controller.currentPage.value,
+                        totalItem: controller.totalItem.value,
+                        limit: controller.limit.value,
+                        onPageChanged: (page) {
+                          controller.currentPage(page);
+                          controller.getCategoryList();
+                        },
+                      ),
+                    ),
                   ),
                 ],
               ),

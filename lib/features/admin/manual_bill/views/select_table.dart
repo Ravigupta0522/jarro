@@ -1,7 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/features/admin/manual_bill/views/select_menu.dart';
-import 'package:vfoods/features/admin/manual_bill/views/widgets/table_card.dart';
+import 'package:vfoods/features/admin/manual_bill/views/widgets/manual_table_card.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/blur_overlay_dailog.dart';
 
 class ManualBillingTableScreen extends GetView<ManualBillController> {
@@ -45,7 +45,7 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                           spacing: 16,
                           runSpacing: 16,
                           children: controller.tableList.map((table) {
-                            return TableCard(
+                            return ManualTableCard(
                               table: table,
                               width: cardWidth,
                               onTap: () {

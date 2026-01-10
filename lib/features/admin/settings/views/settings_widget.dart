@@ -280,14 +280,18 @@ class AdminSetting extends GetView<AdminProfileController> {
               children: [
                 _buildStatCard(
                   icon: Icons.shopping_bag_rounded,
-                  title: 'Total Orders',
-                  value: '1,234',
+                  // title: 'Total Orders',
+                  // value: '1,234',
+                  title: '',
+                  value: '',
                   color: AppColors.primary,
                 ),
                 _buildStatCard(
                   icon: Icons.attach_money_rounded,
-                  title: 'Revenue',
-                  value: '₹45.2K',
+                  // title: 'Revenue',
+                  // value: '₹45.2K',
+                  title: '',
+                  value: '',
                   color: AppColors.green,
                 ),
                 Obx(() {
@@ -302,9 +306,10 @@ class AdminSetting extends GetView<AdminProfileController> {
                 }),
                 _buildStatCard(
                   icon: Icons.people_rounded,
-                  title: 'Customers',
-                  value: '856',
-                  color: AppColors.accentPurple,
+                  // title: 'Customers',
+                  // value: '856',
+                  title: '',
+                  value: '', color: AppColors.accentPurple,
                 ),
               ],
             );

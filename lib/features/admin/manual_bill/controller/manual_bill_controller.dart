@@ -450,9 +450,6 @@ class ManualBillController extends GetxController {
       final response = await apiService.createManualBilling(request);
       Helpers.dismissLoadingWidget();
       if (response.success == true) {
-        Helpers.showSnackBar(
-          response.message ?? "Manual billing created successfully",
-        );
         cart.clear();
         cart.refresh();
         userNameController.clear();

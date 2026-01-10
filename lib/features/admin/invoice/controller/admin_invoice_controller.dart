@@ -127,14 +127,8 @@ class AdminInvoiceController extends GetxController {
   }
 
   Future<void> handleCreateInvoice() async {
-    if (order == null) {
-      Helpers.showSnackBar("Order not found");
-      return;
-    }
-
     try {
       loading(true);
-
       final payment = req.Payment(
         method: selectedPaymentMethod.value.toLowerCase(),
         transactionId: _generateTxnId(),
@@ -159,8 +153,6 @@ class AdminInvoiceController extends GetxController {
       }
 
       Helpers.showSnackBar("Invoice created successfully ✅");
-
-      // Refresh orders list to get updated status from backend
       await _refreshOrders();
 
       Get.off(

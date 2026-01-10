@@ -127,7 +127,8 @@ class UserOrderController extends GetxController {
       log("📌 prmData: ${dashboardController.prmData}");
       log("📌 Table Info Response: $res");
       getMenuList();
-      await orderHistoryController.getOrderHistory();
+      await orderHistoryController.getOrderHistory(
+          restaurantId: res.table?.restaurant?.id);
       // Check and set parent order ID after order history is fetched
       _checkAndSetParentOrderId();
 
@@ -314,7 +315,8 @@ class UserOrderController extends GetxController {
 
       menuCartList.clear();
       menuList.refresh();
-      orderHistoryController.getOrderHistory();
+      orderHistoryController.getOrderHistory(
+          restaurantId: qrInfoResponse.value?.table?.restaurant?.id);
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
 

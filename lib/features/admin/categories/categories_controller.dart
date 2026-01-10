@@ -30,9 +30,11 @@ class CategoriesController extends GetxController {
 
   /// ----------------- API Calls -----------------
 
-  Future<void> getCategoryList({String? query}) async {
+  Future<void> getCategoryList({String? query, bool showLoader = true}) async {
     try {
-      loading(true);
+      if (showLoader) {
+        loading(true);
+      }
 
       var res = await apiService.getCategoryList(
         page: currentPage(),
@@ -45,7 +47,11 @@ class CategoriesController extends GetxController {
       totalPage(res.totalPages);
       currentPage(res.page);
       limit(res.limit);
-      loading(false);
+      limit(res.limit);
+
+      if (showLoader) {
+        loading(false);
+      }
 
       log("Categories fetched: ${res.categories?.length}");
     } catch (e, stackTrace) {
@@ -143,8 +149,6 @@ class CategoriesController extends GetxController {
         resetController();
         getCategoryList();
         Get.back();
-        Helpers.showSnackBar(AppStrings.categoryUpdatedSuccess);
-
         log("Category created: ${res.category!.name}");
       }
     } catch (e, stackTrace) {
@@ -156,14 +160,15 @@ class CategoriesController extends GetxController {
   /// ----------------- Delete -----------------
   void deleteCategory(Category category) async {
     try {
-      Helpers.showLoading();
-      var res = await apiService.deleteCategory(category.id!);
-      Helpers.dismissLoadingWidget();
-
-      Helpers.showSnackBar(res.message ?? AppStrings.success);
-      categories.remove(category);
+      categories.removeWhere((c) => c.id == category.id);
+      categories.assignAll(List<Category>.from(categories));
+      if (totalItem.value > 0) totalItem.value--;
       categories.refresh();
+      await apiService.deleteCategory(category.id!);
+
+      getCategoryList(showLoader: false);
     } catch (e, stackTrace) {
+      getCategoryList(showLoader: false);
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }

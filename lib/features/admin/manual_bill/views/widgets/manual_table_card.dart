@@ -1,12 +1,12 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 
-class TableCard extends StatelessWidget {
+class ManualTableCard extends StatelessWidget {
   final TableModel table;
   final VoidCallback onTap;
   final double? width;
 
-  const TableCard({
+  const ManualTableCard({
     super.key,
     required this.table,
     required this.onTap,
@@ -80,11 +80,11 @@ class TableCard extends StatelessWidget {
   Color _getBorderColor(String? status) {
     switch (status?.toLowerCase()) {
       case "available":
-        return Colors.green;
+        return AppColors.green;
       case "occupied":
-        return Colors.red;
+        return AppColors.red;
       case "reserved":
-        return Colors.orange;
+        return AppColors.yellow;
       default:
         return AppColors.grey.withOpacity(.3);
     }

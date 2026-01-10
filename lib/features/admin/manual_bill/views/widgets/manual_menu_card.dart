@@ -3,12 +3,12 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 
-class MenuCard extends StatelessWidget {
+class ManualMenuCard extends StatelessWidget {
   final MenuItem item;
   final ManualBillController controller;
   final double? width;
 
-  const MenuCard({
+  const ManualMenuCard({
     required this.item,
     required this.controller,
     this.width,
