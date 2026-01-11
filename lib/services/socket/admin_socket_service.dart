@@ -117,6 +117,25 @@ class AdminSocketService extends GetxService {
           isNewPaymentDialogOpen.value = false;
         });
         break;
+
+      case 'orderStatusUpdated':
+        // When order status is updated on another system, refresh the list
+        log('📦 Order status updated: $data');
+        if (Get.isRegistered<AdminOrderController>()) {
+          Get.find<AdminOrderController>().fetchOrders(showLoading: false);
+          Get.find<AdminOrderController>().fetchOrderStatusCount();
+        }
+        break;
+
+      case 'paymentStatusUpdated':
+        // When payment is approved/rejected on another system, refresh the list
+        log('💳 Payment status updated: $data');
+        if (Get.isRegistered<AdminPaymentsController>()) {
+          Get.find<AdminPaymentsController>()
+              .getPaymentSubmissions(isRefresh: true);
+        }
+        break;
+
       default:
     }
   }
