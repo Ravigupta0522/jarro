@@ -11,18 +11,14 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   Widget build(BuildContext context) {
     return AppScaffold(
       backgroundColor: AppColors.white,
-      body: Column(
+      body: ListView(
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 900),
-                  child: _invoiceCard(),
-                ),
-              ),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 900),
+              child: _invoiceCard(),
             ),
           ),
         ],
@@ -31,41 +27,48 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   }
 
   Widget _invoiceCard() {
-    return Container(
-      padding: const EdgeInsets.all(30),
-      decoration: _cardDecoration(),
-      child: Obx(
-        () => AbsorbPointer(
-          absorbing: controller.loading.value,
-          child: Stack(
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _headerSection(),
-                  verticalSpace20,
-                  _orderInvoiceRow(),
-                  verticalSpace15,
-                  _userInfoRow(),
-                  verticalSpace15,
-                  _tableNumberField(),
-                  verticalSpace20,
-                  _itemsSection(),
-                  verticalSpace20,
-                  _chargesSection(),
-                  verticalSpace20,
-                  _paymentSection(),
-                  verticalSpace20,
-                  _footerSection(),
-                ],
-              ),
-              Positioned(
-                right: 0,
-                top: 0,
-                child: _printButton(),
-              ),
-            ],
-          ),
+    return Obx(
+      () => AbsorbPointer(
+        absorbing: controller.loading.value,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Tax Invoice',
+                  style: f22SemiboldPrimary,
+                ),
+                _createInvoiceButtonTop(),
+              ],
+            ),
+            verticalSpace20,
+            _userInfoRow(),
+            verticalSpace15,
+            _orderAndTableRow(),
+            verticalSpace20,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: _itemsSection(),
+                ),
+                horizontalSpace20,
+                Expanded(
+                  flex: 2,
+                  child: Column(
+                    children: [
+                      _chargesSection(),
+                      verticalSpace20,
+                      _paymentSection(),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
@@ -105,26 +108,37 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
     );
   }
 
-  Widget _orderInvoiceRow() {
+  Widget _orderAndTableRow() {
     return Row(
       children: [
         Expanded(
-          child: InvoiceField(
+          child: AppTextField(
             readOnly: true,
-            title: AppStrings.orderNo,
-            controller: TextEditingController(
+            titleText: AppStrings.orderNo,
+            textEditingController: TextEditingController(
               text: controller.order?.orderNumber ?? '',
             ),
+            isRequired: false,
           ),
         ),
         horizontalSpace15,
         Expanded(
-          child: InvoiceField(
+          child: AppTextField(
             readOnly: true,
-            title: AppStrings.invoiceId,
-            controller: TextEditingController(
+            titleText: AppStrings.invoiceId,
+            textEditingController: TextEditingController(
               text: "INV-${controller.order?.id?.substring(0, 5) ?? ''}",
             ),
+            isRequired: false,
+          ),
+        ),
+        horizontalSpace15,
+        Expanded(
+          child: AppTextField(
+            titleText: AppStrings.tableNumber,
+            textEditingController: controller.tableNumberCtrl,
+            hintText: 'Enter table number',
+            isRequired: false,
           ),
         ),
       ],
@@ -135,24 +149,55 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
     return Row(
       children: [
         Expanded(
-          child: InvoiceField(
-            readOnly: true,
-            title: AppStrings.name,
-            controller: TextEditingController(
-              text:
-                  controller.order?.user?.name ?? controller.userNameCtrl.text,
-            ),
+          child: AppTextField(
+            titleText: AppStrings.name,
+            textEditingController: controller.userNameCtrl,
+            hintText: 'Enter customer name',
+            isRequired: false,
           ),
         ),
         horizontalSpace15,
         Expanded(
-          child: InvoiceField(
-            readOnly: true,
-            title: AppStrings.mobile,
-            controller: TextEditingController(
-              text: controller.order?.user?.mobile ??
-                  controller.userMobileCtrl.text,
-            ),
+          child: AppTextField(
+            titleText: AppStrings.mobile,
+            textEditingController: controller.userMobileCtrl,
+            hintText: 'Enter mobile number',
+            keyboardType: TextInputType.phone,
+            isRequired: false,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _userInfoAndTableRow() {
+    return Row(
+      children: [
+        Expanded(
+          child: AppTextField(
+            titleText: AppStrings.name,
+            textEditingController: controller.userNameCtrl,
+            hintText: 'Enter customer name',
+            isRequired: false,
+          ),
+        ),
+        horizontalSpace15,
+        Expanded(
+          child: AppTextField(
+            titleText: AppStrings.mobile,
+            textEditingController: controller.userMobileCtrl,
+            hintText: 'Enter mobile number',
+            keyboardType: TextInputType.phone,
+            isRequired: false,
+          ),
+        ),
+        horizontalSpace15,
+        Expanded(
+          child: AppTextField(
+            titleText: AppStrings.tableNumber,
+            textEditingController: controller.tableNumberCtrl,
+            hintText: 'Enter table number',
+            isRequired: false,
           ),
         ),
       ],
@@ -160,45 +205,60 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   }
 
   Widget _tableNumberField() {
-    return InvoiceField(
-      title: AppStrings.tableNumber,
-      controller: TextEditingController(
-        text: controller.order?.tableId?.tableNumber?.capitalizeFirstLetter() ??
-            "T01",
-      ),
+    return AppTextField(
+      titleText: AppStrings.tableNumber,
+      textEditingController: controller.tableNumberCtrl,
+      hintText: 'Enter table number (e.g., T01)',
+      isRequired: false,
     );
   }
 
   Widget _itemsSection() {
-    return Column(
-      children: [
-        _itemsHeader(),
-        verticalSpace10,
-        _itemsList(),
-      ],
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey.shade200),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _itemsHeader(),
+          _itemsList(),
+        ],
+      ),
     );
   }
 
   Widget _itemsHeader() {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.grey100,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(12),
+          topRight: Radius.circular(12),
+        ),
       ),
-      child: Row(
+      child: const Row(
         children: [
           Expanded(
-              flex: 3, child: _tableHeader(AppStrings.name, TextAlign.left)),
+            flex: 3,
+            child: Text('Menu Items', style: f14BoldBlack),
+          ),
           Expanded(
-              flex: 2,
-              child: _tableHeader(AppStrings.variants, TextAlign.left)),
+            flex: 2,
+            child: Text('Variants', style: f14BoldBlack),
+          ),
           Expanded(
-              flex: 1, child: _tableHeader(AppStrings.qty, TextAlign.center)),
+            flex: 1,
+            child:
+                Text('Qty', style: f14BoldBlack, textAlign: TextAlign.center),
+          ),
           Expanded(
-              flex: 2, child: _tableHeader(AppStrings.price, TextAlign.right)),
-          Expanded(
-              flex: 2, child: _tableHeader(AppStrings.total, TextAlign.right)),
+            flex: 2,
+            child:
+                Text('Price', style: f14BoldBlack, textAlign: TextAlign.right),
+          ),
         ],
       ),
     );
@@ -213,11 +273,11 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       separatorBuilder: (_, __) =>
-          const Divider(color: Colors.transparent, height: 16),
+          Divider(color: Colors.grey.shade200, height: 1),
       itemBuilder: (context, index) {
         final item = items[index];
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
             children: [
               Expanded(
@@ -226,15 +286,14 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
                   item.menuItemId?.name?.capitalizeFirstLetter() ??
                       item.name?.capitalizeFirstLetter() ??
                       '',
-                  style: const TextStyle(
-                      fontWeight: FontWeight.bold, fontSize: 13),
+                  style: const TextStyle(fontSize: 14),
                 ),
               ),
               Expanded(
                 flex: 2,
                 child: Text(
                   item.variantLabel?.capitalizeFirstLetter() ?? '',
-                  style: const TextStyle(fontSize: 13, color: Colors.black54),
+                  style: const TextStyle(fontSize: 14, color: Colors.black54),
                 ),
               ),
               Expanded(
@@ -243,7 +302,7 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
                   controller.itemQtyCtrls[index].text,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                      fontSize: 13, fontWeight: FontWeight.bold),
+                      fontSize: 14, fontWeight: FontWeight.bold),
                 ),
               ),
               Expanded(
@@ -251,16 +310,7 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
                 child: Text(
                   controller.itemPriceCtrls[index].text,
                   textAlign: TextAlign.right,
-                  style: const TextStyle(fontSize: 13, color: Colors.black54),
-                ),
-              ),
-              Expanded(
-                flex: 2,
-                child: Text(
-                  controller.itemTotalCtrls[index].text,
-                  textAlign: TextAlign.right,
-                  style: const TextStyle(
-                      fontWeight: FontWeight.bold, fontSize: 13),
+                  style: const TextStyle(fontSize: 14),
                 ),
               ),
             ],
@@ -286,40 +336,67 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
       final tableCharge =
           double.tryParse(controller.tableChargeCtrl.text) ?? 0.0;
 
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _sectionTitle(AppStrings.chargesSummary),
-          _chargeRow(AppStrings.subtotal, _calculateSubtotal().toString(),
-              readOnly: true),
-          verticalSpace10,
-          if (charges != null && charges.isNotEmpty)
-            ...charges.where((charge) => charge.isActive == true).map(
-              (charge) {
-                final displayValue = charge.type == 'percentage'
-                    ? '${charge.value}%'
-                    : '₹${charge.value}';
-                final calculatedAmount = _calculateChargeAmount(charge);
-
-                return _chargeRow(
-                  '${charge.name} ($displayValue)',
-                  calculatedAmount.toStringAsFixed(2),
-                  readOnly: true,
-                );
-              },
+      return Container(
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey.shade200),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+              decoration: const BoxDecoration(
+                color: AppColors.grey100,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(12),
+                  topRight: Radius.circular(12),
+                ),
+              ),
+              child: const Text('Charges Summary', style: f14BoldBlack),
             ),
-          if (tableCharge > 0) ...[
-            _chargeRow(
-              'Table Charge',
-              tableCharge.toStringAsFixed(2),
-              readOnly: true,
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _chargeRow(
+                      AppStrings.subtotal, _calculateSubtotal().toString(),
+                      readOnly: true),
+                  verticalSpace5,
+                  if (charges != null && charges.isNotEmpty)
+                    ...charges.where((charge) => charge.isActive == true).map(
+                      (charge) {
+                        final displayValue = charge.type == 'percentage'
+                            ? '${charge.value}%'
+                            : '₹${charge.value}';
+                        final calculatedAmount = _calculateChargeAmount(charge);
+
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 5),
+                          child: _chargeRow(
+                            '${charge.name} ($displayValue)',
+                            calculatedAmount.toStringAsFixed(2),
+                            readOnly: true,
+                          ),
+                        );
+                      },
+                    ),
+                  if (tableCharge > 0) ...[
+                    _chargeRow(
+                      'Table Charge',
+                      tableCharge.toStringAsFixed(2),
+                      readOnly: true,
+                    ),
+                    verticalSpace5,
+                  ],
+                  _discountField(),
+                  verticalSpace10,
+                  _grandTotal(_calculateGrandTotal()),
+                ],
+              ),
             ),
           ],
-          verticalSpace10,
-          _editableCharge(AppStrings.discount, controller.discountCtrl),
-          verticalSpace20,
-          _grandTotal(_calculateGrandTotal()),
-        ],
+        ),
       );
     });
   }
@@ -357,19 +434,116 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
     final tableCharge = double.tryParse(controller.tableChargeCtrl.text) ?? 0;
     total += tableCharge;
 
-    // Subtract discount
-    final discount = double.tryParse(controller.discountCtrl.text) ?? 0;
+    // Calculate and subtract discount (support both amount and percentage)
+    final discountValue = double.tryParse(controller.discountCtrl.text) ?? 0;
+    double discount = 0;
+
+    if (controller.discountType.value == 'percentage') {
+      // Calculate percentage of subtotal + charges
+      discount = (total * discountValue / 100);
+    } else {
+      // Direct amount
+      discount = discountValue;
+    }
+
     total -= discount;
 
     return total;
   }
 
-  Widget _editableCharge(String title, TextEditingController controllerField) {
-    return _chargeRow(
-      title,
-      controllerField.text,
-      controller: controllerField,
-      onChanged: (_) => controller.updateCharges(),
+  Widget _discountField() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Text(AppStrings.discount, style: f14BoldBlack),
+          Obx(() => Row(
+                children: [
+                  SizedBox(
+                    width: 100,
+                    child: TextField(
+                      controller: controller.discountCtrl,
+                      keyboardType: TextInputType.number,
+                      style: f12RegularBlack,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                            RegExp(r'^\d*\.?\d*')),
+                      ],
+                      onChanged: (_) => controller.updateCharges(),
+                      decoration: InputDecoration(
+                        labelText: "",
+                        labelStyle: f12RegularGrey,
+                        counterText: "",
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 8,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(color: Colors.grey.shade300),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide: BorderSide(color: Colors.grey.shade300),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8),
+                          borderSide:
+                              const BorderSide(color: AppColors.primary),
+                        ),
+                        isDense: true,
+                      ),
+                    ),
+                  ),
+                  horizontalSpace8,
+                  // Discount Type Dropdown (₹/%)
+                  Container(
+                    height: 40,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey.shade300),
+                      borderRadius: BorderRadius.circular(8),
+                      color: AppColors.white,
+                    ),
+                    child: DropdownButton<String>(
+                      value: controller.discountType.value,
+                      underline: const SizedBox(),
+                      icon: const Icon(Icons.arrow_drop_down, size: 18),
+                      items: [
+                        DropdownMenuItem(
+                          value: 'amount',
+                          child: Icon(
+                            Icons.currency_rupee,
+                            size: 18,
+                            color: controller.discountType.value == 'amount'
+                                ? AppColors.primary
+                                : Colors.grey,
+                          ),
+                        ),
+                        DropdownMenuItem(
+                          value: 'percentage',
+                          child: Icon(
+                            Icons.percent,
+                            size: 18,
+                            color: controller.discountType.value == 'percentage'
+                                ? AppColors.primary
+                                : Colors.grey,
+                          ),
+                        ),
+                      ],
+                      onChanged: (value) {
+                        if (value != null) {
+                          controller.discountType.value = value;
+                          controller.updateCharges();
+                        }
+                      },
+                    ),
+                  ),
+                ],
+              )),
+        ],
+      ),
     );
   }
 
@@ -415,6 +589,72 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
       );
     }
 
+    // Special styling for discount field (like in the image)
+    if (title.toLowerCase().contains('discount')) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(title, style: f14BoldBlack),
+            Container(
+              width: 150,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                border: Border.all(color: Colors.grey.shade300),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Row(
+                children: [
+                  const Text(
+                    '₹',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.black,
+                    ),
+                  ),
+                  horizontalSpace8,
+                  Expanded(
+                    child: TextField(
+                      controller: ctrl,
+                      textAlign: TextAlign.right,
+                      keyboardType:
+                          const TextInputType.numberWithOptions(decimal: true),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.black,
+                      ),
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        isDense: true,
+                        contentPadding: EdgeInsets.zero,
+                        hintText: '0',
+                        hintStyle: TextStyle(color: Colors.grey),
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                            RegExp(r'^\d*\.?\d*')),
+                      ],
+                      onChanged: onChanged,
+                    ),
+                  ),
+                  const Icon(
+                    Icons.arrow_drop_down,
+                    color: Colors.grey,
+                    size: 20,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    // Default styling for other editable fields
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       child: Row(
@@ -503,27 +743,95 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   }
 
   Widget _printButton() {
-    return Material(
-      color: AppColors.primary,
-      borderRadius: BorderRadius.circular(20),
-      elevation: 2,
-      shadowColor: AppColors.primary.withOpacity(0.3),
-      child: InkWell(
-        onTap: () => controller.handleCreateInvoice(),
-        borderRadius: BorderRadius.circular(20),
-        child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.receipt_long_rounded, color: Colors.white, size: 18),
-              SizedBox(width: 8),
-              Text(
-                AppStrings.createInvoice,
-                style: f14BoldWhite,
-              ),
-            ],
+    return IconButton(
+      onPressed: () {
+        // Preview or print functionality
+      },
+      icon: const Icon(Icons.print_outlined),
+      style: IconButton.styleFrom(
+        backgroundColor: AppColors.grey100,
+        foregroundColor: AppColors.primary,
+      ),
+      tooltip: 'Print Preview',
+    );
+  }
+
+  Widget _createInvoiceButtonTop() {
+    return Obx(
+      () => ElevatedButton.icon(
+        onPressed: controller.loading.value
+            ? null
+            : () => controller.handleCreateInvoice(),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
           ),
+          elevation: 2,
+        ),
+        icon: controller.loading.value
+            ? const SizedBox(
+                height: 16,
+                width: 16,
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                  strokeWidth: 2,
+                ),
+              )
+            : const Icon(Icons.receipt_long_rounded, size: 18),
+        label: Text(
+          controller.loading.value ? 'Creating...' : AppStrings.createInvoice,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _createInvoiceButton() {
+    return Obx(
+      () => SizedBox(
+        width: double.infinity,
+        child: ElevatedButton(
+          onPressed: controller.loading.value
+              ? null
+              : () => controller.handleCreateInvoice(),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.primary,
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            elevation: 2,
+          ),
+          child: controller.loading.value
+              ? const SizedBox(
+                  height: 20,
+                  width: 20,
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                    strokeWidth: 2,
+                  ),
+                )
+              : const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.receipt_long_rounded, size: 20),
+                    SizedBox(width: 10),
+                    Text(
+                      AppStrings.createInvoice,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
         ),
       ),
     );

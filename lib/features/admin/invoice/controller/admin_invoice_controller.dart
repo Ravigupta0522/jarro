@@ -21,6 +21,7 @@ class AdminInvoiceController extends GetxController {
 
   final userNameCtrl = TextEditingController();
   final userMobileCtrl = TextEditingController();
+  final tableNumberCtrl = TextEditingController();
   final List<TextEditingController> itemNameCtrls = [];
   final List<TextEditingController> itemQtyCtrls = [];
   final List<TextEditingController> itemPriceCtrls = [];
@@ -30,6 +31,8 @@ class AdminInvoiceController extends GetxController {
   final serviceChargeCtrl = TextEditingController();
   final tableChargeCtrl = TextEditingController();
   final discountCtrl = TextEditingController();
+  RxString discountType = 'amount'.obs; // 'amount' or 'percentage'
+
   RxList<res.CreateInvoicesResponse> invoices =
       <res.CreateInvoicesResponse>[].obs;
 
@@ -60,6 +63,7 @@ class AdminInvoiceController extends GetxController {
   void onClose() {
     userNameCtrl.dispose();
     userMobileCtrl.dispose();
+    tableNumberCtrl.dispose();
     serviceChargeCtrl.dispose();
     tableChargeCtrl.dispose();
     discountCtrl.dispose();
@@ -81,6 +85,8 @@ class AdminInvoiceController extends GetxController {
 
     userNameCtrl.text = order?.user?.name ?? '';
     userMobileCtrl.text = order?.user?.mobile ?? '';
+    tableNumberCtrl.text =
+        order?.tableId?.tableNumber?.capitalizeFirstLetter() ?? 'T01';
 
     order?.items?.forEach((i) {
       final qty = i.quantity ?? 1;
@@ -354,6 +360,7 @@ class AdminInvoiceController extends GetxController {
   void resetForm() {
     userNameCtrl.clear();
     userMobileCtrl.clear();
+    tableNumberCtrl.clear();
     itemNameCtrls.clear();
     itemQtyCtrls.clear();
     itemPriceCtrls.clear();
