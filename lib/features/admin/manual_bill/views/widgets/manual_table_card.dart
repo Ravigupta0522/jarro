@@ -26,8 +26,8 @@ class ManualTableCard extends StatelessWidget {
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: statusColor.withOpacity(0.5),
-            width: 2,
+            color: statusColor.withOpacity(0.15),
+            width: 1,
           ),
           boxShadow: [
             BoxShadow(
@@ -44,8 +44,8 @@ class ManualTableCard extends StatelessWidget {
               table.tableNumber ?? "Table",
               style: f20BoldBlack,
             ),
-            const Icon(Icons.table_restaurant,
-                size: 45, color: AppColors.primary),
+            Icon(Icons.table_restaurant,
+                size: 45, color: statusColor.withOpacity(0.6)),
             verticalSpace5,
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 5.0),
@@ -55,8 +55,8 @@ class ManualTableCard extends StatelessWidget {
                   const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Cap :"),
-                      Text("Loc :"),
+                      Text("Cap :", style: f12BoldGrey),
+                      Text("Loc :", style: f12BoldGrey),
                     ],
                   ),
                   horizontalSpace5,
@@ -67,13 +67,13 @@ class ManualTableCard extends StatelessWidget {
                         Text(
                           "${table.capacity.toString()} ${table.capacity! > 1 ? "Seats" : "Seat"}",
                           maxLines: 1,
+                          style: f12RegularGrey,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        Text(
-                          table.location.toString(),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        )
+                        Text(table.location.toString(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: f12RegularGrey)
                       ],
                     ),
                   )
