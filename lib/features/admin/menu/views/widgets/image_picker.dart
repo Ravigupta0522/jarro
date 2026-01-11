@@ -201,11 +201,7 @@ class CustomImagePicker extends StatelessWidget {
                             Widget imageWidget;
 
                             if (index < existingImageUrls.length) {
-                              final url = existingImageUrls[index];
-                              // Check if URL already has base URL (starts with http/https)
-                              final imageUrl = url.startsWith('http')
-                                  ? url
-                                  : '${AppConstants.baseUrl}/$url';
+                              final imageUrl = existingImageUrls[index];
                               imageWidget = Image.network(
                                 imageUrl,
                                 width: 110,

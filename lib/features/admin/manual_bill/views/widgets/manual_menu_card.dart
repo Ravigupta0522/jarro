@@ -43,7 +43,7 @@ class ManualMenuCard extends StatelessWidget {
                     const BorderRadius.vertical(top: Radius.circular(14)),
                 child: Image.network(
                   item.imageUrls?.isNotEmpty == true
-                      ? "${AppConstants.baseUrl}/${item.imageUrls!.first}"
+                      ? item.imageUrls!.first
                       : AppStrings.foodImageUrl,
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {

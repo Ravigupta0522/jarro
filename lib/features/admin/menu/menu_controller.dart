@@ -248,8 +248,7 @@ class AppMenuController extends GetxController {
     existingImageUrls.clear();
 
     if (menu.imageUrls != null && menu.imageUrls!.isNotEmpty) {
-      existingImageUrls.assignAll(
-          menu.imageUrls!.map((img) => "${AppConstants.baseUrl}/$img"));
+      existingImageUrls.assignAll(menu.imageUrls!.map((img) => img));
     }
 
     final cat =

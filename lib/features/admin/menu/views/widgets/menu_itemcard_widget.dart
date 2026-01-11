@@ -72,7 +72,7 @@ class MenuItemCard extends GetView<AppMenuController> {
         image: DecorationImage(
           image: NetworkImage(menuItem.imageUrls!.isEmpty
               ? AppStrings.foodImageUrl
-              : '${AppConstants.baseUrl}/${menuItem.imageUrls?.first}'),
+              : menuItem.imageUrls?.first ?? ''),
           fit: BoxFit.cover,
         ),
       ),
