@@ -43,10 +43,14 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
             ),
             if (!Helpers.isMobile) horizontalSpace12,
           ],
-          Obx(() => Text(
-                getHeaderText(),
-                style: f16BoldGrey,
-              )),
+          Flexible(
+            child: Obx(() => Text(
+                  getHeaderText(),
+                  style: f16BoldGrey,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                )),
+          ),
           const Expanded(
               child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -117,7 +121,8 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
   bool _shouldShowBackButton() {
     if (showBackButton != null) return showBackButton!;
 
-    final currentRoute = Get.currentRoute;
+    // Normalize route by removing query parameters (common in web)
+    final currentRoute = Get.currentRoute.split('?').first;
 
     // List of main navigation routes where back button should NOT show
     const mainRoutes = AppConstants.mainRoutes;

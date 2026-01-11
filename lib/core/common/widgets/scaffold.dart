@@ -34,7 +34,8 @@ class AppScaffold extends StatelessWidget {
               ? AppBar(
                   automaticallyImplyLeading: isUserApp,
                   leading: (!isUserApp &&
-                          AppConstants.mainRoutes.contains(Get.currentRoute))
+                          AppConstants.mainRoutes
+                              .contains(Get.currentRoute.split('?').first))
                       ? Builder(
                           builder: (context) => IconButton(
                             icon: const Icon(Icons.menu),
