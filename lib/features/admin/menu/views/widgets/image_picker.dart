@@ -10,6 +10,7 @@ class CustomImagePicker extends StatelessWidget {
   final String title;
   final double pickerHeight;
   final double pickerWidth;
+  final bool isSingleSelection;
 
   const CustomImagePicker({
     super.key,
@@ -19,6 +20,7 @@ class CustomImagePicker extends StatelessWidget {
     this.title = AppStrings.uploadImages,
     this.pickerHeight = 45,
     this.pickerWidth = double.infinity,
+    this.isSingleSelection = false,
   });
 
   @override
@@ -45,8 +47,10 @@ class CustomImagePicker extends StatelessWidget {
           ],
         ),
         verticalSpace12,
-        Obx(() {
-          final totalImages = [...existingImageUrls, ...selectedImages];
+        Builder(builder: (context) {
+          final totalImages = (isSingleSelection && selectedImages.isNotEmpty)
+              ? [...selectedImages]
+              : [...existingImageUrls, ...selectedImages];
           final hasImages = totalImages.isNotEmpty;
 
           return Column(
@@ -200,23 +204,11 @@ class CustomImagePicker extends StatelessWidget {
                           itemBuilder: (context, index) {
                             Widget imageWidget;
 
-                            if (index < existingImageUrls.length) {
-                              final imageUrl = existingImageUrls[index];
-                              imageWidget = Image.network(
-                                imageUrl,
-                                width: 110,
-                                height: 110,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => Container(
-                                  width: 110,
-                                  height: 110,
-                                  color: Colors.grey[300],
-                                  child: const Icon(Icons.broken_image),
-                                ),
-                              );
-                            } else {
-                              final file = selectedImages[
-                                  index - existingImageUrls.length];
+                            bool isExisting = false;
+
+                            if (isSingleSelection &&
+                                selectedImages.isNotEmpty) {
+                              final file = totalImages[index] as PlatformFile;
                               if (kIsWeb && file.bytes != null) {
                                 imageWidget = Image.memory(
                                   file.bytes!,
@@ -238,6 +230,51 @@ class CustomImagePicker extends StatelessWidget {
                                   height: 110,
                                   fit: BoxFit.cover,
                                 );
+                              }
+                            } else {
+                              if (index < existingImageUrls.length) {
+                                isExisting = true;
+                                final url = existingImageUrls[index];
+                                final imageUrl = url.startsWith('http')
+                                    ? url
+                                    : '${AppConstants.baseUrl}/$url';
+                                imageWidget = Image.network(
+                                  imageUrl,
+                                  width: 110,
+                                  height: 110,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) => Container(
+                                    width: 110,
+                                    height: 110,
+                                    color: Colors.grey[300],
+                                    child: const Icon(Icons.broken_image),
+                                  ),
+                                );
+                              } else {
+                                final file = selectedImages[
+                                    index - existingImageUrls.length];
+                                if (kIsWeb && file.bytes != null) {
+                                  imageWidget = Image.memory(
+                                    file.bytes!,
+                                    width: 110,
+                                    height: 110,
+                                    fit: BoxFit.cover,
+                                  );
+                                } else if (file.path!.startsWith('http')) {
+                                  imageWidget = Image.network(
+                                    file.path!,
+                                    width: 110,
+                                    height: 110,
+                                    fit: BoxFit.cover,
+                                  );
+                                } else {
+                                  imageWidget = Image.file(
+                                    File(file.path!),
+                                    width: 110,
+                                    height: 110,
+                                    fit: BoxFit.cover,
+                                  );
+                                }
                               }
                             }
 
@@ -273,7 +310,14 @@ class CustomImagePicker extends StatelessWidget {
                                   right: 4,
                                   child: GestureDetector(
                                     onTap: () {
-                                      if (index < existingImageUrls.length) {
+                                      if (isSingleSelection &&
+                                          selectedImages.isNotEmpty) {
+                                        final updatedImages = [
+                                          ...selectedImages
+                                        ];
+                                        updatedImages.removeAt(index);
+                                        onImagesChanged?.call(updatedImages);
+                                      } else if (isExisting) {
                                         existingImageUrls.removeAt(index);
                                         // Notify with current selectedImages
                                         onImagesChanged
@@ -382,7 +426,7 @@ class CustomImagePicker extends StatelessWidget {
     final picked = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ["jpg", "jpeg", "png"],
-      allowMultiple: true,
+      allowMultiple: !isSingleSelection,
     );
 
     if (kDebugMode) {
@@ -396,7 +440,9 @@ class CustomImagePicker extends StatelessWidget {
       }
 
       // Create a new list with existing + new images
-      final updatedImages = [...selectedImages, ...picked.files];
+      final updatedImages = isSingleSelection
+          ? picked.files
+          : [...selectedImages, ...picked.files];
 
       if (kDebugMode) {
         print("CustomImagePicker: Total images now: ${updatedImages.length}");

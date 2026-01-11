@@ -449,6 +449,7 @@ class AdminInfoWidget extends StatelessWidget {
                           },
                           title: 'Profile Logo',
                           pickerHeight: 50,
+                          isSingleSelection: true,
                         )),
                   ),
                 ),
