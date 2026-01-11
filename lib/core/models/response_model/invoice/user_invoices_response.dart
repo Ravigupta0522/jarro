@@ -52,6 +52,7 @@ class InvoiceData {
   String? customerMobile;
   String? restaurantName;
   String? restaurantAddress;
+  String? restaurantLogo;
   String? tableNumber;
   List<Item>? items;
   Charges? charges;
@@ -65,6 +66,7 @@ class InvoiceData {
     this.customerMobile,
     this.restaurantName,
     this.restaurantAddress,
+    this.restaurantLogo,
     this.tableNumber,
     this.totalAmount,
     this.invoiceDate,
@@ -80,6 +82,7 @@ class InvoiceData {
         customerMobile: json["customerMobile"],
         restaurantName: json["restaurantName"],
         restaurantAddress: json["restaurantAddress"],
+        restaurantLogo: json["restaurantLogo"],
         tableNumber: json["tableNumber"],
         totalAmount: json["totalAmount"],
         invoiceDate: json["invoiceDate"] == null
@@ -101,6 +104,7 @@ class InvoiceData {
         "customerMobile": customerMobile,
         "restaurantName": restaurantName,
         "restaurantAddress": restaurantAddress,
+        "restaurantLogo": restaurantLogo,
         "tableNumber": tableNumber,
         "totalAmount": totalAmount,
         "invoiceDate": invoiceDate?.toIso8601String(),

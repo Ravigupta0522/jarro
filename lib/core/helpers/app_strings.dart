@@ -382,7 +382,7 @@ class AppStrings {
   static const taxInvoice = "Tax Invoice";
   static const date = "Date";
   static const orderNo = "Order No.";
-  static const invoiceId = "Invoice ID";
+  static const invoiceNumber = "Invoice Number";
   static const customerName = "Name";
   static const mobile = "Mobile";
   static const tableNumber = "Table Number";
