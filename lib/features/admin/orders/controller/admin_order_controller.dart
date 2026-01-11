@@ -231,6 +231,11 @@ class AdminOrderController extends GetxController {
       // If order has a parent order ID, check invoice for parent order
       final orderIdToCheck = order.parentOrderId ?? order.id;
 
+      log('🔍 Checking invoice for order: ${order.id}');
+      log('   Parent Order ID: ${order.parentOrderId}');
+      log('   Order ID to check: $orderIdToCheck');
+      log('   User: ${order.user?.name} (${order.user?.mobile})');
+
       final response = await apiService.getInvoices(
         userName: order.user?.name,
         userMobile: order.user?.mobile,
@@ -239,28 +244,52 @@ class AdminOrderController extends GetxController {
       );
 
       if (response.data != null && response.data!.isNotEmpty) {
-        final invoice = response.data!.firstWhere(
-          (i) => i.parentOrderId == orderIdToCheck,
-          orElse: () => response.data!.first,
-        );
+        log('   Found ${response.data!.length} invoices for this user');
 
-        // Set invoiceId if the invoice matches the order we're checking
-        order.invoiceId =
-            invoice.parentOrderId == orderIdToCheck ? invoice.id : null;
+        // Try to find an invoice that matches this specific order
+        try {
+          final invoice = response.data!.firstWhere(
+            (i) {
+              log('   Checking invoice: ${i.id} with parentOrderId: ${i.parentOrderId}');
+              return i.parentOrderId == orderIdToCheck;
+            },
+          );
 
-        final index = orders.indexWhere((o) => o.id == order.id);
-        if (index != -1) {
-          orders[index] = order;
-          orders.refresh();
+          // Found a matching invoice
+          log('   ✅ Found matching invoice: ${invoice.id}');
+          order.invoiceId = invoice.id;
+
+          final index = orders.indexWhere((o) => o.id == order.id);
+          if (index != -1) {
+            orders[index] = order;
+            orders.refresh();
+          }
+
+          if (selectedOrder.value?.id == order.id) {
+            selectedOrder.value = order;
+          }
+
+          // Return the response for reuse
+          return response;
+        } catch (e) {
+          // No matching invoice found for this specific order
+          log('   ❌ No matching invoice found for order: $orderIdToCheck');
+          order.invoiceId = null;
+
+          final index = orders.indexWhere((o) => o.id == order.id);
+          if (index != -1) {
+            orders[index] = order;
+            orders.refresh();
+          }
+
+          if (selectedOrder.value?.id == order.id) {
+            selectedOrder.value = order;
+          }
+
+          return null;
         }
-
-        if (selectedOrder.value?.id == order.id) {
-          selectedOrder.value = order;
-        }
-
-        // Return the response for reuse
-        return response;
       } else {
+        log('   ❌ No invoices found for this user');
         order.invoiceId = null;
         return null;
       }
@@ -292,12 +321,12 @@ class AdminOrderController extends GetxController {
         Get.back(); // Close loading
 
         if (invoiceResponse.data != null && invoiceResponse.data!.isNotEmpty) {
-          final matchingInvoice = invoiceResponse.data!.firstWhere(
-            (invoice) => invoice.parentOrderId == orderIdToCheck,
-            orElse: () => invoiceResponse.data!.first,
-          );
+          try {
+            // Try to find exact matching invoice
+            final matchingInvoice = invoiceResponse.data!.firstWhere(
+              (invoice) => invoice.parentOrderId == orderIdToCheck,
+            );
 
-          if (matchingInvoice.parentOrderId == orderIdToCheck) {
             // Convert to Invoice type
             final invoice = Invoice.fromJson(matchingInvoice.toJson());
             final invoiceResponseData = CreateInvoicesResponse(
@@ -312,8 +341,13 @@ class AdminOrderController extends GetxController {
               ),
               binding: BindingsBuilder.put(() => AdminInvoiceController()),
             );
-          } else {
-            Helpers.showSnackBar('Invoice not found');
+          } catch (e) {
+            // No exact match found - navigate to create screen
+            Get.to(
+              () => CreateInvoiceScreen(),
+              binding: BindingsBuilder.put(() => AdminInvoiceController()),
+              arguments: order,
+            );
           }
         } else {
           Helpers.showSnackBar('Invoice not found');

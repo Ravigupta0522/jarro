@@ -145,7 +145,11 @@ Widget invoiceActionButtons(
                 if (response.invoice?.id != null) {
                   order.invoiceId = response.invoice!.id;
                   controller.selectedOrder.refresh(); // Update UI
-                  controller.fetchOrders(); // Refresh order list
+
+                  // Add delay to ensure backend has processed all related invoices
+                  await Future.delayed(const Duration(milliseconds: 500));
+                  controller.fetchOrders(
+                      showLoading: false); // Refresh all orders
 
                   Helpers.showSnackBar("Invoice created successfully ✅");
 

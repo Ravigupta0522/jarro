@@ -169,7 +169,7 @@ class OrderTable extends GetView<AdminOrderController> {
         DataCell(Padding(
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
           child: Text(
-            "₹${order.charges?.grandTotal?.toStringAsFixed(2) ?? "0"}",
+            "₹${_getOrderTotal(order).toStringAsFixed(2)}",
             style: f14RegularGrey,
             textAlign: TextAlign.center,
           ),
@@ -306,5 +306,26 @@ class OrderTable extends GetView<AdminOrderController> {
         ),
       ],
     );
+  }
+
+  /// Helper method to get order total
+  /// Falls back to calculating from items if backend doesn't provide grandTotal
+  double _getOrderTotal(AdminOrder order) {
+    // First try to get from backend
+    final backendTotal = order.charges?.grandTotal;
+    if (backendTotal != null && backendTotal > 0) {
+      return backendTotal;
+    }
+
+    // Fallback: Calculate from items (temporary workaround for backend issue)
+    if (order.items != null && order.items!.isNotEmpty) {
+      return order.items!.fold<double>(0, (sum, item) {
+        final quantity = item.quantity ?? 0;
+        final price = item.priceAtOrderTime ?? 0;
+        return sum + (quantity * price);
+      });
+    }
+
+    return 0;
   }
 }

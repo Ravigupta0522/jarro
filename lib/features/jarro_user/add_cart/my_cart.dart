@@ -95,7 +95,7 @@ class MyCartScreen extends GetView<UserOrderController> {
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: controller.menuCartList.length,
-      separatorBuilder: (_, __) => verticalSpace12,
+      separatorBuilder: (_, __) => const SizedBox(height: 8),
       itemBuilder: (context, index) {
         final menuItem = controller.menuCartList[index];
         String? imageUrl =
@@ -103,97 +103,106 @@ class MyCartScreen extends GetView<UserOrderController> {
                 ? menuItem.imageUrls!.first
                 : null;
         return Container(
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: AppColors.white,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(10),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 8,
+                color: Colors.black.withOpacity(0.04),
+                blurRadius: 6,
                 offset: const Offset(0, 2),
               ),
             ],
           ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: imageUrl != null
-                    ? Image.network(
-                        imageUrl,
-                        width: 65,
-                        height: 65,
-                        fit: BoxFit.cover,
-                      )
-                    : Image.asset(
-                        Assets.icons.pizza.path,
-                        width: 65,
-                        height: 65,
-                        fit: BoxFit.cover,
-                      ),
-              ),
-              horizontalSpace10,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      menuItem.name?.capitalizeFirstLetter() ?? '',
-                      style: f16BoldBlack,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        Text(
-                          "₹${menuItem.price.toStringAsFixed(2)}",
-                          style: f15BoldBlack.copyWith(color: AppColors.green),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Image
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: imageUrl != null
+                      ? Image.network(
+                          imageUrl,
+                          width: 55,
+                          height: 55,
+                          fit: BoxFit.cover,
+                        )
+                      : Image.asset(
+                          Assets.icons.pizza.path,
+                          width: 55,
+                          height: 55,
+                          fit: BoxFit.cover,
                         ),
-                        if (menuItem.variant != null) ...[
-                          horizontalSpace8,
-                          _buildVariantSection(menuItem),
+                ),
+                const SizedBox(width: 8),
+                // Content - Flexible to prevent overflow
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      // Name
+                      Text(
+                        menuItem.name?.capitalizeFirstLetter() ?? '',
+                        style: f14BoldBlack,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 4),
+                      // Price and Variant - Wrap if needed
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            "₹${menuItem.price.toStringAsFixed(2)}",
+                            style:
+                                f14BoldBlack.copyWith(color: AppColors.green),
+                          ),
+                          if (menuItem.variant != null)
+                            _buildVariantSection(menuItem),
                         ],
-                      ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                // Counter and Total - Fixed width
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    SizedBox(
+                      width: 65,
+                      height: 32,
+                      child: ItemCounterButton(
+                        quantity: menuItem.quantity,
+                        onIncrement: (qty) {
+                          menuItem.quantity = qty;
+                          controller.menuCartList.refresh();
+                        },
+                        onDecrement: (qty) {
+                          if (qty == 0) {
+                            controller.menuCartList.remove(menuItem);
+                          } else {
+                            menuItem.quantity = qty;
+                            controller.menuCartList.refresh();
+                          }
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      "Total: ₹${(menuItem.price * menuItem.quantity).toStringAsFixed(2)}",
+                      style: f12BoldBlack,
                     ),
                   ],
                 ),
-              ),
-              horizontalSpace8,
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  SizedBox(
-                    width: 70,
-                    height: 35,
-                    child: ItemCounterButton(
-                      quantity: menuItem.quantity,
-                      onIncrement: (qty) {
-                        menuItem.quantity = qty;
-                        controller.menuCartList.refresh();
-                      },
-                      onDecrement: (qty) {
-                        if (qty == 0) {
-                          controller.menuCartList.remove(menuItem);
-                        } else {
-                          menuItem.quantity = qty;
-                          controller.menuCartList.refresh();
-                        }
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    "Total: ₹${(menuItem.price * menuItem.quantity).toStringAsFixed(2)}",
-                    style: f12BoldBlack,
-                  ),
-                ],
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
