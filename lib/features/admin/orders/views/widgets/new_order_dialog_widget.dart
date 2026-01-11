@@ -147,10 +147,13 @@ class NewOrderDialogWidget extends StatelessWidget {
                       child: PrimaryButton(
                         backgroundColor: AppColors.green,
                         onPressed: () {
-                          Helpers.dismissLoadingWidget();
                           Get.back();
                           Get.find<AdminOrderController>().updateOrderStatus(
                               order.orderId!, OrderStatus.preparing);
+
+                          // Refresh orders to get complete data from backend
+                          Get.find<AdminOrderController>()
+                              .fetchOrders(showLoading: false);
 
                           // Update drawer selection
                           Get.find<DashboardController>()
@@ -169,10 +172,13 @@ class NewOrderDialogWidget extends StatelessWidget {
                       child: PrimaryButton(
                         backgroundColor: AppColors.red,
                         onPressed: () {
-                          Helpers.dismissLoadingWidget();
                           Get.back();
                           Get.find<AdminOrderController>().updateOrderStatus(
                               order.orderId!, OrderStatus.cancelled);
+
+                          // Refresh orders to get complete data from backend
+                          Get.find<AdminOrderController>()
+                              .fetchOrders(showLoading: false);
                         },
                         text: "Reject",
                       ),

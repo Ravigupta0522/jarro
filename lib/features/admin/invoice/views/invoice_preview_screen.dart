@@ -1,7 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
-import 'package:vfoods/features/admin/invoice/views/widgets/invoice_action_buttons.dart';
+import 'package:vfoods/features/admin/invoice/views/widgets/action_buttons.dart';
 import 'package:vfoods/features/admin/invoice/views/widgets/invoice_receipt_preview.dart';
 
 class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {

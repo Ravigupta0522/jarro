@@ -46,6 +46,7 @@ class Helpers {
     Get.dialog(
       LoadingDialog(text: text),
       barrierDismissible: kDebugMode,
+      barrierColor: Colors.black.withOpacity(0.5),
     );
     return;
   }

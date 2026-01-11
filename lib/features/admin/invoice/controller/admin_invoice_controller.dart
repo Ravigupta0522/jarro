@@ -275,8 +275,10 @@ class AdminInvoiceController extends GetxController {
 
   Future<void> _refreshOrders() async {
     try {
+      // Add delay to ensure backend has processed all related invoices (parent + children)
+      await Future.delayed(const Duration(milliseconds: 500));
       final ctrl = Get.find<AdminOrderController>();
-      await ctrl.fetchOrders();
+      await ctrl.fetchOrders(showLoading: false);
     } catch (_) {}
   }
 

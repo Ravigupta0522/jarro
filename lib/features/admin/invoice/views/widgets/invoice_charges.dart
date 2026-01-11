@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
-import 'package:vfoods/features/admin/invoice/views/widgets/create_invoice_button.dart';
+import 'package:vfoods/features/admin/invoice/views/widgets/invoice_button.dart';
 import 'package:vfoods/features/admin/invoice/views/widgets/invoice_textfield.dart';
 
 class CreateInvoiceCharges extends GetView<AdminInvoiceController> {

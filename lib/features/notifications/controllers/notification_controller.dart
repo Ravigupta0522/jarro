@@ -10,7 +10,6 @@ class NotificationController extends GetxController {
   final RxList<NotificationItem> notifications = <NotificationItem>[].obs;
   final RxBool isLoadingCount = false.obs;
   final RxBool isLoadingHistory = false.obs;
-
   final RxInt totalItem = 0.obs;
   final RxInt totalPage = 0.obs;
   final RxInt currentPage = 1.obs;
@@ -19,9 +18,9 @@ class NotificationController extends GetxController {
   String? get _mobileNumber => StorageService().userMobile;
 
   @override
-  void onInit() {
-    super.onInit();
-    // Automatically fetch notifications when controller initializes
+  void onReady() {
+    super.onReady();
+
     refreshAll();
   }
 

@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:developer';
 
 import 'package:vfoods/core/helpers/exports.dart';
@@ -17,6 +18,15 @@ class AdminSocketService extends GetxService {
   RxBool isConnected = false.obs;
   RxBool isNewOrderDialogOpen = false.obs;
   RxBool isNewPaymentDialogOpen = false.obs;
+
+  // FIFO Queues for handling multiple simultaneous orders/payments
+  final Queue<SocketOrderModel> _orderQueue = Queue<SocketOrderModel>();
+  final Queue<NewPaymentSubmissionSocketModel> _paymentQueue =
+      Queue<NewPaymentSubmissionSocketModel>();
+
+  // Processing flags to prevent concurrent processing
+  bool _isProcessingOrder = false;
+  bool _isProcessingPayment = false;
 
   @override
   void onInit() {
@@ -70,53 +80,63 @@ class AdminSocketService extends GetxService {
     log('event: $event, data: $data type ${data.runtimeType}');
     switch (event) {
       case 'newOrder':
-        Get.find<AdminOrderController>().selectedStatus.value = null;
-        Get.find<AdminOrderController>().fetchOrders();
-        SocketOrderModel order = SocketOrderModel.fromJson(data);
+        try {
+          SocketOrderModel order = SocketOrderModel.fromJson(data);
 
-        // Set flag before showing dialog
-        isNewOrderDialogOpen.value = true;
+          // Add order to FIFO queue
+          _orderQueue.add(order);
+          log('📦 Order added to queue. Queue size: ${_orderQueue.length}');
 
-        Get.dialog(
-          NewOrderDialogWidget(order: order),
-          barrierDismissible: false,
-        ).then((_) {
-          // Clear flag when dialog is closed
-          isNewOrderDialogOpen.value = false;
-        });
+          // Process the queue
+          _processOrderQueue();
+        } catch (e, stackTrace) {
+          log('❌ Error handling newOrder event: $e');
+          log('Stack trace: $stackTrace');
+        }
         break;
 
       case 'new_payment_submission':
-        // Prevent duplicate dialogs
-        if (isNewPaymentDialogOpen.value) {
-          log('Payment dialog already open, ignoring duplicate event');
-          return;
-        }
+        try {
+          // Refresh payment list if controller is registered
+          if (Get.isRegistered<AdminPaymentsController>()) {
+            Get.find<AdminPaymentsController>().selectedStatus.value = null;
+            Get.find<AdminPaymentsController>()
+                .getPaymentSubmissions(isRefresh: true);
+          }
 
-        // Refresh payment list if controller is registered
+          NewPaymentSubmissionSocketModel socketPayment =
+              NewPaymentSubmissionSocketModel.fromJson(data);
+
+          // Add payment to FIFO queue
+          _paymentQueue.add(socketPayment);
+          log('💳 Payment added to queue. Queue size: ${_paymentQueue.length}');
+
+          // Process the queue
+          _processPaymentQueue();
+        } catch (e, stackTrace) {
+          log('❌ Error handling new_payment_submission event: $e');
+          log('Stack trace: $stackTrace');
+        }
+        break;
+
+      case 'orderStatusUpdated':
+        // When order status is updated on another system, refresh the list
+        log('📦 Order status updated: $data');
+        if (Get.isRegistered<AdminOrderController>()) {
+          Get.find<AdminOrderController>().fetchOrders(showLoading: false);
+          Get.find<AdminOrderController>().fetchOrderStatusCount();
+        }
+        break;
+
+      case 'paymentStatusUpdated':
+        // When payment is approved/rejected on another system, refresh the list
+        log('💳 Payment status updated: $data');
         if (Get.isRegistered<AdminPaymentsController>()) {
-          Get.find<AdminPaymentsController>().selectedStatus.value = null;
           Get.find<AdminPaymentsController>()
               .getPaymentSubmissions(isRefresh: true);
         }
-
-        NewPaymentSubmissionSocketModel socketPayment =
-            NewPaymentSubmissionSocketModel.fromJson(data);
-
-        // Set flag before showing dialog
-        isNewPaymentDialogOpen.value = true;
-
-        // Show dialog with socket data only
-        Get.dialog(
-          NewPaymentDialogWidget(
-            payment: _createPaymentFromSocket(socketPayment),
-          ),
-          barrierDismissible: false,
-        ).then((_) {
-          // Clear flag when dialog is closed
-          isNewPaymentDialogOpen.value = false;
-        });
         break;
+
       default:
     }
   }
@@ -140,5 +160,114 @@ class AdminSocketService extends GetxService {
       status: 'pending_verification',
       submittedAt: DateTime.now(),
     );
+  }
+
+  /// Process order queue using FIFO (First In First Out) algorithm
+  /// Ensures orders are shown one at a time in the order they were received
+  Future<void> _processOrderQueue() async {
+    // If already processing or queue is empty, return
+    if (_isProcessingOrder || _orderQueue.isEmpty) {
+      log('⏸️ Queue processing skipped. Processing: $_isProcessingOrder, Queue empty: ${_orderQueue.isEmpty}');
+      return;
+    }
+
+    // Set processing flag
+    _isProcessingOrder = true;
+
+    // Get the first order from queue (FIFO)
+    final order = _orderQueue.removeFirst();
+    log('📦 Processing order from queue. Remaining: ${_orderQueue.length}');
+
+    // Set dialog flag
+    isNewOrderDialogOpen.value = true;
+
+    try {
+      // Show dialog with transparent barrier so background UI is visible
+      await Get.dialog(
+        NewOrderDialogWidget(order: order),
+        barrierDismissible: false,
+        barrierColor:
+            Colors.black.withOpacity(0.5), // Semi-transparent instead of black
+      );
+    } catch (e, stackTrace) {
+      log('❌ Error showing order dialog: $e');
+      log('Stack trace: $stackTrace');
+    } finally {
+      // Clear dialog flag
+      isNewOrderDialogOpen.value = false;
+
+      // Clear processing flag
+      _isProcessingOrder = false;
+
+      // Refresh orders to get complete data from backend
+      try {
+        if (Get.isRegistered<AdminOrderController>()) {
+          Get.find<AdminOrderController>().fetchOrders(showLoading: false);
+        }
+      } catch (e) {
+        log('⚠️ Could not refresh orders: $e');
+      }
+
+      // Small delay before processing next to prevent UI issues
+      await Future.delayed(const Duration(milliseconds: 100));
+
+      // Process next order in queue if any
+      if (_orderQueue.isNotEmpty) {
+        log('📦 Processing next order in queue...');
+        _processOrderQueue();
+      } else {
+        log('✅ All orders processed. Queue is empty.');
+      }
+    }
+  }
+
+  Future<void> _processPaymentQueue() async {
+    // If already processing or queue is empty, return
+    if (_isProcessingPayment || _paymentQueue.isEmpty) {
+      log('⏸️ Payment queue processing skipped. Processing: $_isProcessingPayment, Queue empty: ${_paymentQueue.isEmpty}');
+      return;
+    }
+
+    // Set processing flag
+    _isProcessingPayment = true;
+
+    // Get the first payment from queue (FIFO)
+    final socketPayment = _paymentQueue.removeFirst();
+    log('💳 Processing payment from queue. Remaining: ${_paymentQueue.length}');
+
+    // Set dialog flag
+    isNewPaymentDialogOpen.value = true;
+
+    try {
+      // Show dialog with transparent barrier so background UI is visible
+      await Get.dialog(
+        NewPaymentDialogWidget(
+          payment: _createPaymentFromSocket(socketPayment),
+        ),
+        barrierDismissible: false,
+        barrierColor:
+            Colors.black.withOpacity(0.5), // Semi-transparent instead of black
+      );
+    } catch (e, stackTrace) {
+      log('❌ Error showing payment dialog: $e');
+      log('Stack trace: $stackTrace');
+    } finally {
+      // Clear dialog flag
+      isNewPaymentDialogOpen.value = false;
+
+      // Clear processing flag
+      _isProcessingPayment = false;
+
+      // Small delay before processing next to prevent UI issues
+      await Future.delayed(const Duration(milliseconds: 100));
+
+      // Process next payment in queue if any
+      if (_paymentQueue.isNotEmpty) {
+        log('💳 Processing next payment in queue...');
+        _processPaymentQueue();
+      } else {
+        log('✅ All payments processed. Queue is empty.');
+      }
+    }
   }
 }

@@ -10,7 +10,7 @@ import 'package:vfoods/features/jarro_user/feedback/widgets/feedback_dialog.dart
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bottom_sheet.dart';
 
-class UserOrderController extends GetxController {
+class UserOrderController extends GetxController with WidgetsBindingObserver {
   final apiService = DioClient().apiService;
   final orderHistoryController =
       Get.put(OrderHistoryController(), permanent: true);
@@ -36,10 +36,68 @@ class UserOrderController extends GetxController {
   RxnString parentOrderId = RxnString();
 
   @override
+  void onInit() {
+    super.onInit();
+    // Add app lifecycle observer
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
   void onReady() {
     super.onReady();
     getQrResponse();
     _checkAndSetParentOrderId();
+  }
+
+  @override
+  void onClose() {
+    // Remove app lifecycle observer
+    WidgetsBinding.instance.removeObserver(this);
+    super.onClose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    log('📱 App lifecycle changed: $state');
+
+    if (state == AppLifecycleState.resumed) {
+      // User returned to app - refresh everything
+      log('🔄 User returned to app, refreshing data...');
+      _refreshOnResume();
+    }
+  }
+
+  /// Refresh data when user returns to app
+  Future<void> _refreshOnResume() async {
+    try {
+      // Refresh order history
+      if (qrInfoResponse.value?.table?.restaurant?.id != null) {
+        await orderHistoryController.getOrderHistory(
+          isFirstTime: true,
+          restaurantId: qrInfoResponse.value!.table!.restaurant!.id,
+        );
+      }
+
+      // Reconnect socket if needed
+      if (Get.isRegistered<UserSocketService>()) {
+        final socketService = Get.find<UserSocketService>();
+        if (userMobileController.text.isNotEmpty &&
+            userNameController.text.isNotEmpty) {
+          socketService.ensureConnection(
+            mobile: userMobileController.text,
+            name: userNameController.text,
+          );
+        }
+      }
+
+      // Check and update parent order ID
+      _checkAndSetParentOrderId();
+
+      log('✅ Data refreshed successfully');
+    } catch (e) {
+      log('❌ Error refreshing data on resume: $e');
+    }
   }
 
   /// Automatically set parent order ID if there's an active order
@@ -55,8 +113,19 @@ class UserOrderController extends GetxController {
         final correctParentOrderId =
             activeOrder.parentOrderId ?? activeOrder.id;
         parentOrderId.value = correctParentOrderId;
+        parentOrderId.refresh(); // Force update for Android web
         log("🔄 Auto-detected active order, set parent order ID: ${parentOrderId.value}");
+      } else {
+        // No active orders found, clear parent order ID
+        parentOrderId.value = null;
+        parentOrderId.refresh(); // Force update for Android web
+        log("🔄 No active orders, cleared parent order ID");
       }
+    } else {
+      // No pending orders at all, clear parent order ID
+      parentOrderId.value = null;
+      parentOrderId.refresh(); // Force update for Android web
+      log("🔄 No pending orders, cleared parent order ID");
     }
   }
 
@@ -274,8 +343,19 @@ class UserOrderController extends GetxController {
         if (activeOrder != null) {
           // Use the parent order ID if it exists, otherwise use the order ID itself
           parentOrderId.value = activeOrder.parentOrderId ?? activeOrder.id;
+          parentOrderId.refresh(); // Force update for Android web
           log("🔄 Auto-set parent order ID: ${parentOrderId.value}");
+        } else {
+          // No active orders, ensure parent order ID is null
+          parentOrderId.value = null;
+          parentOrderId.refresh(); // Force update for Android web
+          log("🔄 No active orders in placeOrder, cleared parent order ID");
         }
+      } else if (!orderHistoryController.isAnyOrderPending) {
+        // No pending orders at all, clear parent order ID
+        parentOrderId.value = null;
+        parentOrderId.refresh(); // Force update for Android web
+        log("🔄 No pending orders in placeOrder, cleared parent order ID");
       }
 
       log("🔍 Parent Order ID: ${parentOrderId.value}");
@@ -311,6 +391,7 @@ class UserOrderController extends GetxController {
         });
         // Set parent order ID for future orders
         parentOrderId.value = response.order?.id;
+        parentOrderId.refresh();
       }
 
       menuCartList.clear();

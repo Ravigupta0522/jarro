@@ -313,6 +313,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
       titleText: AppStrings.gstNumber,
       hintText: AppStrings.gsthint,
       textEditingController: controller.gstNumberCtrl,
+      isRequired: false,
       prefixIcon: Icons.receipt_long,
       keyboardType: TextInputType.text,
       textCapitalization: TextCapitalization.characters,

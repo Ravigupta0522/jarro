@@ -1,9 +1,9 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
-import 'package:vfoods/features/admin/invoice/views/widgets/create_invoice_button.dart';
-import 'package:vfoods/features/admin/invoice/views/widgets/create_invoice_charges.dart';
-import 'package:vfoods/features/admin/invoice/views/widgets/create_invoice_header.dart';
-import 'package:vfoods/features/admin/invoice/views/widgets/create_invoice_items.dart';
+import 'package:vfoods/features/admin/invoice/views/widgets/invoice_button.dart';
+import 'package:vfoods/features/admin/invoice/views/widgets/invoice_charges.dart';
+import 'package:vfoods/features/admin/invoice/views/widgets/invoice_header.dart';
+import 'package:vfoods/features/admin/invoice/views/widgets/invoice_items.dart';
 
 class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   const CreateInvoiceScreen({super.key});
