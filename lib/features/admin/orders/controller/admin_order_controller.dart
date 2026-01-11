@@ -344,7 +344,7 @@ class AdminOrderController extends GetxController {
           } catch (e) {
             // No exact match found - navigate to create screen
             Get.to(
-              () => CreateInvoiceScreen(),
+              () => const CreateInvoiceScreen(),
               binding: BindingsBuilder.put(() => AdminInvoiceController()),
               arguments: order,
             );
@@ -357,7 +357,7 @@ class AdminOrderController extends GetxController {
         Get.back(); // Close loading
 
         Get.to(
-          () => CreateInvoiceScreen(),
+          () => const CreateInvoiceScreen(),
           binding: BindingsBuilder.put(() => AdminInvoiceController()),
           arguments: order,
         );

@@ -90,7 +90,7 @@ Widget invoiceActionButtons(
             onPressed: () {
               if (order != null) {
                 Get.to(
-                  () => CreateInvoiceScreen(),
+                  () => const CreateInvoiceScreen(),
                   binding: BindingsBuilder.put(() => AdminInvoiceController()),
                   arguments: order,
                 );

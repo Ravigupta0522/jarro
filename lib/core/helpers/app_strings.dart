@@ -301,6 +301,7 @@ class AppStrings {
   static const discount = "Discount";
   static const grandTotal = "Grand Total";
   static const generateInvoice = "Generate Invoice";
+
   static const generateShare = "Generate & Share";
   static const generatePrint = "Generate & Print";
   static const mobile_ = "Mobile :  ";
@@ -377,6 +378,7 @@ class AppStrings {
   static const noOrderSelected = "No order selected";
   static const createInvoice = "Create Invoice";
   static const printInvoice = "Print Invoice";
+  static const invoiceId = "Invoice ID";
   static const processing = "Processing...";
   static const restaurantName = "vFoods Restaurant";
   static const taxInvoice = "Tax Invoice";

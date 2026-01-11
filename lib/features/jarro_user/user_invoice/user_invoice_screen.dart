@@ -41,7 +41,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
     final restaurantName = invoice.restaurantName ?? 'Restaurant';
     final restaurantAddress = invoice.restaurantAddress ?? '';
     const status = 'Paid';
-    final statusColor = controller.getStatusColor(status);
+    controller.getStatusColor(status);
 
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
