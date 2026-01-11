@@ -1,5 +1,5 @@
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
-import 'package:vfoods/features/admin/invoice/create_invoice.dart';
+import 'package:vfoods/features/admin/invoice/views/create_invoice.dart';
 import 'package:vfoods/features/admin/invoice/views/invoice_preview_screen.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 import 'package:vfoods/core/models/request_model/invoice/create_invoice_req.dart'

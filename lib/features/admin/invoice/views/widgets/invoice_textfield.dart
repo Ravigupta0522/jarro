@@ -2,6 +2,7 @@ import '../../../../../core/helpers/exports.dart';
 
 class InvoiceField extends StatelessWidget {
   final String? title;
+  final String? hintText;
   final TextEditingController controller;
   final bool readOnly;
   final TextAlign textAlign;
@@ -15,6 +16,7 @@ class InvoiceField extends StatelessWidget {
   const InvoiceField({
     super.key,
     this.title,
+    this.hintText,
     required this.controller,
     this.readOnly = false,
     this.textAlign = TextAlign.start,
@@ -48,6 +50,11 @@ class InvoiceField extends StatelessWidget {
           keyboardType: keyboardType,
           inputFormatters: inputFormatters,
           decoration: InputDecoration(
+            hintText: hintText,
+            hintStyle: TextStyle(
+              color: Colors.grey.shade400,
+              fontSize: fontSize,
+            ),
             isDense: true,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

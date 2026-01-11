@@ -295,7 +295,7 @@ class AppStrings {
   static const orderItems = "Order Items";
   static const item = "Item";
   static const quantity = "Qty";
-  static const subtotal = "Subtotal";
+  static const subtotal = "Sub total";
   static const charges = "Charges";
   static const tax = "Tax";
   static const discount = "Discount";
