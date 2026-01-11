@@ -7,7 +7,7 @@ import 'package:vfoods/core/models/response_model/admin_order/order_count_respon
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/get_invoice_res.dart';
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
-import 'package:vfoods/features/admin/invoice/create_invoice.dart';
+import 'package:vfoods/features/admin/invoice/views/create_invoice.dart';
 import 'package:vfoods/features/admin/invoice/views/invoice_preview_screen.dart';
 
 class AdminOrderController extends GetxController {

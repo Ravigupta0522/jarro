@@ -36,7 +36,7 @@ class AdminInvoiceController extends GetxController {
   RxList<res.CreateInvoicesResponse> invoices =
       <res.CreateInvoicesResponse>[].obs;
 
-  RxString selectedPaymentMethod = 'Cash'.obs;
+  RxString selectedPaymentMethod = 'UPI'.obs;
   RxBool loading = false.obs;
   RxBool hasInvoice = false.obs;
   RxInt refreshTrigger = 0.obs;
@@ -130,6 +130,58 @@ class AdminInvoiceController extends GetxController {
 
   void updateCharges() {
     refreshTrigger.value++;
+  }
+
+  // ===================== CALCULATIONS =====================
+
+  double get subTotal {
+    double total = 0;
+    for (var ctrl in itemTotalCtrls) {
+      total += double.tryParse(ctrl.text) ?? 0;
+    }
+    return total;
+  }
+
+  double calculateChargeAmount(dynamic charge) {
+    if (charge.type == 'percentage') {
+      return subTotal * (charge.value ?? 0) / 100;
+    } else {
+      return (charge.value ?? 0).toDouble();
+    }
+  }
+
+  double get grandTotal {
+    final auth = Get.find<AuthController>();
+    final paymentSettings = auth.paymentSettings.value;
+    final charges = paymentSettings?.charges;
+    double total = subTotal;
+
+    // Add all active charges
+    if (charges != null) {
+      for (var charge in charges.where((c) => c.isActive == true)) {
+        total += calculateChargeAmount(charge);
+      }
+    }
+
+    // Add table charge
+    final tableCharge = double.tryParse(tableChargeCtrl.text) ?? 0;
+    total += tableCharge;
+
+    // Calculate and subtract discount (support both amount and percentage)
+    final discountValue = double.tryParse(discountCtrl.text) ?? 0;
+    double discount = 0;
+
+    if (discountType.value == 'percentage') {
+      // Calculate percentage of subtotal + charges
+      discount = (total * discountValue / 100);
+    } else {
+      // Direct amount
+      discount = discountValue;
+    }
+
+    total -= discount;
+
+    return total;
   }
 
   Future<void> handleCreateInvoice() async {
@@ -365,7 +417,7 @@ class AdminInvoiceController extends GetxController {
     itemQtyCtrls.clear();
     itemPriceCtrls.clear();
     itemTotalCtrls.clear();
-    selectedPaymentMethod('Cash');
+    selectedPaymentMethod('UPI');
   }
 
   void _startWhatsAppCooldown() {
