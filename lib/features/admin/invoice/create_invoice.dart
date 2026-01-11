@@ -121,7 +121,7 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
         Expanded(
           child: InvoiceField(
             readOnly: true,
-            title: AppStrings.invoiceId,
+            title: AppStrings.invoiceNumber,
             controller: TextEditingController(
               text: "INV-${controller.order?.id?.substring(0, 5) ?? ''}",
             ),

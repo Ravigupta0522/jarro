@@ -119,19 +119,11 @@ const f16BoldWhite = AppTextStyle(16, bold, AppColors.white);
 // ==================== FONT SIZE 17 ====================
 const f17BoldWhite = AppTextStyle(17, bold, AppColors.white);
 
-const f16SemiBoldLink = AppTextStyle(
-  16,
-  semiBold,
-  AppColors.primary,
-  decoration: TextDecoration.underline,
-);
+const f16SemiBoldLink = AppTextStyle(16, semiBold, AppColors.primary,
+    decoration: TextDecoration.underline);
 
-const f16SemiBoldLinkTeal = AppTextStyle(
-  16,
-  semiBold,
-  AppColors.primary,
-  decoration: TextDecoration.underline,
-);
+const f16SemiBoldLinkTeal = AppTextStyle(16, semiBold, AppColors.primary,
+    decoration: TextDecoration.underline);
 
 const f16SemiBoldLinkWhite = AppTextStyle(
   16,
@@ -155,6 +147,7 @@ const f20RegularWhite = AppTextStyle(20, regular, AppColors.white);
 const f20BoldBlack = AppTextStyle(20, bold, AppColors.black);
 const f20BoldWhite = AppTextStyle(20, bold, AppColors.white);
 const f20BoldGrey = AppTextStyle(20, bold, AppColors.grey);
+const f20BoldPrimary = AppTextStyle(20, bold, AppColors.primary);
 
 // ==================== FONT SIZE 22 ====================
 const f22SemiboldBlack = AppTextStyle(22, semiBold, AppColors.black);
