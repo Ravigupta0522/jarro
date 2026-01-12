@@ -2,6 +2,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
+import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
 
 class TableCardWidget extends GetWidget<TablesController> {
   final TableModel table;
@@ -245,12 +246,25 @@ class TableCardWidget extends GetWidget<TablesController> {
                             horizontal: isMobile ? 20 : 30,
                           ),
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [
-                                Color(0xFF1B237D),
-                                Color(0xFF4A4E91),
-                                Color(0xFF9EA1D4),
-                              ],
+                            gradient: LinearGradient(
+                              colors: Get.find<AdminProfileController>()
+                                          .selectedQrThemeIndex
+                                          .value ==
+                                      999
+                                  ? [
+                                      Get.find<AdminProfileController>()
+                                          .customQrColor
+                                          .value,
+                                      Get.find<AdminProfileController>()
+                                          .customQrColor
+                                          .value
+                                          .withOpacity(0.8),
+                                    ]
+                                  : Get.find<AdminProfileController>()
+                                          .qrGradients[
+                                      Get.find<AdminProfileController>()
+                                          .selectedQrThemeIndex
+                                          .value],
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
                             ),

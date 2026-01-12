@@ -64,11 +64,62 @@ class AdminProfileController extends GetxController {
     Schedule(day: 'Sunday', isOpen: false),
   ].obs;
 
+  // QR Theme Settings
+  final RxInt selectedQrThemeIndex = 0.obs;
+  // Custom Color - Default to primary
+  final Rx<Color> customQrColor = AppColors.primary.obs;
+
+  final List<List<Color>> qrGradients = [
+    // 1. Default Blue/Purple
+    [const Color(0xFF1B237D), const Color(0xFF4A4E91), const Color(0xFF9EA1D4)],
+    // 2. Red/Orange (Sunset)
+    [const Color(0xFFC0392B), const Color(0xFFE74C3C), const Color(0xFFF1C40F)],
+    // 3. Green/Teal (Nature)
+    [const Color(0xFF117A65), const Color(0xFF1ABC9C), const Color(0xFFA3E4D7)],
+    // 4. Dark/Elegant
+    [const Color(0xFF2C3E50), const Color(0xFF4D5656), const Color(0xFF95A5A6)],
+    // 5. Pink/Magenta (Vibrant)
+    [const Color(0xFF880E4F), const Color(0xFFE91E63), const Color(0xFFF48FB1)],
+  ];
+
+  void setQrTheme(int index) {
+    if (index >= 0 && index < qrGradients.length) {
+      selectedQrThemeIndex.value = index;
+      GetStorage().write('selectedQrThemeIndex', index);
+    }
+  }
+
+  void setCustomQrColor(Color color) {
+    customQrColor.value = color;
+    selectedQrThemeIndex.value = 999; // 999 indicates custom color
+    GetStorage().write('selectedQrThemeIndex', 999);
+    GetStorage().write('customQrColor', color.value);
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    final savedIndex = GetStorage().read<int>('selectedQrThemeIndex');
+    final savedColor = GetStorage().read<int>('customQrColor');
+
+    if (savedColor != null) {
+      customQrColor.value = Color(savedColor);
+    }
+
+    if (savedIndex != null) {
+      if (savedIndex == 999) {
+        selectedQrThemeIndex.value = 999;
+      } else if (savedIndex >= 0 && savedIndex < qrGradients.length) {
+        selectedQrThemeIndex.value = savedIndex;
+      }
+    }
+  }
+
   @override
   void onReady() {
     super.onReady();
     // Don't add default charges here - let getPaymentGST handle it
-    getPaymentGST();
+    getPaymentGST(showLoader: false);
     loadRestaurantData();
   }
 
@@ -210,9 +261,9 @@ class AdminProfileController extends GetxController {
   // ========================================
 
   /// Get payment GST settings
-  Future<void> getPaymentGST() async {
+  Future<void> getPaymentGST({bool showLoader = true}) async {
     try {
-      Helpers.showLoading();
+      if (showLoader) Helpers.showLoading();
       var res = await apiService.getPaymentGST();
       if (res.settings != null) {
         paymentGSTList.clear();
@@ -254,12 +305,12 @@ class AdminProfileController extends GetxController {
           addDefaultCharges();
         }
       }
-      Helpers.dismissLoadingWidget();
+      if (showLoader) Helpers.dismissLoadingWidget();
     } catch (e, stackTrace) {
       if (chargesList.isEmpty) {
         addDefaultCharges();
       }
-      Helpers.dismissLoadingWidget();
+      if (showLoader) Helpers.dismissLoadingWidget();
 
       if (e is dio.DioException && e.response?.statusCode == 404) {
         return;

@@ -1,3 +1,4 @@
+import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import '../../../../../core/helpers/exports.dart';
 import '../../../../../core/models/response_model/auth/login_response.dart';
 import '../../../menu/views/widgets/image_picker.dart';
@@ -31,7 +32,8 @@ class EditProfileScreen extends GetView<AdminProfileController> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildHeader(),
+                    // _buildHeader() removed
+
                     verticalSpace20,
                     _buildContentCard(
                       authController,
@@ -59,59 +61,7 @@ class EditProfileScreen extends GetView<AdminProfileController> {
 
   // -------------------- HEADER --------------------
 
-  Widget _buildHeader() {
-    return Card(
-      elevation: 2,
-      color: AppColors.white,
-      shadowColor: AppColors.primary.withOpacity(0.1),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          vertical: Helpers.isMobile ? 16 : 24,
-          horizontal: 24,
-        ),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              AppColors.primary.withOpacity(0.1),
-              AppColors.primary.withOpacity(0.05),
-            ],
-          ),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Icon(
-                Icons.edit,
-                color: AppColors.primary,
-                size: 28,
-              ),
-            ),
-            horizontalSpace16,
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('Edit Profile Information', style: f20BoldBlack),
-                  verticalSpace4,
-                  Text(
-                    'Update your restaurant profile details',
-                    style: f12RegularGrey.copyWith(color: AppColors.grey600),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  // Header removed
 
   // -------------------- CONTENT CARD --------------------
 
@@ -121,25 +71,46 @@ class EditProfileScreen extends GetView<AdminProfileController> {
     TextEditingController emailController,
     TextEditingController mobileController,
   ) {
-    return Card(
-      elevation: 1,
-      color: AppColors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(
+            16), // Increased radius slightly for softer look
+        border: Border.all(
+            color: AppColors.primary,
+            width: 2.0), // Functionally same but slightly cleaner
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.black.withOpacity(0.05),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
       child: Padding(
         padding: EdgeInsets.all(Helpers.isDesktop ? 32 : 20),
-        child: Helpers.isDesktop
-            ? _buildDesktopLayout(
-                authController,
-                usernameController,
-                emailController,
-                mobileController,
-              )
-            : _buildMobileLayout(
-                authController,
-                usernameController,
-                emailController,
-                mobileController,
-              ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Edit Your Profile', style: f24BoldBlack),
+            const SizedBox(height: 30),
+            const Divider(),
+            const SizedBox(height: 30),
+            Helpers.isDesktop
+                ? _buildDesktopLayout(
+                    authController,
+                    usernameController,
+                    emailController,
+                    mobileController,
+                  )
+                : _buildMobileLayout(
+                    authController,
+                    usernameController,
+                    emailController,
+                    mobileController,
+                  ),
+          ],
+        ),
       ),
     );
   }
@@ -153,10 +124,16 @@ class EditProfileScreen extends GetView<AdminProfileController> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Left Side - Logo
+        // Left Side - Logo & Theme
         SizedBox(
           width: 280,
-          child: _buildLogoSection(authController),
+          child: Column(
+            children: [
+              _buildLogoSection(authController),
+              verticalSpace30,
+              _buildQrThemeSelector(),
+            ],
+          ),
         ),
         horizontalSpace30,
         // Right Side - Form Fields
@@ -180,6 +157,8 @@ class EditProfileScreen extends GetView<AdminProfileController> {
     return Column(
       children: [
         _buildLogoSection(authController),
+        verticalSpace30,
+        _buildQrThemeSelector(),
         verticalSpace30,
         _buildFormFields(
           usernameController,
@@ -222,13 +201,13 @@ class EditProfileScreen extends GetView<AdminProfileController> {
                         ? logoUrl
                         : '${AppConstants.baseUrl}/$logoUrl';
                     return CircleAvatar(
-                      radius: 70,
+                      radius: 45,
                       backgroundColor: AppColors.grey200,
                       backgroundImage: NetworkImage(imageUrl),
                     );
                   }
                   return CircleAvatar(
-                    radius: 70,
+                    radius: 45,
                     backgroundColor: AppColors.grey200,
                     child: Text(
                       authController.user.value?.username?.isNotEmpty == true
@@ -289,6 +268,155 @@ class EditProfileScreen extends GetView<AdminProfileController> {
           textAlign: TextAlign.center,
         ),
       ],
+    );
+  }
+
+  Widget _buildQrThemeSelector() {
+    return Column(
+      children: [
+        Text(
+          'Table QR Theme',
+          style: f14BoldBlack.copyWith(color: Colors.grey),
+        ),
+        verticalSpace12,
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          alignment: WrapAlignment.center,
+          children: [
+            // Custom Rainbow/Mix Button
+            GestureDetector(
+              onTap: () => _showColorPickerDialog(Get.context!),
+              child: Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: const SweepGradient(
+                    colors: [
+                      Colors.red,
+                      Colors.orange,
+                      Colors.yellow,
+                      Colors.green,
+                      Colors.blue,
+                      Colors.indigo,
+                      Colors.purple,
+                      Colors.red,
+                    ],
+                  ),
+                  border: Border.all(color: AppColors.primary, width: 3),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.1),
+                      blurRadius: 8,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child:
+                    const Icon(Icons.colorize, color: Colors.white, size: 24),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  void _showColorPickerDialog(BuildContext context) {
+    Color pickerColor = controller.customQrColor.value;
+
+    Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        child: Container(
+          width: 380,
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.black.withOpacity(0.15),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Title
+              const Text(
+                'Pick a custom color',
+                style: f20BoldBlack,
+                textAlign: TextAlign.center,
+              ),
+
+              verticalSpace20,
+
+              // Color Picker
+              SingleChildScrollView(
+                child: ColorPicker(
+                  pickerColor: pickerColor,
+                  onColorChanged: (color) {
+                    pickerColor = color;
+                  },
+                  labelTypes: const [],
+                  pickerAreaHeightPercent: 0.7,
+                  enableAlpha: false,
+                  displayThumbColor: true,
+                  colorPickerWidth: 250,
+                  portraitOnly: true, // Force portrait to stack sliders below
+                ),
+              ),
+
+              verticalSpace24,
+
+              // Buttons
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Get.back(),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        side:
+                            BorderSide(color: AppColors.grey.withOpacity(0.3)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        foregroundColor: AppColors.black,
+                      ),
+                      child: Text(AppStrings.cancel, style: f14BoldBlack),
+                    ),
+                  ),
+                  horizontalSpace12,
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        controller.setCustomQrColor(pickerColor);
+                        Get.back();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: Text('Select', style: f14BoldWhite),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

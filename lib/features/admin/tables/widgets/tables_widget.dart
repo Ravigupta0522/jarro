@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
+import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
 import 'package:vfoods/features/admin/tables/widgets/add_table.dart';
 
 import 'table_card_widget.dart';
@@ -9,6 +10,7 @@ class TablesWidget extends GetView<TablesController> {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(AdminProfileController());
     return Scaffold(
       backgroundColor: AppColors.white,
       body: Column(
