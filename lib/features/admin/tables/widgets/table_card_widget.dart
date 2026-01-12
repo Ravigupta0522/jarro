@@ -1,3 +1,4 @@
+import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
@@ -313,13 +314,11 @@ class TableCardWidget extends GetWidget<TablesController> {
                                   vertical: 10,
                                 ),
                                 decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    colors: [
-                                      Color(0xFF3498DB),
-                                      Color(0xFFE74C3C),
-                                    ],
-                                  ),
+                                  color: const Color(0xFF212121),
                                   borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                      color: Colors.white.withOpacity(0.2),
+                                      width: 1),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
@@ -417,7 +416,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                           }),
                         ),
 
-                        // ================= DOWNLOAD ICON (TOP RIGHT) =================
+                        // ================= DOWNLOAD & COLORIZE ICONS (TOP RIGHT) =================
                         Positioned(
                           top: 16,
                           right: 16,
@@ -426,22 +425,47 @@ class TableCardWidget extends GetWidget<TablesController> {
                               return const SizedBox.shrink();
                             }
 
-                            return Material(
-                              color: AppColors.white,
-                              shape: const CircleBorder(),
-                              elevation: 6,
-                              child: InkWell(
-                                customBorder: const CircleBorder(),
-                                onTap: controller.captureAndSaveQr,
-                                child: const Padding(
-                                  padding: EdgeInsets.all(10),
-                                  child: Icon(
-                                    Icons.download_rounded,
-                                    size: 24,
-                                    color: AppColors.primary,
+                            return Row(
+                              children: [
+                                // Colorize Button
+                                Material(
+                                  color: AppColors.white,
+                                  shape: const CircleBorder(),
+                                  elevation: 6,
+                                  child: InkWell(
+                                    customBorder: const CircleBorder(),
+                                    onTap: () =>
+                                        _showColorPickerDialog(Get.context!),
+                                    child: const Padding(
+                                      padding: EdgeInsets.all(10),
+                                      child: Icon(
+                                        Icons.colorize,
+                                        size: 24,
+                                        color: AppColors.primary,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
+                                horizontalSpace10,
+                                // Download Button
+                                Material(
+                                  color: AppColors.white,
+                                  shape: const CircleBorder(),
+                                  elevation: 6,
+                                  child: InkWell(
+                                    customBorder: const CircleBorder(),
+                                    onTap: controller.captureAndSaveQr,
+                                    child: const Padding(
+                                      padding: EdgeInsets.all(10),
+                                      child: Icon(
+                                        Icons.download_rounded,
+                                        size: 24,
+                                        color: AppColors.primary,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             );
                           }),
                         ),
@@ -497,6 +521,109 @@ class TableCardWidget extends GetWidget<TablesController> {
           fontWeight: FontWeight.bold,
           color: Colors.white,
           letterSpacing: 1,
+        ),
+      ),
+    );
+  }
+
+  void _showColorPickerDialog(BuildContext context) {
+    // Ensure AdminProfileController is found. It should satisfy as Get.put happens in TablesWidget.
+    // If not found, put it.
+    if (!Get.isRegistered<AdminProfileController>()) {
+      Get.put(AdminProfileController());
+    }
+    final adminProfileController = Get.find<AdminProfileController>();
+    Color pickerColor = adminProfileController.customQrColor.value;
+
+    Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        child: Container(
+          width: 380,
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.black.withOpacity(0.15),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Title
+              Text(
+                'Pick a custom color',
+                style: f20BoldBlack,
+                textAlign: TextAlign.center,
+              ),
+
+              verticalSpace20,
+
+              // Color Picker
+              SingleChildScrollView(
+                child: ColorPicker(
+                  pickerColor: pickerColor,
+                  onColorChanged: (color) {
+                    pickerColor = color;
+                  },
+                  labelTypes: const [],
+                  pickerAreaHeightPercent: 0.7,
+                  enableAlpha: false,
+                  displayThumbColor: true,
+                  colorPickerWidth: 250,
+                  portraitOnly: true,
+                ),
+              ),
+
+              verticalSpace24,
+
+              // Buttons
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Get.back(),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        side:
+                            BorderSide(color: AppColors.grey.withOpacity(0.3)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        foregroundColor: AppColors.black,
+                      ),
+                      child: Text(AppStrings.cancel, style: f14BoldBlack),
+                    ),
+                  ),
+                  horizontalSpace12,
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        adminProfileController.setCustomQrColor(pickerColor);
+                        Get.back();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: Text('Select', style: f14BoldWhite),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -597,7 +724,5 @@ class TableCardWidget extends GetWidget<TablesController> {
     controller.pricePerHourCtrl.text =
         latestTable.pricePerHour?.toString() ?? '';
     controller.selectedAmenities.assignAll(latestTable.amenities ?? []);
-
-    controller.editTable(shouldNavigateBack: false);
   }
 }
