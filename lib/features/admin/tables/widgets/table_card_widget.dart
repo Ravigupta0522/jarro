@@ -241,10 +241,10 @@ class TableCardWidget extends GetWidget<TablesController> {
                       children: [
                         // ================= MAIN QR CARD =================
                         Container(
-                          width: isMobile ? Get.width * 0.95 : 450,
+                          width: isMobile ? Get.width * 0.95 : 380,
                           padding: EdgeInsets.symmetric(
-                            vertical: isMobile ? 30 : 40,
-                            horizontal: isMobile ? 20 : 30,
+                            vertical: isMobile ? 20 : 24,
+                            horizontal: isMobile ? 16 : 20,
                           ),
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
@@ -276,12 +276,12 @@ class TableCardWidget extends GetWidget<TablesController> {
                             children: [
                               // -------- Restaurant Logo --------
                               ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                                 child: (restaurant.logoUrl != null &&
                                         restaurant.logoUrl!.isNotEmpty)
                                     ? Image.network(
                                         '${AppConstants.baseUrl}/${restaurant.logoUrl}',
-                                        height: isMobile ? 60 : 90,
+                                        height: isMobile ? 50 : 60,
                                         fit: BoxFit.contain,
                                         errorBuilder: (_, __, ___) =>
                                             _restaurantFallbackAvatar(
@@ -294,28 +294,28 @@ class TableCardWidget extends GetWidget<TablesController> {
                                         isMobile: isMobile,
                                       ),
                               ),
-                              verticalSpace10,
+                              verticalSpace8,
 
                               // -------- Restaurant Name --------
                               Text(
                                 restaurant.name ?? AppStrings.restaurant,
                                 style: f18BoldWhite.copyWith(
-                                  fontSize: isMobile ? 22 : 26,
+                                  fontSize: isMobile ? 18 : 20,
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 0.5,
                                 ),
                               ),
-                              verticalSpace10,
+                              verticalSpace8,
 
                               // -------- Table Badge --------
                               Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 24,
-                                  vertical: 10,
+                                  horizontal: 20,
+                                  vertical: 8,
                                 ),
                                 decoration: BoxDecoration(
                                   color: const Color(0xFF212121),
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(10),
                                   border: Border.all(
                                       color: Colors.white.withOpacity(0.2),
                                       width: 1),
@@ -323,65 +323,65 @@ class TableCardWidget extends GetWidget<TablesController> {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Icon(
+                                    Icon(
                                       Icons.table_restaurant,
                                       color: Colors.white,
-                                      size: 22,
+                                      size: isMobile ? 18 : 20,
                                     ),
-                                    const SizedBox(width: 8),
+                                    const SizedBox(width: 6),
                                     Text(
                                       latestTable.tableNumber ??
                                           AppStrings.table,
                                       style: f18BoldWhite.copyWith(
-                                        fontSize: 20,
+                                        fontSize: isMobile ? 16 : 18,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
-                              verticalSpace20,
+                              verticalSpace12,
 
                               // -------- QR Code --------
                               Container(
-                                padding: const EdgeInsets.all(16),
+                                padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
                                   color: AppColors.white,
-                                  borderRadius: BorderRadius.circular(20),
+                                  borderRadius: BorderRadius.circular(16),
                                   boxShadow: [
                                     BoxShadow(
                                       color: AppColors.black.withOpacity(0.12),
-                                      blurRadius: 20,
-                                      offset: const Offset(0, 10),
+                                      blurRadius: 16,
+                                      offset: const Offset(0, 8),
                                     ),
                                   ],
                                 ),
                                 child: QrImageView(
                                   data: qrData,
                                   version: QrVersions.auto,
-                                  size: isMobile ? 240 : 280,
+                                  size: isMobile ? 180 : 200,
                                   backgroundColor: AppColors.white,
                                 ),
                               ),
-                              verticalSpace30,
+                              verticalSpace16,
 
                               // -------- Footer Text --------
                               Text(
                                 AppStrings.scanToExperience,
-                                style: isMobile ? f18BoldWhite : f22BoldWhite,
+                                style: isMobile ? f16BoldWhite : f18BoldWhite,
                               ),
                               verticalSpace5,
                               Text(
                                 AppStrings.scanToExperienceMessage,
                                 textAlign: TextAlign.center,
                                 style: isMobile
-                                    ? f14RegularWhite
-                                    : f16RegularWhite,
+                                    ? f12RegularWhite
+                                    : f14RegularWhite,
                               ),
-                              verticalSpace20,
+                              verticalSpace12,
                               Text(
                                 AppStrings.jarroMessage,
-                                style: isMobile ? f12BoldWhite : f16BoldWhite,
+                                style: isMobile ? f12BoldWhite : f14BoldWhite,
                               ),
                             ],
                           ),
@@ -472,7 +472,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                       ],
                     ),
                   ),
-                  verticalSpace20,
+                  verticalSpace10,
                 ],
               ),
             ),
@@ -493,8 +493,8 @@ class TableCardWidget extends GetWidget<TablesController> {
             : 'R';
 
     return Container(
-      height: isMobile ? 60 : 80,
-      width: isMobile ? 60 : 80,
+      height: isMobile ? 50 : 60,
+      width: isMobile ? 50 : 60,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
@@ -509,15 +509,15 @@ class TableCardWidget extends GetWidget<TablesController> {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.2),
-            blurRadius: 10,
-            offset: const Offset(0, 6),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Text(
         firstLetter,
         style: TextStyle(
-          fontSize: isMobile ? 28 : 36,
+          fontSize: isMobile ? 24 : 28,
           fontWeight: FontWeight.bold,
           color: Colors.white,
           letterSpacing: 1,

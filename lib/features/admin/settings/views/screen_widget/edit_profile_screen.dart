@@ -3,9 +3,10 @@ import '../../../../../core/helpers/exports.dart';
 import '../../../../../core/models/response_model/auth/login_response.dart';
 import '../../../menu/views/widgets/image_picker.dart';
 import '../../controller/admin_profile_controller.dart';
+import '../../widgets/settings_card.dart';
 
-class EditProfileScreen extends GetView<AdminProfileController> {
-  const EditProfileScreen({super.key});
+class EditAdminInfoScreen extends GetView<AdminProfileController> {
+  const EditAdminInfoScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -71,24 +72,10 @@ class EditProfileScreen extends GetView<AdminProfileController> {
     TextEditingController emailController,
     TextEditingController mobileController,
   ) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(
-            16), // Increased radius slightly for softer look
-        border: Border.all(
-            color: AppColors.primary,
-            width: 2.0), // Functionally same but slightly cleaner
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.black.withOpacity(0.05),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: EdgeInsets.all(Helpers.isDesktop ? 32 : 20),
+    final isDesktop = Helpers.isDesktop;
+
+    return SettingsCard(
+        padding: EdgeInsets.all(isDesktop ? 32 : 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -96,7 +83,7 @@ class EditProfileScreen extends GetView<AdminProfileController> {
             const SizedBox(height: 30),
             const Divider(),
             const SizedBox(height: 30),
-            Helpers.isDesktop
+            isDesktop
                 ? _buildDesktopLayout(
                     authController,
                     usernameController,
@@ -110,9 +97,7 @@ class EditProfileScreen extends GetView<AdminProfileController> {
                     mobileController,
                   ),
           ],
-        ),
-      ),
-    );
+        ));
   }
 
   Widget _buildDesktopLayout(
@@ -124,7 +109,6 @@ class EditProfileScreen extends GetView<AdminProfileController> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Left Side - Logo & Theme
         SizedBox(
           width: 280,
           child: Column(
@@ -136,7 +120,6 @@ class EditProfileScreen extends GetView<AdminProfileController> {
           ),
         ),
         horizontalSpace30,
-        // Right Side - Form Fields
         Expanded(
           child: _buildFormFields(
             usernameController,
@@ -168,8 +151,6 @@ class EditProfileScreen extends GetView<AdminProfileController> {
       ],
     );
   }
-
-  // -------------------- LOGO SECTION --------------------
 
   Widget _buildLogoSection(AuthController authController) {
     return Column(
@@ -420,8 +401,6 @@ class EditProfileScreen extends GetView<AdminProfileController> {
     );
   }
 
-  // -------------------- FORM FIELDS --------------------
-
   Widget _buildFormFields(
     TextEditingController usernameController,
     TextEditingController emailController,
@@ -430,7 +409,6 @@ class EditProfileScreen extends GetView<AdminProfileController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Restaurant Name and Email in same row (Desktop only)
         if (Helpers.isDesktop)
           Row(
             children: [
@@ -455,7 +433,6 @@ class EditProfileScreen extends GetView<AdminProfileController> {
             ],
           )
         else ...[
-          // Mobile layout - stacked
           AppTextField(
             titleText: 'Restaurant Name',
             hintText: 'Enter restaurant name',
@@ -483,8 +460,6 @@ class EditProfileScreen extends GetView<AdminProfileController> {
     );
   }
 
-  // -------------------- ACTION BUTTONS --------------------
-
   Widget _buildActionButtons(
     BuildContext context,
     AuthController authController,
@@ -492,16 +467,15 @@ class EditProfileScreen extends GetView<AdminProfileController> {
     TextEditingController emailController,
     TextEditingController mobileController,
   ) {
+    final isDesktop = Helpers.isDesktop;
+
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: Helpers.isDesktop ? 0 : 0,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 0),
       child: Row(
-        mainAxisAlignment: Helpers.isDesktop
-            ? MainAxisAlignment.end
-            : MainAxisAlignment.center,
+        mainAxisAlignment:
+            isDesktop ? MainAxisAlignment.end : MainAxisAlignment.center,
         children: [
-          if (Helpers.isDesktop)
+          if (isDesktop)
             OutlinedActionButton(
               height: 50,
               label: AppStrings.cancel,
@@ -512,9 +486,9 @@ class EditProfileScreen extends GetView<AdminProfileController> {
                 Get.back();
               },
             ),
-          if (Helpers.isDesktop) horizontalSpace12,
+          if (isDesktop) horizontalSpace12,
           PrimaryButton(
-            width: Helpers.isDesktop ? 200 : double.infinity,
+            width: isDesktop ? 200 : double.infinity,
             onPressed: () {
               // Validate fields
               if (usernameController.text.trim().isEmpty) {

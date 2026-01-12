@@ -1,7 +1,9 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
-import 'package:vfoods/features/admin/menu/views/widgets/image_picker.dart';
 import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
+import 'package:vfoods/features/admin/settings/views/screen_widget/edit_profile_screen.dart';
+import 'package:vfoods/features/admin/settings/widgets/profile_picture_dialog.dart';
+import 'package:vfoods/features/admin/settings/widgets/settings_card.dart';
 
 class AdminInfoWidget extends StatelessWidget {
   const AdminInfoWidget({super.key});
@@ -67,22 +69,12 @@ class AdminInfoWidget extends StatelessWidget {
     );
   }
 
-  // User Profile Card
   Widget _buildUserCard(User user, BuildContext context) {
     final authController = Get.find<AuthController>();
-    return Container(
+
+    return SettingsCard(
       padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 15,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
+      borderWidth: 0,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -90,7 +82,10 @@ class AdminInfoWidget extends StatelessWidget {
           Row(
             children: [
               GestureDetector(
-                onTap: () => _showProfilePictureDialog(context),
+                onTap: () => showDialog(
+                  context: context,
+                  builder: (context) => const ProfilePictureDialog(),
+                ),
                 child: Stack(
                   children: [
                     Container(
@@ -193,7 +188,20 @@ class AdminInfoWidget extends StatelessWidget {
           const Divider(height: 40),
 
           // Details
-          const Text('Contact Information', style: f16BoldBlack),
+          Row(
+            children: [
+              const Text('Contact Information', style: f16BoldBlack),
+              const Spacer(), // Added Spacer here
+              RoundedButton(
+                width: 80,
+                height: 30,
+                backgroundColor: AppColors.primary,
+                foregroundColor: AppColors.white,
+                onPressed: () => Get.to(() => const EditAdminInfoScreen()),
+                text: 'Edit',
+              ),
+            ],
+          ),
           verticalSpace16,
           _buildInfoTile(
             Icons.email_rounded,
@@ -240,21 +248,10 @@ class AdminInfoWidget extends StatelessWidget {
     );
   }
 
-  // Subscription Card
   Widget _buildSubscriptionCard(Subscription subscription) {
-    return Container(
+    return SettingsCard(
       padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.black.withOpacity(0.05),
-            blurRadius: 15,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
+      borderWidth: 0,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -348,141 +345,6 @@ class AdminInfoWidget extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  void _showProfilePictureDialog(BuildContext context) {
-    final controller = Get.find<AdminProfileController>();
-
-    // Reset selected images when opening dialog
-    controller.selectedLogo.clear();
-
-    showDialog(
-      context: context,
-      builder: (dialogContext) => Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Container(
-          constraints: BoxConstraints(
-            maxWidth: Helpers.isDesktop ? 500 : double.infinity,
-            maxHeight: Helpers.isDesktop ? 600 : 500,
-          ),
-          padding: const EdgeInsets.all(28),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.1),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: GetBuilder<AdminProfileController>(
-            init: controller,
-            builder: (ctrl) => Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            AppColors.primary,
-                            AppColors.primary.withOpacity(0.8),
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primary.withOpacity(0.3),
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.account_circle,
-                        color: AppColors.white,
-                        size: 28,
-                      ),
-                    ),
-                    horizontalSpace16,
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Update Profile Logo', style: f20BoldBlack),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.pop(dialogContext),
-                      icon: const Icon(Icons.close),
-                      color: AppColors.grey600,
-                      splashRadius: 20,
-                    ),
-                  ],
-                ),
-                verticalSpace25,
-                const Divider(height: 1),
-                verticalSpace25,
-
-                // Image Picker
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Obx(() => CustomImagePicker(
-                          existingImageUrls: controller.logoUrl.value.isNotEmpty
-                              ? [controller.logoUrl.value]
-                              : [],
-                          selectedImages: controller.selectedLogo,
-                          onImagesChanged: (newImages) {
-                            controller.selectedLogo.value = newImages;
-                            controller.update();
-                          },
-                          title: 'Profile Logo',
-                          pickerHeight: 50,
-                          isSingleSelection: true,
-                        )),
-                  ),
-                ),
-
-                verticalSpace25,
-                const Divider(height: 1),
-                verticalSpace20,
-
-                // Action Buttons
-                Row(
-                  children: [
-                    Expanded(
-                      flex: 1,
-                      child: OutlinedActionButton(
-                          height: 50,
-                          label: "Cancel",
-                          onPressed: () => Navigator.pop(dialogContext)),
-                    ),
-                    horizontalSpace12,
-                    Expanded(
-                        flex: 2,
-                        child: PrimaryButton(
-                            onPressed: () async {
-                              await controller.uploadLogo();
-                            },
-                            text: "Save Logo")),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

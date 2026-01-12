@@ -1,0 +1,110 @@
+import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/response_model/auth/login_response.dart';
+import 'package:vfoods/features/admin/settings/views/screen_widget/edit_profile_screen.dart';
+import 'package:vfoods/features/admin/settings/widgets/settings_card.dart';
+
+class ProfileInformationWidgets extends StatelessWidget {
+  final User user;
+  final Subscription? plan;
+
+  const ProfileInformationWidgets({
+    super.key,
+    required this.user,
+    this.plan,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = !Helpers.isDesktop;
+
+    return SettingsCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Profile Information',
+                style: isMobile ? f18BoldBlack : f20BoldBlack,
+              ),
+              IconButton(
+                onPressed: () => Get.to(() => const EditAdminInfoScreen()),
+                icon: const Icon(Icons.edit_outlined),
+                color: AppColors.primary,
+                tooltip: 'Edit Profile',
+                iconSize: isMobile ? 20 : 24,
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          _buildInfoRow(
+            icon: Icons.person_rounded,
+            label: 'Username',
+            value: user.username?.capitalizeFirstLetter() ?? 'N/A',
+          ),
+          Divider(height: isMobile ? 12 : 16),
+          _buildInfoRow(
+            icon: Icons.badge_rounded,
+            label: 'Role',
+            value: user.role?.capitalizeFirstLetter() ?? 'N/A',
+          ),
+          Divider(height: isMobile ? 12 : 16),
+          _buildInfoRow(
+            icon: Icons.email_rounded,
+            label: 'Email',
+            value: user.email ?? 'N/A',
+          ),
+          Divider(height: isMobile ? 12 : 16),
+          _buildInfoRow(
+            icon: Icons.calendar_today_rounded,
+            label: 'Plan End Date',
+            value: Helpers.format(plan?.endDate ?? DateTime.now()),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInfoRow({
+    required IconData icon,
+    required String label,
+    required String value,
+  }) {
+    final isMobile = !Helpers.isDesktop;
+
+    return Row(
+      children: [
+        Container(
+          padding: EdgeInsets.all(isMobile ? 6 : 8),
+          decoration: BoxDecoration(
+            color: AppColors.primary.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(
+            icon,
+            color: AppColors.primary,
+            size: isMobile ? 16 : 18,
+          ),
+        ),
+        SizedBox(width: isMobile ? 12 : 16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: f12SemiboldGrey,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                value,
+                style: isMobile ? f14BoldBlack : f16BoldBlack,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
