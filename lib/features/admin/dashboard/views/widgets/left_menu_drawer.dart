@@ -1,5 +1,4 @@
 import 'package:vfoods/features/admin/admin_payments/admin_payment.dart';
-import 'package:vfoods/features/admin/feedback/views/admin_feedback.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/features/admin/manual_bill/manual_bill.dart';
 import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
@@ -14,7 +13,6 @@ import 'package:vfoods/features/admin/subscription/controller/subscription_contr
 import 'package:vfoods/features/admin/subscription/subscription.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/tables.dart';
-import 'package:vfoods/features/admin/feedback/controller/admin_feedback_controller.dart';
 import 'package:vfoods/features/admin/admin_payments/controller/payments_controller.dart';
 import '../../../../../core/helpers/exports.dart';
 import '../../../settings/controller/admin_profile_controller.dart';
@@ -169,18 +167,18 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                     () => SubscriptionController()));
                           },
                         ),
-                        iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.feedback,
-                          Assets.svg.feedback.path,
-                          AppStrings.feedbackHeader,
-                          () {
-                            controller.selectedScreen(HomeScreenType.feedback);
-                            Get.offAll(() => const AdminFeedbackScreen(),
-                                binding: BindingsBuilder.put(
-                                    () => AdminFeedbackController()));
-                          },
-                        ),
+                        // iconRow(
+                        //   isSelected: controller.selectedScreen() ==
+                        //       HomeScreenType.feedback,
+                        //   Assets.svg.feedback.path,
+                        //   AppStrings.feedbackHeader,
+                        //   () {
+                        //     controller.selectedScreen(HomeScreenType.feedback);
+                        //     Get.offAll(() => const AdminFeedbackScreen(),
+                        //         binding: BindingsBuilder.put(
+                        //             () => AdminFeedbackController()));
+                        //   },
+                        // ),
                         iconRow(
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.settings,

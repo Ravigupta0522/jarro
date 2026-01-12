@@ -6,7 +6,7 @@ import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/core/models/response_model/user_order/qr_info_response.dart';
-import 'package:vfoods/features/jarro_user/feedback/widgets/feedback_dialog.dart';
+
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bottom_sheet.dart';
 
@@ -386,9 +386,9 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
 
       // Show feedback dialog only for first-time orders (not for additional items)
       if (parentOrderId.value == null) {
-        Future.delayed(const Duration(milliseconds: 500), () {
-          FeedbackDialog.show(orderId: response.order?.id);
-        });
+        // Future.delayed(const Duration(milliseconds: 500), () {
+        //   FeedbackDialog.show(orderId: response.order?.id);
+        // });
         // Set parent order ID for future orders
         parentOrderId.value = response.order?.id;
         parentOrderId.refresh();
