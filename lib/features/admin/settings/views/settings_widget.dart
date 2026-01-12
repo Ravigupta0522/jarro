@@ -8,6 +8,7 @@ import 'package:vfoods/features/admin/settings/views/widget/customer_support.dar
 import 'widget/admin_info.dart';
 import 'widget/qr_uplode_widget.dart';
 import 'widget/operating_hours_widget.dart';
+import 'widget/edit_profile_screen.dart';
 
 class AdminSetting extends GetView<AdminProfileController> {
   AdminSetting({super.key});
@@ -62,7 +63,7 @@ class AdminSetting extends GetView<AdminProfileController> {
                               children: [
                                 Expanded(
                                   flex: 2,
-                                  child: _buildProfileInfo(user, plan),
+                                  child: _buildProfileInfo(user, plan, context),
                                 ),
                                 horizontalSpace20,
                                 Expanded(
@@ -423,6 +424,7 @@ class AdminSetting extends GetView<AdminProfileController> {
   Widget _buildProfileInfo(
     User user,
     Subscription? plan,
+    BuildContext context,
   ) {
     bool isMobile = !Helpers.isDesktop;
 
@@ -442,9 +444,21 @@ class AdminSetting extends GetView<AdminProfileController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Profile Information',
-            style: isMobile ? f18BoldBlack : f20BoldBlack,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Profile Information',
+                style: isMobile ? f18BoldBlack : f20BoldBlack,
+              ),
+              IconButton(
+                onPressed: () => Get.to(() => const EditProfileScreen()),
+                icon: const Icon(Icons.edit_outlined),
+                color: AppColors.primary,
+                tooltip: 'Edit Profile',
+                iconSize: isMobile ? 20 : 24,
+              ),
+            ],
           ),
           SizedBox(height: isMobile ? 16 : 24),
           _buildInfoRow(
@@ -772,6 +786,301 @@ class AdminSetting extends GetView<AdminProfileController> {
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showEditProfileDialog(BuildContext context) {
+    final authController = Get.find<AuthController>();
+    final usernameController = TextEditingController(
+      text: authController.user.value?.username ?? '',
+    );
+    final emailController = TextEditingController(
+      text: authController.user.value?.email ?? '',
+    );
+    final mobileController = TextEditingController(
+      text: authController.user.value?.mobile ?? '',
+    );
+
+    showDialog(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Container(
+          constraints: BoxConstraints(
+            maxWidth: Helpers.isDesktop ? 600 : double.infinity,
+            maxHeight: Helpers.isDesktop ? 700 : 600,
+          ),
+          padding: const EdgeInsets.all(28),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          AppColors.primary,
+                          AppColors.primary.withOpacity(0.8),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(
+                      Icons.edit,
+                      color: AppColors.white,
+                      size: 28,
+                    ),
+                  ),
+                  horizontalSpace16,
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Edit Profile Information', style: f20BoldBlack),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () {
+                      usernameController.dispose();
+                      emailController.dispose();
+                      mobileController.dispose();
+                      Navigator.pop(dialogContext);
+                    },
+                    icon: const Icon(Icons.close),
+                    color: AppColors.grey600,
+                  ),
+                ],
+              ),
+              verticalSpace25,
+              const Divider(height: 1),
+              verticalSpace25,
+
+              // Form Fields with Logo
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Left Side - Logo
+                      if (Helpers.isDesktop) ...[
+                        SizedBox(
+                          width: 200,
+                          child: Column(
+                            children: [
+                              GestureDetector(
+                                onTap: () =>
+                                    _showProfilePictureDialog(dialogContext),
+                                child: Stack(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(4),
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: AppColors.primary,
+                                          width: 2,
+                                        ),
+                                      ),
+                                      child: Obx(() {
+                                        final logoUrl = authController
+                                            .restaurant.value?.logoUrl;
+                                        if (logoUrl != null &&
+                                            logoUrl.isNotEmpty) {
+                                          final imageUrl = logoUrl
+                                                  .startsWith('http')
+                                              ? logoUrl
+                                              : '${AppConstants.baseUrl}/$logoUrl';
+                                          return CircleAvatar(
+                                            radius: 60,
+                                            backgroundColor: AppColors.grey200,
+                                            backgroundImage:
+                                                NetworkImage(imageUrl),
+                                          );
+                                        }
+                                        return CircleAvatar(
+                                          radius: 60,
+                                          backgroundColor: AppColors.grey200,
+                                          child: Text(
+                                            authController.user.value?.username
+                                                        ?.isNotEmpty ==
+                                                    true
+                                                ? authController
+                                                    .user.value!.username![0]
+                                                    .toUpperCase()
+                                                : '',
+                                            style: const TextStyle(
+                                              fontSize: 40,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppColors.primary,
+                                            ),
+                                          ),
+                                        );
+                                      }),
+                                    ),
+                                    Positioned(
+                                      bottom: 0,
+                                      right: 0,
+                                      child: Container(
+                                        padding: const EdgeInsets.all(8),
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: [
+                                              AppColors.primary,
+                                              AppColors.primary
+                                                  .withOpacity(0.8),
+                                            ],
+                                          ),
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: AppColors.white,
+                                            width: 2,
+                                          ),
+                                        ),
+                                        child: const Icon(
+                                          Icons.camera_alt,
+                                          color: AppColors.white,
+                                          size: 16,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              verticalSpace12,
+                              Text(
+                                'Tap to change logo',
+                                style: f12RegularGrey.copyWith(
+                                  color: AppColors.primary,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
+                        ),
+                        horizontalSpace30,
+                      ],
+                      // Right Side - Form Fields
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AppTextField(
+                              titleText: 'Restaurant Name',
+                              hintText: 'Enter restaurant name',
+                              textEditingController: usernameController,
+                              prefixIcon: Icons.restaurant,
+                            ),
+                            verticalSpace20,
+                            AppTextField(
+                              titleText: AppStrings.email,
+                              hintText: AppStrings.enterEmail,
+                              textEditingController: emailController,
+                              prefixIcon: Icons.email,
+                              keyboardType: TextInputType.emailAddress,
+                            ),
+                            verticalSpace20,
+                            AppTextField(
+                              titleText: AppStrings.mobileNumber,
+                              hintText: AppStrings.enterMobileNumber,
+                              textEditingController: mobileController,
+                              prefixIcon: Icons.phone,
+                              keyboardType: TextInputType.phone,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              verticalSpace25,
+              const Divider(height: 1),
+              verticalSpace20,
+
+              // Action Buttons
+              Row(
+                children: [
+                  Expanded(
+                    flex: 1,
+                    child: OutlinedActionButton(
+                      height: 50,
+                      label: AppStrings.cancel,
+                      onPressed: () {
+                        usernameController.dispose();
+                        emailController.dispose();
+                        mobileController.dispose();
+                        Navigator.pop(dialogContext);
+                      },
+                    ),
+                  ),
+                  horizontalSpace12,
+                  Expanded(
+                    flex: 2,
+                    child: PrimaryButton(
+                      onPressed: () {
+                        // Validate fields
+                        if (usernameController.text.trim().isEmpty) {
+                          Helpers.showSnackBar('Please enter restaurant name');
+                          return;
+                        }
+                        if (emailController.text.trim().isEmpty) {
+                          Helpers.showSnackBar('Please enter email');
+                          return;
+                        }
+                        if (mobileController.text.trim().isEmpty) {
+                          Helpers.showSnackBar('Please enter mobile number');
+                          return;
+                        }
+
+                        // Update user data in AuthController
+                        final currentUser = authController.user.value;
+                        if (currentUser != null) {
+                          authController.user.value = User(
+                            id: currentUser.id,
+                            username: usernameController.text.trim(),
+                            email: emailController.text.trim(),
+                            mobile: mobileController.text.trim(),
+                            role: currentUser.role,
+                            createdAt: currentUser.createdAt,
+                            updatedAt: DateTime.now(),
+                          );
+                        }
+
+                        usernameController.dispose();
+                        emailController.dispose();
+                        mobileController.dispose();
+                        Navigator.pop(dialogContext);
+                        Helpers.showSnackBar(
+                            AppStrings.yourDataSavedSuccessfully);
+                      },
+                      text: AppStrings.save,
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
       ),
