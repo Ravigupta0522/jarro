@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
+import 'package:vfoods/features/admin/menu/views/widgets/image_picker.dart';
 import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
 import 'package:vfoods/features/admin/feedback/controller/admin_feedback_controller.dart';
 import 'package:vfoods/features/admin/settings/views/widget/customer_support.dart';
@@ -40,7 +41,7 @@ class AdminSetting extends GetView<AdminProfileController> {
                 child: Column(
                   children: [
                     // Cover Banner with Profile
-                    _buildCoverBanner(user),
+                    _buildCoverBanner(user, context),
 
                     if (Helpers.isDesktop) _buildStatsSection(),
 
@@ -88,7 +89,7 @@ class AdminSetting extends GetView<AdminProfileController> {
   }
 
   // Cover Banner with Profile Avatar
-  Widget _buildCoverBanner(User user) {
+  Widget _buildCoverBanner(User user, BuildContext context) {
     AdminSocketService socketService = Get.find<AdminSocketService>();
     bool isMobile = !Helpers.isDesktop;
 
@@ -142,54 +143,95 @@ class AdminSetting extends GetView<AdminProfileController> {
             right: isMobile ? 16 : 60,
             child: Row(
               children: [
-                // Profile Avatar
-                Container(
-                  padding: EdgeInsets.all(isMobile ? 2 : 4),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.white,
-                    border: Border.all(
-                      color: socketService.isConnected()
-                          ? AppColors.green
-                          : AppColors.red,
-                      width: isMobile ? 3 : 4,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 20,
-                        offset: const Offset(0, 10),
+                // Profile Avatar with Edit Button
+                GestureDetector(
+                  onTap: () => _showProfilePictureDialog(context),
+                  child: Stack(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(isMobile ? 2 : 4),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.white,
+                          border: Border.all(
+                            color: socketService.isConnected()
+                                ? AppColors.green
+                                : AppColors.red,
+                            width: isMobile ? 3 : 4,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.2),
+                              blurRadius: 20,
+                              offset: const Offset(0, 10),
+                            ),
+                          ],
+                        ),
+                        child: Obx(() {
+                          final logoUrl =
+                              authController.restaurant.value?.logoUrl;
+                          if (logoUrl != null && logoUrl.isNotEmpty) {
+                            // Check if URL already has base URL (starts with http/https)
+                            final imageUrl = logoUrl.startsWith('http')
+                                ? logoUrl
+                                : '${AppConstants.baseUrl}/$logoUrl';
+                            return CircleAvatar(
+                              radius: isMobile ? 40 : 60,
+                              backgroundColor: AppColors.grey200,
+                              backgroundImage: NetworkImage(imageUrl),
+                            );
+                          }
+                          return CircleAvatar(
+                            radius: isMobile ? 40 : 60,
+                            backgroundColor: AppColors.grey600,
+                            child: Text(
+                              user.username?.isNotEmpty == true
+                                  ? user.username![0].toUpperCase()
+                                  : '',
+                              style: TextStyle(
+                                fontSize: isMobile ? 32 : 48,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                          );
+                        }),
+                      ),
+                      // Edit Button
+                      Positioned(
+                        bottom: isMobile ? 0 : 5,
+                        right: isMobile ? 0 : 5,
+                        child: Container(
+                          padding: EdgeInsets.all(isMobile ? 6 : 8),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                AppColors.primary,
+                                AppColors.primary.withOpacity(0.8),
+                              ],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            shape: BoxShape.circle,
+                            border:
+                                Border.all(color: AppColors.white, width: 2),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primary.withOpacity(0.4),
+                                blurRadius: 8,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Icon(
+                            Icons.edit,
+                            color: AppColors.white,
+                            size: isMobile ? 12 : 16,
+                          ),
+                        ),
                       ),
                     ],
                   ),
-                  child: Obx(() {
-                    final logoUrl = authController.restaurant.value?.logoUrl;
-                    if (logoUrl != null && logoUrl.isNotEmpty) {
-                      // Check if URL already has base URL (starts with http/https)
-                      final imageUrl = logoUrl.startsWith('http')
-                          ? logoUrl
-                          : '${AppConstants.baseUrl}/$logoUrl';
-                      return CircleAvatar(
-                        radius: isMobile ? 40 : 60,
-                        backgroundColor: AppColors.grey200,
-                        backgroundImage: NetworkImage(imageUrl),
-                      );
-                    }
-                    return CircleAvatar(
-                      radius: isMobile ? 40 : 60,
-                      backgroundColor: AppColors.grey600,
-                      child: Text(
-                        user.username?.isNotEmpty == true
-                            ? user.username![0].toUpperCase()
-                            : '',
-                        style: TextStyle(
-                          fontSize: isMobile ? 32 : 48,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                    );
-                  }),
                 ),
                 SizedBox(width: isMobile ? 12 : 24),
 
@@ -596,6 +638,139 @@ class AdminSetting extends GetView<AdminProfileController> {
                   ),
                 ],
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showProfilePictureDialog(BuildContext context) {
+    // Reset selected images when opening dialog
+    controller.selectedLogo.clear();
+
+    showDialog(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Container(
+          constraints: BoxConstraints(
+            maxWidth: Helpers.isDesktop ? 500 : double.infinity,
+            maxHeight: Helpers.isDesktop ? 600 : 500,
+          ),
+          padding: const EdgeInsets.all(28),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: GetBuilder<AdminProfileController>(
+            init: controller,
+            builder: (ctrl) => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            AppColors.primary,
+                            AppColors.primary.withOpacity(0.8),
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.primary.withOpacity(0.3),
+                            blurRadius: 8,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: const Icon(
+                        Icons.account_circle,
+                        color: AppColors.white,
+                        size: 28,
+                      ),
+                    ),
+                    horizontalSpace16,
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Update Profile Logo', style: f20BoldBlack),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(dialogContext),
+                      icon: const Icon(Icons.close),
+                      color: AppColors.grey600,
+                      splashRadius: 20,
+                    ),
+                  ],
+                ),
+                verticalSpace25,
+                const Divider(height: 1),
+                verticalSpace25,
+
+                // Image Picker
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Obx(() => CustomImagePicker(
+                          existingImageUrls: controller.logoUrl.value.isNotEmpty
+                              ? [controller.logoUrl.value]
+                              : [],
+                          selectedImages: controller.selectedLogo,
+                          onImagesChanged: (newImages) {
+                            controller.selectedLogo.value = newImages;
+                            controller.update();
+                          },
+                          title: 'Profile Logo',
+                          pickerHeight: 50,
+                          isSingleSelection: true,
+                        )),
+                  ),
+                ),
+
+                verticalSpace25,
+                const Divider(height: 1),
+                verticalSpace20,
+
+                // Action Buttons
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 1,
+                      child: OutlinedActionButton(
+                          height: 50,
+                          label: "Cancel",
+                          onPressed: () => Navigator.pop(dialogContext)),
+                    ),
+                    horizontalSpace12,
+                    Expanded(
+                        flex: 2,
+                        child: PrimaryButton(
+                            onPressed: () async {
+                              await controller.uploadLogo();
+                            },
+                            text: "Save Logo")),
+                  ],
+                ),
+              ],
             ),
           ),
         ),
