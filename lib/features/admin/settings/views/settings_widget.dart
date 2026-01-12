@@ -44,8 +44,6 @@ class AdminSetting extends GetView<AdminProfileController> {
                     // Cover Banner with Profile
                     _buildCoverBanner(user, context),
 
-                    // if (Helpers.isDesktop) _buildStatsSection(),
-
                     // Main Content
                     Padding(
                       padding: EdgeInsets.symmetric(
@@ -294,73 +292,6 @@ class AdminSetting extends GetView<AdminProfileController> {
       ),
     );
   }
-
-  // // Stats Section
-  // Widget _buildStatsSection() {
-  //   bool isMobile = !Helpers.isDesktop;
-
-  //   return Transform.translate(
-  //     offset: Offset(0, isMobile ? -20 : -30),
-  //     child: Padding(
-  //       padding: EdgeInsets.symmetric(
-  //         horizontal: isMobile ? 16 : 30,
-  //       ),
-  //       child: LayoutBuilder(
-  //         builder: (context, constraints) {
-  //           int crossAxisCount = constraints.maxWidth > 1200
-  //               ? 4
-  //               : constraints.maxWidth > 800
-  //                   ? 4
-  //                   : 2;
-
-  //           return GridView.count(
-  //             shrinkWrap: true,
-  //             physics: const NeverScrollableScrollPhysics(),
-  //             crossAxisCount: crossAxisCount,
-  //             mainAxisSpacing: isMobile ? 12 : 16,
-  //             crossAxisSpacing: isMobile ? 12 : 16,
-  //             childAspectRatio: isMobile ? 2.2 : 2.5,
-  //             children: [
-  //               // _buildStatCard(
-  //               //   icon: Icons.shopping_bag_rounded,
-  //               //   // title: 'Total Orders',
-  //               //   // value: '1,234',
-  //               //   title: '',
-  //               //   value: '',
-  //               //   color: AppColors.primary,
-  //               // ),
-  //               // _buildStatCard(
-  //               //   icon: Icons.attach_money_rounded,
-  //               //   // title: 'Revenue',
-  //               //   // value: '₹45.2K',
-  //               //   title: '',
-  //               //   value: '',
-  //               //   color: AppColors.green,
-  //               // ),
-  //               // Obx(() {
-  //               //   final rating =
-  //               //       feedbackController.stats.value?.avgOverallRating ?? 0.0;
-  //               //   return _buildStatCard(
-  //               //     icon: Icons.star_rounded,
-  //               //     title: 'Rating',
-  //               //     value: rating.toStringAsFixed(1),
-  //               //     color: AppColors.accentOrange,
-  //               //   );
-  //               // }),
-  //               // _buildStatCard(
-  //               //   icon: Icons.people_rounded,
-  //               //   // title: 'Customers',
-  //               //   // value: '856',
-  //               //   title: '',
-  //               //   value: '', color: AppColors.accentPurple,
-  //               // ),
-  //             ],
-  //           );
-  //         },
-  //       ),
-  //     ),
-  //   );
-  // }
 
   Widget _buildStatCard({
     required IconData icon,
