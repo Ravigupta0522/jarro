@@ -1,156 +1,50 @@
 import '../../../../../core/helpers/exports.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../widgets/settings_card.dart';
 
 class AdminSupportScreen extends StatelessWidget {
   const AdminSupportScreen({super.key});
 
   // Admin contact info
-  final String supportPhone = "+917905539159";
-  final String supportEmail = "atin79055@gmail.com";
-  final String whatsappNumber = "917905539159";
+  final String supportPhone = "+91 8874327867";
+  final String supportEmail = "contact@vsafesoftware.com";
+  final String whatsappNumber = "+91 8874327867";
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isDesktop = screenWidth > 800;
-    final contentWidth = isDesktop ? screenWidth * 0.5 : double.infinity;
+    final isDesktop = Helpers.isDesktop;
 
     return AppScaffold(
       backgroundColor: AppColors.white,
       body: Column(
         children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
+          if (isDesktop) const AdminHeaderWidget(),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.all(isDesktop ? 40 : 16),
               child: Center(
-                child: SizedBox(
-                  width: contentWidth,
-                  child: AnimatedShimmer(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(AppStrings.customerSupport,
-                            style: f24BoldBlack),
-                        verticalSpace20,
-                        Card(
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12)),
-                          elevation: 2,
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(AppStrings.needHelp,
-                                    style: f18BoldBlack),
-                                verticalSpace8,
-                                const Text(AppStrings.supportDescription,
-                                    style: f14RegularBlack),
-                                verticalSpace15,
-                                if (!isDesktop)
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Expanded(
-                                        child: PrimaryButton(
-                                          text: AppStrings.chat,
-                                          onPressed: () async {
-                                            final whatsappUrl = Uri.parse(
-                                                "https://wa.me/$whatsappNumber");
-                                            if (await canLaunchUrl(
-                                                whatsappUrl)) {
-                                              await launchUrl(whatsappUrl,
-                                                  mode: LaunchMode
-                                                      .externalApplication);
-                                            } else {
-                                              Get.snackbar("Error",
-                                                  "Could not open WhatsApp");
-                                            }
-                                          },
-                                          rightIcon: Icons.chat_bubble_outline,
-                                        ),
-                                      ),
-                                      horizontalSpace10,
-                                      Expanded(
-                                        child: PrimaryButton(
-                                          text: AppStrings.call,
-                                          onPressed: () async {
-                                            final telUrl =
-                                                Uri.parse("tel:$supportPhone");
-                                            if (await canLaunchUrl(telUrl)) {
-                                              await launchUrl(telUrl);
-                                            } else {
-                                              Get.snackbar("Error",
-                                                  "Could not initiate call");
-                                            }
-                                          },
-                                          rightIcon: Icons.phone_outlined,
-                                        ),
-                                      ),
-                                      horizontalSpace10,
-                                      Expanded(
-                                        child: PrimaryButton(
-                                          text: AppStrings.emailText,
-                                          onPressed: () async {
-                                            final emailUrl = Uri.parse(
-                                                "mailto:$supportEmail?subject=Admin%20Support&body=Hello,");
-                                            if (await canLaunchUrl(emailUrl)) {
-                                              await launchUrl(emailUrl);
-                                            } else {
-                                              Get.snackbar("Error",
-                                                  "Could not open email client");
-                                            }
-                                          },
-                                          rightIcon: Icons.email_outlined,
-                                        ),
-                                      ),
-                                    ],
-                                  )
-                                else
-                                  // Desktop: show RichText details
-                                  RichText(
-                                    text: TextSpan(
-                                      style: f14RegularBlack,
-                                      children: [
-                                        const TextSpan(
-                                            text: "📞 ${AppStrings.call}: ",
-                                            style: f16BoldBlack),
-                                        TextSpan(
-                                            text: supportPhone,
-                                            style: f14BoldGrey),
-                                        const TextSpan(text: "\n\n"),
-                                        const TextSpan(
-                                            text: "💬 WhatsApp: ",
-                                            style: f16BoldBlack),
-                                        TextSpan(
-                                            text: whatsappNumber,
-                                            style: f14BoldGrey),
-                                        const TextSpan(text: "\n\n"),
-                                        const TextSpan(
-                                            text: "✉ ${AppStrings.emailText}: ",
-                                            style: f16BoldBlack),
-                                        TextSpan(
-                                            text: supportEmail,
-                                            style: f14BoldGrey),
-                                      ],
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        verticalSpace30,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: isDesktop ? 1000 : double.infinity,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Header Section
+                      _buildHeader(),
+                      verticalSpace30,
 
-                        // FAQ Section
-                        const Text(AppStrings.frequentlyAskedQuestions,
-                            style: f18BoldBlack),
-                        verticalSpace10,
+                      // Contact Cards Section
+                      if (isDesktop)
+                        _buildDesktopContactCards()
+                      else
+                        _buildMobileContactCards(),
 
-                        ..._buildFaqList(),
-                      ],
-                    ),
+                      verticalSpace30,
+
+                      // FAQ Section
+                      _buildFaqSection(),
+                    ],
                   ),
                 ),
               ),
@@ -161,82 +55,394 @@ class AdminSupportScreen extends StatelessWidget {
     );
   }
 
-  // ================= FAQ Builder =================
+  Widget _buildHeader() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    AppColors.primary,
+                    AppColors.primary.withOpacity(0.8),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withOpacity(0.3),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: const Icon(
+                Icons.support_agent_rounded,
+                color: AppColors.white,
+                size: 28,
+              ),
+            ),
+            horizontalSpace16,
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppStrings.customerSupport,
+                    style: f24BoldBlack,
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    'We\'re here to help you 24/7',
+                    style: f14RegularGrey,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDesktopContactCards() {
+    return Row(
+      children: [
+        Expanded(
+          child: _buildContactCard(
+            icon: Icons.phone_rounded,
+            title: 'Phone Support',
+            subtitle: supportPhone,
+            description: 'Call us anytime for immediate assistance',
+            gradient: const LinearGradient(
+              colors: [AppColors.green, AppColors.successGreen],
+            ),
+            onTap: () => _makePhoneCall(),
+          ),
+        ),
+        horizontalSpace20,
+        Expanded(
+          child: _buildContactCard(
+            icon: Icons.chat_bubble_rounded,
+            title: 'WhatsApp Chat',
+            subtitle: '+$whatsappNumber',
+            description: 'Quick responses via WhatsApp',
+            gradient: const LinearGradient(
+              colors: [Color(0xFF25D366), Color(0xFF128C7E)],
+            ),
+            onTap: () => _openWhatsApp(),
+          ),
+        ),
+        horizontalSpace20,
+        Expanded(
+          child: _buildContactCard(
+            icon: Icons.email_rounded,
+            title: 'Email Support',
+            subtitle: supportEmail,
+            description: 'Send us detailed queries',
+            gradient: const LinearGradient(
+              colors: [AppColors.primary, AppColors.darkBlue],
+            ),
+            onTap: () => _sendEmail(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMobileContactCards() {
+    return Column(
+      children: [
+        _buildContactCard(
+          icon: Icons.phone_rounded,
+          title: 'Phone Support',
+          subtitle: supportPhone,
+          description: 'Call us anytime for immediate assistance',
+          gradient: const LinearGradient(
+            colors: [AppColors.green, AppColors.successGreen],
+          ),
+          onTap: () => _makePhoneCall(),
+        ),
+        verticalSpace16,
+        _buildContactCard(
+          icon: Icons.chat_bubble_rounded,
+          title: 'WhatsApp Chat',
+          subtitle: '+$whatsappNumber',
+          description: 'Quick responses via WhatsApp',
+          gradient: const LinearGradient(
+            colors: [Color(0xFF25D366), Color(0xFF128C7E)],
+          ),
+          onTap: () => _openWhatsApp(),
+        ),
+        verticalSpace16,
+        _buildContactCard(
+          icon: Icons.email_rounded,
+          title: 'Email Support',
+          subtitle: supportEmail,
+          description: 'Send us detailed queries',
+          gradient: const LinearGradient(
+            colors: [AppColors.primary, AppColors.darkBlue],
+          ),
+          onTap: () => _sendEmail(),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildContactCard({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required String description,
+    required Gradient gradient,
+    required VoidCallback onTap,
+  }) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        child: SettingsCard(
+          borderWidth: 0,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      gradient: gradient,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: gradient.colors.first.withOpacity(0.3),
+                          blurRadius: 8,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Icon(
+                      icon,
+                      color: AppColors.white,
+                      size: 24,
+                    ),
+                  ),
+                  horizontalSpace12,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: f16BoldBlack,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle,
+                          style: f12RegularGrey,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 16,
+                    color: AppColors.grey600,
+                  ),
+                ],
+              ),
+              verticalSpace12,
+              Text(
+                description,
+                style: f14RegularGrey,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFaqSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Icon(
+                Icons.quiz_rounded,
+                color: AppColors.primary,
+                size: 20,
+              ),
+            ),
+            horizontalSpace12,
+            const Text(
+              AppStrings.frequentlyAskedQuestions,
+              style: f20BoldBlack,
+            ),
+          ],
+        ),
+        verticalSpace20,
+        ..._buildFaqList(),
+      ],
+    );
+  }
+
   List<Widget> _buildFaqList() {
     final faqs = [
       {
         "q": AppStrings.faqUpdateQrUpi,
         "a": AppStrings.faqUpdateQrUpiAnswer,
+        "icon": Icons.qr_code_2_rounded,
       },
       {
         "q": AppStrings.faqViewPayments,
         "a": AppStrings.faqViewPaymentsAnswer,
+        "icon": Icons.payment_rounded,
       },
       {
         "q": AppStrings.faqTechnicalIssues,
         "a": AppStrings.faqTechnicalIssuesAnswer,
+        "icon": Icons.bug_report_rounded,
       },
       {
         "q": AppStrings.faqManageMenu,
         "a": AppStrings.faqManageMenuAnswer,
+        "icon": Icons.restaurant_menu_rounded,
       },
       {
         "q": AppStrings.faqOrderHistory,
         "a": AppStrings.faqOrderHistoryAnswer,
+        "icon": Icons.history_rounded,
       },
       {
         "q": AppStrings.faqCustomerComplaints,
         "a": AppStrings.faqCustomerComplaintsAnswer,
+        "icon": Icons.feedback_rounded,
       },
     ];
 
     return faqs.map((faq) {
       return Container(
-        margin: const EdgeInsets.symmetric(vertical: 5),
+        margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: AppColors.grey300,
+            width: 1,
+          ),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.15),
-              blurRadius: 6,
-              offset: const Offset(0, 3),
+              color: AppColors.black.withOpacity(0.03),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
             ),
           ],
-          color: Colors.white,
         ),
-        child: ExpansionTile(
-          tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          title: Row(
+        child: Theme(
+          data: ThemeData(
+            dividerColor: Colors.transparent,
+            splashColor: AppColors.primary.withOpacity(0.05),
+          ),
+          child: ExpansionTile(
+            tilePadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            leading: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Icon(
+                faq['icon'] as IconData,
+                size: 20,
+                color: AppColors.primary,
+              ),
+            ),
+            title: Text(
+              faq['q'] as String,
+              style: f14BoldBlack,
+            ),
             children: [
-              const Icon(Icons.help_outline,
-                  size: 20, color: AppColors.primary),
-              horizontalSpace8,
-              Expanded(
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppColors.grey100,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: AppColors.grey300,
+                    width: 1,
+                  ),
+                ),
                 child: Text(
-                  faq['q']!,
-                  style: f14BoldBlack,
+                  faq['a'] as String,
+                  style: f14RegularBlack.copyWith(height: 1.5),
                 ),
               ),
             ],
           ),
-          childrenPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          children: [
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: Colors.grey[100],
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                faq['a']!,
-                style: f14RegularGrey,
-              ),
-            ),
-          ],
         ),
       );
     }).toList();
+  }
+
+  // Contact Methods
+  Future<void> _makePhoneCall() async {
+    final telUrl = Uri.parse("tel:$supportPhone");
+    if (await canLaunchUrl(telUrl)) {
+      await launchUrl(telUrl);
+    } else {
+      Get.snackbar(
+        "Error",
+        "Could not initiate call",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: AppColors.red,
+        colorText: AppColors.white,
+      );
+    }
+  }
+
+  Future<void> _openWhatsApp() async {
+    final whatsappUrl = Uri.parse("https://wa.me/$whatsappNumber");
+    if (await canLaunchUrl(whatsappUrl)) {
+      await launchUrl(whatsappUrl, mode: LaunchMode.externalApplication);
+    } else {
+      Get.snackbar(
+        "Error",
+        "Could not open WhatsApp",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: AppColors.red,
+        colorText: AppColors.white,
+      );
+    }
+  }
+
+  Future<void> _sendEmail() async {
+    final emailUrl = Uri.parse(
+        "mailto:$supportEmail?subject=Admin%20Support&body=Hello,%20I%20need%20help%20with...");
+    if (await canLaunchUrl(emailUrl)) {
+      await launchUrl(emailUrl);
+    } else {
+      Get.snackbar(
+        "Error",
+        "Could not open email client",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: AppColors.red,
+        colorText: AppColors.white,
+      );
+    }
   }
 }

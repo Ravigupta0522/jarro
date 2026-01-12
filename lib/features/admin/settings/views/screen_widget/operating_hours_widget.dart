@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import '../../controller/admin_profile_controller.dart';
+import '../../widgets/settings_card.dart';
 
 class OperatingHoursWidget extends GetView<AdminProfileController> {
   const OperatingHoursWidget({super.key});
@@ -18,22 +19,20 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
   }
 
   Widget _buildBody() {
-    // final scrollController = ScrollController();
+    final isDesktop = Helpers.isDesktop;
 
     return SingleChildScrollView(
-      // controller: scrollController,
-      padding: EdgeInsets.symmetric(
-        horizontal: Helpers.isDesktop ? 40 : 16,
-        vertical: 20,
-      ),
+      padding: EdgeInsets.all(isDesktop ? 40 : 16),
       child: Center(
-        child: Container(
+        child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxWidth: Helpers.isDesktop ? 900 : double.infinity,
+            maxWidth: isDesktop ? 1000 : double.infinity,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              _buildHeader(),
+              verticalSpace30,
               _buildOperatingHoursCard(),
               verticalSpace30,
               _buildSaveButton(),
@@ -44,140 +43,232 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
     );
   }
 
-  Widget _buildOperatingHoursCard() {
-    return Card(
-      elevation: 2,
-      shadowColor: AppColors.primary.withOpacity(0.1),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: Padding(
-        padding: EdgeInsets.all(Helpers.isDesktop ? 24 : 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _buildHeader() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
           children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(
-                    Icons.schedule_rounded,
-                    color: AppColors.primary,
-                    size: 24,
-                  ),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    AppColors.primary,
+                    AppColors.primary.withOpacity(0.8),
+                  ],
                 ),
-                horizontalSpace12,
-                const Expanded(
-                  child: Text(
-                    'Operating Hours',
-                    style: f18BoldBlack,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withOpacity(0.3),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
                   ),
-                ),
-              ],
+                ],
+              ),
+              child: const Icon(
+                Icons.schedule_rounded,
+                color: AppColors.white,
+                size: 28,
+              ),
             ),
-            verticalSpace20,
-            _build24x7Toggle(),
-            verticalSpace20,
-            Obx(() {
-              if (controller.is24x7.value) {
-                return _build24x7Message();
-              }
-              return _buildWeekSchedule();
-            }),
+            horizontalSpace16,
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Operating Hours',
+                    style: f24BoldBlack,
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    'Manage your restaurant\'s weekly schedule',
+                    style: f14RegularGrey,
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
+      ],
+    );
+  }
+
+  Widget _buildOperatingHoursCard() {
+    return SettingsCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _build24x7Toggle(),
+          verticalSpace24,
+          Obx(() {
+            if (controller.is24x7.value) {
+              return _build24x7Message();
+            }
+            return _buildWeekSchedule();
+          }),
+        ],
       ),
     );
   }
 
   Widget _build24x7Toggle() {
-    return Obx(() => Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: controller.is24x7.value
-                ? AppColors.green.withOpacity(0.1)
-                : AppColors.grey100,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: controller.is24x7.value
-                  ? AppColors.green.withOpacity(0.3)
-                  : AppColors.grey300,
+    return Obx(() {
+      final is24x7 = controller.is24x7.value;
+
+      return MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          onTap: () => controller.toggle24x7(!is24x7),
+          child: Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              gradient: is24x7
+                  ? LinearGradient(
+                      colors: [
+                        AppColors.green.withOpacity(0.1),
+                        AppColors.successGreen.withOpacity(0.05),
+                      ],
+                    )
+                  : null,
+              color: is24x7 ? null : AppColors.grey100,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: is24x7
+                    ? AppColors.green.withOpacity(0.3)
+                    : AppColors.grey300,
+                width: 1.5,
+              ),
+              boxShadow: is24x7
+                  ? [
+                      BoxShadow(
+                        color: AppColors.green.withOpacity(0.1),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ]
+                  : null,
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    gradient: is24x7
+                        ? const LinearGradient(
+                            colors: [AppColors.green, AppColors.successGreen],
+                          )
+                        : null,
+                    color: is24x7 ? null : AppColors.grey400,
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: is24x7
+                        ? [
+                            BoxShadow(
+                              color: AppColors.green.withOpacity(0.3),
+                              blurRadius: 8,
+                              offset: const Offset(0, 4),
+                            ),
+                          ]
+                        : null,
+                  ),
+                  child: Icon(
+                    Icons.all_inclusive_rounded,
+                    color: is24x7 ? AppColors.white : AppColors.grey600,
+                    size: 28,
+                  ),
+                ),
+                horizontalSpace16,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '24/7 Operation',
+                        style: f18BoldBlack.copyWith(
+                          color: is24x7 ? AppColors.green : AppColors.grey800,
+                        ),
+                      ),
+                      verticalSpace4,
+                      Text(
+                        is24x7
+                            ? 'Your restaurant is always open'
+                            : 'Enable 24/7 operation mode',
+                        style: f14RegularGrey.copyWith(
+                          color: AppColors.grey600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Switch(
+                  value: is24x7,
+                  onChanged: controller.toggle24x7,
+                  activeColor: AppColors.green,
+                  activeTrackColor: AppColors.green.withOpacity(0.3),
+                ),
+              ],
             ),
           ),
-          child: Row(
-            children: [
-              Icon(
-                Icons.all_inclusive_rounded,
-                color: controller.is24x7.value
-                    ? AppColors.green
-                    : AppColors.grey600,
-                size: 28,
-              ),
-              horizontalSpace12,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '24/7 Operation',
-                      style: f16BoldBlack.copyWith(
-                        color: controller.is24x7.value
-                            ? AppColors.green
-                            : AppColors.grey800,
-                      ),
-                    ),
-                    verticalSpace4,
-                    Text(
-                      'Restaurant is open 24 hours a day, 7 days a week',
-                      style: f12RegularGrey.copyWith(
-                        color: controller.is24x7.value
-                            ? AppColors.grey.withOpacity(0.6)
-                            : AppColors.grey.withOpacity(0.6),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Switch(
-                value: controller.is24x7.value,
-                onChanged: controller.toggle24x7,
-                activeColor: AppColors.green,
-              ),
-            ],
-          ),
-        ));
+        ),
+      );
+    });
   }
 
   Widget _build24x7Message() {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppColors.green.withOpacity(0.05),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.green.withOpacity(0.2)),
+        gradient: LinearGradient(
+          colors: [
+            AppColors.green.withOpacity(0.08),
+            AppColors.successGreen.withOpacity(0.04),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: AppColors.green.withOpacity(0.2),
+          width: 1.5,
+        ),
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.check_circle_rounded,
-            color: AppColors.green,
-            size: 32,
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.green,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.green.withOpacity(0.3),
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: const Icon(
+              Icons.check_circle_rounded,
+              color: AppColors.white,
+              size: 32,
+            ),
           ),
-          horizontalSpace16,
+          horizontalSpace20,
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
                   'Always Open',
-                  style: f16BoldBlack,
+                  style: f18BoldBlack,
                 ),
-                verticalSpace4,
+                verticalSpace8,
                 Text(
-                  'Your restaurant is set to operate 24/7. Custom schedules are disabled.',
-                  style: f14RegularGrey.copyWith(color: AppColors.grey600),
+                  'Your restaurant is set to operate 24/7. Custom weekly schedules are disabled.',
+                  style: f14RegularGrey.copyWith(
+                    color: AppColors.grey600,
+                    height: 1.5,
+                  ),
                 ),
               ],
             ),
@@ -189,145 +280,238 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
 
   Widget _buildWeekSchedule() {
     return Obx(() => Column(
-          children: List.generate(
-            controller.weekSchedule.length,
-            (index) => _buildDayScheduleRow(index),
-          ),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Icon(
+                    Icons.calendar_month_rounded,
+                    color: AppColors.primary,
+                    size: 20,
+                  ),
+                ),
+                horizontalSpace12,
+                const Text(
+                  'Weekly Schedule',
+                  style: f18BoldBlack,
+                ),
+              ],
+            ),
+            verticalSpace20,
+            ...List.generate(
+              controller.weekSchedule.length,
+              (index) => _buildDayScheduleRow(index),
+            ),
+          ],
         ));
   }
 
   Widget _buildDayScheduleRow(int index) {
     final isLast = index == controller.weekSchedule.length - 1;
 
-    // CRITICAL: Wrap in Obx so UI updates when weekSchedule[index] changes
     return Obx(() {
       final schedule = controller.weekSchedule[index];
+      final isOpen = schedule.isOpen ?? false;
 
       return Column(
         children: [
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: schedule.isOpen ?? false
-                  ? AppColors.primary.withOpacity(0.05)
-                  : AppColors.grey.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
+              gradient: isOpen
+                  ? LinearGradient(
+                      colors: [
+                        AppColors.primary.withOpacity(0.08),
+                        AppColors.primary.withOpacity(0.04),
+                      ],
+                    )
+                  : null,
+              color: isOpen ? null : AppColors.grey100,
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: schedule.isOpen ?? false
+                color: isOpen
                     ? AppColors.primary.withOpacity(0.2)
                     : AppColors.grey200,
+                width: 1.5,
               ),
             ),
             child: Column(
               children: [
                 Row(
                   children: [
-                    SizedBox(
-                      width: Helpers.isDesktop ? 120 : 90,
-                      child: Text(
-                        schedule.day ?? '',
-                        style: f16BoldBlack.copyWith(
-                          color: (schedule.isOpen ?? false)
-                              ? AppColors.primary
-                              : AppColors.grey600,
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        gradient: isOpen
+                            ? LinearGradient(
+                                colors: [
+                                  AppColors.primary,
+                                  AppColors.primary.withOpacity(0.8),
+                                ],
+                              )
+                            : null,
+                        color: isOpen ? null : AppColors.grey300,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Center(
+                        child: Text(
+                          (schedule.day ?? '').substring(0, 3).toUpperCase(),
+                          style: f14BoldBlack.copyWith(
+                            color: isOpen ? AppColors.white : AppColors.grey600,
+                          ),
                         ),
                       ),
                     ),
-                    if (Helpers.isDesktop) horizontalSpace20,
+                    horizontalSpace16,
                     Expanded(
-                      child: Row(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            (schedule.isOpen ?? false) ? 'Open' : 'Closed',
-                            style: f14SemiboldGrey.copyWith(
-                              color: (schedule.isOpen ?? false)
-                                  ? AppColors.green
-                                  : AppColors.red,
+                            schedule.day ?? '',
+                            style: f16BoldBlack.copyWith(
+                              color: isOpen
+                                  ? AppColors.primary
+                                  : AppColors.grey600,
                             ),
                           ),
-                          const Spacer(),
-                          Switch(
-                            value: schedule.isOpen ?? false,
-                            onChanged: (value) {
-                              controller.updateDaySchedule(
-                                index,
-                                schedule.copyWith(
-                                  isOpen: value,
-                                  openTime: value ? '09:00' : null,
-                                  closeTime: value ? '22:00' : null,
+                          verticalSpace4,
+                          Row(
+                            children: [
+                              Container(
+                                width: 8,
+                                height: 8,
+                                decoration: BoxDecoration(
+                                  color:
+                                      isOpen ? AppColors.green : AppColors.red,
+                                  shape: BoxShape.circle,
                                 ),
-                              );
-                            },
-                            activeColor: AppColors.primary,
+                              ),
+                              horizontalSpace8,
+                              Text(
+                                isOpen ? 'Open' : 'Closed',
+                                style: f14SemiboldGrey.copyWith(
+                                  color:
+                                      isOpen ? AppColors.green : AppColors.red,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     ),
+                    Switch(
+                      value: isOpen,
+                      onChanged: (value) {
+                        controller.updateDaySchedule(
+                          index,
+                          schedule.copyWith(
+                            isOpen: value,
+                            openTime: value ? '09:00' : null,
+                            closeTime: value ? '22:00' : null,
+                          ),
+                        );
+                      },
+                      activeColor: AppColors.primary,
+                      activeTrackColor: AppColors.primary.withOpacity(0.3),
+                    ),
                   ],
                 ),
-                if (schedule.isOpen ?? false) ...[
-                  verticalSpace12,
-                  if (Helpers.isDesktop)
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildTimePicker(
-                            label: 'Opening Time',
-                            time: schedule.openTime ?? '09:00',
-                            onChanged: (time) {
-                              controller.updateDaySchedule(
-                                index,
-                                schedule.copyWith(openTime: time),
-                              );
-                            },
-                          ),
-                        ),
-                        horizontalSpace16,
-                        Expanded(
-                          child: _buildTimePicker(
-                            label: 'Closing Time',
-                            time: schedule.closeTime ?? '22:00',
-                            onChanged: (time) {
-                              controller.updateDaySchedule(
-                                index,
-                                schedule.copyWith(closeTime: time),
-                              );
-                            },
-                          ),
-                        ),
-                      ],
-                    )
-                  else
-                    Column(
-                      children: [
-                        _buildTimePicker(
-                          label: 'Opening Time',
-                          time: schedule.openTime ?? '09:00',
-                          onChanged: (time) {
-                            controller.updateDaySchedule(
-                              index,
-                              schedule.copyWith(openTime: time),
-                            );
-                          },
-                        ),
-                        verticalSpace12,
-                        _buildTimePicker(
-                          label: 'Closing Time',
-                          time: schedule.closeTime ?? '22:00',
-                          onChanged: (time) {
-                            controller.updateDaySchedule(
-                              index,
-                              schedule.copyWith(closeTime: time),
-                            );
-                          },
-                        ),
-                      ],
+                if (isOpen) ...[
+                  verticalSpace20,
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: AppColors.grey200,
+                        width: 1,
+                      ),
                     ),
+                    child: Helpers.isDesktop
+                        ? Row(
+                            children: [
+                              Expanded(
+                                child: _buildTimePicker(
+                                  label: 'Opening Time',
+                                  time: schedule.openTime ?? '09:00',
+                                  icon: Icons.wb_sunny_rounded,
+                                  onChanged: (time) {
+                                    controller.updateDaySchedule(
+                                      index,
+                                      schedule.copyWith(openTime: time),
+                                    );
+                                  },
+                                ),
+                              ),
+                              horizontalSpace20,
+                              Container(
+                                width: 1,
+                                height: 60,
+                                color: AppColors.grey200,
+                              ),
+                              horizontalSpace20,
+                              Expanded(
+                                child: _buildTimePicker(
+                                  label: 'Closing Time',
+                                  time: schedule.closeTime ?? '22:00',
+                                  icon: Icons.nightlight_round,
+                                  onChanged: (time) {
+                                    controller.updateDaySchedule(
+                                      index,
+                                      schedule.copyWith(closeTime: time),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          )
+                        : Column(
+                            children: [
+                              _buildTimePicker(
+                                label: 'Opening Time',
+                                time: schedule.openTime ?? '09:00',
+                                icon: Icons.wb_sunny_rounded,
+                                onChanged: (time) {
+                                  controller.updateDaySchedule(
+                                    index,
+                                    schedule.copyWith(openTime: time),
+                                  );
+                                },
+                              ),
+                              verticalSpace16,
+                              Container(
+                                height: 1,
+                                color: AppColors.grey200,
+                              ),
+                              verticalSpace16,
+                              _buildTimePicker(
+                                label: 'Closing Time',
+                                time: schedule.closeTime ?? '22:00',
+                                icon: Icons.nightlight_round,
+                                onChanged: (time) {
+                                  controller.updateDaySchedule(
+                                    index,
+                                    schedule.copyWith(closeTime: time),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                  ),
                 ],
               ],
             ),
           ),
-          if (!isLast) verticalSpace12,
+          if (!isLast) verticalSpace16,
         ],
       );
     });
@@ -336,57 +520,79 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
   Widget _buildTimePicker({
     required String label,
     required String time,
+    required IconData icon,
     required Function(String) onChanged,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: f12SemiboldGrey.copyWith(color: AppColors.grey600),
+        Row(
+          children: [
+            Icon(
+              icon,
+              size: 16,
+              color: AppColors.primary,
+            ),
+            horizontalSpace8,
+            Text(
+              label,
+              style: f12SemiboldGrey.copyWith(
+                color: AppColors.grey600,
+              ),
+            ),
+          ],
         ),
-        verticalSpace8,
-        InkWell(
-          onTap: () async {
-            final TimeOfDay? picked = await showTimePicker(
-              context: Get.context!,
-              initialTime: Helpers.parseTime(time),
-              builder: (context, child) {
-                return Theme(
-                  data: ThemeData.light().copyWith(
-                    primaryColor: AppColors.primary,
-                    colorScheme: const ColorScheme.light(
-                      primary: AppColors.primary,
+        verticalSpace12,
+        MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: () async {
+              final TimeOfDay? picked = await showTimePicker(
+                context: Get.context!,
+                initialTime: Helpers.parseTime(time),
+                builder: (context, child) {
+                  return Theme(
+                    data: ThemeData.light().copyWith(
+                      primaryColor: AppColors.primary,
+                      colorScheme: const ColorScheme.light(
+                        primary: AppColors.primary,
+                      ),
+                    ),
+                    child: child!,
+                  );
+                },
+              );
+              if (picked != null) {
+                onChanged(Helpers.formatTime(picked));
+              }
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: AppColors.grey100,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: AppColors.grey300,
+                  width: 1,
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.access_time_rounded,
+                    color: AppColors.primary,
+                    size: 22,
+                  ),
+                  horizontalSpace12,
+                  Text(
+                    time,
+                    style: f16BoldBlack.copyWith(
+                      color: AppColors.primary,
                     ),
                   ),
-                  child: child!,
-                );
-              },
-            );
-            if (picked != null) {
-              onChanged(Helpers.formatTime(picked));
-            }
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AppColors.grey300),
-            ),
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.access_time_rounded,
-                  color: AppColors.primary,
-                  size: 20,
-                ),
-                horizontalSpace12,
-                Text(
-                  time,
-                  style: f14BoldBlack,
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -396,12 +602,24 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
 
   Widget _buildSaveButton() {
     return Center(
-      child: PrimaryButton(
-        width: Helpers.isDesktop ? 400 : double.infinity,
-        text: 'Save Settings',
-        onPressed: () async {
-          await controller.updateRestaurantWorkingHours();
-        },
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.primary.withOpacity(0.3),
+              blurRadius: 12,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: PrimaryButton(
+          width: Helpers.isDesktop ? 400 : double.infinity,
+          text: 'Save Operating Hours',
+          onPressed: () async {
+            await controller.updateRestaurantWorkingHours();
+          },
+        ),
       ),
     );
   }

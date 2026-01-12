@@ -24,7 +24,7 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                   const AdminHeaderWidget(showBackButton: false),
                 Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -46,9 +46,8 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                       return const Center(child: Text("No table found"));
                     }
 
-                    final cardWidth = Helpers.isMobile
-                        ? (Helpers.width - 48) / 2 // 16*3 spacing/padding
-                        : 180.0;
+                    final cardWidth =
+                        Helpers.isMobile ? (Helpers.width - 48) / 2 : 180.0;
 
                     return SingleChildScrollView(
                       padding: const EdgeInsets.all(16),
@@ -64,8 +63,7 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                               width: cardWidth,
                               onTap: () {
                                 controller.setSelectedTable(table);
-                                // setSelectedTable already calls getMenuList()
-                                // Navigate to menu selection screen
+
                                 Get.to(() => const ManualBillingMenuScreen());
                               },
                             );
