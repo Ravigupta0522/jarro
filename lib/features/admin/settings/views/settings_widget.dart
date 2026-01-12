@@ -95,7 +95,7 @@ class AdminSetting extends GetView<AdminProfileController> {
     bool isMobile = !Helpers.isDesktop;
 
     return Container(
-      height: isMobile ? 120 : 280,
+      height: isMobile ? 120 : 160,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -112,7 +112,7 @@ class AdminSetting extends GetView<AdminProfileController> {
           // Decorative circles (only on desktop)
           if (!isMobile) ...[
             Positioned(
-              top: -50,
+              top: -90,
               right: -50,
               child: Container(
                 width: 200,
@@ -124,7 +124,7 @@ class AdminSetting extends GetView<AdminProfileController> {
               ),
             ),
             Positioned(
-              bottom: -30,
+              bottom: -60,
               left: -30,
               child: Container(
                 width: 150,
@@ -177,13 +177,13 @@ class AdminSetting extends GetView<AdminProfileController> {
                                 ? logoUrl
                                 : '${AppConstants.baseUrl}/$logoUrl';
                             return CircleAvatar(
-                              radius: isMobile ? 40 : 60,
+                              radius: isMobile ? 40 : 50,
                               backgroundColor: AppColors.grey200,
                               backgroundImage: NetworkImage(imageUrl),
                             );
                           }
                           return CircleAvatar(
-                            radius: isMobile ? 40 : 60,
+                            radius: isMobile ? 40 : 50,
                             backgroundColor: AppColors.grey600,
                             child: Text(
                               user.username?.isNotEmpty == true
@@ -321,39 +321,39 @@ class AdminSetting extends GetView<AdminProfileController> {
               crossAxisSpacing: isMobile ? 12 : 16,
               childAspectRatio: isMobile ? 2.2 : 2.5,
               children: [
-                _buildStatCard(
-                  icon: Icons.shopping_bag_rounded,
-                  // title: 'Total Orders',
-                  // value: '1,234',
-                  title: '',
-                  value: '',
-                  color: AppColors.primary,
-                ),
-                _buildStatCard(
-                  icon: Icons.attach_money_rounded,
-                  // title: 'Revenue',
-                  // value: '₹45.2K',
-                  title: '',
-                  value: '',
-                  color: AppColors.green,
-                ),
-                Obx(() {
-                  final rating =
-                      feedbackController.stats.value?.avgOverallRating ?? 0.0;
-                  return _buildStatCard(
-                    icon: Icons.star_rounded,
-                    title: 'Rating',
-                    value: rating.toStringAsFixed(1),
-                    color: AppColors.accentOrange,
-                  );
-                }),
-                _buildStatCard(
-                  icon: Icons.people_rounded,
-                  // title: 'Customers',
-                  // value: '856',
-                  title: '',
-                  value: '', color: AppColors.accentPurple,
-                ),
+                // _buildStatCard(
+                //   icon: Icons.shopping_bag_rounded,
+                //   // title: 'Total Orders',
+                //   // value: '1,234',
+                //   title: '',
+                //   value: '',
+                //   color: AppColors.primary,
+                // ),
+                // _buildStatCard(
+                //   icon: Icons.attach_money_rounded,
+                //   // title: 'Revenue',
+                //   // value: '₹45.2K',
+                //   title: '',
+                //   value: '',
+                //   color: AppColors.green,
+                // ),
+                // Obx(() {
+                //   final rating =
+                //       feedbackController.stats.value?.avgOverallRating ?? 0.0;
+                //   return _buildStatCard(
+                //     icon: Icons.star_rounded,
+                //     title: 'Rating',
+                //     value: rating.toStringAsFixed(1),
+                //     color: AppColors.accentOrange,
+                //   );
+                // }),
+                // _buildStatCard(
+                //   icon: Icons.people_rounded,
+                //   // title: 'Customers',
+                //   // value: '856',
+                //   title: '',
+                //   value: '', color: AppColors.accentPurple,
+                // ),
               ],
             );
           },
@@ -429,17 +429,11 @@ class AdminSetting extends GetView<AdminProfileController> {
     bool isMobile = !Helpers.isDesktop;
 
     return Container(
-      padding: EdgeInsets.all(isMobile ? 16 : 24),
+      padding: EdgeInsets.all(isMobile ? 12 : 16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 15,
-            offset: const Offset(0, 5),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.primary, width: 3.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -460,25 +454,25 @@ class AdminSetting extends GetView<AdminProfileController> {
               ),
             ],
           ),
-          SizedBox(height: isMobile ? 16 : 24),
+          const SizedBox(height: 10),
           _buildInfoRow(
             icon: Icons.person_rounded,
             label: 'Username',
             value: user.username?.capitalizeFirstLetter() ?? 'N/A',
           ),
-          Divider(height: isMobile ? 20 : 32),
+          Divider(height: isMobile ? 12 : 16),
           _buildInfoRow(
             icon: Icons.badge_rounded,
             label: 'Role',
             value: user.role?.capitalizeFirstLetter() ?? 'N/A',
           ),
-          Divider(height: isMobile ? 20 : 32),
+          Divider(height: isMobile ? 12 : 16),
           _buildInfoRow(
             icon: Icons.email_rounded,
             label: 'Email',
             value: user.email ?? 'N/A',
           ),
-          Divider(height: isMobile ? 20 : 32),
+          Divider(height: isMobile ? 12 : 16),
           _buildInfoRow(
             icon: Icons.calendar_today_rounded,
             label: 'Plan End Date',
@@ -499,7 +493,7 @@ class AdminSetting extends GetView<AdminProfileController> {
     return Row(
       children: [
         Container(
-          padding: EdgeInsets.all(isMobile ? 8 : 10),
+          padding: EdgeInsets.all(isMobile ? 6 : 8),
           decoration: BoxDecoration(
             color: AppColors.primary.withOpacity(0.1),
             borderRadius: BorderRadius.circular(10),
@@ -507,7 +501,7 @@ class AdminSetting extends GetView<AdminProfileController> {
           child: Icon(
             icon,
             color: AppColors.primary,
-            size: isMobile ? 18 : 20,
+            size: isMobile ? 16 : 18,
           ),
         ),
         SizedBox(width: isMobile ? 12 : 16),
@@ -545,7 +539,7 @@ class AdminSetting extends GetView<AdminProfileController> {
           crossAxisCount: crossAxisCount,
           mainAxisSpacing: isMobile ? 12 : 20,
           crossAxisSpacing: isMobile ? 12 : 20,
-          childAspectRatio: isMobile ? 1.3 : 1.5,
+          childAspectRatio: isMobile ? 2.0 : 2.5,
           children: [
             _buildActionCard(
               icon: Icons.qr_code_2_rounded,
@@ -603,52 +597,51 @@ class AdminSetting extends GetView<AdminProfileController> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          gradient: gradient,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: gradient.colors.first.withOpacity(0.3),
-              blurRadius: 15,
-              offset: const Offset(0, 8),
-            ),
-          ],
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppColors.primary, width: 3.0),
         ),
         child: Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(10),
             child: Padding(
-              padding: EdgeInsets.all(isMobile ? 16 : 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              padding: EdgeInsets.all(isMobile ? 12 : 20),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Container(
-                    padding: EdgeInsets.all(isMobile ? 8 : 12),
+                    padding: EdgeInsets.all(isMobile ? 8 : 10),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(12),
+                      color: gradient.colors.first.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Icon(
                       icon,
-                      color: Colors.white,
+                      color: gradient.colors.first,
                       size: isMobile ? 24 : 32,
                     ),
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: isMobile ? f16BoldWhite : f18BoldWhite,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        description,
-                        style: isMobile ? f12RegularWhite : f13RegularWhite,
-                      ),
-                    ],
+                  SizedBox(width: isMobile ? 12 : 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          title,
+                          style: isMobile ? f16BoldBlack : f18BoldBlack,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          description,
+                          style: f12RegularGrey,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
