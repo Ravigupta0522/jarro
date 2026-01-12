@@ -39,7 +39,7 @@ class AppStrings {
   // Dasboard drawer
   static const logo = 'JARRo';
   static const dashboard = 'Dashboard';
-  static const manualBill = 'Manual Bill';
+  static const posBilling = 'POS Billing';
   static const inventory = 'Inventory';
   static const accounts = 'Accounts';
   static const investments = 'investments';

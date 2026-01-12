@@ -43,14 +43,10 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
             ),
             if (!Helpers.isMobile) horizontalSpace12,
           ],
-          Flexible(
-            child: Obx(() => Text(
-                  getHeaderText(),
-                  style: f16BoldGrey,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                )),
-          ),
+          Obx(() => Text(
+                getHeaderText(),
+                style: f16BoldGrey,
+              )),
           const Expanded(
               child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -90,8 +86,8 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
       case HomeScreenType.order:
         text = AppStrings.orderheader;
         break;
-      case HomeScreenType.manualBill:
-        text = AppStrings.manualBill;
+      case HomeScreenType.pos:
+        text = AppStrings.posBilling;
         break;
       case HomeScreenType.inventory:
         text = AppStrings.inventory;
@@ -121,11 +117,23 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
   bool _shouldShowBackButton() {
     if (showBackButton != null) return showBackButton!;
 
-    // Normalize route by removing query parameters (common in web)
-    final currentRoute = Get.currentRoute.split('?').first;
+    final currentRoute = Get.currentRoute;
 
     // List of main navigation routes where back button should NOT show
-    const mainRoutes = AppConstants.mainRoutes;
+    final mainRoutes = [
+      '/AdminDashboardScreen',
+      '/ManualBillingTableScreen',
+      '/OrdersScreen',
+      '/MenuScreen',
+      '/TablesScreen',
+      '/CategoriesScreen',
+      '/SubscriptionScreen',
+      '/AnalyticsScreen',
+      '/PaymentsScreen',
+      '/SettingsScreen',
+      '/home',
+      '/',
+    ];
 
     return !mainRoutes.contains(currentRoute);
   }
