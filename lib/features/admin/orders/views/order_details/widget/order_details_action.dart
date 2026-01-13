@@ -57,6 +57,9 @@ Widget invoiceActionButtons(
                       invoice: invoice,
                     );
 
+                    // Update controller so Order Details screen also shows full info
+                    controller.selectedOrderInvoice.value = invoice;
+
                     Get.to(
                       () => AdminInvoicePreviewScreen(
                         invoiceResponse: invoiceResponse,
@@ -125,7 +128,7 @@ Widget invoiceActionButtons(
                 );
 
                 final request = req.CreateInvoicesRequest(
-                    parentOrderId: order.id,
+                    parentOrderId: order.parentOrderId ?? order.id,
                     tableId: order.tableId?.id ?? order.tableId?.tableNumber,
                     user: req.User(
                       name: invCtrl.userNameCtrl.text,
@@ -144,6 +147,8 @@ Widget invoiceActionButtons(
 
                 if (response.invoice?.id != null) {
                   order.invoiceId = response.invoice!.id;
+                  controller.selectedOrderInvoice.value =
+                      response.invoice; // Update UI with full invoice
                   controller.selectedOrder.refresh(); // Update UI
 
                   // Add delay to ensure backend has processed all related invoices

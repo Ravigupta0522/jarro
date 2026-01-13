@@ -266,7 +266,7 @@ class MyCartScreen extends GetView<UserOrderController> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                "${menuItem.variant!.label} / ${menuItem.variant!.quantityDesc}",
+                "${menuItem.variant!.label?.capitalizeFirstLetter()} / ${menuItem.variant!.quantityDesc?.capitalizeFirstLetter()}",
                 style: f12RegularGrey.copyWith(
                   fontWeight: FontWeight.w500,
                 ),
@@ -285,7 +285,7 @@ class MyCartScreen extends GetView<UserOrderController> {
       );
     } else {
       return Text(
-        "${menuItem.variant!.label} / ${menuItem.variant!.quantityDesc}",
+        "${menuItem.variant!.label?.capitalizeFirstLetter()} / ${menuItem.variant!.quantityDesc?.capitalizeFirstLetter()}",
         style: f12RegularGrey,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,

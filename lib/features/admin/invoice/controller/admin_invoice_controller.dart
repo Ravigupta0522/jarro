@@ -193,7 +193,7 @@ class AdminInvoiceController extends GetxController {
       );
 
       final request = req.CreateInvoicesRequest(
-          parentOrderId: order!.id,
+          parentOrderId: order!.parentOrderId ?? order!.id,
           tableId: order!.tableId?.id ?? order!.tableId?.tableNumber,
           user: req.User(
             name: userNameCtrl.text,

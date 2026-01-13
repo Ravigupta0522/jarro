@@ -38,6 +38,8 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
   @override
   void onInit() {
     super.onInit();
+    // Initialize Socket Service
+    Get.put(UserSocketService());
     // Add app lifecycle observer
     WidgetsBinding.instance.addObserver(this);
   }
@@ -47,6 +49,25 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
     super.onReady();
     getQrResponse();
     _checkAndSetParentOrderId();
+    _autoConnectSocket();
+  }
+
+  void _autoConnectSocket() {
+    final storage = GetStorage();
+    final storedName = storage.read('user_name');
+    final storedMobile = storage.read('user_mobile');
+
+    if (storedName != null && storedMobile != null) {
+      userNameController.text = storedName;
+      userMobileController.text = storedMobile;
+
+      if (Get.isRegistered<UserSocketService>()) {
+        Get.find<UserSocketService>().ensureConnection(
+          mobile: storedMobile,
+          name: storedName,
+        );
+      }
+    }
   }
 
   @override
@@ -398,6 +419,19 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
       menuList.refresh();
       orderHistoryController.getOrderHistory(
           restaurantId: qrInfoResponse.value?.table?.restaurant?.id);
+
+      // Save user details to local storage
+      final storage = GetStorage();
+      storage.write('user_name', userNameController.text.trim());
+      storage.write('user_mobile', userMobileController.text.trim());
+
+      // Connect to socket
+      if (Get.isRegistered<UserSocketService>()) {
+        Get.find<UserSocketService>().ensureConnection(
+          mobile: userMobileController.text.trim(),
+          name: userNameController.text.trim(),
+        );
+      }
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
 
