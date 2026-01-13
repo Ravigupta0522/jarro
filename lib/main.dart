@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/services/tts_notification_service.dart';
 import 'package:vfoods/features/admin/splash/splash.dart';
 
 void main() async {
@@ -49,6 +50,7 @@ class MyApp extends StatelessWidget {
       initialBinding: BindingsBuilder(() {
         Get.put(AuthController(), permanent: true);
         Get.put(DashboardController(), permanent: true);
+        Get.put(TtsNotificationService(), permanent: true).init();
       }),
       debugShowCheckedModeBanner: false,
       defaultTransition: Transition.noTransition,
