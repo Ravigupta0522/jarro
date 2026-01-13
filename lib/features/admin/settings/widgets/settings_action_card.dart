@@ -37,7 +37,7 @@ class SettingsActionCard extends StatelessWidget {
             onTap: onTap,
             borderRadius: BorderRadius.circular(10),
             child: Padding(
-              padding: EdgeInsets.all(isMobile ? 12 : 20),
+              padding: EdgeInsets.all(isMobile ? 10 : 20),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -50,10 +50,10 @@ class SettingsActionCard extends StatelessWidget {
                     child: Icon(
                       icon,
                       color: gradient.colors.first,
-                      size: isMobile ? 24 : 32,
+                      size: isMobile ? 22 : 32,
                     ),
                   ),
-                  SizedBox(width: isMobile ? 12 : 16),
+                  SizedBox(width: isMobile ? 10 : 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,12 +61,14 @@ class SettingsActionCard extends StatelessWidget {
                       children: [
                         Text(
                           title,
-                          style: isMobile ? f16BoldBlack : f18BoldBlack,
+                          style: isMobile ? f14BoldBlack : f18BoldBlack,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 2),
                         Text(
                           description,
-                          style: f12RegularGrey,
+                          style: isMobile ? f10RegularGrey : f12RegularGrey,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),

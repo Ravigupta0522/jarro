@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
+import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
 import 'package:vfoods/features/admin/settings/views/screen_widget/edit_profile_screen.dart';
 import 'package:vfoods/features/admin/settings/widgets/settings_card.dart';
 
@@ -29,7 +30,14 @@ class ProfileInformationWidgets extends StatelessWidget {
                 style: isMobile ? f18BoldBlack : f20BoldBlack,
               ),
               IconButton(
-                onPressed: () => Get.to(() => const EditAdminInfoScreen()),
+                onPressed: () {
+                  // Ensure controller is initialized lazily
+                  if (!Get.isRegistered<AdminProfileController>()) {
+                    Get.lazyPut<AdminProfileController>(
+                        () => AdminProfileController());
+                  }
+                  Get.to(() => const EditAdminInfoScreen());
+                },
                 icon: const Icon(Icons.edit_outlined),
                 color: AppColors.primary,
                 tooltip: 'Edit Profile',

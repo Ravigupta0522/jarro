@@ -43,12 +43,15 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
             ),
             if (!Helpers.isMobile) horizontalSpace12,
           ],
-          Obx(() => Text(
-                getHeaderText(),
-                style: f16BoldGrey,
-              )),
-          const Expanded(
-              child: Row(
+          Expanded(
+            child: Obx(() => Text(
+                  getHeaderText(),
+                  style: f16BoldGrey,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                )),
+          ),
+          const Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               NotificationIconWithBadge(
@@ -57,7 +60,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
               ),
               AppBarProfileIcon(),
             ],
-          ))
+          )
         ],
       ),
     );

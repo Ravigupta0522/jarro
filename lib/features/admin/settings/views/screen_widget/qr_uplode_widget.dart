@@ -204,38 +204,53 @@ class QrUploadWidget extends GetView<AdminProfileController> {
   }
 
   Widget _buildChargeItem(ChargeItem charge, int index) {
+    final isMobile = !Helpers.isDesktop;
+
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(isMobile ? 12 : 16),
       decoration: BoxDecoration(
         color: Colors.grey.shade50,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.grey300),
       ),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Expanded(
-                flex: 2,
-                child: AppTextField(
-                  titleText: 'Charge Name',
-                  hintText: 'e.g., CGST, Service Charge',
-                  textEditingController: charge.nameCtrl,
-                  prefixIcon: Icons.label,
-                ),
+      child: isMobile
+          ? _buildMobileChargeLayout(charge, index)
+          : _buildDesktopChargeLayout(charge, index),
+    );
+  }
+
+  Widget _buildMobileChargeLayout(ChargeItem charge, int index) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: AppTextField(
+                titleText: 'Charge Name',
+                hintText: 'e.g., CGST',
+                textEditingController: charge.nameCtrl,
+                prefixIcon: Icons.label,
               ),
-              horizontalSpace10,
-              Expanded(
-                child: AppTextField(
-                  titleText: 'Value',
-                  hintText: '0',
-                  textEditingController: charge.valueCtrl,
-                  keyboardType: TextInputType.number,
-                  prefixIcon: Icons.numbers,
-                ),
+            ),
+            horizontalSpace10,
+            Expanded(
+              child: AppTextField(
+                titleText: 'Value',
+                hintText: '0',
+                textEditingController: charge.valueCtrl,
+                keyboardType: TextInputType.number,
+                prefixIcon: Icons.numbers,
               ),
-              horizontalSpace10,
-              Column(
+            ),
+          ],
+        ),
+        verticalSpace10,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text('Type', style: f12BoldGrey),
                   verticalSpace5,
@@ -252,6 +267,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                         value: charge.type.value,
                         underline: const SizedBox(),
                         isDense: true,
+                        isExpanded: true,
                         items: const [
                           DropdownMenuItem(
                               value: 'percentage', child: Text('%')),
@@ -267,33 +283,120 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                   ),
                 ],
               ),
-              horizontalSpace10,
-              Column(
-                children: [
-                  const Text('Active', style: f12BoldGrey),
-                  verticalSpace5,
-                  Obx(
-                    () => Checkbox(
-                      value: charge.isActive.value,
+            ),
+            horizontalSpace10,
+            Column(
+              children: [
+                const Text('Active', style: f12BoldGrey),
+                verticalSpace5,
+                Obx(
+                  () => Checkbox(
+                    value: charge.isActive.value,
+                    onChanged: (value) {
+                      if (value != null) {
+                        charge.isActive.value = value;
+                      }
+                    },
+                  ),
+                ),
+              ],
+            ),
+            if (controller.chargesList.length > 1)
+              IconButton(
+                onPressed: () => controller.removeCharge(index),
+                icon: const Icon(Icons.delete, color: AppColors.red),
+                tooltip: 'Remove',
+                padding: const EdgeInsets.all(8),
+                constraints: const BoxConstraints(),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDesktopChargeLayout(ChargeItem charge, int index) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              flex: 2,
+              child: AppTextField(
+                titleText: 'Charge Name',
+                hintText: 'e.g., CGST, Service Charge',
+                textEditingController: charge.nameCtrl,
+                prefixIcon: Icons.label,
+              ),
+            ),
+            horizontalSpace10,
+            Expanded(
+              child: AppTextField(
+                titleText: 'Value',
+                hintText: '0',
+                textEditingController: charge.valueCtrl,
+                keyboardType: TextInputType.number,
+                prefixIcon: Icons.numbers,
+              ),
+            ),
+            horizontalSpace10,
+            Column(
+              children: [
+                const Text('Type', style: f12BoldGrey),
+                verticalSpace5,
+                Obx(
+                  () => Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: AppColors.grey300),
+                    ),
+                    child: DropdownButton<String>(
+                      value: charge.type.value,
+                      underline: const SizedBox(),
+                      isDense: true,
+                      items: const [
+                        DropdownMenuItem(value: 'percentage', child: Text('%')),
+                        DropdownMenuItem(value: 'amount', child: Text('₹')),
+                      ],
                       onChanged: (value) {
                         if (value != null) {
-                          charge.isActive.value = value;
+                          charge.type.value = value;
                         }
                       },
                     ),
                   ),
-                ],
-              ),
-              if (controller.chargesList.length > 1)
-                IconButton(
-                  onPressed: () => controller.removeCharge(index),
-                  icon: const Icon(Icons.delete, color: AppColors.red),
-                  tooltip: 'Remove',
                 ),
-            ],
-          ),
-        ],
-      ),
+              ],
+            ),
+            horizontalSpace10,
+            Column(
+              children: [
+                const Text('Active', style: f12BoldGrey),
+                verticalSpace5,
+                Obx(
+                  () => Checkbox(
+                    value: charge.isActive.value,
+                    onChanged: (value) {
+                      if (value != null) {
+                        charge.isActive.value = value;
+                      }
+                    },
+                  ),
+                ),
+              ],
+            ),
+            if (controller.chargesList.length > 1)
+              IconButton(
+                onPressed: () => controller.removeCharge(index),
+                icon: const Icon(Icons.delete, color: AppColors.red),
+                tooltip: 'Remove',
+              ),
+          ],
+        ),
+      ],
     );
   }
 

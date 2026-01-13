@@ -69,7 +69,17 @@ class AdminSetting extends GetView<AdminProfileController> {
                               ],
                             );
                           } else {
-                            return const ActionCardsWidget();
+                            // Single column layout for mobile
+                            return Column(
+                              children: [
+                                ProfileInformationWidgets(
+                                  user: user,
+                                  plan: plan,
+                                ),
+                                const SizedBox(height: 16),
+                                const ActionCardsWidget(),
+                              ],
+                            );
                           }
                         },
                       ),

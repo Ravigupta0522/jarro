@@ -28,14 +28,15 @@ class AppScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     isUserApp = Get.find<DashboardController>().prmData != null;
+    final isMainRoute =
+        AppConstants.mainRoutes.contains(Get.currentRoute.split('?').first);
+
     return Scaffold(
       appBar: appBar ??
           (Helpers.isMobile && isShowAppBar
               ? AppBar(
-                  automaticallyImplyLeading: isUserApp,
-                  leading: (!isUserApp &&
-                          AppConstants.mainRoutes
-                              .contains(Get.currentRoute.split('?').first))
+                  automaticallyImplyLeading: isUserApp || !isMainRoute,
+                  leading: (!isUserApp && isMainRoute)
                       ? Builder(
                           builder: (context) => IconButton(
                             icon: const Icon(Icons.menu),

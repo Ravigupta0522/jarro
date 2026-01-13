@@ -75,14 +75,15 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     final isDesktop = Helpers.isDesktop;
 
     return SettingsCard(
-        padding: EdgeInsets.all(isDesktop ? 32 : 20),
+        padding: EdgeInsets.all(isDesktop ? 32 : 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Edit Your Profile', style: f24BoldBlack),
-            const SizedBox(height: 30),
+            Text('Edit Your Profile',
+                style: isDesktop ? f24BoldBlack : f18BoldBlack),
+            SizedBox(height: isDesktop ? 30 : 12),
             const Divider(),
-            const SizedBox(height: 30),
+            SizedBox(height: isDesktop ? 30 : 12),
             isDesktop
                 ? _buildDesktopLayout(
                     authController,
@@ -140,7 +141,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     return Column(
       children: [
         _buildLogoSection(authController),
-        verticalSpace30,
+        verticalSpace20,
         _buildQrThemeSelector(),
         verticalSpace30,
         _buildFormFields(
@@ -182,21 +183,21 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                         ? logoUrl
                         : '${AppConstants.baseUrl}/$logoUrl';
                     return CircleAvatar(
-                      radius: 45,
+                      radius: Helpers.isDesktop ? 45 : 35,
                       backgroundColor: AppColors.grey200,
                       backgroundImage: NetworkImage(imageUrl),
                     );
                   }
                   return CircleAvatar(
-                    radius: 45,
+                    radius: Helpers.isDesktop ? 45 : 35,
                     backgroundColor: AppColors.grey200,
                     child: Text(
                       authController.user.value?.username?.isNotEmpty == true
                           ? authController.user.value!.username![0]
                               .toUpperCase()
                           : '',
-                      style: const TextStyle(
-                        fontSize: 48,
+                      style: TextStyle(
+                        fontSize: Helpers.isDesktop ? 48 : 32,
                         fontWeight: FontWeight.bold,
                         color: AppColors.primary,
                       ),
@@ -208,7 +209,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                 bottom: 5,
                 right: 5,
                 child: Container(
-                  padding: const EdgeInsets.all(10),
+                  padding: EdgeInsets.all(Helpers.isDesktop ? 10 : 6),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
@@ -219,7 +220,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: AppColors.white,
-                      width: 3,
+                      width: Helpers.isDesktop ? 3 : 2,
                     ),
                     boxShadow: [
                       BoxShadow(
@@ -229,20 +230,21 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                       ),
                     ],
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.camera_alt,
                     color: AppColors.white,
-                    size: 18,
+                    size: Helpers.isDesktop ? 18 : 14,
                   ),
                 ),
               ),
             ],
           ),
         ),
-        verticalSpace12,
+        SizedBox(height: Helpers.isDesktop ? 12 : 8),
         Text(
           'Tap to change logo',
-          style: f14RegularBlack.copyWith(
+          style:
+              (Helpers.isDesktop ? f14RegularBlack : f12RegularBlack).copyWith(
             color: AppColors.primary,
             fontWeight: FontWeight.w500,
           ),
@@ -253,24 +255,26 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
   }
 
   Widget _buildQrThemeSelector() {
+    final isMobile = !Helpers.isDesktop;
     return Column(
       children: [
         Text(
           'Table QR Theme',
-          style: f14BoldBlack.copyWith(color: Colors.grey),
+          style: (isMobile ? f12BoldBlack : f14BoldBlack)
+              .copyWith(color: Colors.grey),
         ),
-        verticalSpace12,
+        SizedBox(height: isMobile ? 8 : 12),
         Wrap(
-          spacing: 12,
-          runSpacing: 12,
+          spacing: isMobile ? 8 : 12,
+          runSpacing: isMobile ? 8 : 12,
           alignment: WrapAlignment.center,
           children: [
             // Custom Rainbow/Mix Button
             GestureDetector(
               onTap: () => _showColorPickerDialog(Get.context!),
               child: Container(
-                width: 50,
-                height: 50,
+                width: isMobile ? 40 : 50,
+                height: isMobile ? 40 : 50,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: const SweepGradient(
@@ -285,17 +289,18 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                       Colors.red,
                     ],
                   ),
-                  border: Border.all(color: AppColors.primary, width: 3),
+                  border: Border.all(
+                      color: AppColors.primary, width: isMobile ? 2 : 3),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.1),
-                      blurRadius: 8,
-                      offset: const Offset(0, 4),
+                      blurRadius: isMobile ? 4 : 8,
+                      offset: Offset(0, isMobile ? 2 : 4),
                     ),
                   ],
                 ),
-                child:
-                    const Icon(Icons.colorize, color: Colors.white, size: 24),
+                child: Icon(Icons.colorize,
+                    color: Colors.white, size: isMobile ? 18 : 24),
               ),
             ),
           ],
@@ -439,7 +444,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             textEditingController: usernameController,
             prefixIcon: Icons.restaurant,
           ),
-          verticalSpace20,
+          const SizedBox(height: 12),
           AppTextField(
             titleText: AppStrings.email,
             hintText: AppStrings.enterEmail,
@@ -448,7 +453,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             keyboardType: TextInputType.emailAddress,
           ),
         ],
-        verticalSpace20,
+        const SizedBox(height: 12),
         AppTextField(
           titleText: AppStrings.mobileNumber,
           hintText: AppStrings.enterMobileNumber,
@@ -487,45 +492,87 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               },
             ),
           if (isDesktop) horizontalSpace12,
-          PrimaryButton(
-            width: isDesktop ? 200 : double.infinity,
-            onPressed: () {
-              // Validate fields
-              if (usernameController.text.trim().isEmpty) {
-                Helpers.showSnackBar('Please enter restaurant name');
-                return;
-              }
-              if (emailController.text.trim().isEmpty) {
-                Helpers.showSnackBar('Please enter email');
-                return;
-              }
-              if (mobileController.text.trim().isEmpty) {
-                Helpers.showSnackBar('Please enter mobile number');
-                return;
-              }
+          if (isDesktop)
+            PrimaryButton(
+              width: 200,
+              onPressed: () {
+                // Validate fields
+                if (usernameController.text.trim().isEmpty) {
+                  Helpers.showSnackBar('Please enter restaurant name');
+                  return;
+                }
+                if (emailController.text.trim().isEmpty) {
+                  Helpers.showSnackBar('Please enter email');
+                  return;
+                }
+                if (mobileController.text.trim().isEmpty) {
+                  Helpers.showSnackBar('Please enter mobile number');
+                  return;
+                }
 
-              // Update user data in AuthController
-              final currentUser = authController.user.value;
-              if (currentUser != null) {
-                authController.user.value = User(
-                  id: currentUser.id,
-                  username: usernameController.text.trim(),
-                  email: emailController.text.trim(),
-                  mobile: mobileController.text.trim(),
-                  role: currentUser.role,
-                  createdAt: currentUser.createdAt,
-                  updatedAt: DateTime.now(),
-                );
-              }
+                // Update user data in AuthController
+                final currentUser = authController.user.value;
+                if (currentUser != null) {
+                  authController.user.value = User(
+                    id: currentUser.id,
+                    username: usernameController.text.trim(),
+                    email: emailController.text.trim(),
+                    mobile: mobileController.text.trim(),
+                    role: currentUser.role,
+                    createdAt: currentUser.createdAt,
+                    updatedAt: DateTime.now(),
+                  );
+                }
 
-              usernameController.dispose();
-              emailController.dispose();
-              mobileController.dispose();
-              Get.back();
-              Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
-            },
-            text: AppStrings.save,
-          ),
+                usernameController.dispose();
+                emailController.dispose();
+                mobileController.dispose();
+                Get.back();
+                Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
+              },
+              text: AppStrings.save,
+            )
+          else
+            Expanded(
+              child: PrimaryButton(
+                onPressed: () {
+                  // Validate fields
+                  if (usernameController.text.trim().isEmpty) {
+                    Helpers.showSnackBar('Please enter restaurant name');
+                    return;
+                  }
+                  if (emailController.text.trim().isEmpty) {
+                    Helpers.showSnackBar('Please enter email');
+                    return;
+                  }
+                  if (mobileController.text.trim().isEmpty) {
+                    Helpers.showSnackBar('Please enter mobile number');
+                    return;
+                  }
+
+                  // Update user data in AuthController
+                  final currentUser = authController.user.value;
+                  if (currentUser != null) {
+                    authController.user.value = User(
+                      id: currentUser.id,
+                      username: usernameController.text.trim(),
+                      email: emailController.text.trim(),
+                      mobile: mobileController.text.trim(),
+                      role: currentUser.role,
+                      createdAt: currentUser.createdAt,
+                      updatedAt: DateTime.now(),
+                    );
+                  }
+
+                  usernameController.dispose();
+                  emailController.dispose();
+                  mobileController.dispose();
+                  Get.back();
+                  Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
+                },
+                text: AppStrings.save,
+              ),
+            ),
         ],
       ),
     );
