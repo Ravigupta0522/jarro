@@ -724,5 +724,8 @@ class TableCardWidget extends GetWidget<TablesController> {
     controller.pricePerHourCtrl.text =
         latestTable.pricePerHour?.toString() ?? '';
     controller.selectedAmenities.assignAll(latestTable.amenities ?? []);
+
+    // Actually update the table status via API
+    controller.editTable(shouldNavigateBack: false);
   }
 }
