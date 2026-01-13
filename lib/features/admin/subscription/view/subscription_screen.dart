@@ -300,6 +300,7 @@ class SubscriptionCard extends StatefulWidget {
 
 class _SubscriptionCardState extends State<SubscriptionCard> {
   bool showAllFeatures = false;
+  bool _isHovering = false;
 
   @override
   Widget build(BuildContext context) {
@@ -310,106 +311,132 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
             ...?widget.planDetails?.yearlyLimitations?.map((e) => "❌ $e")
           ];
 
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 250),
-      curve: Curves.easeInOut,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color:
-              widget.isActive ? AppColors.successGreen : Colors.grey.shade200,
-          width: widget.isActive ? 3 : 1,
+    // Determine plan color based on type/status
+    Color planColor;
+    if (widget.isActive) {
+      planColor = AppColors.successGreen;
+    } else if (widget.plan.popular == true) {
+      planColor = AppColors.accentOrange;
+    } else if (widget.plan.type == AppStrings.yearly) {
+      planColor = AppColors.accentBlue;
+    } else {
+      planColor = AppColors.accentBlue;
+    }
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovering = true),
+      onExit: (_) => setState(() => _isHovering = false),
+      cursor: SystemMouseCursors.click,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeInOut,
+        transform: _isHovering && !widget.isActive
+            ? (Matrix4.identity()
+              ..translate(0.0, -10.0, 0.0)
+              ..scale(1.02))
+            : Matrix4.identity(),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: widget.isActive
+                ? AppColors.successGreen
+                : (_isHovering ? planColor : AppColors.primary),
+            width: widget.isActive ? 3 : (_isHovering ? 2 : 1),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: _isHovering && !widget.isActive
+                  ? planColor.withOpacity(0.3)
+                  : Colors.black.withOpacity(0.08),
+              blurRadius: _isHovering && !widget.isActive ? 24 : 12,
+              offset: Offset(0, _isHovering && !widget.isActive ? 12 : 6),
+            ),
+          ],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 12,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildHeader(),
-          verticalSpace10,
-          Text(widget.plan.name ?? "",
-              style: f20BoldBlack.copyWith(color: AppColors.accentPurple)),
-          verticalSpace5,
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: widget.plan.currency == AppStrings.currency
-                      ? "${AppStrings.rupee} "
-                      : "${widget.plan.currency}",
-                  style: f12RegularGrey.copyWith(
-                    decoration: TextDecoration.lineThrough,
-                  ),
-                ),
-                TextSpan(
-                  text: "${widget.plan.basePrice}  ",
-                  style: f12RegularGrey.copyWith(
-                    decoration: TextDecoration.lineThrough,
-                  ),
-                ),
-                const TextSpan(text: AppStrings.slash, style: f12SemiboldGrey),
-                TextSpan(
-                  text: widget.plan.duration ?? "",
-                  style: f12RegularGrey.copyWith(
-                    decoration: TextDecoration.lineThrough,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          verticalSpace5,
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: widget.plan.currency == AppStrings.currency
-                      ? "${AppStrings.rupee} "
-                      : "${widget.plan.currency} ",
-                  style: f24BoldGrey,
-                ),
-                TextSpan(
-                  text: "${widget.plan.price} ",
-                  style: f30BoldBlack.copyWith(color: AppColors.accentOrange),
-                ),
-                const TextSpan(text: AppStrings.slash, style: f20BoldGrey),
-                TextSpan(
-                  text: widget.plan.duration ?? "",
-                  style: f14RegularGrey,
-                ),
-              ],
-            ),
-          ),
-          verticalSpace10,
-          Text("${widget.plan.discountPercentage}% Off"),
-          verticalSpace5,
-          Text(widget.plan.billing ?? "", style: f14RegularGrey),
-          if (widget.plan.savings != null &&
-              widget.plan.savings!.isNotEmpty) ...[
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildHeader(),
+            verticalSpace10,
+            Text(widget.plan.name ?? "",
+                style: f20BoldBlack.copyWith(color: AppColors.accentPurple)),
             verticalSpace5,
-            Text(widget.plan.savings!, style: f14RegularGrey),
-          ],
-          const Divider(color: AppColors.grey400),
-          ...featureList(features),
-          if (!widget.isActive) ...[
-            verticalSpace20,
-            SizedBox(
-              width: double.infinity,
-              child: PrimaryButton(
-                  text: "Contact Us",
-                  onPressed: () {
-                    _showContactDialog(context);
-                  }),
+            RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text: widget.plan.currency == AppStrings.currency
+                        ? "${AppStrings.rupee} "
+                        : "${widget.plan.currency}",
+                    style: f12RegularGrey.copyWith(
+                      decoration: TextDecoration.lineThrough,
+                    ),
+                  ),
+                  TextSpan(
+                    text: "${widget.plan.basePrice}  ",
+                    style: f12RegularGrey.copyWith(
+                      decoration: TextDecoration.lineThrough,
+                    ),
+                  ),
+                  const TextSpan(
+                      text: AppStrings.slash, style: f12SemiboldGrey),
+                  TextSpan(
+                    text: widget.plan.duration ?? "",
+                    style: f12RegularGrey.copyWith(
+                      decoration: TextDecoration.lineThrough,
+                    ),
+                  ),
+                ],
+              ),
             ),
+            verticalSpace5,
+            RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text: widget.plan.currency == AppStrings.currency
+                        ? "${AppStrings.rupee} "
+                        : "${widget.plan.currency} ",
+                    style: f24BoldGrey,
+                  ),
+                  TextSpan(
+                    text: "${widget.plan.price} ",
+                    style: f30BoldBlack.copyWith(color: AppColors.accentOrange),
+                  ),
+                  const TextSpan(text: AppStrings.slash, style: f20BoldGrey),
+                  TextSpan(
+                    text: widget.plan.duration ?? "",
+                    style: f14RegularGrey,
+                  ),
+                ],
+              ),
+            ),
+            verticalSpace10,
+            Text("${widget.plan.discountPercentage}% Off"),
+            verticalSpace5,
+            Text(widget.plan.billing ?? "", style: f14RegularGrey),
+            if (widget.plan.savings != null &&
+                widget.plan.savings!.isNotEmpty) ...[
+              verticalSpace5,
+              Text(widget.plan.savings!, style: f14RegularGrey),
+            ],
+            const Divider(color: AppColors.grey400),
+            ...featureList(features),
+            if (!widget.isActive) ...[
+              verticalSpace20,
+              SizedBox(
+                width: double.infinity,
+                child: PrimaryButton(
+                    text: "Contact Us",
+                    onPressed: () {
+                      _showContactDialog(context);
+                    }),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

@@ -239,36 +239,97 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
     bool isSelected = false,
     double size = 27,
   }) {
+    return _DrawerMenuItem(
+      icon: icon,
+      text: text,
+      onTap: onTap,
+      isSelected: isSelected,
+      size: size,
+    );
+  }
+}
+
+class _DrawerMenuItem extends StatefulWidget {
+  final String icon;
+  final String text;
+  final Function() onTap;
+  final bool isSelected;
+  final double size;
+
+  const _DrawerMenuItem({
+    required this.icon,
+    required this.text,
+    required this.onTap,
+    required this.isSelected,
+    required this.size,
+  });
+
+  @override
+  State<_DrawerMenuItem> createState() => _DrawerMenuItemState();
+}
+
+class _DrawerMenuItemState extends State<_DrawerMenuItem> {
+  bool _isHovering = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final shouldShowHoverEffect = !widget.isSelected && _isHovering;
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          color: isSelected ? AppColors.primary : null,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-          child: Row(
-            children: [
-              SizedBox(
-                width: size,
-                height: size,
-                child: SvgPicture.asset(
-                  icon,
-                  width: size,
-                  height: size,
-                  fit: BoxFit.contain,
-                  colorFilter: isSelected
-                      ? const ColorFilter.mode(AppColors.white, BlendMode.srcIn)
-                      : null,
-                ),
+      child: MouseRegion(
+        onEnter: (_) => setState(() => _isHovering = true),
+        onExit: (_) => setState(() => _isHovering = false),
+        cursor: SystemMouseCursors.click,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          transform: shouldShowHoverEffect
+              ? (Matrix4.identity()..translate(4.0, 0.0, 0.0))
+              : Matrix4.identity(),
+          child: InkWell(
+            onTap: widget.onTap,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              color: widget.isSelected
+                  ? AppColors.primary
+                  : (shouldShowHoverEffect
+                      ? AppColors.primary.withOpacity(0.1)
+                      : null),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: widget.size,
+                    height: widget.size,
+                    child: SvgPicture.asset(
+                      widget.icon,
+                      width: widget.size,
+                      height: widget.size,
+                      fit: BoxFit.contain,
+                      colorFilter: widget.isSelected
+                          ? const ColorFilter.mode(
+                              AppColors.white, BlendMode.srcIn)
+                          : (shouldShowHoverEffect
+                              ? const ColorFilter.mode(
+                                  AppColors.primary, BlendMode.srcIn)
+                              : null),
+                    ),
+                  ),
+                  horizontalSpace10,
+                  Expanded(
+                    child: AnimatedDefaultTextStyle(
+                      duration: const Duration(milliseconds: 200),
+                      style: widget.isSelected
+                          ? f16SemiBoldWhite
+                          : (shouldShowHoverEffect
+                              ? f16BoldGrey.copyWith(color: AppColors.primary)
+                              : f16BoldGrey),
+                      child: Text(widget.text),
+                    ),
+                  )
+                ],
               ),
-              horizontalSpace10,
-              Expanded(
-                child: Text(
-                  text,
-                  style: isSelected ? f16SemiBoldWhite : f16BoldGrey,
-                ),
-              )
-            ],
+            ),
           ),
         ),
       ),

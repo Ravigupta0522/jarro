@@ -115,21 +115,14 @@ class ProfilePictureDialog extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    flex: 1,
-                    child: OutlinedActionButton(
-                        height: 50,
-                        label: "Cancel",
-                        onPressed: () => Navigator.pop(context)),
+                    child: PrimaryButton(
+                      onPressed: () async {
+                        await controller.uploadLogo();
+                        Get.back();
+                      },
+                      text: "Save Logo",
+                    ),
                   ),
-                  horizontalSpace12,
-                  Expanded(
-                      flex: 2,
-                      child: PrimaryButton(
-                          onPressed: () async {
-                            await controller.uploadLogo();
-                            Get.close(1);
-                          },
-                          text: "Save Logo")),
                 ],
               ),
             ],
