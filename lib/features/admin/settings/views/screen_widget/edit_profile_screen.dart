@@ -107,28 +107,36 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     TextEditingController emailController,
     TextEditingController mobileController,
   ) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: 280,
-          child: Column(
-            children: [
-              _buildLogoSection(authController),
-              verticalSpace30,
-              _buildQrThemeSelector(),
-            ],
-          ),
-        ),
-        horizontalSpace30,
-        Expanded(
-          child: _buildFormFields(
-            usernameController,
-            emailController,
-            mobileController,
-          ),
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Calculate responsive logo section width
+        // Use 30% of available width, but constrain between 200-320px
+        final logoWidth = (constraints.maxWidth * 0.3).clamp(200.0, 320.0);
+
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: logoWidth,
+              child: Column(
+                children: [
+                  _buildLogoSection(authController),
+                  verticalSpace30,
+                  _buildQrThemeSelector(),
+                ],
+              ),
+            ),
+            horizontalSpace30,
+            Expanded(
+              child: _buildFormFields(
+                usernameController,
+                emailController,
+                mobileController,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -154,158 +162,179 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
   }
 
   Widget _buildLogoSection(AuthController authController) {
-    return Column(
-      children: [
-        GestureDetector(
-          onTap: _showLogoUploadDialog,
-          child: Stack(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: AppColors.primary,
-                    width: 3,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primary.withOpacity(0.2),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Obx(() {
-                  final logoUrl = authController.restaurant.value?.logoUrl;
-                  if (logoUrl != null && logoUrl.isNotEmpty) {
-                    final imageUrl = logoUrl.startsWith('http')
-                        ? logoUrl
-                        : '${AppConstants.baseUrl}/$logoUrl';
-                    return CircleAvatar(
-                      radius: Helpers.isDesktop ? 45 : 35,
-                      backgroundColor: AppColors.grey200,
-                      backgroundImage: NetworkImage(imageUrl),
-                    );
-                  }
-                  return CircleAvatar(
-                    radius: Helpers.isDesktop ? 45 : 35,
-                    backgroundColor: AppColors.grey200,
-                    child: Text(
-                      authController.user.value?.username?.isNotEmpty == true
-                          ? authController.user.value!.username![0]
-                              .toUpperCase()
-                          : '',
-                      style: TextStyle(
-                        fontSize: Helpers.isDesktop ? 48 : 32,
-                        fontWeight: FontWeight.bold,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Calculate responsive avatar size based on available width
+        // Scale radius from 30px (min) to 50px (max) based on container width
+        final avatarRadius = (constraints.maxWidth * 0.15).clamp(30.0, 50.0);
+        final fontSize = avatarRadius * 0.9; // Font size proportional to radius
+        final cameraIconSize = (avatarRadius * 0.35).clamp(14.0, 20.0);
+
+        return Column(
+          children: [
+            GestureDetector(
+              onTap: _showLogoUploadDialog,
+              child: Stack(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
                         color: AppColors.primary,
+                        width: 3,
                       ),
-                    ),
-                  );
-                }),
-              ),
-              Positioned(
-                bottom: 5,
-                right: 5,
-                child: Container(
-                  padding: EdgeInsets.all(Helpers.isDesktop ? 10 : 6),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        AppColors.primary,
-                        AppColors.primary.withOpacity(0.8),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primary.withOpacity(0.2),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
                       ],
                     ),
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: AppColors.white,
-                      width: Helpers.isDesktop ? 3 : 2,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withOpacity(0.4),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
+                    child: Obx(() {
+                      final logoUrl = authController.restaurant.value?.logoUrl;
+                      if (logoUrl != null && logoUrl.isNotEmpty) {
+                        final imageUrl = logoUrl.startsWith('http')
+                            ? logoUrl
+                            : '${AppConstants.baseUrl}/$logoUrl';
+                        return CircleAvatar(
+                          radius: avatarRadius,
+                          backgroundColor: AppColors.grey200,
+                          backgroundImage: NetworkImage(imageUrl),
+                        );
+                      }
+                      return CircleAvatar(
+                        radius: avatarRadius,
+                        backgroundColor: AppColors.grey200,
+                        child: Text(
+                          authController.user.value?.username?.isNotEmpty ==
+                                  true
+                              ? authController.user.value!.username![0]
+                                  .toUpperCase()
+                              : '',
+                          style: TextStyle(
+                            fontSize: fontSize,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      );
+                    }),
+                  ),
+                  Positioned(
+                    bottom: 5,
+                    right: 5,
+                    child: Container(
+                      padding: EdgeInsets.all(cameraIconSize * 0.5),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            AppColors.primary,
+                            AppColors.primary.withOpacity(0.8),
+                          ],
+                        ),
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: AppColors.white,
+                          width: 2.5,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.primary.withOpacity(0.4),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
-                    ],
+                      child: Icon(
+                        Icons.camera_alt,
+                        color: AppColors.white,
+                        size: cameraIconSize,
+                      ),
+                    ),
                   ),
-                  child: Icon(
-                    Icons.camera_alt,
-                    color: AppColors.white,
-                    size: Helpers.isDesktop ? 18 : 14,
-                  ),
-                ),
+                ],
               ),
-            ],
-          ),
-        ),
-        SizedBox(height: Helpers.isDesktop ? 12 : 8),
-        Text(
-          'Tap to change logo',
-          style:
-              (Helpers.isDesktop ? f14RegularBlack : f12RegularBlack).copyWith(
-            color: AppColors.primary,
-            fontWeight: FontWeight.w500,
-          ),
-          textAlign: TextAlign.center,
-        ),
-      ],
+            ),
+            SizedBox(height: Helpers.isDesktop ? 12 : 8),
+            Text(
+              'Tap to change logo',
+              style: (Helpers.isDesktop ? f14RegularBlack : f12RegularBlack)
+                  .copyWith(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w500,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        );
+      },
     );
   }
 
   Widget _buildQrThemeSelector() {
-    final isMobile = !Helpers.isDesktop;
-    return Column(
-      children: [
-        Text(
-          'Table QR Theme',
-          style: (isMobile ? f12BoldBlack : f14BoldBlack)
-              .copyWith(color: Colors.grey),
-        ),
-        SizedBox(height: isMobile ? 8 : 12),
-        Wrap(
-          spacing: isMobile ? 8 : 12,
-          runSpacing: isMobile ? 8 : 12,
-          alignment: WrapAlignment.center,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Calculate responsive button size based on available width
+        final buttonSize = (constraints.maxWidth * 0.18).clamp(35.0, 55.0);
+        final iconSize = (buttonSize * 0.45).clamp(16.0, 26.0);
+        final borderWidth = (buttonSize * 0.05).clamp(2.0, 3.0);
+
+        return Column(
           children: [
-            // Custom Rainbow/Mix Button
-            GestureDetector(
-              onTap: () => _showColorPickerDialog(Get.context!),
-              child: Container(
-                width: isMobile ? 40 : 50,
-                height: isMobile ? 40 : 50,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: const SweepGradient(
-                    colors: [
-                      Colors.red,
-                      Colors.orange,
-                      Colors.yellow,
-                      Colors.green,
-                      Colors.blue,
-                      Colors.indigo,
-                      Colors.purple,
-                      Colors.red,
-                    ],
-                  ),
-                  border: Border.all(
-                      color: AppColors.primary, width: isMobile ? 2 : 3),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
-                      blurRadius: isMobile ? 4 : 8,
-                      offset: Offset(0, isMobile ? 2 : 4),
-                    ),
-                  ],
-                ),
-                child: Icon(Icons.colorize,
-                    color: Colors.white, size: isMobile ? 18 : 24),
+            Text(
+              'Table QR Theme',
+              style: f14BoldBlack.copyWith(
+                fontSize: (buttonSize * 0.25).clamp(11.0, 14.0),
+                color: Colors.grey,
               ),
             ),
+            SizedBox(height: buttonSize * 0.2),
+            Wrap(
+              spacing: buttonSize * 0.2,
+              runSpacing: buttonSize * 0.2,
+              alignment: WrapAlignment.center,
+              children: [
+                // Custom Rainbow/Mix Button
+                GestureDetector(
+                  onTap: () => _showColorPickerDialog(Get.context!),
+                  child: Container(
+                    width: buttonSize,
+                    height: buttonSize,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const SweepGradient(
+                        colors: [
+                          Colors.red,
+                          Colors.orange,
+                          Colors.yellow,
+                          Colors.green,
+                          Colors.blue,
+                          Colors.indigo,
+                          Colors.purple,
+                          Colors.red,
+                        ],
+                      ),
+                      border: Border.all(
+                          color: AppColors.primary, width: borderWidth),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.1),
+                          blurRadius: buttonSize * 0.15,
+                          offset: Offset(0, buttonSize * 0.08),
+                        ),
+                      ],
+                    ),
+                    child: Icon(Icons.colorize,
+                        color: Colors.white, size: iconSize),
+                  ),
+                ),
+              ],
+            ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 
@@ -411,13 +440,42 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     TextEditingController emailController,
     TextEditingController mobileController,
   ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (Helpers.isDesktop)
-          Row(
-            children: [
-              Expanded(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final availableWidth = constraints.maxWidth;
+        // Use column layout for smaller screens
+        final useColumnLayout = availableWidth < 600;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (Helpers.isDesktop && !useColumnLayout)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: AppTextField(
+                      titleText: 'Restaurant Name',
+                      hintText: 'Enter restaurant name',
+                      textEditingController: usernameController,
+                      prefixIcon: Icons.restaurant,
+                    ),
+                  ),
+                  horizontalSpace20,
+                  Expanded(
+                    child: AppTextField(
+                      titleText: AppStrings.email,
+                      hintText: AppStrings.enterEmail,
+                      textEditingController: emailController,
+                      prefixIcon: Icons.email,
+                      keyboardType: TextInputType.emailAddress,
+                    ),
+                  ),
+                ],
+              )
+            else ...[
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
                   titleText: 'Restaurant Name',
                   hintText: 'Enter restaurant name',
@@ -425,8 +483,9 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                   prefixIcon: Icons.restaurant,
                 ),
               ),
-              horizontalSpace20,
-              Expanded(
+              const SizedBox(height: 12),
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
                   titleText: AppStrings.email,
                   hintText: AppStrings.enterEmail,
@@ -436,32 +495,20 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                 ),
               ),
             ],
-          )
-        else ...[
-          AppTextField(
-            titleText: 'Restaurant Name',
-            hintText: 'Enter restaurant name',
-            textEditingController: usernameController,
-            prefixIcon: Icons.restaurant,
-          ),
-          const SizedBox(height: 12),
-          AppTextField(
-            titleText: AppStrings.email,
-            hintText: AppStrings.enterEmail,
-            textEditingController: emailController,
-            prefixIcon: Icons.email,
-            keyboardType: TextInputType.emailAddress,
-          ),
-        ],
-        const SizedBox(height: 12),
-        AppTextField(
-          titleText: AppStrings.mobileNumber,
-          hintText: AppStrings.enterMobileNumber,
-          textEditingController: mobileController,
-          prefixIcon: Icons.phone,
-          keyboardType: TextInputType.phone,
-        ),
-      ],
+            const SizedBox(height: 12),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: availableWidth),
+              child: AppTextField(
+                titleText: AppStrings.mobileNumber,
+                hintText: AppStrings.enterMobileNumber,
+                textEditingController: mobileController,
+                prefixIcon: Icons.phone,
+                keyboardType: TextInputType.phone,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 

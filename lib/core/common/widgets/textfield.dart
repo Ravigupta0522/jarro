@@ -112,8 +112,9 @@ class _AppTextFieldState extends State<AppTextField> {
 
   Widget _labelWithTextFormField() {
     return SizedBox(
-      width: Helpers.isDesktop ? 400 : double.infinity,
+      width: double.infinity,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _label(),
           verticalSpace10,
@@ -160,6 +161,9 @@ class _AppTextFieldState extends State<AppTextField> {
     return InputDecoration(
       focusColor: AppColors.white,
       counterText: '',
+      prefixIcon: widget.prefixIcon != null
+          ? Icon(widget.prefixIcon, color: AppColors.grey600)
+          : null,
       suffixIcon: _suffixWidget(),
       focusedBorder: _focusedBorder(),
       fillColor: widget.fillColor,
