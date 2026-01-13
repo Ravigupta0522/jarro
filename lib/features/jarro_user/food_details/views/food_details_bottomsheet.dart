@@ -89,6 +89,24 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.network(
+            menuItem.imageUrls?.isEmpty ?? true
+                ? Assets.icons.pizza.path
+                : menuItem.imageUrls!.first,
+            width: 50,
+            height: 50,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Container(
+              width: 50,
+              height: 50,
+              color: Colors.grey[300],
+              child: const Icon(Icons.image_not_supported),
+            ),
+          ),
+        ),
+        horizontalSpace12,
         Expanded(
           child: Text(menuItem.name ?? '', style: f22SemiboldBlack),
         ),
