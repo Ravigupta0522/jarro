@@ -55,22 +55,28 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
                             child: RichText(
                           text: TextSpan(
                             children: [
-                              TextSpan(
-                                text:
-                                    "${variant.label?.capitalizeFirstLetter()}",
-                                style:
-                                    f15BoldBlack.copyWith(color: Colors.black),
-                              ),
-                              const TextSpan(
-                                text: " / ",
-                                style: TextStyle(color: Colors.black),
-                              ),
-                              TextSpan(
-                                text:
-                                    "${variant.quantityDesc?.capitalizeFirstLetter()}",
-                                style:
-                                    f15BoldBlack.copyWith(color: Colors.grey),
-                              ),
+                              if (variant.label != null &&
+                                  variant.label!.isNotEmpty)
+                                TextSpan(
+                                  text: variant.label!.capitalizeFirstLetter(),
+                                  style: f15BoldBlack.copyWith(
+                                      color: Colors.black),
+                                ),
+                              if (variant.label != null &&
+                                  variant.label!.isNotEmpty &&
+                                  variant.quantityDesc != null &&
+                                  variant.quantityDesc!.isNotEmpty) ...[
+                                const TextSpan(
+                                  text: " / ",
+                                  style: TextStyle(color: Colors.black),
+                                ),
+                                TextSpan(
+                                  text: variant.quantityDesc!
+                                      .capitalizeFirstLetter(),
+                                  style:
+                                      f15BoldBlack.copyWith(color: Colors.grey),
+                                ),
+                              ],
                             ],
                           ),
                         )),

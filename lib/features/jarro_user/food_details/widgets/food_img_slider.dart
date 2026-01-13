@@ -56,7 +56,7 @@ class _FoodImageSliderState extends State<FoodImageSlider> {
         ClipRRect(
           borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
           child: SizedBox(
-            height: size.height * 0.4,
+            height: size.height * 0.25,
             width: double.infinity,
             child: PageView.builder(
               controller: _controller,

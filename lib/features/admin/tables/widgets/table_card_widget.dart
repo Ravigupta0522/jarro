@@ -558,7 +558,7 @@ class TableCardWidget extends GetWidget<TablesController> {
             mainAxisSize: MainAxisSize.min,
             children: [
               // Title
-              Text(
+              const Text(
                 'Pick a custom color',
                 style: f20BoldBlack,
                 textAlign: TextAlign.center,
@@ -599,7 +599,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                         ),
                         foregroundColor: AppColors.black,
                       ),
-                      child: Text(AppStrings.cancel, style: f14BoldBlack),
+                      child: const Text(AppStrings.cancel, style: f14BoldBlack),
                     ),
                   ),
                   horizontalSpace12,
@@ -617,7 +617,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: Text('Select', style: f14BoldWhite),
+                      child: const Text('Select', style: f14BoldWhite),
                     ),
                   ),
                 ],

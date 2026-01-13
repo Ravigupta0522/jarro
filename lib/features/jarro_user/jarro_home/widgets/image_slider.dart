@@ -47,14 +47,18 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
     final size = MediaQuery.of(context).size;
     final banners = widget.banners;
 
+    // Responsive height calculation to prevent overflow
     double sliderHeight;
     if (Helpers.isMobile) {
-      sliderHeight = 140;
+      sliderHeight = 160; // Fixed height for mobile
     } else if (Helpers.isDesktop) {
-      sliderHeight = size.height * 0.30;
+      sliderHeight = size.height * 0.28; // 28% for desktop
     } else {
-      sliderHeight = size.height * 0.20;
+      sliderHeight = size.height * 0.22; // 22% for tablet
     }
+
+    // Ensure minimum and maximum constraints
+    sliderHeight = sliderHeight.clamp(140.0, 400.0);
 
     return Stack(
       children: [
@@ -72,31 +76,62 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
               final bannerIndex = index % banners.length;
               final banner = banners[bannerIndex];
 
-              if (banner.startsWith('http')) {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.network(
-                      banner,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                    ),
+              final horizontalPadding = Helpers.isMobile ? 8.0 : 10.0;
+
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      // Background Image
+                      banner.startsWith('http')
+                          ? Image.network(
+                              banner,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Container(
+                                  color: AppColors.grey200,
+                                  child: const Center(
+                                    child: Icon(Icons.image_not_supported,
+                                        size: 50, color: AppColors.grey),
+                                  ),
+                                );
+                              },
+                            )
+                          : Image.asset(
+                              banner,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Container(
+                                  color: AppColors.grey200,
+                                  child: const Center(
+                                    child: Icon(Icons.image_not_supported,
+                                        size: 50, color: AppColors.grey),
+                                  ),
+                                );
+                              },
+                            ),
+                      // Gradient Overlay
+                      Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [
+                              Colors.black.withOpacity(0.6),
+                              Colors.transparent,
+                            ],
+                          ),
+                        ),
+                      ),
+                      // Promotional Text
+                      _buildPromoText(bannerIndex),
+                    ],
                   ),
-                );
-              } else {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: Image.asset(
-                      banner,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                    ),
-                  ),
-                );
-              }
+                ),
+              );
             },
           ),
         ),
@@ -126,5 +161,94 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
         ),
       ],
     );
+  }
+
+  Widget _buildPromoText(int bannerIndex) {
+    final promoData = _getPromoData(bannerIndex);
+    final isMobile = Helpers.isMobile;
+
+    return Positioned(
+      left: 20,
+      top: 0,
+      bottom: 0,
+      child: Container(
+        width: isMobile ? 180 : 300,
+        alignment: Alignment.centerLeft,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'JARRO',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: isMobile ? 24 : 36,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 2,
+                shadows: [
+                  Shadow(
+                    color: Colors.black.withOpacity(0.5),
+                    blurRadius: 8,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              promoData['title']!,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: isMobile ? 14 : 20,
+                fontWeight: FontWeight.w600,
+                shadows: [
+                  Shadow(
+                    color: Colors.black.withOpacity(0.5),
+                    blurRadius: 6,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              promoData['subtitle']!,
+              style: TextStyle(
+                color: Colors.white.withOpacity(0.9),
+                fontSize: isMobile ? 11 : 14,
+                fontWeight: FontWeight.w400,
+                shadows: [
+                  Shadow(
+                    color: Colors.black.withOpacity(0.5),
+                    blurRadius: 4,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Map<String, String> _getPromoData(int index) {
+    final banners = [
+      {
+        'title': 'JARRO Table Ordering',
+        'subtitle': 'Scan • Browse Menu • Order in seconds',
+      },
+      {
+        'title': 'Dine Smarter',
+        'subtitle': 'Skip waiting — order directly from your seat',
+      },
+      {
+        'title': 'Pay From Your Table',
+        'subtitle': 'Secure payments • instant confirmation',
+      },
+      {
+        'title': 'Kitchen Gets Order Instantly',
+        'subtitle': 'Faster service, better experience',
+      },
+    ];
+
+    return banners[index % banners.length];
   }
 }

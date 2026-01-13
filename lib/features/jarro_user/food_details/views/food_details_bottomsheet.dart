@@ -14,7 +14,9 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
     final size = MediaQuery.of(context).size;
 
     return Container(
-      height: size.height * 0.75,
+      constraints: BoxConstraints(
+        maxHeight: size.height * 0.6,
+      ),
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
@@ -24,10 +26,11 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
         children: [
           foodImageArea(size),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -38,6 +41,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                     menuVariants(),
                     verticalSpace10,
                     menuDescription(),
+                    verticalSpace20,
                   ],
                 ),
               ),
@@ -60,7 +64,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
               ? Image.asset(
                   Assets.icons.burger.path,
                   width: double.infinity,
-                  height: size.height * 0.3,
+                  height: size.height * 0.25,
                   fit: BoxFit.cover,
                 )
               : FoodImageSlider(imageUrls: menuItem.imageUrls),
@@ -113,17 +117,24 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                         child: RichText(
                       text: TextSpan(
                         children: [
-                          TextSpan(
-                            text: "${variant.label?.capitalizeFirstLetter()} ",
-                            style: f15BoldBlack.copyWith(color: Colors.black87),
-                          ),
-                          const TextSpan(
-                              text: AppStrings.slash, style: f15RegularGrey),
-                          TextSpan(
-                            text:
-                                " ${variant.quantityDesc?.capitalizeFirstLetter()}",
-                            style: f15BoldBlack.copyWith(color: Colors.grey),
-                          ),
+                          if (variant.label != null &&
+                              variant.label!.isNotEmpty)
+                            TextSpan(
+                              text: variant.label!.capitalizeFirstLetter(),
+                              style:
+                                  f15BoldBlack.copyWith(color: Colors.black87),
+                            ),
+                          if (variant.label != null &&
+                              variant.label!.isNotEmpty &&
+                              variant.quantityDesc != null &&
+                              variant.quantityDesc!.isNotEmpty) ...[
+                            const TextSpan(text: " / ", style: f15RegularGrey),
+                            TextSpan(
+                              text:
+                                  variant.quantityDesc!.capitalizeFirstLetter(),
+                              style: f15BoldBlack.copyWith(color: Colors.grey),
+                            ),
+                          ],
                         ],
                       ),
                     )),
