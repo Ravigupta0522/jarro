@@ -45,3 +45,4 @@ export 'package:vfoods/services/socket/user_socket_service.dart';
 export 'package:lottie/lottie.dart';
 export 'package:vfoods/core/common/widgets/empty_state_widget.dart';
 export 'package:vfoods/features/admin/manual_bill/views/widgets/compact_text_field.dart';
+export 'package:vfoods/core/common/widgets/hover_widget.dart';

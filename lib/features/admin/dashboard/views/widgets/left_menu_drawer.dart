@@ -249,7 +249,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   }
 }
 
-class _DrawerMenuItem extends StatefulWidget {
+class _DrawerMenuItem extends StatelessWidget {
   final String icon;
   final String text;
   final Function() onTap;
@@ -265,48 +265,38 @@ class _DrawerMenuItem extends StatefulWidget {
   });
 
   @override
-  State<_DrawerMenuItem> createState() => _DrawerMenuItemState();
-}
-
-class _DrawerMenuItemState extends State<_DrawerMenuItem> {
-  bool _isHovering = false;
-
-  @override
   Widget build(BuildContext context) {
-    final shouldShowHoverEffect = !widget.isSelected && _isHovering;
-
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: MouseRegion(
-        onEnter: (_) => setState(() => _isHovering = true),
-        onExit: (_) => setState(() => _isHovering = false),
-        cursor: SystemMouseCursors.click,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          transform: shouldShowHoverEffect
-              ? (Matrix4.identity()..translate(4.0, 0.0, 0.0))
-              : Matrix4.identity(),
-          child: InkWell(
-            onTap: widget.onTap,
+      child: HoverWidget(
+        onTap: onTap,
+        builder: (isHovered) {
+          final shouldShowHoverEffect = !isSelected && isHovered;
+
+          return AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            transform: shouldShowHoverEffect
+                ? (Matrix4.identity()..translate(4.0, 0.0, 0.0))
+                : Matrix4.identity(),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              color: widget.isSelected
+              color: isSelected
                   ? AppColors.primary
                   : (shouldShowHoverEffect
                       ? AppColors.primary.withOpacity(0.1)
-                      : null),
+                      : Colors.transparent),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
               child: Row(
                 children: [
                   SizedBox(
-                    width: widget.size,
-                    height: widget.size,
+                    width: size,
+                    height: size,
                     child: SvgPicture.asset(
-                      widget.icon,
-                      width: widget.size,
-                      height: widget.size,
+                      icon,
+                      width: size,
+                      height: size,
                       fit: BoxFit.contain,
-                      colorFilter: widget.isSelected
+                      colorFilter: isSelected
                           ? const ColorFilter.mode(
                               AppColors.white, BlendMode.srcIn)
                           : (shouldShowHoverEffect
@@ -319,19 +309,19 @@ class _DrawerMenuItemState extends State<_DrawerMenuItem> {
                   Expanded(
                     child: AnimatedDefaultTextStyle(
                       duration: const Duration(milliseconds: 200),
-                      style: widget.isSelected
+                      style: isSelected
                           ? f16SemiBoldWhite
                           : (shouldShowHoverEffect
                               ? f16BoldGrey.copyWith(color: AppColors.primary)
                               : f16BoldGrey),
-                      child: Text(widget.text),
+                      child: Text(text),
                     ),
                   )
                 ],
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

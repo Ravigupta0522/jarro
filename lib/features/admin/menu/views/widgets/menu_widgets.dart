@@ -110,7 +110,10 @@ class MenuWidget extends GetView<AppMenuController> {
 
           return Row(
             children: [
-              GestureDetector(
+              filterChip(
+                AppStrings.all,
+                controller.filterCategory.value == null,
+                count: totalCount,
                 onTap: () {
                   // Always allow clicking "All" to reset filters
                   if (controller.filterCategory.value != null) {
@@ -118,11 +121,6 @@ class MenuWidget extends GetView<AppMenuController> {
                     controller.applyFilters();
                   }
                 },
-                child: filterChip(
-                  AppStrings.all,
-                  controller.filterCategory.value == null,
-                  count: totalCount,
-                ),
               ),
               horizontalSpace10,
               Expanded(
@@ -138,7 +136,10 @@ class MenuWidget extends GetView<AppMenuController> {
 
                       return Padding(
                         padding: const EdgeInsets.only(right: 8.0),
-                        child: GestureDetector(
+                        child: filterChip(
+                          cat.name ?? '',
+                          isSelected,
+                          count: count,
                           onTap: () {
                             // Toggle behavior: if already selected, deselect (set to null)
                             // This will automatically make "All" selected
@@ -149,8 +150,6 @@ class MenuWidget extends GetView<AppMenuController> {
                             }
                             controller.applyFilters();
                           },
-                          child: filterChip(cat.name ?? '', isSelected,
-                              count: count),
                         ),
                       );
                     }).toList(),
@@ -184,7 +183,9 @@ class MenuWidget extends GetView<AppMenuController> {
 
                     return Padding(
                       padding: const EdgeInsets.only(right: 8.0),
-                      child: GestureDetector(
+                      child: filterChip(
+                        option,
+                        isSelected,
                         onTap: () {
                           if (isSelected) {
                             controller.filterAvailability.value = '';
@@ -194,7 +195,6 @@ class MenuWidget extends GetView<AppMenuController> {
 
                           controller.applyFilters();
                         },
-                        child: filterChip(option, isSelected),
                       ),
                     );
                   }).toList(),
@@ -207,46 +207,80 @@ class MenuWidget extends GetView<AppMenuController> {
     );
   }
 
-  Widget filterChip(String label, bool isSelected, {int? count}) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: isSelected ? AppColors.green : AppColors.grey200,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              color: isSelected ? AppColors.white : AppColors.black87,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ),
-        if (count != null)
-          Positioned(
-            top: -6,
-            right: -6,
-            child: Container(
-              padding: const EdgeInsets.all(5),
-              decoration: BoxDecoration(
-                color: AppColors.black87,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.white, width: 1.5),
-              ),
-              child: Text(
-                count.toString(),
-                style: const TextStyle(
-                  color: AppColors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
+  Widget filterChip(String label, bool isSelected,
+      {int? count, required VoidCallback onTap}) {
+    return HoverWidget(
+      onTap: onTap,
+      builder: (isHovered) {
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+          transform: isHovered
+              ? (Matrix4.identity()..translate(0.0, -4.0, 0.0))
+              : Matrix4.identity(),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: BoxDecoration(
+                  color: isSelected ? AppColors.green : AppColors.grey200,
+                  borderRadius: BorderRadius.circular(10),
+                  boxShadow: isHovered
+                      ? [
+                          BoxShadow(
+                            color: isSelected
+                                ? AppColors.green.withOpacity(0.4)
+                                : Colors.black12,
+                            blurRadius: 8,
+                            offset: const Offset(0, 4),
+                          )
+                        ]
+                      : [],
+                ),
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    color: isSelected ? AppColors.white : AppColors.black87,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
-            ),
+              if (count != null)
+                Positioned(
+                  top: -6,
+                  right: -6,
+                  child: Container(
+                    padding: const EdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                      color: AppColors.black87,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: AppColors.white, width: 1.5),
+                      boxShadow: isHovered
+                          ? [
+                              const BoxShadow(
+                                color: Colors.black26,
+                                blurRadius: 4,
+                                offset: Offset(0, 2),
+                              )
+                            ]
+                          : [],
+                    ),
+                    child: Text(
+                      count.toString(),
+                      style: const TextStyle(
+                        color: AppColors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
-      ],
+        );
+      },
     );
   }
 

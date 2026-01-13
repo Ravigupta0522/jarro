@@ -9,45 +9,62 @@ class MenuItemCard extends GetView<AppMenuController> {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedShimmer(
-      child: Container(
-        width: 270,
-        margin: const EdgeInsets.all(5),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(10),
-          boxShadow: const [
-            BoxShadow(color: Colors.black12, blurRadius: 4, spreadRadius: 1),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            img(),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  namePriceRow(),
-                  description(),
-                  verticalSpace5,
-                  preprationTime(),
-                  verticalSpace5,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      itemStatus(menuItem),
-                      editDeleteButton(),
-                    ],
-                  ),
-                ],
+    return HoverWidget(builder: (isHovered) {
+      return AnimatedShimmer(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+          transform: isHovered
+              ? (Matrix4.identity()..translate(0.0, -5.0, 0.0))
+              : Matrix4.identity(),
+          width: 270,
+          margin: const EdgeInsets.all(5),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(10),
+            boxShadow: [
+              BoxShadow(
+                color: isHovered
+                    ? AppColors.primary.withOpacity(0.1)
+                    : Colors.black12,
+                blurRadius: isHovered ? 12 : 4,
+                spreadRadius: isHovered ? 2 : 1,
+                offset: isHovered ? const Offset(0, 8) : const Offset(0, 0),
               ),
-            ),
-          ],
+            ],
+            border: isHovered
+                ? Border.all(color: AppColors.primary, width: 1.5)
+                : null,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              img(),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    namePriceRow(),
+                    description(),
+                    verticalSpace5,
+                    preprationTime(),
+                    verticalSpace5,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        itemStatus(menuItem),
+                        editDeleteButton(),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   Row preprationTime() {
@@ -123,16 +140,24 @@ class MenuItemCard extends GetView<AppMenuController> {
   Row editDeleteButton() {
     return Row(
       children: [
-        IconButton(
-          icon: const Icon(Icons.edit, size: 25, color: AppColors.primary),
-          onPressed: () {
+        HoverWidget(
+          onTap: () {
             controller.selectedMenu(menuItem);
             controller.onEditMenuTap();
           },
+          builder: (isHovered) => Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Icon(
+              Icons.edit,
+              size: isHovered ? 27 : 25,
+              color: isHovered
+                  ? AppColors.primary.withOpacity(0.7)
+                  : AppColors.primary,
+            ),
+          ),
         ),
-        IconButton(
-          icon: const Icon(Icons.delete, size: 25, color: AppColors.red),
-          onPressed: () {
+        HoverWidget(
+          onTap: () {
             Get.dialog(
               ConfirmationDialog(
                 onConfirm: () => controller.deleteMenu(menuItem),
@@ -140,6 +165,14 @@ class MenuItemCard extends GetView<AppMenuController> {
               ),
             );
           },
+          builder: (isHovered) => Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Icon(
+              Icons.delete,
+              size: isHovered ? 27 : 25,
+              color: isHovered ? AppColors.red.withOpacity(0.7) : AppColors.red,
+            ),
+          ),
         ),
       ],
     );

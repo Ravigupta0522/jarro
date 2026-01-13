@@ -20,30 +20,42 @@ class TableCardWidget extends GetWidget<TablesController> {
 
       final color = OrderStatusX.tableStatusColor(latestTable.status ?? '');
 
-      return Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: color.withOpacity(0.3), width: 2),
-          boxShadow: [
-            BoxShadow(
-              color: color.withOpacity(0.1),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
+      return HoverWidget(
+        builder: (isHovered) {
+          return AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            transform: isHovered
+                ? (Matrix4.identity()..translate(0.0, -5.0, 0.0))
+                : Matrix4.identity(),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: color.withOpacity(isHovered ? 0.8 : 0.3),
+                width: 2,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: color.withOpacity(isHovered ? 0.2 : 0.1),
+                  blurRadius: isHovered ? 16 : 12,
+                  offset: isHovered ? const Offset(0, 10) : const Offset(0, 4),
+                ),
+              ],
             ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeaderSection(latestTable),
-            verticalSpace16,
-            _buildTableInfoSection(),
-            verticalSpace16,
-            _buildActionButtons(),
-          ],
-        ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeaderSection(latestTable),
+                verticalSpace16,
+                _buildTableInfoSection(),
+                verticalSpace16,
+                _buildActionButtons(),
+              ],
+            ),
+          );
+        },
       );
     });
   }
@@ -159,30 +171,39 @@ class TableCardWidget extends GetWidget<TablesController> {
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
-          IconButton(
-            onPressed: () => controller.onEditTableTap(table),
-            icon: const Icon(
+          HoverWidget(
+            onTap: () => controller.onEditTableTap(table),
+            builder: (isHovered) => Icon(
               Icons.edit,
-              size: 20,
+              size: isHovered ? 22 : 20,
               weight: 15,
+              color: isHovered
+                  ? AppColors.primary.withOpacity(0.8)
+                  : AppColors.black.withOpacity(0.7),
             ),
           ),
           horizontalSpace8,
-          IconButton(
-            onPressed: _showDeleteConfirmation,
-            icon: const Icon(
+          HoverWidget(
+            onTap: _showDeleteConfirmation,
+            builder: (isHovered) => Icon(
               Icons.delete,
-              size: 20,
+              size: isHovered ? 22 : 20,
               weight: 15,
+              color: isHovered
+                  ? AppColors.red.withOpacity(0.8)
+                  : AppColors.black.withOpacity(0.7),
             ),
           ),
           const SizedBox(width: 8),
-          IconButton(
-            onPressed: _showQrCode,
-            icon: const Icon(
+          HoverWidget(
+            onTap: _showQrCode,
+            builder: (isHovered) => Icon(
               Icons.qr_code,
-              size: 20,
+              size: isHovered ? 22 : 20,
               weight: 15,
+              color: isHovered
+                  ? AppColors.green.withOpacity(0.8)
+                  : AppColors.black.withOpacity(0.7),
             ),
           ),
         ],
