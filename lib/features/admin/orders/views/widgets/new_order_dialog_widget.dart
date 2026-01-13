@@ -3,10 +3,15 @@ import 'package:vfoods/core/models/response_model/user_order/socket_order_model.
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/orders.dart';
 
-class NewOrderDialogWidget extends StatelessWidget {
+class NewOrderDialogWidget extends StatefulWidget {
   const NewOrderDialogWidget({super.key, required this.order});
   final SocketOrderModel order;
 
+  @override
+  State<NewOrderDialogWidget> createState() => _NewOrderDialogWidgetState();
+}
+
+class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
@@ -56,7 +61,7 @@ class NewOrderDialogWidget extends StatelessWidget {
 
                         // 📝 Title
                         Text(
-                          order.message ?? "New Order",
+                          widget.order.message ?? "New Order",
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 20,
@@ -82,7 +87,7 @@ class NewOrderDialogWidget extends StatelessWidget {
                                 style: f16BoldBlack,
                               ),
                               Text(
-                                "₹${order.totalAmount ?? 0}",
+                                "₹${widget.order.totalAmount ?? 0}",
                                 style: f16BoldBlack.copyWith(
                                     color: AppColors.green),
                               ),
@@ -98,17 +103,17 @@ class NewOrderDialogWidget extends StatelessWidget {
                           collapsedBackgroundColor: Colors.grey.shade100,
                           backgroundColor: Colors.grey.shade50,
                           title: Text(
-                              "View Products (${order.items?.length ?? 0})",
+                              "View Products (${widget.order.items?.length ?? 0})",
                               style: f16BoldGrey),
                           children: [
                             ListView.separated(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
-                              itemCount: order.items?.length ?? 0,
+                              itemCount: widget.order.items?.length ?? 0,
                               separatorBuilder: (_, __) =>
                                   const Divider(height: 1),
                               itemBuilder: (context, index) {
-                                var item = order.items![index];
+                                var item = widget.order.items![index];
 
                                 return ListTile(
                                   dense: true,
@@ -149,7 +154,7 @@ class NewOrderDialogWidget extends StatelessWidget {
                         onPressed: () {
                           Get.back();
                           Get.find<AdminOrderController>().updateOrderStatus(
-                              order.orderId!, OrderStatus.preparing);
+                              widget.order.orderId!, OrderStatus.preparing);
 
                           // Refresh orders to get complete data from backend
                           Get.find<AdminOrderController>()
@@ -174,7 +179,7 @@ class NewOrderDialogWidget extends StatelessWidget {
                         onPressed: () {
                           Get.back();
                           Get.find<AdminOrderController>().updateOrderStatus(
-                              order.orderId!, OrderStatus.cancelled);
+                              widget.order.orderId!, OrderStatus.cancelled);
 
                           // Refresh orders to get complete data from backend
                           Get.find<AdminOrderController>()

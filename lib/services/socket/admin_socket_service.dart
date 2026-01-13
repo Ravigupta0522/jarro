@@ -5,6 +5,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 // ignore: library_prefixes
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:vfoods/core/models/response_model/user_order/socket_order_model.dart';
+import 'package:vfoods/core/services/tts_notification_service.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/widgets/new_order_dialog_widget.dart';
 import 'package:vfoods/features/admin/admin_payments/controller/payments_controller.dart';
@@ -178,6 +179,17 @@ class AdminSocketService extends GetxService {
     final order = _orderQueue.removeFirst();
     log('📦 Processing order from queue. Remaining: ${_orderQueue.length}');
 
+    // Announce new order immediately with TTS
+    try {
+      if (Get.isRegistered<TtsNotificationService>()) {
+        Get.find<TtsNotificationService>().announceNewOrder(
+          tableNumber: order.tableId,
+        );
+      }
+    } catch (e) {
+      log('⚠️ TTS announcement failed: $e');
+    }
+
     // Set dialog flag
     isNewOrderDialogOpen.value = true;
 
@@ -234,6 +246,17 @@ class AdminSocketService extends GetxService {
     // Get the first payment from queue (FIFO)
     final socketPayment = _paymentQueue.removeFirst();
     log('💳 Processing payment from queue. Remaining: ${_paymentQueue.length}');
+
+    // Announce new payment immediately with TTS
+    try {
+      if (Get.isRegistered<TtsNotificationService>()) {
+        Get.find<TtsNotificationService>().announceNewPayment(
+          tableNumber: socketPayment.tableName,
+        );
+      }
+    } catch (e) {
+      log('⚠️ TTS announcement failed: $e');
+    }
 
     // Set dialog flag
     isNewPaymentDialogOpen.value = true;

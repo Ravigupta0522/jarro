@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/services/tts_notification_service.dart';
 import 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_button.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
@@ -34,6 +35,10 @@ class DashboardWidget extends GetView<DashboardController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // 🧪 TEST BUTTONS - Remove after testing
+                  // paymentSoundTesting(),
+
+                  verticalSpace15,
                   titleText("📦 Orders Status"),
                   verticalSpace5,
                   _ordersSection(),
@@ -48,6 +53,71 @@ class DashboardWidget extends GetView<DashboardController> {
                 ],
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Container paymentSoundTesting() {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.orange.shade50,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.orange.shade200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "🧪 TTS Test Buttons (Remove after testing)",
+            style: f14BoldBlack.copyWith(color: Colors.orange.shade900),
+          ),
+          verticalSpace10,
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    try {
+                      Get.find<TtsNotificationService>()
+                          .announceNewOrder(tableNumber: "5");
+                    } catch (e) {
+                      Helpers.showSnackBar("TTS Error: $e");
+                    }
+                  },
+                  icon: const Icon(Icons.shopping_bag),
+                  label: const Text("Test Order Sound"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.orange,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                ),
+              ),
+              horizontalSpace10,
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    try {
+                      Get.find<TtsNotificationService>().announceNewPayment(
+                        tableNumber: "7",
+                      );
+                    } catch (e) {
+                      Helpers.showSnackBar("TTS Error: $e");
+                    }
+                  },
+                  icon: const Icon(Icons.payment),
+                  label: const Text("Test Payment Sound"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
