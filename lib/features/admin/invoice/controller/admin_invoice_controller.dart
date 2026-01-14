@@ -585,4 +585,10 @@ class AdminInvoiceController extends GetxController {
       }
     }
   }
+
+  void viewExistingInvoice() {
+    if (order != null) {
+      Get.find<AdminOrderController>().handleInvoiceButtonClick(order!);
+    }
+  }
 }

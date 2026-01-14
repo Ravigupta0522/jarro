@@ -73,10 +73,12 @@ class InvoicePdfHelper {
                 'Email: $restaurantEmail',
                 style: const pw.TextStyle(fontSize: 9),
               ),
-              pw.Text(
-                'GST No: XXXXXXXXXXXX',
-                style: const pw.TextStyle(fontSize: 9),
-              ),
+              if (authController.paymentSettings.value?.gstNumber != null &&
+                  authController.paymentSettings.value!.gstNumber!.isNotEmpty)
+                pw.Text(
+                  'GST No: ${authController.paymentSettings.value!.gstNumber}',
+                  style: const pw.TextStyle(fontSize: 9),
+                ),
               pw.SizedBox(height: 8),
 
               // INVOICE Header
@@ -247,7 +249,7 @@ class InvoicePdfHelper {
                     pw.Expanded(
                       flex: 1,
                       child: pw.Text(
-                        '${invoice.items?.length ?? 0}',
+                        '${(invoice.items ?? []).fold<int>(0, (sum, item) => sum + (item.quantity ?? 0).toInt())}',
                         textAlign: pw.TextAlign.center,
                         style: pw.TextStyle(
                           fontSize: 11,

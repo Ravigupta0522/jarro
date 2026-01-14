@@ -76,10 +76,12 @@ class InvoiceReceiptPreview extends StatelessWidget {
               'Email: $restaurantEmail',
               style: const TextStyle(fontSize: 9),
             ),
-            const Text(
-              'GST No: XXXXXXXXXXXX',
-              style: TextStyle(fontSize: 9),
-            ),
+            if (authController.paymentSettings.value?.gstNumber != null &&
+                authController.paymentSettings.value!.gstNumber!.isNotEmpty)
+              Text(
+                'GST No: ${authController.paymentSettings.value!.gstNumber}',
+                style: const TextStyle(fontSize: 9),
+              ),
             const SizedBox(height: 8),
 
             // INVOICE Header
@@ -249,7 +251,7 @@ class InvoiceReceiptPreview extends StatelessWidget {
                   Expanded(
                     flex: 1,
                     child: Text(
-                      '${_mergeDuplicateInvoiceItems(invoice!.items ?? []).length}',
+                      '${_mergeDuplicateInvoiceItems(invoice!.items ?? []).fold<int>(0, (sum, item) => sum + (item.quantity ?? 0).toInt())}',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 11,

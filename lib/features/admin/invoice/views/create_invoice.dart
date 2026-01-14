@@ -35,7 +35,7 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             headerRow(),
-            verticalSpace10,
+            verticalSpace15,
             const CreateInvoiceHeader(),
             verticalSpace10,
             Row(
@@ -63,14 +63,24 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   }
 
   Row headerRow() {
-    return const Row(
+    final authController = Get.find<AuthController>();
+    final gstNumber = authController.paymentSettings.value?.gstNumber ?? '';
+
+    return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          'Tax Invoice',
-          style: f22SemiboldPrimary,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Tax Invoice',
+              style: f22SemiboldPrimary,
+            ),
+            if (gstNumber.isNotEmpty)
+              Text('GSTIN: $gstNumber', style: f14BoldGrey),
+          ],
         ),
-        CreateInvoiceButton(),
+        const CreateInvoiceButton(),
       ],
     );
   }

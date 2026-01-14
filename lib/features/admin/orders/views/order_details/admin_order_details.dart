@@ -41,6 +41,9 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   // ===================== HEADER =====================
   Widget _headerCard() {
     final order = controller.selectedOrder.value;
+    final authController = Get.find<AuthController>();
+    final gstNumber = authController.paymentSettings.value?.gstNumber;
+    final showGst = gstNumber != null && gstNumber.isNotEmpty;
 
     return card(
       child: Column(
@@ -81,6 +84,10 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                     Expanded(child: _customerCard()),
                     horizontalSpace12,
                     Expanded(child: _paymentCard()),
+                    if (showGst) ...[
+                      horizontalSpace12,
+                      Expanded(child: _gstCard(gstNumber)),
+                    ],
                   ],
                 )
               : Column(
@@ -90,6 +97,10 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                     _customerCard(),
                     verticalSpace10,
                     _paymentCard(),
+                    if (showGst) ...[
+                      verticalSpace10,
+                      _gstCard(gstNumber),
+                    ],
                   ],
                 ),
         ],
@@ -129,7 +140,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Order Status', style: f12RegularGrey),
+                const Text('Order Status', style: f12BoldGrey),
                 verticalSpace4,
                 Text(
                   getStatusDisplay(status),
@@ -160,6 +171,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   Widget _paymentCard() {
     final invoice = controller.selectedOrderInvoice.value;
     final order = controller.selectedOrder.value;
+    Get.find<AuthController>();
 
     final dynamic charges = invoice?.charges ?? order?.charges;
     final dynamic payment = invoice?.payment ?? order?.payment;
@@ -173,13 +185,17 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
         color: AppColors.grey100,
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Text('Payment Details', style: f12RegularGrey),
-          verticalSpace4,
-          Text("₹ ${charges?.grandTotal ?? 0}", style: f18BoldBlack),
-          verticalSpace4,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Payment Details', style: f12BoldGrey),
+              verticalSpace4,
+              Text("₹ ${charges?.grandTotal ?? 0}", style: f18BoldBlack),
+            ],
+          ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
@@ -190,6 +206,30 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
               isPaid ? 'Paid' : 'Pending',
               style: f12BoldWhite,
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ===================== GST CARD =====================
+  Widget _gstCard(String gstNumber) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.grey100,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('GST Number', style: f12BoldGrey),
+          verticalSpace4,
+          Text(
+            gstNumber,
+            style: f18BoldBlack.copyWith(fontSize: 14),
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
