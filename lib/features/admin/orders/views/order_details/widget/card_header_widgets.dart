@@ -41,7 +41,7 @@ Widget infoCard(
             children: [
               verticalSpace4,
               Text(title, style: f14BoldBlack),
-              Text(subtitle, style: f12RegularGrey),
+              Text(subtitle, style: f12BoldGrey),
             ],
           ),
         ),

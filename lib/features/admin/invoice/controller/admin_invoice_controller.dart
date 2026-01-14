@@ -88,7 +88,13 @@ class AdminInvoiceController extends GetxController {
     tableNumberCtrl.text =
         order?.tableId?.tableNumber?.capitalizeFirstLetter() ?? 'T01';
 
-    order?.items?.forEach((i) {
+    // Merge duplicate items before creating controllers
+    final mergedItems = _mergeDuplicateItems(order?.items ?? []);
+
+    // Update order items with merged items to keep UI in sync
+    order!.items = mergedItems;
+
+    for (var i in mergedItems) {
       final qty = i.quantity ?? 1;
       final price = i.priceAtOrderTime ?? 0;
       final total = qty * price;
@@ -98,7 +104,7 @@ class AdminInvoiceController extends GetxController {
       itemQtyCtrls.add(TextEditingController(text: qty.toString()));
       itemPriceCtrls.add(TextEditingController(text: price.toString()));
       itemTotalCtrls.add(TextEditingController(text: total.toString()));
-    });
+    }
 
     double serviceCharge = 0;
     double tableCharge = 0;
@@ -118,6 +124,39 @@ class AdminInvoiceController extends GetxController {
     discountCtrl.text = (order?.charges?.discount ?? 0).toString();
 
     updateCharges();
+  }
+
+  // Helper function to merge duplicate items (same name, variant, price)
+  List<Item> _mergeDuplicateItems(List<Item> items) {
+    if (items.isEmpty) return items;
+
+    Map<String, Item> mergedMap = {};
+
+    for (var item in items) {
+      // Create unique key based on name, variant, and price
+      final itemName = item.menuItemId?.name ?? item.name ?? '';
+      final key = '${itemName}_${item.variantLabel}_${item.priceAtOrderTime}';
+
+      if (mergedMap.containsKey(key)) {
+        // Item already exists, add quantities
+        final existing = mergedMap[key]!;
+        final newQuantity = (existing.quantity ?? 0) + (item.quantity ?? 0);
+
+        // Create updated item with combined quantity
+        mergedMap[key] = Item(
+          menuItemId: existing.menuItemId,
+          name: existing.name,
+          variantLabel: existing.variantLabel,
+          quantity: newQuantity,
+          priceAtOrderTime: existing.priceAtOrderTime,
+        );
+      } else {
+        // New item, add to map
+        mergedMap[key] = item;
+      }
+    }
+
+    return mergedMap.values.toList();
   }
 
   void updateItemTotal(int index) {
@@ -544,6 +583,12 @@ class AdminInvoiceController extends GetxController {
       if (!Helpers.isMobile) {
         Helpers.showSnackBar('Invoice downloaded');
       }
+    }
+  }
+
+  void viewExistingInvoice() {
+    if (order != null) {
+      Get.find<AdminOrderController>().handleInvoiceButtonClick(order!);
     }
   }
 }

@@ -76,10 +76,12 @@ class InvoiceReceiptPreview extends StatelessWidget {
               'Email: $restaurantEmail',
               style: const TextStyle(fontSize: 9),
             ),
-            const Text(
-              'GST No: XXXXXXXXXXXX',
-              style: TextStyle(fontSize: 9),
-            ),
+            if (authController.paymentSettings.value?.gstNumber != null &&
+                authController.paymentSettings.value!.gstNumber!.isNotEmpty)
+              Text(
+                'GST No: ${authController.paymentSettings.value!.gstNumber}',
+                style: const TextStyle(fontSize: 9),
+              ),
             const SizedBox(height: 8),
 
             // INVOICE Header
@@ -185,8 +187,8 @@ class InvoiceReceiptPreview extends StatelessWidget {
               ),
             ),
 
-            // Items
-            ...((invoice!.items ?? []).map((item) {
+            // Items - Merge duplicates before displaying
+            ...(_mergeDuplicateInvoiceItems(invoice!.items ?? []).map((item) {
               final qty = item.quantity ?? 0;
               final rate = item.priceAtOrderTime ?? 0;
               final total = qty * rate;
@@ -249,7 +251,7 @@ class InvoiceReceiptPreview extends StatelessWidget {
                   Expanded(
                     flex: 1,
                     child: Text(
-                      '${invoice!.items?.length ?? 0}',
+                      '${_mergeDuplicateInvoiceItems(invoice!.items ?? []).fold<int>(0, (sum, item) => sum + (item.quantity ?? 0).toInt())}',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 11,
@@ -380,5 +382,37 @@ class InvoiceReceiptPreview extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  // Helper function to merge duplicate items (same name, variant, price)
+  List<Item> _mergeDuplicateInvoiceItems(List<Item> items) {
+    if (items.isEmpty) return items;
+
+    Map<String, Item> mergedMap = {};
+
+    for (var item in items) {
+      // Create unique key based on name, variant, and price
+      final key = '${item.name}_${item.variantLabel}_${item.priceAtOrderTime}';
+
+      if (mergedMap.containsKey(key)) {
+        // Item already exists, add quantities
+        final existing = mergedMap[key]!;
+        final newQuantity = (existing.quantity ?? 0) + (item.quantity ?? 0);
+
+        // Create updated item with combined quantity
+        mergedMap[key] = Item(
+          name: existing.name,
+          variantLabel: existing.variantLabel,
+          quantity: newQuantity,
+          priceAtOrderTime: existing.priceAtOrderTime,
+          total: newQuantity * (existing.priceAtOrderTime ?? 0),
+        );
+      } else {
+        // New item, add to map
+        mergedMap[key] = item;
+      }
+    }
+
+    return mergedMap.values.toList();
   }
 }

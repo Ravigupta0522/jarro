@@ -19,7 +19,7 @@ class DashboardController extends GetxController {
       prmData = Uri.base.queryParameters['data'];
     } else {
       // comment this line to open admin panel
-      //prmData = '322023439939408761575399';
+      // prmData = '322023439939408761575399';
     }
     initializeController();
 
@@ -42,6 +42,7 @@ class DashboardController extends GetxController {
       Get.put(UserSocketService(), permanent: true);
     }
     Get.put(NotificationController(), permanent: true);
+    fetchInventory();
   }
 
   void fetchInventory() async {

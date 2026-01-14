@@ -1038,6 +1038,7 @@ class _ApiService implements ApiService {
     String? search,
     String? startDate,
     String? endDate,
+    String? parentOrderId,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -1048,6 +1049,7 @@ class _ApiService implements ApiService {
       r'search': search,
       r'startDate': startDate,
       r'endDate': endDate,
+      r'parentOrderId': parentOrderId,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

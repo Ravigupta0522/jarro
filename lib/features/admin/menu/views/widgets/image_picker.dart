@@ -310,13 +310,17 @@ class CustomImagePicker extends StatelessWidget {
                                   right: 4,
                                   child: GestureDetector(
                                     onTap: () {
-                                      if (isSingleSelection &&
-                                          selectedImages.isNotEmpty) {
-                                        final updatedImages = [
-                                          ...selectedImages
-                                        ];
-                                        updatedImages.removeAt(index);
-                                        onImagesChanged?.call(updatedImages);
+                                      if (isSingleSelection) {
+                                        // In single selection mode, check if it's existing or new
+                                        if (selectedImages.isNotEmpty) {
+                                          // It's a newly selected image
+                                          onImagesChanged?.call([]);
+                                        } else if (existingImageUrls
+                                            .isNotEmpty) {
+                                          // It's an existing image
+                                          existingImageUrls.clear();
+                                          onImagesChanged?.call([]);
+                                        }
                                       } else if (isExisting) {
                                         existingImageUrls.removeAt(index);
                                         // Notify with current selectedImages
