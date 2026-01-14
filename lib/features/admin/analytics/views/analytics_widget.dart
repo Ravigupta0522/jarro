@@ -353,7 +353,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
     final start = DateFormat('MMM d').format(range.start);
     final end = DateFormat('MMM d').format(range.end);
 
-    return InkWell(
+    return HoverWidget(
       onTap: () async {
         final picked = await showDateRangePicker(
           context: context,
@@ -375,43 +375,53 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
           controller.updateDateRange(picked);
         }
       },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: AppColors.primary.withOpacity(0.2),
-            width: 1.5,
+      builder: (isHovered) {
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          transform: isHovered
+              ? (Matrix4.identity()..scale(1.05))
+              : Matrix4.identity(),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: isHovered
+                  ? AppColors.primary
+                  : AppColors.primary.withOpacity(0.2),
+              width: 1.5,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: isHovered
+                    ? AppColors.primary.withOpacity(0.1)
+                    : Colors.black.withOpacity(0.08),
+                blurRadius: isHovered ? 16 : 12,
+                offset: isHovered ? const Offset(0, 6) : const Offset(0, 4),
+              ),
+            ],
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.08),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              LucideIcons.calendar,
-              size: 18,
-              color: AppColors.primary,
-            ),
-            const SizedBox(width: 8),
-            Text(
-              "$start - $end",
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                LucideIcons.calendar,
+                size: 18,
                 color: AppColors.primary,
               ),
-            ),
-          ],
-        ),
-      ),
+              const SizedBox(width: 8),
+              Text(
+                "$start - $end",
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.primary,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
