@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:vfoods/core/common/widgets/hover_widget.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 
@@ -56,7 +57,10 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
   }
 
   Widget _statusFilter() {
-    return Obx(() => PopupMenuButton<String>(
+    return Obx(() {
+      final statusFilter = controller.selectedStatusFilter.value;
+      return HoverWidget(
+        builder: (isHovered) => PopupMenuButton<String>(
           onSelected: controller.onStatusSelected,
           itemBuilder: (_) => [
             const PopupMenuItem(
@@ -75,44 +79,68 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
           ],
           child: _filterContainer(
             icon: Icons.filter_alt,
-            text: controller.selectedStatusFilter.value,
+            text: statusFilter,
+            isHovered: isHovered,
           ),
-        ));
+        ),
+      );
+    });
   }
 
   Widget _dateRangeFilter(BuildContext context) {
-    return Obx(() => GestureDetector(
-          onTap: () {
-            controller.searchFocusNode.unfocus();
-            controller.startDate.value.isNotEmpty
-                ? controller.clearDateRange()
-                : _openDatePicker(context);
-          },
-          child: _filterContainer(
-            icon: Icons.calendar_today,
-            text: controller.startDate.value.isEmpty
-                ? "Date Range"
-                : "${controller.formatDisplayDate(controller.startDate.value)} - "
-                    "${controller.formatDisplayDate(controller.endDate.value)}",
-            trailingIcon: controller.startDate.value.isEmpty
-                ? Icons.arrow_drop_down
-                : Icons.close,
-          ),
-        ));
+    return Obx(() {
+      final startDate = controller.startDate.value;
+      final endDate = controller.endDate.value;
+      final text = startDate.isEmpty
+          ? "Date Range"
+          : "${controller.formatDisplayDate(startDate)} - "
+              "${controller.formatDisplayDate(endDate)}";
+      final icon = startDate.isEmpty ? Icons.arrow_drop_down : Icons.close;
+
+      return HoverWidget(
+        onTap: () {
+          controller.searchFocusNode.unfocus();
+          startDate.isNotEmpty
+              ? controller.clearDateRange()
+              : _openDatePicker(context);
+        },
+        builder: (isHovered) => _filterContainer(
+          icon: Icons.calendar_today,
+          text: text,
+          trailingIcon: icon,
+          isHovered: isHovered,
+        ),
+      );
+    });
   }
 
   Widget _filterContainer({
     required IconData icon,
     required String text,
     IconData trailingIcon = Icons.arrow_drop_down,
+    bool isHovered = false,
   }) {
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
       height: Helpers.isMobile ? 36 : 40,
       padding: const EdgeInsets.symmetric(horizontal: 12),
+      transform: isHovered
+          ? (Matrix4.identity()..translate(0.0, -2.0, 0.0))
+          : Matrix4.identity(),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.primary),
+        border: Border.all(
+            color: isHovered ? AppColors.primary : AppColors.primary),
         borderRadius: BorderRadius.circular(8),
         color: AppColors.white,
+        boxShadow: isHovered
+            ? [
+                BoxShadow(
+                  color: AppColors.primary.withOpacity(0.2),
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                )
+              ]
+            : [],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
