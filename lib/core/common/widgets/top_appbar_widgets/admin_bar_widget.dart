@@ -18,27 +18,36 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
           // Back button
           if (_shouldShowBackButton()) ...[
             Builder(
-              builder: (context) => IconButton(
-                icon: Icon(
-                  Icons.arrow_back_ios,
-                  color: AppColors.primary,
-                  size: Helpers.isMobile ? 20 : 24,
-                ),
-                onPressed: () {
+              builder: (context) => HoverWidget(
+                onTap: () {
                   if (Navigator.of(context).canPop()) {
                     Navigator.of(context).pop();
                   } else {
                     Get.back();
                   }
                 },
-                // Proper touch target for mobile (48x48 minimum)
-                padding: Helpers.isMobile
-                    ? const EdgeInsets.all(12)
-                    : const EdgeInsets.all(8),
-                constraints: Helpers.isMobile
-                    ? const BoxConstraints(minWidth: 48, minHeight: 48)
-                    : const BoxConstraints(minWidth: 40, minHeight: 40),
-                tooltip: 'Back',
+                builder: (isHovered) {
+                  return AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    alignment: Alignment.center,
+                    padding: Helpers.isMobile
+                        ? const EdgeInsets.all(12)
+                        : const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color:
+                          isHovered ? Colors.grey.shade100 : Colors.transparent,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    transform: isHovered && !Helpers.isMobile
+                        ? (Matrix4.identity()..scale(1.1))
+                        : Matrix4.identity(),
+                    child: Icon(
+                      Icons.arrow_back_ios,
+                      color: AppColors.primary,
+                      size: Helpers.isMobile ? 20 : 24,
+                    ),
+                  );
+                },
               ),
             ),
             if (!Helpers.isMobile) horizontalSpace12,

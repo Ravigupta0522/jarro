@@ -58,10 +58,6 @@ class TablesWidget extends GetView<TablesController> {
 
   Widget _buildTableList() {
     return Obx(() {
-      if (controller.loading.value) {
-        return Center(child: Helpers.getLoadingWidget());
-      }
-
       if (controller.tableList.isEmpty) {
         return EmptyStateWidget(
           imagePath: Assets.icons.emptyTables.path,

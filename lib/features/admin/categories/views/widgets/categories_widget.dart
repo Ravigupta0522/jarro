@@ -22,9 +22,7 @@ class CategoriesWidget extends GetView<CategoriesController> {
                   Expanded(
                     child: SingleChildScrollView(
                       child: Obx(() {
-                        if (controller.loading.value) {
-                          return Helpers.getLoadingWidget();
-                        } else if (controller.categories.isEmpty) {
+                        if (controller.categories.isEmpty) {
                           return EmptyStateWidget(
                             imagePath: Assets.icons.emptyState.path,
                             title: 'No Categories Found',

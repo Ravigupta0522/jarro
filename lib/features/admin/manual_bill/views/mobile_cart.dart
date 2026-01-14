@@ -98,45 +98,51 @@ class MobileCartScreen extends GetView<ManualBillController> {
 
                         // Variant Chip (if exists)
                         if (item.variant != null)
-                          GestureDetector(
+                          HoverWidget(
                             onTap: () => controller.onCartVariantChange(item),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: AppColors.primary.withOpacity(0.1),
-                                borderRadius: BorderRadius.circular(4),
-                                border: Border.all(
-                                  color: AppColors.primary.withOpacity(0.3),
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    item.variant!.label!
-                                        .capitalizeFirstLetter(),
-                                    style: f12RegularGrey.copyWith(
-                                      color: AppColors.primary,
-                                      fontSize: 10,
-                                    ),
+                            builder: (isHovered) {
+                              return Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: isHovered
+                                      ? AppColors.primary.withOpacity(0.2)
+                                      : AppColors.primary.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(4),
+                                  border: Border.all(
+                                    color: isHovered
+                                        ? AppColors.primary
+                                        : AppColors.primary.withOpacity(0.3),
                                   ),
-                                  horizontalSpace2,
-                                  if ((controller.menuList
-                                              .firstWhereOrNull(
-                                                  (m) => m.id == item.id)
-                                              ?.variants
-                                              ?.length ??
-                                          0) >
-                                      1)
-                                    const Icon(
-                                      Icons.arrow_drop_down,
-                                      size: 12,
-                                      color: AppColors.primary,
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      item.variant!.label!
+                                          .capitalizeFirstLetter(),
+                                      style: f12RegularGrey.copyWith(
+                                        color: AppColors.primary,
+                                        fontSize: 10,
+                                      ),
                                     ),
-                                ],
-                              ),
-                            ),
+                                    horizontalSpace2,
+                                    if ((controller.menuList
+                                                .firstWhereOrNull(
+                                                    (m) => m.id == item.id)
+                                                ?.variants
+                                                ?.length ??
+                                            0) >
+                                        1)
+                                      const Icon(
+                                        Icons.arrow_drop_down,
+                                        size: 12,
+                                        color: AppColors.primary,
+                                      ),
+                                  ],
+                                ),
+                              );
+                            },
                           ),
                       ],
                     ),

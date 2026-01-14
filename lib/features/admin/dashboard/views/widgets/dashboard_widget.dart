@@ -30,6 +30,9 @@ class DashboardWidget extends GetView<DashboardController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Smart Order Overview
+                  _buildSectionTitle("Order Overview"),
+                  const SizedBox(height: 40),
                   _ordersSection(),
                   Helpers.isDesktop ? verticalSpace30 : verticalSpace20,
                   _buildSectionTitle("Inventory Snapshot"),
@@ -52,11 +55,7 @@ class DashboardWidget extends GetView<DashboardController> {
   Widget _buildSectionTitle(String title, {String? subtitle}) {
     return Text(
       title,
-      style: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
-        color: Colors.black87,
-      ),
+      style: f20BoldBlack,
     );
   }
 
@@ -146,14 +145,74 @@ class DashboardWidget extends GetView<DashboardController> {
     required VoidCallback onTap,
     IconData? icon,
   }) {
-    return _OrderCardHover(
-      title: title,
-      subtitle: subtitle,
-      count: count,
-      gradient: gradient,
-      width: width,
+    return HoverWidget(
       onTap: onTap,
-      icon: icon,
+      builder: (isHovered) {
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          transform: isHovered
+              ? (Matrix4.identity()..scale(1.02))
+              : Matrix4.identity(),
+          width: width,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            gradient: gradient,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(isHovered ? 0.2 : 0.1),
+                blurRadius: isHovered ? 12 : 8,
+                offset: isHovered ? const Offset(0, 6) : const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: f16BoldWhite,
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: const Icon(
+                      Icons.arrow_upward,
+                      color: Colors.white,
+                      size: 14,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                count,
+                style: const TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                subtitle,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Colors.white.withOpacity(0.9),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -226,13 +285,60 @@ class DashboardWidget extends GetView<DashboardController> {
     required Color borderColor,
     required VoidCallback onTap,
   }) {
-    return _InventoryCardHover(
-      icon: icon,
-      count: count,
-      label: label,
-      width: width,
-      borderColor: borderColor,
+    return HoverWidget(
       onTap: onTap,
+      builder: (isHovered) {
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          transform: isHovered
+              ? (Matrix4.identity()..scale(1.02))
+              : Matrix4.identity(),
+          width: width,
+          padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: borderColor, width: 2),
+            boxShadow: isHovered
+                ? [
+                    BoxShadow(
+                      color: borderColor.withOpacity(0.2),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    )
+                  ]
+                : [],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                size: 32,
+                color: Colors.grey.shade700,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                count,
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Colors.grey.shade600,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -242,34 +348,48 @@ class DashboardWidget extends GetView<DashboardController> {
     required String orders,
     required String bgImageUrl,
   }) {
-    return Container(
-      width: 160,
-      margin: const EdgeInsets.only(right: 16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        image: DecorationImage(
-          image: NetworkImage(bgImageUrl),
-          fit: BoxFit.cover,
-          colorFilter:
-              const ColorFilter.mode(AppColors.black38, BlendMode.darken),
-        ),
-        boxShadow: const [BoxShadow(color: AppColors.black12, blurRadius: 6)],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: f16BoldWhite),
-            verticalSpace4,
-            Text(orders, style: f13BoldWhite),
-          ],
-        ),
-      ),
+    return HoverWidget(
+      builder: (isHovered) {
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          transform: isHovered
+              ? (Matrix4.identity()..scale(1.05))
+              : Matrix4.identity(),
+          width: 160,
+          margin: const EdgeInsets.only(right: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            image: DecorationImage(
+              image: NetworkImage(bgImageUrl),
+              fit: BoxFit.cover,
+              colorFilter:
+                  const ColorFilter.mode(AppColors.black38, BlendMode.darken),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: isHovered ? Colors.black26 : AppColors.black12,
+                blurRadius: isHovered ? 12 : 6,
+                offset: isHovered ? const Offset(0, 6) : const Offset(0, 0),
+              )
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: f16BoldWhite),
+                verticalSpace4,
+                Text(orders, style: f13BoldWhite),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
