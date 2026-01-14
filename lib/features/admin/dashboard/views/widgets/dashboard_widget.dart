@@ -30,13 +30,9 @@ class DashboardWidget extends GetView<DashboardController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Welcome header
-                  _buildWelcomeHeader(),
-                  const SizedBox(height: 40),
-
                   // Smart Order Overview
-                  _buildSectionTitle("Smart Order Overview"),
-                  const SizedBox(height: 20),
+                  _buildSectionTitle("Order Overview"),
+                  const SizedBox(height: 40),
                   _ordersSection(),
                   const SizedBox(height: 40),
 
@@ -60,110 +56,10 @@ class DashboardWidget extends GetView<DashboardController> {
     );
   }
 
-  Widget _buildWelcomeHeader() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              "Welcome, hardoi_kitchen",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              "owner@hardoikitchen.com",
-              style: TextStyle(
-                fontSize: 13,
-                color: Colors.grey.shade600,
-              ),
-            ),
-          ],
-        ),
-        Row(
-          children: [
-            HoverWidget(
-              builder: (isHovered) {
-                return AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  transform: isHovered
-                      ? (Matrix4.identity()..scale(1.1))
-                      : Matrix4.identity(),
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.grey.shade200),
-                    boxShadow: isHovered
-                        ? [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
-                              blurRadius: 8,
-                              offset: const Offset(0, 4),
-                            )
-                          ]
-                        : [],
-                  ),
-                  child: Icon(Icons.notifications_outlined,
-                      size: 20, color: Colors.grey.shade700),
-                );
-              },
-            ),
-            const SizedBox(width: 12),
-            HoverWidget(
-              builder: (isHovered) {
-                return AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  transform: isHovered
-                      ? (Matrix4.identity()..scale(1.1))
-                      : Matrix4.identity(),
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF2C7A7B),
-                    borderRadius: BorderRadius.circular(8),
-                    boxShadow: isHovered
-                        ? [
-                            BoxShadow(
-                              color: const Color(0xFF2C7A7B).withOpacity(0.4),
-                              blurRadius: 8,
-                              offset: const Offset(0, 4),
-                            )
-                          ]
-                        : [],
-                  ),
-                  child: const Center(
-                    child: Text(
-                      "H",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
   Widget _buildSectionTitle(String title, {String? subtitle}) {
     return Text(
       title,
-      style: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w600,
-        color: Colors.black87,
-      ),
+      style: f20BoldBlack,
     );
   }
 
@@ -290,11 +186,7 @@ class DashboardWidget extends GetView<DashboardController> {
                   Expanded(
                     child: Text(
                       title,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.white,
-                      ),
+                      style: f16BoldWhite,
                     ),
                   ),
                   Container(

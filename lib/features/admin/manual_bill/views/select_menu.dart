@@ -126,9 +126,6 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
   Widget _buildMenuGrid() {
     return Obx(() {
       // Show loading indicator while fetching menu
-      if (controller.loading.value) {
-        return Center(child: Helpers.getLoadingWidget());
-      }
 
       if (controller.menuList.isEmpty) {
         return const Center(child: Text("No items found"));

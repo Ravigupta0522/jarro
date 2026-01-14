@@ -38,10 +38,6 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                 ),
                 Expanded(
                   child: Obx(() {
-                    if (controller.loading.value) {
-                      return Center(child: Helpers.getLoadingWidget());
-                    }
-
                     if (controller.tableList.isEmpty) {
                       return const Center(child: Text("No table found"));
                     }

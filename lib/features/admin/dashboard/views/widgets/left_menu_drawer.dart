@@ -31,7 +31,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
       height: Helpers.height,
       width: 200,
       decoration: const BoxDecoration(
-        color: AppColors.white,
+        color: const Color(0xFF1F2937),
         boxShadow: [
           BoxShadow(
             color: AppColors.black33,
@@ -227,7 +227,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
       },
       child: const Padding(
         padding: EdgeInsets.only(left: 15, top: 10),
-        child: Text(AppStrings.logo, style: f30BoldBlack),
+        child: Text(AppStrings.logo, style: f30BoldWhite),
       ),
     );
   }
@@ -273,54 +273,123 @@ class _DrawerMenuItem extends StatelessWidget {
         builder: (isHovered) {
           final shouldShowHoverEffect = !isSelected && isHovered;
 
-          return AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            transform: shouldShowHoverEffect
-                ? (Matrix4.identity()..translate(4.0, 0.0, 0.0))
-                : Matrix4.identity(),
-            child: AnimatedContainer(
+          return LayoutBuilder(builder: (context, constraints) {
+            return AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              color: isSelected
-                  ? AppColors.primary
-                  : (shouldShowHoverEffect
-                      ? AppColors.primary.withOpacity(0.1)
-                      : Colors.transparent),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-              child: Row(
+              transform: shouldShowHoverEffect
+                  ? (Matrix4.identity()..translate(4.0, 0.0, 0.0))
+                  : Matrix4.identity(),
+              child: Stack(
                 children: [
-                  SizedBox(
-                    width: size,
-                    height: size,
-                    child: SvgPicture.asset(
-                      icon,
-                      width: size,
-                      height: size,
-                      fit: BoxFit.contain,
-                      colorFilter: isSelected
-                          ? const ColorFilter.mode(
-                              AppColors.white, BlendMode.srcIn)
-                          : (shouldShowHoverEffect
-                              ? const ColorFilter.mode(
-                                  AppColors.primary, BlendMode.srcIn)
-                              : null),
+                  // 1. Hover Sweep Effect (Background)
+                  if (!isSelected)
+                    Positioned(
+                      left: 0,
+                      top: 0,
+                      bottom: 0,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeOutCubic,
+                        width: shouldShowHoverEffect ? constraints.maxWidth : 0,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.white.withOpacity(0.04), // Lighter start
+                              Colors.white.withOpacity(0.12), // Brighter end
+                            ],
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                          ),
+                          borderRadius: const BorderRadius.only(
+                            topRight: Radius.circular(30),
+                            bottomRight: Radius.circular(30),
+                          ),
+                        ),
+                      ),
+                    ),
+
+                  // 2. Selected State Background
+                  if (isSelected)
+                    Positioned.fill(
+                      child: Container(
+                        color: AppColors.primary,
+                      ),
+                    ),
+
+                  // 3. Content
+                  Padding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+                    child: Row(
+                      children: [
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          curve: Curves.easeOutBack, // Bouncy scale
+                          width: size + 12,
+                          height: size + 12,
+                          transform: shouldShowHoverEffect
+                              ? (Matrix4.identity()..scale(1.05))
+                              : Matrix4.identity(),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            curve: Curves.easeOut, // Safe for shadow
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              gradient: shouldShowHoverEffect
+                                  ? const LinearGradient(
+                                      colors: [
+                                        AppColors.primary,
+                                        AppColors.brandPurple
+                                      ],
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                    )
+                                  : null,
+                              borderRadius: BorderRadius.circular(12),
+                              boxShadow: shouldShowHoverEffect
+                                  ? [
+                                      BoxShadow(
+                                        color:
+                                            AppColors.primary.withOpacity(0.3),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 4),
+                                      )
+                                    ]
+                                  : [],
+                            ),
+                            child: SvgPicture.asset(
+                              icon,
+                              fit: BoxFit.contain,
+                              colorFilter: ColorFilter.mode(
+                                  isSelected || shouldShowHoverEffect
+                                      ? AppColors.white
+                                      : AppColors.grey300,
+                                  BlendMode.srcIn),
+                            ),
+                          ),
+                        ),
+                        horizontalSpace10,
+                        Expanded(
+                          child: AnimatedDefaultTextStyle(
+                            duration: const Duration(milliseconds: 200),
+                            style: isSelected
+                                ? f16SemiBoldWhite
+                                : (shouldShowHoverEffect
+                                    ? f16SemiBoldWhite.copyWith(
+                                        color: Colors
+                                            .white) // Bright white on hover
+                                    : f16SemiBoldWhite.copyWith(
+                                        color: AppColors.grey300)),
+                            child: Text(text),
+                          ),
+                        )
+                      ],
                     ),
                   ),
-                  horizontalSpace10,
-                  Expanded(
-                    child: AnimatedDefaultTextStyle(
-                      duration: const Duration(milliseconds: 200),
-                      style: isSelected
-                          ? f16SemiBoldWhite
-                          : (shouldShowHoverEffect
-                              ? f16BoldGrey.copyWith(color: AppColors.primary)
-                              : f16BoldGrey),
-                      child: Text(text),
-                    ),
-                  )
                 ],
               ),
-            ),
-          );
+            );
+          });
         },
       ),
     );
