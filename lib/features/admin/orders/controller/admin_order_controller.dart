@@ -15,6 +15,7 @@ class AdminOrderController extends GetxController {
 
   final RxList<AdminOrder> orders = <AdminOrder>[].obs;
   final Rx<AdminOrder?> selectedOrder = Rx<AdminOrder?>(null);
+  final Rx<Invoice?> selectedOrderInvoice = Rx<Invoice?>(null);
 
   final RxBool isLoading = false.obs;
   final RxString errorMessage = "".obs;
@@ -259,6 +260,9 @@ class AdminOrderController extends GetxController {
           log('   ✅ Found matching invoice: ${invoice.id}');
           order.invoiceId = invoice.id;
 
+          // Store the full invoice object for UI use
+          selectedOrderInvoice.value = Invoice.fromJson(invoice.toJson());
+
           final index = orders.indexWhere((o) => o.id == order.id);
           if (index != -1) {
             orders[index] = order;
@@ -275,6 +279,7 @@ class AdminOrderController extends GetxController {
           // No matching invoice found for this specific order
           log('   ❌ No matching invoice found for order: $orderIdToCheck');
           order.invoiceId = null;
+          selectedOrderInvoice.value = null;
 
           final index = orders.indexWhere((o) => o.id == order.id);
           if (index != -1) {
@@ -291,11 +296,13 @@ class AdminOrderController extends GetxController {
       } else {
         log('   ❌ No invoices found for this user');
         order.invoiceId = null;
+        selectedOrderInvoice.value = null;
         return null;
       }
     } catch (e) {
       log("❌ checkInvoiceExists error: $e");
       order.invoiceId = null;
+      selectedOrderInvoice.value = null;
       return null;
     }
   }
@@ -329,6 +336,10 @@ class AdminOrderController extends GetxController {
 
             // Convert to Invoice type
             final invoice = Invoice.fromJson(matchingInvoice.toJson());
+
+            // Update controller state
+            selectedOrderInvoice.value = invoice;
+
             final invoiceResponseData = CreateInvoicesResponse(
               message: 'Invoice fetched successfully',
               invoice: invoice,

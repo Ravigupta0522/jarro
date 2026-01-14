@@ -26,8 +26,19 @@ class UserPaymentController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _calculateTotalAmount();
     _loadPaymentStatus();
+
+    // Listen to order history changes and recalculate total
+    ever(orderHistoryController.orderHistory, (_) {
+      _calculateTotalAmount();
+    });
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    // Calculate total after controller is ready and order history is loaded
+    _calculateTotalAmount();
   }
 
   /// Load saved payment status from storage
@@ -62,13 +73,92 @@ class UserPaymentController extends GetxController {
   /// Calculate total amount from order history
   void _calculateTotalAmount() {
     if (orderHistoryController.orderHistory.isNotEmpty) {
-      final latestOrder = orderHistoryController.orderHistory.first;
-      totalAmount.value = latestOrder.charges?.grandTotal ?? 0.0;
+      // Sum all pending/active orders (pending, preparing, ready)
+      double total = 0.0;
+      int orderCount = 0;
+
+      if (kDebugMode) {
+        print(
+            "💰 Calculating payment total from ${orderHistoryController.orderHistory.length} orders");
+      }
+
+      for (var order in orderHistoryController.orderHistory) {
+        // Include orders that are:
+        // 1. Pending, preparing, or ready (active orders)
+        // 2. Delivered but not yet paid
+        bool shouldInclude = false;
+
+        if (order.status == OrderStatus.pending ||
+            order.status == OrderStatus.preparing ||
+            order.status == OrderStatus.ready) {
+          shouldInclude = true;
+        } else if (order.status == OrderStatus.delivered) {
+          // Include delivered orders that haven't been paid
+          final paymentStatus = order.payment?.status?.toLowerCase();
+          if (paymentStatus == null ||
+              paymentStatus == 'pending' ||
+              paymentStatus == 'unpaid' ||
+              paymentStatus == '') {
+            shouldInclude = true;
+          }
+        }
+
+        if (shouldInclude) {
+          // Use grandTotal if available, otherwise calculate from items
+          double orderTotal = order.charges?.grandTotal ?? 0.0;
+
+          // Fallback: If grandTotal is 0 or null, calculate from items
+          if (orderTotal == 0.0 &&
+              order.items != null &&
+              order.items!.isNotEmpty) {
+            if (kDebugMode) {
+              print(
+                  "⚠️ Order ${order.orderNumber} has grandTotal=0, calculating from items");
+            }
+            for (var item in order.items!) {
+              final itemPrice = item.priceAtOrderTime ?? 0.0;
+              final itemQuantity = item.quantity ?? 0;
+              orderTotal += (itemPrice * itemQuantity);
+              if (kDebugMode) {
+                print(
+                    "   Item: price=$itemPrice, qty=$itemQuantity, subtotal=${itemPrice * itemQuantity}");
+              }
+            }
+          }
+
+          if (kDebugMode) {
+            print(
+                "✅ Order ${order.orderNumber} (${order.status?.label}, payment: ${order.payment?.status}): ₹$orderTotal");
+          }
+          total += orderTotal;
+          orderCount++;
+        } else {
+          if (kDebugMode) {
+            print(
+                "⏭️ Skipping Order ${order.orderNumber} (${order.status?.label}, payment: ${order.payment?.status})");
+          }
+        }
+      }
+
+      if (kDebugMode) {
+        print("💰 Total payment amount: ₹$total (from $orderCount orders)");
+      }
+      totalAmount.value = total;
     } else {
+      if (kDebugMode) {
+        print("⚠️ No orders in history, checking socket order");
+      }
       // Fallback: Use socket order if order history is empty
       final socketOrder = UserSocketService.instance.currentOrder.value;
       if (socketOrder != null) {
         totalAmount.value = (socketOrder.amount ?? 0).toDouble();
+        if (kDebugMode) {
+          print("💰 Using socket order amount: ₹${totalAmount.value}");
+        }
+      } else {
+        if (kDebugMode) {
+          print("❌ No socket order available, total = ₹0");
+        }
       }
     }
   }

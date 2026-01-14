@@ -112,6 +112,18 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
     final items = order.items ?? [];
     final charges = order.charges;
 
+    // Calculate order total with fallback
+    double orderTotal = charges?.grandTotal ?? 0.0;
+
+    // Fallback: If grandTotal is 0 or null, calculate from items
+    if (orderTotal == 0.0 && items.isNotEmpty) {
+      for (var item in items) {
+        final itemPrice = item.priceAtOrderTime ?? 0.0;
+        final itemQuantity = item.quantity ?? 0;
+        orderTotal += (itemPrice * itemQuantity);
+      }
+    }
+
     return buildCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,7 +167,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             children: [
               const Text("Order Total", style: f16BoldBlack),
               Text(
-                "₹${charges?.grandTotal?.toStringAsFixed(1) ?? '0'}",
+                "₹${orderTotal.toStringAsFixed(1)}",
                 style: f16BoldBlack.copyWith(color: AppColors.green),
               ),
             ],

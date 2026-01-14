@@ -158,9 +158,13 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
 
   // ===================== PAYMENT =====================
   Widget _paymentCard() {
-    final charges = controller.selectedOrder.value?.charges;
-    final paymentStatus =
-        controller.selectedOrder.value?.payment?.status?.toString() ?? '';
+    final invoice = controller.selectedOrderInvoice.value;
+    final order = controller.selectedOrder.value;
+
+    final dynamic charges = invoice?.charges ?? order?.charges;
+    final dynamic payment = invoice?.payment ?? order?.payment;
+
+    final paymentStatus = payment?.status?.toString() ?? '';
     final isPaid = paymentStatus.toLowerCase() == 'paid';
 
     return Container(

@@ -126,7 +126,7 @@ class UserFoodCard extends GetView<UserOrderController> {
   /// ---------- Food Title ----------
   Widget _foodTitle() {
     return Text(
-      menuItem.name?.capitalize ?? "",
+      menuItem.name?.capitalizeFirstLetter() ?? "",
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: const TextStyle(
@@ -166,7 +166,7 @@ class UserFoodCard extends GetView<UserOrderController> {
         ),
         horizontalSpace5,
         Text(
-          "(${firstVariant.label})",
+          "(${firstVariant.label?.capitalizeFirstLetter() ?? ''})",
           style: f12BoldGrey,
         ),
       ],

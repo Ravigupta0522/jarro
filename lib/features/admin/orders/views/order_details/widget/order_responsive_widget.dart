@@ -63,7 +63,11 @@ Widget specialInstructionsCard(AdminOrderController controller) {
 
 // ===================== ORDER ITEMS =====================
 Widget _orderItemsCard(AdminOrderController controller) {
-  final items = controller.selectedOrder.value?.items ?? [];
+  // Use invoice items if available, otherwise fallback to order items
+  final invoiceItems = controller.selectedOrderInvoice.value?.items;
+  final orderItems = controller.selectedOrder.value?.items ?? [];
+
+  final items = invoiceItems ?? orderItems;
 
   return card(
     child: Column(
@@ -111,7 +115,10 @@ Widget orderItemRow(item) {
         Expanded(
           flex: 3,
           child: Text(
-            item.menuItemId?.name ?? '',
+            // Handle both AdminOrder item (menuItemId object) and Invoice item (name string)
+            (item.menuItemId is String ? item.name : item.menuItemId?.name) ??
+                item.name ??
+                '',
             style: f14SemiboldBlack,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -162,8 +169,13 @@ Widget _rightColumn(AdminOrderController controller) {
 }
 
 Widget _chargesCard(AdminOrderController controller) {
-  final charges = controller.selectedOrder.value?.charges;
-  final applied = charges?.appliedCharges ?? [];
+  // Use invoice charges if available
+  final invoiceCharges = controller.selectedOrderInvoice.value?.charges;
+  final orderCharges = controller.selectedOrder.value?.charges;
+
+  final dynamic charges = invoiceCharges ?? orderCharges;
+
+  final applied = (charges?.appliedCharges ?? []) as List;
 
   return card(
     child: Column(

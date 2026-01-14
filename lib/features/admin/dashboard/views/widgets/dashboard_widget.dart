@@ -1,5 +1,4 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/dashboard/views/widgets/dashboard_button.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
 import 'package:vfoods/features/admin/orders/orders.dart';
@@ -20,30 +19,37 @@ class DashboardWidget extends GetView<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: const Color(0xFFF8F9FA),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 10,
-              ),
+              padding: const EdgeInsets.all(24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  titleText("📦 Orders Status"),
-                  verticalSpace5,
+                  // Welcome header
+                  _buildWelcomeHeader(),
+                  const SizedBox(height: 40),
+
+                  // Smart Order Overview
+                  _buildSectionTitle("Smart Order Overview"),
+                  const SizedBox(height: 20),
                   _ordersSection(),
-                  verticalSpace15,
-                  titleText("📦 Inventory"),
-                  verticalSpace5,
+                  const SizedBox(height: 40),
+
+                  // Inventory Snapshot
+                  _buildSectionTitle("Inventory Snapshot"),
+                  const SizedBox(height: 20),
                   _inventorySection(),
-                  verticalSpace15,
-                  titleText("🔥 Popular This Month"),
-                  verticalSpace5,
+                  const SizedBox(height: 40),
+
+                  // Top Selling Items
+                  _buildSectionTitle("Top Selling Items",
+                      subtitle: "Best performers"),
+                  const SizedBox(height: 20),
                   _popularItemsSection(),
                 ],
               ),
@@ -54,8 +60,77 @@ class DashboardWidget extends GetView<DashboardController> {
     );
   }
 
-  Widget titleText(String title) {
-    return Text(title, style: f18BoldBlack);
+  Widget _buildWelcomeHeader() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "Welcome, hardoi_kitchen",
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                color: Colors.black87,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              "owner@hardoikitchen.com",
+              style: TextStyle(
+                fontSize: 13,
+                color: Colors.grey.shade600,
+              ),
+            ),
+          ],
+        ),
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.grey.shade200),
+              ),
+              child: Icon(Icons.notifications_outlined,
+                  size: 20, color: Colors.grey.shade700),
+            ),
+            const SizedBox(width: 12),
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: const Color(0xFF2C7A7B),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Center(
+                child: Text(
+                  "H",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSectionTitle(String title, {String? subtitle}) {
+    return Text(
+      title,
+      style: const TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: Colors.black87,
+      ),
+    );
   }
 
   Widget _ordersSection() {
@@ -63,15 +138,24 @@ class DashboardWidget extends GetView<DashboardController> {
       final counts = Get.find<AdminOrderController>().orderCounts.value;
 
       return LayoutBuilder(builder: (context, constraints) {
+        double cardWidth = Helpers.isMobile
+            ? (constraints.maxWidth - 16) / 2
+            : (constraints.maxWidth - 48) / 4;
+
         return Wrap(
           spacing: 16,
           runSpacing: 16,
           children: [
-            DashboardButton(
-              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-              iconPath: Assets.svg.newOrder.path,
-              itemCount: counts?.ready.toString() ?? "0",
-              itemName: AppStrings.newOrder,
+            _buildOrderCard(
+              title: "New Orders Today",
+              subtitle: "New Orders",
+              count: counts?.ready.toString() ?? "0",
+              gradient: const LinearGradient(
+                colors: [Color(0xFF3D4A5C), Color(0xFF4A5B7C)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              width: cardWidth,
               onTap: () {
                 controller.selectedScreen(HomeScreenType.order);
                 Get.to(
@@ -80,18 +164,52 @@ class DashboardWidget extends GetView<DashboardController> {
                 );
               },
             ),
-            DashboardButton(
-              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-              iconPath: Assets.svg.addOrder.path,
-              itemCount: counts?.pending.toString() ?? "0",
-              itemName: AppStrings.pendingOrders,
+            _buildOrderCard(
+              title: "Orders in Kitchen",
+              subtitle: "Order in Kitchen",
+              count: counts?.pending.toString() ?? "0",
+              gradient: const LinearGradient(
+                colors: [Color(0xFFE67E50), Color(0xFFF39C6B)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              width: cardWidth,
               onTap: () {},
             ),
-            DashboardButton(
-              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-              iconPath: Assets.svg.delivered.path,
-              itemCount: counts?.delivered.toString() ?? "0",
-              itemName: AppStrings.deliveredOrders,
+            _buildOrderCard(
+              title: "Completed Orders",
+              subtitle: "Completed List",
+              count: counts?.delivered.toString() ?? "0",
+              gradient: const LinearGradient(
+                colors: [Color(0xFF8B7FC4), Color(0xFFA598D9)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              width: cardWidth,
+              onTap: () {},
+            ),
+            _buildOrderCard(
+              title: "Pending Orders",
+              subtitle: "Pending List",
+              count: "0",
+              gradient: const LinearGradient(
+                colors: [Color(0xFF4CAF50), Color(0xFF66BB6A)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              width: cardWidth,
+              onTap: () {},
+            ),
+            _buildOrderCard(
+              title: "Delivered Orders",
+              subtitle: "Delivered List",
+              count: counts?.delivered.toString() ?? "0",
+              gradient: const LinearGradient(
+                colors: [Color(0xFF42A5F5), Color(0xFF64B5F6)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              width: cardWidth,
               onTap: () {},
             ),
           ],
@@ -100,21 +218,103 @@ class DashboardWidget extends GetView<DashboardController> {
     });
   }
 
+  Widget _buildOrderCard({
+    required String title,
+    required String subtitle,
+    required String count,
+    required LinearGradient gradient,
+    required double width,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        width: width,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          gradient: gradient,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 8,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: const Icon(
+                    Icons.arrow_upward,
+                    color: Colors.white,
+                    size: 14,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Text(
+              count,
+              style: const TextStyle(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              subtitle,
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.white.withOpacity(0.9),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   /// 🔹 Inventory Section
   Widget _inventorySection() {
     return Obx(() {
       final data = controller.inventoryData.value;
 
       return LayoutBuilder(builder: (context, constraints) {
+        double cardWidth =
+            Helpers.isMobile ? (constraints.maxWidth - 32) / 3 : 140;
+
         return Wrap(
           spacing: 16,
           runSpacing: 16,
           children: [
-            DashboardButton(
-              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-              iconPath: Assets.svg.categories.path,
-              itemCount: "${data?.totalCategories ?? 0}",
-              itemName: AppStrings.categories,
+            _buildInventoryCard(
+              icon: Icons.category_outlined,
+              count: "${data?.totalCategories ?? 0}",
+              label: "Categories",
+              width: cardWidth,
+              borderColor: const Color(0xFFFF9800),
               onTap: () {
                 controller.selectedScreen(HomeScreenType.categories);
                 Get.to(
@@ -123,11 +323,12 @@ class DashboardWidget extends GetView<DashboardController> {
                 );
               },
             ),
-            DashboardButton(
-              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-              iconPath: Assets.svg.foodProducts.path,
-              itemCount: "${data?.totalMenuItems ?? 0}",
-              itemName: AppStrings.menuItems,
+            _buildInventoryCard(
+              icon: Icons.restaurant_menu,
+              count: "${data?.totalMenuItems ?? 0}",
+              label: "Menu Items",
+              width: cardWidth,
+              borderColor: const Color(0xFF9C27B0),
               onTap: () {
                 controller.selectedScreen(HomeScreenType.menu);
                 Get.to(
@@ -136,11 +337,12 @@ class DashboardWidget extends GetView<DashboardController> {
                 );
               },
             ),
-            DashboardButton(
-              width: Helpers.isMobile ? (constraints.maxWidth - 16) / 2 : 200,
-              iconPath: Assets.svg.tables.path,
-              itemCount: "${data?.totalTables ?? 0}",
-              itemName: AppStrings.tables,
+            _buildInventoryCard(
+              icon: Icons.table_bar_outlined,
+              count: "${data?.totalTables ?? 0}",
+              label: "Tables",
+              width: cardWidth,
+              borderColor: const Color(0xFF2196F3),
               onTap: () {
                 controller.selectedScreen(HomeScreenType.tables);
                 Get.to(
@@ -153,6 +355,57 @@ class DashboardWidget extends GetView<DashboardController> {
         );
       });
     });
+  }
+
+  Widget _buildInventoryCard({
+    required IconData icon,
+    required String count,
+    required String label,
+    required double width,
+    required Color borderColor,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        width: width,
+        padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: borderColor, width: 2),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              icon,
+              size: 32,
+              color: Colors.grey.shade700,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              count,
+              style: const TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.grey.shade600,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// 🔹 Popular Item Card
@@ -200,18 +453,38 @@ class DashboardWidget extends GetView<DashboardController> {
 
       if (topItems.isEmpty) {
         return Container(
-          height: 120,
+          height: 200,
+          padding: const EdgeInsets.all(32),
           decoration: BoxDecoration(
-            color: Colors.grey.shade100,
-            borderRadius: BorderRadius.circular(12),
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
           child: Center(
-            child: Text(
-              'No popular items yet',
-              style: TextStyle(
-                color: Colors.grey.shade500,
-                fontSize: 14,
-              ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.restaurant_outlined,
+                  size: 48,
+                  color: Colors.grey.shade300,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'No sales data yet',
+                  style: TextStyle(
+                    color: Colors.grey.shade600,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
             ),
           ),
         );
