@@ -239,38 +239,89 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
     bool isSelected = false,
     double size = 27,
   }) {
+    return _DrawerMenuItem(
+      icon: icon,
+      text: text,
+      onTap: onTap,
+      isSelected: isSelected,
+      size: size,
+    );
+  }
+}
+
+class _DrawerMenuItem extends StatelessWidget {
+  final String icon;
+  final String text;
+  final Function() onTap;
+  final bool isSelected;
+  final double size;
+
+  const _DrawerMenuItem({
+    required this.icon,
+    required this.text,
+    required this.onTap,
+    required this.isSelected,
+    required this.size,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: InkWell(
+      child: HoverWidget(
         onTap: onTap,
-        child: Container(
-          color: isSelected ? AppColors.primary : null,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-          child: Row(
-            children: [
-              SizedBox(
-                width: size,
-                height: size,
-                child: SvgPicture.asset(
-                  icon,
-                  width: size,
-                  height: size,
-                  fit: BoxFit.contain,
-                  colorFilter: isSelected
-                      ? const ColorFilter.mode(AppColors.white, BlendMode.srcIn)
-                      : null,
-                ),
+        builder: (isHovered) {
+          final shouldShowHoverEffect = !isSelected && isHovered;
+
+          return AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            transform: shouldShowHoverEffect
+                ? (Matrix4.identity()..translate(4.0, 0.0, 0.0))
+                : Matrix4.identity(),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              color: isSelected
+                  ? AppColors.primary
+                  : (shouldShowHoverEffect
+                      ? AppColors.primary.withOpacity(0.1)
+                      : Colors.transparent),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: size,
+                    height: size,
+                    child: SvgPicture.asset(
+                      icon,
+                      width: size,
+                      height: size,
+                      fit: BoxFit.contain,
+                      colorFilter: isSelected
+                          ? const ColorFilter.mode(
+                              AppColors.white, BlendMode.srcIn)
+                          : (shouldShowHoverEffect
+                              ? const ColorFilter.mode(
+                                  AppColors.primary, BlendMode.srcIn)
+                              : null),
+                    ),
+                  ),
+                  horizontalSpace10,
+                  Expanded(
+                    child: AnimatedDefaultTextStyle(
+                      duration: const Duration(milliseconds: 200),
+                      style: isSelected
+                          ? f16SemiBoldWhite
+                          : (shouldShowHoverEffect
+                              ? f16BoldGrey.copyWith(color: AppColors.primary)
+                              : f16BoldGrey),
+                      child: Text(text),
+                    ),
+                  )
+                ],
               ),
-              horizontalSpace10,
-              Expanded(
-                child: Text(
-                  text,
-                  style: isSelected ? f16SemiBoldWhite : f16BoldGrey,
-                ),
-              )
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }

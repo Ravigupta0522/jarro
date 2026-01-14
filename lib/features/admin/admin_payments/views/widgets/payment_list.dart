@@ -1,3 +1,4 @@
+import 'package:vfoods/core/common/widgets/hover_widget.dart';
 import 'package:vfoods/features/admin/admin_payments/controller/payments_controller.dart';
 import 'package:vfoods/features/admin/admin_payments/views/widgets/payment_dailog.dart';
 import 'package:vfoods/features/admin/admin_payments/views/widgets/status_chip_pagination.dart';
@@ -96,18 +97,27 @@ DataRow _buildRow(
       DataCell(buildStatusChip(payment.status)),
       DataCell(
         payment.screenshotUrl != null
-            ? InkWell(
+            ? HoverWidget(
                 onTap: () => _showProcessPaymentDialog(controller, payment),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: const Text(AppStrings.viewScreenshot,
-                      style: f12BoldPrimary),
-                ),
+                builder: (isHovered) {
+                  return AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    transform: isHovered
+                        ? (Matrix4.identity()..scale(1.05))
+                        : Matrix4.identity(),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(4),
+                      border: isHovered
+                          ? Border.all(color: AppColors.primary, width: 1)
+                          : Border.all(color: Colors.transparent, width: 1),
+                    ),
+                    child: const Text(AppStrings.viewScreenshot,
+                        style: f12BoldPrimary),
+                  );
+                },
               )
             : const Text('N/A'),
       ),
@@ -160,25 +170,39 @@ Widget _buildActionButton({
   required IconData icon,
   required VoidCallback onTap,
 }) {
-  return OutlinedButton.icon(
-    onPressed: onTap,
-    style: OutlinedButton.styleFrom(
-      foregroundColor: color,
-      side: BorderSide(color: color.withOpacity(0.5)),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(8),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-    ),
-    icon: Icon(icon, size: 16),
-    label: Text(
-      label,
-      style: TextStyle(
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
-        color: color,
-      ),
-    ),
+  return HoverWidget(
+    onTap: onTap,
+    builder: (isHovered) {
+      return AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        transform: isHovered
+            ? (Matrix4.identity()..translate(0.0, -2.0, 0.0))
+            : Matrix4.identity(),
+        child: OutlinedButton.icon(
+          onPressed: onTap,
+          style: OutlinedButton.styleFrom(
+            foregroundColor: color,
+            side: BorderSide(
+                color: isHovered ? color : color.withOpacity(0.5),
+                width: isHovered ? 1.5 : 1.0),
+            backgroundColor: isHovered ? color.withOpacity(0.05) : null,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          ),
+          icon: Icon(icon, size: 16),
+          label: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ),
+      );
+    },
   );
 }
 

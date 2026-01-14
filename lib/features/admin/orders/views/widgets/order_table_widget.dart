@@ -1,5 +1,5 @@
 // ignore_for_file: deprecated_member_use
-
+import 'package:vfoods/core/common/widgets/hover_widget.dart';
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/order_details/admin_order_details.dart';
@@ -275,34 +275,60 @@ class OrderTable extends GetView<AdminOrderController> {
             },
           );
         }),
-        TextButton(
-          onPressed: () async {
-            controller.selectedOrder.value = order;
-            // Check if invoice exists for this order
-            await controller.checkInvoiceExists(order);
-            Get.to(() => const AdminOrderDetailsWidget());
+        HoverWidget(
+          builder: (isHovered) {
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              transform: isHovered
+                  ? (Matrix4.identity()..scale(1.05))
+                  : Matrix4.identity(),
+              child: TextButton(
+                onPressed: () async {
+                  controller.selectedOrder.value = order;
+                  // Check if invoice exists for this order
+                  await controller.checkInvoiceExists(order);
+                  Get.to(() => const AdminOrderDetailsWidget());
+                },
+                child: const Text('View'),
+              ),
+            );
           },
-          child: const Text('View'),
         ),
         horizontalSpace5,
-        OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppColors.primary,
-            side: BorderSide(
-                color: isCancelled
-                    ? AppColors.grey
-                    : AppColors.primary.withOpacity(0.7)),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-            textStyle: f14BoldBlack,
-          ),
-          icon: const Icon(Icons.receipt_long, size: 18),
-          label: const Text('Invoice'),
-          onPressed: isCancelled
-              ? null
-              : () => controller.handleInvoiceButtonClick(order),
+        HoverWidget(
+          builder: (isHovered) {
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              transform: isHovered
+                  ? (Matrix4.identity()..translate(0.0, -2.0, 0.0))
+                  : Matrix4.identity(),
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.primary,
+                  side: BorderSide(
+                      color: isCancelled
+                          ? AppColors.grey
+                          : (isHovered
+                              ? AppColors.primary
+                              : AppColors.primary.withOpacity(0.7)),
+                      width: isHovered ? 1.5 : 1.0),
+                  backgroundColor:
+                      isHovered ? AppColors.primary.withOpacity(0.05) : null,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                  textStyle: f14BoldBlack,
+                ),
+                icon: const Icon(Icons.receipt_long, size: 18),
+                label: const Text('Invoice'),
+                onPressed: isCancelled
+                    ? null
+                    : () => controller.handleInvoiceButtonClick(order),
+              ),
+            );
+          },
         ),
       ],
     );

@@ -14,54 +14,69 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      margin: const EdgeInsets.symmetric(horizontal: 5),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: (category.isActive == true)
-              ? AppColors.enableBorderColor
-              : AppColors.primaryAmazon.withOpacity(0.5),
-        ),
-        boxShadow: const [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 4,
-            offset: Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          buildCategoryImage(category.imageUrl),
-          horizontalSpace12,
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  category.name ?? "",
-                  style: f16BoldGrey,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                Text(
-                  "${category.menuItemCount ?? 0} items",
-                  style: f14RegularGrey,
-                ),
-                verticalSpace5,
-                buildStatusIndicator(category.isActive ?? false),
-              ],
+    return HoverWidget(
+      builder: (isHovered) {
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+          transform: isHovered
+              ? (Matrix4.identity()..translate(0.0, -5.0, 0.0))
+              : Matrix4.identity(),
+          width: width,
+          margin: const EdgeInsets.symmetric(horizontal: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: isHovered
+                ? AppColors.primary.withOpacity(0.05)
+                : AppColors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: isHovered
+                  ? AppColors.primary
+                  : ((category.isActive == true)
+                      ? AppColors.enableBorderColor
+                      : AppColors.primaryAmazon.withOpacity(0.5)),
             ),
+            boxShadow: [
+              BoxShadow(
+                color: isHovered
+                    ? AppColors.primary.withOpacity(0.1)
+                    : Colors.black12,
+                blurRadius: isHovered ? 12 : 4,
+                offset: isHovered ? const Offset(0, 8) : const Offset(0, 2),
+              ),
+            ],
           ),
-
-          // ✅ Edit / Delete
-          if (category.restaurantId != null) buildEditDeleteActions(category),
-        ],
-      ),
+          child: Row(
+            children: [
+              buildCategoryImage(category.imageUrl),
+              horizontalSpace12,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      category.name ?? "",
+                      style: f16BoldGrey,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      "${category.menuItemCount ?? 0} items",
+                      style: f14RegularGrey,
+                    ),
+                    verticalSpace5,
+                    buildStatusIndicator(category.isActive ?? false),
+                  ],
+                ),
+              ),
+              // ✅ Edit / Delete
+              if (category.restaurantId != null)
+                buildEditDeleteActions(category),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -123,19 +138,22 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        InkWell(
+        HoverWidget(
           onTap: () {
             controller.onEditCategoryTap(category);
             controller.categoryNameController.text = category.name ?? "";
             Get.to(() => const AddCategoriesScreen());
           },
-          child: const Icon(
+          builder: (isHovered) => Icon(
             Icons.edit,
-            color: AppColors.primary,
+            color: isHovered
+                ? AppColors.primary.withOpacity(0.7)
+                : AppColors.primary,
+            size: isHovered ? 26 : 24,
           ),
         ),
         verticalSpace10,
-        InkWell(
+        HoverWidget(
           onTap: () {
             Get.dialog(
               ConfirmationDialog(
@@ -147,9 +165,10 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
               ),
             );
           },
-          child: const Icon(
+          builder: (isHovered) => Icon(
             Icons.delete,
-            color: AppColors.red,
+            color: isHovered ? AppColors.red.withOpacity(0.7) : AppColors.red,
+            size: isHovered ? 26 : 24,
           ),
         ),
       ],

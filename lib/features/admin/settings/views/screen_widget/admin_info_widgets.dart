@@ -252,6 +252,7 @@ class AdminInfoWidget extends StatelessWidget {
     return SettingsCard(
       padding: const EdgeInsets.all(24),
       borderWidth: 0,
+      hoverColor: AppColors.green,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

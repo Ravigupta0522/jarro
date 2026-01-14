@@ -1,4 +1,5 @@
 // ✅ Dashboard Card Widget
+import 'package:vfoods/core/common/widgets/hover_widget.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 
@@ -78,7 +79,7 @@ class OrderCard extends StatelessWidget {
     return Obx(() {
       final isSelected = controller.selectedStatus.value == status;
 
-      return GestureDetector(
+      return HoverWidget(
         onTap: () {
           // Toggle logic: if already selected, deselect; otherwise select
           if (isSelected) {
@@ -92,59 +93,69 @@ class OrderCard extends StatelessWidget {
           }
           controller.fetchOrders();
         },
-        child: AnimatedShimmer(
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            width: 160,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: isSelected
-                  ? AppColors.primary.withOpacity(0.1)
-                  : AppColors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
+        builder: (isHovered) {
+          return AnimatedShimmer(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+              transform: isHovered
+                  ? (Matrix4.identity()..translate(0.0, -5.0, 0.0))
+                  : Matrix4.identity(),
+              width: 160,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
                 color: isSelected
-                    ? AppColors.primary
-                    : AppColors.primary.withOpacity(0.3),
-                width: isSelected ? 2 : 1,
+                    ? AppColors.primary.withOpacity(0.1)
+                    : AppColors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: isSelected
+                      ? AppColors.primary
+                      : (isHovered
+                          ? AppColors.primary.withOpacity(0.5)
+                          : AppColors.primary.withOpacity(0.3)),
+                  width: isSelected || isHovered ? 2 : 1,
+                ),
+                boxShadow: isSelected || isHovered
+                    ? [
+                        BoxShadow(
+                          color: AppColors.primary.withOpacity(0.2),
+                          blurRadius: isHovered ? 12 : 8,
+                          offset: isHovered
+                              ? const Offset(0, 6)
+                              : const Offset(0, 2),
+                        )
+                      ]
+                    : null,
               ),
-              boxShadow: isSelected
-                  ? [
-                      BoxShadow(
-                        color: AppColors.primary.withOpacity(0.2),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
-                      )
-                    ]
-                  : null,
-            ),
-            child: Row(
-              children: [
-                CircleAvatar(
-                  backgroundColor: color,
-                  child: Icon(icon, color: Colors.black54),
-                ),
-                horizontalSpace12,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: f14RegularGrey.copyWith(
-                        fontWeight:
-                            isSelected ? FontWeight.w600 : FontWeight.normal,
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    backgroundColor: color,
+                    child: Icon(icon, color: Colors.black54),
+                  ),
+                  horizontalSpace12,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: f14RegularGrey.copyWith(
+                          fontWeight:
+                              isSelected ? FontWeight.w600 : FontWeight.normal,
+                        ),
                       ),
-                    ),
-                    Text(
-                      count,
-                      style: f20BoldBlack,
-                    ),
-                  ],
-                ),
-              ],
+                      Text(
+                        count,
+                        style: f20BoldBlack,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       );
     });
   }

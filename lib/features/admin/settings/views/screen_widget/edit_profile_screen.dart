@@ -1,7 +1,7 @@
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import '../../../../../core/helpers/exports.dart';
 import '../../../../../core/models/response_model/auth/login_response.dart';
-import '../../../menu/views/widgets/image_picker.dart';
+import '../../widgets/profile_picture_dialog.dart';
 import '../../controller/admin_profile_controller.dart';
 import '../../widgets/settings_card.dart';
 
@@ -33,18 +33,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // _buildHeader() removed
-
-                    verticalSpace20,
                     _buildContentCard(
-                      authController,
-                      usernameController,
-                      emailController,
-                      mobileController,
-                    ),
-                    verticalSpace20,
-                    _buildActionButtons(
-                      context,
                       authController,
                       usernameController,
                       emailController,
@@ -60,10 +49,6 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     );
   }
 
-  // -------------------- HEADER --------------------
-
-  // Header removed
-
   // -------------------- CONTENT CARD --------------------
 
   Widget _buildContentCard(
@@ -75,15 +60,15 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     final isDesktop = Helpers.isDesktop;
 
     return SettingsCard(
-        padding: EdgeInsets.all(isDesktop ? 32 : 12),
+        padding: EdgeInsets.all(isDesktop ? 18 : 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Edit Your Profile',
                 style: isDesktop ? f24BoldBlack : f18BoldBlack),
-            SizedBox(height: isDesktop ? 30 : 12),
+            isDesktop ? verticalSpace20 : verticalSpace12,
             const Divider(),
-            SizedBox(height: isDesktop ? 30 : 12),
+            isDesktop ? verticalSpace20 : verticalSpace12,
             isDesktop
                 ? _buildDesktopLayout(
                     authController,
@@ -97,6 +82,51 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                     emailController,
                     mobileController,
                   ),
+            verticalSpace10,
+            // Save button at bottom (desktop only)
+            if (isDesktop)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  PrimaryButton(
+                    width: 150,
+                    onPressed: () {
+                      // Validate fields
+                      if (usernameController.text.trim().isEmpty) {
+                        Helpers.showSnackBar('Please enter restaurant name');
+                        return;
+                      }
+                      if (emailController.text.trim().isEmpty) {
+                        Helpers.showSnackBar('Please enter email');
+                        return;
+                      }
+                      if (mobileController.text.trim().isEmpty) {
+                        Helpers.showSnackBar('Please enter mobile number');
+                        return;
+                      }
+
+                      // Update user data
+                      final currentUser = authController.user.value;
+                      if (currentUser != null) {
+                        authController.user.value = User(
+                          id: currentUser.id,
+                          username: usernameController.text.trim(),
+                          email: emailController.text.trim(),
+                          mobile: mobileController.text.trim(),
+                          role: currentUser.role,
+                          createdAt: currentUser.createdAt,
+                          updatedAt: DateTime.now(),
+                        );
+                      }
+
+                      Get.back();
+                      Helpers.showSnackBar(
+                          AppStrings.yourDataSavedSuccessfully);
+                    },
+                    text: AppStrings.save,
+                  ),
+                ],
+              ),
           ],
         ));
   }
@@ -107,28 +137,34 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     TextEditingController emailController,
     TextEditingController mobileController,
   ) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: 280,
-          child: Column(
-            children: [
-              _buildLogoSection(authController),
-              verticalSpace30,
-              _buildQrThemeSelector(),
-            ],
-          ),
-        ),
-        horizontalSpace30,
-        Expanded(
-          child: _buildFormFields(
-            usernameController,
-            emailController,
-            mobileController,
-          ),
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Calculate responsive logo section width
+        // Use 30% of available width, but constrain between 200-320px
+        final logoWidth = (constraints.maxWidth * 0.3).clamp(200.0, 320.0);
+
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: logoWidth,
+              child: Column(
+                children: [
+                  _buildLogoSection(authController),
+                ],
+              ),
+            ),
+            horizontalSpace30,
+            Expanded(
+              child: _buildFormFields(
+                usernameController,
+                emailController,
+                mobileController,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -154,158 +190,179 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
   }
 
   Widget _buildLogoSection(AuthController authController) {
-    return Column(
-      children: [
-        GestureDetector(
-          onTap: _showLogoUploadDialog,
-          child: Stack(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: AppColors.primary,
-                    width: 3,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primary.withOpacity(0.2),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Obx(() {
-                  final logoUrl = authController.restaurant.value?.logoUrl;
-                  if (logoUrl != null && logoUrl.isNotEmpty) {
-                    final imageUrl = logoUrl.startsWith('http')
-                        ? logoUrl
-                        : '${AppConstants.baseUrl}/$logoUrl';
-                    return CircleAvatar(
-                      radius: Helpers.isDesktop ? 45 : 35,
-                      backgroundColor: AppColors.grey200,
-                      backgroundImage: NetworkImage(imageUrl),
-                    );
-                  }
-                  return CircleAvatar(
-                    radius: Helpers.isDesktop ? 45 : 35,
-                    backgroundColor: AppColors.grey200,
-                    child: Text(
-                      authController.user.value?.username?.isNotEmpty == true
-                          ? authController.user.value!.username![0]
-                              .toUpperCase()
-                          : '',
-                      style: TextStyle(
-                        fontSize: Helpers.isDesktop ? 48 : 32,
-                        fontWeight: FontWeight.bold,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Calculate responsive avatar size based on available width
+        // Scale radius from 40px (min) to 65px (max) based on container width
+        final avatarRadius = (constraints.maxWidth * 0.18).clamp(40.0, 65.0);
+        final fontSize = avatarRadius * 0.9; // Font size proportional to radius
+        final cameraIconSize = (avatarRadius * 0.35).clamp(14.0, 22.0);
+
+        return Column(
+          children: [
+            GestureDetector(
+              onTap: _showLogoUploadDialog,
+              child: Stack(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
                         color: AppColors.primary,
+                        width: 3,
                       ),
-                    ),
-                  );
-                }),
-              ),
-              Positioned(
-                bottom: 5,
-                right: 5,
-                child: Container(
-                  padding: EdgeInsets.all(Helpers.isDesktop ? 10 : 6),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        AppColors.primary,
-                        AppColors.primary.withOpacity(0.8),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primary.withOpacity(0.2),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
                       ],
                     ),
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: AppColors.white,
-                      width: Helpers.isDesktop ? 3 : 2,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withOpacity(0.4),
-                        blurRadius: 8,
-                        offset: const Offset(0, 2),
+                    child: Obx(() {
+                      final logoUrl = authController.restaurant.value?.logoUrl;
+                      if (logoUrl != null && logoUrl.isNotEmpty) {
+                        final imageUrl = logoUrl.startsWith('http')
+                            ? logoUrl
+                            : '${AppConstants.baseUrl}/$logoUrl';
+                        return CircleAvatar(
+                          radius: avatarRadius,
+                          backgroundColor: AppColors.grey200,
+                          backgroundImage: NetworkImage(imageUrl),
+                        );
+                      }
+                      return CircleAvatar(
+                        radius: avatarRadius,
+                        backgroundColor: AppColors.grey200,
+                        child: Text(
+                          authController.user.value?.username?.isNotEmpty ==
+                                  true
+                              ? authController.user.value!.username![0]
+                                  .toUpperCase()
+                              : '',
+                          style: TextStyle(
+                            fontSize: fontSize,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      );
+                    }),
+                  ),
+                  Positioned(
+                    bottom: 5,
+                    right: 5,
+                    child: Container(
+                      padding: EdgeInsets.all(cameraIconSize * 0.5),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            AppColors.primary,
+                            AppColors.primary.withOpacity(0.8),
+                          ],
+                        ),
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: AppColors.white,
+                          width: 2.5,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.primary.withOpacity(0.4),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
-                    ],
+                      child: Icon(
+                        Icons.camera_alt,
+                        color: AppColors.white,
+                        size: cameraIconSize,
+                      ),
+                    ),
                   ),
-                  child: Icon(
-                    Icons.camera_alt,
-                    color: AppColors.white,
-                    size: Helpers.isDesktop ? 18 : 14,
-                  ),
-                ),
+                ],
               ),
-            ],
-          ),
-        ),
-        SizedBox(height: Helpers.isDesktop ? 12 : 8),
-        Text(
-          'Tap to change logo',
-          style:
-              (Helpers.isDesktop ? f14RegularBlack : f12RegularBlack).copyWith(
-            color: AppColors.primary,
-            fontWeight: FontWeight.w500,
-          ),
-          textAlign: TextAlign.center,
-        ),
-      ],
+            ),
+            Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
+            Text(
+              'Tap to change logo',
+              style: (Helpers.isDesktop ? f14RegularBlack : f12RegularBlack)
+                  .copyWith(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w500,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        );
+      },
     );
   }
 
   Widget _buildQrThemeSelector() {
-    final isMobile = !Helpers.isDesktop;
-    return Column(
-      children: [
-        Text(
-          'Table QR Theme',
-          style: (isMobile ? f12BoldBlack : f14BoldBlack)
-              .copyWith(color: Colors.grey),
-        ),
-        SizedBox(height: isMobile ? 8 : 12),
-        Wrap(
-          spacing: isMobile ? 8 : 12,
-          runSpacing: isMobile ? 8 : 12,
-          alignment: WrapAlignment.center,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Calculate responsive button size based on available width
+        final buttonSize = (constraints.maxWidth * 0.18).clamp(35.0, 55.0);
+        final iconSize = (buttonSize * 0.45).clamp(16.0, 26.0);
+        final borderWidth = (buttonSize * 0.05).clamp(2.0, 3.0);
+
+        return Column(
           children: [
-            // Custom Rainbow/Mix Button
-            GestureDetector(
-              onTap: () => _showColorPickerDialog(Get.context!),
-              child: Container(
-                width: isMobile ? 40 : 50,
-                height: isMobile ? 40 : 50,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: const SweepGradient(
-                    colors: [
-                      Colors.red,
-                      Colors.orange,
-                      Colors.yellow,
-                      Colors.green,
-                      Colors.blue,
-                      Colors.indigo,
-                      Colors.purple,
-                      Colors.red,
-                    ],
-                  ),
-                  border: Border.all(
-                      color: AppColors.primary, width: isMobile ? 2 : 3),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
-                      blurRadius: isMobile ? 4 : 8,
-                      offset: Offset(0, isMobile ? 2 : 4),
-                    ),
-                  ],
-                ),
-                child: Icon(Icons.colorize,
-                    color: Colors.white, size: isMobile ? 18 : 24),
+            Text(
+              'Table QR Theme',
+              style: f14BoldBlack.copyWith(
+                fontSize: (buttonSize * 0.25).clamp(11.0, 14.0),
+                color: AppColors.primary,
               ),
             ),
+            SizedBox(height: buttonSize * 0.2),
+            Wrap(
+              spacing: buttonSize * 0.2,
+              runSpacing: buttonSize * 0.2,
+              alignment: WrapAlignment.center,
+              children: [
+                // Custom Rainbow/Mix Button
+                GestureDetector(
+                  onTap: () => _showColorPickerDialog(Get.context!),
+                  child: Container(
+                    width: buttonSize,
+                    height: buttonSize,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const SweepGradient(
+                        colors: [
+                          Colors.red,
+                          Colors.orange,
+                          Colors.yellow,
+                          Colors.green,
+                          Colors.blue,
+                          Colors.indigo,
+                          Colors.purple,
+                          Colors.red,
+                        ],
+                      ),
+                      border: Border.all(
+                          color: AppColors.primary, width: borderWidth),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.1),
+                          blurRadius: buttonSize * 0.15,
+                          offset: Offset(0, buttonSize * 0.08),
+                        ),
+                      ],
+                    ),
+                    child: Icon(Icons.colorize,
+                        color: Colors.white, size: iconSize),
+                  ),
+                ),
+              ],
+            ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 
@@ -365,22 +422,6 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               Row(
                 children: [
                   Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => Get.back(),
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        side:
-                            BorderSide(color: AppColors.grey.withOpacity(0.3)),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        foregroundColor: AppColors.black,
-                      ),
-                      child: const Text(AppStrings.cancel, style: f14BoldBlack),
-                    ),
-                  ),
-                  horizontalSpace12,
-                  Expanded(
                     child: ElevatedButton(
                       onPressed: () {
                         controller.setCustomQrColor(pickerColor);
@@ -411,13 +452,42 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     TextEditingController emailController,
     TextEditingController mobileController,
   ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (Helpers.isDesktop)
-          Row(
-            children: [
-              Expanded(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final availableWidth = constraints.maxWidth;
+        // Use column layout for smaller screens
+        final useColumnLayout = availableWidth < 600;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (Helpers.isDesktop && !useColumnLayout)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: AppTextField(
+                      titleText: 'Restaurant Name',
+                      hintText: 'Enter restaurant name',
+                      textEditingController: usernameController,
+                      prefixIcon: Icons.restaurant,
+                    ),
+                  ),
+                  horizontalSpace20,
+                  Expanded(
+                    child: AppTextField(
+                      titleText: AppStrings.email,
+                      hintText: AppStrings.enterEmail,
+                      textEditingController: emailController,
+                      prefixIcon: Icons.email,
+                      keyboardType: TextInputType.emailAddress,
+                    ),
+                  ),
+                ],
+              )
+            else ...[
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
                   titleText: 'Restaurant Name',
                   hintText: 'Enter restaurant name',
@@ -425,8 +495,9 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                   prefixIcon: Icons.restaurant,
                 ),
               ),
-              horizontalSpace20,
-              Expanded(
+              verticalSpace12,
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
                   titleText: AppStrings.email,
                   hintText: AppStrings.enterEmail,
@@ -436,281 +507,33 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                 ),
               ),
             ],
-          )
-        else ...[
-          AppTextField(
-            titleText: 'Restaurant Name',
-            hintText: 'Enter restaurant name',
-            textEditingController: usernameController,
-            prefixIcon: Icons.restaurant,
-          ),
-          const SizedBox(height: 12),
-          AppTextField(
-            titleText: AppStrings.email,
-            hintText: AppStrings.enterEmail,
-            textEditingController: emailController,
-            prefixIcon: Icons.email,
-            keyboardType: TextInputType.emailAddress,
-          ),
-        ],
-        const SizedBox(height: 12),
-        AppTextField(
-          titleText: AppStrings.mobileNumber,
-          hintText: AppStrings.enterMobileNumber,
-          textEditingController: mobileController,
-          prefixIcon: Icons.phone,
-          keyboardType: TextInputType.phone,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildActionButtons(
-    BuildContext context,
-    AuthController authController,
-    TextEditingController usernameController,
-    TextEditingController emailController,
-    TextEditingController mobileController,
-  ) {
-    final isDesktop = Helpers.isDesktop;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 0),
-      child: Row(
-        mainAxisAlignment:
-            isDesktop ? MainAxisAlignment.end : MainAxisAlignment.center,
-        children: [
-          if (isDesktop)
-            OutlinedActionButton(
-              height: 50,
-              label: AppStrings.cancel,
-              onPressed: () {
-                usernameController.dispose();
-                emailController.dispose();
-                mobileController.dispose();
-                Get.back();
-              },
-            ),
-          if (isDesktop) horizontalSpace12,
-          if (isDesktop)
-            PrimaryButton(
-              width: 200,
-              onPressed: () {
-                // Validate fields
-                if (usernameController.text.trim().isEmpty) {
-                  Helpers.showSnackBar('Please enter restaurant name');
-                  return;
-                }
-                if (emailController.text.trim().isEmpty) {
-                  Helpers.showSnackBar('Please enter email');
-                  return;
-                }
-                if (mobileController.text.trim().isEmpty) {
-                  Helpers.showSnackBar('Please enter mobile number');
-                  return;
-                }
-
-                // Update user data in AuthController
-                final currentUser = authController.user.value;
-                if (currentUser != null) {
-                  authController.user.value = User(
-                    id: currentUser.id,
-                    username: usernameController.text.trim(),
-                    email: emailController.text.trim(),
-                    mobile: mobileController.text.trim(),
-                    role: currentUser.role,
-                    createdAt: currentUser.createdAt,
-                    updatedAt: DateTime.now(),
-                  );
-                }
-
-                usernameController.dispose();
-                emailController.dispose();
-                mobileController.dispose();
-                Get.back();
-                Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
-              },
-              text: AppStrings.save,
-            )
-          else
-            Expanded(
-              child: PrimaryButton(
-                onPressed: () {
-                  // Validate fields
-                  if (usernameController.text.trim().isEmpty) {
-                    Helpers.showSnackBar('Please enter restaurant name');
-                    return;
-                  }
-                  if (emailController.text.trim().isEmpty) {
-                    Helpers.showSnackBar('Please enter email');
-                    return;
-                  }
-                  if (mobileController.text.trim().isEmpty) {
-                    Helpers.showSnackBar('Please enter mobile number');
-                    return;
-                  }
-
-                  // Update user data in AuthController
-                  final currentUser = authController.user.value;
-                  if (currentUser != null) {
-                    authController.user.value = User(
-                      id: currentUser.id,
-                      username: usernameController.text.trim(),
-                      email: emailController.text.trim(),
-                      mobile: mobileController.text.trim(),
-                      role: currentUser.role,
-                      createdAt: currentUser.createdAt,
-                      updatedAt: DateTime.now(),
-                    );
-                  }
-
-                  usernameController.dispose();
-                  emailController.dispose();
-                  mobileController.dispose();
-                  Get.back();
-                  Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
-                },
-                text: AppStrings.save,
+            const SizedBox(height: 12),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: availableWidth),
+              child: AppTextField(
+                titleText: AppStrings.mobileNumber,
+                hintText: AppStrings.enterMobileNumber,
+                textEditingController: mobileController,
+                prefixIcon: Icons.phone,
+                keyboardType: TextInputType.phone,
               ),
             ),
-        ],
-      ),
+
+            // QR Theme Selector
+            if (Helpers.isDesktop)
+              Padding(
+                padding: const EdgeInsets.only(top: 40),
+                child: _buildQrThemeSelector(),
+              ),
+          ],
+        );
+      },
     );
   }
 
   // -------------------- LOGO UPLOAD DIALOG --------------------
 
   void _showLogoUploadDialog() {
-    controller.selectedLogo.clear();
-
-    Get.dialog(
-      Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Container(
-          constraints: BoxConstraints(
-            maxWidth: Helpers.isDesktop ? 500 : double.infinity,
-            maxHeight: Helpers.isDesktop ? 600 : 500,
-          ),
-          padding: const EdgeInsets.all(28),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.1),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: GetBuilder<AdminProfileController>(
-            init: controller,
-            builder: (ctrl) => Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            AppColors.primary,
-                            AppColors.primary.withOpacity(0.8),
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primary.withOpacity(0.3),
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.account_circle,
-                        color: AppColors.white,
-                        size: 28,
-                      ),
-                    ),
-                    horizontalSpace16,
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('Update Profile Logo', style: f20BoldBlack),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () => Get.back(),
-                      icon: const Icon(Icons.close),
-                      color: AppColors.grey600,
-                      splashRadius: 20,
-                    ),
-                  ],
-                ),
-                verticalSpace25,
-                const Divider(height: 1),
-                verticalSpace25,
-
-                // Image Picker
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Obx(() => CustomImagePicker(
-                          existingImageUrls: controller.logoUrl.value.isNotEmpty
-                              ? [controller.logoUrl.value]
-                              : [],
-                          selectedImages: controller.selectedLogo,
-                          onImagesChanged: (newImages) {
-                            controller.selectedLogo.value = newImages;
-                            controller.update();
-                          },
-                          title: 'Profile Logo',
-                          pickerHeight: 50,
-                          isSingleSelection: true,
-                        )),
-                  ),
-                ),
-
-                verticalSpace25,
-                const Divider(height: 1),
-                verticalSpace20,
-
-                // Action Buttons
-                Row(
-                  children: [
-                    Expanded(
-                      flex: 1,
-                      child: OutlinedActionButton(
-                        height: 50,
-                        label: AppStrings.cancel,
-                        onPressed: () => Get.back(),
-                      ),
-                    ),
-                    horizontalSpace12,
-                    Expanded(
-                      flex: 2,
-                      child: PrimaryButton(
-                        onPressed: () async {
-                          await controller.uploadLogo();
-                        },
-                        text: "Save Logo",
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
+    Get.dialog(const ProfilePictureDialog());
   }
 }

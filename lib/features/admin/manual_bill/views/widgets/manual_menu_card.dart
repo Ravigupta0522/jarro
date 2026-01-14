@@ -1,3 +1,4 @@
+import 'package:vfoods/core/common/widgets/hover_widget.dart';
 import 'package:vfoods/core/common/widgets/item_counter_button.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
@@ -24,137 +25,180 @@ class ManualMenuCard extends StatelessWidget {
       final selectedVariant = cartItem?.variant ?? item.variants?.first;
       final price = selectedVariant?.price?.toInt() ?? 0;
 
-      return Container(
-        width: width ?? 180,
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.grey300),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              height: 100,
-              width: double.infinity,
-              child: ClipRRect(
-                borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(14)),
-                child: Image.network(
-                  item.imageUrls?.isNotEmpty == true
-                      ? item.imageUrls!.first
-                      : AppStrings.foodImageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: AppColors.grey200,
-                      child: const Icon(Icons.restaurant,
-                          size: 40, color: AppColors.grey),
-                    );
-                  },
-                ),
-              ),
-            ),
-
-            /// TEXT + VARIANT + COUNTER
-            Padding(
-              padding: const EdgeInsets.all(8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    item.name ?? "",
-                    style: f14BoldBlack,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  verticalSpace4,
-
-                  // Variant Dropdown
-                  if (item.variants != null && item.variants!.isNotEmpty)
-                    GestureDetector(
-                      onTap: () => controller.onVariantChipPressed(
-                          item, selectedVariant),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(6),
-                          border: Border.all(
-                              color: AppColors.primary.withOpacity(0.3)),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              "₹$price",
-                              style: f12BoldPrimary,
-                            ),
-                            const Text(" / ", style: f10RegularGrey),
-                            Flexible(
-                              child: Text(
-                                selectedVariant?.label!
-                                        .capitalizeFirstLetter() ??
-                                    "",
-                                style: f10RegularGrey,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            horizontalSpace2,
-                            if (item.variants!.length > 1)
-                              const Icon(
-                                Icons.arrow_drop_down,
-                                size: 16,
-                                color: AppColors.primary,
-                              ),
-                          ],
-                        ),
+      return HoverWidget(
+        builder: (isHovered) {
+          return AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            transform: isHovered
+                ? (Matrix4.identity()..translate(0.0, -5.0, 0.0))
+                : Matrix4.identity(),
+            width: width ?? 180,
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                  color: isHovered
+                      ? AppColors.primary
+                      : AppColors.grey300), // Highlight border on hover
+              boxShadow: isHovered
+                  ? [
+                      BoxShadow(
+                        color: AppColors.primary.withOpacity(0.15),
+                        blurRadius: 15,
+                        offset: const Offset(0, 10),
                       ),
+                    ]
+                  : [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 5,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  height: 100,
+                  width: double.infinity,
+                  child: ClipRRect(
+                    borderRadius:
+                        const BorderRadius.vertical(top: Radius.circular(14)),
+                    child: Image.network(
+                      item.imageUrls?.isNotEmpty == true
+                          ? item.imageUrls!.first
+                          : AppStrings.foodImageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          color: AppColors.grey200,
+                          child: const Icon(Icons.restaurant,
+                              size: 40, color: AppColors.grey),
+                        );
+                      },
                     ),
+                  ),
+                ),
 
-                  verticalSpace10,
+                /// TEXT + VARIANT + COUNTER
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        item.name ?? "",
+                        style: f14BoldBlack,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      verticalSpace4,
 
-                  qty == 0
-                      ? _buildAddButton(item)
-                      : Center(
-                          child: SizedBox(
-                            height: 32,
-                            child: ItemCounterButton(
-                              quantity: qty,
-                              onIncrement: (_) => controller.addItem(item),
-                              onDecrement: (_) => controller.decreaseItem(item),
+                      // Variant Dropdown
+                      if (item.variants != null && item.variants!.isNotEmpty)
+                        GestureDetector(
+                          onTap: () => controller.onVariantChipPressed(
+                              item, selectedVariant),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                  color: AppColors.primary.withOpacity(0.3)),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  "₹$price",
+                                  style: f12BoldPrimary,
+                                ),
+                                const Text(" / ", style: f10RegularGrey),
+                                Flexible(
+                                  child: Text(
+                                    selectedVariant?.label!
+                                            .capitalizeFirstLetter() ??
+                                        "",
+                                    style: f10RegularGrey,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                horizontalSpace2,
+                                if (item.variants!.length > 1)
+                                  const Icon(
+                                    Icons.arrow_drop_down,
+                                    size: 16,
+                                    color: AppColors.primary,
+                                  ),
+                              ],
                             ),
                           ),
-                        )
-                ],
-              ),
-            )
-          ],
-        ),
+                        ),
+
+                      verticalSpace10,
+
+                      qty == 0
+                          ? _buildAddButton(item)
+                          : Center(
+                              child: SizedBox(
+                                height: 32,
+                                child: ItemCounterButton(
+                                  quantity: qty,
+                                  onIncrement: (_) => controller.addItem(item),
+                                  onDecrement: (_) =>
+                                      controller.decreaseItem(item),
+                                ),
+                              ),
+                            )
+                    ],
+                  ),
+                )
+              ],
+            ),
+          );
+        },
       );
     });
   }
 
   Widget _buildAddButton(MenuItem item) {
-    return GestureDetector(
+    return HoverWidget(
       onTap: () => controller.onAddButtonPressed(item),
-      child: Container(
-        height: 35,
-        decoration: BoxDecoration(
-          color: AppColors.primary,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: const Center(
-          child: Text(
-            AppStrings.add,
-            style: f14BoldWhite,
+      builder: (isHovered) {
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          height: 35,
+          transform: isHovered
+              ? (Matrix4.identity()..scale(1.05))
+              : Matrix4.identity(),
+          decoration: BoxDecoration(
+            color: isHovered ? AppColors.primary : AppColors.primary,
+            borderRadius: BorderRadius.circular(10),
+            boxShadow: isHovered
+                ? [
+                    BoxShadow(
+                      color: AppColors.primary.withOpacity(0.4),
+                      blurRadius: 8,
+                      offset: const Offset(0, 4),
+                    )
+                  ]
+                : [],
           ),
-        ),
-      ),
+          child: const Center(
+            child: Text(
+              AppStrings.add,
+              style: f14BoldWhite,
+            ),
+          ),
+        );
+      },
     );
   }
 }
