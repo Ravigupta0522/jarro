@@ -8,60 +8,78 @@ class DashboardButton extends StatelessWidget {
     required this.itemName,
     required this.onTap,
     this.width = 200,
+    this.gradient,
+    this.backgroundColor,
   });
 
   final String iconPath;
   final String itemCount;
   final String itemName;
   final Function() onTap;
-  final double? width; // optional width
+  final double? width;
+  final LinearGradient? gradient;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: const BorderRadius.all(Radius.circular(10)),
+      borderRadius: BorderRadius.circular(16),
       child: Container(
         width: width ?? 150,
         height: 120,
-        padding: const EdgeInsets.all(15),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(10)),
-          border: Border.all(color: AppColors.primary, width: 3.0),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              iconPath,
-              width: 40,
-              height: 40,
+          borderRadius: BorderRadius.circular(16),
+          gradient: gradient,
+          color: backgroundColor ?? Colors.white,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
             ),
-            horizontalSpace10,
-            Flexible(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (itemCount.isNotEmpty)
-                    AutoSizeText(
-                      itemCount,
-                      style: f15RegularBlack,
-                      maxLines: 1,
-                      minFontSize: 10,
-                      overflow: TextOverflow.ellipsis,
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: AutoSizeText(
+                    itemCount,
+                    style: TextStyle(
+                      fontSize: 36,
+                      fontWeight: FontWeight.bold,
+                      color: gradient != null ? Colors.white : Colors.black87,
                     ),
-                  AutoSizeText(
-                    itemName,
-                    style: f16BoldGrey,
-                    maxLines: 2,
-                    minFontSize: 8,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.right,
+                    maxLines: 1,
+                    minFontSize: 24,
                   ),
-                ],
+                ),
+                if (gradient != null)
+                  Icon(
+                    Icons.arrow_upward,
+                    color: Colors.white.withOpacity(0.8),
+                    size: 20,
+                  ),
+              ],
+            ),
+            AutoSizeText(
+              itemName,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: gradient != null
+                    ? Colors.white.withOpacity(0.9)
+                    : Colors.grey.shade600,
               ),
+              maxLines: 2,
+              minFontSize: 10,
+              overflow: TextOverflow.ellipsis,
             ),
           ],
         ),
