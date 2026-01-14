@@ -284,6 +284,8 @@ class OrderTable extends GetView<AdminOrderController> {
               child: TextButton(
                 onPressed: () async {
                   controller.selectedOrder.value = order;
+                  // Fetch order with combined items from backend
+                  await controller.fetchOrderWithCombinedItems(order);
                   // Check if invoice exists for this order
                   await controller.checkInvoiceExists(order);
                   Get.to(() => const AdminOrderDetailsWidget());

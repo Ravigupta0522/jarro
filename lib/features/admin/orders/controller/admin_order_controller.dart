@@ -4,8 +4,10 @@ import 'package:intl/intl.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
-import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart';
-import 'package:vfoods/core/models/response_model/admin_order/get_invoice_res.dart';
+import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart'
+    as invoice_model;
+import 'package:vfoods/core/models/response_model/admin_order/get_invoice_res.dart'
+    as invoice_res;
 import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controller.dart';
 import 'package:vfoods/features/admin/invoice/views/create_invoice.dart';
 import 'package:vfoods/features/admin/invoice/views/invoice_preview_screen.dart';
@@ -15,7 +17,8 @@ class AdminOrderController extends GetxController {
 
   final RxList<AdminOrder> orders = <AdminOrder>[].obs;
   final Rx<AdminOrder?> selectedOrder = Rx<AdminOrder?>(null);
-  final Rx<Invoice?> selectedOrderInvoice = Rx<Invoice?>(null);
+  final Rx<invoice_model.Invoice?> selectedOrderInvoice =
+      Rx<invoice_model.Invoice?>(null);
 
   final RxBool isLoading = false.obs;
   final RxString errorMessage = "".obs;
@@ -40,6 +43,47 @@ class AdminOrderController extends GetxController {
   final TextEditingController searchController = TextEditingController();
   final FocusNode searchFocusNode = FocusNode();
   Timer? _searchDebounce;
+
+  // Getter to get items - backend already returns combined items from parent order
+  List<Item> get combinedItems {
+    final items = selectedOrder.value?.items ?? [];
+
+    return _mergeDuplicateItems(items);
+  }
+
+  // Helper function to merge duplicate items (same name, variant, price)
+  List<Item> _mergeDuplicateItems(List<Item> items) {
+    if (items.isEmpty) return items;
+
+    Map<String, Item> mergedMap = {};
+
+    for (var item in items) {
+      // Create unique key based on name, variant, and price
+      final key = '${item.name}_${item.variantLabel}_${item.priceAtOrderTime}';
+
+      if (mergedMap.containsKey(key)) {
+        // Item already exists, add quantities
+        final existing = mergedMap[key]!;
+        final newQuantity = (existing.quantity ?? 0) + (item.quantity ?? 0);
+
+        // Create updated item with combined quantity
+        mergedMap[key] = Item(
+          menuItemId: existing.menuItemId,
+          name: existing.name,
+          variantLabel: existing.variantLabel,
+          quantity: newQuantity,
+          priceAtOrderTime: existing.priceAtOrderTime,
+        );
+      } else {
+        // New item, add to map
+        mergedMap[key] = item;
+      }
+    }
+
+    final mergedList = mergedMap.values.toList();
+
+    return mergedList;
+  }
 
   @override
   void onReady() {
@@ -225,7 +269,55 @@ class AdminOrderController extends GetxController {
     }
   }
 
-  Future<GetInvoicesResponce?> checkInvoiceExists(AdminOrder order) async {
+  // Fetch order by ID - backend returns parent order with all combined items
+  Future<void> fetchOrderWithCombinedItems(AdminOrder order) async {
+    try {
+      if (order.id == null) {
+        log("⚠️ No order ID found");
+        return;
+      }
+
+      log("🔍 Fetching order with combined items for orderId: ${order.id}");
+
+      // Call getOrderById - backend returns parent order with all sub-order items combined
+      final res = await apiService.getOrderById(order.id!);
+
+      if (res.success == true && res.data != null) {
+        // Create a new AdminOrder instance to ensure proper reactivity
+        final updatedOrder = AdminOrder(
+          id: res.data!.id,
+          orderNumber: res.data!.orderNumber,
+          parentOrderId: res.data!.parentOrderId,
+          user: res.data!.user,
+          restaurantId: res.data!.restaurantId,
+          tableId: res.data!.tableId,
+          items: res.data!.items, // This will have all combined items
+          specialInstructions: res.data!.specialInstructions,
+          charges: res.data!.charges,
+          payment: res.data!.payment,
+          status: res.data!.status,
+          timeStamp: res.data!.timeStamp,
+          invoiceId: res.data!.invoiceId,
+          createdAt: res.data!.createdAt,
+          updatedAt: res.data!.updatedAt,
+          v: res.data!.v,
+        );
+
+        // Update the selected order with new instance
+        selectedOrder.value = updatedOrder;
+      } else {
+        log("⚠️ Failed to fetch order details - using current order");
+        // Keep the current order if API fails
+      }
+    } catch (e, stackTrace) {
+      log("❌ fetchOrderWithCombinedItems error: $e");
+      log("Stack trace: $stackTrace");
+      // Keep the current order if error occurs
+    }
+  }
+
+  Future<invoice_res.GetInvoicesResponce?> checkInvoiceExists(
+      AdminOrder order) async {
     if (order.user == null || order.id == null) return null;
 
     try {
@@ -261,7 +353,8 @@ class AdminOrderController extends GetxController {
           order.invoiceId = invoice.id;
 
           // Store the full invoice object for UI use
-          selectedOrderInvoice.value = Invoice.fromJson(invoice.toJson());
+          selectedOrderInvoice.value =
+              invoice_model.Invoice.fromJson(invoice.toJson());
 
           final index = orders.indexWhere((o) => o.id == order.id);
           if (index != -1) {
@@ -270,14 +363,15 @@ class AdminOrderController extends GetxController {
           }
 
           if (selectedOrder.value?.id == order.id) {
-            selectedOrder.value = order;
+            selectedOrder.value!.invoiceId = order.invoiceId;
+            selectedOrder.refresh();
           }
 
           // Return the response for reuse
           return response;
         } catch (e) {
           // No matching invoice found for this specific order
-          log('   ❌ No matching invoice found for order: $orderIdToCheck');
+          log('   ℹ️ Invoice not created yet for order: $orderIdToCheck');
           order.invoiceId = null;
           selectedOrderInvoice.value = null;
 
@@ -288,7 +382,8 @@ class AdminOrderController extends GetxController {
           }
 
           if (selectedOrder.value?.id == order.id) {
-            selectedOrder.value = order;
+            selectedOrder.value!.invoiceId = order.invoiceId;
+            selectedOrder.refresh();
           }
 
           return null;
@@ -315,6 +410,9 @@ class AdminOrderController extends GetxController {
         barrierDismissible: false,
       );
 
+      // Fetch combined items from parent order first
+      await fetchOrderWithCombinedItems(order);
+
       // Check if invoice exists and get the response
       final invoiceResponse = await checkInvoiceExists(order);
 
@@ -335,12 +433,13 @@ class AdminOrderController extends GetxController {
             );
 
             // Convert to Invoice type
-            final invoice = Invoice.fromJson(matchingInvoice.toJson());
+            final invoice =
+                invoice_model.Invoice.fromJson(matchingInvoice.toJson());
 
             // Update controller state
             selectedOrderInvoice.value = invoice;
 
-            final invoiceResponseData = CreateInvoicesResponse(
+            final invoiceResponseData = invoice_model.CreateInvoicesResponse(
               message: 'Invoice fetched successfully',
               invoice: invoice,
             );
@@ -353,24 +452,26 @@ class AdminOrderController extends GetxController {
               binding: BindingsBuilder.put(() => AdminInvoiceController()),
             );
           } catch (e) {
-            // No exact match found - navigate to create screen
+            // No exact match found - navigate to create screen with combined items
             Get.to(
               () => const CreateInvoiceScreen(),
               binding: BindingsBuilder.put(() => AdminInvoiceController()),
-              arguments: order,
+              arguments: selectedOrder
+                  .value, // Use selectedOrder which has combined items
             );
           }
         } else {
           Helpers.showSnackBar('Invoice not found');
         }
       } else {
-        // Invoice doesn't exist - navigate to create screen
+        // Invoice doesn't exist - navigate to create screen with combined items
         Get.back(); // Close loading
 
         Get.to(
           () => const CreateInvoiceScreen(),
           binding: BindingsBuilder.put(() => AdminInvoiceController()),
-          arguments: order,
+          arguments:
+              selectedOrder.value, // Use selectedOrder which has combined items
         );
       }
     } catch (e, stackTrace) {
