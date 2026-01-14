@@ -222,7 +222,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
                       Text(name, style: f16BoldBlack),
                       verticalSpace5,
                       Text(
-                        "Qty: $quantity / ${item.variantLabel?.camelCase ?? ""}",
+                        "Qty: $quantity / ${item.variantLabel?.capitalizeFirstLetter() ?? ""}",
                         style: f14BoldGrey,
                       ),
                     ],

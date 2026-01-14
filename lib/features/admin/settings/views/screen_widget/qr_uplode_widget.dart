@@ -24,6 +24,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(
         horizontal: 16,
+        vertical: 24,
       ),
       child: Center(
         child: AnimatedShimmer(
@@ -116,13 +117,21 @@ class QrUploadWidget extends GetView<AdminProfileController> {
   Widget _buildQrImagePicker() {
     return SizedBox(
       width: Helpers.isDesktop ? 500 : double.infinity,
-      child: CustomImagePicker(
-        pickerHeight: 50,
-        title: AppStrings.qrImage,
-        existingImageUrls: controller.existingQrUrls,
-        selectedImages: controller.selectedQrImages,
-        onImagesChanged: controller.selectedQrImages.assignAll,
-      ),
+      child: Obx(() {
+        // Access strengths to register listeners
+        // ignore: unused_local_variable
+        final _ = controller.existingQrUrls.length;
+        // ignore: unused_local_variable
+        final __ = controller.selectedQrImages.length;
+
+        return CustomImagePicker(
+          pickerHeight: 50,
+          title: AppStrings.qrImage,
+          existingImageUrls: controller.existingQrUrls,
+          selectedImages: controller.selectedQrImages,
+          onImagesChanged: controller.selectedQrImages.assignAll,
+        );
+      }),
     );
   }
 
@@ -230,6 +239,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                 hintText: 'e.g., CGST',
                 textEditingController: charge.nameCtrl,
                 prefixIcon: Icons.label,
+                isRequired: true,
               ),
             ),
             horizontalSpace10,
@@ -240,6 +250,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                 textEditingController: charge.valueCtrl,
                 keyboardType: TextInputType.number,
                 prefixIcon: Icons.numbers,
+                isRequired: true,
               ),
             ),
           ],
@@ -327,6 +338,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                 hintText: 'e.g., CGST, Service Charge',
                 textEditingController: charge.nameCtrl,
                 prefixIcon: Icons.label,
+                isRequired: false,
               ),
             ),
             horizontalSpace10,
@@ -337,6 +349,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                 textEditingController: charge.valueCtrl,
                 keyboardType: TextInputType.number,
                 prefixIcon: Icons.numbers,
+                isRequired: false,
               ),
             ),
             horizontalSpace10,
@@ -408,6 +421,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
       hintText: AppStrings.enterUpiId,
       textEditingController: controller.upiIdCtrl,
       prefixIcon: Icons.account_balance,
+      isRequired: false,
     );
   }
 
@@ -437,48 +451,13 @@ class QrUploadWidget extends GetView<AdminProfileController> {
       width: Helpers.isDesktop ? 400 : double.infinity,
       text: AppStrings.saveQrAndUpi,
       onPressed: () async {
-        if (validate()) {
-          await controller.createPaymentGST();
-          Get.close(1);
-        }
+        await controller.createPaymentGST();
+        Get.close(1);
       },
     );
   }
 
   bool validate() {
-    if (controller.upiIdCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterUpiId);
-      return false;
-    }
-    if (controller.gstNumberCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterGstNumber);
-      return false;
-    }
-
-    // Validate charges
-    if (controller.chargesList.isEmpty) {
-      Helpers.showSnackBar('Please add at least one charge');
-      return false;
-    }
-
-    for (var i = 0; i < controller.chargesList.length; i++) {
-      final charge = controller.chargesList[i];
-      if (charge.nameCtrl.text.trim().isEmpty) {
-        Helpers.showSnackBar('Please enter name for charge ${i + 1}');
-        return false;
-      }
-      if (charge.valueCtrl.text.trim().isEmpty) {
-        Helpers.showSnackBar('Please enter value for ${charge.nameCtrl.text}');
-        return false;
-      }
-    }
-
-    if (controller.selectedQrImages.isEmpty &&
-        controller.existingQrUrls.isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterQrImage);
-      return false;
-    }
-
     return true;
   }
 }

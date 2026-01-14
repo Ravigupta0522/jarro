@@ -63,11 +63,12 @@ Widget specialInstructionsCard(AdminOrderController controller) {
 
 // ===================== ORDER ITEMS =====================
 Widget _orderItemsCard(AdminOrderController controller) {
-  // Use invoice items if available, otherwise fallback to order items
+  // Priority: invoice items > combined related orders > current order items
   final invoiceItems = controller.selectedOrderInvoice.value?.items;
-  final orderItems = controller.selectedOrder.value?.items ?? [];
+  final combinedItems = controller.combinedItems;
 
-  final items = invoiceItems ?? orderItems;
+  // Use invoice items if available, otherwise use combined items from related orders
+  final items = invoiceItems ?? combinedItems;
 
   return card(
     child: Column(
@@ -127,7 +128,7 @@ Widget orderItemRow(item) {
         Expanded(
           flex: 2,
           child: Text(
-            item.variantLabel ?? '-',
+            _capitalizeFirst(item.variantLabel) ?? '-',
             style: f14RegularGrey,
           ),
         ),
@@ -214,4 +215,10 @@ Widget chargeRow(String title, num? value,
       ],
     ),
   );
+}
+
+// Helper function to capitalize first letter
+String? _capitalizeFirst(String? text) {
+  if (text == null || text.isEmpty) return text;
+  return text[0].toUpperCase() + text.substring(1);
 }

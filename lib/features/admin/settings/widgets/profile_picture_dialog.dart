@@ -12,6 +12,9 @@ class ProfilePictureDialog extends StatelessWidget {
     // Reset selected images when opening dialog
     controller.selectedLogo.clear();
 
+    // Local state to track if user removed the existing logo
+    final RxBool hideExistingLogo = false.obs;
+
     return Dialog(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
@@ -91,19 +94,28 @@ class ProfilePictureDialog extends StatelessWidget {
               // Image Picker
               Flexible(
                 child: SingleChildScrollView(
-                  child: Obx(() => CustomImagePicker(
-                        existingImageUrls: controller.logoUrl.value.isNotEmpty
-                            ? [controller.logoUrl.value]
-                            : [],
-                        selectedImages: controller.selectedLogo,
-                        onImagesChanged: (newImages) {
-                          controller.selectedLogo.value = newImages;
-                          controller.update();
-                        },
-                        title: 'Profile Logo',
-                        pickerHeight: 50,
-                        isSingleSelection: true,
-                      )),
+                  child: Obx(() {
+                    // Show existing logo only if it exists and hasn't been hidden
+                    final showExisting = controller.logoUrl.value.isNotEmpty &&
+                        !hideExistingLogo.value;
+
+                    return CustomImagePicker(
+                      existingImageUrls:
+                          showExisting ? [controller.logoUrl.value] : [],
+                      selectedImages: controller.selectedLogo,
+                      onImagesChanged: (newImages) {
+                        controller.selectedLogo.assignAll(newImages);
+                        // If images are cleared and there was an existing logo, mark it as hidden
+                        if (newImages.isEmpty &&
+                            controller.logoUrl.value.isNotEmpty) {
+                          hideExistingLogo.value = true;
+                        }
+                      },
+                      title: 'Profile Logo',
+                      pickerHeight: 50,
+                      isSingleSelection: true,
+                    );
+                  }),
                 ),
               ),
 
@@ -117,6 +129,11 @@ class ProfilePictureDialog extends StatelessWidget {
                   Expanded(
                     child: PrimaryButton(
                       onPressed: () async {
+                        // If logo was hidden (removed) and no new image selected, clear it
+                        if (hideExistingLogo.value &&
+                            controller.selectedLogo.isEmpty) {
+                          controller.logoUrl.value = '';
+                        }
                         await controller.uploadLogo();
                         Get.back();
                       },

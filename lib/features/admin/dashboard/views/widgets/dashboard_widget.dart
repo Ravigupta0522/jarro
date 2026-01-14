@@ -19,37 +19,26 @@ class DashboardWidget extends GetView<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      backgroundColor: AppColors.white,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 15),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Welcome header
-                  _buildWelcomeHeader(),
-                  const SizedBox(height: 40),
-
-                  // Smart Order Overview
-                  _buildSectionTitle("Smart Order Overview"),
-                  const SizedBox(height: 20),
                   _ordersSection(),
-                  const SizedBox(height: 40),
-
-                  // Inventory Snapshot
+                  Helpers.isDesktop ? verticalSpace30 : verticalSpace20,
                   _buildSectionTitle("Inventory Snapshot"),
-                  const SizedBox(height: 20),
+                  Helpers.isDesktop ? verticalSpace15 : verticalSpace10,
                   _inventorySection(),
-                  const SizedBox(height: 40),
-
-                  // Top Selling Items
+                  Helpers.isDesktop ? verticalSpace30 : verticalSpace20,
                   _buildSectionTitle("Top Selling Items",
                       subtitle: "Best performers"),
-                  const SizedBox(height: 20),
+                  Helpers.isDesktop ? verticalSpace20 : verticalSpace10,
                   _popularItemsSection(),
                 ],
               ),
@@ -57,68 +46,6 @@ class DashboardWidget extends GetView<DashboardController> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildWelcomeHeader() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              "Welcome, hardoi_kitchen",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: Colors.black87,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              "owner@hardoikitchen.com",
-              style: TextStyle(
-                fontSize: 13,
-                color: Colors.grey.shade600,
-              ),
-            ),
-          ],
-        ),
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.grey.shade200),
-              ),
-              child: Icon(Icons.notifications_outlined,
-                  size: 20, color: Colors.grey.shade700),
-            ),
-            const SizedBox(width: 12),
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: const Color(0xFF2C7A7B),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Center(
-                child: Text(
-                  "H",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ],
     );
   }
 
@@ -147,8 +74,9 @@ class DashboardWidget extends GetView<DashboardController> {
           runSpacing: 16,
           children: [
             _buildOrderCard(
-              title: "New Orders Today",
-              subtitle: "New Orders",
+              title: "Ready Orders",
+              subtitle: "Ready to Serve",
+              icon: Icons.check_circle_outline,
               count: counts?.ready.toString() ?? "0",
               gradient: const LinearGradient(
                 colors: [Color(0xFF3D4A5C), Color(0xFF4A5B7C)],
@@ -165,8 +93,9 @@ class DashboardWidget extends GetView<DashboardController> {
               },
             ),
             _buildOrderCard(
-              title: "Orders in Kitchen",
+              title: "Pending Orders",
               subtitle: "Order in Kitchen",
+              icon: Icons.reorder,
               count: counts?.pending.toString() ?? "0",
               gradient: const LinearGradient(
                 colors: [Color(0xFFE67E50), Color(0xFFF39C6B)],
@@ -177,8 +106,9 @@ class DashboardWidget extends GetView<DashboardController> {
               onTap: () {},
             ),
             _buildOrderCard(
-              title: "Completed Orders",
-              subtitle: "Completed List",
+              title: "Delivered",
+              subtitle: "Ready to Payment",
+              icon: Icons.check,
               count: counts?.delivered.toString() ?? "0",
               gradient: const LinearGradient(
                 colors: [Color(0xFF8B7FC4), Color(0xFFA598D9)],
@@ -189,23 +119,12 @@ class DashboardWidget extends GetView<DashboardController> {
               onTap: () {},
             ),
             _buildOrderCard(
-              title: "Pending Orders",
-              subtitle: "Pending List",
-              count: "0",
+              title: "Preparing",
+              subtitle: "Being Prepared",
+              icon: Icons.restaurant,
+              count: counts?.preparing.toString() ?? "0",
               gradient: const LinearGradient(
                 colors: [Color(0xFF4CAF50), Color(0xFF66BB6A)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              width: cardWidth,
-              onTap: () {},
-            ),
-            _buildOrderCard(
-              title: "Delivered Orders",
-              subtitle: "Delivered List",
-              count: counts?.delivered.toString() ?? "0",
-              gradient: const LinearGradient(
-                colors: [Color(0xFF42A5F5), Color(0xFF64B5F6)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -225,74 +144,16 @@ class DashboardWidget extends GetView<DashboardController> {
     required LinearGradient gradient,
     required double width,
     required VoidCallback onTap,
+    IconData? icon,
   }) {
-    return InkWell(
+    return _OrderCardHover(
+      title: title,
+      subtitle: subtitle,
+      count: count,
+      gradient: gradient,
+      width: width,
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        width: width,
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          gradient: gradient,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1),
-              blurRadius: 8,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: const Icon(
-                    Icons.arrow_upward,
-                    color: Colors.white,
-                    size: 14,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Text(
-              count,
-              style: const TextStyle(
-                fontSize: 32,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              subtitle,
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.white.withOpacity(0.9),
-              ),
-            ),
-          ],
-        ),
-      ),
+      icon: icon,
     );
   }
 
@@ -306,7 +167,7 @@ class DashboardWidget extends GetView<DashboardController> {
             Helpers.isMobile ? (constraints.maxWidth - 32) / 3 : 140;
 
         return Wrap(
-          spacing: 16,
+          spacing: Helpers.isMobile ? 12 : 16,
           runSpacing: 16,
           children: [
             _buildInventoryCard(
@@ -365,46 +226,13 @@ class DashboardWidget extends GetView<DashboardController> {
     required Color borderColor,
     required VoidCallback onTap,
   }) {
-    return InkWell(
+    return _InventoryCardHover(
+      icon: icon,
+      count: count,
+      label: label,
+      width: width,
+      borderColor: borderColor,
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        width: width,
-        padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: borderColor, width: 2),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              size: 32,
-              color: Colors.grey.shade700,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              count,
-              style: const TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey.shade600,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -470,19 +298,15 @@ class DashboardWidget extends GetView<DashboardController> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
+                const Icon(
                   Icons.restaurant_outlined,
                   size: 48,
-                  color: Colors.grey.shade300,
+                  color: AppColors.grey600,
                 ),
-                const SizedBox(height: 16),
-                Text(
+                verticalSpace15,
+                const Text(
                   'No sales data yet',
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: f16BoldBlack,
                 ),
               ],
             ),
@@ -500,7 +324,7 @@ class DashboardWidget extends GetView<DashboardController> {
           itemCount: displayItems.length,
           itemBuilder: (context, index) {
             final item = displayItems[index];
-            final itemName = item.itemName ?? 'Unknown';
+            final itemName = item.itemName ?? '';
             final variant = item.variant ?? '';
             final displayName =
                 variant.isNotEmpty ? '$itemName ($variant)' : itemName;
@@ -519,5 +343,175 @@ class DashboardWidget extends GetView<DashboardController> {
         ),
       );
     });
+  }
+}
+
+class _OrderCardHover extends StatefulWidget {
+  final String title;
+  final String subtitle;
+  final String count;
+  final LinearGradient gradient;
+  final double width;
+  final VoidCallback onTap;
+  final IconData? icon;
+
+  const _OrderCardHover({
+    required this.title,
+    required this.subtitle,
+    required this.count,
+    required this.gradient,
+    required this.width,
+    required this.onTap,
+    this.icon,
+  });
+
+  @override
+  State<_OrderCardHover> createState() => _OrderCardHoverState();
+}
+
+class _OrderCardHoverState extends State<_OrderCardHover> {
+  bool _isHovering = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isHovering = true),
+      onExit: (_) => setState(() => _isHovering = false),
+      child: AnimatedScale(
+        scale: _isHovering ? 1.02 : 1.0,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        child: InkWell(
+          onTap: widget.onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: widget.width,
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 15),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              gradient: widget.gradient,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(_isHovering ? 0.2 : 0.1),
+                  blurRadius: _isHovering ? 12 : 8,
+                  offset: Offset(0, _isHovering ? 6 : 4),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(widget.title, style: f13BoldWhite),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Icon(
+                        widget.icon ?? Icons.arrow_upward,
+                        color: Colors.white,
+                        size: 14,
+                      ),
+                    ),
+                  ],
+                ),
+                Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
+                Text(widget.count, style: f30BoldWhite),
+                verticalSpace4,
+                Text(widget.subtitle,
+                    style: f12BoldWhite.copyWith(
+                        color: AppColors.white.withOpacity(0.9))),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _InventoryCardHover extends StatefulWidget {
+  final IconData icon;
+  final String count;
+  final String label;
+  final double width;
+  final Color borderColor;
+  final VoidCallback onTap;
+
+  const _InventoryCardHover({
+    required this.icon,
+    required this.count,
+    required this.label,
+    required this.width,
+    required this.borderColor,
+    required this.onTap,
+  });
+
+  @override
+  State<_InventoryCardHover> createState() => _InventoryCardHoverState();
+}
+
+class _InventoryCardHoverState extends State<_InventoryCardHover> {
+  bool _isHovering = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isHovering = true),
+      onExit: (_) => setState(() => _isHovering = false),
+      child: AnimatedScale(
+        scale: _isHovering ? 1.05 : 1.0,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        child: InkWell(
+          onTap: widget.onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: widget.width,
+            padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: widget.borderColor,
+                width: _isHovering ? 2 : 1,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color:
+                      widget.borderColor.withOpacity(_isHovering ? 0.3 : 0.1),
+                  blurRadius: _isHovering ? 12 : 6,
+                  offset: Offset(0, _isHovering ? 4 : 2),
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(widget.icon, size: 28, color: AppColors.grey600),
+                verticalSpace10,
+                Text(widget.count, style: f30BoldBlack),
+                verticalSpace4,
+                Text(
+                  widget.label,
+                  style: f12BoldBlack.copyWith(color: AppColors.grey600),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

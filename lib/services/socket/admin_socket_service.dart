@@ -88,7 +88,20 @@ class AdminSocketService extends GetxService {
           _orderQueue.add(order);
           log('📦 Order added to queue. Queue size: ${_orderQueue.length}');
 
-          // Process the queue
+          // 🔊 Announce new order IMMEDIATELY (independent of dialog)
+          // This ensures sound plays even if previous dialog is still open
+          try {
+            if (Get.isRegistered<TtsNotificationService>()) {
+              Get.find<TtsNotificationService>().announceNewOrder(
+                tableNumber: order.tableId,
+              );
+              log('🔊 TTS announcement triggered for table ${order.tableId}');
+            }
+          } catch (e) {
+            log('⚠️ TTS announcement failed: $e');
+          }
+
+          // Process the queue (dialogs will show in FIFO order)
           _processOrderQueue();
         } catch (e, stackTrace) {
           log('❌ Error handling newOrder event: $e');
@@ -112,7 +125,20 @@ class AdminSocketService extends GetxService {
           _paymentQueue.add(socketPayment);
           log('💳 Payment added to queue. Queue size: ${_paymentQueue.length}');
 
-          // Process the queue
+          // 🔊 Announce new payment IMMEDIATELY (independent of dialog)
+          // This ensures sound plays even if previous dialog is still open
+          try {
+            if (Get.isRegistered<TtsNotificationService>()) {
+              Get.find<TtsNotificationService>().announceNewPayment(
+                tableNumber: socketPayment.tableName,
+              );
+              log('🔊 TTS announcement triggered for table ${socketPayment.tableName}');
+            }
+          } catch (e) {
+            log('⚠️ TTS announcement failed: $e');
+          }
+
+          // Process the queue (dialogs will show in FIFO order)
           _processPaymentQueue();
         } catch (e, stackTrace) {
           log('❌ Error handling new_payment_submission event: $e');
@@ -179,17 +205,6 @@ class AdminSocketService extends GetxService {
     final order = _orderQueue.removeFirst();
     log('📦 Processing order from queue. Remaining: ${_orderQueue.length}');
 
-    // Announce new order immediately with TTS
-    try {
-      if (Get.isRegistered<TtsNotificationService>()) {
-        Get.find<TtsNotificationService>().announceNewOrder(
-          tableNumber: order.tableId,
-        );
-      }
-    } catch (e) {
-      log('⚠️ TTS announcement failed: $e');
-    }
-
     // Set dialog flag
     isNewOrderDialogOpen.value = true;
 
@@ -246,17 +261,6 @@ class AdminSocketService extends GetxService {
     // Get the first payment from queue (FIFO)
     final socketPayment = _paymentQueue.removeFirst();
     log('💳 Processing payment from queue. Remaining: ${_paymentQueue.length}');
-
-    // Announce new payment immediately with TTS
-    try {
-      if (Get.isRegistered<TtsNotificationService>()) {
-        Get.find<TtsNotificationService>().announceNewPayment(
-          tableNumber: socketPayment.tableName,
-        );
-      }
-    } catch (e) {
-      log('⚠️ TTS announcement failed: $e');
-    }
 
     // Set dialog flag
     isNewPaymentDialogOpen.value = true;

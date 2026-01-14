@@ -218,6 +218,7 @@ abstract class ApiService {
     @Query("search") String? search,
     @Query("startDate") String? startDate,
     @Query("endDate") String? endDate,
+    @Query("parentOrderId") String? parentOrderId,
   });
 
   @PUT("/api/orders/status/{orderId}")

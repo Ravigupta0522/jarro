@@ -327,6 +327,7 @@ class AdminProfileController extends GetxController {
 
     try {
       dio.MultipartFile? qrMultipartFile;
+      List<dio.MultipartFile>? qrCodeParam;
 
       if (selectedQrImages.isNotEmpty) {
         final qrImage = selectedQrImages.first;
@@ -345,7 +346,15 @@ class AdminProfileController extends GetxController {
             filename: qrImage.name,
           );
         }
+
+        if (qrMultipartFile != null) {
+          qrCodeParam = [qrMultipartFile];
+        }
+      } else if (existingQrUrls.isEmpty) {
+        // User removed the QR image - send empty array to delete it
+        qrCodeParam = [];
       }
+      // If existingQrUrls is not empty and no new image selected, send null (don't change)
 
       // Build charges array from dynamic list
       final chargesJsonList =
@@ -356,7 +365,7 @@ class AdminProfileController extends GetxController {
         upiIdCtrl.text.trim(),
         gstNumberCtrl.text.trim(),
         chargesJson,
-        qrMultipartFile != null ? [qrMultipartFile] : null,
+        qrCodeParam,
       );
 
       if (res.settings != null) {
@@ -391,12 +400,12 @@ class AdminProfileController extends GetxController {
         }
 
         // Update existing QR image URL and clear selected images
+        existingQrUrls.clear();
         if (res.settings!.upiQrCodeUrl != null &&
             res.settings!.upiQrCodeUrl!.isNotEmpty) {
-          existingQrUrls.clear();
           existingQrUrls.add(res.settings!.upiQrCodeUrl!);
-          selectedQrImages.clear();
         }
+        selectedQrImages.clear();
       }
 
       Helpers.dismissLoadingWidget();
