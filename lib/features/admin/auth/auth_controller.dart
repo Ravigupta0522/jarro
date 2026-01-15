@@ -126,6 +126,12 @@ class AuthController extends GetxController {
         subscriptionUser(res.subscription);
         restaurant(res.restaurant);
         paymentSettings(res.paymentSettings);
+
+        // Initialize AdminSocketService if not already registered
+        if (!Get.isRegistered<AdminSocketService>()) {
+          Get.put(AdminSocketService(), permanent: true);
+        }
+
         if (AdminSocketService.instance.isConnected.isFalse) {
           AdminSocketService.instance.initialize();
         }
@@ -133,6 +139,10 @@ class AuthController extends GetxController {
         if (isLoggedInUser) {
           return;
         }
+
+        // Dismiss loading widget before navigation
+        Helpers.dismissLoadingWidget();
+
         StorageService().setCredentials([request.username, request.password]);
         checkLoginStatus(isFirstTime: true);
         resetControllers();
