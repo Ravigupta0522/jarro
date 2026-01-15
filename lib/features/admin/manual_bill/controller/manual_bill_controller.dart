@@ -145,8 +145,16 @@ class ManualBillController extends GetxController {
   }
 
   void addItem(MenuItem item) {
-    final existingItem =
-        cart.firstWhereOrNull((cartItem) => cartItem.id == item.id);
+    // Check for existing item with same id AND variant
+    // Safely get first variant, or null if list is empty/null
+    final firstVariant =
+        (item.variants?.isNotEmpty == true) ? item.variants!.first : null;
+    final variantLabel = firstVariant?.label;
+
+    final existingItem = cart.firstWhereOrNull(
+      (cartItem) =>
+          cartItem.id == item.id && cartItem.variant?.label == variantLabel,
+    );
 
     if (existingItem != null) {
       existingItem.quantity++;
@@ -156,10 +164,10 @@ class ManualBillController extends GetxController {
           id: item.id,
           name: item.name,
           quantity: 1,
-          price: item.variants?.first.price?.toDouble() ?? 0.0,
-          variant: item.variants?.first,
+          price: firstVariant?.price?.toDouble() ?? 0.0,
+          variant: firstVariant,
           categoryId: item.categoryId?.id,
-          imageUrls: item.imageUrls?.first.toString() != null
+          imageUrls: item.imageUrls?.isNotEmpty == true
               ? [item.imageUrls!.first.toString()]
               : [],
         ),
@@ -170,8 +178,16 @@ class ManualBillController extends GetxController {
   }
 
   void decreaseItem(MenuItem item) {
-    final existingItem =
-        cart.firstWhereOrNull((cartItem) => cartItem.id == item.id);
+    // Check for existing item with same id AND variant
+    // Safely get first variant, or null if list is empty/null
+    final firstVariant =
+        (item.variants?.isNotEmpty == true) ? item.variants!.first : null;
+    final variantLabel = firstVariant?.label;
+
+    final existingItem = cart.firstWhereOrNull(
+      (cartItem) =>
+          cartItem.id == item.id && cartItem.variant?.label == variantLabel,
+    );
 
     if (existingItem == null) return;
 
@@ -185,12 +201,23 @@ class ManualBillController extends GetxController {
   }
 
   bool isAdded(MenuItem item) {
-    return cart.any((cartItem) => cartItem.id == item.id);
+    final firstVariant =
+        (item.variants?.isNotEmpty == true) ? item.variants!.first : null;
+    final variantLabel = firstVariant?.label;
+    return cart.any(
+      (cartItem) =>
+          cartItem.id == item.id && cartItem.variant?.label == variantLabel,
+    );
   }
 
   int getQuantity(MenuItem item) {
-    final existingItem =
-        cart.firstWhereOrNull((cartItem) => cartItem.id == item.id);
+    final firstVariant =
+        (item.variants?.isNotEmpty == true) ? item.variants!.first : null;
+    final variantLabel = firstVariant?.label;
+    final existingItem = cart.firstWhereOrNull(
+      (cartItem) =>
+          cartItem.id == item.id && cartItem.variant?.label == variantLabel,
+    );
     return existingItem?.quantity ?? 0;
   }
 
@@ -214,6 +241,9 @@ class ManualBillController extends GetxController {
   }
 
   double get taxTotal {
+    // Skip calculation if no charges available
+    if (chargesList.isEmpty) return 0.0;
+
     double totalTax = 0;
     for (var charge in chargesList) {
       if (charge.isActive == true) {
@@ -301,13 +331,17 @@ class ManualBillController extends GetxController {
 
               return GestureDetector(
                 onTap: () {
+                  // Check if this specific variant is already in cart
                   final cartItem = cart.firstWhereOrNull(
-                    (c) => c.id == item.id,
+                    (c) => c.id == item.id && c.variant?.label == variant.label,
                   );
 
                   if (cartItem != null) {
-                    changeVariant(item.id!, variant);
+                    // If exact variant exists, just increment quantity
+                    cartItem.quantity++;
+                    cart.refresh();
                   } else {
+                    // Add new item with selected variant
                     addItem(
                       MenuItem(
                         id: item.id,
