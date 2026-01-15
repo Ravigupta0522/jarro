@@ -21,7 +21,10 @@ class DashboardController extends GetxController {
       // comment this line to open admin panel
       // prmData = '322023439939408761575399';
     }
-    initializeController();
+
+    if (StorageService().accessToken != null) {
+      initializeController();
+    }
 
     ever(selectedScreen, (screen) {
       if (screen != HomeScreenType.order) {
@@ -42,7 +45,10 @@ class DashboardController extends GetxController {
       Get.put(UserSocketService(), permanent: true);
     }
     Get.put(NotificationController(), permanent: true);
-    fetchInventory();
+
+    if (prmData == null) {
+      fetchInventory();
+    }
   }
 
   void fetchInventory() async {
