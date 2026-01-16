@@ -33,6 +33,12 @@ class NotificationController extends GetxController {
         return;
       }
 
+      // Check if we are in admin mode (prmData is null)
+      if (Get.isRegistered<DashboardController>() &&
+          Get.find<DashboardController>().prmData == null) {
+        return;
+      }
+
       isLoadingCount(true);
 
       final CountNotificationResponce res =

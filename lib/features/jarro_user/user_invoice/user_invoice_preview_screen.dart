@@ -303,12 +303,14 @@ class UserInvoicePreviewScreen extends StatelessWidget {
                     'Sub Total :',
                     invoice.charges?.subTotal?.toStringAsFixed(2) ?? '0.00',
                   ),
-                  ...?invoice.charges?.taxes?.map(
-                    (tax) => _buildChargeRow(
-                      '${tax.name} (${tax.percentage}%) :',
-                      tax.amount?.toStringAsFixed(2) ?? '0.00',
-                    ),
-                  ),
+                  ...?invoice.charges?.taxes
+                      ?.where((tax) => (tax.amount ?? 0) > 0)
+                      .map(
+                        (tax) => _buildChargeRow(
+                          '${tax.name} (${tax.percentage}%) :',
+                          tax.amount?.toStringAsFixed(2) ?? '0.00',
+                        ),
+                      ),
                   if ((invoice.charges?.serviceCharge ?? 0) > 0)
                     _buildChargeRow(
                       'Service Charge :',

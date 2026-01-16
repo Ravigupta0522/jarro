@@ -264,7 +264,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             ),
             child: Row(
               children: [
-                Icon(
+                const Icon(
                   Icons.add_circle,
                   color: AppColors.primary,
                   size: 24,
@@ -416,7 +416,9 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
           buildPriceRow('Sub total', '₹${totalSubTotal.toStringAsFixed(2)}'),
 
           // Applied charges
-          ...aggregatedCharges.entries.map((entry) {
+          ...aggregatedCharges.entries
+              .where((entry) => entry.value > 0)
+              .map((entry) {
             return buildPriceRow(
               entry.key,
               '₹${entry.value.toStringAsFixed(2)}',
@@ -434,15 +436,5 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
         ],
       ),
     );
-  }
-
-  OrderHistory _getParentOrder() {
-    // Find the order with parentOrderId == null (the original parent order)
-    final parentOrder = controller.orderHistory.firstWhereOrNull(
-      (order) => order.parentOrderId == null,
-    );
-
-    // If no parent found, return the first order (fallback)
-    return parentOrder ?? controller.orderHistory.first;
   }
 }
