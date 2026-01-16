@@ -161,7 +161,7 @@ class DashboardWidget extends GetView<DashboardController> {
             boxShadow: isHovered
                 ? [
                     BoxShadow(
-                      color: gradient.colors.first.withOpacity(0.2),
+                      color: gradient.colors.first.withOpacity(0.4),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     )
