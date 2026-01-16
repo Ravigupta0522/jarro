@@ -29,6 +29,13 @@ class AdminSocketService extends GetxService {
   bool _isProcessingOrder = false;
   bool _isProcessingPayment = false;
 
+  // Track recently processed orders to prevent duplicate dialogs
+  final Set<String> _recentlyProcessedOrders = {};
+  final Map<String, DateTime> _orderProcessTimestamps = {};
+
+  // Track if socket has been initialized to prevent duplicate listeners
+  bool _isInitialized = false;
+
   @override
   void onInit() {
     super.onInit();
@@ -36,6 +43,17 @@ class AdminSocketService extends GetxService {
   }
 
   Future<void> initialize() async {
+    // 🚫 Prevent multiple initializations
+    if (_isInitialized) {
+      log('⏭️ Socket already initialized, skipping...');
+      if (!socket.connected) {
+        log('🔄 Reconnecting existing socket...');
+        socket.connect();
+      }
+      return;
+    }
+
+    log('🚀 Initializing socket for the first time...');
     final url =
         '${AppConstants.baseUrl}/?token=${StorageService().accessToken}';
     socket = IO.io(
@@ -59,6 +77,10 @@ class AdminSocketService extends GetxService {
       log('disconnected from socket');
     });
     socket.onAny(handleEvent);
+
+    // Mark as initialized
+    _isInitialized = true;
+    log('✅ Socket initialization complete');
   }
 
   void connect() async {
@@ -67,6 +89,8 @@ class AdminSocketService extends GetxService {
 
   void disconnect() {
     socket.disconnect();
+    _isInitialized = false; // Reset flag for fresh initialization on next login
+    log('🔌 Socket disconnected and reset for fresh initialization');
   }
 
   void emit(String event, dynamic data) {
@@ -83,6 +107,24 @@ class AdminSocketService extends GetxService {
       case 'newOrder':
         try {
           SocketOrderModel order = SocketOrderModel.fromJson(data);
+
+          // 🚫 Check if this order was recently processed (within last 5 seconds)
+          final orderId = order.orderId ?? '';
+          if (_recentlyProcessedOrders.contains(orderId)) {
+            log('⏭️ Skipping duplicate order dialog for $orderId (recently processed)');
+            return;
+          }
+
+          // 🧹 Clean up old processed orders (older than 5 seconds)
+          final now = DateTime.now();
+          _orderProcessTimestamps.removeWhere((id, timestamp) {
+            final shouldRemove = now.difference(timestamp).inSeconds > 5;
+            if (shouldRemove) {
+              _recentlyProcessedOrders.remove(id);
+              log('🧹 Cleaned up old processed order: $id');
+            }
+            return shouldRemove;
+          });
 
           // Add order to FIFO queue
           _orderQueue.add(order);
@@ -220,6 +262,14 @@ class AdminSocketService extends GetxService {
       log('❌ Error showing order dialog: $e');
       log('Stack trace: $stackTrace');
     } finally {
+      // 📝 Mark this order as recently processed to prevent duplicates
+      final orderId = order.orderId ?? '';
+      if (orderId.isNotEmpty) {
+        _recentlyProcessedOrders.add(orderId);
+        _orderProcessTimestamps[orderId] = DateTime.now();
+        log('✅ Marked order $orderId as recently processed');
+      }
+
       // Clear dialog flag
       isNewOrderDialogOpen.value = false;
 
