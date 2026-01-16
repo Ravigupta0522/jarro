@@ -324,11 +324,6 @@ class AdminOrderController extends GetxController {
       // If order has a parent order ID, check invoice for parent order
       final orderIdToCheck = order.parentOrderId ?? order.id;
 
-      log('🔍 Checking invoice for order: ${order.id}');
-      log('   Parent Order ID: ${order.parentOrderId}');
-      log('   Order ID to check: $orderIdToCheck');
-      log('   User: ${order.user?.name} (${order.user?.mobile})');
-
       final response = await apiService.getInvoices(
         userName: order.user?.name,
         userMobile: order.user?.mobile,
