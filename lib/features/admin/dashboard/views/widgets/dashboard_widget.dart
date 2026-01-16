@@ -30,18 +30,15 @@ class DashboardWidget extends GetView<DashboardController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Smart Order Overview
-                  _buildSectionTitle("Order Overview"),
-                  const SizedBox(height: 40),
                   _ordersSection(),
-                  Helpers.isDesktop ? verticalSpace30 : verticalSpace20,
+                  Helpers.isDesktop ? verticalSpace15 : verticalSpace20,
                   _buildSectionTitle("Inventory Snapshot"),
-                  Helpers.isDesktop ? verticalSpace15 : verticalSpace10,
+                  Helpers.isDesktop ? verticalSpace10 : verticalSpace10,
                   _inventorySection(),
-                  Helpers.isDesktop ? verticalSpace30 : verticalSpace20,
+                  Helpers.isDesktop ? verticalSpace15 : verticalSpace20,
                   _buildSectionTitle("Top Selling Items",
                       subtitle: "Best performers"),
-                  Helpers.isDesktop ? verticalSpace20 : verticalSpace10,
+                  Helpers.isDesktop ? verticalSpace10 : verticalSpace10,
                   _popularItemsSection(),
                 ],
               ),

@@ -21,7 +21,10 @@ class NotificationController extends GetxController {
   void onReady() {
     super.onReady();
 
-    refreshAll();
+    // Only refresh if we have a mobile number (user side only)
+    if (_mobileNumber != null && _mobileNumber!.isNotEmpty) {
+      refreshAll();
+    }
   }
 
   Future<void> getUnreadNotificationCount() async {
