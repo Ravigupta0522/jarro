@@ -155,13 +155,15 @@ class DashboardWidget extends GetView<DashboardController> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             gradient: gradient,
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(isHovered ? 0.2 : 0.1),
-                blurRadius: isHovered ? 12 : 8,
-                offset: isHovered ? const Offset(0, 6) : const Offset(0, 4),
-              ),
-            ],
+            boxShadow: isHovered
+                ? [
+                    BoxShadow(
+                      color: gradient.colors.first.withOpacity(0.4),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    )
+                  ]
+                : [],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

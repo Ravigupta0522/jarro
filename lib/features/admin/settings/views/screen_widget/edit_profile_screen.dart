@@ -88,42 +88,12 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  PrimaryButton(
+                  _buildSaveButton(
+                    authController,
+                    usernameController,
+                    emailController,
+                    mobileController,
                     width: 150,
-                    onPressed: () {
-                      // Validate fields
-                      if (usernameController.text.trim().isEmpty) {
-                        Helpers.showSnackBar('Please enter restaurant name');
-                        return;
-                      }
-                      if (emailController.text.trim().isEmpty) {
-                        Helpers.showSnackBar('Please enter email');
-                        return;
-                      }
-                      if (mobileController.text.trim().isEmpty) {
-                        Helpers.showSnackBar('Please enter mobile number');
-                        return;
-                      }
-
-                      // Update user data
-                      final currentUser = authController.user.value;
-                      if (currentUser != null) {
-                        authController.user.value = User(
-                          id: currentUser.id,
-                          username: usernameController.text.trim(),
-                          email: emailController.text.trim(),
-                          mobile: mobileController.text.trim(),
-                          role: currentUser.role,
-                          createdAt: currentUser.createdAt,
-                          updatedAt: DateTime.now(),
-                        );
-                      }
-
-                      Get.back();
-                      Helpers.showSnackBar(
-                          AppStrings.yourDataSavedSuccessfully);
-                    },
-                    text: AppStrings.save,
                   ),
                 ],
               ),
@@ -185,9 +155,69 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
           emailController,
           mobileController,
         ),
+        verticalSpace24,
+        // Save button for mobile
+        SizedBox(
+          width: double.infinity,
+          child: _buildSaveButton(
+            authController,
+            usernameController,
+            emailController,
+            mobileController,
+          ),
+        ),
       ],
     );
   }
+
+  // -------------------- SAVE BUTTON --------------------
+
+  Widget _buildSaveButton(
+    AuthController authController,
+    TextEditingController usernameController,
+    TextEditingController emailController,
+    TextEditingController mobileController, {
+    double? width,
+  }) {
+    return PrimaryButton(
+      width: width,
+      onPressed: () {
+        // Validate fields
+        if (usernameController.text.trim().isEmpty) {
+          Helpers.showSnackBar('Please enter restaurant name');
+          return;
+        }
+        if (emailController.text.trim().isEmpty) {
+          Helpers.showSnackBar('Please enter email');
+          return;
+        }
+        if (mobileController.text.trim().isEmpty) {
+          Helpers.showSnackBar('Please enter mobile number');
+          return;
+        }
+
+        // Update user data
+        final currentUser = authController.user.value;
+        if (currentUser != null) {
+          authController.user.value = User(
+            id: currentUser.id,
+            username: usernameController.text.trim(),
+            email: emailController.text.trim(),
+            mobile: mobileController.text.trim(),
+            role: currentUser.role,
+            createdAt: currentUser.createdAt,
+            updatedAt: DateTime.now(),
+          );
+        }
+
+        Get.back();
+        Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
+      },
+      text: AppStrings.save,
+    );
+  }
+
+  // -------------------- LOGO SECTION --------------------
 
   Widget _buildLogoSection(AuthController authController) {
     return LayoutBuilder(
