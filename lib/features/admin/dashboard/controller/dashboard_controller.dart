@@ -44,7 +44,6 @@ class DashboardController extends GetxController {
     } else {
       Get.put(UserSocketService(), permanent: true);
     }
-    Get.put(NotificationController(), permanent: true);
 
     if (prmData == null) {
       fetchInventory();
