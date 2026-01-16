@@ -21,12 +21,21 @@ class NotificationController extends GetxController {
   void onReady() {
     super.onReady();
 
-    refreshAll();
+    // Only refresh if we have a mobile number (user side only)
+    if (_mobileNumber != null && _mobileNumber!.isNotEmpty) {
+      refreshAll();
+    }
   }
 
   Future<void> getUnreadNotificationCount() async {
     try {
       if (_mobileNumber == null || _mobileNumber!.isEmpty) {
+        return;
+      }
+
+      // Check if we are in admin mode (prmData is null)
+      if (Get.isRegistered<DashboardController>() &&
+          Get.find<DashboardController>().prmData == null) {
         return;
       }
 

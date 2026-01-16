@@ -31,7 +31,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
       height: Helpers.height,
       width: 200,
       decoration: const BoxDecoration(
-        color: const Color(0xFF1F2937),
+        color: Color(0xFF1F2937),
         boxShadow: [
           BoxShadow(
             color: AppColors.black33,

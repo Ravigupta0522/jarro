@@ -288,15 +288,15 @@ class InvoicePdfHelper {
                         invoice.charges?.subTotal?.toStringAsFixed(2) ??
                             '0.00'),
                     // Discount
-                    _buildChargeRow(
-                        'Discount:',
-                        invoice.charges?.discount != null &&
-                                invoice.charges!.discount! > 0
-                            ? '-${invoice.charges!.discount!.toStringAsFixed(2)}'
-                            : '0'),
+                    if (invoice.charges?.discount != null &&
+                        invoice.charges!.discount! > 0)
+                      _buildChargeRow('Discount:',
+                          '-${invoice.charges!.discount!.toStringAsFixed(2)}'),
                     // Applied Charges (CGST, SGST, Service Charge, etc.)
                     if (invoice.charges?.appliedCharges != null)
-                      ...invoice.charges!.appliedCharges!.map(
+                      ...invoice.charges!.appliedCharges!
+                          .where((charge) => (charge.amount ?? 0) > 0)
+                          .map(
                         (charge) {
                           String label = charge.name ?? '';
                           if (charge.type == 'percentage') {

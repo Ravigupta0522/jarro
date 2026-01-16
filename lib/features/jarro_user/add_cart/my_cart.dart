@@ -485,7 +485,28 @@ class MyCartScreen extends GetView<UserOrderController> {
           Helpers.showSnackBar(AppStrings.yourBasketEmpty);
           return;
         }
-        showUserDetailsDialog();
+
+        // If parent order ID exists, skip dialog and use saved details
+        if (controller.parentOrderId.value != null) {
+          // Auto-fill from storage
+          controller.userNameController.text =
+              StorageService().userFullName ?? '';
+          controller.userMobileController.text =
+              StorageService().userMobile ?? '';
+
+          // Validate that we have the required details
+          if (controller.userNameController.text.isEmpty ||
+              controller.userMobileController.text.isEmpty) {
+            // If details are missing, show dialog
+            showUserDetailsDialog();
+          } else {
+            // Directly place order without showing dialog
+            controller.placeOrder();
+          }
+        } else {
+          // First order - show dialog
+          showUserDetailsDialog();
+        }
       },
       text: AppStrings.placeOrder,
       buttonTextStyle: f14BoldWhite,

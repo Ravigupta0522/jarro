@@ -32,7 +32,6 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             child: AnimatedShimmer(
               child: Column(
                 children: [
-                  orderStatus(),
                   Lottie.asset(
                     Assets.lottie.coking.path,
                     width: 200,
@@ -55,25 +54,9 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
                     child: addMoreItems(),
                   ),
                   verticalSpace10,
-                  buildCard(
-                    child: Column(
-                      children: [
-                        buildPriceRow(AppStrings.subtotal,
-                            "₹${controller.totalSubtotal.toStringAsFixed(2)}"),
-                        ...controller.totalCharges.entries.map((entry) =>
-                            buildPriceRow(entry.key,
-                                "₹${entry.value.toStringAsFixed(2)}")),
-                        buildPriceRow(AppStrings.discount,
-                            "₹${controller.totalDiscount.toStringAsFixed(2)}"),
-                        const Divider(),
-                        buildPriceRow(
-                          AppStrings.grandTotal,
-                          "₹${controller.totalGrandTotal.toStringAsFixed(2)}",
-                          bold: true,
-                        ),
-                      ],
-                    ),
-                  ),
+                  // Show charges summary (calculated from all non-cancelled orders)
+                  if (controller.orderHistory.isNotEmpty)
+                    _buildChargesSummary(controller.orderHistory),
                 ],
               ),
             ),
@@ -110,18 +93,13 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
 
   Widget orderItemsGrouped(OrderHistory order) {
     final items = order.items ?? [];
-    final charges = order.charges;
 
-    // Calculate order total with fallback
-    double orderTotal = charges?.grandTotal ?? 0.0;
-
-    // Fallback: If grandTotal is 0 or null, calculate from items
-    if (orderTotal == 0.0 && items.isNotEmpty) {
-      for (var item in items) {
-        final itemPrice = item.priceAtOrderTime ?? 0.0;
-        final itemQuantity = item.quantity ?? 0;
-        orderTotal += (itemPrice * itemQuantity);
-      }
+    // Calculate order total from items only (not from charges.grandTotal)
+    double orderTotal = 0.0;
+    for (var item in items) {
+      final itemPrice = item.priceAtOrderTime ?? 0.0;
+      final itemQuantity = item.quantity ?? 0;
+      orderTotal += (itemPrice * itemQuantity);
     }
 
     return buildCard(
@@ -135,7 +113,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
               Expanded(
                 child: Text(
                   "#${order.orderNumber ?? 'N/A'}",
-                  style: f18BoldBlack.copyWith(color: AppColors.primary),
+                  style: f16BoldBlack.copyWith(color: AppColors.primary),
                 ),
               ),
               Container(
@@ -151,24 +129,33 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
               ),
             ],
           ),
-          verticalSpace12,
+          verticalSpace5,
           const Divider(),
-          verticalSpace12,
 
           // Items list
           priceSummaryDetails(items),
 
-          verticalSpace12,
+          verticalSpace5,
           const Divider(),
 
-          // Order total
+          // Order total with improved styling
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text("Order Total", style: f16BoldBlack),
+              Text(
+                "Order Total",
+                style: f16BoldBlack.copyWith(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               Text(
                 "₹${orderTotal.toStringAsFixed(1)}",
-                style: f16BoldBlack.copyWith(color: AppColors.green),
+                style: f18BoldBlack.copyWith(
+                  color: AppColors.green,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 18,
+                ),
               ),
             ],
           ),
@@ -187,7 +174,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(AppStrings.orderedItems, style: f18BoldBlack),
+        const Text(AppStrings.orderedItems, style: f15BoldBlack),
         verticalSpace12,
         ListView.separated(
           shrinkWrap: true,
@@ -219,16 +206,31 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(name, style: f16BoldBlack),
+                      Text(
+                        name,
+                        style: f16BoldBlack.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                       verticalSpace5,
                       Text(
                         "Qty: $quantity / ${item.variantLabel?.capitalizeFirstLetter() ?? ""}",
-                        style: f14BoldGrey,
+                        style: f14RegularGrey.copyWith(
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ],
                   ),
                 ),
-                Text("₹$totalPrice /-", style: f16BoldBlack)
+                Text(
+                  "₹$totalPrice /-",
+                  style: f16BoldBlack.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.black87,
+                  ),
+                )
               ],
             );
           },
@@ -251,27 +253,38 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             Get.close(1);
           },
           child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.04),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AppColors.grey300, width: 1),
+              color: AppColors.primary.withOpacity(0.06),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: AppColors.primary.withOpacity(0.3),
+                width: 1.5,
+              ),
             ),
             child: Row(
               children: [
-                const Icon(Icons.add_circle,
-                    color: AppColors.primary, size: 22),
+                const Icon(
+                  Icons.add_circle,
+                  color: AppColors.primary,
+                  size: 24,
+                ),
                 horizontalSpace10,
                 Expanded(
                   child: Text(
                     AppStrings.addMoreItems,
                     style: f16BoldBlack.copyWith(
-                      color: AppColors.primary.withOpacity(0.70),
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
                     ),
                   ),
                 ),
-                const Icon(Icons.arrow_forward_ios,
-                    size: 16, color: AppColors.primary),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  size: 16,
+                  color: AppColors.primary.withOpacity(0.7),
+                ),
               ],
             ),
           ),
@@ -302,56 +315,29 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
     );
   }
 
-  Obx orderStatus() {
-    return Obx(() {
-      final latestOrder = controller.orderHistory.isNotEmpty
-          ? controller.orderHistory.first
-          : null;
-
-      if (latestOrder == null) {
-        return const SizedBox.shrink();
-      }
-
-      return Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 18),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [AppColors.green, Colors.green.shade400],
-          ),
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Row(
-          children: [
-            const Icon(Icons.receipt_long, color: AppColors.white, size: 28),
-            horizontalSpace15,
-            Expanded(
-              child: Text(
-                "${AppStrings.yourOrderIsCurrently} ${latestOrder.status?.label}",
-                style: f15BoldBlack.copyWith(color: AppColors.white),
-              ),
-            )
-          ],
-        ),
-      );
-    });
-  }
-
-  // Helper for rounded cards
+  // Helper for rounded cards with improved styling
   Widget buildCard(
       {required Widget child, Color color = AppColors.white, Border? border}) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(10),
-        border: border,
+        borderRadius: BorderRadius.circular(16),
+        border: border ??
+            Border.all(color: AppColors.grey.withOpacity(0.1), width: 1),
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withOpacity(0.05),
+            color: AppColors.black.withOpacity(0.08),
+            blurRadius: 16,
+            offset: const Offset(0, 4),
+            spreadRadius: 0,
+          ),
+          BoxShadow(
+            color: AppColors.black.withOpacity(0.04),
             blurRadius: 8,
-            offset: const Offset(0, 3),
+            offset: const Offset(0, 2),
+            spreadRadius: 0,
           ),
         ],
       ),
@@ -361,12 +347,92 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
 
   Widget buildPriceRow(String title, String value, {bool bold = false}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: f16BoldBlack),
-          Text(value, style: f16BoldBlack54),
+          Text(
+            title,
+            style: bold
+                ? f16BoldBlack.copyWith(
+                    fontSize: 17, fontWeight: FontWeight.w700)
+                : f15RegularBlack.copyWith(fontWeight: FontWeight.w500),
+          ),
+          Text(
+            value,
+            style: bold
+                ? f16BoldBlack.copyWith(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w300,
+                    color: AppColors.green,
+                  )
+                : f15RegularBlack.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.black87,
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Build charges summary calculating totals from all non-cancelled orders
+  Widget _buildChargesSummary(List<OrderHistory> orders) {
+    double totalSubTotal = 0;
+    double totalGrandTotal = 0;
+    Map<String, double> aggregatedCharges = {};
+
+    bool hasActiveOrders = false;
+
+    // Iterate through orders and sum up values for non-cancelled orders
+    for (var order in orders) {
+      if (order.status != OrderStatus.cancelled) {
+        hasActiveOrders = true;
+        final charges = order.charges;
+        if (charges != null) {
+          totalSubTotal += (charges.subTotal ?? 0);
+          totalGrandTotal += (charges.grandTotal ?? 0);
+
+          // Aggregate named charges (tax, service charge, etc)
+          if (charges.appliedCharges != null) {
+            for (var charge in charges.appliedCharges!) {
+              final name = charge.name ?? 'Charge';
+              final amount = charge.amount ?? 0;
+              aggregatedCharges[name] = (aggregatedCharges[name] ?? 0) + amount;
+            }
+          }
+        }
+      }
+    }
+
+    if (!hasActiveOrders) {
+      return const SizedBox.shrink();
+    }
+
+    return buildCard(
+      child: Column(
+        children: [
+          // Sub total
+          buildPriceRow('Sub total', '₹${totalSubTotal.toStringAsFixed(2)}'),
+
+          // Applied charges
+          ...aggregatedCharges.entries
+              .where((entry) => entry.value > 0)
+              .map((entry) {
+            return buildPriceRow(
+              entry.key,
+              '₹${entry.value.toStringAsFixed(2)}',
+            );
+          }),
+
+          const Divider(),
+
+          // Grand total
+          buildPriceRow(
+            'Grand Total',
+            '₹${totalGrandTotal.toStringAsFixed(2)}',
+            bold: true,
+          ),
         ],
       ),
     );

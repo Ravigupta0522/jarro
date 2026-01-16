@@ -83,6 +83,8 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                     horizontalSpace12,
                     Expanded(child: _customerCard()),
                     horizontalSpace12,
+                    Expanded(child: _tableCard()),
+                    horizontalSpace12,
                     Expanded(child: _paymentCard()),
                     if (showGst) ...[
                       horizontalSpace12,
@@ -95,6 +97,8 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                     _statusCard(),
                     verticalSpace10,
                     _customerCard(),
+                    verticalSpace10,
+                    _tableCard(),
                     verticalSpace10,
                     _paymentCard(),
                     if (showGst) ...[
@@ -164,6 +168,19 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       icon: Icons.person,
       title: user?.name?.capitalizeFirstLetter() ?? 'N/A',
       subtitle: user?.mobile ?? 'N/A',
+    );
+  }
+
+  // ===================== TABLE =====================
+  Widget _tableCard() {
+    final table = controller.selectedOrder.value?.tableId;
+    final tableNumber = table?.tableNumber ?? 'N/A';
+    final location = table?.location ?? 'No location';
+
+    return infoCard(
+      icon: Icons.table_restaurant,
+      title: 'Table $tableNumber',
+      subtitle: location,
     );
   }
 

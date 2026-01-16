@@ -158,6 +158,7 @@ class OrderStatusBottomButton extends StatelessWidget {
           return count == 1 ? "1 Order Delivered" : "$count Orders Delivered";
         }
         return "Pay Now";
+
       default:
         return "";
     }
@@ -177,6 +178,8 @@ class OrderStatusBottomButton extends StatelessWidget {
           return "$pending orders still in process ⏳";
         }
         return "Tap here to complete payment 💰";
+      case OrderStatus.cancelled:
+        return "This order has been cancelled ❌";
       default:
         return "";
     }

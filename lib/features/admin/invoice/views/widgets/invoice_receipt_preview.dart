@@ -287,15 +287,15 @@ class InvoiceReceiptPreview extends StatelessWidget {
                   _buildChargeRowWidget('Sub Total:',
                       invoice!.charges?.subTotal?.toStringAsFixed(2) ?? '0.00'),
                   // Discount
-                  _buildChargeRowWidget(
-                      'Discount:',
-                      invoice!.charges?.discount != null &&
-                              invoice!.charges!.discount! > 0
-                          ? '-${invoice!.charges!.discount!.toStringAsFixed(2)}'
-                          : '0'),
+                  if (invoice!.charges?.discount != null &&
+                      invoice!.charges!.discount! > 0)
+                    _buildChargeRowWidget('Discount:',
+                        '-${invoice!.charges!.discount!.toStringAsFixed(2)}'),
                   // Applied Charges
                   if (invoice!.charges?.appliedCharges != null)
-                    ...invoice!.charges!.appliedCharges!.map(
+                    ...invoice!.charges!.appliedCharges!
+                        .where((charge) => (charge.amount ?? 0) > 0)
+                        .map(
                       (charge) {
                         String label = charge.name ?? '';
                         if (charge.type == 'percentage') {

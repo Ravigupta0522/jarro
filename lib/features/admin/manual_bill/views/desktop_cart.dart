@@ -70,7 +70,7 @@ class DesktopCartWidget extends GetView<ManualBillController> {
                 borderRadius: BorderRadius.circular(8),
                 child: Image.network(
                   item.imageUrls?.isNotEmpty == true
-                      ? "${AppConstants.baseUrl}/${item.imageUrls!.first}"
+                      ? item.imageUrls!.first
                       : AppStrings.foodImageUrl,
                   width: 50,
                   height: 50,
@@ -217,32 +217,6 @@ class DesktopCartWidget extends GetView<ManualBillController> {
       double subtotal = controller.itemTotal;
       double discount = controller.calculatedDiscount;
 
-      // Calculate individual charges
-      double cgst = 0;
-      double sgst = 0;
-      double serviceCharge = 0;
-
-      for (var charge in controller.chargesList) {
-        if (charge.isActive == true) {
-          double chargeAmount = 0;
-          if (charge.type == 'percentage') {
-            chargeAmount = (subtotal * (charge.value ?? 0) / 100);
-          } else {
-            chargeAmount = (charge.value ?? 0).toDouble();
-          }
-
-          // Identify charge type by name
-          final chargeName = charge.name?.toLowerCase() ?? '';
-          if (chargeName.contains('cgst')) {
-            cgst = chargeAmount;
-          } else if (chargeName.contains('sgst')) {
-            sgst = chargeAmount;
-          } else if (chargeName.contains('service')) {
-            serviceCharge = chargeAmount;
-          }
-        }
-      }
-
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         decoration: const BoxDecoration(
@@ -253,14 +227,33 @@ class DesktopCartWidget extends GetView<ManualBillController> {
         child: Column(
           children: [
             _summaryRow("Sub Total:", subtotal.toStringAsFixed(2)),
-            verticalSpace2,
-            _summaryRow("Discount:", discount.toStringAsFixed(0)),
-            verticalSpace2,
-            _summaryRow("CGST (9%):", cgst.toStringAsFixed(2)),
-            verticalSpace2,
-            _summaryRow("SGST (9%):", sgst.toStringAsFixed(2)),
-            verticalSpace2,
-            _summaryRow("Service Charge:", serviceCharge.toStringAsFixed(2)),
+            if (discount > 0) ...[
+              verticalSpace2,
+              _summaryRow("Discount:", "- ₹${discount.toStringAsFixed(0)}"),
+            ],
+            ...controller.chargesList.map((charge) {
+              if (charge.isActive != true) return const SizedBox.shrink();
+
+              double chargeAmount = 0;
+              if (charge.type == 'percentage') {
+                chargeAmount = (subtotal * (charge.value ?? 0) / 100);
+              } else {
+                chargeAmount = (charge.value ?? 0).toDouble();
+              }
+
+              if (chargeAmount <= 0) return const SizedBox.shrink();
+
+              return Column(
+                children: [
+                  verticalSpace2,
+                  _summaryRow(
+                      charge.type == 'percentage'
+                          ? "${charge.name} (${charge.value}%):"
+                          : "${charge.name}:",
+                      "₹${chargeAmount.toStringAsFixed(2)}"),
+                ],
+              );
+            }),
           ],
         ),
       );

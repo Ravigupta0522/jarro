@@ -54,7 +54,7 @@ class MobileCartScreen extends GetView<ManualBillController> {
                 borderRadius: BorderRadius.circular(8),
                 child: Image.network(
                   item.imageUrls?.isNotEmpty == true
-                      ? "${AppConstants.baseUrl}/${item.imageUrls!.first}"
+                      ? item.imageUrls!.first
                       : AppStrings.foodImageUrl,
                   width: 60,
                   height: 60,
@@ -201,53 +201,48 @@ class MobileCartScreen extends GetView<ManualBillController> {
       double subtotal = controller.itemTotal;
       double discount = controller.calculatedDiscount;
 
-      // Calculate individual charges
-      double cgst = 0;
-      double sgst = 0;
-      double serviceCharge = 0;
-
-      for (var charge in controller.chargesList) {
-        if (charge.isActive == true) {
-          double chargeAmount = 0;
-          if (charge.type == 'percentage') {
-            chargeAmount = (subtotal * (charge.value ?? 0) / 100);
-          } else {
-            chargeAmount = (charge.value ?? 0).toDouble();
-          }
-
-          // Identify charge type by name
-          final chargeName = charge.name?.toLowerCase() ?? '';
-          if (chargeName.contains('cgst')) {
-            cgst = chargeAmount;
-          } else if (chargeName.contains('sgst')) {
-            sgst = chargeAmount;
-          } else if (chargeName.contains('service')) {
-            serviceCharge = chargeAmount;
-          }
-        }
-      }
-
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
         color: Colors.white,
         child: Column(
           children: [
             _row("Subtotal", "₹${subtotal.toStringAsFixed(2)}"),
-            verticalSpace5,
-            _row("Discount", "- ₹${discount.toStringAsFixed(2)}",
-                valueColor: AppColors.green),
-            if (cgst > 0) ...[
+            if (discount > 0) ...[
               verticalSpace5,
-              _row("CGST (9%)", "₹${cgst.toStringAsFixed(2)}"),
+              _row("Discount", "- ₹${discount.toStringAsFixed(2)}",
+                  valueColor: AppColors.green),
             ],
-            if (sgst > 0) ...[
-              verticalSpace5,
-              _row("SGST (9%)", "₹${sgst.toStringAsFixed(2)}"),
-            ],
-            if (serviceCharge > 0) ...[
-              verticalSpace5,
-              _row("Service Charge", "₹${serviceCharge.toStringAsFixed(2)}"),
-            ],
+            ...controller.chargesList.map((charge) {
+              if (charge.isActive != true) return const SizedBox.shrink();
+
+              double chargeAmount = 0;
+              if (charge.type == 'percentage') {
+                chargeAmount = (subtotal * (charge.value ?? 0) / 100);
+              } else {
+                chargeAmount = (charge.value ?? 0).toDouble();
+              }
+
+              if (chargeAmount <= 0) return const SizedBox.shrink();
+
+              return Column(
+                children: [
+                  verticalSpace5,
+                  _row(
+                      // Show name dynamically. Append percentage if it's a percentage type for clarity,
+                      // or just use name if strictly following "as it comes".
+                      // Given the instruction "jo lable name ... aarhe h", we use charge.name.
+                      // If the user wants percentage, it should ideally be in the name or we can append it dynamically.
+                      // The screenshot showed "CGST (9%)". Let's try to match that dynamic format if possible,
+                      // or just use name to be safe with "no static data".
+                      // I'll add percentage if it is a percentage tax to follow the "waisa hi show krna h" (show like that)
+                      // assuming the screenshot is the desired output but purely dynamic.
+                      charge.type == 'percentage'
+                          ? "${charge.name} (${charge.value}%)"
+                          : (charge.name ?? ''),
+                      "₹${chargeAmount.toStringAsFixed(2)}"),
+                ],
+              );
+            }),
             verticalSpace5,
             Divider(color: AppColors.grey.withOpacity(.3)),
             verticalSpace10,
