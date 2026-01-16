@@ -128,12 +128,16 @@ class AuthController extends GetxController {
         paymentSettings(res.paymentSettings);
 
         // Initialize AdminSocketService if not already registered
-        if (!Get.isRegistered<AdminSocketService>()) {
-          Get.put(AdminSocketService(), permanent: true);
-        }
+        // Only if we are in ADMIN mode (prmData is null)
+        final prmData = Get.find<DashboardController>().prmData;
+        if (prmData == null) {
+          if (!Get.isRegistered<AdminSocketService>()) {
+            Get.put(AdminSocketService(), permanent: true);
+          }
 
-        if (AdminSocketService.instance.isConnected.isFalse) {
-          AdminSocketService.instance.initialize();
+          if (AdminSocketService.instance.isConnected.isFalse) {
+            AdminSocketService.instance.initialize();
+          }
         }
 
         if (isLoggedInUser) {

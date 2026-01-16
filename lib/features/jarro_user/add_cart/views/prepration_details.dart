@@ -54,9 +54,9 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
                     child: addMoreItems(),
                   ),
                   verticalSpace10,
-                  // Show charges summary from parent order (has all combined charges)
+                  // Show charges summary (calculated from all non-cancelled orders)
                   if (controller.orderHistory.isNotEmpty)
-                    _buildChargesSummary(_getParentOrder()),
+                    _buildChargesSummary(controller.orderHistory),
                 ],
               ),
             ),
@@ -376,11 +376,36 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
     );
   }
 
-  // Build charges summary for a specific order using API data
-  Widget _buildChargesSummary(OrderHistory order) {
-    final charges = order.charges;
+  // Build charges summary calculating totals from all non-cancelled orders
+  Widget _buildChargesSummary(List<OrderHistory> orders) {
+    double totalSubTotal = 0;
+    double totalGrandTotal = 0;
+    Map<String, double> aggregatedCharges = {};
 
-    if (charges == null) {
+    bool hasActiveOrders = false;
+
+    // Iterate through orders and sum up values for non-cancelled orders
+    for (var order in orders) {
+      if (order.status != OrderStatus.cancelled) {
+        hasActiveOrders = true;
+        final charges = order.charges;
+        if (charges != null) {
+          totalSubTotal += (charges.subTotal ?? 0);
+          totalGrandTotal += (charges.grandTotal ?? 0);
+
+          // Aggregate named charges (tax, service charge, etc)
+          if (charges.appliedCharges != null) {
+            for (var charge in charges.appliedCharges!) {
+              final name = charge.name ?? 'Charge';
+              final amount = charge.amount ?? 0;
+              aggregatedCharges[name] = (aggregatedCharges[name] ?? 0) + amount;
+            }
+          }
+        }
+      }
+    }
+
+    if (!hasActiveOrders) {
       return const SizedBox.shrink();
     }
 
@@ -388,30 +413,24 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
       child: Column(
         children: [
           // Sub total
-          if (charges.subTotal != null)
-            buildPriceRow(
-                'Sub total', '₹${charges.subTotal!.toStringAsFixed(2)}'),
+          buildPriceRow('Sub total', '₹${totalSubTotal.toStringAsFixed(2)}'),
 
-          // Applied charges from API (CGST, SGST, Service Charge, etc.)
-          if (charges.appliedCharges != null)
-            ...charges.appliedCharges!.map((charge) {
-              return buildPriceRow(
-                charge.name ?? 'Charge',
-                '₹${(charge.amount ?? 0).toStringAsFixed(2)}',
-              );
-            }),
-
-          // Discount is NOT shown to users (admin only)
+          // Applied charges
+          ...aggregatedCharges.entries.map((entry) {
+            return buildPriceRow(
+              entry.key,
+              '₹${entry.value.toStringAsFixed(2)}',
+            );
+          }),
 
           const Divider(),
 
           // Grand total
-          if (charges.grandTotal != null)
-            buildPriceRow(
-              'Grand Total',
-              '₹${charges.grandTotal!.toStringAsFixed(2)}',
-              bold: true,
-            ),
+          buildPriceRow(
+            'Grand Total',
+            '₹${totalGrandTotal.toStringAsFixed(2)}',
+            bold: true,
+          ),
         ],
       ),
     );

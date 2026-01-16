@@ -32,7 +32,6 @@ class OrderHistoryController extends GetxController {
       connectUserSocket();
 
       if (latestOrder.status == OrderStatus.delivered ||
-          latestOrder.status == OrderStatus.cancelled ||
           latestOrder.status == OrderStatus.completed) {
         _shownOrderStatus.clear();
 
@@ -85,6 +84,7 @@ class OrderHistoryController extends GetxController {
         return order.status;
       }
     }
+
     return null;
   }
 
