@@ -54,7 +54,7 @@ class MobileCartScreen extends GetView<ManualBillController> {
                 borderRadius: BorderRadius.circular(8),
                 child: Image.network(
                   item.imageUrls?.isNotEmpty == true
-                      ? "${AppConstants.baseUrl}/${item.imageUrls!.first}"
+                      ? item.imageUrls!.first
                       : AppStrings.foodImageUrl,
                   width: 60,
                   height: 60,
