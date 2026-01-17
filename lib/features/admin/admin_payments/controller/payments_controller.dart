@@ -132,16 +132,46 @@ class AdminPaymentsController extends GetxController {
         return;
       }
 
-      final invoiceController = Get.put(AdminInvoiceController());
-      invoiceController.order = orderResponse.data;
-      invoiceController.hasInvoice.value = false;
+      final order = orderResponse.data!;
 
-      // Set payment method to UPI since payment was done via UPI
-      invoiceController.selectedPaymentMethod.value = 'UPI';
+      // Check if invoice already exists for this order
+      final orderIdToCheck = order.parentOrderId ?? order.id;
 
-      invoiceController.initControllers();
+      final invoicesRes = await apiService.getInvoices(
+        userName: order.user?.name,
+        userMobile: order.user?.mobile,
+        page: 1,
+        limit: 10,
+      );
 
-      await invoiceController.handleCreateInvoice();
+      bool invoiceExists = false;
+      if (invoicesRes.data != null && invoicesRes.data!.isNotEmpty) {
+        try {
+          // Check if an invoice exists for this specific order
+          invoicesRes.data!.firstWhere(
+            (invoice) => invoice.parentOrderId == orderIdToCheck,
+          );
+          invoiceExists = true;
+        } catch (_) {
+          // No matching invoice found
+          invoiceExists = false;
+        }
+      }
+
+      // Only create invoice if it doesn't already exist
+      if (!invoiceExists) {
+        final invoiceController = Get.put(AdminInvoiceController());
+        invoiceController.order = order;
+        invoiceController.hasInvoice.value = false;
+
+        // Set payment method to UPI since payment was done via UPI
+        invoiceController.selectedPaymentMethod.value = 'UPI';
+
+        invoiceController.initControllers();
+
+        await invoiceController.handleCreateInvoice();
+      }
+
       await getPaymentSubmissions(isRefresh: true);
     } catch (_) {
       await getPaymentSubmissions(isRefresh: true);
