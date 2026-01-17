@@ -41,7 +41,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
           child: Column(
             children: [
               if (Helpers.isDesktop) const UserHeaderWidget(),
-              if (Helpers.isDesktop) verticalSpace20 else verticalSpace10,
+              // if (Helpers.isDesktop) verticalSpace20 else verticalSpace10,
               _restaurantInfoBox(),
               verticalSpace5,
               _searchField(),
