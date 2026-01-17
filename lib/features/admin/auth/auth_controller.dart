@@ -33,6 +33,7 @@ class AuthController extends GetxController {
   TextEditingController confirmPasswordCtrl = TextEditingController();
   TextEditingController otpCtrl = TextEditingController();
   RxBool isPasswordVisible = false.obs;
+  RxBool rememberMe = false.obs;
   Rx<User?> user = Rx<User?>(null);
   Rx<Subscription?> subscriptionUser = Rx<Subscription?>(null);
   Rx<CommonRestaurant?> restaurant = Rx<CommonRestaurant?>(null);

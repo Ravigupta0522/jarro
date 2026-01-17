@@ -16,17 +16,11 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
-  /// File path: assets/icons/banner1.png
-  AssetGenImage get banner1 => const AssetGenImage('assets/icons/banner1.png');
-
-  /// File path: assets/icons/banner2.png
-  AssetGenImage get banner2 => const AssetGenImage('assets/icons/banner2.png');
-
-  /// File path: assets/icons/banner3.png
-  AssetGenImage get banner3 => const AssetGenImage('assets/icons/banner3.png');
-
   /// File path: assets/icons/burger.png
   AssetGenImage get burger => const AssetGenImage('assets/icons/burger.png');
+
+  /// File path: assets/icons/cheaf.png
+  AssetGenImage get cheaf => const AssetGenImage('assets/icons/cheaf.png');
 
   /// File path: assets/icons/empty_menu.png
   AssetGenImage get emptyMenu =>
@@ -64,10 +58,8 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
-        banner1,
-        banner2,
-        banner3,
         burger,
+        cheaf,
         emptyMenu,
         emptyOrders,
         emptyState,

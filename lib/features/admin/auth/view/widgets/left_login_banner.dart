@@ -6,28 +6,23 @@ class LeftLoginBanner extends GetView<AuthController> {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Container(
-        height: Helpers.height,
-        decoration: const BoxDecoration(color: AppColors.white),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: Helpers.height - 45,
-              child: Obx(() {
-                final imageUrl = controller.banners.value?.login;
-                return imageUrl != null
-                    ? Image.network(imageUrl, fit: BoxFit.contain)
-                    : UnconstrainedBox(
-                        child: Center(
-                          child: Helpers.getLoadingWidget(),
-                        ),
-                      );
-              }),
-            ),
-          ],
-        ),
-      ),
+      child: Obx(() {
+        final imageUrl = controller.banners.value?.login;
+
+        return Container(
+          height: Helpers.height,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            image: (imageUrl != null && imageUrl.isNotEmpty)
+                ? DecorationImage(
+                    image: NetworkImage(imageUrl),
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center, // ✅ image proper center
+                  )
+                : null,
+          ),
+        );
+      }),
     );
   }
 }
