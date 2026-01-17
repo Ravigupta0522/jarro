@@ -5,6 +5,7 @@ import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.da
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/image_slider.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
 import '../user_widgets/user_loading_widget.dart';
 import 'widgets/category_menu_widget.dart';
 
@@ -16,6 +17,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
     return RefreshIndicator(
       onRefresh: () async => await controller.getMenuList(),
       child: AppScaffold(
+        backgroundColor: AppColors.white,
         body: Stack(
           children: [
             _mainContent(context),
@@ -41,7 +43,9 @@ class JarroHomeScreen extends GetView<UserOrderController> {
               if (Helpers.isDesktop) const UserHeaderWidget(),
               if (Helpers.isDesktop) verticalSpace20 else verticalSpace10,
               _restaurantInfoBox(),
-              if (Helpers.isDesktop) verticalSpace10 else verticalSpace5,
+              verticalSpace5,
+              _searchField(),
+              if (Helpers.isDesktop) verticalSpace12 else verticalSpace8,
               _bannerSlider(),
               verticalSpace15,
               _categoriesAndMenu(),
@@ -180,12 +184,12 @@ class JarroHomeScreen extends GetView<UserOrderController> {
       if (controller.loading.value) return const SizedBox();
 
       return SizedBox(
-        height: 100,
+        height: 115,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           itemCount: controller.foodCategoryList.length,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          separatorBuilder: (_, __) => const SizedBox(width: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          separatorBuilder: (_, __) => horizontalSpace10,
           itemBuilder: (context, index) {
             final category = controller.foodCategoryList[index];
             return _categoryItem(category);
@@ -198,20 +202,27 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   Widget _categoryItem(FoodCategory category) {
     return InkWell(
       onTap: () => Get.to(() => CategoryMenuScreen(category: category)),
+      borderRadius: BorderRadius.circular(16),
       child: Container(
-        width: 100,
-        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 6),
+        width: 110,
+        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 3),
         decoration: _categoryBoxDecoration(),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             _categoryIcon(category),
-            verticalSpace3,
+            verticalSpace4,
             AutoSizeText(
               category.name ?? '',
-              style: f12RegularBlack,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: Colors.black87,
+                // letterSpacing: 0.1,
+              ),
               textAlign: TextAlign.center,
               maxLines: 2,
-              minFontSize: 10,
+              minFontSize: 5,
               overflow: TextOverflow.ellipsis,
             ),
           ],
@@ -222,14 +233,30 @@ class JarroHomeScreen extends GetView<UserOrderController> {
 
   BoxDecoration _categoryBoxDecoration() {
     return BoxDecoration(
-      color: AppColors.white,
-      borderRadius: BorderRadius.circular(8),
-      border: Border.all(color: AppColors.grey300),
+      gradient: LinearGradient(
+        colors: [
+          AppColors.white,
+          AppColors.primary.withOpacity(0.02),
+        ],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(
+        color: AppColors.primary.withOpacity(0.15),
+        width: 1.5,
+      ),
       boxShadow: [
         BoxShadow(
-          color: AppColors.grey.withOpacity(0.1),
-          blurRadius: 5,
-          offset: const Offset(0, 3),
+          color: AppColors.primary.withOpacity(0.1),
+          blurRadius: 12,
+          spreadRadius: 1,
+          offset: const Offset(0, 4),
+        ),
+        BoxShadow(
+          color: Colors.black.withOpacity(0.03),
+          blurRadius: 6,
+          offset: const Offset(0, 2),
         ),
       ],
     );
@@ -237,12 +264,24 @@ class JarroHomeScreen extends GetView<UserOrderController> {
 
   Widget _categoryIcon(FoodCategory category) {
     final hasImage = category.imageUrl != null && category.imageUrl!.isNotEmpty;
-    return CircleAvatar(
-      radius: 25,
-      backgroundColor: hasImage ? AppColors.transparent : AppColors.grey200,
-      backgroundImage: hasImage
-          ? NetworkImage(category.imageUrl!)
-          : AssetImage(Assets.icons.burger.path) as ImageProvider,
+    return Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withOpacity(0.15),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: CircleAvatar(
+        radius: 30,
+        backgroundColor: hasImage ? AppColors.transparent : AppColors.grey200,
+        backgroundImage: hasImage
+            ? NetworkImage(category.imageUrl!)
+            : AssetImage(Assets.icons.burger.path) as ImageProvider,
+      ),
     );
   }
 
@@ -285,6 +324,63 @@ class JarroHomeScreen extends GetView<UserOrderController> {
           verticalSpace15,
           const Text(AppStrings.noMenuItemFound, style: f16BoldGrey),
         ],
+      ),
+    );
+  }
+
+  /// ---------------- SEARCH FIELD ----------------
+  Widget _searchField() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: GestureDetector(
+        onTap: () => Get.to(
+          () => const SearchMenuScreen(),
+          binding: BindingsBuilder.put(() => UserOrderController()),
+        ),
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: AppColors.primary.withOpacity(0.15),
+              width: 1.5,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primary.withOpacity(0.08),
+                blurRadius: 12,
+                spreadRadius: 1,
+                offset: const Offset(0, 3),
+              ),
+              BoxShadow(
+                color: Colors.black.withOpacity(0.03),
+                blurRadius: 6,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.search,
+                  color: AppColors.primary.withOpacity(0.7),
+                  size: 22,
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  'Search menu items...',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: AppColors.grey600,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

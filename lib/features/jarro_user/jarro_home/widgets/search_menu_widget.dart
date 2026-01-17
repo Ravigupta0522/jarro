@@ -35,8 +35,13 @@ class SearchMenuScreen extends GetView<UserOrderController> {
         if (controller.loading.value) {
           return const Center(child: CircularProgressIndicator());
         }
-        if (controller.menuList.isEmpty) {
-          return const Center(child: Text(AppStrings.noMenuFound));
+        if (controller.filteredMenuList.isEmpty) {
+          return Center(
+              child: EmptyStateWidget(
+            imagePath: Assets.icons.emptyMenu.path,
+            title: AppStrings.noMenuItemFound,
+            subtitle: "Try changing the category or search for something else",
+          ));
         }
         return ListView.builder(
           itemCount: controller.filteredMenuList.length,
@@ -55,14 +60,6 @@ class SearchMenuScreen extends GetView<UserOrderController> {
       child: Obx(() {
         return Row(
           children: [
-            FilterChipButton(
-              label: AppStrings.filter,
-              icon: Icons.tune,
-              selected: false,
-              onTap: () {
-                showFilterBottomSheet(context);
-              },
-            ),
             horizontalSpace8,
 
             if (controller.selectedCategoryId.value.isNotEmpty) ...[

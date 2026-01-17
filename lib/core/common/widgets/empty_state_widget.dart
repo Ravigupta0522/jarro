@@ -18,15 +18,11 @@ class EmptyStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Get screen width for responsive sizing
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isSmallScreen = screenWidth < 600;
-
     return Center(
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: isSmallScreen ? 16 : 24,
-          vertical: isSmallScreen ? 20 : 32,
+          horizontal: Helpers.isMobile ? 16 : 24,
+          vertical: Helpers.isMobile ? 20 : 32,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -34,7 +30,7 @@ class EmptyStateWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (imagePath != null) _buildImage(context),
-            SizedBox(height: isSmallScreen ? 12 : 16),
+            SizedBox(height: Helpers.isMobile ? 2 : 8),
             Flexible(
               child: Text(
                 title,
@@ -42,14 +38,14 @@ class EmptyStateWidget extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: isSmallScreen ? 16 : 18,
+                  fontSize: Helpers.isMobile ? 16 : 18,
                   fontWeight: FontWeight.bold,
                   color: AppColors.black87,
                 ),
               ),
             ),
             if (subtitle != null) ...[
-              SizedBox(height: isSmallScreen ? 6 : 8),
+              SizedBox(height: Helpers.isMobile ? 6 : 8),
               Flexible(
                 child: Text(
                   subtitle!,
@@ -57,7 +53,7 @@ class EmptyStateWidget extends StatelessWidget {
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: isSmallScreen ? 12 : 14,
+                    fontSize: Helpers.isMobile ? 12 : 14,
                     fontWeight: FontWeight.w500,
                     color: AppColors.grey.withOpacity(0.8),
                     height: 1.5,
