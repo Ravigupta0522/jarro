@@ -14,8 +14,10 @@ class UserFoodCard extends GetView<UserOrderController> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () => _openFoodDetails(context),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
+      borderRadius: BorderRadius.circular(20),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        margin: const EdgeInsets.only(bottom: 12),
         decoration: _boxDecoration(),
         child: Row(
           children: [
@@ -42,14 +44,23 @@ class UserFoodCard extends GetView<UserOrderController> {
   BoxDecoration _boxDecoration() {
     return BoxDecoration(
       color: AppColors.white,
-      borderRadius: BorderRadius.circular(15),
-      border: Border.all(color: AppColors.grey.withOpacity(0.2)),
+      borderRadius: BorderRadius.circular(20),
+      border: Border.all(
+        color: AppColors.primary.withOpacity(0.1),
+        width: 1.5,
+      ),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.04),
+          color: AppColors.primary.withOpacity(0.08),
+          blurRadius: 16,
+          spreadRadius: 1,
+          offset: const Offset(0, 4),
+        ),
+        BoxShadow(
+          color: Colors.black.withOpacity(0.03),
           blurRadius: 8,
-          offset: const Offset(0, 3),
-        )
+          offset: const Offset(0, 2),
+        ),
       ],
     );
   }
@@ -92,10 +103,14 @@ class UserFoodCard extends GetView<UserOrderController> {
       left: 0,
       right: 0,
       child: Container(
-        height: 40,
+        height: 60,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Colors.black.withOpacity(0.35), Colors.transparent],
+            colors: [
+              Colors.black.withOpacity(0.7),
+              Colors.black.withOpacity(0.3),
+              Colors.transparent,
+            ],
             begin: Alignment.bottomCenter,
             end: Alignment.topCenter,
           ),
@@ -130,9 +145,10 @@ class UserFoodCard extends GetView<UserOrderController> {
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: const TextStyle(
-        fontSize: 17,
-        fontWeight: FontWeight.w700,
+        fontSize: 18,
+        fontWeight: FontWeight.w800,
         color: Colors.black87,
+        letterSpacing: 0.3,
       ),
     );
   }
@@ -187,22 +203,42 @@ class UserFoodCard extends GetView<UserOrderController> {
   /// ---------- Preparation Time Badge ----------
   Widget _preparationTimeBadge() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.orange.withOpacity(0.15),
+        gradient: LinearGradient(
+          colors: [
+            AppColors.orange.withOpacity(0.2),
+            AppColors.orange.withOpacity(0.1),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: AppColors.orange.withOpacity(0.3),
+          width: 1,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.orange.withOpacity(0.15),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.access_time, size: 13, color: AppColors.orange),
-          const SizedBox(width: 4),
+          const Icon(Icons.access_time_rounded,
+              size: 14, color: AppColors.orange),
+          const SizedBox(width: 5),
           Text(
             "${menuItem.preparationTime} min",
             style: const TextStyle(
               fontSize: 12,
               color: AppColors.orange,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.2,
             ),
           ),
         ],

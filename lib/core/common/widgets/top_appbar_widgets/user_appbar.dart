@@ -4,7 +4,6 @@ import 'package:vfoods/features/jarro_user/add_cart/my_cart.dart';
 import 'package:vfoods/features/jarro_user/user_invoice/controller/user_invoice_controller.dart';
 import 'package:vfoods/features/jarro_user/user_invoice/user_invoice_screen.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-import '../../../../features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
 import '../../../helpers/exports.dart';
 
 class UserHeaderWidget extends GetWidget<DashboardController> {
@@ -25,7 +24,10 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
               letterSpacing: 2,
               foreground: Paint()
                 ..shader = const LinearGradient(
-                  colors: [AppColors.accentPurple, Color(0xFFAB47BC)],
+                  colors: [
+                    Color.fromARGB(255, 232, 135, 0),
+                    Color.fromARGB(172, 100, 42, 0)
+                  ],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ).createShader(const Rect.fromLTWH(0, 0, 200, 70)),
@@ -45,12 +47,6 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
           ),
           Row(
             children: [
-              IconButton(
-                onPressed: () => Get.to(() => const SearchMenuScreen(),
-                    binding: BindingsBuilder.put(() => UserOrderController())),
-                color: AppColors.primary,
-                icon: const Icon(Icons.search),
-              ),
               const UserNotificationIcon(),
               IconButton(
                 onPressed: () {

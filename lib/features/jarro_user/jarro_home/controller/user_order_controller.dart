@@ -197,8 +197,14 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
   }
 
   void filterByCategory(String categoryId) async {
-    selectedCategoryId(categoryId);
-    await filteredMenu(categoryId: categoryId);
+    if (selectedCategoryId.value == categoryId) {
+      selectedCategoryId('');
+    } else {
+      selectedCategoryId(categoryId);
+    }
+    await filteredMenu(
+        categoryId:
+            selectedCategoryId.value.isEmpty ? null : selectedCategoryId.value);
   }
 
   void clearFilter() {
@@ -520,8 +526,12 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
 
   void onSearch(String value) {
     searchQuery(value);
+    // Apply search immediately if empty or length >= 3, respecting the selected category
     if (value.isEmpty || (value.length >= 3 && loading.value == false)) {
-      filteredMenu();
+      filteredMenu(
+          categoryId: selectedCategoryId.value.isEmpty
+              ? null
+              : selectedCategoryId.value);
     }
   }
 
