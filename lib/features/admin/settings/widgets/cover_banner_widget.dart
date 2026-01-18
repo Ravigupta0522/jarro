@@ -3,16 +3,15 @@ import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/admin/settings/widgets/profile_picture_dialog.dart';
 
 class CoverBannerWidget extends StatelessWidget {
-  final User user;
+  final LoginResponse loginResponse;
 
   const CoverBannerWidget({
     super.key,
-    required this.user,
+    required this.loginResponse,
   });
 
   @override
   Widget build(BuildContext context) {
-    final authController = Get.find<AuthController>();
     final socketService = Get.find<AdminSocketService>();
     final isMobile = !Helpers.isDesktop;
 
@@ -93,34 +92,37 @@ class CoverBannerWidget extends StatelessWidget {
                             ),
                           ],
                         ),
-                        child: Obx(() {
-                          final logoUrl =
-                              authController.restaurant.value?.logoUrl;
-                          if (logoUrl != null && logoUrl.isNotEmpty) {
-                            final imageUrl = logoUrl.startsWith('http')
-                                ? logoUrl
-                                : '${AppConstants.baseUrl}/$logoUrl';
+                        child: Builder(
+                          builder: (context) {
+                            final logoUrl = loginResponse.restaurant?.logoUrl;
+                            if (logoUrl != null && logoUrl.isNotEmpty) {
+                              final imageUrl = logoUrl.startsWith('http')
+                                  ? logoUrl
+                                  : '${AppConstants.baseUrl}/$logoUrl';
+                              return CircleAvatar(
+                                radius: isMobile ? 40 : 50,
+                                backgroundColor: AppColors.grey200,
+                                backgroundImage: NetworkImage(imageUrl),
+                              );
+                            }
                             return CircleAvatar(
                               radius: isMobile ? 40 : 50,
-                              backgroundColor: AppColors.grey200,
-                              backgroundImage: NetworkImage(imageUrl),
-                            );
-                          }
-                          return CircleAvatar(
-                            radius: isMobile ? 40 : 50,
-                            backgroundColor: AppColors.grey600,
-                            child: Text(
-                              user.username?.isNotEmpty == true
-                                  ? user.username![0].toUpperCase()
-                                  : '',
-                              style: TextStyle(
-                                fontSize: isMobile ? 32 : 48,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                              backgroundColor: AppColors.grey600,
+                              child: Text(
+                                loginResponse.restaurant?.name?.isNotEmpty ==
+                                        true
+                                    ? loginResponse.restaurant!.name![0]
+                                        .toUpperCase()
+                                    : '',
+                                style: TextStyle(
+                                  fontSize: isMobile ? 32 : 48,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
                               ),
-                            ),
-                          );
-                        }),
+                            );
+                          },
+                        ),
                       ),
                       // Edit Button
                       Positioned(
@@ -160,14 +162,14 @@ class CoverBannerWidget extends StatelessWidget {
                 ),
                 SizedBox(width: isMobile ? 12 : 24),
 
-                // User Info
+                // Restaurant Info
                 Flexible(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        user.username?.toUpperCase() ?? '',
+                        loginResponse.restaurant?.name?.toUpperCase() ?? '',
                         style: isMobile ? f20BoldWhite : f30BoldWhite,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
@@ -200,7 +202,7 @@ class CoverBannerWidget extends StatelessWidget {
                             ),
                             SizedBox(width: isMobile ? 6 : 8),
                             Text(
-                              user.role?.toUpperCase() ?? "",
+                              loginResponse.user?.role?.toUpperCase() ?? "",
                               style: isMobile
                                   ? f12SemiboldWhite
                                   : f14SemiboldWhite,

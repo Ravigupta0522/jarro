@@ -1,17 +1,15 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
-import 'package:vfoods/features/admin/settings/views/screen_widget/edit_profile_screen.dart';
+import 'package:vfoods/features/admin/settings/views/screen_widget/edit_admin_info.dart';
 import 'package:vfoods/features/admin/settings/widgets/settings_card.dart';
 
 class ProfileInformationWidgets extends StatelessWidget {
-  final User user;
-  final Subscription? plan;
+  final LoginResponse loginResponse;
 
   const ProfileInformationWidgets({
     super.key,
-    required this.user,
-    this.plan,
+    required this.loginResponse,
   });
 
   @override
@@ -26,7 +24,7 @@ class ProfileInformationWidgets extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Profile Information',
+                'Restaurant Information',
                 style: isMobile ? f18BoldBlack : f20BoldBlack,
               ),
               IconButton(
@@ -47,27 +45,28 @@ class ProfileInformationWidgets extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           _buildInfoRow(
-            icon: Icons.person_rounded,
-            label: 'Username',
-            value: user.username?.capitalizeFirstLetter() ?? 'N/A',
+            icon: Icons.restaurant,
+            label: 'Restaurant Name',
+            value: loginResponse.restaurant?.name ?? 'N/A',
           ),
           Divider(height: isMobile ? 12 : 16),
           _buildInfoRow(
-            icon: Icons.badge_rounded,
-            label: 'Role',
-            value: user.role?.capitalizeFirstLetter() ?? 'N/A',
+            icon: Icons.location_on_rounded,
+            label: 'Address',
+            value: loginResponse.restaurant?.address ?? 'N/A',
           ),
           Divider(height: isMobile ? 12 : 16),
           _buildInfoRow(
-            icon: Icons.email_rounded,
-            label: 'Email',
-            value: user.email ?? 'N/A',
+            icon: Icons.phone_rounded,
+            label: 'Phone',
+            value: loginResponse.restaurant?.phone ?? 'N/A',
           ),
           Divider(height: isMobile ? 12 : 16),
           _buildInfoRow(
             icon: Icons.calendar_today_rounded,
             label: 'Plan End Date',
-            value: Helpers.format(plan?.endDate ?? DateTime.now()),
+            value: Helpers.format(
+                loginResponse.subscription?.endDate ?? DateTime.now()),
           ),
         ],
       ),

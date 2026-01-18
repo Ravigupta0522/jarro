@@ -1,8 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
 
-/// Common action button card widget used in settings
-/// Provides consistent styling for clickable action cards with icon and text
-/// Now includes hover effects for better user interaction
 class SettingsActionCard extends StatelessWidget {
   final IconData icon;
   final String title;

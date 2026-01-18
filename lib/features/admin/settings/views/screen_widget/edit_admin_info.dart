@@ -1,26 +1,13 @@
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import '../../../../../core/helpers/exports.dart';
-import '../../../../../core/models/response_model/auth/login_response.dart';
 import '../../widgets/profile_picture_dialog.dart';
 import '../../controller/admin_profile_controller.dart';
-import '../../widgets/settings_card.dart';
 
 class EditAdminInfoScreen extends GetView<AdminProfileController> {
   const EditAdminInfoScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final authController = Get.find<AuthController>();
-    final usernameController = TextEditingController(
-      text: authController.user.value?.username ?? '',
-    );
-    final emailController = TextEditingController(
-      text: authController.user.value?.email ?? '',
-    );
-    final mobileController = TextEditingController(
-      text: authController.user.value?.mobile ?? '',
-    );
-
     return AppScaffold(
       backgroundColor: AppColors.white,
       body: Column(
@@ -28,19 +15,12 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
           if (Helpers.isDesktop) const AdminHeaderWidget(),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: AnimatedShimmer(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildContentCard(
-                      authController,
-                      usernameController,
-                      emailController,
-                      mobileController,
-                    ),
-                  ],
-                ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildContentCard(),
+                ],
               ),
             ),
           ),
@@ -51,66 +31,32 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
 
   // -------------------- CONTENT CARD --------------------
 
-  Widget _buildContentCard(
-    AuthController authController,
-    TextEditingController usernameController,
-    TextEditingController emailController,
-    TextEditingController mobileController,
-  ) {
-    final isDesktop = Helpers.isDesktop;
-
-    return SettingsCard(
-        padding: EdgeInsets.all(isDesktop ? 18 : 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Edit Your Profile',
-                style: isDesktop ? f24BoldBlack : f18BoldBlack),
-            isDesktop ? verticalSpace20 : verticalSpace12,
-            const Divider(),
-            isDesktop ? verticalSpace20 : verticalSpace12,
-            isDesktop
-                ? _buildDesktopLayout(
-                    authController,
-                    usernameController,
-                    emailController,
-                    mobileController,
-                  )
-                : _buildMobileLayout(
-                    authController,
-                    usernameController,
-                    emailController,
-                    mobileController,
-                  ),
-            verticalSpace10,
-            // Save button at bottom (desktop only)
-            if (isDesktop)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  _buildSaveButton(
-                    authController,
-                    usernameController,
-                    emailController,
-                    mobileController,
-                    width: 150,
-                  ),
-                ],
-              ),
-          ],
-        ));
+  Widget _buildContentCard() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Edit Your Profile',
+            style: Helpers.isDesktop ? f20BoldBlack : f18BoldBlack),
+        Helpers.isDesktop ? verticalSpace15 : verticalSpace12,
+        const Divider(),
+        Helpers.isDesktop ? verticalSpace15 : verticalSpace12,
+        Helpers.isDesktop ? _buildDesktopLayout() : _buildMobileLayout(),
+        verticalSpace10,
+        // Save button at bottom (desktop only)
+        if (Helpers.isDesktop)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              _buildSaveButton(width: 150),
+            ],
+          ),
+      ],
+    );
   }
 
-  Widget _buildDesktopLayout(
-    AuthController authController,
-    TextEditingController usernameController,
-    TextEditingController emailController,
-    TextEditingController mobileController,
-  ) {
+  Widget _buildDesktopLayout() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Calculate responsive logo section width
-        // Use 30% of available width, but constrain between 200-320px
         final logoWidth = (constraints.maxWidth * 0.3).clamp(200.0, 320.0);
 
         return Row(
@@ -120,17 +66,15 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               width: logoWidth,
               child: Column(
                 children: [
-                  _buildLogoSection(authController),
+                  _buildLogoSection(),
+                  verticalSpace30,
+                  _buildQrThemeSelector(),
                 ],
               ),
             ),
             horizontalSpace30,
             Expanded(
-              child: _buildFormFields(
-                usernameController,
-                emailController,
-                mobileController,
-              ),
+              child: _buildFormFields(),
             ),
           ],
         );
@@ -138,33 +82,19 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     );
   }
 
-  Widget _buildMobileLayout(
-    AuthController authController,
-    TextEditingController usernameController,
-    TextEditingController emailController,
-    TextEditingController mobileController,
-  ) {
+  Widget _buildMobileLayout() {
     return Column(
       children: [
-        _buildLogoSection(authController),
+        _buildLogoSection(),
         verticalSpace20,
         _buildQrThemeSelector(),
         verticalSpace30,
-        _buildFormFields(
-          usernameController,
-          emailController,
-          mobileController,
-        ),
+        _buildFormFields(),
         verticalSpace24,
         // Save button for mobile
         SizedBox(
           width: double.infinity,
-          child: _buildSaveButton(
-            authController,
-            usernameController,
-            emailController,
-            mobileController,
-          ),
+          child: _buildSaveButton(),
         ),
       ],
     );
@@ -172,58 +102,21 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
 
   // -------------------- SAVE BUTTON --------------------
 
-  Widget _buildSaveButton(
-    AuthController authController,
-    TextEditingController usernameController,
-    TextEditingController emailController,
-    TextEditingController mobileController, {
-    double? width,
-  }) {
+  Widget _buildSaveButton({double? width}) {
     return PrimaryButton(
       width: width,
-      onPressed: () {
-        // Validate fields
-        if (usernameController.text.trim().isEmpty) {
-          Helpers.showSnackBar('Please enter restaurant name');
-          return;
-        }
-        if (emailController.text.trim().isEmpty) {
-          Helpers.showSnackBar('Please enter email');
-          return;
-        }
-        if (mobileController.text.trim().isEmpty) {
-          Helpers.showSnackBar('Please enter mobile number');
-          return;
-        }
-
-        // Update user data
-        final currentUser = authController.user.value;
-        if (currentUser != null) {
-          authController.user.value = User(
-            id: currentUser.id,
-            username: usernameController.text.trim(),
-            email: emailController.text.trim(),
-            mobile: mobileController.text.trim(),
-            role: currentUser.role,
-            createdAt: currentUser.createdAt,
-            updatedAt: DateTime.now(),
-          );
-        }
-
-        Get.back();
-        Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
-      },
+      onPressed: () => controller.updateRestaurantProfile(),
       text: AppStrings.save,
     );
   }
 
   // -------------------- LOGO SECTION --------------------
 
-  Widget _buildLogoSection(AuthController authController) {
+  Widget _buildLogoSection() {
+    final authController = Get.find<AuthController>();
+
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Calculate responsive avatar size based on available width
-        // Scale radius from 40px (min) to 65px (max) based on container width
         final avatarRadius = (constraints.maxWidth * 0.18).clamp(40.0, 65.0);
         final fontSize = avatarRadius * 0.9; // Font size proportional to radius
         final cameraIconSize = (avatarRadius * 0.35).clamp(14.0, 22.0);
@@ -334,7 +227,6 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
   Widget _buildQrThemeSelector() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Calculate responsive button size based on available width
         final buttonSize = (constraints.maxWidth * 0.18).clamp(35.0, 55.0);
         final iconSize = (buttonSize * 0.45).clamp(16.0, 26.0);
         final borderWidth = (buttonSize * 0.05).clamp(2.0, 3.0);
@@ -477,11 +369,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     );
   }
 
-  Widget _buildFormFields(
-    TextEditingController usernameController,
-    TextEditingController emailController,
-    TextEditingController mobileController,
-  ) {
+  Widget _buildFormFields() {
     return LayoutBuilder(
       builder: (context, constraints) {
         final availableWidth = constraints.maxWidth;
@@ -491,16 +379,24 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // User Information Section
+            Text(
+              'User Information',
+              style: (Helpers.isDesktop ? f16BoldBlack : f14BoldBlack).copyWith(
+                color: AppColors.primary,
+              ),
+            ),
+            const SizedBox(height: 12),
             if (Helpers.isDesktop && !useColumnLayout)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: AppTextField(
-                      titleText: 'Restaurant Name',
-                      hintText: 'Enter restaurant name',
-                      textEditingController: usernameController,
-                      prefixIcon: Icons.restaurant,
+                      titleText: 'Your Name',
+                      hintText: 'Enter your name',
+                      textEditingController: controller.usernameCtrl,
+                      prefixIcon: Icons.person,
                     ),
                   ),
                   horizontalSpace20,
@@ -508,7 +404,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                     child: AppTextField(
                       titleText: AppStrings.email,
                       hintText: AppStrings.enterEmail,
-                      textEditingController: emailController,
+                      textEditingController: controller.emailCtrl,
                       prefixIcon: Icons.email,
                       keyboardType: TextInputType.emailAddress,
                     ),
@@ -519,10 +415,10 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: 'Restaurant Name',
-                  hintText: 'Enter restaurant name',
-                  textEditingController: usernameController,
-                  prefixIcon: Icons.restaurant,
+                  titleText: 'Your Name',
+                  hintText: 'Enter your name',
+                  textEditingController: controller.usernameCtrl,
+                  prefixIcon: Icons.person,
                 ),
               ),
               verticalSpace12,
@@ -531,7 +427,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                 child: AppTextField(
                   titleText: AppStrings.email,
                   hintText: AppStrings.enterEmail,
-                  textEditingController: emailController,
+                  textEditingController: controller.emailCtrl,
                   prefixIcon: Icons.email,
                   keyboardType: TextInputType.emailAddress,
                 ),
@@ -543,18 +439,131 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               child: AppTextField(
                 titleText: AppStrings.mobileNumber,
                 hintText: AppStrings.enterMobileNumber,
-                textEditingController: mobileController,
+                textEditingController: controller.mobileCtrl,
                 prefixIcon: Icons.phone,
                 keyboardType: TextInputType.phone,
               ),
             ),
 
-            // QR Theme Selector
-            if (Helpers.isDesktop)
-              Padding(
-                padding: const EdgeInsets.only(top: 40),
-                child: _buildQrThemeSelector(),
+            // Restaurant Information Section
+            const SizedBox(height: 24),
+            Text(
+              'Restaurant Information',
+              style: (Helpers.isDesktop ? f16BoldBlack : f14BoldBlack).copyWith(
+                color: AppColors.primary,
               ),
+            ),
+            const SizedBox(height: 12),
+            if (Helpers.isDesktop && !useColumnLayout)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: AppTextField(
+                      titleText: 'Restaurant Name',
+                      hintText: 'Enter restaurant name',
+                      textEditingController: controller.restaurantNameCtrl,
+                      prefixIcon: Icons.restaurant,
+                    ),
+                  ),
+                  horizontalSpace20,
+                  Expanded(
+                    child: AppTextField(
+                      titleText: 'Restaurant Phone',
+                      hintText: 'Enter restaurant phone',
+                      textEditingController: controller.phoneCtrl,
+                      prefixIcon: Icons.phone_in_talk,
+                      keyboardType: TextInputType.phone,
+                    ),
+                  ),
+                ],
+              )
+            else ...[
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: availableWidth),
+                child: AppTextField(
+                  titleText: 'Restaurant Name',
+                  hintText: 'Enter restaurant name',
+                  textEditingController: controller.restaurantNameCtrl,
+                  prefixIcon: Icons.restaurant,
+                ),
+              ),
+              verticalSpace12,
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: availableWidth),
+                child: AppTextField(
+                  titleText: 'Restaurant Phone',
+                  hintText: 'Enter restaurant phone',
+                  textEditingController: controller.phoneCtrl,
+                  prefixIcon: Icons.phone_in_talk,
+                  keyboardType: TextInputType.phone,
+                ),
+              ),
+            ],
+            const SizedBox(height: 12),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: availableWidth),
+              child: AppTextField(
+                titleText: 'Address',
+                hintText: 'Enter restaurant address',
+                textEditingController: controller.addressCtrl,
+                prefixIcon: Icons.location_on,
+                maxLines: 2,
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (Helpers.isDesktop && !useColumnLayout)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: AppTextField(
+                      titleText: 'Latitude (Optional)',
+                      hintText: 'Enter latitude',
+                      textEditingController: controller.latitudeCtrl,
+                      prefixIcon: Icons.my_location,
+                      keyboardType:
+                          const TextInputType.numberWithOptions(decimal: true),
+                    ),
+                  ),
+                  horizontalSpace20,
+                  Expanded(
+                    child: AppTextField(
+                      titleText: 'Longitude (Optional)',
+                      hintText: 'Enter longitude',
+                      textEditingController: controller.longitudeCtrl,
+                      prefixIcon: Icons.my_location,
+                      keyboardType:
+                          const TextInputType.numberWithOptions(decimal: true),
+                    ),
+                  ),
+                ],
+              )
+            else ...[
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: availableWidth),
+                child: AppTextField(
+                  titleText: 'Latitude (Optional)',
+                  hintText: 'Enter latitude',
+                  textEditingController: controller.latitudeCtrl,
+                  prefixIcon: Icons.my_location,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                ),
+              ),
+              verticalSpace12,
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: availableWidth),
+                child: AppTextField(
+                  titleText: 'Longitude (Optional)',
+                  hintText: 'Enter longitude',
+                  textEditingController: controller.longitudeCtrl,
+                  prefixIcon: Icons.my_location,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                ),
+              ),
+            ],
           ],
         );
       },

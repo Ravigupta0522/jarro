@@ -1,7 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
-import 'package:vfoods/features/admin/settings/views/screen_widget/edit_profile_screen.dart';
+import 'package:vfoods/features/admin/settings/views/screen_widget/edit_admin_info.dart';
 import 'package:vfoods/features/admin/settings/widgets/profile_picture_dialog.dart';
 import 'package:vfoods/features/admin/settings/widgets/settings_card.dart';
 
