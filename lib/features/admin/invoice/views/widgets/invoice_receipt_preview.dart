@@ -14,14 +14,11 @@ class InvoiceReceiptPreview extends StatelessWidget {
 
     final authController = Get.find<AuthController>();
     final restaurantName =
-        authController.user.value?.username?.capitalizeFirstLetter() ??
-            'Restaurant';
-    final restaurantMobile =
-        authController.user.value?.mobile?.capitalizeFirstLetter() ??
-            'Restaurant';
+        authController.restaurant.value?.name?.capitalizeFirstLetter() ?? '';
+    final restaurantAddress = authController.restaurant.value?.address ?? '';
+    final restaurantPhone = authController.restaurant.value?.phone ?? '';
     final restaurantEmail =
-        authController.user.value?.email?.capitalizeFirstLetter() ??
-            'Restaurant';
+        authController.user.value?.email?.capitalizeFirstLetter() ?? '';
 
     return Container(
       color: Colors.white,
@@ -51,38 +48,46 @@ class InvoiceReceiptPreview extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+            verticalSpace8,
 
-            // Restaurant Name
+            // Restaurant Name (Centered)
             Text(
               restaurantName,
+              textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 4),
+            verticalSpace4,
 
             // Restaurant Details
-            const Text(
-              'Location, City',
-              style: TextStyle(fontSize: 9),
-            ),
-            Text(
-              'Tel: $restaurantMobile',
-              style: const TextStyle(fontSize: 9),
-            ),
-            Text(
-              'Email: $restaurantEmail',
-              style: const TextStyle(fontSize: 9),
-            ),
+            if (restaurantAddress.isNotEmpty)
+              Text(
+                restaurantAddress.replaceAll('\n', ', '),
+                style: const TextStyle(fontSize: 9),
+                textAlign: TextAlign.center,
+              ),
+            if (restaurantPhone.isNotEmpty)
+              Text(
+                'Tel: $restaurantPhone',
+                style: const TextStyle(fontSize: 9),
+                textAlign: TextAlign.center,
+              ),
+            if (restaurantEmail.isNotEmpty)
+              Text(
+                'Email: $restaurantEmail',
+                style: const TextStyle(fontSize: 9),
+                textAlign: TextAlign.center,
+              ),
             if (authController.paymentSettings.value?.gstNumber != null &&
                 authController.paymentSettings.value!.gstNumber!.isNotEmpty)
               Text(
                 'GST No: ${authController.paymentSettings.value!.gstNumber}',
                 style: const TextStyle(fontSize: 9),
+                textAlign: TextAlign.center,
               ),
-            const SizedBox(height: 8),
+            verticalSpace8,
 
             // INVOICE Header
             const Text(
@@ -92,7 +97,7 @@ class InvoiceReceiptPreview extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 8),
+            verticalSpace8,
 
             // Invoice Details Row
             Row(
@@ -127,7 +132,7 @@ class InvoiceReceiptPreview extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 8),
+            verticalSpace8,
 
             // Table Header
             Container(
@@ -275,7 +280,7 @@ class InvoiceReceiptPreview extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 5),
+            verticalSpace5,
 
             // Charges Section
             Container(
@@ -310,7 +315,7 @@ class InvoiceReceiptPreview extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 8),
+            verticalSpace8,
 
             // Grand Total
             Container(
@@ -329,7 +334,7 @@ class InvoiceReceiptPreview extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+            verticalSpace8,
 
             // Payment Mode
             const Text(
@@ -343,7 +348,7 @@ class InvoiceReceiptPreview extends StatelessWidget {
               '${invoice!.payment?.method?.capitalizeFirstLetter() ?? 'Cash'}: ${invoice!.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
               style: const TextStyle(fontSize: 10),
             ),
-            const SizedBox(height: 12),
+            verticalSpace12,
 
             // Footer
             const Text(
@@ -370,7 +375,7 @@ class InvoiceReceiptPreview extends StatelessWidget {
               textAlign: TextAlign.right,
             ),
           ),
-          const SizedBox(width: 8),
+          verticalSpace8,
           SizedBox(
             width: 50,
             child: Text(

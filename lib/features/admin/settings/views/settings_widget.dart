@@ -1,30 +1,39 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
-import 'package:vfoods/features/admin/feedback/controller/admin_feedback_controller.dart';
+import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/features/admin/settings/widgets/cover_banner_widget.dart';
 import 'package:vfoods/features/admin/settings/widgets/profile_info_card_widget.dart';
 import 'package:vfoods/features/admin/settings/widgets/action_cards_widget.dart';
 
-class AdminSetting extends GetView<AdminProfileController> {
-  AdminSetting({super.key});
-  final AuthController authController = Get.put(AuthController());
-  final AdminFeedbackController feedbackController =
-      Get.put(AdminFeedbackController());
+class AdminSetting extends StatelessWidget {
+  const AdminSetting({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
       body: Obx(() {
+        final authController = Get.find<AuthController>();
+
         if (authController.loading.value) {
           return const Center(child: CircularProgressIndicator());
         }
 
         final user = authController.user.value;
-        final plan = authController.subscriptionUser.value;
+        final restaurant = authController.restaurant.value;
+        final subscription = authController.subscriptionUser.value;
+        final paymentSettings = authController.paymentSettings.value;
+
         if (user == null) {
           return const Center(child: Text(AppStrings.noUserFound));
         }
+
+        final loginResponse = LoginResponse(
+          token: StorageService().accessToken,
+          user: user,
+          restaurant: restaurant,
+          subscription: subscription,
+          paymentSettings: paymentSettings,
+        );
 
         return Column(
           children: [
@@ -37,7 +46,9 @@ class AdminSetting extends GetView<AdminProfileController> {
                 child: Column(
                   children: [
                     // Cover Banner with Profile
-                    CoverBannerWidget(user: user),
+                    CoverBannerWidget(
+                      loginResponse: loginResponse,
+                    ),
 
                     // Main Content
                     Padding(
@@ -57,8 +68,7 @@ class AdminSetting extends GetView<AdminProfileController> {
                                 Expanded(
                                   flex: 2,
                                   child: ProfileInformationWidgets(
-                                    user: user,
-                                    plan: plan,
+                                    loginResponse: loginResponse,
                                   ),
                                 ),
                                 horizontalSpace20,
@@ -73,8 +83,7 @@ class AdminSetting extends GetView<AdminProfileController> {
                             return Column(
                               children: [
                                 ProfileInformationWidgets(
-                                  user: user,
-                                  plan: plan,
+                                  loginResponse: loginResponse,
                                 ),
                                 const SizedBox(height: 16),
                                 const ActionCardsWidget(),

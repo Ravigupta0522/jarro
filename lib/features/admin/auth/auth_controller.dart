@@ -294,6 +294,19 @@ class AuthController extends GetxController {
       subscriptionUser.value?.type != null &&
       subscriptionUser.value!.type!.isNotEmpty;
 
+  /// Get complete login response from individual fields
+  LoginResponse? get loginResponse {
+    if (user.value == null) return null;
+
+    return LoginResponse(
+      token: StorageService().accessToken,
+      user: user.value,
+      subscription: subscriptionUser.value,
+      restaurant: restaurant.value,
+      paymentSettings: paymentSettings.value,
+    );
+  }
+
   void resetAllControllers() {
     emailCtrl.clear();
     otpCtrl.clear();

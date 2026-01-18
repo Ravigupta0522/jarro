@@ -296,6 +296,11 @@ abstract class ApiService {
     @Body() Map<String, dynamic> body,
   );
 
+  @PUT("/api/restaurant/profile")
+  Future<LoginResponse> updateRestaurantProfile(
+    @Body() Map<String, dynamic> body,
+  );
+
   @GET("/api/analytics/dashboard")
   Future<AnalyticsDashboardResponse> getAnalyticsDashboard({
     @Query("startDate") String? startDate,

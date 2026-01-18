@@ -187,6 +187,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           () {
                             controller.selectedScreen(HomeScreenType.settings);
                             Get.offAll(() => const SettingScreen(),
+                                routeName: '/SettingScreen',
                                 binding: BindingsBuilder.put(
                                     () => AdminProfileController()));
                           },

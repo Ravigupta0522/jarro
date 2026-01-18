@@ -40,7 +40,6 @@ class AdminInvoiceController extends GetxController {
   RxBool loading = false.obs;
   RxBool hasInvoice = false.obs;
   RxInt refreshTrigger = 0.obs;
-
   RxBool isWhatsAppCooldown = false.obs;
   RxInt whatsappCooldownSeconds = 0.obs;
   Timer? _cooldownTimer;
@@ -83,7 +82,8 @@ class AdminInvoiceController extends GetxController {
   void initControllers() {
     if (order == null) return;
 
-    userNameCtrl.text = order?.user?.name ?? '';
+    final auth = Get.find<AuthController>();
+    userNameCtrl.text = auth.restaurant.value?.name ?? '';
     userMobileCtrl.text = order?.user?.mobile ?? '';
     tableNumberCtrl.text =
         order?.tableId?.tableNumber?.capitalizeFirstLetter() ?? 'T01';
@@ -271,7 +271,7 @@ class AdminInvoiceController extends GetxController {
     final auth = Get.find<AuthController>();
 
     return generateCommonInvoicePdf(
-      restaurantName: auth.user.value?.username ?? '',
+      restaurantName: auth.restaurant.value?.name ?? '',
       restaurantAddress: '',
       invoiceId: invoice.id ?? '',
       customerName: invoice.user?.name ?? '',

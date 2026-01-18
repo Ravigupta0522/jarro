@@ -43,6 +43,16 @@ class AdminProfileController extends GetxController {
   final TextEditingController gstNumberCtrl = TextEditingController();
   final TextEditingController upiIdCtrl = TextEditingController();
 
+  // Profile Edit Controllers
+  final TextEditingController usernameCtrl = TextEditingController();
+  final TextEditingController emailCtrl = TextEditingController();
+  final TextEditingController mobileCtrl = TextEditingController();
+  final TextEditingController restaurantNameCtrl = TextEditingController();
+  final TextEditingController addressCtrl = TextEditingController();
+  final TextEditingController phoneCtrl = TextEditingController();
+  final TextEditingController latitudeCtrl = TextEditingController();
+  final TextEditingController longitudeCtrl = TextEditingController();
+
   // Dynamic charges list
   final RxList<ChargeItem> chargesList = <ChargeItem>[].obs;
 
@@ -121,6 +131,7 @@ class AdminProfileController extends GetxController {
     // Don't add default charges here - let getPaymentGST handle it
     getPaymentGST(showLoader: false);
     loadRestaurantData();
+    initializeProfileControllers();
   }
 
   @override
@@ -129,6 +140,17 @@ class AdminProfileController extends GetxController {
     for (var charge in chargesList) {
       charge.dispose();
     }
+    // Dispose profile controllers
+    usernameCtrl.dispose();
+    emailCtrl.dispose();
+    mobileCtrl.dispose();
+    restaurantNameCtrl.dispose();
+    addressCtrl.dispose();
+    phoneCtrl.dispose();
+    latitudeCtrl.dispose();
+    longitudeCtrl.dispose();
+    gstNumberCtrl.dispose();
+    upiIdCtrl.dispose();
     super.onClose();
   }
 
@@ -194,6 +216,77 @@ class AdminProfileController extends GetxController {
     } catch (e) {
       debugPrint('Error loading restaurant data: $e');
     }
+  }
+
+  /// Initialize profile form controllers with current data
+  void initializeProfileControllers() {
+    try {
+      final authController = Get.find<AuthController>();
+
+      // User data
+      usernameCtrl.text = authController.user.value?.username ?? '';
+      emailCtrl.text = authController.user.value?.email ?? '';
+      mobileCtrl.text = authController.user.value?.mobile ?? '';
+
+      // Restaurant data
+      restaurantNameCtrl.text = authController.restaurant.value?.name ?? '';
+      addressCtrl.text = authController.restaurant.value?.address ?? '';
+      phoneCtrl.text = authController.restaurant.value?.phone ?? '';
+      latitudeCtrl.text =
+          authController.restaurant.value?.latitude?.toString() ?? '';
+      longitudeCtrl.text =
+          authController.restaurant.value?.longitude?.toString() ?? '';
+    } catch (e) {
+      debugPrint('Error initializing profile controllers: $e');
+    }
+  }
+
+  /// Validate profile form fields
+  bool validateProfileForm() {
+    if (usernameCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar('Please enter your name');
+      return false;
+    }
+    if (emailCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar('Please enter email');
+      return false;
+    }
+    if (mobileCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar('Please enter mobile number');
+      return false;
+    }
+    if (restaurantNameCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar('Please enter restaurant name');
+      return false;
+    }
+    if (addressCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar('Please enter restaurant address');
+      return false;
+    }
+    if (phoneCtrl.text.trim().isEmpty) {
+      Helpers.showSnackBar('Please enter restaurant phone');
+      return false;
+    }
+
+    // Validate latitude if provided
+    if (latitudeCtrl.text.trim().isNotEmpty) {
+      final latitude = double.tryParse(latitudeCtrl.text.trim());
+      if (latitude == null) {
+        Helpers.showSnackBar('Please enter a valid latitude');
+        return false;
+      }
+    }
+
+    // Validate longitude if provided
+    if (longitudeCtrl.text.trim().isNotEmpty) {
+      final longitude = double.tryParse(longitudeCtrl.text.trim());
+      if (longitude == null) {
+        Helpers.showSnackBar('Please enter a valid longitude');
+        return false;
+      }
+    }
+
+    return true;
   }
 
   /// Update restaurant working hours via API
@@ -479,6 +572,73 @@ class AdminProfileController extends GetxController {
       Get.back(); // Close the dialog
     } catch (e, stackTrace) {
       debugPrint('Error uploading logo: $e');
+      Helpers.dismissLoadingWidget();
+      ErrorHandler.handleError(e, stackTrace: stackTrace);
+    }
+  }
+
+  /// Update restaurant profile with user and restaurant information
+  Future<void> updateRestaurantProfile() async {
+    // Validate form first
+    if (!validateProfileForm()) {
+      return;
+    }
+
+    Helpers.hideKeyboard();
+    Helpers.showLoading();
+
+    try {
+      // Parse latitude and longitude
+      double? latitude;
+      double? longitude;
+
+      if (latitudeCtrl.text.trim().isNotEmpty) {
+        latitude = double.tryParse(latitudeCtrl.text.trim());
+      }
+
+      if (longitudeCtrl.text.trim().isNotEmpty) {
+        longitude = double.tryParse(longitudeCtrl.text.trim());
+      }
+
+      final body = {
+        'username': usernameCtrl.text.trim(),
+        'email': emailCtrl.text.trim(),
+        'mobile': mobileCtrl.text.trim(),
+        'restaurantName': restaurantNameCtrl.text.trim(),
+        'address': addressCtrl.text.trim(),
+        'phone': phoneCtrl.text.trim(),
+        if (latitude != null) 'latitude': latitude,
+        if (longitude != null) 'longitude': longitude,
+      };
+
+      debugPrint('Updating restaurant profile: $body');
+
+      final res = await apiService.updateRestaurantProfile(body);
+
+      // Update AuthController's user and restaurant data with the response
+      if (res.user != null) {
+        final authController = Get.find<AuthController>();
+        authController.user.value = res.user;
+        debugPrint('User data updated successfully');
+      }
+
+      if (res.restaurant != null) {
+        final authController = Get.find<AuthController>();
+        authController.restaurant.value = res.restaurant;
+        restaurant.value = res.restaurant;
+
+        // Reload the data to ensure UI is in sync
+        loadRestaurantData();
+        initializeProfileControllers(); // Refresh form with updated data
+        debugPrint('Restaurant data updated successfully');
+      }
+
+      Helpers.dismissLoadingWidget();
+      Get.back();
+      Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
+    } catch (e, stackTrace) {
+      debugPrint('Error updating restaurant profile: $e');
+      debugPrint('Stack trace: $stackTrace');
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     }

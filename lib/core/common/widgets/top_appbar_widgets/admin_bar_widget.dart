@@ -131,22 +131,6 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
 
     final currentRoute = Get.currentRoute;
 
-    // List of main navigation routes where back button should NOT show
-    final mainRoutes = [
-      '/AdminDashboardScreen',
-      '/ManualBillingTableScreen',
-      '/OrdersScreen',
-      '/MenuScreen',
-      '/TablesScreen',
-      '/CategoriesScreen',
-      '/SubscriptionScreen',
-      '/AnalyticsScreen',
-      '/PaymentsScreen',
-      '/SettingsScreen',
-      '/home',
-      '/',
-    ];
-
-    return !mainRoutes.contains(currentRoute);
+    return !AppConstants.mainRoutes.contains(currentRoute);
   }
 }
