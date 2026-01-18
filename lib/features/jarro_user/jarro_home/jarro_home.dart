@@ -369,7 +369,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                   size: 22,
                 ),
                 const SizedBox(width: 12),
-                Text(
+                const Text(
                   'Search menu items...',
                   style: TextStyle(
                     fontSize: 14,

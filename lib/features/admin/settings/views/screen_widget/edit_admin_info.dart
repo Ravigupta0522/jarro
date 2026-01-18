@@ -1,4 +1,5 @@
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
+import 'package:vfoods/features/admin/settings/widgets/settings_card.dart';
 import '../../../../../core/helpers/exports.dart';
 import '../../widgets/profile_picture_dialog.dart';
 import '../../controller/admin_profile_controller.dart';
@@ -10,44 +11,53 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
   Widget build(BuildContext context) {
     return AppScaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildContentCard(),
-                ],
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final isDesktop = Helpers.isDesktop;
+
+          return Column(
+            children: [
+              if (isDesktop) const AdminHeaderWidget(),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildContentCard(isDesktop),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }
 
   // -------------------- CONTENT CARD --------------------
 
-  Widget _buildContentCard() {
+  Widget _buildContentCard(bool isDesktop) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Edit Your Profile',
-            style: Helpers.isDesktop ? f20BoldBlack : f18BoldBlack),
-        Helpers.isDesktop ? verticalSpace15 : verticalSpace12,
+        Text(
+          AppStrings.editYourProfile,
+          style: isDesktop ? f20BoldBlack : f18BoldBlack,
+        ),
+        isDesktop ? verticalSpace15 : verticalSpace12,
         const Divider(),
-        Helpers.isDesktop ? verticalSpace15 : verticalSpace12,
-        Helpers.isDesktop ? _buildDesktopLayout() : _buildMobileLayout(),
-        verticalSpace10,
+        isDesktop ? verticalSpace15 : verticalSpace12,
+        isDesktop ? _buildDesktopLayout() : _buildMobileLayout(),
+        verticalSpace25,
         // Save button at bottom (desktop only)
-        if (Helpers.isDesktop)
+        if (isDesktop)
           Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildSaveButton(width: 150),
+              _buildSaveButton(width: 250),
             ],
           ),
       ],
@@ -67,12 +77,12 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               child: Column(
                 children: [
                   _buildLogoSection(),
-                  verticalSpace30,
+                  verticalSpace20,
                   _buildQrThemeSelector(),
                 ],
               ),
             ),
-            horizontalSpace30,
+            horizontalSpace12,
             Expanded(
               child: _buildFormFields(),
             ),
@@ -85,13 +95,16 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
   Widget _buildMobileLayout() {
     return Column(
       children: [
-        _buildLogoSection(),
-        verticalSpace20,
-        _buildQrThemeSelector(),
-        verticalSpace30,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            _buildLogoSection(),
+            _buildQrThemeSelector(),
+          ],
+        ),
+        verticalSpace15,
         _buildFormFields(),
-        verticalSpace24,
-        // Save button for mobile
+        verticalSpace20,
         SizedBox(
           width: double.infinity,
           child: _buildSaveButton(),
@@ -118,7 +131,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final avatarRadius = (constraints.maxWidth * 0.18).clamp(40.0, 65.0);
-        final fontSize = avatarRadius * 0.9; // Font size proportional to radius
+        final fontSize = avatarRadius * 0.9;
         final cameraIconSize = (avatarRadius * 0.35).clamp(14.0, 22.0);
 
         return Column(
@@ -231,58 +244,60 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
         final iconSize = (buttonSize * 0.45).clamp(16.0, 26.0);
         final borderWidth = (buttonSize * 0.05).clamp(2.0, 3.0);
 
-        return Column(
-          children: [
-            Text(
-              'Table QR Theme',
-              style: f14BoldBlack.copyWith(
-                fontSize: (buttonSize * 0.25).clamp(11.0, 14.0),
-                color: AppColors.primary,
+        return SettingsCard(
+          child: Column(
+            children: [
+              Text(
+                'Table QR Theme',
+                style: f14BoldBlack.copyWith(
+                  fontSize: (buttonSize * 0.25).clamp(11.0, 14.0),
+                  color: AppColors.primary,
+                ),
               ),
-            ),
-            SizedBox(height: buttonSize * 0.2),
-            Wrap(
-              spacing: buttonSize * 0.2,
-              runSpacing: buttonSize * 0.2,
-              alignment: WrapAlignment.center,
-              children: [
-                // Custom Rainbow/Mix Button
-                GestureDetector(
-                  onTap: () => _showColorPickerDialog(Get.context!),
-                  child: Container(
-                    width: buttonSize,
-                    height: buttonSize,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: const SweepGradient(
-                        colors: [
-                          Colors.red,
-                          Colors.orange,
-                          Colors.yellow,
-                          Colors.green,
-                          Colors.blue,
-                          Colors.indigo,
-                          Colors.purple,
-                          Colors.red,
+              SizedBox(height: buttonSize * 0.2),
+              Wrap(
+                spacing: buttonSize * 0.2,
+                runSpacing: buttonSize * 0.2,
+                alignment: WrapAlignment.center,
+                children: [
+                  // Custom Rainbow/Mix Button
+                  GestureDetector(
+                    onTap: () => _showColorPickerDialog(Get.context!),
+                    child: Container(
+                      width: buttonSize,
+                      height: buttonSize,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: const SweepGradient(
+                          colors: [
+                            Colors.red,
+                            Colors.orange,
+                            Colors.yellow,
+                            Colors.green,
+                            Colors.blue,
+                            Colors.indigo,
+                            Colors.purple,
+                            Colors.red,
+                          ],
+                        ),
+                        border: Border.all(
+                            color: AppColors.primary, width: borderWidth),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: buttonSize * 0.15,
+                            offset: Offset(0, buttonSize * 0.08),
+                          ),
                         ],
                       ),
-                      border: Border.all(
-                          color: AppColors.primary, width: borderWidth),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: buttonSize * 0.15,
-                          offset: Offset(0, buttonSize * 0.08),
-                        ),
-                      ],
+                      child: Icon(Icons.colorize,
+                          color: Colors.white, size: iconSize),
                     ),
-                    child: Icon(Icons.colorize,
-                        color: Colors.white, size: iconSize),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         );
       },
     );
@@ -379,27 +394,27 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // User Information Section
             Text(
-              'User Information',
+              AppStrings.adminInformation,
               style: (Helpers.isDesktop ? f16BoldBlack : f14BoldBlack).copyWith(
                 color: AppColors.primary,
               ),
             ),
-            const SizedBox(height: 12),
+
+            verticalSpace12,
             if (Helpers.isDesktop && !useColumnLayout)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: AppTextField(
-                      titleText: 'Your Name',
-                      hintText: 'Enter your name',
+                      titleText: AppStrings.userName,
+                      hintText: AppStrings.enterUserName,
                       textEditingController: controller.usernameCtrl,
                       prefixIcon: Icons.person,
                     ),
                   ),
-                  horizontalSpace20,
+                  Helpers.isDesktop ? horizontalSpace20 : horizontalSpace10,
                   Expanded(
                     child: AppTextField(
                       titleText: AppStrings.email,
@@ -415,8 +430,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: 'Your Name',
-                  hintText: 'Enter your name',
+                  titleText: AppStrings.userName,
+                  hintText: AppStrings.enterUserName,
                   textEditingController: controller.usernameCtrl,
                   prefixIcon: Icons.person,
                 ),
@@ -433,7 +448,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                 ),
               ),
             ],
-            const SizedBox(height: 12),
+            verticalSpace12,
             ConstrainedBox(
               constraints: BoxConstraints(maxWidth: availableWidth),
               child: AppTextField(
@@ -446,22 +461,22 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             ),
 
             // Restaurant Information Section
-            const SizedBox(height: 24),
+            verticalSpace24,
             Text(
-              'Restaurant Information',
+              AppStrings.restaurantInformation,
               style: (Helpers.isDesktop ? f16BoldBlack : f14BoldBlack).copyWith(
                 color: AppColors.primary,
               ),
             ),
-            const SizedBox(height: 12),
+            verticalSpace12,
             if (Helpers.isDesktop && !useColumnLayout)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: AppTextField(
-                      titleText: 'Restaurant Name',
-                      hintText: 'Enter restaurant name',
+                      titleText: AppStrings.restaurantName,
+                      hintText: AppStrings.enterRestaurantName,
                       textEditingController: controller.restaurantNameCtrl,
                       prefixIcon: Icons.restaurant,
                     ),
@@ -469,8 +484,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                   horizontalSpace20,
                   Expanded(
                     child: AppTextField(
-                      titleText: 'Restaurant Phone',
-                      hintText: 'Enter restaurant phone',
+                      titleText: AppStrings.restaurantPhone,
+                      hintText: AppStrings.enterRestaurantPhone,
                       textEditingController: controller.phoneCtrl,
                       prefixIcon: Icons.phone_in_talk,
                       keyboardType: TextInputType.phone,
@@ -482,8 +497,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: 'Restaurant Name',
-                  hintText: 'Enter restaurant name',
+                  titleText: AppStrings.restaurantName,
+                  hintText: AppStrings.enterRestaurantName,
                   textEditingController: controller.restaurantNameCtrl,
                   prefixIcon: Icons.restaurant,
                 ),
@@ -492,8 +507,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: 'Restaurant Phone',
-                  hintText: 'Enter restaurant phone',
+                  titleText: AppStrings.restaurantPhone,
+                  hintText: AppStrings.enterRestaurantPhone,
                   textEditingController: controller.phoneCtrl,
                   prefixIcon: Icons.phone_in_talk,
                   keyboardType: TextInputType.phone,
@@ -504,8 +519,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             ConstrainedBox(
               constraints: BoxConstraints(maxWidth: availableWidth),
               child: AppTextField(
-                titleText: 'Address',
-                hintText: 'Enter restaurant address',
+                titleText: AppStrings.address,
+                hintText: AppStrings.enterRestaurantAddress,
                 textEditingController: controller.addressCtrl,
                 prefixIcon: Icons.location_on,
                 maxLines: 2,
@@ -518,8 +533,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                 children: [
                   Expanded(
                     child: AppTextField(
-                      titleText: 'Latitude (Optional)',
-                      hintText: 'Enter latitude',
+                      titleText: AppStrings.latitude,
+                      hintText: AppStrings.enterLatitude,
                       textEditingController: controller.latitudeCtrl,
                       prefixIcon: Icons.my_location,
                       keyboardType:
@@ -529,8 +544,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                   horizontalSpace20,
                   Expanded(
                     child: AppTextField(
-                      titleText: 'Longitude (Optional)',
-                      hintText: 'Enter longitude',
+                      titleText: AppStrings.longitude,
+                      hintText: AppStrings.enterLongitude,
                       textEditingController: controller.longitudeCtrl,
                       prefixIcon: Icons.my_location,
                       keyboardType:
@@ -543,8 +558,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: 'Latitude (Optional)',
-                  hintText: 'Enter latitude',
+                  titleText: AppStrings.latitude,
+                  hintText: AppStrings.enterLatitude,
                   textEditingController: controller.latitudeCtrl,
                   prefixIcon: Icons.my_location,
                   keyboardType:
@@ -555,8 +570,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: 'Longitude (Optional)',
-                  hintText: 'Enter longitude',
+                  titleText: AppStrings.longitude,
+                  hintText: AppStrings.enterLongitude,
                   textEditingController: controller.longitudeCtrl,
                   prefixIcon: Icons.my_location,
                   keyboardType:

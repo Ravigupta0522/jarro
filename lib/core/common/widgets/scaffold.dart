@@ -31,46 +31,55 @@ class AppScaffold extends StatelessWidget {
     final isMainRoute =
         AppConstants.mainRoutes.contains(Get.currentRoute.split('?').first);
 
-    return Scaffold(
-      appBar: appBar ??
-          (Helpers.isMobile && isShowAppBar
-              ? AppBar(
-                  automaticallyImplyLeading: isUserApp || !isMainRoute,
-                  leading: (!isUserApp && isMainRoute)
-                      ? Builder(
-                          builder: (context) => IconButton(
-                            icon: const Icon(Icons.menu),
-                            onPressed: () => Scaffold.of(context).openDrawer(),
-                          ),
-                        )
-                      : null,
-                  title: isUserApp
-                      ? const UserHeaderWidget()
-                      : const AdminHeaderWidget(),
-                )
-              : null),
-      drawer: Helpers.isMobile && !isUserApp
-          ? (drawer ??
-              const Drawer(
-                child: LeftMenuDrawer(),
-              ))
-          : null,
-      backgroundColor: backgroundColor,
-      body: SafeArea(
-        child: GestureDetector(
-          onTap: () => Helpers.hideKeyboard(),
-          child: Row(
-            children: [
-              (Helpers.isDesktop && !isUserApp)
-                  ? leftSideWidget ?? const LeftMenuDrawer()
-                  : const SizedBox.shrink(),
-              Expanded(child: body),
-            ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Calculate responsive breakpoints based on actual screen width
+        final isMobile = constraints.maxWidth < 700;
+        final isDesktop = constraints.maxWidth >= 700;
+
+        return Scaffold(
+          appBar: appBar ??
+              (isMobile && isShowAppBar
+                  ? AppBar(
+                      automaticallyImplyLeading: isUserApp || !isMainRoute,
+                      leading: (!isUserApp && isMainRoute)
+                          ? Builder(
+                              builder: (context) => IconButton(
+                                icon: const Icon(Icons.menu),
+                                onPressed: () =>
+                                    Scaffold.of(context).openDrawer(),
+                              ),
+                            )
+                          : null,
+                      title: isUserApp
+                          ? const UserHeaderWidget()
+                          : const AdminHeaderWidget(),
+                    )
+                  : null),
+          drawer: isMobile && !isUserApp
+              ? (drawer ??
+                  const Drawer(
+                    child: LeftMenuDrawer(),
+                  ))
+              : null,
+          backgroundColor: backgroundColor,
+          body: SafeArea(
+            child: GestureDetector(
+              onTap: () => Helpers.hideKeyboard(),
+              child: Row(
+                children: [
+                  (isDesktop && !isUserApp)
+                      ? leftSideWidget ?? const LeftMenuDrawer()
+                      : const SizedBox.shrink(),
+                  Expanded(child: body),
+                ],
+              ),
+            ),
           ),
-        ),
-      ),
-      floatingActionButton: floatingActionButton,
-      bottomNavigationBar: bottomNavigationBar,
+          floatingActionButton: floatingActionButton,
+          bottomNavigationBar: bottomNavigationBar,
+        );
+      },
     );
   }
 }

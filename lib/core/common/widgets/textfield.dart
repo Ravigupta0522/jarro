@@ -117,7 +117,7 @@ class _AppTextFieldState extends State<AppTextField> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _label(),
-          verticalSpace10,
+          Helpers.isDesktop ? verticalSpace8 : verticalSpace5,
           _textFormField(),
         ],
       ),

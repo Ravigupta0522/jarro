@@ -380,7 +380,6 @@ class AppStrings {
   static const printInvoice = "Print Invoice";
   static const invoiceId = "Invoice ID";
   static const processing = "Processing...";
-  static const restaurantName = "vFoods Restaurant";
   static const taxInvoice = "Tax Invoice";
   static const date = "Date";
   static const orderNo = "Order No.";
@@ -423,6 +422,21 @@ class AppStrings {
   static const chat = "Chat";
   static const call = "Call";
   static const emailText = "Email";
+  static const restaurantInformation = "Restaurant Information";
+  static const restaurantName = "Restaurant Name";
+  static const enterRestaurantName = "Enter Restaurant Name";
+  static const restaurantPhone = "Restaurant Phone";
+  static const enterRestaurantPhone = "Enter Restaurant Phone";
+  static const address = "Address";
+  static const enterRestaurantAddress = "Enter Restaurant Address";
+  static const latitude = "Latitude";
+  static const enterLatitude = "Enter Latitude";
+  static const longitude = "Longitude";
+  static const enterLongitude = "Enter Longitude";
+  static const editYourProfile = "Edit Your Profile";
+  static const adminInformation = "Admin Information";
+
+  static const enterUserName = "Enter User Name";
 
   // Admin Support Screen
   static const supportDescription =
