@@ -10,14 +10,11 @@ class InvoicePdfHelper {
 
     final authController = Get.find<AuthController>();
     final restaurantName =
-        authController.user.value?.username?.capitalizeFirstLetter() ??
-            'Restaurant';
-    final restaurantMobile =
-        authController.user.value?.mobile?.capitalizeFirstLetter() ??
-            'Restaurant';
+        authController.restaurant.value?.name?.capitalizeFirstLetter() ?? '';
+    final restaurantAddress = authController.restaurant.value?.address ?? '';
+    final restaurantPhone = authController.restaurant.value?.phone ?? '';
     final restaurantEmail =
-        authController.user.value?.email?.capitalizeFirstLetter() ??
-            'Restaurant';
+        authController.user.value?.email?.capitalizeFirstLetter() ?? '';
 
     pdf.addPage(
       pw.Page(
@@ -50,34 +47,44 @@ class InvoicePdfHelper {
               ),
               pw.SizedBox(height: 8),
 
-              // Restaurant Name
-              pw.Text(
-                restaurantName,
-                style: pw.TextStyle(
-                  fontSize: 16,
-                  fontWeight: pw.FontWeight.bold,
+              // Restaurant Name (Centered)
+              pw.Center(
+                child: pw.Text(
+                  restaurantName,
+                  textAlign: pw.TextAlign.center,
+                  style: pw.TextStyle(
+                    fontSize: 16,
+                    fontWeight: pw.FontWeight.bold,
+                  ),
                 ),
               ),
               pw.SizedBox(height: 4),
 
               // Restaurant Details
-              pw.Text(
-                'Location, City',
-                style: const pw.TextStyle(fontSize: 9),
-              ),
-              pw.Text(
-                'Tel: $restaurantMobile',
-                style: const pw.TextStyle(fontSize: 9),
-              ),
-              pw.Text(
-                'Email: $restaurantEmail',
-                style: const pw.TextStyle(fontSize: 9),
-              ),
+              if (restaurantAddress.isNotEmpty)
+                pw.Text(
+                  restaurantAddress.replaceAll('\n', ', '),
+                  style: const pw.TextStyle(fontSize: 9),
+                  textAlign: pw.TextAlign.center,
+                ),
+              if (restaurantPhone.isNotEmpty)
+                pw.Text(
+                  'Tel: $restaurantPhone',
+                  style: const pw.TextStyle(fontSize: 9),
+                  textAlign: pw.TextAlign.center,
+                ),
+              if (restaurantEmail.isNotEmpty)
+                pw.Text(
+                  'Email: $restaurantEmail',
+                  style: const pw.TextStyle(fontSize: 9),
+                  textAlign: pw.TextAlign.center,
+                ),
               if (authController.paymentSettings.value?.gstNumber != null &&
                   authController.paymentSettings.value!.gstNumber!.isNotEmpty)
                 pw.Text(
                   'GST No: ${authController.paymentSettings.value!.gstNumber}',
                   style: const pw.TextStyle(fontSize: 9),
+                  textAlign: pw.TextAlign.center,
                 ),
               pw.SizedBox(height: 8),
 

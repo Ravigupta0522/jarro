@@ -15,8 +15,8 @@ class InvoiceReceiptPreview extends StatelessWidget {
     final authController = Get.find<AuthController>();
     final restaurantName =
         authController.restaurant.value?.name?.capitalizeFirstLetter() ?? '';
-    final restaurantMobile =
-        authController.restaurant.value?.phone?.capitalizeFirstLetter() ?? '';
+    final restaurantAddress = authController.restaurant.value?.address ?? '';
+    final restaurantPhone = authController.restaurant.value?.phone ?? '';
     final restaurantEmail =
         authController.user.value?.email?.capitalizeFirstLetter() ?? '';
 
@@ -50,9 +50,10 @@ class InvoiceReceiptPreview extends StatelessWidget {
             ),
             verticalSpace8,
 
-            // Restaurant Name
+            // Restaurant Name (Centered)
             Text(
               restaurantName,
+              textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -61,23 +62,30 @@ class InvoiceReceiptPreview extends StatelessWidget {
             verticalSpace4,
 
             // Restaurant Details
-            const Text(
-              'Location, City',
-              style: TextStyle(fontSize: 9),
-            ),
-            Text(
-              'Tel: $restaurantMobile',
-              style: const TextStyle(fontSize: 9),
-            ),
-            Text(
-              'Email: $restaurantEmail',
-              style: const TextStyle(fontSize: 9),
-            ),
+            if (restaurantAddress.isNotEmpty)
+              Text(
+                restaurantAddress.replaceAll('\n', ', '),
+                style: const TextStyle(fontSize: 9),
+                textAlign: TextAlign.center,
+              ),
+            if (restaurantPhone.isNotEmpty)
+              Text(
+                'Tel: $restaurantPhone',
+                style: const TextStyle(fontSize: 9),
+                textAlign: TextAlign.center,
+              ),
+            if (restaurantEmail.isNotEmpty)
+              Text(
+                'Email: $restaurantEmail',
+                style: const TextStyle(fontSize: 9),
+                textAlign: TextAlign.center,
+              ),
             if (authController.paymentSettings.value?.gstNumber != null &&
                 authController.paymentSettings.value!.gstNumber!.isNotEmpty)
               Text(
                 'GST No: ${authController.paymentSettings.value!.gstNumber}',
                 style: const TextStyle(fontSize: 9),
+                textAlign: TextAlign.center,
               ),
             verticalSpace8,
 
