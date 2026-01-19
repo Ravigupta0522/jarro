@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/jarro_user/user_widgets/user_app_bar_with_drawer.dart';
 import 'controller/feedback_controller.dart';
 
 class FeedbackScreen extends GetView<FeedbackController> {
@@ -10,21 +11,9 @@ class FeedbackScreen extends GetView<FeedbackController> {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.close, color: AppColors.black87),
-          onPressed: () => Get.back(),
-        ),
-        title: const Text(
-          'Rate your order',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            color: AppColors.black87,
-          ),
-        ),
+      appBar: const UserAppBarWithDrawer(
+        showBackButton: true,
+        title: 'Rate your order',
       ),
       body: SingleChildScrollView(
         child: Column(
