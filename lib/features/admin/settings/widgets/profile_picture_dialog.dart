@@ -99,12 +99,17 @@ class ProfilePictureDialog extends StatelessWidget {
                     final showExisting = controller.logoUrl.value.isNotEmpty &&
                         !hideExistingLogo.value;
 
+                    // Force rebuild when selectedLogo changes
+                    final selectedCount = controller.selectedLogo.length;
+
                     return CustomImagePicker(
+                      key: ValueKey('logo_picker_$selectedCount'),
                       existingImageUrls:
                           showExisting ? [controller.logoUrl.value] : [],
                       selectedImages: controller.selectedLogo,
                       onImagesChanged: (newImages) {
                         controller.selectedLogo.assignAll(newImages);
+                        controller.update(); // Force controller update
                         // If images are cleared and there was an existing logo, mark it as hidden
                         if (newImages.isEmpty &&
                             controller.logoUrl.value.isNotEmpty) {
@@ -133,9 +138,21 @@ class ProfilePictureDialog extends StatelessWidget {
                         if (hideExistingLogo.value &&
                             controller.selectedLogo.isEmpty) {
                           controller.logoUrl.value = '';
+                          Navigator.pop(context);
+                          return;
                         }
-                        await controller.uploadLogo();
-                        Get.back();
+
+                        // Upload the logo - this will show loading, upload, and dismiss loading
+                        try {
+                          await controller.uploadLogo();
+                          // After successful upload, close the dialog
+                          if (context.mounted) {
+                            Navigator.pop(context);
+                          }
+                        } catch (e) {
+                          // Error is already handled in uploadLogo()
+                          // Dialog stays open so user can retry
+                        }
                       },
                       text: "Save Logo",
                     ),
