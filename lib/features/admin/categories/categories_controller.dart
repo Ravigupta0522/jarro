@@ -215,7 +215,7 @@ class CategoriesController extends GetxController {
         if (fileSize > maxSizeInBytes) {
           final fileSizeInKB = (fileSize / 1024).toStringAsFixed(2);
           Helpers.showSnackBar(
-              'Image "${file.name}" is too large (${fileSizeInKB} KB). Maximum allowed size is 200 KB.');
+              'Image "${file.name}" is too large ($fileSizeInKB KB). Maximum allowed size is 200 KB.');
           return;
         }
 
