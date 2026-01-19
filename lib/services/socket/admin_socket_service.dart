@@ -135,9 +135,9 @@ class AdminSocketService extends GetxService {
           try {
             if (Get.isRegistered<TtsNotificationService>()) {
               Get.find<TtsNotificationService>().announceNewOrder(
-                tableNumber: order.tableId,
+                tableNumber: order.tableNumber ?? order.tableId,
               );
-              log('🔊 TTS announcement triggered for table ${order.tableId}');
+              log('🔊 TTS announcement triggered for table ${order.tableNumber ?? order.tableId}');
             }
           } catch (e) {
             log('⚠️ TTS announcement failed: $e');

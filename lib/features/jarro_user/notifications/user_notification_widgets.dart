@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/jarro_user/notifications/view/widgets/notification_card.dart';
+import 'package:vfoods/features/jarro_user/user_widgets/user_app_bar_with_drawer.dart';
 import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
 
 class UserNotificationScreen extends GetView<NotificationController> {
@@ -9,24 +10,11 @@ class UserNotificationScreen extends GetView<NotificationController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: _buildAppBar(),
+      appBar: const UserAppBarWithDrawer(
+        showBackButton: true,
+        title: "Notifications",
+      ),
       body: _buildBody(),
-    );
-  }
-
-  /// ================== APP BAR ==================
-  PreferredSizeWidget _buildAppBar() {
-    return AppBar(
-      title: const Text("Notifications"),
-      backgroundColor: AppColors.green,
-      foregroundColor: AppColors.white,
-      elevation: 1,
-      actions: [
-        IconButton(
-          icon: const Icon(Icons.refresh),
-          onPressed: controller.refreshAll,
-        ),
-      ],
     );
   }
 

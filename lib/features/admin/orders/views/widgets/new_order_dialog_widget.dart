@@ -57,7 +57,21 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                             color: Colors.orange.shade800,
                           ),
                         ),
-                        const SizedBox(height: 15),
+                        verticalSpace15,
+
+                        if (widget.order.tableNumber != null)
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              "Table: ${widget.order.tableNumber}",
+                              style: f16BoldPrimary,
+                            ),
+                          ),
+                        if (widget.order.tableNumber != null) verticalSpace8,
 
                         // 📝 Title
                         Text(
@@ -69,7 +83,7 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                             color: Colors.orange.shade900,
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        verticalSpace10,
 
                         // Total Price - Always Visible
                         Container(
