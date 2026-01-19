@@ -569,11 +569,12 @@ class AdminProfileController extends GetxController {
 
       Helpers.dismissLoadingWidget();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
-      Get.back(); // Close the dialog
+      // Dialog will handle its own closing - removed Get.back()
     } catch (e, stackTrace) {
       debugPrint('Error uploading logo: $e');
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
+      rethrow; // Rethrow so dialog can catch and handle
     }
   }
 

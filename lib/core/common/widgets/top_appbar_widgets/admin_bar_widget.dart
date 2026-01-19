@@ -76,8 +76,8 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
   }
 
   String getHeaderText() {
-    if (Helpers.isDesktop && controller.authController.user() != null) {
-      return 'Welcome ${controller.authController.user()?.email ?? ''}';
+    if (Helpers.isDesktop && controller.authController.restaurant() != null) {
+      return 'Welcome ${controller.authController.restaurant()?.name ?? ''}';
     }
 
     String text = '';

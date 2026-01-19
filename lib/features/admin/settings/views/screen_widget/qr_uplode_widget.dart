@@ -121,7 +121,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
         // Access strengths to register listeners
         // ignore: unused_local_variable
         final _ = controller.existingQrUrls.length;
-        // ignore: unused_local_variable
+        // ignore: unused_local_variable, non_constant_identifier_names
         final __ = controller.selectedQrImages.length;
 
         return CustomImagePicker(
