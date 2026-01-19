@@ -5,6 +5,8 @@ import 'package:vfoods/features/jarro_user/notifications/user_notification_widge
 import 'package:vfoods/features/jarro_user/user_invoice/controller/user_invoice_controller.dart';
 import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
 
+import 'package:vfoods/features/jarro_user/full_menu/view/full_menu_screen.dart';
+
 class UserDrawer extends StatelessWidget {
   const UserDrawer({super.key});
 
@@ -27,6 +29,14 @@ class UserDrawer extends StatelessWidget {
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: [
+                  _buildMenuItem(
+                    icon: Icons.menu_book,
+                    title: 'Full Menu',
+                    onTap: () {
+                      Get.back(); // Close drawer
+                      Get.to(() => const FullMenuScreen());
+                    },
+                  ),
                   _buildMenuItem(
                     icon: Icons.receipt_long,
                     title: 'Your Bills',

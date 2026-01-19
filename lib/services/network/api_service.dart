@@ -54,7 +54,8 @@ import '../../core/models/response_model/analytics/revenue_analytics.dart';
 import '../../core/models/response_model/analytics/order_analytics.dart';
 import '../../core/models/response_model/analytics/payment_stats.dart';
 import '../../core/models/response_model/analytics/hourly_trends.dart';
-import '../../core/models/response_model/whatsapp/whatsapp_invoice_response.dart';
+import 'package:vfoods/core/models/response_model/whatsapp/whatsapp_invoice_response.dart';
+import 'package:vfoods/core/models/response_model/user_order/full_menu_response.dart';
 
 part 'api_service.g.dart';
 //  USe this command to generate code    flutter pub run build_runner build --delete-conflicting-outputs
@@ -419,4 +420,10 @@ abstract class ApiService {
     @Part(name: "totalAmount") String totalAmount,
     @Part(name: "invoiceImage") List<MultipartFile> invoiceImage,
   );
+
+  @GET("/api/user/full-menu")
+  Future<GetFullMenuResponse> getFullMenu({
+    @Query("restaurantId") required String restaurantId,
+    @Query("limit") int? limit,
+  });
 }

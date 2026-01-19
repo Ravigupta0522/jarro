@@ -4,18 +4,27 @@ class ItemCounterButton extends StatelessWidget {
   final int quantity;
   final Function(int) onIncrement;
   final Function(int) onDecrement;
+  final double? width;
+  final double? height;
+  final double? iconSize;
+  final TextStyle? textStyle;
 
   const ItemCounterButton({
     super.key,
     required this.quantity,
     required this.onIncrement,
     required this.onDecrement,
+    this.width,
+    this.height,
+    this.iconSize,
+    this.textStyle,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 100,
+      width: width ?? 100,
+      height: height,
       padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
       decoration: BoxDecoration(
         color: AppColors.green,
@@ -28,20 +37,26 @@ class ItemCounterButton extends StatelessWidget {
         children: [
           InkWell(
             onTap: () => onDecrement(quantity - 1),
-            child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 4),
-              child: Text('–', style: f18BoldWhite),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+              child: Text(
+                '–',
+                style: textStyle ?? f18BoldWhite,
+              ),
             ),
           ),
           Text(
             '$quantity',
-            style: f18BoldWhite,
+            style: textStyle ?? f18BoldWhite,
           ),
           InkWell(
             onTap: () => onIncrement(quantity + 1),
-            child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 4),
-              child: Text('+', style: f18BoldWhite),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+              child: Text(
+                '+',
+                style: textStyle ?? f18BoldWhite,
+              ),
             ),
           ),
         ],

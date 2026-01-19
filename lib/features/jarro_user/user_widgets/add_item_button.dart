@@ -4,9 +4,18 @@ import '../../../core/models/response_model/menu/common_menu_res.dart';
 import '../jarro_home/controller/user_order_controller.dart';
 
 class AddItemButtonWidget extends StatelessWidget {
-  AddItemButtonWidget({super.key, required this.menuItem});
+  AddItemButtonWidget({
+    super.key,
+    required this.menuItem,
+    this.width,
+    this.height,
+    this.textStyle,
+  });
   final controller = Get.find<UserOrderController>();
   final MenuItem menuItem;
+  final double? width;
+  final double? height;
+  final TextStyle? textStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -21,12 +30,14 @@ class AddItemButtonWidget extends StatelessWidget {
   /// Add button
   Widget _buildAddButton() {
     return SizedBox(
-      width: 100,
-      height: 40,
+      width: width ?? 100,
+      height: height ?? 40,
       child: PrimaryButton(
         backgroundColor: AppColors.green,
         onPressed: () => controller.onAddPressed(menuItem),
         text: AppStrings.add,
+        buttonTextStyle: textStyle,
+        borderRadius: 4,
       ),
     );
   }
@@ -41,6 +52,9 @@ class AddItemButtonWidget extends StatelessWidget {
           controller.onQuantityChanged(quantity, menuItem.id!),
       onDecrement: (quantity) =>
           controller.onQuantityChanged(quantity, menuItem.id!),
+      width: width,
+      height: height,
+      textStyle: textStyle,
     );
   }
 }
