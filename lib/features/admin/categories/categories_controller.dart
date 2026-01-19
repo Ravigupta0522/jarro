@@ -206,7 +206,20 @@ class CategoriesController extends GetxController {
       );
 
       if (result != null && result.files.isNotEmpty) {
-        selectedFile(result.files.first);
+        final file = result.files.first;
+
+        // Validate file size (200 KB = 204,800 bytes)
+        const int maxSizeInBytes = 204800; // 200 KB
+        final fileSize = file.size;
+
+        if (fileSize > maxSizeInBytes) {
+          final fileSizeInKB = (fileSize / 1024).toStringAsFixed(2);
+          Helpers.showSnackBar(
+              'Image "${file.name}" is too large (${fileSizeInKB} KB). Maximum allowed size is 200 KB.');
+          return;
+        }
+
+        selectedFile(file);
       }
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
