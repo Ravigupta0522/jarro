@@ -90,7 +90,7 @@ class AppStrings {
   static const String categoryUpdatedSuccess = 'Category updated successfully';
   static const String categoryImage = 'Category Image';
   static const String categoryUploadGuidelines =
-      'You can upload "png", "jpg", "jpeg" files. Max file size 200 KB.';
+      'You can upload "png", "jpg", "jpeg" files.';
   static const String selectCategoryImage = 'Please select category image';
 
   //Tables Screen
@@ -161,8 +161,7 @@ class AppStrings {
   static const String foodImage = "Food Image";
   static const String chooseFile = "Choose File";
   static const String noFileChosen = "No file chosen";
-  static const String uploadGuidelines =
-      'You can upload jpg, jpeg, png files. Max file size 200 KB.';
+  static const String uploadGuidelines = 'You can upload jpg, jpeg, png files.';
   static const String xlsx = "xlsx";
   static const String xls = "xls";
 
