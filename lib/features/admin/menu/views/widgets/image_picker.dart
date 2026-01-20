@@ -438,33 +438,15 @@ class CustomImagePicker extends StatelessWidget {
     }
 
     if (picked != null && picked.files.isNotEmpty) {
-      // Validate file size (200 KB = 204,800 bytes)
-      const int maxSizeInBytes = 204800; // 200 KB
-      List<PlatformFile> validFiles = [];
-
-      for (var file in picked.files) {
-        final fileSize = file.size;
-        if (fileSize > maxSizeInBytes) {
-          final fileSizeInKB = (fileSize / 1024).toStringAsFixed(2);
-          Helpers.showSnackBar(
-              'Image "${file.name}" is too large ($fileSizeInKB KB). Maximum allowed size is 200 KB.');
-        } else {
-          validFiles.add(file);
-        }
-      }
-
-      if (validFiles.isEmpty) {
-        return; // No valid files to add
-      }
-
       if (kDebugMode) {
         print(
-            "CustomImagePicker: Adding ${validFiles.length} valid files to selectedImages");
+            "CustomImagePicker: Adding ${picked.files.length} files to selectedImages");
       }
 
       // Create a new list with existing + new images
-      final updatedImages =
-          isSingleSelection ? validFiles : [...selectedImages, ...validFiles];
+      final updatedImages = isSingleSelection
+          ? picked.files
+          : [...selectedImages, ...picked.files];
 
       if (kDebugMode) {
         print("CustomImagePicker: Total images now: ${updatedImages.length}");
