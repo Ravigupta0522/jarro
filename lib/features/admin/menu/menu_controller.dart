@@ -13,7 +13,7 @@ class AppMenuController extends GetxController {
       totalPage = 0.obs,
       currentPage = 1.obs,
       limit = 20.obs;
-  RxInt totalMenuItemCount = 0.obs; // Total count for "All" chip (unfiltered)
+  RxInt totalMenuItemCount = 0.obs;
   RxBool loading = false.obs;
   RxBool isAvailable = false.obs;
   RxString searchQuery = ''.obs;
@@ -273,7 +273,7 @@ class AppMenuController extends GetxController {
     }
     variants.refresh();
 
-    Get.to(const AddMenuScreen());
+    Get.to(() => const AddMenuScreen());
   }
 
   void applyFilters({bool showLoader = true}) async {
@@ -281,15 +281,19 @@ class AppMenuController extends GetxController {
     getMenuList(showLoader: showLoader);
   }
 
-  void getCategoryList() async {
+  void getCategoryList({bool showLoader = false}) async {
     try {
-      Helpers.showLoading();
+      if (showLoader) {
+        Helpers.showLoading();
+      }
       var res = await apiService.getCategoryList();
       categories.assignAll(res.categories ?? []);
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
-      Helpers.dismissLoadingWidget();
+      if (showLoader) {
+        Helpers.dismissLoadingWidget();
+      }
     }
   }
 

@@ -13,8 +13,6 @@ class DashboardWidget extends GetView<DashboardController> {
 
   final AnalyticsController analyticsController =
       Get.put(AnalyticsController());
-  final String bannerImageUrl =
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBrsswSWK6sU0-Qczvehd0lz7Yoi_FBgU1HA&s';
 
   @override
   Widget build(BuildContext context) {
@@ -57,10 +55,7 @@ class DashboardWidget extends GetView<DashboardController> {
       final counts = Get.find<AdminOrderController>().orderCounts.value;
 
       return LayoutBuilder(builder: (context, constraints) {
-        // Reduced card width for chain representation
-
         if (Helpers.isMobile) {
-          // Mobile: Show as 2x2 grid
           double cardWidth = (constraints.maxWidth - 16) / 2;
           return Wrap(
             spacing: 16,
@@ -77,7 +72,9 @@ class DashboardWidget extends GetView<DashboardController> {
                   end: Alignment.bottomRight,
                 ),
                 width: cardWidth,
-                onTap: () {},
+                onTap: () {
+                  
+                },
               ),
               _buildOrderCard(
                 title: "Preparing",
@@ -269,7 +266,7 @@ class DashboardWidget extends GetView<DashboardController> {
           width: width,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.white,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: primaryColor.withOpacity(0.3),
@@ -301,7 +298,7 @@ class DashboardWidget extends GetView<DashboardController> {
                   size: 28,
                 ),
               ),
-              const SizedBox(width: 16),
+              horizontalSpace16,
               // Text content on right
               Expanded(
                 child: Column(
@@ -313,15 +310,8 @@ class DashboardWidget extends GetView<DashboardController> {
                         color: Colors.grey.shade700,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      count,
-                      style: const TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black87,
-                      ),
-                    ),
+                    verticalSpace4,
+                    Text(count, style: f20BoldBlack),
                   ],
                 ),
               ),
@@ -410,7 +400,7 @@ class DashboardWidget extends GetView<DashboardController> {
               ? (Matrix4.identity()..scale(1.02))
               : Matrix4.identity(),
           width: width,
-          padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
@@ -433,22 +423,12 @@ class DashboardWidget extends GetView<DashboardController> {
                 size: 32,
                 color: Colors.grey.shade700,
               ),
-              const SizedBox(height: 12),
-              Text(
-                count,
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
-                ),
-              ),
-              const SizedBox(height: 4),
+              verticalSpace10,
+              Text(count, style: f20BoldBlack),
+              verticalSpace4,
               Text(
                 label,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey.shade600,
-                ),
+                style: f12RegularGrey,
                 textAlign: TextAlign.center,
               ),
             ],

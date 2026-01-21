@@ -8,9 +8,10 @@ class MenuWidget extends GetView<AppMenuController> {
 
   @override
   Widget build(BuildContext context) {
-    // Reset filters when widget is built
+    // Reset filters and refresh categories when widget is built
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.resetFilters();
+      controller.getCategoryList();
     });
 
     return Scaffold(

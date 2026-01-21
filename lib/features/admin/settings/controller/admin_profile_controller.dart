@@ -61,6 +61,7 @@ class AdminProfileController extends GetxController {
   final RxList<GstUpiQrConfig> paymentGSTList = <GstUpiQrConfig>[].obs;
   final Rx<CommonRestaurant?> restaurant = Rx<CommonRestaurant?>(null);
   final RxList<PlatformFile> selectedLogo = <PlatformFile>[].obs;
+  final RxList<String> existingLogoUrls = <String>[].obs;
   final RxString logoUrl = ''.obs;
   final RxBool is24x7 = false.obs;
 

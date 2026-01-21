@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/common/widgets/import_file_widget.dart';
+import 'package:vfoods/features/admin/menu/views/widgets/image_picker.dart';
 
 class AddCategoriesScreen extends GetView<CategoriesController> {
   const AddCategoriesScreen({super.key});
@@ -20,35 +21,58 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
           children: [
             if (Helpers.isDesktop) const AdminHeaderWidget(),
             Padding(
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.all(Helpers.isDesktop ? 32 : 20),
               child: AnimatedShimmer(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     topActionButtons(),
-                    verticalSpace20,
-                    Wrap(
-                      spacing: 20,
-                      runSpacing: 20,
-                      alignment: WrapAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: Helpers.isDesktop ? 400 : double.infinity,
-                          child: nameTextfield(),
+                    verticalSpace15,
+                    // Form container with max width for better desktop layout
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: Helpers.isDesktop ? 800 : double.infinity,
+                      ),
+                      child: Container(
+                        padding: EdgeInsets.all(Helpers.isDesktop ? 32 : 20),
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: AppColors.grey300,
+                            width: 1,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.04),
+                              blurRadius: 10,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
                         ),
-                        SizedBox(
-                          width: Helpers.isDesktop ? 400 : double.infinity,
-                          child: customFilePicker(),
-                        ),
-                      ],
-                    ),
-                    verticalSpace20,
-                    SizedBox(
-                      width: Helpers.isDesktop ? 150 : double.infinity,
-                      child: Obx(
-                        () => PrimaryButton(
-                          onPressed: onSave,
-                          text: isEdit ? AppStrings.update : AppStrings.save,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Category Name Field
+                            nameTextfield(),
+                            verticalSpace24,
+                            // Image Picker
+                            customFilePicker(),
+                            verticalSpace30,
+                            // Save/Update Button
+                            SizedBox(
+                              width: Helpers.isDesktop ? 200 : double.infinity,
+                              height: 45,
+                              child: Obx(
+                                () => PrimaryButton(
+                                  onPressed: onSave,
+                                  text: isEdit
+                                      ? AppStrings.update
+                                      : AppStrings.save,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -92,10 +116,22 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
       Helpers.showSnackBar(AppStrings.enterCategoryname);
       return false;
     }
-    if (controller.selectedFile.value == null) {
+
+    // When editing, image is optional if there's already an existing image
+    // When creating, image is required
+    if (!isEdit && controller.selectedImages.isEmpty) {
       Helpers.showSnackBar(AppStrings.selectCategoryImage);
       return false;
     }
+
+    // When editing, only require image if there's no existing image
+    if (isEdit &&
+        controller.selectedImages.isEmpty &&
+        controller.existingImageUrls.isEmpty) {
+      Helpers.showSnackBar(AppStrings.selectCategoryImage);
+      return false;
+    }
+
     return true;
   }
 
@@ -159,85 +195,16 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
 
   /// 🔹 File Picker Widget
   Widget customFilePicker() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(AppStrings.categoryImage, style: f14RegularBlack),
-        verticalSpace8,
-        Obx(() {
-          // Decide which filename to show
-          final fileName = controller.selectedFile.value?.name ??
-              (controller.existingImageUrl.value.isNotEmpty
-                  ? controller.existingImageUrl.value.split('/').last
-                  : AppStrings.noFileChosen);
-
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              InkWell(
-                onTap: controller.pickFile,
-                child: Container(
-                  height: 45,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.grey400),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: AppColors.grey200,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: const Text(AppStrings.chooseFile,
-                            style: f14RegularPrimary),
-                      ),
-                      horizontalSpace10,
-                      Expanded(
-                        child: Text(
-                          fileName,
-                          style: f12RegularGrey,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              verticalSpace5,
-              const Text(AppStrings.categoryUploadGuidelines,
-                  style: f12SemiboldBlack54),
-              verticalSpace8,
-
-              /// 🔹 Image preview
-              if (controller.selectedFile.value != null ||
-                  controller.existingImageUrl.value.isNotEmpty)
-                SizedBox(
-                  height: 80,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
-                    child: controller.selectedFile.value != null
-                        ? Image.memory(
-                            controller.selectedFile.value!.bytes!,
-                            width: 80,
-                            height: 80,
-                            fit: BoxFit.cover,
-                          )
-                        : Image.network(
-                            controller.existingImageUrl.value,
-                            width: 80,
-                            height: 80,
-                            fit: BoxFit.cover,
-                          ),
-                  ),
-                ),
-            ],
-          );
-        }),
-      ],
+    return CustomImagePicker(
+      existingImageUrls: controller.existingImageUrls,
+      selectedImages: controller.selectedImages,
+      onImagesChanged: (newImages) {
+        controller.selectedImages.value = newImages;
+      },
+      title: AppStrings.categoryImage,
+      isSingleSelection: true,
+      pickerHeight: 45,
+      pickerWidth: double.infinity,
     );
   }
 }
