@@ -247,10 +247,10 @@ class AddTableContent extends GetView<TablesController> {
       Helpers.showSnackBar("Please enter valid capacity");
       return false;
     }
-    if (controller.selectedAmenities.isEmpty) {
-      Helpers.showSnackBar("Please select at least one amenity");
-      return false;
-    }
+    // if (controller.selectedAmenities.isEmpty) {
+    //   Helpers.showSnackBar("Please select at least one amenity");
+    //   return false;
+    // }
 
     return true;
   }

@@ -46,7 +46,7 @@ class DashboardWidget extends GetView<DashboardController> {
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: f20BoldBlack,
+      style: f18BoldBlack,
     );
   }
 
@@ -73,7 +73,11 @@ class DashboardWidget extends GetView<DashboardController> {
                 ),
                 width: cardWidth,
                 onTap: () {
-                  
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
                 },
               ),
               _buildOrderCard(
@@ -87,7 +91,13 @@ class DashboardWidget extends GetView<DashboardController> {
                   end: Alignment.bottomRight,
                 ),
                 width: cardWidth,
-                onTap: () {},
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
               ),
               _buildOrderCard(
                 title: "Ready",
@@ -119,7 +129,13 @@ class DashboardWidget extends GetView<DashboardController> {
                   end: Alignment.bottomRight,
                 ),
                 width: cardWidth,
-                onTap: () {},
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
               ),
               _buildOrderCard(
                 title: "Complete",
@@ -132,7 +148,13 @@ class DashboardWidget extends GetView<DashboardController> {
                   end: Alignment.bottomRight,
                 ),
                 width: cardWidth,
-                onTap: () {},
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
               ),
             ],
           );
@@ -155,7 +177,13 @@ class DashboardWidget extends GetView<DashboardController> {
                   end: Alignment.bottomRight,
                 ),
                 width: 180,
-                onTap: () {},
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
               ),
               _buildArrow(),
               _buildOrderCard(
@@ -169,7 +197,13 @@ class DashboardWidget extends GetView<DashboardController> {
                   end: Alignment.bottomRight,
                 ),
                 width: 180,
-                onTap: () {},
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
               ),
               _buildArrow(),
               _buildOrderCard(
@@ -209,7 +243,13 @@ class DashboardWidget extends GetView<DashboardController> {
                   end: Alignment.bottomRight,
                 ),
                 width: 180,
-                onTap: () {},
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
               ),
               _buildArrow(),
               _buildOrderCard(
@@ -223,7 +263,13 @@ class DashboardWidget extends GetView<DashboardController> {
                   end: Alignment.bottomRight,
                 ),
                 width: 180,
-                onTap: () {},
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
               ),
             ],
           ),

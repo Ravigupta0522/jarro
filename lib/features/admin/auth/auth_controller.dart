@@ -227,6 +227,7 @@ class AuthController extends GetxController {
     otpResponse.value = null;
     forgotPasswordToken = '';
     StorageService().clearStorage();
+    resetControllers();
     checkLoginStatus();
   }
 
