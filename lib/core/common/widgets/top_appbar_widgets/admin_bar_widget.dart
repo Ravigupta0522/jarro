@@ -9,68 +9,69 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.only(top: 20, left: 20, right: 20),
-      margin: const EdgeInsets.only(bottom: 10),
-      color: AppColors.white,
-      child: Row(
-        children: [
-          // Back button
-          if (_shouldShowBackButton()) ...[
-            Builder(
-              builder: (context) => HoverWidget(
-                onTap: () {
-                  if (Navigator.of(context).canPop()) {
-                    Navigator.of(context).pop();
-                  } else {
-                    Get.back();
-                  }
-                },
-                builder: (isHovered) {
-                  return AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    alignment: Alignment.center,
-                    padding: Helpers.isMobile
-                        ? const EdgeInsets.all(12)
-                        : const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color:
-                          isHovered ? Colors.grey.shade100 : Colors.transparent,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    transform: isHovered && !Helpers.isMobile
-                        ? (Matrix4.identity()..scale(1.1))
-                        : Matrix4.identity(),
-                    child: Icon(
-                      Icons.arrow_back_ios,
-                      color: AppColors.primary,
-                      size: Helpers.isMobile ? 20 : 24,
-                    ),
-                  );
-                },
+    return Material(
+      elevation: 2,
+      shadowColor: Colors.black.withOpacity(0.1),
+      child: Container(
+        height: 60, // Fixed height
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        color: AppColors.white,
+        child: Row(
+          children: [
+            // Back button - fixed size to not affect header height
+            if (_shouldShowBackButton()) ...[
+              Builder(
+                builder: (context) => HoverWidget(
+                  onTap: () {
+                    if (Navigator.of(context).canPop()) {
+                      Navigator.of(context).pop();
+                    } else {
+                      Get.back();
+                    }
+                  },
+                  builder: (isHovered) {
+                    return AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      height: 32,
+                      width: 32,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: isHovered
+                            ? Colors.grey.shade100
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Icon(
+                        Icons.arrow_back_ios_new,
+                        color: AppColors.primary,
+                        size: 16,
+                      ),
+                    );
+                  },
+                ),
               ),
-            ),
-            if (!Helpers.isMobile) horizontalSpace12,
-          ],
-          Expanded(
-            child: Obx(() => Text(
-                  getHeaderText(),
-                  style: f16BoldGrey,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                )),
-          ),
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              NotificationIconWithBadge(
-                enableNavigation: false,
-                showBadge: false,
-              ),
-              AppBarProfileIcon(),
+              const SizedBox(width: 12),
             ],
-          )
-        ],
+            Expanded(
+              child: Obx(() => Text(
+                    getHeaderText(),
+                    style: f16BoldGrey,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                  )),
+            ),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                NotificationIconWithBadge(
+                  enableNavigation: false,
+                  showBadge: false,
+                ),
+                AppBarProfileIcon(),
+              ],
+            )
+          ],
+        ),
       ),
     );
   }
