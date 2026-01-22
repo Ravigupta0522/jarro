@@ -226,9 +226,17 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
         controller.selectedScreen(HomeScreenType.dashboard);
         Get.offAll(() => const AdminDashboardScreen());
       },
-      child: const Padding(
-        padding: EdgeInsets.only(left: 15, top: 10),
-        child: Text(AppStrings.logo, style: f30BoldWhite),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 15),
+        child: Column(
+          children: [
+            Image.asset(
+              'assets/icons/logo.png',
+              height: 100,
+              fit: BoxFit.contain,
+            ),
+          ],
+        ),
       ),
     );
   }

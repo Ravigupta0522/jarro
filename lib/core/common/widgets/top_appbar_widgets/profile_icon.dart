@@ -1,10 +1,60 @@
 import 'package:vfoods/core/helpers/exports.dart';
 
-class AppBarProfileIcon extends GetView<AdminSocketService> {
+class AppBarProfileIcon extends StatefulWidget {
   const AppBarProfileIcon({super.key});
 
   @override
+  State<AppBarProfileIcon> createState() => _AppBarProfileIconState();
+}
+
+class _AppBarProfileIconState extends State<AppBarProfileIcon>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _animationController;
+  late Animation<double> _opacityAnimation;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Initialize animation controller with 1.2 second duration
+    _animationController = AnimationController(
+      duration: const Duration(milliseconds: 1200),
+      vsync: this,
+    );
+
+    // Opacity animation: fade from 1.0 to 0.3 and back
+    _opacityAnimation = Tween<double>(
+      begin: 1.0,
+      end: 0.3,
+    ).animate(CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeInOut,
+    ));
+
+    // Scale animation: subtle pulse from 1.0 to 1.3 and back
+    _scaleAnimation = Tween<double>(
+      begin: 1.0,
+      end: 1.3,
+    ).animate(CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeInOut,
+    ));
+
+    // Start the repeating animation
+    _animationController.repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final AdminSocketService controller = Get.find<AdminSocketService>();
+
     return HoverWidget(
       builder: (isHovered) {
         return AnimatedContainer(
@@ -23,12 +73,25 @@ class AppBarProfileIcon extends GetView<AdminSocketService> {
               Positioned(
                 right: 10,
                 top: 0,
-                child: Obx(() => CircleAvatar(
-                      radius: 4,
-                      backgroundColor: controller.isConnected()
-                          ? AppColors.green
-                          : AppColors.red,
-                    )),
+                child: Obx(() {
+                  final isConnected = controller.isConnected();
+                  return AnimatedBuilder(
+                    animation: _animationController,
+                    builder: (context, child) {
+                      return Opacity(
+                        opacity: isConnected ? _opacityAnimation.value : 1.0,
+                        child: Transform.scale(
+                          scale: isConnected ? _scaleAnimation.value : 1.0,
+                          child: CircleAvatar(
+                            radius: 4,
+                            backgroundColor:
+                                isConnected ? AppColors.green : AppColors.red,
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                }),
               ),
             ],
           ),
