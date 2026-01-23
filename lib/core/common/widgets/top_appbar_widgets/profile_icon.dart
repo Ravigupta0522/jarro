@@ -57,47 +57,6 @@ class _AppBarProfileIconState extends State<AppBarProfileIcon>
   Widget build(BuildContext context) {
     final AdminSocketService controller = Get.find<AdminSocketService>();
 
-    return HoverWidget(
-      builder: (isHovered) {
-        return AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          transform:
-              isHovered ? (Matrix4.identity()..scale(1.1)) : Matrix4.identity(),
-          child: Stack(
-            children: [
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10),
-                child: Icon(
-                  Icons.person,
-                  color: AppColors.primary,
-                ),
-              ),
-              Positioned(
-                right: 10,
-                top: 0,
-                child: Obx(() {
-                  final isConnected = controller.isConnected();
-                  return AnimatedBuilder(
-                    animation: _animationController,
-                    builder: (context, child) {
-                      return Opacity(
-                        opacity: isConnected ? _opacityAnimation.value : 1.0,
-                        child: Transform.scale(
-                          scale: isConnected ? _scaleAnimation.value : 1.0,
-                          child: CircleAvatar(
-                            radius: 4,
-                            backgroundColor:
-                                isConnected ? AppColors.green : AppColors.red,
-                          ),
-                        ),
-                      );
-                    },
-                  );
-                }),
-              ),
-            ],
-          ),
-        );
     return GestureDetector(
       onTap: () {
         final dashboardController = Get.find<DashboardController>();
@@ -130,12 +89,25 @@ class _AppBarProfileIconState extends State<AppBarProfileIcon>
                 Positioned(
                   right: 10,
                   top: 0,
-                  child: Obx(() => CircleAvatar(
-                        radius: 4,
-                        backgroundColor: controller.isConnected()
-                            ? AppColors.green
-                            : AppColors.red,
-                      )),
+                  child: Obx(() {
+                    final isConnected = controller.isConnected();
+                    return AnimatedBuilder(
+                      animation: _animationController,
+                      builder: (context, child) {
+                        return Opacity(
+                          opacity: isConnected ? _opacityAnimation.value : 1.0,
+                          child: Transform.scale(
+                            scale: isConnected ? _scaleAnimation.value : 1.0,
+                            child: CircleAvatar(
+                              radius: 4,
+                              backgroundColor:
+                                  isConnected ? AppColors.green : AppColors.red,
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  }),
                 ),
               ],
             ),
