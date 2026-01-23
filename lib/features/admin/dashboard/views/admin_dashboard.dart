@@ -10,7 +10,7 @@ class AdminDashboardScreen extends GetView<DashboardController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return DashboardWidget();
+          return const DashboardWidget();
         },
       ),
     );

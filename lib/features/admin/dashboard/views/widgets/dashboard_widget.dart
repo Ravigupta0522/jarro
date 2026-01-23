@@ -13,9 +13,6 @@ class DashboardWidget extends GetView<DashboardController> {
 
   final String bannerImageUrl =
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBrsswSWK6sU0-Qczvehd0lz7Yoi_FBgU1HA&s';
-  
-  final AnalyticsController analyticsController =
-      Get.put(AnalyticsController());
 
   @override
   Widget build(BuildContext context) {
@@ -486,7 +483,6 @@ class DashboardWidget extends GetView<DashboardController> {
       },
     );
   }
-<<<<<<< HEAD
 
   /// 🔹 Popular Item Card
   Widget _popularItemCard({
