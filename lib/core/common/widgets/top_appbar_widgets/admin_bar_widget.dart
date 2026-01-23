@@ -60,16 +60,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                   maxLines: 1,
                 )),
           ),
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              NotificationIconWithBadge(
-                enableNavigation: false,
-                showBadge: false,
-              ),
-              AppBarProfileIcon(),
-            ],
-          )
+          const AppBarProfileIcon()
         ],
       ),
     );

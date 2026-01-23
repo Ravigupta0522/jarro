@@ -44,10 +44,8 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Top logo
                 logo(),
-                verticalSpace10,
-
+                verticalSpace15,
                 Expanded(
                   child: SingleChildScrollView(
                     child: Column(
@@ -196,7 +194,6 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                     ),
                   ),
                 ),
-
                 SizedBox(
                   width: double.infinity,
                   // margin: const EdgeInsets.symmetric(vertical: 10),
@@ -227,17 +224,14 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
         Get.offAll(() => const AdminDashboardScreen());
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
-        child: Column(
-          children: [
-            Image.asset(
-              'assets/icons/logo.png',
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Center(
+            child: Image.asset(
+              Assets.icons.dLogo.path,
               height: 100,
               fit: BoxFit.contain,
             ),
-          ],
-        ),
-      ),
+          )),
     );
   }
 
@@ -321,7 +315,14 @@ class _DrawerMenuItem extends StatelessWidget {
                   if (isSelected)
                     Positioned.fill(
                       child: Container(
-                        color: AppColors.primary,
+                        margin: const EdgeInsets.symmetric(vertical: 5),
+                        decoration: const BoxDecoration(
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.only(
+                            topRight: Radius.circular(30),
+                            bottomRight: Radius.circular(30),
+                          ),
+                        ),
                       ),
                     ),
 

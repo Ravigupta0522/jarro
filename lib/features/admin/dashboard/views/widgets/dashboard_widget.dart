@@ -9,10 +9,8 @@ import '../../../categories/views/categories.dart';
 import '../../../orders/controller/admin_order_controller.dart';
 
 class DashboardWidget extends GetView<DashboardController> {
-  DashboardWidget({super.key});
+  const DashboardWidget({super.key});
 
-  final AnalyticsController analyticsController =
-      Get.put(AnalyticsController());
   final String bannerImageUrl =
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBrsswSWK6sU0-Qczvehd0lz7Yoi_FBgU1HA&s';
 
@@ -394,74 +392,112 @@ class DashboardWidget extends GetView<DashboardController> {
 
   /// 🔥 Popular Items Section
   Widget _popularItemsSection() {
-    return Obx(() {
-      final menuData = analyticsController.menuAnalysisResponse.value?.data;
-      final topItems = menuData?.topItems ?? [];
+    // Only show popular items if AnalyticsController exists (user visited Analytics screen)
+    try {
+      final analyticsController = Get.find<AnalyticsController>();
+      return Obx(() {
+        final menuData = analyticsController.menuAnalysisResponse.value?.data;
+        final topItems = menuData?.topItems ?? [];
 
-      if (topItems.isEmpty) {
-        return Container(
-          height: 200,
-          padding: const EdgeInsets.all(32),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(
-                  Icons.restaurant_outlined,
-                  size: 48,
-                  color: AppColors.grey600,
-                ),
-                verticalSpace15,
-                const Text(
-                  'No sales data yet',
-                  style: f16BoldBlack,
+        if (topItems.isEmpty) {
+          return Container(
+            height: 200,
+            padding: const EdgeInsets.all(32),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
                 ),
               ],
             ),
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.restaurant_outlined,
+                    size: 48,
+                    color: AppColors.grey600,
+                  ),
+                  verticalSpace15,
+                  const Text(
+                    'No sales data yet',
+                    style: f16BoldBlack,
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        // Take only top 5 items
+        final displayItems = topItems.take(5).toList();
+
+        return SizedBox(
+          height: 120,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: displayItems.length,
+            itemBuilder: (context, index) {
+              final item = displayItems[index];
+              final itemName = item.itemName ?? '';
+              final variant = item.variant ?? '';
+              final displayName =
+                  variant.isNotEmpty ? '$itemName ($variant)' : itemName;
+              final totalQuantity = item.totalQuantity ?? 0;
+              final orders = '🔥 $totalQuantity sold';
+
+              // Use a placeholder image or default
+              final imageUrl = bannerImageUrl;
+
+              return _popularItemCard(
+                name: displayName,
+                orders: orders,
+                bgImageUrl: imageUrl,
+              );
+            },
           ),
         );
-      }
-
-      // Take only top 5 items
-      final displayItems = topItems.take(5).toList();
-
-      return SizedBox(
-        height: 120,
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: displayItems.length,
-          itemBuilder: (context, index) {
-            final item = displayItems[index];
-            final itemName = item.itemName ?? '';
-            final variant = item.variant ?? '';
-            final displayName =
-                variant.isNotEmpty ? '$itemName ($variant)' : itemName;
-            final totalQuantity = item.totalQuantity ?? 0;
-            final orders = '🔥 $totalQuantity sold';
-
-            // Use a placeholder image or default
-            final imageUrl = bannerImageUrl;
-
-            return _popularItemCard(
-              name: displayName,
-              orders: orders,
-              bgImageUrl: imageUrl,
-            );
-          },
+      });
+    } catch (e) {
+      // AnalyticsController not initialized, show empty state
+      return Container(
+        height: 200,
+        padding: const EdgeInsets.all(32),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.restaurant_outlined,
+                size: 48,
+                color: AppColors.grey600,
+              ),
+              verticalSpace15,
+              const Text(
+                'Visit Analytics to see top selling items',
+                style: f16BoldBlack,
+              ),
+            ],
+          ),
         ),
       );
-    });
+    }
   }
 }
 
