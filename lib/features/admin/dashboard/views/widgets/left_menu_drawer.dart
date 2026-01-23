@@ -185,7 +185,6 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           Assets.svg.setting.path,
                           AppStrings.settings,
                           () {
-                            // Don't navigate if already on Settings screen
                             if (controller.selectedScreen() ==
                                 HomeScreenType.settings) {
                               return;
@@ -204,7 +203,6 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
 
                 SizedBox(
                   width: double.infinity,
-                  // margin: const EdgeInsets.symmetric(vertical: 10),
                   child: RoundedButton(
                     onPressed: () {
                       AuthController().logOut();
