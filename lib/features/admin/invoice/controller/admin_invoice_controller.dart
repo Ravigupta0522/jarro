@@ -252,7 +252,7 @@ class AdminInvoiceController extends GetxController {
       Helpers.showSnackBar("Invoice created successfully ✅");
       await _refreshOrders();
 
-      Get.off(
+      Get.to(
         () => AdminInvoicePreviewScreen(invoiceResponse: response),
         binding: BindingsBuilder.put(() => AdminInvoiceController()),
       );
