@@ -10,6 +10,12 @@ class AppBarProfileIcon extends GetView<AdminSocketService> {
     return GestureDetector(
       onTap: () {
         final dashboardController = Get.find<DashboardController>();
+
+        // Don't navigate if already on Settings screen
+        if (dashboardController.selectedScreen() == HomeScreenType.settings) {
+          return;
+        }
+
         dashboardController.selectedScreen(HomeScreenType.settings);
         Get.offAll(() => const SettingScreen(),
             binding: BindingsBuilder.put(() => AdminProfileController()));

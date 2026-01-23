@@ -185,9 +185,14 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           Assets.svg.setting.path,
                           AppStrings.settings,
                           () {
+                            // Don't navigate if already on Settings screen
+                            if (controller.selectedScreen() ==
+                                HomeScreenType.settings) {
+                              return;
+                            }
+
                             controller.selectedScreen(HomeScreenType.settings);
                             Get.offAll(() => const SettingScreen(),
-                                //routeName: '/SettingScreen',
                                 binding: BindingsBuilder.put(
                                     () => AdminProfileController()));
                           },
