@@ -22,6 +22,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/cheaf.png
   AssetGenImage get cheaf => const AssetGenImage('assets/icons/cheaf.png');
 
+  /// File path: assets/icons/d_logo.png
+  AssetGenImage get dLogo => const AssetGenImage('assets/icons/d_logo.png');
+
   /// File path: assets/icons/empty_menu.png
   AssetGenImage get emptyMenu =>
       const AssetGenImage('assets/icons/empty_menu.png');
@@ -60,6 +63,7 @@ class $AssetsIconsGen {
   List<AssetGenImage> get values => [
         burger,
         cheaf,
+        dLogo,
         emptyMenu,
         emptyOrders,
         emptyState,

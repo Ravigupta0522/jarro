@@ -9,10 +9,10 @@ import '../../../categories/views/categories.dart';
 import '../../../orders/controller/admin_order_controller.dart';
 
 class DashboardWidget extends GetView<DashboardController> {
-  DashboardWidget({super.key});
+  const DashboardWidget({super.key});
 
-  final AnalyticsController analyticsController =
-      Get.put(AnalyticsController());
+  final String bannerImageUrl =
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBrsswSWK6sU0-Qczvehd0lz7Yoi_FBgU1HA&s';
 
   @override
   Widget build(BuildContext context) {
@@ -481,6 +481,337 @@ class DashboardWidget extends GetView<DashboardController> {
           ),
         );
       },
+    );
+  }
+
+  /// 🔹 Popular Item Card
+  Widget _popularItemCard({
+    required String name,
+    required String orders,
+    required String bgImageUrl,
+  }) {
+    return HoverWidget(
+      builder: (isHovered) {
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          transform: isHovered
+              ? (Matrix4.identity()..scale(1.05))
+              : Matrix4.identity(),
+          width: 160,
+          margin: const EdgeInsets.only(right: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            image: DecorationImage(
+              image: NetworkImage(bgImageUrl),
+              fit: BoxFit.cover,
+              colorFilter:
+                  const ColorFilter.mode(AppColors.black38, BlendMode.darken),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: isHovered ? Colors.black26 : AppColors.black12,
+                blurRadius: isHovered ? 12 : 6,
+                offset: isHovered ? const Offset(0, 6) : const Offset(0, 0),
+              )
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: f16BoldWhite),
+                verticalSpace4,
+                Text(orders, style: f13BoldWhite),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  /// 🔥 Popular Items Section
+  Widget _popularItemsSection() {
+    // Only show popular items if AnalyticsController exists (user visited Analytics screen)
+    try {
+      final analyticsController = Get.find<AnalyticsController>();
+      return Obx(() {
+        final menuData = analyticsController.menuAnalysisResponse.value?.data;
+        final topItems = menuData?.topItems ?? [];
+
+        if (topItems.isEmpty) {
+          return Container(
+            height: 200,
+            padding: const EdgeInsets.all(32),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.restaurant_outlined,
+                    size: 48,
+                    color: AppColors.grey600,
+                  ),
+                  verticalSpace15,
+                  const Text(
+                    'No sales data yet',
+                    style: f16BoldBlack,
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        // Take only top 5 items
+        final displayItems = topItems.take(5).toList();
+
+        return SizedBox(
+          height: 120,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: displayItems.length,
+            itemBuilder: (context, index) {
+              final item = displayItems[index];
+              final itemName = item.itemName ?? '';
+              final variant = item.variant ?? '';
+              final displayName =
+                  variant.isNotEmpty ? '$itemName ($variant)' : itemName;
+              final totalQuantity = item.totalQuantity ?? 0;
+              final orders = '🔥 $totalQuantity sold';
+
+              // Use a placeholder image or default
+              final imageUrl = bannerImageUrl;
+
+              return _popularItemCard(
+                name: displayName,
+                orders: orders,
+                bgImageUrl: imageUrl,
+              );
+            },
+          ),
+        );
+      });
+    } catch (e) {
+      // AnalyticsController not initialized, show empty state
+      return Container(
+        height: 200,
+        padding: const EdgeInsets.all(32),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.restaurant_outlined,
+                size: 48,
+                color: AppColors.grey600,
+              ),
+              verticalSpace15,
+              const Text(
+                'Visit Analytics to see top selling items',
+                style: f16BoldBlack,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+  }
+}
+
+class _OrderCardHover extends StatefulWidget {
+  final String title;
+  final String subtitle;
+  final String count;
+  final LinearGradient gradient;
+  final double width;
+  final VoidCallback onTap;
+  final IconData? icon;
+
+  const _OrderCardHover({
+    required this.title,
+    required this.subtitle,
+    required this.count,
+    required this.gradient,
+    required this.width,
+    required this.onTap,
+    this.icon,
+  });
+
+  @override
+  State<_OrderCardHover> createState() => _OrderCardHoverState();
+}
+
+class _OrderCardHoverState extends State<_OrderCardHover> {
+  bool _isHovering = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isHovering = true),
+      onExit: (_) => setState(() => _isHovering = false),
+      child: AnimatedScale(
+        scale: _isHovering ? 1.02 : 1.0,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        child: InkWell(
+          onTap: widget.onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: widget.width,
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 15),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              gradient: widget.gradient,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(_isHovering ? 0.2 : 0.1),
+                  blurRadius: _isHovering ? 12 : 8,
+                  offset: Offset(0, _isHovering ? 6 : 4),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(widget.title, style: f13BoldWhite),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Icon(
+                        widget.icon ?? Icons.arrow_upward,
+                        color: Colors.white,
+                        size: 14,
+                      ),
+                    ),
+                  ],
+                ),
+                Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
+                Text(widget.count, style: f30BoldWhite),
+                verticalSpace4,
+                Text(widget.subtitle,
+                    style: f12BoldWhite.copyWith(
+                        color: AppColors.white.withOpacity(0.9))),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _InventoryCardHover extends StatefulWidget {
+  final IconData icon;
+  final String count;
+  final String label;
+  final double width;
+  final Color borderColor;
+  final VoidCallback onTap;
+
+  const _InventoryCardHover({
+    required this.icon,
+    required this.count,
+    required this.label,
+    required this.width,
+    required this.borderColor,
+    required this.onTap,
+  });
+
+  @override
+  State<_InventoryCardHover> createState() => _InventoryCardHoverState();
+}
+
+class _InventoryCardHoverState extends State<_InventoryCardHover> {
+  bool _isHovering = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _isHovering = true),
+      onExit: (_) => setState(() => _isHovering = false),
+      child: AnimatedScale(
+        scale: _isHovering ? 1.05 : 1.0,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        child: InkWell(
+          onTap: widget.onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: widget.width,
+            padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: widget.borderColor,
+                width: _isHovering ? 2 : 1,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color:
+                      widget.borderColor.withOpacity(_isHovering ? 0.3 : 0.1),
+                  blurRadius: _isHovering ? 12 : 6,
+                  offset: Offset(0, _isHovering ? 4 : 2),
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(widget.icon, size: 28, color: AppColors.grey600),
+                verticalSpace10,
+                Text(widget.count, style: f30BoldBlack),
+                verticalSpace4,
+                Text(
+                  widget.label,
+                  style: f12BoldBlack.copyWith(color: AppColors.grey600),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
