@@ -2,8 +2,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/common/widgets/item_counter_button.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-
-import '../user_widgets/user_common_appbar.dart';
+import 'package:vfoods/features/jarro_user/user_widgets/user_app_bar_with_drawer.dart';
 
 class MyCartScreen extends GetView<UserOrderController> {
   const MyCartScreen({super.key});
@@ -11,16 +10,13 @@ class MyCartScreen extends GetView<UserOrderController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBar(),
+      backgroundColor: AppColors.white,
+      appBar: const UserAppBarWithDrawer(
+        showBackButton: true,
+        title: "My Cart",
+      ),
       body: cartBody(),
       bottomNavigationBar: bottomSummary(),
-    );
-  }
-
-  UserCommonAppBar appBar() {
-    return const UserCommonAppBar(
-      title: "My Cart",
-      backgroundColor: AppColors.green,
     );
   }
 

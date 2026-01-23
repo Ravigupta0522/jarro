@@ -1,5 +1,5 @@
 import 'package:vfoods/features/jarro_user/user_invoice/controller/user_invoice_controller.dart';
-import 'package:vfoods/features/jarro_user/user_widgets/user_common_appbar.dart';
+import 'package:vfoods/features/jarro_user/user_widgets/user_app_bar_with_drawer.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/invoice/user_invoices_response.dart';
 
@@ -9,7 +9,11 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const UserCommonAppBar(title: AppStrings.invoicePreview),
+      backgroundColor: AppColors.white,
+      appBar: const UserAppBarWithDrawer(
+        showBackButton: true,
+        title: AppStrings.invoicePreview,
+      ),
       body: Obx(() {
         if (controller.loading.value) {
           return const Center(child: CircularProgressIndicator());

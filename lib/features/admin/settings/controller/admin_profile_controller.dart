@@ -61,6 +61,7 @@ class AdminProfileController extends GetxController {
   final RxList<GstUpiQrConfig> paymentGSTList = <GstUpiQrConfig>[].obs;
   final Rx<CommonRestaurant?> restaurant = Rx<CommonRestaurant?>(null);
   final RxList<PlatformFile> selectedLogo = <PlatformFile>[].obs;
+  final RxList<String> existingLogoUrls = <String>[].obs;
   final RxString logoUrl = ''.obs;
   final RxBool is24x7 = false.obs;
 
@@ -569,11 +570,12 @@ class AdminProfileController extends GetxController {
 
       Helpers.dismissLoadingWidget();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
-      Get.back(); // Close the dialog
+      // Dialog will handle its own closing - removed Get.back()
     } catch (e, stackTrace) {
       debugPrint('Error uploading logo: $e');
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
+      rethrow; // Rethrow so dialog can catch and handle
     }
   }
 

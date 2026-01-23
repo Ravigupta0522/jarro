@@ -76,7 +76,7 @@ class TablesController extends GetxController {
         pricePerHour: pricePerHourCtrl.text.trim().isEmpty
             ? null
             : double.tryParse(pricePerHourCtrl.text.trim()),
-        amenities: selectedAmenities.isEmpty ? null : selectedAmenities,
+        amenities: selectedAmenities.isEmpty ? [] : selectedAmenities,
       );
 
       Helpers.showLoading();

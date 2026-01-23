@@ -1,4 +1,4 @@
-import 'package:vfoods/features/jarro_user/user_widgets/user_common_appbar.dart';
+import 'package:vfoods/features/jarro_user/user_widgets/user_app_bar_with_drawer.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
 
 import '../../../../core/helpers/exports.dart';
@@ -15,8 +15,12 @@ class CategoryMenuScreen extends GetView<UserOrderController> {
       controller.filteredMenu(categoryId: category.id!);
     });
 
-    return AppScaffold(
-      appBar: UserCommonAppBar(title: category.name!.capitalizeFirstLetter()),
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      appBar: UserAppBarWithDrawer(
+        showBackButton: true,
+        title: category.name!.capitalizeFirstLetter(),
+      ),
       body: Obx(() {
         if (controller.loading.value) {
           return const Center(child: CircularProgressIndicator());

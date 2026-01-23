@@ -9,7 +9,7 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
   const CategoryCardWidget({
     super.key,
     required this.category,
-    this.width = 220,
+    this.width = 280,
   });
 
   @override
@@ -20,37 +20,31 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOut,
           transform: isHovered
-              ? (Matrix4.identity()..translate(0.0, -5.0, 0.0))
+              ? (Matrix4.identity()..translate(0.0, -4.0, 0.0))
               : Matrix4.identity(),
           width: width,
-          margin: const EdgeInsets.symmetric(horizontal: 5),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: isHovered
-                ? AppColors.primary.withOpacity(0.05)
-                : AppColors.white,
+            color: AppColors.white,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: isHovered
-                  ? AppColors.primary
-                  : ((category.isActive == true)
-                      ? AppColors.enableBorderColor
-                      : AppColors.primaryAmazon.withOpacity(0.5)),
+              color: isHovered ? AppColors.primary : AppColors.grey300,
+              width: isHovered ? 2 : 1,
             ),
             boxShadow: [
               BoxShadow(
                 color: isHovered
-                    ? AppColors.primary.withOpacity(0.1)
-                    : Colors.black12,
-                blurRadius: isHovered ? 12 : 4,
-                offset: isHovered ? const Offset(0, 8) : const Offset(0, 2),
+                    ? AppColors.primary.withOpacity(0.15)
+                    : Colors.black.withOpacity(0.06),
+                blurRadius: isHovered ? 16 : 8,
+                offset: isHovered ? const Offset(0, 6) : const Offset(0, 2),
               ),
             ],
           ),
           child: Row(
             children: [
               buildCategoryImage(category.imageUrl),
-              horizontalSpace12,
+              horizontalSpace16,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,14 +52,21 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
                   children: [
                     Text(
                       category.name ?? "",
-                      style: f16BoldGrey,
+                      style: f16BoldGrey.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
                       overflow: TextOverflow.ellipsis,
                     ),
+                    verticalSpace4,
                     Text(
                       "${category.menuItemCount ?? 0} items",
-                      style: f14RegularGrey,
+                      style: f14RegularGrey.copyWith(
+                        fontSize: 13,
+                        color: AppColors.grey600,
+                      ),
                     ),
-                    verticalSpace5,
+                    verticalSpace8,
                     buildStatusIndicator(category.isActive ?? false),
                   ],
                 ),
@@ -84,14 +85,26 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
   Widget buildCategoryImage(String? imageUrl) {
     if (imageUrl != null && imageUrl.isNotEmpty) {
       final fullUrl = imageUrl;
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(24),
-        child: Image.network(
-          fullUrl,
-          width: 48,
-          height: 48,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => buildFallbackIcon(),
+      return Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Image.network(
+            fullUrl,
+            width: 60,
+            height: 60,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => buildFallbackIcon(),
+          ),
         ),
       );
     } else {
@@ -100,14 +113,32 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
   }
 
   /// ✅ Fallback Icon
-  CircleAvatar buildFallbackIcon() {
-    return const CircleAvatar(
-      backgroundColor: AppColors.green,
-      radius: 24,
-      child: Icon(
+  Widget buildFallbackIcon() {
+    return Container(
+      width: 60,
+      height: 60,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            AppColors.primary,
+            AppColors.primary.withOpacity(0.7),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withOpacity(0.3),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: const Icon(
         Icons.category_outlined,
         color: AppColors.white,
-        size: 30,
+        size: 32,
       ),
     );
   }

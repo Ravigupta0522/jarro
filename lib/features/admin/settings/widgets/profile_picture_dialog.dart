@@ -12,8 +12,11 @@ class ProfilePictureDialog extends StatelessWidget {
     // Reset selected images when opening dialog
     controller.selectedLogo.clear();
 
-    // Local state to track if user removed the existing logo
-    final RxBool hideExistingLogo = false.obs;
+    // Initialize existing logo URLs
+    controller.existingLogoUrls.clear();
+    if (controller.logoUrl.value.isNotEmpty) {
+      controller.existingLogoUrls.add(controller.logoUrl.value);
+    }
 
     return Dialog(
       shape: RoundedRectangleBorder(
@@ -95,21 +98,14 @@ class ProfilePictureDialog extends StatelessWidget {
               Flexible(
                 child: SingleChildScrollView(
                   child: Obx(() {
-                    // Show existing logo only if it exists and hasn't been hidden
-                    final showExisting = controller.logoUrl.value.isNotEmpty &&
-                        !hideExistingLogo.value;
+                    final _ = controller.existingLogoUrls.length;
+                    final __ = controller.selectedLogo.length;
 
                     return CustomImagePicker(
-                      existingImageUrls:
-                          showExisting ? [controller.logoUrl.value] : [],
+                      existingImageUrls: controller.existingLogoUrls,
                       selectedImages: controller.selectedLogo,
                       onImagesChanged: (newImages) {
                         controller.selectedLogo.assignAll(newImages);
-                        // If images are cleared and there was an existing logo, mark it as hidden
-                        if (newImages.isEmpty &&
-                            controller.logoUrl.value.isNotEmpty) {
-                          hideExistingLogo.value = true;
-                        }
                       },
                       title: 'Profile Logo',
                       pickerHeight: 50,
@@ -129,13 +125,31 @@ class ProfilePictureDialog extends StatelessWidget {
                   Expanded(
                     child: PrimaryButton(
                       onPressed: () async {
-                        // If logo was hidden (removed) and no new image selected, clear it
-                        if (hideExistingLogo.value &&
+                        // If both existing and selected are empty, user removed the logo
+                        if (controller.existingLogoUrls.isEmpty &&
                             controller.selectedLogo.isEmpty) {
                           controller.logoUrl.value = '';
+                          Navigator.pop(context);
+                          return;
                         }
-                        await controller.uploadLogo();
-                        Get.back();
+
+                        // If no new image selected, just close
+                        if (controller.selectedLogo.isEmpty) {
+                          Navigator.pop(context);
+                          return;
+                        }
+
+                        // Upload the logo - this will show loading, upload, and dismiss loading
+                        try {
+                          await controller.uploadLogo();
+                          // After successful upload, close the dialog
+                          if (context.mounted) {
+                            Navigator.pop(context);
+                          }
+                        } catch (e) {
+                          // Error is already handled in uploadLogo()
+                          // Dialog stays open so user can retry
+                        }
                       },
                       text: "Save Logo",
                     ),

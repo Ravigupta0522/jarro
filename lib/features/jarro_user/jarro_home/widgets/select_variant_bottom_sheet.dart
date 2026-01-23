@@ -187,10 +187,5 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
 
     // Close variant sheet
     Get.back();
-
-    // If adding new item (not updating cart), also close the details sheet
-    if (!isCartUpdate) {
-      Get.back();
-    }
   }
 }

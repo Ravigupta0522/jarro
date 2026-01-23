@@ -6,6 +6,8 @@ import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_cont
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/image_slider.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
+import 'package:vfoods/features/jarro_user/user_widgets/user_app_bar_with_drawer.dart';
+import 'package:vfoods/features/jarro_user/user_widgets/user_drawer.dart';
 import '../user_widgets/user_loading_widget.dart';
 import 'widgets/category_menu_widget.dart';
 
@@ -14,10 +16,18 @@ class JarroHomeScreen extends GetView<UserOrderController> {
 
   @override
   Widget build(BuildContext context) {
+    final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
     return RefreshIndicator(
       onRefresh: () async => await controller.getMenuList(),
-      child: AppScaffold(
+      child: Scaffold(
+        key: scaffoldKey,
         backgroundColor: AppColors.white,
+        appBar: UserAppBarWithDrawer(
+          showBackButton: false,
+          scaffoldKey: scaffoldKey,
+        ),
+        drawer: const UserDrawer(),
         body: Stack(
           children: [
             _mainContent(context),
@@ -41,13 +51,12 @@ class JarroHomeScreen extends GetView<UserOrderController> {
           child: Column(
             children: [
               if (Helpers.isDesktop) const UserHeaderWidget(),
-              // if (Helpers.isDesktop) verticalSpace20 else verticalSpace10,
               _restaurantInfoBox(),
               verticalSpace5,
               _searchField(),
               if (Helpers.isDesktop) verticalSpace12 else verticalSpace8,
-              _bannerSlider(),
-              verticalSpace15,
+              // _bannerSlider(),
+              verticalSpace10,
               _categoriesAndMenu(),
             ],
           ),

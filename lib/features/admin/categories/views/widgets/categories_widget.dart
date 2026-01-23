@@ -14,7 +14,7 @@ class CategoriesWidget extends GetView<CategoriesController> {
           if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 15),
               child: Column(
                 children: [
                   topActionWidget(),
@@ -33,21 +33,22 @@ class CategoriesWidget extends GetView<CategoriesController> {
                           return AnimatedShimmer(
                             isLoading: controller.loading.value,
                             index: 0,
-                            child: Wrap(
-                              alignment: Helpers.isDesktop
-                                  ? WrapAlignment.start
-                                  : WrapAlignment.spaceEvenly,
-                              runSpacing: 10,
-                              spacing: 10,
-                              children: controller.categories
-                                  .map((e) => CategoryCardWidget(
-                                        key: ValueKey(e.id), // ✅ IMPORTANT
-                                        width: Helpers.isMobile
-                                            ? double.infinity
-                                            : 220,
-                                        category: e,
-                                      ))
-                                  .toList(),
+                            child: Align(
+                              alignment: Alignment.topLeft,
+                              child: Wrap(
+                                alignment: WrapAlignment.start,
+                                runSpacing: 12,
+                                spacing: 12,
+                                children: controller.categories
+                                    .map((e) => CategoryCardWidget(
+                                          key: ValueKey(e.id), // ✅ IMPORTANT
+                                          width: Helpers.isMobile
+                                              ? double.infinity
+                                              : 280,
+                                          category: e,
+                                        ))
+                                    .toList(),
+                              ),
                             ),
                           );
                         }

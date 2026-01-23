@@ -13,6 +13,9 @@ class DashboardWidget extends GetView<DashboardController> {
 
   final String bannerImageUrl =
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBrsswSWK6sU0-Qczvehd0lz7Yoi_FBgU1HA&s';
+  
+  final AnalyticsController analyticsController =
+      Get.put(AnalyticsController());
 
   @override
   Widget build(BuildContext context) {
@@ -34,10 +37,6 @@ class DashboardWidget extends GetView<DashboardController> {
                   Helpers.isDesktop ? verticalSpace10 : verticalSpace10,
                   _inventorySection(),
                   Helpers.isDesktop ? verticalSpace15 : verticalSpace20,
-                  _buildSectionTitle("Top Selling Items",
-                      subtitle: "Best performers"),
-                  Helpers.isDesktop ? verticalSpace10 : verticalSpace10,
-                  _popularItemsSection(),
                 ],
               ),
             ),
@@ -47,10 +46,10 @@ class DashboardWidget extends GetView<DashboardController> {
     );
   }
 
-  Widget _buildSectionTitle(String title, {String? subtitle}) {
+  Widget _buildSectionTitle(String title) {
     return Text(
       title,
-      style: f20BoldBlack,
+      style: f18BoldBlack,
     );
   }
 
@@ -59,76 +58,238 @@ class DashboardWidget extends GetView<DashboardController> {
       final counts = Get.find<AdminOrderController>().orderCounts.value;
 
       return LayoutBuilder(builder: (context, constraints) {
-        double cardWidth = Helpers.isMobile
-            ? (constraints.maxWidth - 16) / 2
-            : (constraints.maxWidth - 48) / 4;
+        if (Helpers.isMobile) {
+          double cardWidth = (constraints.maxWidth - 16) / 2;
+          return Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            children: [
+              _buildOrderCard(
+                title: "Pending",
+                subtitle: "In Kitchen",
+                icon: Icons.reorder,
+                count: counts?.pending.toString() ?? "0",
+                gradient: const LinearGradient(
+                  colors: [Color(0xFFE67E50), Color(0xFFF39C6B)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                width: cardWidth,
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
+              ),
+              _buildOrderCard(
+                title: "Preparing",
+                subtitle: "Being Made",
+                icon: Icons.restaurant,
+                count: counts?.preparing.toString() ?? "0",
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF4CAF50), Color(0xFF66BB6A)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                width: cardWidth,
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
+              ),
+              _buildOrderCard(
+                title: "Ready",
+                subtitle: "To Serve",
+                icon: Icons.check_circle_outline,
+                count: counts?.ready.toString() ?? "0",
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF3D4A5C), Color(0xFF4A5B7C)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                width: cardWidth,
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
+              ),
+              _buildOrderCard(
+                title: "Delivered",
+                subtitle: "Completed",
+                icon: Icons.check,
+                count: counts?.delivered.toString() ?? "0",
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF8B7FC4), Color(0xFFA598D9)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                width: cardWidth,
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
+              ),
+              _buildOrderCard(
+                title: "Complete",
+                subtitle: "Completed",
+                icon: Icons.check,
+                count: counts?.completed.toString() ?? "0",
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF8B7FC4), Color(0xFFA598D9)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                width: cardWidth,
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
+              ),
+            ],
+          );
+        }
 
-        return Wrap(
-          spacing: 16,
-          runSpacing: 16,
-          children: [
-            _buildOrderCard(
-              title: "Ready Orders",
-              subtitle: "Ready to Serve",
-              icon: Icons.check_circle_outline,
-              count: counts?.ready.toString() ?? "0",
-              gradient: const LinearGradient(
-                colors: [Color(0xFF3D4A5C), Color(0xFF4A5B7C)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+        // Desktop: Show as chain with arrows
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _buildOrderCard(
+                title: "Pending",
+                subtitle: "In Kitchen",
+                icon: Icons.reorder,
+                count: counts?.pending.toString() ?? "0",
+                gradient: const LinearGradient(
+                  colors: [Color(0xFFE67E50), Color(0xFFF39C6B)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                width: 180,
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
               ),
-              width: cardWidth,
-              onTap: () {
-                controller.selectedScreen(HomeScreenType.order);
-                Get.to(
-                  () => const OrdersScreen(),
-                  binding: BindingsBuilder.put(() => AdminOrderController()),
-                );
-              },
-            ),
-            _buildOrderCard(
-              title: "Pending Orders",
-              subtitle: "Order in Kitchen",
-              icon: Icons.reorder,
-              count: counts?.pending.toString() ?? "0",
-              gradient: const LinearGradient(
-                colors: [Color(0xFFE67E50), Color(0xFFF39C6B)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+              _buildArrow(),
+              _buildOrderCard(
+                title: "Preparing",
+                subtitle: "Being Made",
+                icon: Icons.restaurant,
+                count: counts?.preparing.toString() ?? "0",
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF4CAF50), Color(0xFF66BB6A)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                width: 180,
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
               ),
-              width: cardWidth,
-              onTap: () {},
-            ),
-            _buildOrderCard(
-              title: "Delivered",
-              subtitle: "Ready to Payment",
-              icon: Icons.check,
-              count: counts?.delivered.toString() ?? "0",
-              gradient: const LinearGradient(
-                colors: [Color(0xFF8B7FC4), Color(0xFFA598D9)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+              _buildArrow(),
+              _buildOrderCard(
+                title: "Ready",
+                subtitle: "To Serve",
+                icon: Icons.local_dining_outlined,
+                count: counts?.ready.toString() ?? "0",
+                gradient: const LinearGradient(
+                  colors: [
+                    Color.fromARGB(255, 215, 89, 226),
+                    Color.fromARGB(255, 228, 87, 192)
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                width: 180,
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
               ),
-              width: cardWidth,
-              onTap: () {},
-            ),
-            _buildOrderCard(
-              title: "Preparing",
-              subtitle: "Being Prepared",
-              icon: Icons.restaurant,
-              count: counts?.preparing.toString() ?? "0",
-              gradient: const LinearGradient(
-                colors: [Color(0xFF4CAF50), Color(0xFF66BB6A)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+              _buildArrow(),
+              _buildOrderCard(
+                title: "Delivered",
+                subtitle: "Completed",
+                icon: Icons.delivery_dining,
+                count: counts?.delivered.toString() ?? "0",
+                gradient: const LinearGradient(
+                  colors: [
+                    Color.fromARGB(255, 243, 157, 28),
+                    Color.fromARGB(255, 245, 160, 32)
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                width: 180,
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
               ),
-              width: cardWidth,
-              onTap: () {},
-            ),
-          ],
+              _buildArrow(),
+              _buildOrderCard(
+                title: "Complete",
+                subtitle: "Completed",
+                icon: Icons.check,
+                count: counts?.completed.toString() ?? "0",
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF8B7FC4), Color(0xFFA598D9)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                width: 180,
+                onTap: () {
+                  controller.selectedScreen(HomeScreenType.order);
+                  Get.to(
+                    () => const OrdersScreen(),
+                    binding: BindingsBuilder.put(() => AdminOrderController()),
+                  );
+                },
+              ),
+            ],
+          ),
         );
       });
     });
+  }
+
+  Widget _buildArrow() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Icon(
+        Icons.arrow_forward,
+        color: Colors.grey.shade400,
+        size: 28,
+      ),
+    );
   }
 
   Widget _buildOrderCard({
@@ -140,6 +301,9 @@ class DashboardWidget extends GetView<DashboardController> {
     required VoidCallback onTap,
     IconData? icon,
   }) {
+    // Extract primary color from gradient
+    final primaryColor = gradient.colors.first;
+
     return HoverWidget(
       onTap: onTap,
       builder: (isHovered) {
@@ -151,59 +315,53 @@ class DashboardWidget extends GetView<DashboardController> {
           width: width,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
+            color: AppColors.white,
             borderRadius: BorderRadius.circular(12),
-            gradient: gradient,
-            boxShadow: isHovered
-                ? [
-                    BoxShadow(
-                      color: gradient.colors.first.withOpacity(0.4),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    )
-                  ]
-                : [],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: f16BoldWhite,
-                    ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: const Icon(
-                      Icons.arrow_upward,
-                      color: Colors.white,
-                      size: 14,
-                    ),
-                  ),
-                ],
+            border: Border.all(
+              color: primaryColor.withOpacity(0.3),
+              width: 1.5,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: isHovered
+                    ? primaryColor.withOpacity(0.25)
+                    : Colors.black.withOpacity(0.05),
+                blurRadius: isHovered ? 12 : 8,
+                offset: const Offset(0, 2),
               ),
-              const SizedBox(height: 16),
-              Text(
-                count,
-                style: const TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // Icon on left
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: primaryColor.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Icon(
+                  icon ?? Icons.shopping_bag,
+                  color: primaryColor,
+                  size: 28,
                 ),
               ),
-              const SizedBox(height: 4),
-              Text(
-                subtitle,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.white.withOpacity(0.9),
+              horizontalSpace16,
+              // Text content on right
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: f14SemiboldBlack.copyWith(
+                        color: Colors.grey.shade700,
+                      ),
+                    ),
+                    verticalSpace4,
+                    Text(count, style: f20BoldBlack),
+                  ],
                 ),
               ),
             ],
@@ -291,7 +449,7 @@ class DashboardWidget extends GetView<DashboardController> {
               ? (Matrix4.identity()..scale(1.02))
               : Matrix4.identity(),
           width: width,
-          padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
@@ -314,22 +472,12 @@ class DashboardWidget extends GetView<DashboardController> {
                 size: 32,
                 color: Colors.grey.shade700,
               ),
-              const SizedBox(height: 12),
-              Text(
-                count,
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
-                ),
-              ),
-              const SizedBox(height: 4),
+              verticalSpace10,
+              Text(count, style: f20BoldBlack),
+              verticalSpace4,
               Text(
                 label,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey.shade600,
-                ),
+                style: f12RegularGrey,
                 textAlign: TextAlign.center,
               ),
             ],
@@ -338,6 +486,7 @@ class DashboardWidget extends GetView<DashboardController> {
       },
     );
   }
+<<<<<<< HEAD
 
   /// 🔹 Popular Item Card
   Widget _popularItemCard({

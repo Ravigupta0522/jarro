@@ -47,7 +47,10 @@ class AuthController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    getBanners();
+    // Only fetch banners in admin mode (when prmData is null)
+    if (Get.find<DashboardController>().prmData == null) {
+      getBanners();
+    }
     Future.delayed(const Duration(seconds: 1), checkForQueryParameters);
   }
 
@@ -224,6 +227,7 @@ class AuthController extends GetxController {
     otpResponse.value = null;
     forgotPasswordToken = '';
     StorageService().clearStorage();
+    resetControllers();
     checkLoginStatus();
   }
 

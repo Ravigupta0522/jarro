@@ -14,6 +14,7 @@ class CategoriesController extends GetxController {
   TextEditingController categoryNameController = TextEditingController();
   Rx<PlatformFile?> selectedFile = Rx<PlatformFile?>(null);
   RxList<PlatformFile> selectedImages = <PlatformFile>[].obs;
+  RxList<String> existingImageUrls = <String>[].obs;
   RxString existingImageUrl = ''.obs;
 
   RxInt totalItem = 0.obs,
@@ -87,14 +88,14 @@ class CategoriesController extends GetxController {
   }
 
   void createCategory() async {
-    if (categoryNameController.text.trim().isEmpty ||
-        selectedFile.value == null) return;
+    if (categoryNameController.text.trim().isEmpty || selectedImages.isEmpty)
+      return;
 
     Helpers.hideKeyboard();
     try {
       Helpers.showLoading();
 
-      dio.MultipartFile imagePart = await toMultipartFile(selectedFile.value!);
+      dio.MultipartFile imagePart = await toMultipartFile(selectedImages.first);
 
       var res = await apiService.createCategory(
         categoryNameController.text.trim(),
@@ -122,14 +123,14 @@ class CategoriesController extends GetxController {
       Helpers.hideKeyboard();
 
       if (categoryNameController.text.trim() == selectedCategory.value!.name &&
-          selectedFile.value == null) {
+          selectedImages.isEmpty) {
         Get.back();
         return;
       }
       Helpers.showLoading();
       List<dio.MultipartFile> files = [];
-      if (selectedFile.value != null) {
-        files = [await toMultipartFile(selectedFile.value!)];
+      if (selectedImages.isNotEmpty) {
+        files = [await toMultipartFile(selectedImages.first)];
       }
       var res = await apiService.updateCategory(
         selectedCategory.value!.id!,
@@ -219,17 +220,22 @@ class CategoriesController extends GetxController {
 
     if (category.imageUrl != null && category.imageUrl!.isNotEmpty) {
       existingImageUrl.value = category.imageUrl ?? '';
+      existingImageUrls.value = [category.imageUrl!];
     } else {
       existingImageUrl.value = '';
+      existingImageUrls.clear();
     }
 
     selectedFile.value = null; // ensure no new file yet
+    selectedImages.clear(); // clear selected images
   }
 
   void resetController() {
     categoryNameController.clear();
     selectedCategory.value = null;
     selectedFile.value = null;
+    selectedImages.clear();
+    existingImageUrls.clear();
     existingImageUrl.value = '';
   }
 }
