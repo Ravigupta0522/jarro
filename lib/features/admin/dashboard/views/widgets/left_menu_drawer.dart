@@ -185,9 +185,13 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           Assets.svg.setting.path,
                           AppStrings.settings,
                           () {
+                            if (controller.selectedScreen() ==
+                                HomeScreenType.settings) {
+                              return;
+                            }
+
                             controller.selectedScreen(HomeScreenType.settings);
                             Get.offAll(() => const SettingScreen(),
-                                routeName: '/SettingScreen',
                                 binding: BindingsBuilder.put(
                                     () => AdminProfileController()));
                           },
@@ -199,7 +203,6 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
 
                 SizedBox(
                   width: double.infinity,
-                  // margin: const EdgeInsets.symmetric(vertical: 10),
                   child: RoundedButton(
                     onPressed: () {
                       AuthController().logOut();

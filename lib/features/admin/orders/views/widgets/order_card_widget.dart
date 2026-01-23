@@ -95,10 +95,12 @@ class OrderCard extends StatelessWidget {
         builder: (isHovered) {
           return AnimatedShimmer(
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOut,
-              transform: isHovered
-                  ? (Matrix4.identity()..translate(0.0, -5.0, 0.0))
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              transform: isHovered || isSelected
+                  ? (Matrix4.identity()
+                    ..translate(0.0, -8.0, 0.0)
+                    ..scale(1.05))
                   : Matrix4.identity(),
               width: 160,
               padding: const EdgeInsets.all(16),
@@ -118,20 +120,47 @@ class OrderCard extends StatelessWidget {
                 boxShadow: isSelected || isHovered
                     ? [
                         BoxShadow(
-                          color: AppColors.primary.withOpacity(0.2),
-                          blurRadius: isHovered ? 12 : 8,
+                          color: AppColors.primary.withOpacity(0.25),
+                          blurRadius: isHovered ? 20 : 12,
+                          spreadRadius: isHovered ? 2 : 0,
                           offset: isHovered
-                              ? const Offset(0, 6)
-                              : const Offset(0, 2),
-                        )
+                              ? const Offset(0, 8)
+                              : const Offset(0, 4),
+                        ),
+                        BoxShadow(
+                          color: color.withOpacity(0.15),
+                          blurRadius: isHovered ? 15 : 8,
+                          spreadRadius: isHovered ? 1 : 0,
+                          offset: const Offset(0, 2),
+                        ),
                       ]
-                    : null,
+                    : [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.05),
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
               ),
               child: Row(
                 children: [
-                  CircleAvatar(
-                    backgroundColor: color,
-                    child: Icon(icon, color: Colors.black54),
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeInOut,
+                    child: CircleAvatar(
+                      backgroundColor: color,
+                      child: AnimatedRotation(
+                        turns: isHovered ? 0.05 : 0.0,
+                        duration: const Duration(milliseconds: 300),
+                        child: Icon(
+                          icon,
+                          color: isHovered || isSelected
+                              ? Colors.black87
+                              : Colors.black54,
+                          size: isHovered ? 26 : 24,
+                        ),
+                      ),
+                    ),
                   ),
                   horizontalSpace12,
                   Column(
@@ -142,11 +171,19 @@ class OrderCard extends StatelessWidget {
                         style: f14RegularGrey.copyWith(
                           fontWeight:
                               isSelected ? FontWeight.w600 : FontWeight.normal,
+                          color: isHovered || isSelected
+                              ? AppColors.black
+                              : AppColors.grey,
                         ),
                       ),
-                      Text(
-                        count,
-                        style: f20BoldBlack,
+                      AnimatedDefaultTextStyle(
+                        duration: const Duration(milliseconds: 300),
+                        style: f20BoldBlack.copyWith(
+                          fontSize: isHovered ? 22 : 20,
+                          color:
+                              isSelected ? AppColors.primary : AppColors.black,
+                        ),
+                        child: Text(count),
                       ),
                     ],
                   ),
