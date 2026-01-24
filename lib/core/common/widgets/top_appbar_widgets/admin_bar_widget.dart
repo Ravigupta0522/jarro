@@ -3,11 +3,29 @@ import 'package:vfoods/core/common/widgets/top_appbar_widgets/profile_icon.dart'
 import '../../../helpers/exports.dart';
 
 class AdminHeaderWidget extends GetWidget<DashboardController> {
-  const AdminHeaderWidget({super.key, this.showBackButton});
+  const AdminHeaderWidget(
+      {super.key, this.showBackButton, this.isMobile = false});
   final bool? showBackButton;
+  final bool isMobile;
 
   @override
   Widget build(BuildContext context) {
+    if (isMobile) {
+      return Row(
+        children: [
+          Expanded(
+            child: Obx(() => Text(
+                  getHeaderText(),
+                  style: f16BoldGrey,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                )),
+          ),
+          const AppBarProfileIcon()
+        ],
+      );
+    }
+
     return Material(
       elevation: 2,
       shadowColor: Colors.black.withOpacity(0.1),

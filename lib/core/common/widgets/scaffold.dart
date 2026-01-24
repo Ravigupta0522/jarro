@@ -41,6 +41,11 @@ class AppScaffold extends StatelessWidget {
           appBar: appBar ??
               (isMobile && isShowAppBar
                   ? AppBar(
+                      backgroundColor: AppColors.white,
+                      surfaceTintColor: Colors.transparent,
+                      elevation: 2,
+                      shadowColor: Colors.black.withOpacity(0.1),
+                      iconTheme: const IconThemeData(color: AppColors.primary),
                       automaticallyImplyLeading: isUserApp || !isMainRoute,
                       leading: (!isUserApp && isMainRoute)
                           ? Builder(
@@ -53,7 +58,7 @@ class AppScaffold extends StatelessWidget {
                           : null,
                       title: isUserApp
                           ? const UserHeaderWidget()
-                          : const AdminHeaderWidget(),
+                          : const AdminHeaderWidget(isMobile: true),
                     )
                   : null),
           drawer: isMobile && !isUserApp

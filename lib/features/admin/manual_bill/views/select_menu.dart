@@ -15,36 +15,38 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
       controller.resetFilters();
     });
 
-    return AppScaffold(
-        backgroundColor: AppColors.white,
-        body: Column(
-          children: [
-            if (Helpers.isDesktop) const AdminHeaderWidget(),
-            Expanded(
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      children: [
-                        _buildSearchBar(),
-                        _buildCategoryList(),
-                        Expanded(child: _buildMenuGrid()),
-                      ],
+    return LayoutBuilder(builder: (context, constraints) {
+      return AppScaffold(
+          backgroundColor: AppColors.white,
+          body: Column(
+            children: [
+              if (Helpers.isDesktop) const AdminHeaderWidget(),
+              Expanded(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        children: [
+                          _buildSearchBar(),
+                          _buildCategoryList(),
+                          Expanded(child: _buildMenuGrid()),
+                        ],
+                      ),
                     ),
-                  ),
-                  if (Helpers.isDesktop) _buildRightCartPanel(),
-                ],
+                    if (Helpers.isDesktop) _buildRightCartPanel(),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
-        floatingActionButton: Helpers.isMobile
-            ? FloatingActionButton(
-                child: const Icon(Icons.shopping_cart_rounded),
-                onPressed: () {
-                  Get.to(() => const MobileCartScreen());
-                })
-            : const SizedBox());
+            ],
+          ),
+          floatingActionButton: Helpers.isMobile
+              ? FloatingActionButton(
+                  child: const Icon(Icons.shopping_cart_rounded),
+                  onPressed: () {
+                    Get.to(() => const MobileCartScreen());
+                  })
+              : const SizedBox());
+    });
   }
 
   // ---------------------------------------------------------------------------
