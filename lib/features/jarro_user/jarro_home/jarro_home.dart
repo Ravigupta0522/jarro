@@ -3,7 +3,6 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/user_menu_response.dart';
 import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
-import 'package:vfoods/features/jarro_user/jarro_home/widgets/image_slider.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/user_food_card.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/search_menu_widget.dart';
 import 'package:vfoods/features/jarro_user/user_widgets/user_app_bar_with_drawer.dart';
@@ -164,16 +163,16 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   }
 
   /// ---------------- BANNER SLIDER ----------------
-  Widget _bannerSlider() {
-    return HomeBannerSlider(
-      banners: [
-        Assets.icons.poster1.path,
-        Assets.icons.poster2.path,
-        Assets.icons.poster3.path,
-        Assets.icons.poster4.path,
-      ],
-    );
-  }
+  // Widget _bannerSlider() {
+  //   return HomeBannerSlider(
+  //     banners: [
+  //       Assets.icons.poster1.path,
+  //       Assets.icons.poster2.path,
+  //       Assets.icons.poster3.path,
+  //       Assets.icons.poster4.path,
+  //     ],
+  //   );
+  // }
 
   /// ---------------- CATEGORY + MENU ----------------
   Widget _categoriesAndMenu() {

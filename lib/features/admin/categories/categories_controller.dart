@@ -88,8 +88,9 @@ class CategoriesController extends GetxController {
   }
 
   void createCategory() async {
-    if (categoryNameController.text.trim().isEmpty || selectedImages.isEmpty)
+    if (categoryNameController.text.trim().isEmpty || selectedImages.isEmpty) {
       return;
+    }
 
     Helpers.hideKeyboard();
     try {

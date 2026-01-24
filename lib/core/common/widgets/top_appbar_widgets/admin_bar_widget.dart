@@ -1,5 +1,4 @@
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/profile_icon.dart';
-import 'package:vfoods/core/common/widgets/notification_icon_with_badge.dart';
 
 import '../../../helpers/exports.dart';
 
@@ -41,7 +40,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: Icon(
+                      child: const Icon(
                         Icons.arrow_back_ios_new,
                         color: AppColors.primary,
                         size: 16,
@@ -60,16 +59,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                     maxLines: 1,
                   )),
             ),
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                NotificationIconWithBadge(
-                  enableNavigation: false,
-                  showBadge: false,
-                ),
-                AppBarProfileIcon(),
-              ],
-            )
+            const AppBarProfileIcon()
           ],
         ),
       ),

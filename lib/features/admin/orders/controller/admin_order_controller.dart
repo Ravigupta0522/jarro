@@ -88,7 +88,6 @@ class AdminOrderController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    fetchOrders();
     fetchOrderStatusCount();
   }
 

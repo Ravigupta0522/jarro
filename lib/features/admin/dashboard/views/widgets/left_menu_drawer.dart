@@ -108,6 +108,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           () {
                             controller.selectedScreen(HomeScreenType.menu);
                             Get.offAll(() => const AdminMenuScreen());
+                            Get.find<AppMenuController>().getCategoryList();
                             Get.find<AppMenuController>()
                                 .getMenuList(showLoader: false);
                           },

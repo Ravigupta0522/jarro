@@ -37,8 +37,6 @@ class AppMenuController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    getCategoryList();
-    getMenuList();
   }
 
   // ------------------- Helpers -------------------
