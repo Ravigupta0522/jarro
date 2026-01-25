@@ -16,33 +16,37 @@ class MenuWidget extends GetView<AppMenuController> {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              child: AnimatedShimmer(
+      body: LayoutBuilder(builder: (context, constraints) {
+        return Column(
+          children: [
+            Helpers.isDesktop
+                ? const AdminHeaderWidget(showBackButton: false)
+                : const SizedBox.shrink(),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18),
                 child: AnimatedShimmer(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      topActionWidget(),
-                      verticalSpace10,
-                      filterRow(),
-                      verticalSpace10,
-                      Expanded(
-                        child: buildMenuList(),
-                      ),
-                      buildPagination(),
-                    ],
+                  child: AnimatedShimmer(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        topActionWidget(),
+                        verticalSpace10,
+                        filterRow(),
+                        verticalSpace10,
+                        Expanded(
+                          child: buildMenuList(),
+                        ),
+                        buildPagination(),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      }),
     );
   }
 

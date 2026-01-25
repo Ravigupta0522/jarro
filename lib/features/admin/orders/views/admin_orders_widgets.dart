@@ -17,33 +17,36 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
 
       return Scaffold(
         backgroundColor: AppColors.white,
-        body: Stack(
-          children: [
-            Column(
-              children: [
-                if (Helpers.isDesktop)
-                  const AdminHeaderWidget(showBackButton: false),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Obx(() {
-                        final counts = controller.orderCounts.value;
-                        if (counts == null) return const SizedBox.shrink();
-                        return orderMenuCard(counts);
-                      }),
-                      verticalSpace10,
-                      const OrderSearchBarWidget(),
-                      verticalSpace10,
-                      table(),
-                    ],
+        body: LayoutBuilder(builder: (context, constraints) {
+          return Stack(
+            children: [
+              Column(
+                children: [
+                  Helpers.isDesktop
+                      ? const AdminHeaderWidget(showBackButton: false)
+                      : const SizedBox.shrink(),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Obx(() {
+                          final counts = controller.orderCounts.value;
+                          if (counts == null) return const SizedBox.shrink();
+                          return orderMenuCard(counts);
+                        }),
+                        verticalSpace10,
+                        const OrderSearchBarWidget(),
+                        verticalSpace10,
+                        table(),
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            ),
-            if (!isSubscribed) blurOverlay(),
-          ],
-        ),
+                ],
+              ),
+              if (!isSubscribed) blurOverlay(),
+            ],
+          );
+        }),
         bottomNavigationBar: isSubscribed ? buildPagination() : null,
       );
     });

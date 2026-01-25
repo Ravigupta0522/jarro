@@ -17,28 +17,33 @@ class DashboardWidget extends GetView<DashboardController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 15),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _ordersSection(),
-                  Helpers.isDesktop ? verticalSpace15 : verticalSpace20,
-                  _buildSectionTitle("Inventory Snapshot"),
-                  Helpers.isDesktop ? verticalSpace10 : verticalSpace10,
-                  _inventorySection(),
-                  Helpers.isDesktop ? verticalSpace15 : verticalSpace20,
-                ],
+      body: LayoutBuilder(builder: (context, constraints) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Helpers.isDesktop
+                ? const AdminHeaderWidget(showBackButton: false)
+                : const SizedBox.shrink(),
+            Expanded(
+              child: SingleChildScrollView(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 15),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _ordersSection(),
+                    Helpers.isDesktop ? verticalSpace15 : verticalSpace20,
+                    _buildSectionTitle("Inventory Snapshot"),
+                    Helpers.isDesktop ? verticalSpace10 : verticalSpace10,
+                    _inventorySection(),
+                    Helpers.isDesktop ? verticalSpace15 : verticalSpace20,
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      }),
     );
   }
 

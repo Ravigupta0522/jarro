@@ -13,46 +13,50 @@ class TablesWidget extends GetView<TablesController> {
     Get.put(AdminProfileController());
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  // Search + Add button
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20.0, vertical: 16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Expanded(
-                          child: AppTextField(
-                            hintText: AppStrings.searchTable,
-                            hintStyle: f14BoldGrey,
+      body: LayoutBuilder(builder: (context, constraints) {
+        return Column(
+          children: [
+            Helpers.isDesktop
+                ? const AdminHeaderWidget(showBackButton: false)
+                : const SizedBox.shrink(),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    // Search + Add button
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20.0, vertical: 16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Expanded(
+                            child: AppTextField(
+                              hintText: AppStrings.searchTable,
+                              hintStyle: f14BoldGrey,
+                            ),
                           ),
-                        ),
-                        horizontalSpace10,
-                        ActionButtonWidget(
-                          onPressed: () {
-                            Get.to(() => const AddTableScreen());
-                          },
-                          buttonText: AppStrings.addTable,
-                        ),
-                      ],
+                          horizontalSpace10,
+                          ActionButtonWidget(
+                            onPressed: () {
+                              Get.to(() => const AddTableScreen());
+                            },
+                            buttonText: AppStrings.addTable,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  verticalSpace10,
+                    verticalSpace10,
 
-                  // Table list
-                  _buildTableList(),
-                ],
+                    // Table list
+                    _buildTableList(),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      }),
     );
   }
 

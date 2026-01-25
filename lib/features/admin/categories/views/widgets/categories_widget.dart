@@ -9,73 +9,77 @@ class CategoriesWidget extends GetView<CategoriesController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 15),
-              child: Column(
-                children: [
-                  topActionWidget(),
-                  verticalSpace10,
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: Obx(() {
-                        if (controller.categories.isEmpty) {
-                          return EmptyStateWidget(
-                            imagePath: Assets.icons.emptyState.path,
-                            title: 'No Categories Found',
-                            subtitle:
-                                'Create your first category to organize your menu items',
-                          );
-                        } else {
-                          return AnimatedShimmer(
-                            isLoading: controller.loading.value,
-                            index: 0,
-                            child: Align(
-                              alignment: Alignment.topLeft,
-                              child: Wrap(
-                                alignment: WrapAlignment.start,
-                                runSpacing: 12,
-                                spacing: 12,
-                                children: controller.categories
-                                    .map((e) => CategoryCardWidget(
-                                          key: ValueKey(e.id), // ✅ IMPORTANT
-                                          width: Helpers.isMobile
-                                              ? double.infinity
-                                              : 280,
-                                          category: e,
-                                        ))
-                                    .toList(),
+      body: LayoutBuilder(builder: (context, constraints) {
+        return Column(
+          children: [
+            Helpers.isDesktop
+                ? const AdminHeaderWidget(showBackButton: false)
+                : const SizedBox.shrink(),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Column(
+                  children: [
+                    topActionWidget(),
+                    verticalSpace10,
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Obx(() {
+                          if (controller.categories.isEmpty) {
+                            return EmptyStateWidget(
+                              imagePath: Assets.icons.emptyState.path,
+                              title: 'No Categories Found',
+                              subtitle:
+                                  'Create your first category to organize your menu items',
+                            );
+                          } else {
+                            return AnimatedShimmer(
+                              isLoading: controller.loading.value,
+                              index: 0,
+                              child: Align(
+                                alignment: Alignment.topLeft,
+                                child: Wrap(
+                                  alignment: WrapAlignment.start,
+                                  runSpacing: 12,
+                                  spacing: 12,
+                                  children: controller.categories
+                                      .map((e) => CategoryCardWidget(
+                                            key: ValueKey(e.id), // ✅ IMPORTANT
+                                            width: Helpers.isMobile
+                                                ? double.infinity
+                                                : 280,
+                                            category: e,
+                                          ))
+                                      .toList(),
+                                ),
                               ),
-                            ),
-                          );
-                        }
-                      }),
-                    ),
-                  ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Obx(
-                      () => CommonPaginationWidget(
-                        totalPage: controller.totalPage.value,
-                        currentPage: controller.currentPage.value,
-                        totalItem: controller.totalItem.value,
-                        limit: controller.limit.value,
-                        onPageChanged: (page) {
-                          controller.currentPage(page);
-                          controller.getCategoryList();
-                        },
+                            );
+                          }
+                        }),
                       ),
                     ),
-                  ),
-                ],
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Obx(
+                        () => CommonPaginationWidget(
+                          totalPage: controller.totalPage.value,
+                          currentPage: controller.currentPage.value,
+                          totalItem: controller.totalItem.value,
+                          limit: controller.limit.value,
+                          onPageChanged: (page) {
+                            controller.currentPage(page);
+                            controller.getCategoryList();
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          )
-        ],
-      ),
+            )
+          ],
+        );
+      }),
     );
   }
 
