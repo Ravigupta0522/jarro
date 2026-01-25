@@ -12,31 +12,34 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
-          Expanded(
-            child: SingleChildScrollView(
-              padding:
-                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 10),
-              child: AnimatedShimmer(
-                isLoading: controller.isLoading.value,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    headerText(),
-                    verticalSpace8,
-                    Obx(() => priceCards(context, isWide, authController)),
-                    Obx(() => recommendations()),
-                    verticalSpace30,
-                    _buildFooterNotes(),
-                  ],
+      body: LayoutBuilder(builder: (context, constraints) {
+        return Column(
+          children: [
+            if (Helpers.isDesktop)
+              const AdminHeaderWidget(showBackButton: false),
+            Expanded(
+              child: SingleChildScrollView(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 8.0, horizontal: 10),
+                child: AnimatedShimmer(
+                  isLoading: controller.isLoading.value,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      headerText(),
+                      verticalSpace8,
+                      Obx(() => priceCards(context, isWide, authController)),
+                      Obx(() => recommendations()),
+                      verticalSpace30,
+                      _buildFooterNotes(),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      }),
     );
   }
 

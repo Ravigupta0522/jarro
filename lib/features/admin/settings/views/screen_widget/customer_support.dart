@@ -16,42 +16,44 @@ class AdminSupportScreen extends StatelessWidget {
 
     return AppScaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          if (isDesktop) const AdminHeaderWidget(),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.all(isDesktop ? 40 : 16),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: isDesktop ? 1000 : double.infinity,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Header Section
-                      _buildHeader(),
-                      verticalSpace30,
+      body: LayoutBuilder(builder: (context, constraints) {
+        return Column(
+          children: [
+            if (Helpers.isDesktop) const AdminHeaderWidget(),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.all(Helpers.isDesktop ? 40 : 16),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: isDesktop ? 1000 : double.infinity,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Header Section
+                        _buildHeader(),
+                        verticalSpace30,
 
-                      // Contact Cards Section
-                      if (isDesktop)
-                        _buildDesktopContactCards()
-                      else
-                        _buildMobileContactCards(),
+                        // Contact Cards Section
+                        if (isDesktop)
+                          _buildDesktopContactCards()
+                        else
+                          _buildMobileContactCards(),
 
-                      verticalSpace30,
+                        verticalSpace30,
 
-                      // FAQ Section
-                      _buildFaqSection(),
-                    ],
+                        // FAQ Section
+                        _buildFaqSection(),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      }),
     );
   }
 

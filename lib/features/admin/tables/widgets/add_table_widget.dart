@@ -9,54 +9,58 @@ class AddTableContent extends GetView<TablesController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: ListView(children: [
-        if (Helpers.isDesktop) const AdminHeaderWidget(),
-        Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return ListView(children: [
+            if (Helpers.isDesktop) const AdminHeaderWidget(),
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Text(
-                    AppStrings.addTables,
-                    style: f22SemiboldPrimary,
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        AppStrings.addTables,
+                        style: f22SemiboldPrimary,
+                      ),
+                      // const Spacer(),
+                      // _importButton()
+                    ],
                   ),
-                  // const Spacer(),
-                  // _importButton()
+                  verticalSpace20,
+                  // Split view: Form on left, Preview on right
+                  Helpers.isDesktop
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Form Section
+                            Expanded(
+                              flex: 2,
+                              child: _buildFormFields(),
+                            ),
+                            const SizedBox(width: 40),
+                            // Preview Section
+                            Expanded(
+                              flex: 1,
+                              child: _buildPreview(),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          children: [
+                            _buildFormFields(),
+                            verticalSpace20,
+                            _buildPreview(),
+                          ],
+                        ),
                 ],
               ),
-              verticalSpace20,
-              // Split view: Form on left, Preview on right
-              Helpers.isDesktop
-                  ? Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Form Section
-                        Expanded(
-                          flex: 2,
-                          child: _buildFormFields(),
-                        ),
-                        const SizedBox(width: 40),
-                        // Preview Section
-                        Expanded(
-                          flex: 1,
-                          child: _buildPreview(),
-                        ),
-                      ],
-                    )
-                  : Column(
-                      children: [
-                        _buildFormFields(),
-                        verticalSpace20,
-                        _buildPreview(),
-                      ],
-                    ),
-            ],
-          ),
-        )
-      ]),
+            )
+          ]);
+        },
+      ),
     );
   }
 

@@ -12,17 +12,21 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
   Widget build(BuildContext context) {
     return AppScaffold(
       backgroundColor: AppColors.white,
-      body: ListView(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 900),
-              child: invoiceBody(),
-            ),
-          ),
-        ],
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return ListView(
+            children: [
+              if (Helpers.isDesktop) const AdminHeaderWidget(),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 900),
+                  child: invoiceBody(),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

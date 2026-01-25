@@ -43,6 +43,8 @@ class AdminProfileController extends GetxController {
   final TextEditingController gstNumberCtrl = TextEditingController();
   final TextEditingController upiIdCtrl = TextEditingController();
 
+  bool _isDisposed = false;
+
   // Profile Edit Controllers
   final TextEditingController usernameCtrl = TextEditingController();
   final TextEditingController emailCtrl = TextEditingController();
@@ -137,6 +139,7 @@ class AdminProfileController extends GetxController {
 
   @override
   void onClose() {
+    _isDisposed = true;
     // Dispose all charge controllers
     for (var charge in chargesList) {
       charge.dispose();
@@ -313,6 +316,7 @@ class AdminProfileController extends GetxController {
       if (response.restaurant != null) {
         final authController = Get.find<AuthController>();
         authController.restaurant.value = response.restaurant;
+        authController.restaurant.refresh();
         restaurant.value = response.restaurant;
 
         // Reload the data to ensure UI is in sync
@@ -323,6 +327,7 @@ class AdminProfileController extends GetxController {
         // Handle array response
         final authController = Get.find<AuthController>();
         authController.restaurant.value = response.restaurants!.first;
+        authController.restaurant.refresh();
         restaurant.value = response.restaurants!.first;
         loadRestaurantData();
         debugPrint('Restaurant data updated from array response');
@@ -359,6 +364,7 @@ class AdminProfileController extends GetxController {
     try {
       if (showLoader) Helpers.showLoading();
       var res = await apiService.getPaymentGST();
+      if (_isDisposed) return;
       if (res.settings != null) {
         paymentGSTList.clear();
         paymentGSTList.add(res.settings!);
@@ -462,6 +468,8 @@ class AdminProfileController extends GetxController {
         qrCodeParam,
       );
 
+      if (_isDisposed) return;
+
       if (res.settings != null) {
         paymentGSTList.clear();
         paymentGSTList.add(res.settings!);
@@ -554,6 +562,7 @@ class AdminProfileController extends GetxController {
       if (res.restaurant != null) {
         final authController = Get.find<AuthController>();
         authController.restaurant.value = res.restaurant;
+        authController.restaurant.refresh();
         restaurant.value = res.restaurant;
 
         // Update logo URL
@@ -627,6 +636,8 @@ class AdminProfileController extends GetxController {
       if (res.restaurant != null) {
         final authController = Get.find<AuthController>();
         authController.restaurant.value = res.restaurant;
+        authController.restaurant
+            .refresh(); // Force refresh to ensure UI updates
         restaurant.value = res.restaurant;
 
         // Reload the data to ensure UI is in sync
