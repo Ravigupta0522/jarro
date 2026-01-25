@@ -33,41 +33,73 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
           ],
         ),
         verticalSpace5,
-        Row(
-          children: [
-            Expanded(
-              child: AppTextField(
-                readOnly: true,
-                titleText: AppStrings.orderNo,
-                textEditingController: TextEditingController(
-                  text: controller.order?.orderNumber ?? '',
-                ),
-                isRequired: false,
+        Helpers.isMobile
+            ? Column(
+                children: [
+                  AppTextField(
+                    readOnly: true,
+                    titleText: AppStrings.orderNo,
+                    textEditingController: TextEditingController(
+                      text: controller.order?.orderNumber ?? '',
+                    ),
+                    isRequired: false,
+                  ),
+                  verticalSpace10,
+                  AppTextField(
+                    readOnly: true,
+                    titleText: AppStrings.invoiceId,
+                    textEditingController: TextEditingController(
+                      text:
+                          "INV-${controller.order?.id?.substring(0, 5) ?? ''}",
+                    ),
+                    isRequired: false,
+                  ),
+                  verticalSpace10,
+                  AppTextField(
+                    readOnly: true,
+                    titleText: AppStrings.tableNumber,
+                    textEditingController: controller.tableNumberCtrl,
+                    hintText: 'Table Number',
+                    isRequired: false,
+                  ),
+                ],
+              )
+            : Row(
+                children: [
+                  Expanded(
+                    child: AppTextField(
+                      readOnly: true,
+                      titleText: AppStrings.orderNo,
+                      textEditingController: TextEditingController(
+                        text: controller.order?.orderNumber ?? '',
+                      ),
+                      isRequired: false,
+                    ),
+                  ),
+                  horizontalSpace15,
+                  Expanded(
+                    child: AppTextField(
+                      readOnly: true,
+                      titleText: AppStrings.invoiceId,
+                      textEditingController: TextEditingController(
+                        text:
+                            "INV-${controller.order?.id?.substring(0, 5) ?? ''}",
+                      ),
+                      isRequired: false,
+                    ),
+                  ),
+                  horizontalSpace15,
+                  Expanded(
+                    child: AppTextField(
+                      readOnly: true,
+                      titleText: AppStrings.tableNumber,
+                      textEditingController: controller.tableNumberCtrl,
+                      hintText: 'Table Number',
+                      isRequired: false,
+                    ),
+                  ),
+                ],
               ),
-            ),
-            horizontalSpace15,
-            Expanded(
-              child: AppTextField(
-                readOnly: true,
-                titleText: AppStrings.invoiceId,
-                textEditingController: TextEditingController(
-                  text: "INV-${controller.order?.id?.substring(0, 5) ?? ''}",
-                ),
-                isRequired: false,
-              ),
-            ),
-            horizontalSpace15,
-            Expanded(
-              child: AppTextField(
-                readOnly: true,
-                titleText: AppStrings.tableNumber,
-                textEditingController: controller.tableNumberCtrl,
-                hintText: 'Table Number',
-                isRequired: false,
-              ),
-            ),
-          ],
-        ),
       ],
     );
   }

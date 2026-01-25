@@ -42,48 +42,64 @@ class CreateInvoiceScreen extends GetView<AdminInvoiceController> {
             verticalSpace15,
             const CreateInvoiceHeader(),
             verticalSpace10,
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Expanded(
-                  flex: 3,
-                  child: CreateInvoiceItems(),
-                ),
-                horizontalSpace20,
-                const Expanded(
-                  flex: 2,
-                  child: Column(
+            Helpers.isMobile
+                ? const Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      CreateInvoiceItems(),
+                      SizedBox(height: 20),
                       CreateInvoiceCharges(),
                     ],
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Expanded(
+                        flex: 3,
+                        child: CreateInvoiceItems(),
+                      ),
+                      horizontalSpace20,
+                      const Expanded(
+                        flex: 2,
+                        child: Column(
+                          children: [
+                            CreateInvoiceCharges(),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
-            ),
           ],
         ),
       ),
     );
   }
 
-  Row headerRow() {
+  Widget headerRow() {
     final authController = Get.find<AuthController>();
     final gstNumber = authController.paymentSettings.value?.gstNumber ?? '';
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Tax Invoice',
-              style: f22SemiboldPrimary,
-            ),
-            if (gstNumber.isNotEmpty)
-              Text('GSTIN: $gstNumber', style: f14BoldGrey),
-          ],
+        Flexible(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Tax Invoice',
+                style: f22SemiboldPrimary,
+              ),
+              if (gstNumber.isNotEmpty)
+                Text(
+                  'GSTIN: $gstNumber',
+                  style: f14BoldGrey,
+                  overflow: TextOverflow.ellipsis,
+                ),
+            ],
+          ),
         ),
+        horizontalSpace12,
         const CreateInvoiceButton(),
       ],
     );

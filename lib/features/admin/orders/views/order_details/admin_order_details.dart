@@ -50,29 +50,60 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Order ID + Date
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              RichText(
-                text: TextSpan(
+          Helpers.isMobile
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const TextSpan(text: 'Order #', style: f18BoldBlack),
-                    TextSpan(
-                      text: order?.orderNumber ?? '',
-                      style: f18BoldBlack.copyWith(color: AppColors.black54),
+                    RichText(
+                      text: TextSpan(
+                        children: [
+                          const TextSpan(text: 'Order #', style: f18BoldBlack),
+                          TextSpan(
+                            text: order?.orderNumber ?? '',
+                            style:
+                                f18BoldBlack.copyWith(color: AppColors.black54),
+                          ),
+                        ],
+                      ),
+                    ),
+                    verticalSpace8,
+                    Text(
+                      Helpers.format(
+                        order?.timeStamp?.orderedAt,
+                        pattern: "dd MMM yyyy · hh:mm a",
+                      ),
+                      style: f14RegularGrey,
+                    ),
+                  ],
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: RichText(
+                        text: TextSpan(
+                          children: [
+                            const TextSpan(
+                                text: 'Order #', style: f18BoldBlack),
+                            TextSpan(
+                              text: order?.orderNumber ?? '',
+                              style: f18BoldBlack.copyWith(
+                                  color: AppColors.black54),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    horizontalSpace12,
+                    Text(
+                      Helpers.format(
+                        order?.timeStamp?.orderedAt,
+                        pattern: "dd MMM yyyy · hh:mm a",
+                      ),
+                      style: f14RegularGrey,
                     ),
                   ],
                 ),
-              ),
-              Text(
-                Helpers.format(
-                  order?.timeStamp?.orderedAt,
-                  pattern: "dd MMM yyyy · hh:mm a",
-                ),
-                style: f14RegularGrey,
-              ),
-            ],
-          ),
 
           verticalSpace16,
 

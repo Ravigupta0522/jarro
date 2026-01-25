@@ -167,12 +167,17 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
         return StatefulBuilder(
           builder: (context, setState) {
             return Dialog(
+              backgroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Container(
                 width: Helpers.isMobile ? Get.width * 0.9 : 400,
-                padding: const EdgeInsets.all(20),
+                padding: EdgeInsets.all(Helpers.isMobile ? 16 : 20),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -320,32 +325,68 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                     verticalSpace20,
 
                     // Action Buttons
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: const Text(
-                            'Cancel',
-                            style: TextStyle(color: AppColors.grey),
+                    Helpers.isMobile
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              PrimaryButton(
+                                onPressed: start != null && end != null
+                                    ? () {
+                                        Navigator.of(context).pop();
+                                        Future.delayed(
+                                          const Duration(milliseconds: 100),
+                                          () => controller.applyDateRange(
+                                              start!, end!),
+                                        );
+                                      }
+                                    : null,
+                                text: "Apply",
+                              ),
+                              verticalSpace12,
+                              OutlinedButton(
+                                onPressed: () => Navigator.pop(context),
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 14, horizontal: 24),
+                                  side: const BorderSide(
+                                      color: AppColors.grey, width: 1),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                                child: const Text(
+                                  'Cancel',
+                                  style: TextStyle(color: AppColors.grey),
+                                ),
+                              ),
+                            ],
+                          )
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context),
+                                child: const Text(
+                                  'Cancel',
+                                  style: TextStyle(color: AppColors.grey),
+                                ),
+                              ),
+                              horizontalSpace12,
+                              PrimaryButton(
+                                onPressed: start != null && end != null
+                                    ? () {
+                                        Navigator.of(context).pop();
+                                        Future.delayed(
+                                          const Duration(milliseconds: 100),
+                                          () => controller.applyDateRange(
+                                              start!, end!),
+                                        );
+                                      }
+                                    : null,
+                                text: "Apply",
+                              ),
+                            ],
                           ),
-                        ),
-                        horizontalSpace12,
-                        PrimaryButton(
-                          onPressed: start != null && end != null
-                              ? () {
-                                  Navigator.of(context).pop();
-                                  Future.delayed(
-                                    const Duration(milliseconds: 100),
-                                    () =>
-                                        controller.applyDateRange(start!, end!),
-                                  );
-                                }
-                              : null,
-                          text: "Apply",
-                        ),
-                      ],
-                    ),
                   ],
                 ),
               ),
@@ -368,15 +409,16 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
       context: context,
       builder: (BuildContext dialogContext) {
         return Dialog(
+          backgroundColor: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
           child: Container(
             constraints: BoxConstraints(
-              maxWidth: Helpers.isMobile ? Get.width * 0.9 : 400,
-              maxHeight: Helpers.isMobile ? Get.height * 0.6 : 500,
+              maxWidth: Helpers.isMobile ? Get.width * 0.95 : 400,
+              maxHeight: Helpers.isMobile ? Get.height * 0.7 : 550,
             ),
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.all(Helpers.isMobile ? 12 : 16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

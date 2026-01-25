@@ -41,6 +41,8 @@ Widget buildPaymentsList(AdminPaymentsController controller) {
                   return null;
                 }),
                 dividerThickness: 0.7,
+                dataRowMinHeight: 65,
+                dataRowMaxHeight: 80,
                 columnSpacing: constraints.maxWidth > 600 ? 24 : 12,
                 horizontalMargin: 16,
                 columns: _buildColumns(controller),
@@ -74,90 +76,119 @@ DataRow _buildRow(
   return DataRow(
     cells: [
       DataCell(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(payment.user?.name ?? 'N/A', style: f14SemiboldBlack),
-            Text(payment.user?.mobile ?? 'N/A', style: f12RegularGrey),
-          ],
+        Container(
+          constraints: const BoxConstraints(minWidth: 120),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(payment.user?.name ?? 'N/A', style: f14SemiboldBlack),
+              Text(payment.user?.mobile ?? 'N/A', style: f12RegularGrey),
+            ],
+          ),
         ),
       ),
-      DataCell(Text(payment.tableId?.tableNumber ?? 'N/A')),
-      DataCell(Text('${AppStrings.rupee}${payment.amount ?? 0}')),
       DataCell(
-        Text(
-          payment.submittedAt != null
-              ? Helpers.format(payment.submittedAt,
-                  pattern: 'dd MMM yyyy, hh:mm a')
-              : 'N/A',
+        Container(
+          constraints: const BoxConstraints(minWidth: 60),
+          child: Text(payment.tableId?.tableNumber ?? 'N/A'),
         ),
       ),
-      DataCell(buildStatusChip(payment.status)),
       DataCell(
-        payment.screenshotUrl != null
-            ? HoverWidget(
-                onTap: () => _showProcessPaymentDialog(controller, payment),
-                builder: (isHovered) {
-                  return AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    transform: isHovered
-                        ? (Matrix4.identity()..scale(1.05))
-                        : Matrix4.identity(),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(4),
-                      border: isHovered
-                          ? Border.all(color: AppColors.primary, width: 1)
-                          : Border.all(color: Colors.transparent, width: 1),
-                    ),
-                    child: const Text(AppStrings.viewScreenshot,
-                        style: f12BoldPrimary),
-                  );
-                },
-              )
-            : const Text('N/A'),
+        Container(
+          constraints: const BoxConstraints(minWidth: 100),
+          child: Text('${AppStrings.rupee}${payment.amount ?? 0}'),
+        ),
       ),
       DataCell(
-        payment.status == 'pending_verification'
-            ? Row(
-                children: [
-                  _buildActionButton(
-                      label: AppStrings.accept,
-                      color: AppColors.green,
-                      icon: Icons.check_circle_outline,
+        Container(
+          constraints: const BoxConstraints(minWidth: 150),
+          child: Text(
+            payment.submittedAt != null
+                ? Helpers.format(payment.submittedAt,
+                    pattern: 'dd MMM yyyy, hh:mm a')
+                : 'N/A',
+            overflow: TextOverflow.visible,
+            softWrap: true,
+          ),
+        ),
+      ),
+      DataCell(
+        Container(
+          constraints: const BoxConstraints(minWidth: 100),
+          child: buildStatusChip(payment.status),
+        ),
+      ),
+      DataCell(
+        Container(
+          constraints: const BoxConstraints(minWidth: 120),
+          child: payment.screenshotUrl != null
+              ? HoverWidget(
+                  onTap: () => _showProcessPaymentDialog(controller, payment),
+                  builder: (isHovered) {
+                    return AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
+                      transform: isHovered
+                          ? (Matrix4.identity()..scale(1.05))
+                          : Matrix4.identity(),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(4),
+                        border: isHovered
+                            ? Border.all(color: AppColors.primary, width: 1)
+                            : Border.all(color: Colors.transparent, width: 1),
+                      ),
+                      child: const Text(AppStrings.viewScreenshot,
+                          style: f12BoldPrimary),
+                    );
+                  },
+                )
+              : const Text('N/A'),
+        ),
+      ),
+      DataCell(
+        Container(
+          constraints: const BoxConstraints(minWidth: 180),
+          child: payment.status == 'pending_verification'
+              ? Row(
+                  children: [
+                    _buildActionButton(
+                        label: AppStrings.accept,
+                        color: AppColors.green,
+                        icon: Icons.check_circle_outline,
+                        onTap: () {
+                          if (payment.id != null) {
+                            controller.approvePayment(payment);
+                          }
+                        }),
+                    horizontalSpace10,
+                    _buildActionButton(
+                      label: AppStrings.reject,
+                      color: AppColors.red,
+                      icon: Icons.cancel_outlined,
                       onTap: () {
                         if (payment.id != null) {
-                          controller.approvePayment(payment);
+                          showRejectDialog(controller, payment.id!);
                         }
-                      }),
-                  horizontalSpace10,
-                  _buildActionButton(
-                    label: AppStrings.reject,
-                    color: AppColors.red,
-                    icon: Icons.cancel_outlined,
-                    onTap: () {
-                      if (payment.id != null) {
-                        showRejectDialog(controller, payment.id!);
-                      }
-                    },
+                      },
+                    ),
+                  ],
+                )
+              : Text(
+                  payment.status == 'verified'
+                      ? AppStrings.verified
+                      : AppStrings.rejected,
+                  style: TextStyle(
+                    color: payment.status == 'verified'
+                        ? AppColors.green
+                        : AppColors.red,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
                   ),
-                ],
-              )
-            : Text(
-                payment.status == 'verified'
-                    ? AppStrings.verified
-                    : AppStrings.rejected,
-                style: TextStyle(
-                  color: payment.status == 'verified'
-                      ? AppColors.green
-                      : AppColors.red,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 13,
                 ),
-              ),
+        ),
       ),
     ],
   );
