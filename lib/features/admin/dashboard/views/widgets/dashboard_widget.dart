@@ -10,9 +10,6 @@ import '../../../orders/controller/admin_order_controller.dart';
 class DashboardWidget extends GetView<DashboardController> {
   const DashboardWidget({super.key});
 
-  final String bannerImageUrl =
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBrsswSWK6sU0-Qczvehd0lz7Yoi_FBgU1HA&s';
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
