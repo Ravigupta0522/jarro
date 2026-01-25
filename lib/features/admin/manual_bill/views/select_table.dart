@@ -16,64 +16,66 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
 
       return Scaffold(
         backgroundColor: AppColors.white,
-        body: Stack(
-          children: [
-            Column(
-              children: [
-                if (Helpers.isDesktop)
-                  const AdminHeaderWidget(showBackButton: false),
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      _statusItem('available'),
-                      horizontalSpace16,
-                      _statusItem('occupied'),
-                      horizontalSpace16,
-                      _statusItem('reserved'),
-                    ],
+        body: LayoutBuilder(builder: (context, constraints) {
+          return Stack(
+            children: [
+              Column(
+                children: [
+                  if (Helpers.isDesktop)
+                    const AdminHeaderWidget(showBackButton: false),
+                  Padding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        _statusItem('available'),
+                        horizontalSpace16,
+                        _statusItem('occupied'),
+                        horizontalSpace16,
+                        _statusItem('reserved'),
+                      ],
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: Obx(() {
-                    if (controller.tableList.isEmpty) {
-                      return const Center(child: Text("No table found"));
-                    }
+                  Expanded(
+                    child: Obx(() {
+                      if (controller.tableList.isEmpty) {
+                        return const Center(child: Text("No table found"));
+                      }
 
-                    final cardWidth =
-                        Helpers.isMobile ? (Helpers.width - 48) / 2 : 180.0;
+                      final cardWidth =
+                          Helpers.isMobile ? (Helpers.width - 48) / 2 : 180.0;
 
-                    return SingleChildScrollView(
-                      padding: const EdgeInsets.all(16),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: Wrap(
-                          alignment: WrapAlignment.start,
-                          spacing: 16,
-                          runSpacing: 16,
-                          children: controller.tableList.map((table) {
-                            return ManualTableCard(
-                              table: table,
-                              width: cardWidth,
-                              onTap: () {
-                                controller.setSelectedTable(table);
+                      return SingleChildScrollView(
+                        padding: const EdgeInsets.all(16),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: Wrap(
+                            alignment: WrapAlignment.start,
+                            spacing: 16,
+                            runSpacing: 16,
+                            children: controller.tableList.map((table) {
+                              return ManualTableCard(
+                                table: table,
+                                width: cardWidth,
+                                onTap: () {
+                                  controller.setSelectedTable(table);
 
-                                Get.to(() => const ManualBillingMenuScreen());
-                              },
-                            );
-                          }).toList(),
+                                  Get.to(() => const ManualBillingMenuScreen());
+                                },
+                              );
+                            }).toList(),
+                          ),
                         ),
-                      ),
-                    );
-                  }),
-                ),
-              ],
-            ),
-            if (!isSubscribed) blurOverlay(),
-          ],
-        ),
+                      );
+                    }),
+                  ),
+                ],
+              ),
+              if (!isSubscribed) blurOverlay(),
+            ],
+          );
+        }),
       );
     });
   }

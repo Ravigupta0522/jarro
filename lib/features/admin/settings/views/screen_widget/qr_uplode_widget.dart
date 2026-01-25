@@ -9,12 +9,14 @@ class QrUploadWidget extends GetView<AdminProfileController> {
   Widget build(BuildContext context) {
     return AppScaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
-          Expanded(child: _buildBody()),
-        ],
-      ),
+      body: LayoutBuilder(builder: (context, constraints) {
+        return Column(
+          children: [
+            if (Helpers.isDesktop) const AdminHeaderWidget(),
+            Expanded(child: _buildBody()),
+          ],
+        );
+      }),
     );
   }
 

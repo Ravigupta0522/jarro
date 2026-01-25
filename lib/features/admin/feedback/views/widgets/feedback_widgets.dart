@@ -11,58 +11,61 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(showBackButton: false),
-          Expanded(
-            child: Column(
-              children: [
-                _buildStatsOverview(),
-                Expanded(
-                  child: Obx(() {
-                    if (controller.loading.value) {
-                      return _buildLoadingState();
-                    }
+      body: LayoutBuilder(builder: (context, constraints) {
+        return Column(
+          children: [
+            if (Helpers.isDesktop)
+              const AdminHeaderWidget(showBackButton: false),
+            Expanded(
+              child: Column(
+                children: [
+                  _buildStatsOverview(),
+                  Expanded(
+                    child: Obx(() {
+                      if (controller.loading.value) {
+                        return _buildLoadingState();
+                      }
 
-                    if (controller.feedbackList.isEmpty) {
-                      return _buildEmptyState();
-                    }
+                      if (controller.feedbackList.isEmpty) {
+                        return _buildEmptyState();
+                      }
 
-                    return RefreshIndicator(
-                      onRefresh: controller.getUserFeedback,
-                      color: AppColors.primary,
-                      child: ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
-                        itemCount: controller.feedbackList.length,
-                        separatorBuilder: (_, __) => verticalSpace20,
-                        itemBuilder: (context, index) {
-                          final feedback = controller.feedbackList[index];
-                          return _buildFeedbackCard(feedback, index);
+                      return RefreshIndicator(
+                        onRefresh: controller.getUserFeedback,
+                        color: AppColors.primary,
+                        child: ListView.separated(
+                          padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+                          itemCount: controller.feedbackList.length,
+                          separatorBuilder: (_, __) => verticalSpace20,
+                          itemBuilder: (context, index) {
+                            final feedback = controller.feedbackList[index];
+                            return _buildFeedbackCard(feedback, index);
+                          },
+                        ),
+                      );
+                    }),
+                  ),
+                  Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Obx(() {
+                      return CommonPaginationWidget(
+                        totalPage: controller.totalPage.value,
+                        currentPage: controller.currentPage.value,
+                        totalItem: controller.totalItem.value,
+                        onPageChanged: (page) {
+                          controller.currentPage.value = page;
+                          controller.getUserFeedback();
                         },
-                      ),
-                    );
-                  }),
-                ),
-                Align(
-                  alignment: Alignment.bottomLeft,
-                  child: Obx(() {
-                    return CommonPaginationWidget(
-                      totalPage: controller.totalPage.value,
-                      currentPage: controller.currentPage.value,
-                      totalItem: controller.totalItem.value,
-                      onPageChanged: (page) {
-                        controller.currentPage.value = page;
-                        controller.getUserFeedback();
-                      },
-                    );
-                  }),
-                ),
-                verticalSpace10,
-              ],
+                      );
+                    }),
+                  ),
+                  verticalSpace10,
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      }),
     );
   }
 

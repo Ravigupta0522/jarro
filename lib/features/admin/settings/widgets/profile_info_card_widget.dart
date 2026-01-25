@@ -15,61 +15,66 @@ class ProfileInformationWidgets extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMobile = !Helpers.isDesktop;
+    final authController = Get.find<AuthController>();
 
     return SettingsCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Restaurant Information',
-                style: isMobile ? f18BoldBlack : f20BoldBlack,
-              ),
-              IconButton(
-                onPressed: () {
-                  // Ensure controller is initialized lazily
-                  if (!Get.isRegistered<AdminProfileController>()) {
-                    Get.lazyPut<AdminProfileController>(
-                        () => AdminProfileController());
-                  }
-                  Get.to(() => const EditAdminInfoScreen());
-                },
-                icon: const Icon(Icons.edit_outlined),
-                color: AppColors.primary,
-                tooltip: 'Edit Profile',
-                iconSize: isMobile ? 20 : 24,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          _buildInfoRow(
-            icon: Icons.restaurant,
-            label: 'Restaurant Name',
-            value: loginResponse.restaurant?.name ?? 'N/A',
-          ),
-          Divider(height: isMobile ? 12 : 16),
-          _buildInfoRow(
-            icon: Icons.location_on_rounded,
-            label: 'Address',
-            value: loginResponse.restaurant?.address ?? 'N/A',
-          ),
-          Divider(height: isMobile ? 12 : 16),
-          _buildInfoRow(
-            icon: Icons.phone_rounded,
-            label: 'Phone',
-            value: loginResponse.restaurant?.phone ?? 'N/A',
-          ),
-          Divider(height: isMobile ? 12 : 16),
-          _buildInfoRow(
-            icon: Icons.calendar_today_rounded,
-            label: 'Plan End Date',
-            value: Helpers.format(
-                loginResponse.subscription?.endDate ?? DateTime.now()),
-          ),
-        ],
-      ),
+      child: Obx(() {
+        final restaurant = authController.restaurant.value;
+        final subscription = authController.subscriptionUser.value;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Restaurant Information',
+                  style: isMobile ? f18BoldBlack : f20BoldBlack,
+                ),
+                IconButton(
+                  onPressed: () {
+                    // Ensure controller is initialized lazily
+                    if (!Get.isRegistered<AdminProfileController>()) {
+                      Get.lazyPut<AdminProfileController>(
+                          () => AdminProfileController());
+                    }
+                    Get.to(() => const EditAdminInfoScreen());
+                  },
+                  icon: const Icon(Icons.edit_outlined),
+                  color: AppColors.primary,
+                  tooltip: 'Edit Profile',
+                  iconSize: isMobile ? 20 : 24,
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            _buildInfoRow(
+              icon: Icons.restaurant,
+              label: 'Restaurant Name',
+              value: restaurant?.name ?? 'N/A',
+            ),
+            Divider(height: isMobile ? 12 : 16),
+            _buildInfoRow(
+              icon: Icons.location_on_rounded,
+              label: 'Address',
+              value: restaurant?.address ?? 'N/A',
+            ),
+            Divider(height: isMobile ? 12 : 16),
+            _buildInfoRow(
+              icon: Icons.phone_rounded,
+              label: 'Phone',
+              value: restaurant?.phone ?? 'N/A',
+            ),
+            Divider(height: isMobile ? 12 : 16),
+            _buildInfoRow(
+              icon: Icons.calendar_today_rounded,
+              label: 'Plan End Date',
+              value: Helpers.format(subscription?.endDate ?? DateTime.now()),
+            ),
+          ],
+        );
+      }),
     );
   }
 

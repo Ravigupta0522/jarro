@@ -17,80 +17,85 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
       },
       child: AppScaffold(
         backgroundColor: AppColors.white,
-        body: Column(
-          children: [
-            if (Helpers.isDesktop) const AdminHeaderWidget(),
-            Expanded(
-              child: ListView(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.all(Helpers.isDesktop ? 32 : 20),
-                    child: AnimatedShimmer(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          topActionButtons(),
-                          verticalSpace15,
-                          // Form container with max width for better desktop layout
-                          ConstrainedBox(
-                            constraints: BoxConstraints(
-                              maxWidth:
-                                  Helpers.isDesktop ? 800 : double.infinity,
-                            ),
-                            child: Container(
-                              padding:
-                                  EdgeInsets.all(Helpers.isDesktop ? 32 : 20),
-                              decoration: BoxDecoration(
-                                color: AppColors.white,
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: AppColors.grey300,
-                                  width: 1,
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            return Column(
+              children: [
+                if (Helpers.isDesktop) const AdminHeaderWidget(),
+                Expanded(
+                  child: ListView(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.all(Helpers.isDesktop ? 32 : 20),
+                        child: AnimatedShimmer(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              topActionButtons(),
+                              verticalSpace15,
+                              // Form container with max width for better desktop layout
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxWidth:
+                                      Helpers.isDesktop ? 800 : double.infinity,
                                 ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.04),
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  // Category Name Field
-                                  nameTextfield(),
-                                  verticalSpace24,
-                                  // Image Picker
-                                  customFilePicker(),
-                                  verticalSpace30,
-                                  // Save/Update Button
-                                  SizedBox(
-                                    width: Helpers.isDesktop
-                                        ? 200
-                                        : double.infinity,
-                                    height: 45,
-                                    child: Obx(
-                                      () => PrimaryButton(
-                                        onPressed: onSave,
-                                        text: isEdit
-                                            ? AppStrings.update
-                                            : AppStrings.save,
-                                      ),
+                                child: Container(
+                                  padding: EdgeInsets.all(
+                                      Helpers.isDesktop ? 32 : 20),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.white,
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
+                                      color: AppColors.grey300,
+                                      width: 1,
                                     ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.04),
+                                        blurRadius: 10,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ],
                                   ),
-                                ],
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      // Category Name Field
+                                      nameTextfield(),
+                                      verticalSpace24,
+                                      // Image Picker
+                                      customFilePicker(),
+                                      verticalSpace30,
+                                      // Save/Update Button
+                                      SizedBox(
+                                        width: Helpers.isDesktop
+                                            ? 200
+                                            : double.infinity,
+                                        height: 45,
+                                        child: Obx(
+                                          () => PrimaryButton(
+                                            onPressed: onSave,
+                                            text: isEdit
+                                                ? AppStrings.update
+                                                : AppStrings.save,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
-                            ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-          ],
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

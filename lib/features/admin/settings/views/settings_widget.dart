@@ -35,70 +35,72 @@ class AdminSetting extends StatelessWidget {
           paymentSettings: paymentSettings,
         );
 
-        return Column(
-          children: [
-            if (Helpers.isDesktop)
-              const AdminHeaderWidget(
-                showBackButton: false,
-              ),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    // Cover Banner with Profile
-                    CoverBannerWidget(
-                      loginResponse: loginResponse,
-                    ),
-
-                    // Main Content
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: Helpers.isDesktop ? 40 : 16,
-                        vertical: 20,
+        return LayoutBuilder(builder: (context, constraints) {
+          return Column(
+            children: [
+              if (Helpers.isDesktop)
+                AdminHeaderWidget(
+                  showBackButton: false,
+                ),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      // Cover Banner with Profile
+                      CoverBannerWidget(
+                        loginResponse: loginResponse,
                       ),
-                      child: LayoutBuilder(
-                        builder: (context, constraints) {
-                          bool isWideScreen = constraints.maxWidth > 1000;
 
-                          if (isWideScreen) {
-                            // Two column layout for desktop
-                            return Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  flex: 2,
-                                  child: ProfileInformationWidgets(
+                      // Main Content
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: Helpers.isDesktop ? 40 : 16,
+                          vertical: 20,
+                        ),
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            bool isWideScreen = constraints.maxWidth > 1000;
+
+                            if (isWideScreen) {
+                              // Two column layout for desktop
+                              return Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(
+                                    flex: 2,
+                                    child: ProfileInformationWidgets(
+                                      loginResponse: loginResponse,
+                                    ),
+                                  ),
+                                  horizontalSpace20,
+                                  const Expanded(
+                                    flex: 3,
+                                    child: ActionCardsWidget(),
+                                  ),
+                                ],
+                              );
+                            } else {
+                              // Single column layout for mobile
+                              return Column(
+                                children: [
+                                  ProfileInformationWidgets(
                                     loginResponse: loginResponse,
                                   ),
-                                ),
-                                horizontalSpace20,
-                                const Expanded(
-                                  flex: 3,
-                                  child: ActionCardsWidget(),
-                                ),
-                              ],
-                            );
-                          } else {
-                            // Single column layout for mobile
-                            return Column(
-                              children: [
-                                ProfileInformationWidgets(
-                                  loginResponse: loginResponse,
-                                ),
-                                const SizedBox(height: 16),
-                                const ActionCardsWidget(),
-                              ],
-                            );
-                          }
-                        },
+                                  const SizedBox(height: 16),
+                                  const ActionCardsWidget(),
+                                ],
+                              );
+                            }
+                          },
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
-        );
+            ],
+          );
+        });
       }),
     );
   }

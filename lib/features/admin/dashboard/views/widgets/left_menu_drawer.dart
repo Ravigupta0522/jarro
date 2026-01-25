@@ -22,7 +22,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   const LeftMenuDrawer({super.key});
 
   bool isMobile(BuildContext context) {
-    return MediaQuery.of(context).size.width < 600; // <600px = Mobile
+    return Helpers.isMobile; // <700px = Mobile
   }
 
   @override
@@ -186,6 +186,9 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           () {
                             if (controller.selectedScreen() ==
                                 HomeScreenType.settings) {
+                              if (isMobile(context)) {
+                                Get.back();
+                              }
                               return;
                             }
 

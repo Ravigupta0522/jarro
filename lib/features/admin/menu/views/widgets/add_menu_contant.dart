@@ -13,29 +13,33 @@ class AddMenuContent extends GetView<AppMenuController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: ListView(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: AnimatedShimmer(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  _topActionButton(),
-                  verticalSpace20,
-                  _buildFormFields(context),
-                  verticalSpace20,
-                  const MenuVariantsWidget(), // variants section
-                  verticalSpace20,
-                  _buildImagePicker(),
-                  verticalSpace20,
-                  _saveMenuButton(),
-                ],
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return ListView(
+            children: [
+              if (Helpers.isDesktop) const AdminHeaderWidget(),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: AnimatedShimmer(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      _topActionButton(),
+                      verticalSpace20,
+                      _buildFormFields(context),
+                      verticalSpace20,
+                      const MenuVariantsWidget(), // variants section
+                      verticalSpace20,
+                      _buildImagePicker(),
+                      verticalSpace20,
+                      _saveMenuButton(),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }

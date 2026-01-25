@@ -27,44 +27,47 @@ class AdminInfoWidget extends StatelessWidget {
           return const Center(child: Text(AppStrings.noUserFound));
         }
 
-        return Column(
-          children: [
-            if (Helpers.isDesktop) const AdminHeaderWidget(),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.all(Helpers.isDesktop ? 40 : 16),
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    // Mobile Layout
-                    if (constraints.maxWidth < 900) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+        return LayoutBuilder(builder: (context, constraints) {
+          return Column(
+            children: [
+              if (Helpers.isDesktop) AdminHeaderWidget(),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.all(Helpers.isDesktop ? 40 : 16),
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      // Mobile Layout
+                      if (constraints.maxWidth < 900) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _buildUserCard(user, context),
+                            verticalSpace20,
+                            if (subscription != null)
+                              _buildSubscriptionCard(subscription),
+                          ],
+                        );
+                      }
+
+                      // Desktop Layout
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _buildUserCard(user, context),
-                          verticalSpace20,
-                          if (subscription != null)
-                            _buildSubscriptionCard(subscription),
+                          Expanded(child: _buildUserCard(user, context)),
+                          if (subscription != null) ...[
+                            horizontalSpace30,
+                            Expanded(
+                                child: _buildSubscriptionCard(subscription)),
+                          ],
                         ],
                       );
-                    }
-
-                    // Desktop Layout
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: _buildUserCard(user, context)),
-                        if (subscription != null) ...[
-                          horizontalSpace30,
-                          Expanded(child: _buildSubscriptionCard(subscription)),
-                        ],
-                      ],
-                    );
-                  },
+                    },
+                  ),
                 ),
               ),
-            ),
-          ],
-        );
+            ],
+          );
+        });
       }),
     );
   }

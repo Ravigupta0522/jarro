@@ -14,13 +14,17 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
   Widget build(BuildContext context) {
     return AppScaffold(
       backgroundColor: AppColors.white,
-      body: Column(
-        children: [
-          if (Helpers.isDesktop) const AdminHeaderWidget(),
-          Expanded(
-            child: _buildPreviewContent(context),
-          ),
-        ],
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return Column(
+            children: [
+              if (Helpers.isDesktop) const AdminHeaderWidget(),
+              Expanded(
+                child: _buildPreviewContent(context),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

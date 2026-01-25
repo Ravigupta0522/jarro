@@ -13,6 +13,25 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
     if (isMobile) {
       return Row(
         children: [
+          if (_shouldShowBackButton()) ...[
+            InkWell(
+              onTap: () {
+                if (Navigator.of(context).canPop()) {
+                  Navigator.of(context).pop();
+                } else {
+                  Get.back();
+                }
+              },
+              child: Container(
+                padding: const EdgeInsets.only(right: 12),
+                child: const Icon(
+                  Icons.arrow_back_ios_new,
+                  color: AppColors.primary,
+                  size: 20,
+                ),
+              ),
+            ),
+          ],
           Expanded(
             child: Obx(() => Text(
                   getHeaderText(),
@@ -85,8 +104,9 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
   }
 
   String getHeaderText() {
-    if (Helpers.isDesktop && controller.authController.restaurant() != null) {
-      return 'Welcome ${controller.authController.restaurant()?.name ?? ''}';
+    final authController = Get.find<AuthController>();
+    if (Helpers.isDesktop && authController.restaurant.value != null) {
+      return 'Welcome ${authController.restaurant.value?.name ?? ''}';
     }
 
     String text = '';
