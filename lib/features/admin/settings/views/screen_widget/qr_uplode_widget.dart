@@ -315,12 +315,19 @@ class QrUploadWidget extends GetView<AdminProfileController> {
               ],
             ),
             if (controller.chargesList.length > 1)
-              IconButton(
-                onPressed: () => controller.removeCharge(index),
-                icon: const Icon(Icons.delete, color: AppColors.red),
-                tooltip: 'Remove',
-                padding: const EdgeInsets.all(8),
-                constraints: const BoxConstraints(),
+              Column(
+                children: [
+                  const Text('',
+                      style: f12BoldGrey), // Empty space for alignment
+                  verticalSpace5,
+                  IconButton(
+                    onPressed: () => controller.removeCharge(index),
+                    icon: const Icon(Icons.delete, color: AppColors.red),
+                    tooltip: 'Remove',
+                    padding: const EdgeInsets.all(8),
+                    constraints: const BoxConstraints(),
+                  ),
+                ],
               ),
           ],
         ),
@@ -404,10 +411,17 @@ class QrUploadWidget extends GetView<AdminProfileController> {
               ],
             ),
             if (controller.chargesList.length > 1)
-              IconButton(
-                onPressed: () => controller.removeCharge(index),
-                icon: const Icon(Icons.delete, color: AppColors.red),
-                tooltip: 'Remove',
+              Column(
+                children: [
+                  const Text('',
+                      style: f12BoldGrey), // Empty space for alignment
+                  verticalSpace5,
+                  IconButton(
+                    onPressed: () => controller.removeCharge(index),
+                    icon: const Icon(Icons.delete, color: AppColors.red),
+                    tooltip: 'Remove',
+                  ),
+                ],
               ),
           ],
         ),

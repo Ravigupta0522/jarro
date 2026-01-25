@@ -74,9 +74,11 @@ class DashboardWidget extends GetView<DashboardController> {
                 ),
                 width: cardWidth,
                 onTap: () {
-                  Get.find<AdminOrderController>().fetchOrders();
+                  final orderController = Get.find<AdminOrderController>();
+                  orderController.selectedStatus.value = OrderStatus.pending;
+                  orderController.fetchOrders();
                   controller.selectedScreen(HomeScreenType.order);
-                  Get.to(
+                  Get.offAll(
                     () => const OrdersScreen(),
                     binding: BindingsBuilder.put(() => AdminOrderController()),
                   );
@@ -94,9 +96,11 @@ class DashboardWidget extends GetView<DashboardController> {
                 ),
                 width: cardWidth,
                 onTap: () {
-                  Get.find<AdminOrderController>().fetchOrders();
+                  final orderController = Get.find<AdminOrderController>();
+                  orderController.selectedStatus.value = OrderStatus.preparing;
+                  orderController.fetchOrders();
                   controller.selectedScreen(HomeScreenType.order);
-                  Get.to(
+                  Get.offAll(
                     () => const OrdersScreen(),
                     binding: BindingsBuilder.put(() => AdminOrderController()),
                   );
@@ -114,9 +118,11 @@ class DashboardWidget extends GetView<DashboardController> {
                 ),
                 width: cardWidth,
                 onTap: () {
-                  Get.find<AdminOrderController>().fetchOrders();
+                  final orderController = Get.find<AdminOrderController>();
+                  orderController.selectedStatus.value = OrderStatus.ready;
+                  orderController.fetchOrders();
                   controller.selectedScreen(HomeScreenType.order);
-                  Get.to(
+                  Get.offAll(
                     () => const OrdersScreen(),
                     binding: BindingsBuilder.put(() => AdminOrderController()),
                   );
@@ -134,9 +140,11 @@ class DashboardWidget extends GetView<DashboardController> {
                 ),
                 width: cardWidth,
                 onTap: () {
-                  Get.find<AdminOrderController>().fetchOrders();
+                  final orderController = Get.find<AdminOrderController>();
+                  orderController.selectedStatus.value = OrderStatus.delivered;
+                  orderController.fetchOrders();
                   controller.selectedScreen(HomeScreenType.order);
-                  Get.to(
+                  Get.offAll(
                     () => const OrdersScreen(),
                     binding: BindingsBuilder.put(() => AdminOrderController()),
                   );
@@ -154,9 +162,11 @@ class DashboardWidget extends GetView<DashboardController> {
                 ),
                 width: cardWidth,
                 onTap: () {
-                  Get.find<AdminOrderController>().fetchOrders();
+                  final orderController = Get.find<AdminOrderController>();
+                  orderController.selectedStatus.value = OrderStatus.completed;
+                  orderController.fetchOrders();
                   controller.selectedScreen(HomeScreenType.order);
-                  Get.to(
+                  Get.offAll(
                     () => const OrdersScreen(),
                     binding: BindingsBuilder.put(() => AdminOrderController()),
                   );
@@ -184,9 +194,11 @@ class DashboardWidget extends GetView<DashboardController> {
                 ),
                 width: 180,
                 onTap: () {
-                  Get.find<AdminOrderController>().fetchOrders();
+                  final orderController = Get.find<AdminOrderController>();
+                  orderController.selectedStatus.value = OrderStatus.pending;
+                  orderController.fetchOrders();
                   controller.selectedScreen(HomeScreenType.order);
-                  Get.to(
+                  Get.offAll(
                     () => const OrdersScreen(),
                     binding: BindingsBuilder.put(() => AdminOrderController()),
                   );
@@ -205,9 +217,11 @@ class DashboardWidget extends GetView<DashboardController> {
                 ),
                 width: 180,
                 onTap: () {
-                  Get.find<AdminOrderController>().fetchOrders();
+                  final orderController = Get.find<AdminOrderController>();
+                  orderController.selectedStatus.value = OrderStatus.preparing;
+                  orderController.fetchOrders();
                   controller.selectedScreen(HomeScreenType.order);
-                  Get.to(
+                  Get.offAll(
                     () => const OrdersScreen(),
                     binding: BindingsBuilder.put(() => AdminOrderController()),
                   );
@@ -229,9 +243,11 @@ class DashboardWidget extends GetView<DashboardController> {
                 ),
                 width: 180,
                 onTap: () {
-                  Get.find<AdminOrderController>().fetchOrders();
+                  final orderController = Get.find<AdminOrderController>();
+                  orderController.selectedStatus.value = OrderStatus.ready;
+                  orderController.fetchOrders();
                   controller.selectedScreen(HomeScreenType.order);
-                  Get.to(
+                  Get.offAll(
                     () => const OrdersScreen(),
                     binding: BindingsBuilder.put(() => AdminOrderController()),
                   );
@@ -253,9 +269,11 @@ class DashboardWidget extends GetView<DashboardController> {
                 ),
                 width: 180,
                 onTap: () {
-                  Get.find<AdminOrderController>().fetchOrders();
+                  final orderController = Get.find<AdminOrderController>();
+                  orderController.selectedStatus.value = OrderStatus.delivered;
+                  orderController.fetchOrders();
                   controller.selectedScreen(HomeScreenType.order);
-                  Get.to(
+                  Get.offAll(
                     () => const OrdersScreen(),
                     binding: BindingsBuilder.put(() => AdminOrderController()),
                   );
@@ -274,9 +292,11 @@ class DashboardWidget extends GetView<DashboardController> {
                 ),
                 width: 180,
                 onTap: () {
-                  Get.find<AdminOrderController>().fetchOrders();
+                  final orderController = Get.find<AdminOrderController>();
+                  orderController.selectedStatus.value = OrderStatus.completed;
+                  orderController.fetchOrders();
                   controller.selectedScreen(HomeScreenType.order);
-                  Get.to(
+                  Get.offAll(
                     () => const OrdersScreen(),
                     binding: BindingsBuilder.put(() => AdminOrderController()),
                   );
@@ -400,7 +420,7 @@ class DashboardWidget extends GetView<DashboardController> {
               borderColor: const Color(0xFFFF9800),
               onTap: () {
                 controller.selectedScreen(HomeScreenType.categories);
-                Get.to(
+                Get.offAll(
                   () => const CategoriesScreen(),
                   binding: BindingsBuilder.put(() => CategoriesController()),
                 );
@@ -417,7 +437,7 @@ class DashboardWidget extends GetView<DashboardController> {
                 menuController.getMenuList();
                 menuController.getCategoryList();
                 controller.selectedScreen(HomeScreenType.menu);
-                Get.to(
+                Get.offAll(
                   () => const AdminMenuScreen(),
                   binding: BindingsBuilder.put(() => AppMenuController()),
                 );
@@ -431,7 +451,7 @@ class DashboardWidget extends GetView<DashboardController> {
               borderColor: const Color(0xFF2196F3),
               onTap: () {
                 controller.selectedScreen(HomeScreenType.tables);
-                Get.to(
+                Get.offAll(
                   () => const TablesScreen(),
                   binding: BindingsBuilder.put(() => TablesController()),
                 );
