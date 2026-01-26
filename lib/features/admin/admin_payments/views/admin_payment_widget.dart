@@ -9,6 +9,12 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
 
   @override
   Widget build(BuildContext context) {
+    if (Helpers.isMobile) {
+      return Scaffold(
+        backgroundColor: AppColors.white,
+        body: _mobileLayout(),
+      );
+    }
     return Scaffold(
       backgroundColor: AppColors.white,
       body: LayoutBuilder(builder: (context, constraints) {
@@ -81,6 +87,214 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
           ],
         );
       }),
+    );
+  }
+
+  Widget _mobileLayout() {
+    return DefaultTabController(
+      length: 3,
+      child: Column(
+        children: [
+          Container(
+            color: Colors.white,
+            child: TabBar(
+              labelColor: AppColors.primary,
+              unselectedLabelColor: AppColors.grey,
+              indicatorColor: AppColors.primary,
+              indicatorSize: TabBarIndicatorSize.tab,
+              labelStyle: f14SemiboldBlack,
+              onTap: (index) {
+                switch (index) {
+                  case 0:
+                    controller.filterByStatus(PaymentStatus.pending);
+                    break;
+                  case 1:
+                    controller.filterByStatus(PaymentStatus.verified);
+                    break;
+                  case 2:
+                    controller.filterByStatus(PaymentStatus.rejected);
+                    break;
+                }
+              },
+              tabs: const [
+                Tab(text: "Pending"),
+                Tab(text: "Verified"),
+                Tab(text: "Rejected"),
+              ],
+            ),
+          ),
+          Expanded(
+            child: TabBarView(
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                _buildMobileList(), // Shared List View
+                _buildMobileList(),
+                _buildMobileList(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMobileList() {
+    return Obx(() {
+      if (controller.loading()) {
+        return const Center(
+            child: CircularProgressIndicator(color: AppColors.primary));
+      }
+
+      if (controller.paymentsList.isEmpty) {
+        return Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Image.asset(Assets.icons.emptyState.path, height: 150),
+              verticalSpace10,
+              Text(AppStrings.noPaymentsFound, style: f14RegularGrey),
+            ],
+          ),
+        );
+      }
+
+      return Column(
+        children: [
+          Expanded(
+            child: ListView.separated(
+              padding: const EdgeInsets.all(12),
+              itemCount: controller.paymentsList.length,
+              separatorBuilder: (context, index) => verticalSpace12,
+              itemBuilder: (context, index) {
+                final payment = controller.paymentsList[index];
+                return _mobilePaymentCard(payment);
+              },
+            ),
+          ),
+          buildPagination(controller),
+        ],
+      );
+    });
+  }
+
+  Widget _mobilePaymentCard(payment) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.grey200),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 5,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(payment.user?.name ?? 'N/A', style: f14BoldBlack),
+                  Text(payment.user?.mobile ?? 'N/A', style: f12RegularGrey),
+                ],
+              ),
+              buildStatusChip(payment.status),
+            ],
+          ),
+          const Divider(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text("Amount", style: f10RegularGrey),
+                  Text('₹${payment.amount ?? 0}', style: f14BoldPrimary),
+                ],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  const Text("Submitted On", style: f10RegularGrey),
+                  Text(
+                    payment.submittedAt != null
+                        ? Helpers.format(payment.submittedAt,
+                            pattern: 'dd MMM, hh:mm a')
+                        : 'N/A',
+                    style: f12SemiboldBlack,
+                  ),
+                ],
+              ),
+            ],
+          ),
+          if (payment.status == 'pending_verification' ||
+              payment.screenshotUrl != null) ...[
+            verticalSpace12,
+            Row(
+              children: [
+                if (payment.screenshotUrl != null)
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () =>
+                          showProcessPaymentDialog(controller, payment),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        side: const BorderSide(color: AppColors.primary),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8)),
+                      ),
+                      child:
+                          const Text('View Screenshot', style: f12BoldPrimary),
+                    ),
+                  ),
+                if (payment.status == 'pending_verification') ...[
+                  horizontalSpace10,
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        if (payment.id != null) {
+                          controller.approvePayment(payment);
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.green,
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8)),
+                      ),
+                      child: const Text('Approve', style: f12BoldWhite),
+                    ),
+                  ),
+                  horizontalSpace10,
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        if (payment.id != null) {
+                          showRejectDialog(controller, payment.id!);
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.red,
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8)),
+                      ),
+                      child: const Text('Reject', style: f12BoldWhite),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ]
+        ],
+      ),
     );
   }
 }

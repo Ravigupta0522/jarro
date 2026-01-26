@@ -124,7 +124,7 @@ DataRow _buildRow(
           constraints: const BoxConstraints(minWidth: 120),
           child: payment.screenshotUrl != null
               ? HoverWidget(
-                  onTap: () => _showProcessPaymentDialog(controller, payment),
+                  onTap: () => showProcessPaymentDialog(controller, payment),
                   builder: (isHovered) {
                     return AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
@@ -236,7 +236,7 @@ Widget _buildActionButton({
   );
 }
 
-void _showProcessPaymentDialog(
+void showProcessPaymentDialog(
     AdminPaymentsController controller, PaymentSubmission payment) {
   Get.dialog(
     ProcessPaymentDialog(
