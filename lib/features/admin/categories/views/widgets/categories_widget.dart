@@ -36,23 +36,34 @@ class CategoriesWidget extends GetView<CategoriesController> {
                             return AnimatedShimmer(
                               isLoading: controller.loading.value,
                               index: 0,
-                              child: Align(
-                                alignment: Alignment.topLeft,
-                                child: Wrap(
-                                  alignment: WrapAlignment.start,
-                                  runSpacing: 12,
-                                  spacing: 12,
-                                  children: controller.categories
-                                      .map((e) => CategoryCardWidget(
-                                            key: ValueKey(e.id), // ✅ IMPORTANT
-                                            width: Helpers.isMobile
-                                                ? double.infinity
-                                                : 280,
-                                            category: e,
-                                          ))
-                                      .toList(),
-                                ),
-                              ),
+                              child: LayoutBuilder(
+                                  builder: (context, constraints) {
+                                final isDesktop = constraints.maxWidth > 900;
+                                final isTablet = constraints.maxWidth > 600 &&
+                                    constraints.maxWidth <= 900;
+                                final double cardWidth = isDesktop
+                                    ? 280
+                                    : isTablet
+                                        ? (constraints.maxWidth - 12) /
+                                            2 // 2 columns
+                                        : constraints.maxWidth; // 1 column
+
+                                return Align(
+                                  alignment: Alignment.topLeft,
+                                  child: Wrap(
+                                    alignment: WrapAlignment.start,
+                                    runSpacing: 12,
+                                    spacing: 12,
+                                    children: controller.categories
+                                        .map((e) => CategoryCardWidget(
+                                              key: ValueKey(e.id),
+                                              width: cardWidth,
+                                              category: e,
+                                            ))
+                                        .toList(),
+                                  ),
+                                );
+                              }),
                             );
                           }
                         }),
