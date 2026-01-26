@@ -17,7 +17,7 @@ Widget content(AdminOrderController controller) {
       : Column(
           children: [
             _leftColumn(controller),
-            verticalSpace16,
+            verticalSpace12,
             _rightColumn(controller),
           ],
         );
@@ -25,11 +25,15 @@ Widget content(AdminOrderController controller) {
 
 // ===================== LEFT =====================
 Widget _leftColumn(AdminOrderController controller) {
+  final hasInstructions =
+      (controller.selectedOrder.value?.specialInstructions ?? '').isNotEmpty;
   return Column(
     children: [
       _orderItemsCard(controller),
-      verticalSpace12,
-      specialInstructionsCard(controller),
+      if (hasInstructions) ...[
+        verticalSpace12,
+        specialInstructionsCard(controller),
+      ],
     ],
   );
 }

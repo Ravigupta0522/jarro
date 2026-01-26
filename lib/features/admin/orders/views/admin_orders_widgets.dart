@@ -29,11 +29,13 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Obx(() {
-                          final counts = controller.orderCounts.value;
-                          if (counts == null) return const SizedBox.shrink();
-                          return orderMenuCard(counts);
-                        }),
+                        // Status cards hidden on mobile to save screen space
+                        if (!Helpers.isMobile)
+                          Obx(() {
+                            final counts = controller.orderCounts.value;
+                            if (counts == null) return const SizedBox.shrink();
+                            return orderMenuCard(counts);
+                          }),
                         verticalSpace10,
                         const OrderSearchBarWidget(),
                         verticalSpace10,

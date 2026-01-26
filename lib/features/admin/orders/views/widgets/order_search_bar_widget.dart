@@ -25,14 +25,15 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
   @override
   Widget build(BuildContext context) {
     super.build(context); // Required for AutomaticKeepAliveClientMixin
+    final spacing = Helpers.isMobile ? 6.0 : 10.0;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Row(
         children: [
           _searchField(),
-          horizontalSpace10,
+          SizedBox(width: spacing),
           _statusFilter(),
-          horizontalSpace10,
+          SizedBox(width: spacing),
           _dateRangeFilter(context),
         ],
       ),
@@ -122,7 +123,9 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       height: Helpers.isMobile ? 36 : 40,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: EdgeInsets.symmetric(
+        horizontal: Helpers.isMobile ? 8 : 12,
+      ),
       transform: isHovered
           ? (Matrix4.identity()..translate(0.0, -2.0, 0.0))
           : Matrix4.identity(),
@@ -144,14 +147,25 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: AppColors.primary),
-          horizontalSpace8,
-          Text(
-            text,
-            style: Helpers.isMobile ? f12RegularBlack : f14RegularBlack,
+          Icon(
+            icon,
+            color: AppColors.primary,
+            size: Helpers.isMobile ? 16 : 20,
           ),
-          horizontalSpace4,
-          Icon(trailingIcon, color: AppColors.primary),
+          SizedBox(width: Helpers.isMobile ? 4 : 8),
+          Flexible(
+            child: Text(
+              text,
+              style: Helpers.isMobile ? f12RegularBlack : f14RegularBlack,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          SizedBox(width: Helpers.isMobile ? 2 : 4),
+          Icon(
+            trailingIcon,
+            color: AppColors.primary,
+            size: Helpers.isMobile ? 18 : 24,
+          ),
         ],
       ),
     );

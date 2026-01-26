@@ -194,7 +194,7 @@ class AddTableContent extends GetView<TablesController> {
 
   AppTextField _pricePerHour() {
     return AppTextField(
-      titleText: 'Price Per Hour',
+      titleText: 'Price Per Hour (Optional)',
       isRequired: false,
       textInputAction: TextInputAction.next,
       hintText: 'Enter price per hour',
@@ -209,7 +209,7 @@ class AddTableContent extends GetView<TablesController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Amenities', style: f14BoldBlack),
+          const Text('Amenities (Optional)', style: f14BoldBlack),
           const SizedBox(height: 8),
           Obx(() => Wrap(
                 spacing: 8,
