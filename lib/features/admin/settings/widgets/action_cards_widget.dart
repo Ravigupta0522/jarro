@@ -24,42 +24,82 @@ class ActionCardsWidget extends StatelessWidget {
           crossAxisSpacing: isMobile ? 12 : 20,
           childAspectRatio: isMobile ? 1.45 : 2.5,
           children: [
-            SettingsActionCard(
-              icon: Icons.qr_code_2_rounded,
-              title: AppStrings.uploadQrAndUpiId,
-              description: 'Manage payment QR codes',
-              gradient: const LinearGradient(
-                colors: [AppColors.primary, AppColors.darkBlue],
-              ),
-              onTap: () => Get.to(() => const QrUploadWidget()),
-            ),
-            SettingsActionCard(
-              icon: Icons.support_agent_rounded,
-              title: AppStrings.customerSupport,
-              description: 'Get help and support',
-              gradient: const LinearGradient(
-                colors: [AppColors.green, AppColors.successGreen],
-              ),
-              onTap: () => Get.to(() => const AdminSupportScreen()),
-            ),
-            SettingsActionCard(
-              icon: Icons.person_rounded,
-              title: AppStrings.userDetails,
-              description: 'View and edit profile',
-              gradient: const LinearGradient(
-                colors: [AppColors.accentOrange, AppColors.orange],
-              ),
-              onTap: () => Get.to(() => const AdminInfoWidget()),
-            ),
-            SettingsActionCard(
-              icon: Icons.access_time_rounded,
-              title: 'Operating Hours',
-              description: 'Set business hours & logo',
-              gradient: const LinearGradient(
-                colors: [AppColors.accentPurple, AppColors.purple],
-              ),
-              onTap: () => Get.to(() => const OperatingHoursWidget()),
-            ),
+            isMobile
+                ? MobileSettingsActionCard(
+                    icon: Icons.qr_code_2_rounded,
+                    title: AppStrings.uploadQrAndUpiId,
+                    description: 'Manage payment QR codes',
+                    gradient: const LinearGradient(
+                      colors: [AppColors.primary, AppColors.darkBlue],
+                    ),
+                    onTap: () => Get.to(() => const QrUploadWidget()),
+                  )
+                : SettingsActionCard(
+                    icon: Icons.qr_code_2_rounded,
+                    title: AppStrings.uploadQrAndUpiId,
+                    description: 'Manage payment QR codes',
+                    gradient: const LinearGradient(
+                      colors: [AppColors.primary, AppColors.darkBlue],
+                    ),
+                    onTap: () => Get.to(() => const QrUploadWidget()),
+                  ),
+            isMobile
+                ? MobileSettingsActionCard(
+                    icon: Icons.support_agent_rounded,
+                    title: AppStrings.customerSupport,
+                    description: 'Get help and support',
+                    gradient: const LinearGradient(
+                      colors: [AppColors.green, AppColors.successGreen],
+                    ),
+                    onTap: () => Get.to(() => const AdminSupportScreen()),
+                  )
+                : SettingsActionCard(
+                    icon: Icons.support_agent_rounded,
+                    title: AppStrings.customerSupport,
+                    description: 'Get help and support',
+                    gradient: const LinearGradient(
+                      colors: [AppColors.green, AppColors.successGreen],
+                    ),
+                    onTap: () => Get.to(() => const AdminSupportScreen()),
+                  ),
+            isMobile
+                ? MobileSettingsActionCard(
+                    icon: Icons.person_rounded,
+                    title: AppStrings.userDetails,
+                    description: 'View and edit profile',
+                    gradient: const LinearGradient(
+                      colors: [AppColors.accentOrange, AppColors.orange],
+                    ),
+                    onTap: () => Get.to(() => const AdminInfoWidget()),
+                  )
+                : SettingsActionCard(
+                    icon: Icons.person_rounded,
+                    title: AppStrings.userDetails,
+                    description: 'View and edit profile',
+                    gradient: const LinearGradient(
+                      colors: [AppColors.accentOrange, AppColors.orange],
+                    ),
+                    onTap: () => Get.to(() => const AdminInfoWidget()),
+                  ),
+            isMobile
+                ? MobileSettingsActionCard(
+                    icon: Icons.access_time_rounded,
+                    title: 'Operating Hours',
+                    description: 'Set business hours & logo',
+                    gradient: const LinearGradient(
+                      colors: [AppColors.accentPurple, AppColors.purple],
+                    ),
+                    onTap: () => Get.to(() => const OperatingHoursWidget()),
+                  )
+                : SettingsActionCard(
+                    icon: Icons.access_time_rounded,
+                    title: 'Operating Hours',
+                    description: 'Set business hours & logo',
+                    gradient: const LinearGradient(
+                      colors: [AppColors.accentPurple, AppColors.purple],
+                    ),
+                    onTap: () => Get.to(() => const OperatingHoursWidget()),
+                  ),
           ],
         );
       },
