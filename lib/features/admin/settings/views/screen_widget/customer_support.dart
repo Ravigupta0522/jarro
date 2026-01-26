@@ -14,8 +14,34 @@ class AdminSupportScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDesktop = Helpers.isDesktop;
 
-    return AppScaffold(
+    return Scaffold(
       backgroundColor: AppColors.white,
+      appBar: !isDesktop
+          ? AppBar(
+              backgroundColor: AppColors.white,
+              elevation: 0,
+              leading: IconButton(
+                onPressed: () => Get.back(),
+                icon: const Icon(Icons.arrow_back, color: AppColors.primary),
+              ),
+              title: const Text(
+                "Settings and Preferences",
+                style: f16BoldGrey,
+              ),
+              centerTitle: true,
+              actions: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 16),
+                  child: CircleAvatar(
+                    radius: 16,
+                    backgroundColor: AppColors.primary.withOpacity(0.1),
+                    child: const Icon(Icons.person,
+                        color: AppColors.primary, size: 20),
+                  ),
+                ),
+              ],
+            )
+          : null,
       body: LayoutBuilder(builder: (context, constraints) {
         return Column(
           children: [
@@ -34,7 +60,7 @@ class AdminSupportScreen extends StatelessWidget {
                         // Header Section
                         _buildHeader(),
                         verticalSpace30,
-
+                        // ... rest of the content
                         // Contact Cards Section
                         if (isDesktop)
                           _buildDesktopContactCards()
@@ -62,16 +88,12 @@ class AdminSupportScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.primary,
-                    AppColors.primary.withOpacity(0.8),
-                  ],
-                ),
+                color: AppColors.primary,
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
@@ -84,7 +106,7 @@ class AdminSupportScreen extends StatelessWidget {
               child: const Icon(
                 Icons.support_agent_rounded,
                 color: AppColors.white,
-                size: 28,
+                size: 24,
               ),
             ),
             horizontalSpace16,
@@ -94,12 +116,12 @@ class AdminSupportScreen extends StatelessWidget {
                 children: [
                   Text(
                     AppStrings.customerSupport,
-                    style: f24BoldBlack,
+                    style: f20BoldBlack,
                   ),
                   SizedBox(height: 4),
                   Text(
                     'We\'re here to help you 24/7',
-                    style: f14RegularGrey,
+                    style: f12RegularGrey,
                   ),
                 ],
               ),
@@ -156,42 +178,59 @@ class AdminSupportScreen extends StatelessWidget {
   }
 
   Widget _buildMobileContactCards() {
-    return Column(
-      children: [
-        _buildContactCard(
-          icon: Icons.phone_rounded,
-          title: 'Phone Support',
-          subtitle: supportPhone,
-          description: 'Call us anytime for immediate assistance',
-          gradient: const LinearGradient(
-            colors: [AppColors.green, AppColors.successGreen],
+    return LayoutBuilder(builder: (context, constraints) {
+      final width = constraints.maxWidth;
+      // Calculate aspect ratio to maintain roughly 105px height
+      // itemWidth = (width - crossAxisSpacing) / 2
+      // aspectRatio = itemWidth / targetHeight
+      final itemWidth = (width - 12) / 2;
+      final targetHeight = 125.0;
+      final ratio = itemWidth / targetHeight;
+
+      return GridView.count(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        crossAxisCount: 2,
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
+        childAspectRatio: ratio,
+        children: [
+          _buildContactCard(
+            icon: Icons.phone_rounded,
+            title: 'Phone',
+            subtitle: supportPhone,
+            description: 'Call us anytime',
+            gradient: const LinearGradient(
+              colors: [AppColors.green, AppColors.successGreen],
+            ),
+            onTap: () => _makePhoneCall(),
+            isGrid: true,
           ),
-          onTap: () => _makePhoneCall(),
-        ),
-        verticalSpace16,
-        _buildContactCard(
-          icon: Icons.chat_bubble_rounded,
-          title: 'WhatsApp Chat',
-          subtitle: '+$whatsappNumber',
-          description: 'Quick responses via WhatsApp',
-          gradient: const LinearGradient(
-            colors: [Color(0xFF25D366), Color(0xFF128C7E)],
+          _buildContactCard(
+            icon: Icons.chat_bubble_rounded,
+            title: 'WhatsApp',
+            subtitle: 'Chat now',
+            description: 'Quick response',
+            gradient: const LinearGradient(
+              colors: [Color(0xFF25D366), Color(0xFF128C7E)],
+            ),
+            onTap: () => _openWhatsApp(),
+            isGrid: true,
           ),
-          onTap: () => _openWhatsApp(),
-        ),
-        verticalSpace16,
-        _buildContactCard(
-          icon: Icons.email_rounded,
-          title: 'Email Support',
-          subtitle: supportEmail,
-          description: 'Send us detailed queries',
-          gradient: const LinearGradient(
-            colors: [AppColors.primary, AppColors.darkBlue],
+          _buildContactCard(
+            icon: Icons.email_rounded,
+            title: 'Email',
+            subtitle: 'Send Mail',
+            description: 'Detailed queries',
+            gradient: const LinearGradient(
+              colors: [AppColors.primary, AppColors.darkBlue],
+            ),
+            onTap: () => _sendEmail(),
+            isGrid: true,
           ),
-          onTap: () => _sendEmail(),
-        ),
-      ],
-    );
+        ],
+      );
+    });
   }
 
   Widget _buildContactCard({
@@ -201,6 +240,7 @@ class AdminSupportScreen extends StatelessWidget {
     required String description,
     required Gradient gradient,
     required VoidCallback onTap,
+    bool isGrid = false,
   }) {
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -208,62 +248,126 @@ class AdminSupportScreen extends StatelessWidget {
         onTap: onTap,
         child: SettingsCard(
           borderWidth: 0,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      gradient: gradient,
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: gradient.colors.first.withOpacity(0.3),
-                          blurRadius: 8,
-                          offset: const Offset(0, 4),
+          child: isGrid
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(8), // Reduced padding
+                          decoration: BoxDecoration(
+                            gradient: gradient,
+                            borderRadius: BorderRadius.circular(8),
+                            boxShadow: [
+                              BoxShadow(
+                                color: gradient.colors.first.withOpacity(0.3),
+                                blurRadius: 4,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Icon(
+                            icon,
+                            color: AppColors.white,
+                            size: 18, // Reduced icon size
+                          ),
+                        ),
+                        const Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 12,
+                          color: AppColors.grey600,
                         ),
                       ],
                     ),
-                    child: Icon(
-                      icon,
-                      color: AppColors.white,
-                      size: 24,
-                    ),
-                  ),
-                  horizontalSpace12,
-                  Expanded(
-                    child: Column(
+                    const SizedBox(height: 4), // Reduced spacing
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           title,
-                          style: f16BoldBlack,
+                          style: f14BoldBlack,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: 2),
                         Text(
                           subtitle,
-                          style: f12RegularGrey,
+                          style: f10RegularGrey, // Smaller font
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          description,
+                          style: f10RegularGrey.copyWith(
+                              fontSize: 9), // Even smaller
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ),
-                  ),
-                  const Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 16,
-                    color: AppColors.grey600,
-                  ),
-                ],
-              ),
-              verticalSpace12,
-              Text(
-                description,
-                style: f14RegularGrey,
-              ),
-            ],
-          ),
+                  ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            gradient: gradient,
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                color: gradient.colors.first.withOpacity(0.3),
+                                blurRadius: 8,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: Icon(
+                            icon,
+                            color: AppColors.white,
+                            size: 24,
+                          ),
+                        ),
+                        horizontalSpace12,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                title,
+                                style: f16BoldBlack,
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                subtitle,
+                                style: f12RegularGrey,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 16,
+                          color: AppColors.grey600,
+                        ),
+                      ],
+                    ),
+                    verticalSpace12,
+                    Text(
+                      description,
+                      style: f14RegularGrey,
+                    ),
+                  ],
+                ),
         ),
       ),
     );
