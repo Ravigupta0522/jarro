@@ -43,6 +43,8 @@ class ManualBillController extends GetxController {
   RxDouble discountValue = 0.0.obs;
   RxString discountType = 'amount'.obs;
   RxString paymentMethod = 'Cash'.obs;
+  // Track active variant per item ID for UI display purposes
+  RxMap<String, MenuVariants> activeVariants = <String, MenuVariants>{}.obs;
 
   @override
   void onInit() {
@@ -79,7 +81,7 @@ class ManualBillController extends GetxController {
       loading(true);
       var res = await apiService.getMenuList(
         page: 1,
-        limit: 1000,
+        limit: 5000,
         categoryId: categoryId,
         isAvailable: true,
         query: searchQuery.value.isEmpty ? null : searchQuery.value,
@@ -295,6 +297,33 @@ class ManualBillController extends GetxController {
     searchQuery.value = '';
   }
 
+  void addOrIncrementVariant(MenuItem item, MenuVariants variant) {
+    // Update active variant display state
+    activeVariants[item.id ?? ""] = variant;
+
+    // Check if this specific variant is already in cart
+    final cartItem = cart.firstWhereOrNull(
+      (c) => c.id == item.id && c.variant?.label == variant.label,
+    );
+
+    if (cartItem != null) {
+      // If exact variant exists, just increment quantity
+      cartItem.quantity++;
+      cart.refresh();
+    } else {
+      // Add new item with selected variant
+      addItem(
+        MenuItem(
+          id: item.id,
+          name: item.name,
+          imageUrls: item.imageUrls,
+          variants: [variant],
+          categoryId: item.categoryId,
+        ),
+      );
+    }
+  }
+
   void showVariantSelection(MenuItem item, MenuVariants? currentVariant) {
     Get.bottomSheet(
       Container(
@@ -320,97 +349,75 @@ class ManualBillController extends GetxController {
                 ),
               ],
             ),
-            verticalSpace10,
-            Text(
-              item.name ?? "",
-              style: f16RegularGrey,
-            ),
             verticalSpace20,
-            ...?item.variants?.map((variant) {
-              final isSelected = currentVariant?.label == variant.label;
-
-              return GestureDetector(
-                onTap: () {
-                  // Check if this specific variant is already in cart
-                  final cartItem = cart.firstWhereOrNull(
-                    (c) => c.id == item.id && c.variant?.label == variant.label,
-                  );
-
-                  if (cartItem != null) {
-                    // If exact variant exists, just increment quantity
-                    cartItem.quantity++;
-                    cart.refresh();
-                  } else {
-                    // Add new item with selected variant
-                    addItem(
-                      MenuItem(
-                        id: item.id,
-                        name: item.name,
-                        imageUrls: item.imageUrls,
-                        variants: [variant],
-                        categoryId: item.categoryId,
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: item.variants!.map((variant) {
+                    final isSelected = currentVariant?.label == variant.label;
+                    return InkWell(
+                      onTap: () {
+                        addOrIncrementVariant(item, variant);
+                        Get.back();
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 12, horizontal: 16),
+                        margin: const EdgeInsets.only(bottom: 12),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppColors.primary.withOpacity(0.1)
+                              : Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: isSelected
+                                ? AppColors.primary
+                                : AppColors.grey.withOpacity(0.3),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  variant.label?.capitalizeFirstLetter() ?? "",
+                                  style: isSelected
+                                      ? f16BoldPrimary
+                                      : f16RegularBlack,
+                                ),
+                                if (variant.quantityDesc != null)
+                                  Text(
+                                    variant.quantityDesc!,
+                                    style: f12RegularGrey,
+                                  ),
+                              ],
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  "₹${variant.price?.toInt() ?? 0}",
+                                  style: f16BoldBlack,
+                                ),
+                                if (isSelected) ...[
+                                  horizontalSpace12,
+                                  const Icon(
+                                    Icons.check_circle_rounded,
+                                    color: AppColors.primary,
+                                    size: 20,
+                                  ),
+                                ]
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     );
-                  }
-
-                  Get.back();
-                },
-                child: Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? AppColors.primary.withOpacity(0.1)
-                        : Colors.grey.shade50,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color:
-                          isSelected ? AppColors.primary : Colors.grey.shade300,
-                      width: isSelected ? 2 : 1,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            variant.label?.capitalizeFirstLetter() ?? "",
-                            style: f16BoldBlack.copyWith(
-                              color:
-                                  isSelected ? AppColors.primary : Colors.black,
-                            ),
-                          ),
-                          if (variant.quantityDesc != null)
-                            Text(
-                              variant.quantityDesc!,
-                              style: f12RegularGrey,
-                            ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            "₹${variant.price?.toInt() ?? 0}",
-                            style: f16BoldPrimary,
-                          ),
-                          if (isSelected)
-                            const Padding(
-                              padding: EdgeInsets.only(left: 8),
-                              child: Icon(
-                                Icons.check_circle,
-                                color: AppColors.primary,
-                                size: 24,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ],
-                  ),
+                  }).toList(),
                 ),
-              );
-            }),
+              ),
+            ),
           ],
         ),
       ),
@@ -419,28 +426,9 @@ class ManualBillController extends GetxController {
   }
 
   void onAddButtonPressed(MenuItem item) {
-    if (item.variants != null && item.variants!.length > 1) {
-      showVariantSelection(item, item.variants?.first);
-    } else {
-      addItem(item);
-    }
-  }
-
-  void onVariantChipPressed(MenuItem item, MenuVariants? selectedVariant) {
-    if (item.variants != null && item.variants!.length > 1) {
-      showVariantSelection(item, selectedVariant);
-    }
-  }
-
-  void onCartVariantChange(CartMenuItem cartItem) {
-    final menuItem = menuList.firstWhereOrNull(
-      (m) => m.id == cartItem.id,
-    );
-    if (menuItem != null &&
-        menuItem.variants != null &&
-        menuItem.variants!.length > 1) {
-      showVariantSelection(menuItem, cartItem.variant);
-    }
+    // Default to first variant if simple add
+    // If complex selection is needed, UI should handle via dropdown
+    addItem(item);
   }
 
   void onProceedToBill() {

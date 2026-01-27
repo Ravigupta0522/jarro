@@ -98,52 +98,83 @@ class MobileCartScreen extends GetView<ManualBillController> {
 
                         // Variant Chip (if exists)
                         if (item.variant != null)
-                          HoverWidget(
-                            onTap: () => controller.onCartVariantChange(item),
-                            builder: (isHovered) {
+                          Builder(builder: (context) {
+                            final menuItem = controller.menuList
+                                .firstWhereOrNull((m) => m.id == item.id);
+                            final hasMultiple =
+                                (menuItem?.variants?.length ?? 0) > 1;
+
+                            if (!hasMultiple) {
+                              // Static display if no other variants
                               return Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: isHovered
-                                      ? AppColors.primary.withOpacity(0.2)
-                                      : AppColors.primary.withOpacity(0.1),
+                                  color: AppColors.primary.withOpacity(0.1),
                                   borderRadius: BorderRadius.circular(4),
                                   border: Border.all(
-                                    color: isHovered
-                                        ? AppColors.primary
-                                        : AppColors.primary.withOpacity(0.3),
+                                    color: AppColors.primary.withOpacity(0.3),
                                   ),
                                 ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      item.variant!.label!
-                                          .capitalizeFirstLetter(),
-                                      style: f12RegularGrey.copyWith(
-                                        color: AppColors.primary,
-                                        fontSize: 10,
-                                      ),
-                                    ),
-                                    horizontalSpace2,
-                                    if ((controller.menuList
-                                                .firstWhereOrNull(
-                                                    (m) => m.id == item.id)
-                                                ?.variants
-                                                ?.length ??
-                                            0) >
-                                        1)
-                                      const Icon(
-                                        Icons.arrow_drop_down,
-                                        size: 12,
-                                        color: AppColors.primary,
-                                      ),
-                                  ],
+                                child: Text(
+                                  item.variant!.label!.capitalizeFirstLetter(),
+                                  style: f12RegularGrey.copyWith(
+                                    color: AppColors.primary,
+                                    fontSize: 10,
+                                  ),
                                 ),
                               );
-                            },
-                          ),
+                            }
+
+                            return GestureDetector(
+                              onTap: () {
+                                if (menuItem != null) {
+                                  controller.showVariantSelection(
+                                      menuItem, item.variant);
+                                }
+                              },
+                              child: HoverWidget(
+                                builder: (isHovered) {
+                                  return Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 8, vertical: 3),
+                                    decoration: BoxDecoration(
+                                      color: isHovered
+                                          ? AppColors.primary.withOpacity(0.15)
+                                          : AppColors.primary.withOpacity(0.08),
+                                      borderRadius: BorderRadius.circular(6),
+                                      border: Border.all(
+                                        color: isHovered
+                                            ? AppColors.primary.withOpacity(0.5)
+                                            : AppColors.primary
+                                                .withOpacity(0.2),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          item.variant!.label!
+                                              .capitalizeFirstLetter(),
+                                          style: f12RegularGrey.copyWith(
+                                            color: AppColors.primary,
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                        horizontalSpace4,
+                                        const Icon(
+                                          Icons.keyboard_arrow_down_rounded,
+                                          size: 14,
+                                          color: AppColors.primary,
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                },
+                              ),
+                            );
+                          }),
                       ],
                     ),
                   ],
