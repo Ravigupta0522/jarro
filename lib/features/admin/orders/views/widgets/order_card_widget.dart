@@ -102,8 +102,8 @@ class OrderCard extends StatelessWidget {
                     ..translate(0.0, -8.0, 0.0)
                     ..scale(1.05))
                   : Matrix4.identity(),
-              width: 160,
-              padding: const EdgeInsets.all(16),
+              width: Helpers.isMobile ? 120 : 160,
+              padding: EdgeInsets.all(Helpers.isMobile ? 10 : 16),
               decoration: BoxDecoration(
                 color: isSelected
                     ? AppColors.primary.withOpacity(0.1)
@@ -148,6 +148,7 @@ class OrderCard extends StatelessWidget {
                     duration: const Duration(milliseconds: 300),
                     curve: Curves.easeInOut,
                     child: CircleAvatar(
+                      radius: Helpers.isMobile ? 16 : 20,
                       backgroundColor: color,
                       child: AnimatedRotation(
                         turns: isHovered ? 0.05 : 0.0,
@@ -157,18 +158,22 @@ class OrderCard extends StatelessWidget {
                           color: isHovered || isSelected
                               ? Colors.black87
                               : Colors.black54,
-                          size: isHovered ? 26 : 24,
+                          size: Helpers.isMobile
+                              ? (isHovered ? 18 : 16)
+                              : (isHovered ? 26 : 24),
                         ),
                       ),
                     ),
                   ),
-                  horizontalSpace12,
+                  SizedBox(width: Helpers.isMobile ? 8 : 12),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         title,
-                        style: f14RegularGrey.copyWith(
+                        style:
+                            (Helpers.isMobile ? f12RegularGrey : f14RegularGrey)
+                                .copyWith(
                           fontWeight:
                               isSelected ? FontWeight.w600 : FontWeight.normal,
                           color: isHovered || isSelected
@@ -178,8 +183,11 @@ class OrderCard extends StatelessWidget {
                       ),
                       AnimatedDefaultTextStyle(
                         duration: const Duration(milliseconds: 300),
-                        style: f20BoldBlack.copyWith(
-                          fontSize: isHovered ? 22 : 20,
+                        style: (Helpers.isMobile ? f16BoldBlack : f20BoldBlack)
+                            .copyWith(
+                          fontSize: Helpers.isMobile
+                              ? (isHovered ? 17 : 16)
+                              : (isHovered ? 22 : 20),
                           color:
                               isSelected ? AppColors.primary : AppColors.black,
                         ),

@@ -171,63 +171,77 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     if (!isRejecting) ...[
-                      OutlinedButton.icon(
-                        onPressed: () {
-                          setState(() {
-                            isRejecting = true;
-                          });
-                        },
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.red,
-                          side: const BorderSide(color: AppColors.red),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 12),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () {
+                            setState(() {
+                              isRejecting = true;
+                            });
+                          },
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.red,
+                            side: const BorderSide(color: AppColors.red),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                          ),
+                          icon: const Icon(Icons.close),
+                          label: const Text("Reject",
+                              overflow: TextOverflow.ellipsis),
                         ),
-                        icon: const Icon(Icons.close),
-                        label: const Text("Reject"),
                       ),
                       horizontalSpace10,
-                      ElevatedButton.icon(
-                        onPressed: () {
-                          if (widget.payment.id != null) {
-                            Get.back();
-                            widget.controller.approvePayment(widget.payment);
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.green,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 12),
+                      Expanded(
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            if (widget.payment.id != null) {
+                              Get.back();
+                              widget.controller.approvePayment(widget.payment);
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.green,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                          ),
+                          icon: const Icon(Icons.check),
+                          label: const Text(
+                            "Approve Payment",
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                        icon: const Icon(Icons.check),
-                        label: const Text("Approve Payment"),
                       ),
                     ] else ...[
-                      TextButton(
-                        onPressed: () {
-                          setState(() {
-                            isRejecting = false;
-                            reasonController.clear();
-                          });
-                        },
-                        child: const Text("Cancel Rejection"),
+                      Expanded(
+                        child: TextButton(
+                          onPressed: () {
+                            setState(() {
+                              isRejecting = false;
+                              reasonController.clear();
+                            });
+                          },
+                          child: const Text("Cancel",
+                              overflow: TextOverflow.ellipsis),
+                        ),
                       ),
                       horizontalSpace10,
-                      ElevatedButton(
-                        onPressed: () {
-                          if (reasonController.text.trim().isNotEmpty &&
-                              widget.payment.id != null) {
-                            Get.back();
-                            widget.controller.rejectPayment(widget.payment.id!,
-                                reasonController.text.trim());
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.red,
-                          foregroundColor: Colors.white,
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            if (reasonController.text.trim().isNotEmpty &&
+                                widget.payment.id != null) {
+                              Get.back();
+                              widget.controller.rejectPayment(
+                                  widget.payment.id!,
+                                  reasonController.text.trim());
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.red,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                          ),
+                          child: const Text("Confirm Reject",
+                              overflow: TextOverflow.ellipsis),
                         ),
-                        child: const Text("Confirm Reject"),
                       ),
                     ],
                   ],

@@ -26,12 +26,15 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   // ===================== BODY =====================
   Widget _body() {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+      padding: EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: Helpers.isMobile ? 12 : 24,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _headerCard(),
-          verticalSpace16,
+          verticalSpace12,
           content(controller),
         ],
       ),
@@ -50,29 +53,60 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Order ID + Date
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              RichText(
-                text: TextSpan(
+          Helpers.isMobile
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const TextSpan(text: 'Order #', style: f18BoldBlack),
-                    TextSpan(
-                      text: order?.orderNumber ?? '',
-                      style: f18BoldBlack.copyWith(color: AppColors.black54),
+                    RichText(
+                      text: TextSpan(
+                        children: [
+                          const TextSpan(text: 'Order #', style: f18BoldBlack),
+                          TextSpan(
+                            text: order?.orderNumber ?? '',
+                            style:
+                                f18BoldBlack.copyWith(color: AppColors.black54),
+                          ),
+                        ],
+                      ),
+                    ),
+                    verticalSpace8,
+                    Text(
+                      Helpers.format(
+                        order?.timeStamp?.orderedAt,
+                        pattern: "dd MMM yyyy · hh:mm a",
+                      ),
+                      style: f14RegularGrey,
+                    ),
+                  ],
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(
+                      child: RichText(
+                        text: TextSpan(
+                          children: [
+                            const TextSpan(
+                                text: 'Order #', style: f18BoldBlack),
+                            TextSpan(
+                              text: order?.orderNumber ?? '',
+                              style: f18BoldBlack.copyWith(
+                                  color: AppColors.black54),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    horizontalSpace12,
+                    Text(
+                      Helpers.format(
+                        order?.timeStamp?.orderedAt,
+                        pattern: "dd MMM yyyy · hh:mm a",
+                      ),
+                      style: f14RegularGrey,
                     ),
                   ],
                 ),
-              ),
-              Text(
-                Helpers.format(
-                  order?.timeStamp?.orderedAt,
-                  pattern: "dd MMM yyyy · hh:mm a",
-                ),
-                style: f14RegularGrey,
-              ),
-            ],
-          ),
 
           verticalSpace16,
 
@@ -94,16 +128,27 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                 )
               : Column(
                   children: [
-                    _statusCard(),
+                    Row(
+                      children: [
+                        Expanded(child: _statusCard()),
+                        horizontalSpace10,
+                        Expanded(child: _tableCard()),
+                      ],
+                    ),
                     verticalSpace10,
-                    _customerCard(),
-                    verticalSpace10,
-                    _tableCard(),
-                    verticalSpace10,
-                    _paymentCard(),
+                    Row(
+                      children: [
+                        Expanded(child: _paymentCard()),
+                        horizontalSpace10,
+                        Expanded(
+                            child: showGst
+                                ? _gstCard(gstNumber)
+                                : _customerCard()),
+                      ],
+                    ),
                     if (showGst) ...[
                       verticalSpace10,
-                      _gstCard(gstNumber),
+                      _customerCard(),
                     ],
                   ],
                 ),
@@ -126,7 +171,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
     }
 
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(Helpers.isMobile ? 8 : 12),
       decoration: BoxDecoration(
         color:
             isCompleted ? AppColors.green.withOpacity(0.1) : AppColors.grey100,
@@ -135,22 +180,26 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       child: Row(
         children: [
           CircleAvatar(
-            radius: 14,
+            radius: Helpers.isMobile ? 14 : 14,
             backgroundColor: isCompleted ? AppColors.green : AppColors.grey400,
-            child: const Icon(Icons.check, color: AppColors.white, size: 16),
+            child: Icon(Icons.check,
+                color: AppColors.white, size: Helpers.isMobile ? 16 : 16),
           ),
-          horizontalSpace10,
+          SizedBox(width: Helpers.isMobile ? 8 : 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Order Status', style: f12BoldGrey),
+                Text('Order Status',
+                    style: Helpers.isMobile ? f10RegularGrey : f12BoldGrey),
                 verticalSpace4,
                 Text(
                   getStatusDisplay(status),
-                  style: f14BoldBlack.copyWith(
+                  style:
+                      (Helpers.isMobile ? f12BoldBlack : f14BoldBlack).copyWith(
                     color: isCompleted ? AppColors.green : AppColors.black,
                   ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
@@ -197,7 +246,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
     final isPaid = paymentStatus.toLowerCase() == 'paid';
 
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(Helpers.isMobile ? 8 : 12),
       decoration: BoxDecoration(
         color: AppColors.grey100,
         borderRadius: BorderRadius.circular(10),
@@ -205,13 +254,20 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('Payment Details', style: f12BoldGrey),
-              verticalSpace4,
-              Text("₹ ${charges?.grandTotal ?? 0}", style: f18BoldBlack),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Payment Details',
+                    style: Helpers.isMobile ? f10RegularGrey : f12BoldGrey),
+                verticalSpace4,
+                Text(
+                  "₹ ${charges?.grandTotal ?? 0}",
+                  style: Helpers.isMobile ? f14BoldBlack : f18BoldBlack,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -221,7 +277,8 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
             ),
             child: Text(
               isPaid ? 'Paid' : 'Pending',
-              style: f12BoldWhite,
+              style:
+                  f12BoldWhite.copyWith(fontSize: Helpers.isMobile ? 10 : 12),
             ),
           ),
         ],
@@ -233,7 +290,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
   Widget _gstCard(String gstNumber) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(Helpers.isMobile ? 8 : 12),
       decoration: BoxDecoration(
         color: AppColors.grey100,
         borderRadius: BorderRadius.circular(10),
@@ -241,11 +298,14 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('GST Number', style: f12BoldGrey),
+          Text('GST Number',
+              style: Helpers.isMobile ? f10RegularGrey : f12BoldGrey),
           verticalSpace4,
           Text(
             gstNumber,
-            style: f18BoldBlack.copyWith(fontSize: 14),
+            style: Helpers.isMobile
+                ? f12BoldBlack
+                : f18BoldBlack.copyWith(fontSize: 14),
             overflow: TextOverflow.ellipsis,
           ),
         ],
