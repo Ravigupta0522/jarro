@@ -38,15 +38,13 @@ class CategoriesWidget extends GetView<CategoriesController> {
                               index: 0,
                               child: LayoutBuilder(
                                   builder: (context, constraints) {
-                                final isDesktop = constraints.maxWidth > 900;
-                                final isTablet = constraints.maxWidth > 600 &&
-                                    constraints.maxWidth <= 900;
-                                final double cardWidth = isDesktop
-                                    ? 280
-                                    : isTablet
-                                        ? (constraints.maxWidth - 12) /
-                                            2 // 2 columns
-                                        : constraints.maxWidth; // 1 column
+                                // Logic: < 750 -> 1 column (Mobile)
+                                // >= 750 -> Fixed card width 280 to allow auto-wrapping (2 cols, 3 cols etc)
+
+                                final double cardWidth =
+                                    constraints.maxWidth < 750
+                                        ? constraints.maxWidth
+                                        : 280;
 
                                 return Align(
                                   alignment: Alignment.topLeft,

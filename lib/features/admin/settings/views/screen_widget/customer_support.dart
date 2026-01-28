@@ -14,7 +14,7 @@ class AdminSupportScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDesktop = Helpers.isDesktop;
 
-    return Scaffold(
+    return AppScaffold(
       backgroundColor: AppColors.white,
       appBar: !isDesktop
           ? AppBar(
@@ -62,7 +62,7 @@ class AdminSupportScreen extends StatelessWidget {
                         verticalSpace30,
                         // ... rest of the content
                         // Contact Cards Section
-                        if (isDesktop)
+                        if (constraints.maxWidth > 1100)
                           _buildDesktopContactCards()
                         else
                           _buildMobileContactCards(),
@@ -184,7 +184,7 @@ class AdminSupportScreen extends StatelessWidget {
       // itemWidth = (width - crossAxisSpacing) / 2
       // aspectRatio = itemWidth / targetHeight
       final itemWidth = (width - 12) / 2;
-      final targetHeight = 125.0;
+      final targetHeight = 145.0;
       final ratio = itemWidth / targetHeight;
 
       return GridView.count(
