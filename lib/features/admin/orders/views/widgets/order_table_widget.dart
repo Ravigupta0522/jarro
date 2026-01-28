@@ -2,6 +2,8 @@
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/views/order_details/admin_order_details.dart';
+import 'package:vfoods/features/admin/menu/menu_controller.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/controller/user_order_controller.dart';
 
 import '../../../../../core/helpers/exports.dart';
 
@@ -126,6 +128,10 @@ class OrderTable extends GetView<AdminOrderController> {
       DataColumn(
           label: Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
+              child: Text("Due In", textAlign: TextAlign.center))),
+      DataColumn(
+          label: Padding(
+              padding: EdgeInsets.symmetric(vertical: 8),
               child: Text(AppStrings.actions, textAlign: TextAlign.center))),
     ];
   }
@@ -184,9 +190,102 @@ class OrderTable extends GetView<AdminOrderController> {
           child: Text(Helpers.timeAgo(order.timeStamp?.orderedAt),
               textAlign: TextAlign.center),
         )),
+        DataCell(Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+          child: _buildDueTime(order),
+        )),
         DataCell(_buildActions(order)),
       ],
     );
+  }
+
+  Widget _buildDueTime(AdminOrder order) {
+    // Return empty for final states or pending
+    if (order.status == OrderStatus.completed ||
+        order.status == OrderStatus.delivered ||
+        order.status == OrderStatus.cancelled ||
+        order.status == OrderStatus.pending) {
+      return const Text("-", textAlign: TextAlign.center);
+    }
+
+    // Try to get confirmation time, otherwise fall back to update time
+    DateTime? startTime;
+    final confirmedAt = order.timeStamp?.confirmedAt;
+
+    if (confirmedAt != null) {
+      if (confirmedAt is String) {
+        startTime = DateTime.tryParse(confirmedAt);
+      } else if (confirmedAt is DateTime) {
+        startTime = confirmedAt;
+      }
+    }
+
+    // Fallback if confirmedAt is issue
+    startTime ??= order.updatedAt ?? order.createdAt ?? DateTime.now();
+
+    // Dynamic duration based on items
+    final durationMinutes = _calculateOrderDuration(order);
+
+    final dueTime = startTime.add(Duration(minutes: durationMinutes));
+    final now = DateTime.now();
+    final difference = dueTime.difference(now);
+
+    final isOverdue = difference.isNegative;
+    final minutes = difference.inMinutes.abs();
+
+    if (minutes == 0 && !isOverdue) {
+      return Text(
+        "Due now",
+        style: f12BoldBlack.copyWith(color: AppColors.orange),
+        textAlign: TextAlign.center,
+      );
+    }
+
+    return Text(
+      isOverdue ? "Overdue ${minutes}m" : "In ${minutes}m",
+      style: f12BoldBlack.copyWith(
+        color: isOverdue ? AppColors.red : AppColors.green,
+      ),
+      textAlign: TextAlign.center,
+    );
+  }
+
+  int _calculateOrderDuration(AdminOrder order) {
+    if (order.items == null || order.items!.isEmpty) return 35;
+
+    int maxDuration = 0;
+    try {
+      // Check for Admin Menu Controller
+      if (Get.isRegistered<AppMenuController>()) {
+        final menuController = Get.find<AppMenuController>();
+        for (var item in order.items!) {
+          final menuItem = menuController.menuList
+              .firstWhereOrNull((e) => e.name == item.name);
+          if (menuItem != null && menuItem.preparationTime != null) {
+            if (menuItem.preparationTime! > maxDuration) {
+              maxDuration = menuItem.preparationTime!;
+            }
+          }
+        }
+      }
+      // Fallback: Check for User Order Controller
+      else if (Get.isRegistered<UserOrderController>()) {
+        final userOrderController = Get.find<UserOrderController>();
+        for (var item in order.items!) {
+          final menuItem = userOrderController.menuList
+              .firstWhereOrNull((e) => e.name == item.name);
+          if (menuItem != null && menuItem.preparationTime != null) {
+            if (menuItem.preparationTime! > maxDuration) {
+              maxDuration = menuItem.preparationTime!;
+            }
+          }
+        }
+      }
+    } catch (e) {
+      // safely ignore
+    }
+
+    return maxDuration > 0 ? maxDuration : 35; // Default to 35
   }
 
   /// Build order status chip only

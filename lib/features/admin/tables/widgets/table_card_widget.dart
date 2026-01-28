@@ -227,6 +227,10 @@ class TableCardWidget extends GetWidget<TablesController> {
 
   void _showQrCode() {
     final authController = Get.find<AuthController>();
+    // Ensure AdminProfileController is initialized for QR customization
+    if (!Get.isRegistered<AdminProfileController>()) {
+      Get.put(AdminProfileController());
+    }
 
     // Latest table data
     final latestTable = controller.tableList.firstWhereOrNull(
@@ -278,9 +282,8 @@ class TableCardWidget extends GetWidget<TablesController> {
                                           .customQrColor
                                           .value,
                                       Get.find<AdminProfileController>()
-                                          .customQrColor
-                                          .value
-                                          .withOpacity(0.8),
+                                          .customQrColorEnd
+                                          .value,
                                     ]
                                   : Get.find<AdminProfileController>()
                                           .qrGradients[
@@ -319,7 +322,8 @@ class TableCardWidget extends GetWidget<TablesController> {
 
                               // -------- Restaurant Name --------
                               Text(
-                                restaurant.name ?? AppStrings.restaurant,
+                                restaurant.name?.toTitleCase ??
+                                    AppStrings.restaurant,
                                 style: f18BoldWhite.copyWith(
                                   fontSize: isMobile ? 18 : 20,
                                   fontWeight: FontWeight.w600,
@@ -548,13 +552,17 @@ class TableCardWidget extends GetWidget<TablesController> {
   }
 
   void _showColorPickerDialog(BuildContext context) {
-    // Ensure AdminProfileController is found. It should satisfy as Get.put happens in TablesWidget.
-    // If not found, put it.
     if (!Get.isRegistered<AdminProfileController>()) {
       Get.put(AdminProfileController());
     }
     final adminProfileController = Get.find<AdminProfileController>();
-    Color pickerColor = adminProfileController.customQrColor.value;
+
+    // Local state for the dialog
+    final Rx<Color> startColor =
+        Rx<Color>(adminProfileController.customQrColor.value);
+    final Rx<Color> endColor =
+        Rx<Color>(adminProfileController.customQrColorEnd.value);
+    final RxBool isEditingStartColor = true.obs;
 
     Get.dialog(
       Dialog(
@@ -580,28 +588,101 @@ class TableCardWidget extends GetWidget<TablesController> {
             children: [
               // Title
               const Text(
-                'Pick a custom color',
+                'Custom Gradient',
                 style: f20BoldBlack,
                 textAlign: TextAlign.center,
               ),
 
               verticalSpace20,
 
+              // Color Selection Toggles
+              Obx(() => Row(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => isEditingStartColor.value = true,
+                          child: Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: isEditingStartColor.value
+                                  ? AppColors.primary.withOpacity(0.1)
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: isEditingStartColor.value
+                                    ? AppColors.primary
+                                    : AppColors.grey.withOpacity(0.3),
+                                width: isEditingStartColor.value ? 2 : 1,
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                const Text("Top Color", style: f14BoldBlack),
+                                verticalSpace8,
+                                CircleAvatar(
+                                  backgroundColor: startColor.value,
+                                  radius: 15,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      horizontalSpace12,
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => isEditingStartColor.value = false,
+                          child: Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: !isEditingStartColor.value
+                                  ? AppColors.primary.withOpacity(0.1)
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: !isEditingStartColor.value
+                                    ? AppColors.primary
+                                    : AppColors.grey.withOpacity(0.3),
+                                width: !isEditingStartColor.value ? 2 : 1,
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                const Text("Bottom Color", style: f14BoldBlack),
+                                verticalSpace8,
+                                CircleAvatar(
+                                  backgroundColor: endColor.value,
+                                  radius: 15,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  )),
+
+              verticalSpace20,
+
               // Color Picker
-              SingleChildScrollView(
-                child: ColorPicker(
-                  pickerColor: pickerColor,
-                  onColorChanged: (color) {
-                    pickerColor = color;
-                  },
-                  labelTypes: const [],
-                  pickerAreaHeightPercent: 0.7,
-                  enableAlpha: false,
-                  displayThumbColor: true,
-                  colorPickerWidth: 250,
-                  portraitOnly: true,
-                ),
-              ),
+              Obx(() => ColorPicker(
+                    pickerColor: isEditingStartColor.value
+                        ? startColor.value
+                        : endColor.value,
+                    onColorChanged: (color) {
+                      if (isEditingStartColor.value) {
+                        startColor.value = color;
+                      } else {
+                        endColor.value = color;
+                      }
+                    },
+                    labelTypes: const [],
+                    pickerAreaHeightPercent: 0.45,
+                    enableAlpha: false,
+                    displayThumbColor: true,
+                    colorPickerWidth: 260,
+                    portraitOnly: true,
+                  )),
 
               verticalSpace24,
 
@@ -627,7 +708,10 @@ class TableCardWidget extends GetWidget<TablesController> {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
-                        adminProfileController.setCustomQrColor(pickerColor);
+                        adminProfileController.setCustomQrColor(
+                          startColor.value,
+                          endColor.value,
+                        );
                         Get.back();
                       },
                       style: ElevatedButton.styleFrom(
@@ -638,7 +722,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text('Select', style: f14BoldWhite),
+                      child: const Text('Apply Gradient', style: f14BoldWhite),
                     ),
                   ),
                 ],

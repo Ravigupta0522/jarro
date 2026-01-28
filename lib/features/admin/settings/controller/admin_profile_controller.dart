@@ -81,6 +81,7 @@ class AdminProfileController extends GetxController {
   final RxInt selectedQrThemeIndex = 0.obs;
   // Custom Color - Default to primary
   final Rx<Color> customQrColor = AppColors.primary.obs;
+  final Rx<Color> customQrColorEnd = AppColors.primary.withOpacity(0.8).obs;
 
   final List<List<Color>> qrGradients = [
     // 1. Default Blue/Purple
@@ -102,11 +103,13 @@ class AdminProfileController extends GetxController {
     }
   }
 
-  void setCustomQrColor(Color color) {
-    customQrColor.value = color;
+  void setCustomQrColor(Color colorStart, Color colorEnd) {
+    customQrColor.value = colorStart;
+    customQrColorEnd.value = colorEnd;
     selectedQrThemeIndex.value = 999; // 999 indicates custom color
     GetStorage().write('selectedQrThemeIndex', 999);
-    GetStorage().write('customQrColor', color.value);
+    GetStorage().write('customQrColor', colorStart.value);
+    GetStorage().write('customQrColorEnd', colorEnd.value);
   }
 
   @override
@@ -114,9 +117,17 @@ class AdminProfileController extends GetxController {
     super.onInit();
     final savedIndex = GetStorage().read<int>('selectedQrThemeIndex');
     final savedColor = GetStorage().read<int>('customQrColor');
+    final savedColorEnd = GetStorage().read<int>('customQrColorEnd');
 
     if (savedColor != null) {
       customQrColor.value = Color(savedColor);
+    }
+
+    if (savedColorEnd != null) {
+      customQrColorEnd.value = Color(savedColorEnd);
+    } else if (savedColor != null) {
+      // valid fallback
+      customQrColorEnd.value = Color(savedColor).withOpacity(0.8);
     }
 
     if (savedIndex != null) {

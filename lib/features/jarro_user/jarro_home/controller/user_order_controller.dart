@@ -9,6 +9,7 @@ import 'package:vfoods/core/models/response_model/user_order/qr_info_response.da
 
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bottom_sheet.dart';
+import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
 
 class UserOrderController extends GetxController with WidgetsBindingObserver {
   final apiService = DioClient().apiService;
@@ -422,6 +423,9 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
       }
 
       menuCartList.clear();
+
+      // Navigate back to the previous screen (menu screen)
+      Get.back();
       menuList.refresh();
       orderHistoryController.getOrderHistory(
           restaurantId: qrInfoResponse.value?.table?.restaurant?.id);
@@ -437,6 +441,11 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
           mobile: userMobileController.text.trim(),
           name: userNameController.text.trim(),
         );
+      }
+
+      // Refresh Notifications
+      if (Get.isRegistered<NotificationController>()) {
+        Get.find<NotificationController>().refreshAll();
       }
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
