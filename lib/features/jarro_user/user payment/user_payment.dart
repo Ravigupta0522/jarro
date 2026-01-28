@@ -44,70 +44,84 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
   // -------------------- BODY --------------------
 
   Widget _buildBody() {
-    return Stack(
-      children: [
-        // Main scrollable content
-        SingleChildScrollView(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.only(
-                left: 20,
-                right: 20,
-                top: 20,
-                bottom: 100,
+    return Obx(() {
+      final qrImage =
+          controller.userOrderController.paymentSettings.value?.upiQrCodeUrl;
+      final upiId = controller.userOrderController.paymentSettings.value?.upiId;
+
+      // Check if payment settings are not available
+      final bool hasPaymentSettings = (qrImage != null && qrImage.isNotEmpty) ||
+          (upiId != null && upiId.isNotEmpty);
+
+      if (!hasPaymentSettings) {
+        return _buildCounterPaymentMessage();
+      }
+
+      return Stack(
+        children: [
+          // Main scrollable content
+          SingleChildScrollView(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.only(
+                  left: 20,
+                  right: 20,
+                  top: 20,
+                  bottom: 100,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    _buildRestaurantLogo(),
+                    verticalSpace5,
+                    _buildRestaurantName(),
+                    verticalSpace20,
+                    _buildTotalAmount(),
+                    verticalSpace5,
+                    _buildQrCodeCard(),
+                    verticalSpace20,
+                    _buildInstructions(),
+                    verticalSpace5,
+                    _buildPoweredBy(),
+                    verticalSpace20,
+                  ],
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  _buildRestaurantLogo(),
-                  verticalSpace5,
-                  _buildRestaurantName(),
-                  verticalSpace20,
-                  _buildTotalAmount(),
-                  verticalSpace5,
-                  _buildQrCodeCard(),
-                  verticalSpace20,
-                  _buildInstructions(),
-                  verticalSpace5,
-                  _buildPoweredBy(),
-                  verticalSpace20,
+            ),
+          ),
+          // Fixed submit button at bottom
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, -2),
+                  ),
                 ],
               ),
+              child: SafeArea(
+                child: _buildSubmitButton(),
+              ),
             ),
           ),
-        ),
-        // Fixed submit button at bottom
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 10,
-                  offset: const Offset(0, -2),
-                ),
-              ],
-            ),
+          // Share/Download button - positioned top-right
+          Positioned(
+            top: 16,
+            right: 16,
             child: SafeArea(
-              child: _buildSubmitButton(),
+              child: _buildShareButton(),
             ),
           ),
-        ),
-        // Share/Download button - positioned top-right
-        Positioned(
-          top: 16,
-          right: 16,
-          child: SafeArea(
-            child: _buildShareButton(),
-          ),
-        ),
-      ],
-    );
+        ],
+      );
+    });
   }
 
   Widget _buildShareButton() {
@@ -150,6 +164,68 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
         ),
       );
     });
+  }
+
+  // -------------------- COUNTER PAYMENT MESSAGE --------------------
+
+  Widget _buildCounterPaymentMessage() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _buildRestaurantLogo(),
+              verticalSpace20,
+              _buildRestaurantName(),
+
+              verticalSpace30,
+              // Total Amount
+              _buildTotalAmount(),
+
+              verticalSpace20,
+              // Instructions
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: AppColors.green.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: AppColors.green.withOpacity(0.3),
+                    width: 1,
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    const Icon(
+                      Icons.payment_rounded,
+                      size: 48,
+                      color: AppColors.green,
+                    ),
+                    verticalSpace12,
+                    const Text(
+                      'कृपया काउंटर पर जाकर भुगतान करें',
+                      style: f16BoldBlack,
+                      textAlign: TextAlign.center,
+                    ),
+                    verticalSpace8,
+                    const Text(
+                      'Please pay at the counter',
+                      style: f12BoldGrey,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
+              ),
+
+              verticalSpace20,
+              _buildPoweredBy(),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   // -------------------- RESTAURANT LOGO --------------------

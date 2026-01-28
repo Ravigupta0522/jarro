@@ -304,7 +304,10 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
   }
 
   void _showColorPickerDialog(BuildContext context) {
-    Color pickerColor = controller.customQrColor.value;
+    // Local state for the dialog
+    final Rx<Color> startColor = Rx<Color>(controller.customQrColor.value);
+    final Rx<Color> endColor = Rx<Color>(controller.customQrColorEnd.value);
+    final RxBool isEditingStartColor = true.obs;
 
     Get.dialog(
       Dialog(
@@ -330,26 +333,103 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             children: [
               // Title
               const Text(
-                'Pick a custom color',
+                'Custom Gradient',
                 style: f20BoldBlack,
                 textAlign: TextAlign.center,
               ),
 
               verticalSpace20,
 
+              // Color Selection Toggles
+              Obx(() => Row(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => isEditingStartColor.value = true,
+                          child: Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: isEditingStartColor.value
+                                  ? AppColors.primary.withOpacity(0.1)
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: isEditingStartColor.value
+                                    ? AppColors.primary
+                                    : AppColors.grey.withOpacity(0.3),
+                                width: isEditingStartColor.value ? 2 : 1,
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                const Text("Top Color", style: f14BoldBlack),
+                                verticalSpace8,
+                                CircleAvatar(
+                                  backgroundColor: startColor.value,
+                                  radius: 15,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      horizontalSpace12,
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => isEditingStartColor.value = false,
+                          child: Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: !isEditingStartColor.value
+                                  ? AppColors.primary.withOpacity(0.1)
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: !isEditingStartColor.value
+                                    ? AppColors.primary
+                                    : AppColors.grey.withOpacity(0.3),
+                                width: !isEditingStartColor.value ? 2 : 1,
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                const Text("Bottom Color", style: f14BoldBlack),
+                                verticalSpace8,
+                                CircleAvatar(
+                                  backgroundColor: endColor.value,
+                                  radius: 15,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  )),
+
+              verticalSpace20,
+
               // Color Picker
-              SingleChildScrollView(
-                child: ColorPicker(
-                  pickerColor: pickerColor,
-                  onColorChanged: (color) {
-                    pickerColor = color;
-                  },
-                  labelTypes: const [],
-                  pickerAreaHeightPercent: 0.7,
-                  enableAlpha: false,
-                  displayThumbColor: true,
-                  colorPickerWidth: 250,
-                  portraitOnly: true, // Force portrait to stack sliders below
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Obx(() => ColorPicker(
+                        pickerColor: isEditingStartColor.value
+                            ? startColor.value
+                            : endColor.value,
+                        onColorChanged: (color) {
+                          if (isEditingStartColor.value) {
+                            startColor.value = color;
+                          } else {
+                            endColor.value = color;
+                          }
+                        },
+                        labelTypes: const [],
+                        pickerAreaHeightPercent: 0.7,
+                        enableAlpha: false,
+                        displayThumbColor: true,
+                        colorPickerWidth: 250,
+                        portraitOnly: true,
+                      )),
                 ),
               ),
 
@@ -359,9 +439,28 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               Row(
                 children: [
                   Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Get.back(),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        side:
+                            BorderSide(color: AppColors.grey.withOpacity(0.3)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        foregroundColor: AppColors.black,
+                      ),
+                      child: const Text(AppStrings.cancel, style: f14BoldBlack),
+                    ),
+                  ),
+                  horizontalSpace12,
+                  Expanded(
                     child: ElevatedButton(
                       onPressed: () {
-                        controller.setCustomQrColor(pickerColor);
+                        controller.setCustomQrColor(
+                          startColor.value,
+                          endColor.value,
+                        );
                         Get.back();
                       },
                       style: ElevatedButton.styleFrom(
@@ -372,7 +471,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text('Select', style: f14BoldWhite),
+                      child: const Text('Apply Gradient', style: f14BoldWhite),
                     ),
                   ),
                 ],

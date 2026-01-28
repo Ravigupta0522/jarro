@@ -17,6 +17,7 @@ import 'package:vfoods/features/admin/admin_payments/controller/payments_control
 import '../../../../../core/helpers/exports.dart';
 import '../../../settings/controller/admin_profile_controller.dart';
 import '../../../analytics/analytics.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class LeftMenuDrawer extends GetWidget<DashboardController> {
   const LeftMenuDrawer({super.key});
@@ -45,7 +46,6 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 logo(),
-                verticalSpace15,
                 Expanded(
                   child: SingleChildScrollView(
                     child: Column(
@@ -231,12 +231,23 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
         Get.offAll(() => const AdminDashboardScreen());
       },
       child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Center(
-            child: Image.asset(
-              Assets.icons.dLogo.path,
-              height: 100,
-              fit: BoxFit.contain,
+            child: Text(
+              "JARRo",
+              style: GoogleFonts.righteous(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+                color: AppColors.white,
+                letterSpacing: 2,
+                shadows: [
+                  BoxShadow(
+                    color: AppColors.primary.withOpacity(0.6),
+                    blurRadius: 15,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
             ),
           )),
     );

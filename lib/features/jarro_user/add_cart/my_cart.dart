@@ -482,14 +482,18 @@ class MyCartScreen extends GetView<UserOrderController> {
           return;
         }
 
-        // If parent order ID exists, skip dialog and use saved details
-        if (controller.parentOrderId.value != null) {
-          // Auto-fill from storage
-          controller.userNameController.text =
-              StorageService().userFullName ?? '';
-          controller.userMobileController.text =
-              StorageService().userMobile ?? '';
+        // Auto-fill from storage
+        controller.userNameController.text =
+            StorageService().userFullName ?? '';
+        controller.userMobileController.text =
+            StorageService().userMobile ?? '';
 
+        final hasUserDetails =
+            controller.userMobileController.text.isNotEmpty &&
+                controller.userNameController.text.isNotEmpty;
+
+        // If parent order ID exists or we have user details, try to skip dialog
+        if (controller.parentOrderId.value != null || hasUserDetails) {
           // Validate that we have the required details
           if (controller.userNameController.text.isEmpty ||
               controller.userMobileController.text.isEmpty) {

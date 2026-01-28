@@ -6,6 +6,15 @@ extension StringExtensions on String? {
       this == null || this!.isEmpty || this!.trim().isEmpty;
 
   bool get isNotNullEmptyOrWhitespace => !isNullEmptyOrWhitespace;
+
+  String get toTitleCase {
+    if (isNullEmptyOrWhitespace) return "";
+    return this!.split(' ').map((word) {
+      if (word.isEmpty) return word;
+      if (word.length == 1) return word.toUpperCase();
+      return word[0].toUpperCase() + word.substring(1).toLowerCase();
+    }).join(' ');
+  }
 }
 
 extension CurrencyExtension on num? {
