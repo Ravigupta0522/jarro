@@ -28,8 +28,13 @@ class AppScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     isUserApp = Get.find<DashboardController>().prmData != null;
-    final isMainRoute =
-        AppConstants.mainRoutes.contains(Get.currentRoute.split('?').first);
+    final currentRoute = Get.currentRoute.split('?').first;
+
+    final isMainRoute = AppConstants.mainRoutes.any((route) {
+      return currentRoute == route ||
+          currentRoute.contains(route) ||
+          (route != '/' && route != '/home' && currentRoute.endsWith(route));
+    });
 
     return LayoutBuilder(
       builder: (context, constraints) {
