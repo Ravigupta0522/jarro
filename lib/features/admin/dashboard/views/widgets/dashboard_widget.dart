@@ -8,7 +8,8 @@ import '../../../categories/views/categories.dart';
 import '../../../orders/controller/admin_order_controller.dart';
 
 class DashboardWidget extends GetView<DashboardController> {
-  const DashboardWidget({super.key});
+  final bool isDesktop;
+  const DashboardWidget({super.key, this.isDesktop = false});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class DashboardWidget extends GetView<DashboardController> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Helpers.isDesktop
+            isDesktop
                 ? const AdminHeaderWidget(showBackButton: false)
                 : const SizedBox.shrink(),
             Expanded(
@@ -29,11 +30,11 @@ class DashboardWidget extends GetView<DashboardController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _ordersSection(),
-                    Helpers.isDesktop ? verticalSpace15 : verticalSpace20,
+                    isDesktop ? verticalSpace15 : verticalSpace20,
                     _buildSectionTitle("Inventory Snapshot"),
-                    Helpers.isDesktop ? verticalSpace10 : verticalSpace10,
+                    isDesktop ? verticalSpace10 : verticalSpace10,
                     _inventorySection(),
-                    Helpers.isDesktop ? verticalSpace15 : verticalSpace20,
+                    isDesktop ? verticalSpace15 : verticalSpace20,
                   ],
                 ),
               ),
@@ -56,7 +57,7 @@ class DashboardWidget extends GetView<DashboardController> {
       final counts = Get.find<AdminOrderController>().orderCounts.value;
 
       return LayoutBuilder(builder: (context, constraints) {
-        if (Helpers.isMobile) {
+        if (!isDesktop) {
           double cardWidth = (constraints.maxWidth - 16) / 2;
           return Wrap(
             spacing: 16,
@@ -177,10 +178,12 @@ class DashboardWidget extends GetView<DashboardController> {
         }
 
         // Desktop: Show as chain with arrows
-        return SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+        return Container(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.start,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: 16,
             children: [
               _buildOrderCard(
                 title: "Pending",
@@ -405,11 +408,10 @@ class DashboardWidget extends GetView<DashboardController> {
       final data = controller.inventoryData.value;
 
       return LayoutBuilder(builder: (context, constraints) {
-        double cardWidth =
-            Helpers.isMobile ? (constraints.maxWidth - 32) / 3 : 140;
+        double cardWidth = !isDesktop ? (constraints.maxWidth - 32) / 3 : 140;
 
         return Wrap(
-          spacing: Helpers.isMobile ? 12 : 16,
+          spacing: !isDesktop ? 12 : 16,
           runSpacing: 16,
           children: [
             _buildInventoryCard(

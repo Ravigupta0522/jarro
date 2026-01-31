@@ -10,7 +10,8 @@ class AdminDashboardScreen extends GetView<DashboardController> {
     return AppScaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return const DashboardWidget();
+          final isDesktop = constraints.maxWidth >= 700;
+          return DashboardWidget(isDesktop: isDesktop);
         },
       ),
     );

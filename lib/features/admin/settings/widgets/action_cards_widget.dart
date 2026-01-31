@@ -22,7 +22,7 @@ class ActionCardsWidget extends StatelessWidget {
           crossAxisCount: crossAxisCount,
           mainAxisSpacing: isMobile ? 12 : 20,
           crossAxisSpacing: isMobile ? 12 : 20,
-          childAspectRatio: isMobile ? 1.45 : 2.5,
+          childAspectRatio: isMobile ? 1.1 : 2.5,
           children: [
             isMobile
                 ? MobileSettingsActionCard(
