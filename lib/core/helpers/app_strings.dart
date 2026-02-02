@@ -23,6 +23,8 @@ class AppStrings {
   static const String deleteConfirmMessage = 'Are you sure you want to delete';
   static const String passwordChangedMessage =
       'Your Password changed successfully. Please Login with your new password. your new password is ';
+  static const String rememberMe = 'Remember me';
+  static const String appName = 'JARRo';
 
   // Forgot Password
   static const forgotPassword = 'Forgot Password?';
@@ -56,6 +58,15 @@ class AppStrings {
   static const enterOtp = "Enter OTP";
   static const submit = "Submit";
   static const save = "Save";
+
+  // Dashboard
+  static const String inventorySnapshot = 'Inventory Snapshot';
+  static const String complete = 'Complete';
+  static const String inKitchen = 'In Kitchen';
+  static const String beingMade = 'Being Made';
+  static const String toServe = 'To Serve';
+  static const String ready = 'Ready';
+  static const String delivered = 'Delivered';
   static const update = "Update";
 
   // Set New Password
@@ -92,6 +103,10 @@ class AppStrings {
   static const String categoryUploadGuidelines =
       'You can upload "png", "jpg", "jpeg" files.';
   static const String selectCategoryImage = 'Please select category image';
+  static const String active = 'Active';
+  static const String noCategoriesFound = 'No Categories Found';
+  static const String createFirstCategory =
+      'Create your first category to organize your menu items';
 
   //Tables Screen
   static const tableHeader = 'Tables';

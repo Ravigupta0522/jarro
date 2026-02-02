@@ -60,7 +60,7 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
                     ),
                     verticalSpace4,
                     Text(
-                      "${category.menuItemCount ?? 0} items",
+                      "${category.menuItemCount ?? 0} ${AppStrings.items.toLowerCase()}",
                       style: f14RegularGrey.copyWith(
                         fontSize: 13,
                         color: AppColors.grey600,
@@ -157,7 +157,7 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
         ),
         horizontalSpace5,
         Text(
-          isActive ? "Active" : "Inactive",
+          isActive ? AppStrings.active : AppStrings.inactive.capitalize!,
           style: f12RegularGrey,
         ),
       ],

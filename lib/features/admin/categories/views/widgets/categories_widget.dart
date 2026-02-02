@@ -28,9 +28,8 @@ class CategoriesWidget extends GetView<CategoriesController> {
                           if (controller.categories.isEmpty) {
                             return EmptyStateWidget(
                               imagePath: Assets.icons.emptyState.path,
-                              title: 'No Categories Found',
-                              subtitle:
-                                  'Create your first category to organize your menu items',
+                              title: AppStrings.noCategoriesFound,
+                              subtitle: AppStrings.createFirstCategory,
                             );
                           } else {
                             return AnimatedShimmer(
