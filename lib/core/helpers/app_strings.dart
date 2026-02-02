@@ -556,6 +556,40 @@ class AppStrings {
   static const String connectionError =
       "Connection error. Please check your internet and try again.";
 
+  // Analytics Screen - Additional Strings
+  static const String thisPeriod = "This Period";
+  static const String thisMonth = "This Month";
+  static const String thisYear = "This Year";
+  static const String timeBasedTrends = "Time-based Trends";
+  static const String menuPerformance = "Menu Performance";
+  static const String paymentFinancialInsights = "Payment & Financial Insights";
+  static const String businessHoursAnalysis = "Business Hours Analysis";
+  static const String orderStatus = "Order Status";
+  static const String paymentStatus = "Payment";
+  static const String revenueBreakdown = "Revenue Breakdown";
+  static const String subtotalLabel = "Subtotal";
+  static const String taxesLabel = "Taxes";
+  static const String serviceLabel = "Service";
+  static const String discountLabel = "Discount";
+  static const String topItem = "Top Item";
+  static const String avgValue = "Avg Value";
+  static const String noData = "No data";
+  static const String noItemsSoldYet = "No items sold yet";
+  static const String categoryPerformance = "Category Performance";
+  static const String sold = "Sold";
+  static const String revenueTrend = "Revenue Trend";
+  static const String orderTrends = "Order Trends";
+  static const String online = "Online";
+  static const String preparing = "Preparing";
+  static const String completed = "Completed";
+  static const String prep = "Prep";
+  static const String paid = "Paid";
+  static const String failed = "Failed";
+  static const String cancelled = "Cancelled";
+  static const String cr = "Cr";
+  static const String lakh = "L";
+  static const String thousand = "K";
+
   // image
   static const foodImageUrl =
       'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?cs=srgb&dl=pexels-chanwalrus-958545.jpg&fm=jpg';

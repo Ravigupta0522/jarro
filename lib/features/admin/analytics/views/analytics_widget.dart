@@ -2,6 +2,10 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/analytics/controller/analytics_controller.dart';
+import 'package:vfoods/features/admin/analytics/views/widgets/metric_card_widget.dart';
+import 'package:vfoods/features/admin/analytics/views/widgets/distribution_card_widget.dart';
+import 'package:vfoods/features/admin/analytics/views/widgets/revenue_breakdown_card_widget.dart';
+import 'package:vfoods/features/admin/analytics/views/widgets/top_selling_items_widget.dart';
 
 class AnalyticsWidget extends GetView<AnalyticsController> {
   const AnalyticsWidget({super.key});
@@ -34,7 +38,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
             topItems.isNotEmpty ? (topItems.first.itemName ?? 'N/A') : 'N/A';
 
         // Format period for display
-        String periodText = 'This Period';
+        String periodText = AppStrings.thisPeriod;
         if (period?.start != null && period?.end != null) {
           final start = period!.start!;
           final end = period.end!;
@@ -45,11 +49,11 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
               start.month == now.month &&
               start.day == 1 &&
               end.month == now.month) {
-            periodText = 'This Month';
+            periodText = AppStrings.thisMonth;
           } else if (start.year == now.year &&
               start.month == 1 &&
               end.month == 12) {
-            periodText = 'This Year';
+            periodText = AppStrings.thisYear;
           } else {
             periodText =
                 '${start.day}/${start.month} - ${end.day}/${end.month}';
@@ -94,7 +98,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                         const Padding(
                           padding: EdgeInsets.only(bottom: 12),
                           child: Text(
-                            'Time-based Trends',
+                            AppStrings.timeBasedTrends,
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -169,7 +173,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                         const Padding(
                           padding: EdgeInsets.only(bottom: 12),
                           child: Text(
-                            'Menu Performance',
+                            AppStrings.menuPerformance,
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -238,7 +242,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                         const Padding(
                           padding: EdgeInsets.only(bottom: 12),
                           child: Text(
-                            'Payment & Financial Insights',
+                            AppStrings.paymentFinancialInsights,
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -268,7 +272,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                         const Padding(
                           padding: EdgeInsets.only(bottom: 12),
                           child: Text(
-                            'Business Hours Analysis',
+                            AppStrings.businessHoursAnalysis,
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
@@ -443,7 +447,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
       runSpacing: 12,
       children: [
         _buildCompactMetricCard(
-          title: 'Revenue',
+          title: AppStrings.revenue,
           value: '₹${_formatNumber(totalRevenue)}',
           subtitle: periodText,
           change: revenueChange,
@@ -451,7 +455,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
           gradientColors: [const Color(0xFF667EEA), const Color(0xFF764BA2)],
         ),
         _buildCompactMetricCard(
-          title: 'Orders',
+          title: AppStrings.orders,
           value: totalOrders.toString(),
           subtitle: periodText,
           change: ordersChange,
@@ -459,7 +463,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
           gradientColors: [const Color(0xFF11998E), const Color(0xFF38EF7D)],
         ),
         _buildCompactMetricCard(
-          title: 'Avg Value',
+          title: AppStrings.avgValue,
           value: '₹${avgOrderValue.toStringAsFixed(0)}',
           subtitle: periodText,
           change: 0.0,
@@ -467,7 +471,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
           gradientColors: [const Color(0xFFFF6B6B), const Color(0xFFFFE66D)],
         ),
         _buildCompactMetricCard(
-          title: 'Top Item',
+          title: AppStrings.topItem,
           value: '₹${_formatNumber(topItemRevenue)}',
           subtitle: topItemName.length > 15
               ? '${topItemName.substring(0, 15)}...'
@@ -619,7 +623,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
       children: [
         // Order Status
         _buildCompactDistributionCard(
-          title: 'Order Status',
+          title: AppStrings.orderStatus,
           icon: LucideIcons.pieChart,
           items: statusDistribution.map((e) {
             return {
@@ -631,7 +635,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
         ),
         // Payment Status
         _buildCompactDistributionCard(
-          title: 'Payment',
+          title: AppStrings.paymentStatus,
           icon: LucideIcons.creditCard,
           items: paymentStatus.map((e) {
             return {
@@ -693,7 +697,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Text(
-                'No data',
+                AppStrings.noData,
                 style: TextStyle(color: Colors.grey.shade400, fontSize: 12),
               ),
             )
@@ -762,22 +766,22 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
   Widget _buildCompactRevenueCard(dynamic revenueBreakdown) {
     final items = [
       {
-        'label': 'Subtotal',
+        'label': AppStrings.subtotalLabel,
         'value': (revenueBreakdown.subTotal ?? 0).toDouble(),
         'color': const Color(0xFF3B82F6),
       },
       {
-        'label': 'Taxes',
+        'label': AppStrings.taxesLabel,
         'value': (revenueBreakdown.taxes ?? 0).toDouble(),
         'color': const Color(0xFFEF4444),
       },
       {
-        'label': 'Service',
+        'label': AppStrings.serviceLabel,
         'value': (revenueBreakdown.serviceCharge ?? 0).toDouble(),
         'color': const Color(0xFFF59E0B),
       },
       {
-        'label': 'Discount',
+        'label': AppStrings.discountLabel,
         'value': (revenueBreakdown.discount ?? 0).toDouble(),
         'color': const Color(0xFF10B981),
       },
@@ -805,7 +809,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
               Icon(LucideIcons.pieChart, size: 16, color: AppColors.primary),
               SizedBox(width: 8),
               Text(
-                'Revenue Breakdown',
+                AppStrings.revenueBreakdown,
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -884,7 +888,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
               Icon(LucideIcons.trophy, size: 16, color: Color(0xFFFFD700)),
               SizedBox(width: 8),
               Text(
-                'Top Selling Items',
+                AppStrings.topSellingItems,
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -899,7 +903,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
               padding: const EdgeInsets.symmetric(vertical: 20),
               child: Center(
                 child: Text(
-                  'No items sold yet',
+                  AppStrings.noItemsSoldYet,
                   style: TextStyle(
                     color: Colors.grey.shade400,
                     fontSize: 12,
@@ -913,7 +917,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
               final item = entry.value;
               return _buildCompactTopItemRow(
                 rank: index + 1,
-                name: item.itemName ?? 'Unknown',
+                name: item.itemName ?? AppStrings.unknown,
                 quantity: item.totalQuantity ?? 0,
                 revenue: (item.totalRevenue ?? 0).toDouble(),
               );
@@ -987,7 +991,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
           Row(
             children: [
               Text(
-                'Qty: ',
+                '${AppStrings.qty}: ',
                 style: TextStyle(
                   fontSize: 10,
                   color: Colors.grey.shade600,
@@ -1028,11 +1032,11 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
   // 🎨 Helper Methods
   String _formatNumber(double number) {
     if (number >= 10000000) {
-      return '${(number / 10000000).toStringAsFixed(1)}Cr';
+      return '${(number / 10000000).toStringAsFixed(1)}${AppStrings.cr}';
     } else if (number >= 100000) {
-      return '${(number / 100000).toStringAsFixed(1)}L';
+      return '${(number / 100000).toStringAsFixed(1)}${AppStrings.lakh}';
     } else if (number >= 1000) {
-      return '${(number / 1000).toStringAsFixed(1)}K';
+      return '${(number / 1000).toStringAsFixed(1)}${AppStrings.thousand}';
     }
     return number.toStringAsFixed(0);
   }
@@ -1043,8 +1047,8 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
         .map((word) => word[0].toUpperCase() + word.substring(1))
         .join(' ');
     // Shorten common statuses
-    if (formatted == 'Preparing') return 'Prep';
-    if (formatted == 'Completed') return 'Done';
+    if (formatted == AppStrings.preparing) return AppStrings.prep;
+    if (formatted == AppStrings.completed) return AppStrings.done;
     return formatted;
   }
 
@@ -1101,7 +1105,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
               Icon(LucideIcons.barChart3, size: 16, color: AppColors.primary),
               SizedBox(width: 8),
               Text(
-                'Category Performance',
+                AppStrings.categoryPerformance,
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -1127,7 +1131,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      category.categoryName ?? 'Unknown',
+                      category.categoryName ?? AppStrings.unknown,
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -1137,7 +1141,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                   Row(
                     children: [
                       Text(
-                        'Sold: ',
+                        '${AppStrings.sold}: ',
                         style: TextStyle(
                           fontSize: 10,
                           color: Colors.grey.shade600,
@@ -1166,7 +1170,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                   Row(
                     children: [
                       Text(
-                        'Revenue: ',
+                        '${AppStrings.revenue}: ',
                         style: TextStyle(
                           fontSize: 10,
                           color: Colors.grey.shade600,
@@ -1246,7 +1250,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                       size: 16, color: AppColors.primary),
                   SizedBox(width: 8),
                   Text(
-                    'Revenue Trend',
+                    AppStrings.revenueTrend,
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -1408,13 +1412,13 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
   String _formatPaymentMethod(String method) {
     switch (method.toLowerCase()) {
       case 'cash':
-        return 'Cash';
+        return AppStrings.cash;
       case 'upi':
-        return 'UPI';
+        return AppStrings.upi;
       case 'card':
-        return 'Card';
+        return AppStrings.card;
       case 'online':
-        return 'Online';
+        return AppStrings.online;
       default:
         return method.toUpperCase();
     }
@@ -1496,7 +1500,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                   Icon(LucideIcons.package, size: 16, color: AppColors.primary),
                   SizedBox(width: 8),
                   Text(
-                    'Order Trends',
+                    AppStrings.orderTrends,
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
