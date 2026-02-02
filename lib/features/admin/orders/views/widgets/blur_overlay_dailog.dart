@@ -75,14 +75,22 @@ Widget blurOverlay() {
                 // Company Info
                 Column(
                   children: [
-                    const Text(
+                    Text(
                       AppStrings.companyName,
-                      style: f16BoldBlack,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
+                      ),
                     ),
                     verticalSpace4,
-                    const Text(
+                    Text(
                       AppStrings.companyContact,
-                      style: f14BoldPrimary,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ],
                 ),

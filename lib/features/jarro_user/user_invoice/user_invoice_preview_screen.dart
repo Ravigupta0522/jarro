@@ -16,14 +16,14 @@ class UserInvoicePreviewScreen extends StatelessWidget {
     final invoice = invoiceResponse.data;
     if (invoice == null) {
       return AppScaffold(
-        appBar: const UserCommonAppBar(title: AppStrings.invoicePreview),
+        appBar: UserCommonAppBar(title: AppStrings.invoicePreview),
         body: _buildEmptyState(),
       );
     }
 
     return AppScaffold(
       backgroundColor: AppColors.white,
-      appBar: const UserCommonAppBar(title: AppStrings.invoicePreview),
+      appBar: UserCommonAppBar(title: AppStrings.invoicePreview),
       body: Column(
         children: [
           // Main Content - Direct widget preview (no PDF generation on load)
@@ -446,9 +446,9 @@ class UserInvoicePreviewScreen extends StatelessWidget {
               color: Colors.grey.shade400,
             ),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               AppStrings.noInvoiceFound,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),

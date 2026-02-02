@@ -67,14 +67,14 @@ class MyCartScreen extends GetView<UserOrderController> {
             repeat: true,
           ),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             AppStrings.yourBasketEmpty,
             style: f16BoldGrey,
           ),
           const SizedBox(height: 8),
           TextButton(
             onPressed: Get.back,
-            child: const Text(
+            child: Text(
               AppStrings.addSomeItems,
               style: f14RegularPrimary,
               textAlign: TextAlign.center,
@@ -529,7 +529,7 @@ class MyCartScreen extends GetView<UserOrderController> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text.rich(
+              Text.rich(
                 TextSpan(
                   children: [
                     TextSpan(text: AppStrings.enterYour),
@@ -602,7 +602,7 @@ class MyCartScreen extends GetView<UserOrderController> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(AppStrings.addInstructions, style: f18BoldBlack),
+            Text(AppStrings.addInstructions, style: f18BoldBlack),
             verticalSpace10,
             AppTextField(
               textEditingController: controller.instructionCntr,

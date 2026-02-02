@@ -96,7 +96,7 @@ class CreateInvoiceCharges extends GetView<AdminInvoiceController> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(AppStrings.discount, style: f14BoldBlack),
+        Text(AppStrings.discount, style: f14BoldBlack),
         Obx(() => Row(
               children: [
                 SizedBox(
@@ -183,7 +183,7 @@ class CreateInvoiceCharges extends GetView<AdminInvoiceController> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(AppStrings.grandTotal, style: f16BoldPrimary),
+        Text(AppStrings.grandTotal, style: f16BoldPrimary),
         Text(
           total?.toStringAsFixed(2) ?? '0',
           style: f16BoldPrimary,

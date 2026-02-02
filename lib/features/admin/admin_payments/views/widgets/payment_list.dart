@@ -60,7 +60,7 @@ Widget buildPaymentsList(AdminPaymentsController controller) {
 }
 
 List<DataColumn> _buildColumns(AdminPaymentsController controller) {
-  return const [
+  return [
     DataColumn(label: Text(AppStrings.customer)),
     DataColumn(label: Text(AppStrings.table)),
     DataColumn(label: Text(AppStrings.totalAmount)),
@@ -140,7 +140,7 @@ DataRow _buildRow(
                             ? Border.all(color: AppColors.primary, width: 1)
                             : Border.all(color: Colors.transparent, width: 1),
                       ),
-                      child: const Text(AppStrings.viewScreenshot,
+                      child: Text(AppStrings.viewScreenshot,
                           style: f12BoldPrimary),
                     );
                   },

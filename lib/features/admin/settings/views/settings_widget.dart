@@ -24,7 +24,7 @@ class AdminSetting extends StatelessWidget {
         final paymentSettings = authController.paymentSettings.value;
 
         if (user == null) {
-          return const Center(child: Text(AppStrings.noUserFound));
+          return Center(child: Text(AppStrings.noUserFound));
         }
 
         final loginResponse = LoginResponse(
@@ -73,7 +73,7 @@ class AdminSetting extends StatelessWidget {
                                     ),
                                   ),
                                   horizontalSpace20,
-                                  const Expanded(
+                                  Expanded(
                                     flex: 3,
                                     child: ActionCardsWidget(),
                                   ),
@@ -87,7 +87,7 @@ class AdminSetting extends StatelessWidget {
                                     loginResponse: loginResponse,
                                   ),
                                   const SizedBox(height: 16),
-                                  const ActionCardsWidget(),
+                                  ActionCardsWidget(),
                                 ],
                               );
                             }

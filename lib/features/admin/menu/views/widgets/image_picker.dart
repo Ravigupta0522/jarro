@@ -12,16 +12,16 @@ class CustomImagePicker extends StatefulWidget {
   final double pickerWidth;
   final bool isSingleSelection;
 
-  const CustomImagePicker({
+  CustomImagePicker({
     super.key,
     required this.existingImageUrls,
     required this.selectedImages,
     this.onImagesChanged,
-    this.title = AppStrings.uploadImages,
+    String? title,
     this.pickerHeight = 45,
     this.pickerWidth = double.infinity,
     this.isSingleSelection = false,
-  });
+  }) : title = title ?? AppStrings.uploadImages;
 
   @override
   State<CustomImagePicker> createState() => _CustomImagePickerState();
@@ -135,9 +135,9 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
                               size: 16,
                             ),
                             horizontalSpace6,
-                            const Text(
+                            Text(
                               AppStrings.chooseFile,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: AppColors.white,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,

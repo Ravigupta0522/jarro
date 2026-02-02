@@ -430,10 +430,14 @@ class ManualMenuCard extends StatelessWidget {
                   ]
                 : [],
           ),
-          child: const Center(
+          child: Center(
             child: Text(
               AppStrings.add,
-              style: f14BoldWhite,
+              style: const TextStyle(
+                color: AppColors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+              ),
             ),
           ),
         );

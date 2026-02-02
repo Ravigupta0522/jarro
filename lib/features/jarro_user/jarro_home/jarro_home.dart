@@ -330,7 +330,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
             repeat: true,
           ),
           verticalSpace15,
-          const Text(AppStrings.noMenuItemFound, style: f16BoldGrey),
+          Text(AppStrings.noMenuItemFound, style: f16BoldGrey),
         ],
       ),
     );

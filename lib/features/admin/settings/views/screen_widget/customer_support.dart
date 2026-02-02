@@ -110,7 +110,7 @@ class AdminSupportScreen extends StatelessWidget {
               ),
             ),
             horizontalSpace16,
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -118,8 +118,8 @@ class AdminSupportScreen extends StatelessWidget {
                     AppStrings.customerSupport,
                     style: f20BoldBlack,
                   ),
-                  SizedBox(height: 4),
-                  Text(
+                  const SizedBox(height: 4),
+                  const Text(
                     'We\'re here to help you 24/7',
                     style: f12RegularGrey,
                   ),
@@ -392,7 +392,7 @@ class AdminSupportScreen extends StatelessWidget {
               ),
             ),
             horizontalSpace12,
-            const Text(
+            Text(
               AppStrings.frequentlyAskedQuestions,
               style: f20BoldBlack,
             ),

@@ -200,7 +200,7 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(AppStrings.recommendations, style: f16BoldPrimary),
+          Text(AppStrings.recommendations, style: f16BoldPrimary),
           verticalSpace8,
           Container(
             width: double.infinity,
@@ -249,7 +249,7 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
   }
 
   Widget _buildFooterNotes() {
-    return const Wrap(
+    return Wrap(
       spacing: 30,
       runSpacing: 12,
       alignment: WrapAlignment.center,
@@ -380,8 +380,13 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                         decoration: TextDecoration.lineThrough,
                       ),
                     ),
-                    const TextSpan(
-                        text: AppStrings.slash, style: f12SemiboldGrey),
+                    TextSpan(
+                        text: AppStrings.slash,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.grey,
+                        )),
                     TextSpan(
                       text: widget.plan.duration ?? "",
                       style: f12RegularGrey.copyWith(
@@ -406,7 +411,13 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                       style:
                           f30BoldBlack.copyWith(color: AppColors.accentOrange),
                     ),
-                    const TextSpan(text: AppStrings.slash, style: f20BoldGrey),
+                    TextSpan(
+                        text: AppStrings.slash,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.grey,
+                        )),
                     TextSpan(
                       text: widget.plan.duration ?? "",
                       style: f14RegularGrey,

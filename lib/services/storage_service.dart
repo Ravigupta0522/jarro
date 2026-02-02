@@ -10,11 +10,16 @@ class StorageService {
   final String _userMobileKey = '_userMobile';
   final String _userFullNameKey = '_userFullName';
   final String _subscriptionKey = '_subscriptionKey';
+  final String _languageCodeKey = '_languageCodeKey';
   final storage = GetStorage();
 
   String? get accessToken => storage.read(_accessTokenKey) as String?;
 
   void setAccessToken(String token) => storage.write(_accessTokenKey, token);
+
+  String get languageCode => storage.read(_languageCodeKey) as String? ?? 'en';
+
+  void setLanguageCode(String code) => storage.write(_languageCodeKey, code);
 
   void setCredentials(List<String> cred) =>
       storage.write(_credentialsKey, cred);

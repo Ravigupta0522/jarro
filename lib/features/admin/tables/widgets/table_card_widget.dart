@@ -701,7 +701,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                         ),
                         foregroundColor: AppColors.black,
                       ),
-                      child: const Text(AppStrings.cancel, style: f14BoldBlack),
+                      child: Text(AppStrings.cancel, style: f14BoldBlack),
                     ),
                   ),
                   horizontalSpace12,

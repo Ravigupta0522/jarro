@@ -92,7 +92,7 @@ class OrderTable extends GetView<AdminOrderController> {
 
   /// Build table headers
   List<DataColumn> _buildColumns() {
-    return const [
+    return [
       DataColumn(
           label: Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
