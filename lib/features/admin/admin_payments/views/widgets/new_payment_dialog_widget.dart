@@ -69,7 +69,7 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
 
                         // 📝 Title
                         Text(
-                          "New Payment Submission",
+                          AppStrings.newPaymentSubmission,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 20,
@@ -89,25 +89,27 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                           child: Column(
                             children: [
                               _buildInfoRow(
-                                "Customer",
-                                widget.payment.user?.name ?? "Unknown",
+                                AppStrings.customer,
+                                widget.payment.user?.name ?? AppStrings.unknown,
                                 Icons.person,
                               ),
                               const Divider(height: 16),
                               _buildInfoRow(
-                                "Mobile",
-                                widget.payment.user?.mobile ?? "N/A",
+                                AppStrings.mobile,
+                                widget.payment.user?.mobile ??
+                                    AppStrings.notAvailable,
                                 Icons.phone,
                               ),
                               const Divider(height: 16),
                               _buildInfoRow(
-                                "Table",
-                                widget.payment.tableId?.tableNumber ?? "N/A",
+                                AppStrings.table,
+                                widget.payment.tableId?.tableNumber ??
+                                    AppStrings.notAvailable,
                                 Icons.table_restaurant,
                               ),
                               const Divider(height: 16),
                               _buildInfoRow(
-                                "Amount",
+                                AppStrings.amount,
                                 "₹${widget.payment.amount ?? 0}",
                                 Icons.currency_rupee,
                                 valueColor: AppColors.green,
@@ -125,7 +127,7 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
-                                "Payment Screenshot",
+                                AppStrings.paymentScreenshot,
                                 style: f16BoldBlack,
                               ),
                               const SizedBox(height: 8),
@@ -172,7 +174,7 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
-                                "Comments",
+                                AppStrings.comments,
                                 style: f16BoldBlack,
                               ),
                               const SizedBox(height: 8),
@@ -215,7 +217,7 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                           await Get.find<AdminPaymentsController>()
                               .approvePayment(widget.payment);
                         },
-                        text: "Accept",
+                        text: AppStrings.accept,
                       ),
                     ),
                     horizontalSpace10,
@@ -226,7 +228,7 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                         onPressed: () {
                           _showRejectionDialog();
                         },
-                        text: "Reject",
+                        text: AppStrings.reject,
                       ),
                     ),
                   ],
@@ -280,7 +282,7 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Reject Payment",
+                  AppStrings.rejectPayment,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -289,7 +291,7 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                 ),
                 const SizedBox(height: 15),
                 const Text(
-                  "Please provide a reason for rejection:",
+                  AppStrings.pleaseProvideReasonForRejection,
                   style: f14RegularGrey,
                 ),
                 const SizedBox(height: 10),
@@ -297,7 +299,7 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                   controller: _rejectionReasonController,
                   maxLines: 3,
                   decoration: InputDecoration(
-                    hintText: "Enter rejection reason...",
+                    hintText: AppStrings.enterRejectionReason,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -319,7 +321,7 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Text("Cancel"),
+                        child: const Text(AppStrings.cancel),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -329,7 +331,7 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                         onPressed: () {
                           if (_rejectionReasonController.text.trim().isEmpty) {
                             Helpers.showSnackBar(
-                                "Please provide a rejection reason");
+                                AppStrings.pleaseProvideRejectionReason);
                             return;
                           }
                           Get.back(); // Close rejection dialog
@@ -339,7 +341,7 @@ class _NewPaymentDialogWidgetState extends State<NewPaymentDialogWidget> {
                             _rejectionReasonController.text.trim(),
                           );
                         },
-                        text: "Reject",
+                        text: AppStrings.reject,
                       ),
                     ),
                   ],

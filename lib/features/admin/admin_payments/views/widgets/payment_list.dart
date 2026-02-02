@@ -82,8 +82,10 @@ DataRow _buildRow(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(payment.user?.name ?? 'N/A', style: f14SemiboldBlack),
-              Text(payment.user?.mobile ?? 'N/A', style: f12RegularGrey),
+              Text(payment.user?.name ?? AppStrings.notAvailable,
+                  style: f14SemiboldBlack),
+              Text(payment.user?.mobile ?? AppStrings.notAvailable,
+                  style: f12RegularGrey),
             ],
           ),
         ),
@@ -91,7 +93,7 @@ DataRow _buildRow(
       DataCell(
         Container(
           constraints: const BoxConstraints(minWidth: 60),
-          child: Text(payment.tableId?.tableNumber ?? 'N/A'),
+          child: Text(payment.tableId?.tableNumber ?? AppStrings.notAvailable),
         ),
       ),
       DataCell(
@@ -107,7 +109,7 @@ DataRow _buildRow(
             payment.submittedAt != null
                 ? Helpers.format(payment.submittedAt,
                     pattern: 'dd MMM yyyy, hh:mm a')
-                : 'N/A',
+                : AppStrings.notAvailable,
             overflow: TextOverflow.visible,
             softWrap: true,
           ),
@@ -145,13 +147,13 @@ DataRow _buildRow(
                     );
                   },
                 )
-              : const Text('N/A'),
+              : const Text(AppStrings.notAvailable),
         ),
       ),
       DataCell(
         Container(
           constraints: const BoxConstraints(minWidth: 180),
-          child: payment.status == 'pending_verification'
+          child: payment.status == AppStrings.statusPendingVerification
               ? Row(
                   children: [
                     _buildActionButton(
@@ -177,11 +179,11 @@ DataRow _buildRow(
                   ],
                 )
               : Text(
-                  payment.status == 'verified'
+                  payment.status == AppStrings.statusVerified
                       ? AppStrings.verified
                       : AppStrings.rejected,
                   style: TextStyle(
-                    color: payment.status == 'verified'
+                    color: payment.status == AppStrings.statusVerified
                         ? AppColors.green
                         : AppColors.red,
                     fontWeight: FontWeight.w600,
@@ -259,13 +261,14 @@ void showRejectDialog(AdminPaymentsController controller, String paymentId) {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text("Reject Payment", style: f18BoldBlack),
+            const Text(AppStrings.rejectPayment, style: f18BoldBlack),
             verticalSpace10,
-            const Text("Enter reason for rejection:", style: f14RegularGrey),
+            const Text(AppStrings.enterReasonForRejection,
+                style: f14RegularGrey),
             verticalSpace10,
             AppTextField(
               textEditingController: reasonController,
-              hintText: "Reason...",
+              hintText: AppStrings.reasonHint,
               maxLines: 3,
               isRequired: false,
             ),
@@ -275,7 +278,7 @@ void showRejectDialog(AdminPaymentsController controller, String paymentId) {
               children: [
                 TextButton(
                   onPressed: () => Get.back(),
-                  child: const Text("Cancel"),
+                  child: const Text(AppStrings.cancel),
                 ),
                 horizontalSpace10,
                 ElevatedButton(
@@ -289,12 +292,13 @@ void showRejectDialog(AdminPaymentsController controller, String paymentId) {
                       controller.rejectPayment(
                           paymentId, reasonController.text.trim());
                     } else {
-                      Get.snackbar("Error", "Please enter a reason",
+                      Get.snackbar(
+                          AppStrings.error, AppStrings.pleaseEnterAReason,
                           backgroundColor: AppColors.red,
                           colorText: Colors.white);
                     }
                   },
-                  child: const Text("Reject",
+                  child: const Text(AppStrings.reject,
                       style: TextStyle(color: Colors.white)),
                 ),
               ],

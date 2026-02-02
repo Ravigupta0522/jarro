@@ -8,17 +8,17 @@ Widget buildStatusChip(String? status) {
   String displayText;
 
   switch (status) {
-    case 'pending_verification':
+    case AppStrings.statusPendingVerification:
       bgColor = AppColors.orange.withOpacity(0.1);
       textColor = AppColors.orange;
       displayText = AppStrings.pendingVerification;
       break;
-    case 'verified':
+    case AppStrings.statusVerified:
       bgColor = AppColors.green.withOpacity(0.1);
       textColor = AppColors.green;
       displayText = AppStrings.verified;
       break;
-    case 'rejected':
+    case AppStrings.statusRejected:
       bgColor = AppColors.red.withOpacity(0.1);
       textColor = AppColors.red;
       displayText = AppStrings.rejected;
@@ -26,7 +26,7 @@ Widget buildStatusChip(String? status) {
     default:
       bgColor = AppColors.grey200;
       textColor = AppColors.grey600;
-      displayText = 'Unknown';
+      displayText = AppStrings.unknown;
   }
 
   return Container(

@@ -502,6 +502,40 @@ class AppStrings {
   static const String showInvoice = "Show Invoice";
   static const String paymentInfoMessage =
       "ℹ️ We do not store payment records permanently. All records are automatically deleted after 15 days for security and privacy.";
+  static const String pending = "Pending";
+  static const String amount = "Amount";
+  static const String approve = "Approve";
+  static const String notAvailable = "N/A";
+  static const String unknown = "Unknown";
+
+  // Payment Status Values
+  static const String statusPendingVerification = "pending_verification";
+  static const String statusVerified = "verified";
+  static const String statusRejected = "rejected";
+
+  // Reject Payment Dialog
+  static const String rejectPayment = "Reject Payment";
+  static const String enterReasonForRejection = "Enter reason for rejection:";
+  static const String reasonHint = "Reason...";
+  static const String error = "Error";
+  static const String pleaseEnterAReason = "Please enter a reason";
+
+  // Payment Dialog
+  static const String paymentDetails = "Payment Details";
+  static const String failedToLoadImage = "Failed to load image";
+  static const String rejectionReason = "Rejection Reason";
+  static const String enterReasonHint = "Enter reason...";
+  static const String approvePayment = "Approve Payment";
+  static const String confirmReject = "Confirm Reject";
+
+  // New Payment Dialog
+  static const String newPaymentSubmission = "New Payment Submission";
+  static const String paymentScreenshot = "Payment Screenshot";
+  static const String pleaseProvideReasonForRejection =
+      "Please provide a reason for rejection:";
+  static const String enterRejectionReason = "Enter rejection reason...";
+  static const String pleaseProvideRejectionReason =
+      "Please provide a rejection reason";
 
   //error handler
   static const String someThingWentWrong =
