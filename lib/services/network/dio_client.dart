@@ -25,7 +25,7 @@ class DioClient {
         receiveTimeout: const Duration(seconds: 10),
       ),
     );
-    // _dio.options.validateStatus = (status) => true; // Accept all status codes
+    // _dio.options.validateStatus = (status) => true; // Accept All codes
 
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {

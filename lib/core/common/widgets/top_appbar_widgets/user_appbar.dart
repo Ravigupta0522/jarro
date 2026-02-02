@@ -18,7 +18,8 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
         children: [
           Text(
             "JARRo",
-            style: GoogleFonts.oleoScript(
+            style: TextStyle(
+              fontFamily: GoogleFonts.dmSans().fontFamily,
               fontSize: 35,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,

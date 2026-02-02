@@ -18,12 +18,9 @@ class ManualMenuCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      // Check cart using both ID and variant to support multiple variants of same item
-      // Safely get first variant, or null if list is empty/null
       final firstVariant =
           (item.variants?.isNotEmpty == true) ? item.variants!.first : null;
 
-      // Determine variant to display: Active -> Cart -> Default
       MenuVariants? selectedVariant = controller.activeVariants[item.id ?? ""];
 
       if (selectedVariant == null) {
@@ -36,7 +33,6 @@ class ManualMenuCard extends StatelessWidget {
         (c) => c.id == item.id && c.variant?.label == selectedVariant?.label,
       );
       final qty = cartItem?.quantity ?? 0;
-
       final price = selectedVariant?.price?.toInt() ?? 0;
 
       return HoverWidget(

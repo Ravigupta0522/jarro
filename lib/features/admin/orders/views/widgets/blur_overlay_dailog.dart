@@ -52,7 +52,7 @@ Widget blurOverlay() {
 
                 // Title
                 const Text(
-                  "Subscription Inactive",
+                  AppStrings.subscriptionInactive,
                   style: f20BoldBlack,
                   textAlign: TextAlign.center,
                 ),
@@ -61,9 +61,7 @@ Widget blurOverlay() {
 
                 // Message
                 const Text(
-                  "Your subscription is currently inactive.\n"
-                  "Please activate your plan to continue using all features.\n"
-                  "Contact our support team.",
+                  AppStrings.subscriptionInactiveMessage,
                   style: f14RegularGrey,
                   textAlign: TextAlign.center,
                 ),
@@ -100,7 +98,7 @@ Widget blurOverlay() {
                               binding: BindingsBuilder.put(
                                   () => SubscriptionController()));
                         },
-                        text: "View Subscription Plans",
+                        text: AppStrings.viewSubscriptionPlans,
                         width: double.infinity,
                         height: 50,
                         backgroundColor: AppColors.primary,

@@ -36,22 +36,21 @@ class OrderTable extends GetView<AdminOrderController> {
         ),
         child: EmptyStateWidget(
           imagePath: Assets.icons.emptyOrders.path,
-          title: 'No Orders Found',
+          title: AppStrings.noOrdersFound,
           subtitle: controller.searchQuery.value.isNotEmpty ||
                   controller.startDate.value.isNotEmpty ||
-                  controller.selectedStatusFilter.value != "All Status"
-              ? 'Try adjusting your filters'
-              : 'Orders will appear here once placed',
+                  controller.selectedStatusFilter.value != AppStrings.all
+              ? AppStrings.tryAdjustingFilters
+              : AppStrings.ordersWillAppearHere,
         ),
       );
     }
 
     return Container(
-      margin: const EdgeInsets.all(0),
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(0),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -59,30 +58,40 @@ class OrderTable extends GetView<AdminOrderController> {
             offset: const Offset(0, 4),
           ),
         ],
-        border: Border.all(color: AppColors.primary.withOpacity(0.15)),
+        border: Border.all(color: Colors.grey.shade200),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(0),
+        borderRadius: BorderRadius.circular(12),
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: ConstrainedBox(
             constraints: BoxConstraints(minWidth: constraints.maxWidth),
             child: DataTable(
-              headingRowColor: MaterialStateProperty.all(
-                  AppColors.primary.withOpacity(0.08)),
-              headingTextStyle: f16BoldBlack.copyWith(color: AppColors.primary),
+              headingRowColor:
+                  MaterialStateProperty.all(const Color(0xFFF9FAFB)),
+              headingRowHeight: 48,
+              dataRowHeight: 60,
+              headingTextStyle: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF6B7280),
+                letterSpacing: 0.5,
+              ),
               dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
                 if (states.contains(MaterialState.hovered)) {
                   return AppColors.primary.withOpacity(0.04);
                 }
-                return null;
+                return AppColors.white;
               }),
-              dividerThickness: 0.7,
-              columnSpacing: constraints.maxWidth > 600 ? 24 : 12,
-              horizontalMargin: 16,
+              dividerThickness: 1,
+              horizontalMargin: 24,
+              columnSpacing: 24,
+              border: TableBorder(
+                bottom: BorderSide(color: Colors.grey.shade200),
+                horizontalInside: BorderSide(color: Colors.grey.shade100),
+              ),
               columns: _buildColumns(),
               rows: controller.orders.map((order) => _buildRow(order)).toList(),
-              dataTextStyle: f14RegularGrey,
             ),
           ),
         ),
@@ -92,47 +101,17 @@ class OrderTable extends GetView<AdminOrderController> {
 
   /// Build table headers
   List<DataColumn> _buildColumns() {
-    return const [
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.orderId, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.customer, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.mobile, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.table, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.items, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.total, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.status, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.time, textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text("Due In", textAlign: TextAlign.center))),
-      DataColumn(
-          label: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text(AppStrings.actions, textAlign: TextAlign.center))),
+    return [
+      DataColumn(label: Text(AppStrings.orderId.toUpperCase())),
+      DataColumn(label: Text(AppStrings.customer.toUpperCase())),
+      DataColumn(label: Text(AppStrings.mobile.toUpperCase())),
+      DataColumn(label: Text(AppStrings.table.toUpperCase())),
+      DataColumn(label: Text(AppStrings.items.toUpperCase())),
+      DataColumn(label: Text(AppStrings.total.toUpperCase())),
+      DataColumn(label: Text(AppStrings.status.toUpperCase())),
+      DataColumn(label: Text(AppStrings.time.toUpperCase())),
+      const DataColumn(label: Text(AppStrings.dueIn)),
+      DataColumn(label: Text(AppStrings.actions.toUpperCase())),
     ];
   }
 
@@ -140,43 +119,45 @@ class OrderTable extends GetView<AdminOrderController> {
   DataRow _buildRow(AdminOrder order) {
     return DataRow(
       cells: [
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(order.orderNumber ?? "-",
-              style: f14RegularGrey, textAlign: TextAlign.center),
+        DataCell(Text(
+          order.orderNumber ?? AppStrings.dash,
+          style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: const Color(0xFF111827)),
         )),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(
-            order.user?.name ?? "",
-            style: f14BoldGrey,
-            textAlign: TextAlign.center,
+        DataCell(Text(
+          order.user?.name ?? AppStrings.dash,
+          style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: const Color(0xFF374151)),
+        )),
+        DataCell(ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 100),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.center,
+            child: Text(
+              order.user?.mobile ?? AppStrings.dash,
+              style: TextStyle(fontSize: 14, color: const Color(0xFF6B7280)),
+            ),
           ),
         )),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(
-            order.user?.mobile ?? "",
-            style: f14RegularGrey,
-            textAlign: TextAlign.center,
-          ),
+        DataCell(Text(
+          order.tableId?.tableNumber ?? AppStrings.dash,
+          style: TextStyle(fontWeight: FontWeight.w600),
         )),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(order.tableId?.tableNumber ?? "",
-              style: f14BoldGrey, textAlign: TextAlign.center),
+        DataCell(Text(
+          order.items?.length.toString() ?? "0",
+          style: TextStyle(fontSize: 14, color: const Color(0xFF374151)),
         )),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(order.items?.length.toString() ?? "0",
-              textAlign: TextAlign.center),
-        )),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(
-            "₹${_getOrderTotal(order).toStringAsFixed(2)}",
-            style: f14RegularGrey,
-            textAlign: TextAlign.center,
+        DataCell(Text(
+          "${AppStrings.rupee}${_getOrderTotal(order).toStringAsFixed(2)}",
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: const Color(0xFF111827),
           ),
         )),
         DataCell(Obx(() {
@@ -185,15 +166,11 @@ class OrderTable extends GetView<AdminOrderController> {
               idx != -1 ? controller.orders[idx].status : order.status;
           return _buildStatusChip(status);
         })),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Text(Helpers.timeAgo(order.timeStamp?.orderedAt),
-              textAlign: TextAlign.center),
+        DataCell(Text(
+          Helpers.timeAgo(order.timeStamp?.orderedAt),
+          style: TextStyle(fontSize: 13, color: const Color(0xFF6B7280)),
         )),
-        DataCell(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: _buildDueTime(order),
-        )),
+        DataCell(_buildDueTime(order)),
         DataCell(_buildActions(order)),
       ],
     );
@@ -205,7 +182,7 @@ class OrderTable extends GetView<AdminOrderController> {
         order.status == OrderStatus.delivered ||
         order.status == OrderStatus.cancelled ||
         order.status == OrderStatus.pending) {
-      return const Text("-", textAlign: TextAlign.center);
+      return Text(AppStrings.dash, style: TextStyle(color: Colors.grey));
     }
 
     // Try to get confirmation time, otherwise fall back to update time
@@ -234,19 +211,38 @@ class OrderTable extends GetView<AdminOrderController> {
     final minutes = difference.inMinutes.abs();
 
     if (minutes == 0 && !isOverdue) {
-      return Text(
-        "Due now",
-        style: f12BoldBlack.copyWith(color: AppColors.orange),
-        textAlign: TextAlign.center,
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        decoration: BoxDecoration(
+          color: AppColors.orange.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Text(
+          AppStrings.dueNow,
+          style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: AppColors.orange),
+        ),
       );
     }
 
-    return Text(
-      isOverdue ? "Overdue ${minutes}m" : "In ${minutes}m",
-      style: f12BoldBlack.copyWith(
-        color: isOverdue ? AppColors.red : AppColors.green,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: (isOverdue ? AppColors.red : AppColors.green).withOpacity(0.1),
+        borderRadius: BorderRadius.circular(6),
       ),
-      textAlign: TextAlign.center,
+      child: Text(
+        isOverdue
+            ? "${AppStrings.overdue} ${minutes}m"
+            : "${AppStrings.inText} ${minutes}m",
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.bold,
+          color: isOverdue ? AppColors.red : AppColors.green,
+        ),
+      ),
     );
   }
 
@@ -291,12 +287,21 @@ class OrderTable extends GetView<AdminOrderController> {
   /// Build order status chip only
   Widget _buildStatusChip(OrderStatus? status) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: status?.color ?? AppColors.grey,
-        borderRadius: BorderRadius.circular(20),
+        color: status?.color.withOpacity(0.15),
+        border: Border.all(
+            color: status?.color.withOpacity(0.2) ?? Colors.transparent),
+        borderRadius: BorderRadius.circular(12),
       ),
-      child: Text(status?.label ?? "-", style: f12RegularWhite),
+      child: Text(
+        status?.label ?? AppStrings.dash,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: status?.color,
+        ),
+      ),
     );
   }
 
@@ -305,6 +310,8 @@ class OrderTable extends GetView<AdminOrderController> {
     final isCancelled =
         order.status?.toString().toLowerCase().contains('cancelled') ?? false;
     return Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.end,
       children: [
         Obx(() {
           // Get the current status from the controller's orders list
@@ -320,112 +327,128 @@ class OrderTable extends GetView<AdminOrderController> {
               controller.statusList.contains(currentStatus) &&
                   !isCancelledStatus;
 
-          // If status is not editable (like completed or ready), show as text only
+          // If status is not editable (like completed or ready), show as text label
           if (!isStatusEditable) {
-            return Padding(
+            return Container(
+              height: 32,
               padding: const EdgeInsets.symmetric(horizontal: 8),
+              margin: const EdgeInsets.only(right: 8),
+              alignment: Alignment.centerLeft,
               child: Text(
-                currentStatus?.label ?? "-",
-                style: f12BoldBlack,
+                currentStatus?.label ?? AppStrings.dash,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: currentStatus?.color,
+                ),
               ),
             );
           }
 
           // Otherwise show dropdown for editable statuses
-          return DropdownButton<OrderStatus>(
-            value: currentStatus,
-            style: f12BoldBlack,
-            icon: const Icon(Icons.arrow_drop_down, size: 18),
-            isDense: true,
-            underline: const SizedBox.shrink(),
-            alignment: Alignment.center,
-            items: controller.statusList
-                .map((e) => DropdownMenuItem(
-                      value: e,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: Text(e.label, style: f12BoldBlack),
-                      ),
-                    ))
-                .toList(),
-            onChanged: (value) async {
-              if (value != null) {
-                if (value.toString().toLowerCase().contains('cancelled')) {
-                  Get.dialog(
-                    ConfirmationDialog(
-                      title: 'Cancel Order',
-                      message: 'Are you sure you want to cancel this order?',
-                      confirmText: 'Yes, Cancel',
-                      cancelText: 'No',
-                      confirmColor: Colors.red,
-                      icon: Icons.cancel_outlined,
-                      iconColor: Colors.red,
-                      onConfirm: () async {
-                        await controller.updateOrderStatus(
-                            order.id ?? "", value);
-                      },
-                    ),
-                  );
-                } else {
-                  await controller.updateOrderStatus(order.id ?? "", value);
-                }
-              }
-            },
+          return Container(
+            height: 32,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            margin: const EdgeInsets.only(right: 8),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: Colors.grey.shade300),
+            ),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<OrderStatus>(
+                value: currentStatus,
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.black87),
+                icon: const Icon(Icons.keyboard_arrow_down, size: 16),
+                isDense: true,
+                items: controller.statusList
+                    .map((e) => DropdownMenuItem(
+                          value: e,
+                          child: Text(e.label),
+                        ))
+                    .toList(),
+                onChanged: (value) async {
+                  if (value != null) {
+                    if (value.toString().toLowerCase().contains('cancelled')) {
+                      Get.dialog(
+                        ConfirmationDialog(
+                          title: AppStrings.cancelOrder,
+                          message: AppStrings.cancelOrderConfirmation,
+                          confirmText: AppStrings.yesCancel,
+                          cancelText: AppStrings.no,
+                          confirmColor: Colors.red,
+                          icon: Icons.cancel_outlined,
+                          iconColor: Colors.red,
+                          onConfirm: () async {
+                            await controller.updateOrderStatus(
+                                order.id ?? "", value);
+                          },
+                        ),
+                      );
+                    } else {
+                      await controller.updateOrderStatus(order.id ?? "", value);
+                    }
+                  }
+                },
+              ),
+            ),
           );
         }),
         HoverWidget(
           builder: (isHovered) {
-            return AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              transform: isHovered
-                  ? (Matrix4.identity()..scale(1.05))
-                  : Matrix4.identity(),
-              child: TextButton(
-                onPressed: () async {
-                  controller.selectedOrder.value = order;
-                  // Fetch order with combined items from backend
-                  await controller.fetchOrderWithCombinedItems(order);
-                  // Check if invoice exists for this order
-                  await controller.checkInvoiceExists(order);
-                  Get.to(() => const AdminOrderDetailsWidget());
-                },
-                child: const Text('View'),
+            return InkWell(
+              onTap: () async {
+                controller.selectedOrder.value = order;
+                await controller.fetchOrderWithCombinedItems(order);
+                await controller.checkInvoiceExists(order);
+                Get.to(() => const AdminOrderDetailsWidget());
+              },
+              child: Container(
+                height: 32,
+                width: 32,
+                decoration: BoxDecoration(
+                  color: isHovered
+                      ? AppColors.primary.withOpacity(0.1)
+                      : Colors.white,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(
+                      color:
+                          isHovered ? AppColors.primary : Colors.grey.shade300),
+                ),
+                child: Icon(Icons.visibility_outlined,
+                    size: 16,
+                    color:
+                        isHovered ? AppColors.primary : Colors.grey.shade600),
               ),
             );
           },
         ),
-        horizontalSpace5,
+        const SizedBox(width: 8),
         HoverWidget(
           builder: (isHovered) {
-            return AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              transform: isHovered
-                  ? (Matrix4.identity()..translate(0.0, -2.0, 0.0))
-                  : Matrix4.identity(),
-              child: OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.primary,
-                  side: BorderSide(
-                      color: isCancelled
-                          ? AppColors.grey
-                          : (isHovered
-                              ? AppColors.primary
-                              : AppColors.primary.withOpacity(0.7)),
-                      width: isHovered ? 1.5 : 1.0),
-                  backgroundColor:
-                      isHovered ? AppColors.primary.withOpacity(0.05) : null,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                  textStyle: f14BoldBlack,
+            return InkWell(
+              onTap: isCancelled
+                  ? null
+                  : () => controller.handleInvoiceButtonClick(order),
+              child: Container(
+                height: 32,
+                width: 32,
+                decoration: BoxDecoration(
+                  color: isHovered
+                      ? AppColors.primary.withOpacity(0.1)
+                      : Colors.white,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(
+                      color:
+                          isHovered ? AppColors.primary : Colors.grey.shade300),
                 ),
-                icon: const Icon(Icons.receipt_long, size: 18),
-                label: const Text('Invoice'),
-                onPressed: isCancelled
-                    ? null
-                    : () => controller.handleInvoiceButtonClick(order),
+                child: Icon(Icons.receipt_long_outlined,
+                    size: 16,
+                    color:
+                        isHovered ? AppColors.primary : Colors.grey.shade600),
               ),
             );
           },
@@ -435,15 +458,12 @@ class OrderTable extends GetView<AdminOrderController> {
   }
 
   /// Helper method to get order total
-  /// Falls back to calculating from items if backend doesn't provide grandTotal
   double _getOrderTotal(AdminOrder order) {
-    // First try to get from backend
     final backendTotal = order.charges?.grandTotal;
     if (backendTotal != null && backendTotal > 0) {
       return backendTotal;
     }
 
-    // Fallback: Calculate from items (temporary workaround for backend issue)
     if (order.items != null && order.items!.isNotEmpty) {
       return order.items!.fold<double>(0, (sum, item) {
         final quantity = item.quantity ?? 0;

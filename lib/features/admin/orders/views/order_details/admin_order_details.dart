@@ -60,7 +60,8 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                     RichText(
                       text: TextSpan(
                         children: [
-                          const TextSpan(text: 'Order #', style: f18BoldBlack),
+                          const TextSpan(
+                              text: AppStrings.orderHash, style: f18BoldBlack),
                           TextSpan(
                             text: order?.orderNumber ?? '',
                             style:
@@ -87,7 +88,8 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                         text: TextSpan(
                           children: [
                             const TextSpan(
-                                text: 'Order #', style: f18BoldBlack),
+                                text: AppStrings.orderHash,
+                                style: f18BoldBlack),
                             TextSpan(
                               text: order?.orderNumber ?? '',
                               style: f18BoldBlack.copyWith(
@@ -166,7 +168,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
     final isCompleted = status == 'completed';
 
     String getStatusDisplay(String s) {
-      if (s.isEmpty) return 'Unknown';
+      if (s.isEmpty) return AppStrings.unknown;
       return s[0].toUpperCase() + s.substring(1);
     }
 
@@ -190,7 +192,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Order Status',
+                Text(AppStrings.orderStatusHeader,
                     style: Helpers.isMobile ? f10RegularGrey : f12BoldGrey),
                 verticalSpace4,
                 Text(
@@ -215,20 +217,20 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
 
     return infoCard(
       icon: Icons.person,
-      title: user?.name?.capitalizeFirstLetter() ?? 'N/A',
-      subtitle: user?.mobile ?? 'N/A',
+      title: user?.name?.capitalizeFirstLetter() ?? AppStrings.na,
+      subtitle: user?.mobile ?? AppStrings.na,
     );
   }
 
   // ===================== TABLE =====================
   Widget _tableCard() {
     final table = controller.selectedOrder.value?.tableId;
-    final tableNumber = table?.tableNumber ?? 'N/A';
-    final location = table?.location ?? 'No location';
+    final tableNumber = table?.tableNumber ?? AppStrings.na;
+    final location = table?.location ?? AppStrings.noLocation;
 
     return infoCard(
       icon: Icons.table_restaurant,
-      title: 'Table $tableNumber',
+      title: '${AppStrings.table} $tableNumber',
       subtitle: location,
     );
   }
@@ -258,11 +260,11 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Payment Details',
+                Text(AppStrings.paymentDetails,
                     style: Helpers.isMobile ? f10RegularGrey : f12BoldGrey),
                 verticalSpace4,
                 Text(
-                  "₹ ${charges?.grandTotal ?? 0}",
+                  "${AppStrings.rupeeSymbol} ${charges?.grandTotal ?? 0}",
                   style: Helpers.isMobile ? f14BoldBlack : f18BoldBlack,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -276,7 +278,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
               borderRadius: BorderRadius.circular(4),
             ),
             child: Text(
-              isPaid ? 'Paid' : 'Pending',
+              isPaid ? AppStrings.paid : AppStrings.pending,
               style:
                   f12BoldWhite.copyWith(fontSize: Helpers.isMobile ? 10 : 12),
             ),
@@ -298,7 +300,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('GST Number',
+          Text(AppStrings.gstNumber,
               style: Helpers.isMobile ? f10RegularGrey : f12BoldGrey),
           verticalSpace4,
           Text(

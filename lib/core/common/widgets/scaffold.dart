@@ -71,8 +71,11 @@ class AppScaffold extends StatelessWidget {
                   : null),
           drawer: isMobile && !isUserApp
               ? (drawer ??
-                  const Drawer(
-                    child: LeftMenuDrawer(),
+                  const SizedBox(
+                    width: 230,
+                    child: Drawer(
+                      child: LeftMenuDrawer(),
+                    ),
                   ))
               : null,
           backgroundColor: backgroundColor,

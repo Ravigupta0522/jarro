@@ -2,6 +2,9 @@ class AppStrings {
 // Common
   static const String success = "Success";
   static const String view = "View";
+  static const String dash = "-";
+  static const String appName = "JARRo";
+  static const String appSubTitle = "Food & Admin";
   // Login Screen
   static const password = 'Password';
   static const userName = 'UserName';
@@ -520,4 +523,70 @@ class AppStrings {
   // image
   static const foodImageUrl =
       'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?cs=srgb&dl=pexels-chanwalrus-958545.jpg&fm=jpg';
+
+  // Order Widget
+  static const String noOrdersFound = 'No Orders Found';
+  static const String tryAdjustingFilters = 'Try adjusting your filters';
+  static const String ordersWillAppearHere =
+      'Orders will appear here once placed';
+  static const String dueIn = "DUE IN";
+  static const String dueNow = "Due now";
+  static const String overdue = "Overdue";
+  static const String inText = "In";
+  static const String cancelOrder = 'Cancel Order';
+  static const String cancelOrderConfirmation =
+      'Are you sure you want to cancel this order?';
+  static const String yesCancel = 'Yes, Cancel';
+  // Order Search Bar
+  static const String searchOrders = "Search orders...";
+  static const String dateRange = "Date Range";
+  static const String selectDateRange = "Select Date Range";
+  static const String startDate = "Start Date";
+  static const String endDate = "End Date";
+  static const String selectDate = "Select date";
+  static const String apply = "Apply";
+  // Order Status
+  static const String statusPending = "Pending";
+  static const String statusPreparing = "Preparing";
+  static const String statusReady = "Ready";
+  static const String statusDelivered = "Delivered";
+  static const String statusCancelled = "Cancelled";
+  static const String statusCompleted = "Completed";
+
+  // Symbols
+  static const String rupeeSymbol = '₹';
+  // Subscription Overlay
+  static const String subscriptionInactive = "Subscription Inactive";
+  static const String subscriptionInactiveMessage =
+      "Your subscription is currently inactive.\nPlease activate your plan to continue using all features.\nContact our support team.";
+  static const String viewSubscriptionPlans = "View Subscription Plans";
+  // Order Details
+  static const String orderHash = "Order #";
+  static const String unknown = "Unknown";
+  static const String orderStatusHeader =
+      "Order Status"; // changed name to avoid conflict with OrderStatus enum usage context if any
+  static const String na = "N/A";
+  static const String noLocation = "No location";
+  static const String paymentDetails = "Payment Details";
+  static const String paid = "Paid";
+  static const String pending = "Pending";
+  static const String locked = "(Locked)";
+
+  // Invoice Messages
+  static const String invoiceFetchedSuccess = 'Invoice fetched successfully';
+  static const String invoiceNotFound = 'Invoice not found';
+  static const String invoiceCreatedSuccess = "Invoice created successfully ✅";
+  static const String invoiceGenerationFailed = 'Failed to generate invoice';
+
+  // Dashboard Widget
+  static const String inventoryManagement = "Inventory & Management";
+  static const String readyToServe = "Ready to Serve";
+  static const String totalCompleted = "Total Completed";
+  static const String salesSummary = "Sales Summary";
+  static const String overviewOfPerformance = "Overview of performance";
+  static const String revenueBreakdown = "Revenue Breakdown";
+  static const String appliedCharges = "Applied Charges";
+  static const String bestPerformers = "Best performers";
+  static const String noSalesData = "No sales data yet";
+  static const String sold = "sold";
 }

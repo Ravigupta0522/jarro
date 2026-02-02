@@ -30,7 +30,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   Widget build(BuildContext context) {
     return Container(
       height: Helpers.height,
-      width: 200,
+      width: Helpers.isMobile ? 200 : 230,
       decoration: const BoxDecoration(
         color: Color(0xFF1F2937),
         boxShadow: [
@@ -202,20 +202,41 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                     ),
                   ),
                 ),
-                SizedBox(
-                  width: double.infinity,
-                  child: RoundedButton(
-                    onPressed: () {
-                      AuthController().logOut();
-                    },
-                    text: "   Logout",
-                    buttonTextStyle: f16BoldWhite,
-                    height: 50,
-                    backgroundColor: AppColors.green,
-                    foregroundColor: AppColors.white,
-                    prefix: const Icon(Icons.logout, color: AppColors.white),
-                    borderRadius: 0,
-                    width: double.infinity,
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF1F2937), // Match styling
+                    border: Border(top: BorderSide(color: Colors.white12)),
+                  ),
+                  child: Material(
+                    color: AppColors.green,
+                    borderRadius: BorderRadius.circular(12),
+                    child: InkWell(
+                      onTap: () {
+                        AuthController().logOut();
+                      },
+                      borderRadius: BorderRadius.circular(12),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 12),
+                        child: const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.logout_rounded,
+                                color: Colors.white, size: 20),
+                            SizedBox(width: 12),
+                            Text(
+                              AppStrings.logout,
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -224,32 +245,59 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
     );
   }
 
-  InkWell logo() {
-    return InkWell(
-      onTap: () {
-        controller.selectedScreen(HomeScreenType.dashboard);
-        Get.offAll(() => const AdminDashboardScreen());
-      },
-      child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Center(
-            child: Text(
-              "JARRo",
-              style: GoogleFonts.righteous(
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-                color: AppColors.white,
-                letterSpacing: 2,
-                shadows: [
-                  BoxShadow(
-                    color: AppColors.primary.withOpacity(0.6),
-                    blurRadius: 15,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
+  Widget logo() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primary.withOpacity(0.4),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
-          )),
+            child: const Icon(
+              Icons.restaurant_menu_rounded,
+              color: Colors.white,
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                AppStrings.appName,
+                style: TextStyle(
+                  fontFamily: GoogleFonts.dmSans().fontFamily,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                  height: 1.0,
+                ),
+              ),
+              const SizedBox(height: 2),
+              const Text(
+                AppStrings.appSubTitle,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white54,
+                  letterSpacing: 0.5,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -258,7 +306,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
     String text,
     Function() onTap, {
     bool isSelected = false,
-    double size = 27,
+    double size = 22,
   }) {
     return _DrawerMenuItem(
       icon: icon,
@@ -270,7 +318,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   }
 }
 
-class _DrawerMenuItem extends StatelessWidget {
+class _DrawerMenuItem extends StatefulWidget {
   final String icon;
   final String text;
   final Function() onTap;
@@ -286,139 +334,84 @@ class _DrawerMenuItem extends StatelessWidget {
   });
 
   @override
+  State<_DrawerMenuItem> createState() => _DrawerMenuItemState();
+}
+
+class _DrawerMenuItemState extends State<_DrawerMenuItem> {
+  bool isHovered = false;
+
+  @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 5),
-      child: HoverWidget(
-        onTap: onTap,
-        builder: (isHovered) {
-          final shouldShowHoverEffect = !isSelected && isHovered;
-
-          return LayoutBuilder(builder: (context, constraints) {
-            return AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              transform: shouldShowHoverEffect
-                  ? (Matrix4.identity()..translate(4.0, 0.0, 0.0))
-                  : Matrix4.identity(),
-              child: Stack(
-                children: [
-                  // 1. Hover Sweep Effect (Background)
-                  if (!isSelected)
-                    Positioned(
-                      left: 0,
-                      top: 0,
-                      bottom: 0,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeOutCubic,
-                        width: shouldShowHoverEffect ? constraints.maxWidth : 0,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              Colors.white.withOpacity(0.04), // Lighter start
-                              Colors.white.withOpacity(0.12), // Brighter end
-                            ],
-                            begin: Alignment.centerLeft,
-                            end: Alignment.centerRight,
-                          ),
-                          borderRadius: const BorderRadius.only(
-                            topRight: Radius.circular(30),
-                            bottomRight: Radius.circular(30),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                  // 2. Selected State Background
-                  if (isSelected)
-                    Positioned.fill(
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(vertical: 5),
-                        decoration: const BoxDecoration(
-                          color: AppColors.primary,
-                          borderRadius: BorderRadius.only(
-                            topRight: Radius.circular(30),
-                            bottomRight: Radius.circular(30),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                  // 3. Content
-                  Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                    child: Row(
-                      children: [
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          curve: Curves.easeOutBack, // Bouncy scale
-                          width: size + 12,
-                          height: size + 12,
-                          transform: shouldShowHoverEffect
-                              ? (Matrix4.identity()..scale(1.05))
-                              : Matrix4.identity(),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            curve: Curves.easeOut, // Safe for shadow
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              gradient: shouldShowHoverEffect
-                                  ? const LinearGradient(
-                                      colors: [
-                                        AppColors.primary,
-                                        AppColors.brandPurple
-                                      ],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    )
-                                  : null,
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: shouldShowHoverEffect
-                                  ? [
-                                      BoxShadow(
-                                        color:
-                                            AppColors.primary.withOpacity(0.3),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 4),
-                                      )
-                                    ]
-                                  : [],
-                            ),
-                            child: SvgPicture.asset(
-                              icon,
-                              fit: BoxFit.contain,
-                              colorFilter: ColorFilter.mode(
-                                  isSelected || shouldShowHoverEffect
-                                      ? AppColors.white
-                                      : AppColors.grey300,
-                                  BlendMode.srcIn),
-                            ),
-                          ),
-                        ),
-                        horizontalSpace10,
-                        Expanded(
-                          child: AnimatedDefaultTextStyle(
-                            duration: const Duration(milliseconds: 200),
-                            style: isSelected
-                                ? f16SemiBoldWhite
-                                : (shouldShowHoverEffect
-                                    ? f16SemiBoldWhite.copyWith(
-                                        color: Colors
-                                            .white) // Bright white on hover
-                                    : f16SemiBoldWhite.copyWith(
-                                        color: AppColors.grey300)),
-                            child: Text(text),
-                          ),
-                        )
-                      ],
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: MouseRegion(
+        onEnter: (_) => setState(() => isHovered = true),
+        onExit: (_) => setState(() => isHovered = false),
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              color: widget.isSelected
+                  ? AppColors.primary
+                  : (isHovered
+                      ? Colors.white.withOpacity(0.05)
+                      : Colors.transparent),
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: widget.isSelected
+                  ? [
+                      BoxShadow(
+                        color: AppColors.primary.withOpacity(0.3),
+                        blurRadius: 8,
+                        offset: const Offset(0, 4),
+                      )
+                    ]
+                  : null,
+            ),
+            child: Row(
+              children: [
+                SvgPicture.asset(
+                  widget.icon,
+                  width: widget.size,
+                  height: widget.size,
+                  colorFilter: ColorFilter.mode(
+                    widget.isSelected
+                        ? Colors.white
+                        : (isHovered ? Colors.white : const Color(0xFF9CA3AF)),
+                    BlendMode.srcIn,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    widget.text,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight:
+                          widget.isSelected ? FontWeight.w600 : FontWeight.w500,
+                      color: widget.isSelected
+                          ? Colors.white
+                          : (isHovered
+                              ? Colors.white
+                              : const Color(0xFF9CA3AF)),
                     ),
                   ),
-                ],
-              ),
-            );
-          });
-        },
+                ),
+                if (widget.isSelected)
+                  Container(
+                    width: 6,
+                    height: 6,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                  )
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

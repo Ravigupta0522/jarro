@@ -1,3 +1,4 @@
+import 'package:google_fonts/google_fonts.dart';
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/profile_icon.dart';
 
 import '../../../helpers/exports.dart';
@@ -35,7 +36,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
           Expanded(
             child: Obx(() => Text(
                   getHeaderText(),
-                  style: f16BoldGrey,
+                  style: f16BoldPrimary,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                 )),
@@ -86,15 +87,44 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                   },
                 ),
               ),
-              const SizedBox(width: 12),
+              horizontalSpace8,
             ],
             Expanded(
-              child: Obx(() => Text(
-                    getHeaderText(),
-                    style: f16BoldGrey,
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                  )),
+              child: Obx(() {
+                final authController = Get.find<AuthController>();
+                if (Helpers.isDesktop &&
+                    authController.restaurant.value != null) {
+                  return Row(
+                    children: [
+                      const Icon(
+                        Icons.restaurant_rounded,
+                        color: AppColors.primary,
+                        size: 18,
+                      ),
+                      horizontalSpace10,
+                      Flexible(
+                        child: Text(
+                          authController.restaurant.value?.name?.capitalize ??
+                              '',
+                          style: GoogleFonts.dancingScript(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.black,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                        ),
+                      ),
+                    ],
+                  );
+                }
+                return Text(
+                  getHeaderText(),
+                  style: f16BoldBlack,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                );
+              }),
             ),
             const AppBarProfileIcon()
           ],
@@ -106,7 +136,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
   String getHeaderText() {
     final authController = Get.find<AuthController>();
     if (Helpers.isDesktop && authController.restaurant.value != null) {
-      return 'Welcome ${authController.restaurant.value?.name ?? ''}';
+      return authController.restaurant.value?.name?.capitalize ?? '';
     }
 
     String text = '';

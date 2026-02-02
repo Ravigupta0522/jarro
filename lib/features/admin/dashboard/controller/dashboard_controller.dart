@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
+import '../../analytics/controller/analytics_controller.dart';
 
 import '../../../../core/models/response_model/inventory/inventory_response.dart';
 
@@ -46,6 +47,7 @@ class DashboardController extends GetxController {
 
     if (prmData == null) {
       fetchInventory();
+      Get.put(AnalyticsController()); // Initialize Analytics
     }
   }
 

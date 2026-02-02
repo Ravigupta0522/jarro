@@ -259,14 +259,6 @@ class MobileCartScreen extends GetView<ManualBillController> {
                 children: [
                   verticalSpace5,
                   _row(
-                      // Show name dynamically. Append percentage if it's a percentage type for clarity,
-                      // or just use name if strictly following "as it comes".
-                      // Given the instruction "jo lable name ... aarhe h", we use charge.name.
-                      // If the user wants percentage, it should ideally be in the name or we can append it dynamically.
-                      // The screenshot showed "CGST (9%)". Let's try to match that dynamic format if possible,
-                      // or just use name to be safe with "no static data".
-                      // I'll add percentage if it is a percentage tax to follow the "waisa hi show krna h" (show like that)
-                      // assuming the screenshot is the desired output but purely dynamic.
                       charge.type == 'percentage'
                           ? "${charge.name} (${charge.value}%)"
                           : (charge.name ?? ''),
