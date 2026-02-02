@@ -14,9 +14,9 @@ import 'package:vfoods/features/admin/subscription/subscription.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/tables.dart';
 import 'package:vfoods/features/admin/admin_payments/controller/payments_controller.dart';
-import '../../../../../core/helpers/exports.dart';
-import '../../../settings/controller/admin_profile_controller.dart';
-import '../../../analytics/analytics.dart';
+import '../../../../core/helpers/exports.dart';
+import '../../settings/controller/admin_profile_controller.dart';
+import '../../analytics/analytics.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class LeftMenuDrawer extends GetWidget<DashboardController> {

@@ -321,7 +321,7 @@ class AppStrings {
   static const totalRevenue = "Total Revenue";
   static const totalOrders = "Total Orders";
   static const avgOrderValue = "Average Order Value";
-  static const activeTables = "Active Tables";
+  static const activeTables = "Tables";
   static const fromLastMonth = "+ from last month";
   static const tablesServed = "tables served";
   static const revenueOverview = "Revenue Overview";
@@ -570,6 +570,11 @@ class AppStrings {
   static const String paymentDetails = "Payment Details";
   static const String paid = "Paid";
   static const String pending = "Pending";
+  static const String preparing = "Preparing";
+  static const String ready = "Ready";
+  static const String delivered = "Delivered";
+  static const String completed = "Completed";
+  static const String cancelled = "Cancelled";
   static const String locked = "(Locked)";
 
   // Invoice Messages
@@ -579,9 +584,8 @@ class AppStrings {
   static const String invoiceGenerationFailed = 'Failed to generate invoice';
 
   // Dashboard Widget
+  static const String ordersManagement = "Orders Management";
   static const String inventoryManagement = "Inventory & Management";
-  static const String readyToServe = "Ready to Serve";
-  static const String totalCompleted = "Total Completed";
   static const String salesSummary = "Sales Summary";
   static const String overviewOfPerformance = "Overview of performance";
   static const String revenueBreakdown = "Revenue Breakdown";
