@@ -63,7 +63,10 @@ class AppScaffold extends StatelessWidget {
                           : null,
                       title: isUserApp
                           ? const UserHeaderWidget()
-                          : const AdminHeaderWidget(isMobile: true),
+                          : AdminHeaderWidget(
+                              isMobile: true,
+                              showBackButton: !isMainRoute,
+                            ),
                     )
                   : null),
           drawer: isMobile && !isUserApp

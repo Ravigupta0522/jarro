@@ -26,7 +26,7 @@ class CategoryMenuScreen extends GetView<UserOrderController> {
           return const Center(child: CircularProgressIndicator());
         }
         if (controller.filteredMenuList.isEmpty) {
-          return const Center(child: Text("No items found"));
+          return const Center(child: Text(AppStrings.noItemFound));
         }
 
         return ListView.builder(

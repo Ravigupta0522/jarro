@@ -158,7 +158,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
   bool _shouldShowBackButton() {
     if (showBackButton != null) return showBackButton!;
 
-    final currentRoute = Get.currentRoute;
+    final currentRoute = Get.currentRoute.split('?').first;
 
     return !AppConstants.mainRoutes.contains(currentRoute);
   }
