@@ -435,6 +435,29 @@ class AppStrings {
   static const String customerMobileHint = "Customer Mobile";
   static const String invoicePrefix = "INV-";
   static const String creating = "Creating...";
+  static const String sNo = "No.";
+  static const String zeroAmount = "0.00";
+  static const String dateFormat = "dd-MM-yyyy";
+  static const String colon = ":";
+  static const String hyphen = "-";
+  static const String space = " ";
+  static const String empty = "";
+
+  // Keys
+  static const String keySubTotal = "subTotal";
+  static const String keyTaxes = "taxes";
+  static const String keyAmount = "amount";
+  static const String keyName = "name";
+  static const String keyPercentage = "percentage";
+  static const String keyServiceCharge = "serviceCharge";
+  static const String keyTableCharge = "tableCharge";
+  static const String keyDiscount = "discount";
+  static const String keyGrandTotal = "grandTotal";
+  static const String keyMethod = "method";
+  static const String keyStatus = "status";
+  static const String keyQuantity = "quantity";
+  static const String keyPrice = "price";
+  static const String keyTotal = "total";
 
 // Admin Profile & Subscription Details
   static const role = "Role";
