@@ -152,7 +152,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
             children: [
               Image.asset(Assets.icons.emptyState.path, height: 150),
               verticalSpace10,
-              Text(AppStrings.noPaymentsFound, style: f14RegularGrey),
+              const Text(AppStrings.noPaymentsFound, style: f14RegularGrey),
             ],
           ),
         );

@@ -415,13 +415,8 @@ class AppStrings {
   static const subscription = "Subscription";
   static const type = "Type";
   static const startEnd = "Start / End";
-  static const uploadYourQrForPayment = "Upload your QR & UPI for payments";
-  static const saveQrUpi = "Save QR & UPI";
+
   static const customerSupport = "Customer Support";
-  static const needHelp = "Need Help?";
-  static const chat = "Chat";
-  static const call = "Call";
-  static const emailText = "Email";
   static const restaurantInformation = "Restaurant Information";
   static const restaurantName = "Restaurant Name";
   static const enterRestaurantName = "Enter Restaurant Name";
@@ -525,10 +520,4 @@ class AppStrings {
   // image
   static const foodImageUrl =
       'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?cs=srgb&dl=pexels-chanwalrus-958545.jpg&fm=jpg';
-
-  static const String loremIpsum =
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '
-      'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. '
-      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi '
-      'ut aliquip ex ea commodo consequat.';
 }
