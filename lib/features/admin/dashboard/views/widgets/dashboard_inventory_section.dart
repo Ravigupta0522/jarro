@@ -1,11 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/menu/views/admin_menu.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/tables.dart';
 import '../../../categories/views/categories.dart';
-import '../../../dashboard/controller/dashboard_controller.dart';
 import 'dashboard_inventory_card.dart';
 
 class DashboardInventorySection extends GetView<DashboardController> {

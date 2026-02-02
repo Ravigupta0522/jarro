@@ -35,21 +35,21 @@ class CreateInvoiceItems extends GetView<AdminInvoiceController> {
         children: [
           Expanded(
             flex: 3,
-            child: Text('Menu Items', style: f14BoldBlack),
+            child: Text(AppStrings.menuItems, style: f14BoldBlack),
           ),
           Expanded(
             flex: 2,
-            child: Text('Variants', style: f14BoldBlack),
+            child: Text(AppStrings.variants, style: f14BoldBlack),
           ),
           Expanded(
             flex: 1,
-            child:
-                Text('Qty', style: f14BoldBlack, textAlign: TextAlign.center),
+            child: Text(AppStrings.qty,
+                style: f14BoldBlack, textAlign: TextAlign.center),
           ),
           Expanded(
             flex: 2,
-            child:
-                Text('Price', style: f14BoldBlack, textAlign: TextAlign.right),
+            child: Text(AppStrings.price,
+                style: f14BoldBlack, textAlign: TextAlign.right),
           ),
         ],
       ),
@@ -81,15 +81,14 @@ class CreateInvoiceItems extends GetView<AdminInvoiceController> {
                   item.menuItemId?.name?.capitalizeFirstLetter() ??
                       item.name?.capitalizeFirstLetter() ??
                       '',
-                  style: const TextStyle(
-                      fontSize: 14, fontWeight: FontWeight.w600),
+                  style: f14SemiboldBlack,
                 ),
               ),
               Expanded(
                 flex: 2,
                 child: Text(
                   item.variantLabel?.capitalizeFirstLetter() ?? '-',
-                  style: const TextStyle(fontSize: 14, color: Colors.black54),
+                  style: f14RegularBlack54,
                 ),
               ),
               Expanded(
@@ -97,16 +96,15 @@ class CreateInvoiceItems extends GetView<AdminInvoiceController> {
                 child: Text(
                   quantity,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      fontSize: 14, fontWeight: FontWeight.bold),
+                  style: f14BoldBlack,
                 ),
               ),
               Expanded(
                 flex: 2,
                 child: Text(
-                  '₹$price',
+                  '${AppStrings.rupee}$price',
                   textAlign: TextAlign.right,
-                  style: const TextStyle(fontSize: 14),
+                  style: f14RegularBlack,
                 ),
               ),
             ],

@@ -30,16 +30,20 @@ class AppTextStyle extends TextStyle {
 
 // ==================== FONT SIZE 9 ====================
 const f9RegularWhite = AppTextStyle(9, FontWeight.w500, AppColors.white);
+const f9RegularBlack = AppTextStyle(9, regular, AppColors.black);
 
 // ==================== FONT SIZE 10 ====================
 const f10RegularBlack = AppTextStyle(10, regular, AppColors.black);
 const f10RegularWhite = AppTextStyle(10, regular, AppColors.white);
 const f10boldWhite = AppTextStyle(10, bold, AppColors.white);
+const f10BoldBlack = AppTextStyle(10, bold, AppColors.black);
 const f10RegularGrey = AppTextStyle(10, regular, AppColors.grey);
 
 // ==================== FONT SIZE 11 ====================
 const f11SemiboldWhite = AppTextStyle(11, semiBold, AppColors.white);
 const f11BoldWhite = AppTextStyle(11, bold, AppColors.white);
+const f11BoldBlack = AppTextStyle(11, bold, AppColors.black);
+const f11MediumPrimary = AppTextStyle(11, FontWeight.w500, AppColors.primary);
 
 // ==================== FONT SIZE 12 ====================
 const f12RegularBlack = AppTextStyle(12, regular, AppColors.black);
@@ -58,6 +62,7 @@ const f12BoldGreen = AppTextStyle(12, bold, AppColors.green);
 const f12BoldWhite = AppTextStyle(12, bold, AppColors.white);
 const f12BoldGrey = AppTextStyle(12, bold, AppColors.grey);
 const f12BoldPrimary = AppTextStyle(12, bold, AppColors.primary);
+const f12BoldGrey600 = AppTextStyle(12, bold, AppColors.grey600);
 
 // ==================== FONT SIZE 13 ====================
 const f13RegularBlack = AppTextStyle(13, regular, AppColors.black);
@@ -68,6 +73,7 @@ const f13BoldBlack = AppTextStyle(13, bold, AppColors.black);
 
 // ==================== FONT SIZE 14 ====================
 const f14RegularBlack = AppTextStyle(14, regular, AppColors.black);
+const f14RegularBlack54 = AppTextStyle(14, regular, AppColors.black54);
 const f14RegularGrey = AppTextStyle(14, regular, AppColors.grey);
 const f14RegularPrimary = AppTextStyle(14, regular, AppColors.primary);
 const f14RegularLightGrey = AppTextStyle(14, regular, AppColors.lightGrey);
@@ -169,6 +175,7 @@ const f26BoldBlack = AppTextStyle(26, bold, AppColors.black);
 // ==================== FONT SIZE 30 ====================
 const f30BoldBlack = AppTextStyle(30, bold, AppColors.black);
 const f30BoldWhite = AppTextStyle(30, bold, AppColors.white);
+const f32BoldWhite = AppTextStyle(32, bold, AppColors.white);
 const f38BoldWhite = AppTextStyle(38, bold, AppColors.white);
 
 // ==================== FONT SIZE 36 ====================

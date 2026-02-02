@@ -15,7 +15,7 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
                 readOnly: true,
                 titleText: AppStrings.name,
                 textEditingController: controller.userNameCtrl,
-                hintText: 'Customer Name',
+                hintText: AppStrings.customerNameHint,
                 isRequired: false,
               ),
             ),
@@ -25,7 +25,7 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
                 readOnly: true,
                 titleText: AppStrings.mobile,
                 textEditingController: controller.userMobileCtrl,
-                hintText: 'Customer Mobile',
+                hintText: AppStrings.customerMobileHint,
                 keyboardType: TextInputType.phone,
                 isRequired: false,
               ),
@@ -50,7 +50,7 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
                     titleText: AppStrings.invoiceId,
                     textEditingController: TextEditingController(
                       text:
-                          "INV-${controller.order?.id?.substring(0, 5) ?? ''}",
+                          "${AppStrings.invoicePrefix}${controller.order?.id?.substring(0, 5) ?? ''}",
                     ),
                     isRequired: false,
                   ),
@@ -59,7 +59,7 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
                     readOnly: true,
                     titleText: AppStrings.tableNumber,
                     textEditingController: controller.tableNumberCtrl,
-                    hintText: 'Table Number',
+                    hintText: AppStrings.tableNumber,
                     isRequired: false,
                   ),
                 ],
@@ -83,7 +83,7 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
                       titleText: AppStrings.invoiceId,
                       textEditingController: TextEditingController(
                         text:
-                            "INV-${controller.order?.id?.substring(0, 5) ?? ''}",
+                            "${AppStrings.invoicePrefix}${controller.order?.id?.substring(0, 5) ?? ''}",
                       ),
                       isRequired: false,
                     ),
@@ -94,7 +94,7 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
                       readOnly: true,
                       titleText: AppStrings.tableNumber,
                       textEditingController: controller.tableNumberCtrl,
-                      hintText: 'Table Number',
+                      hintText: AppStrings.tableNumber,
                       isRequired: false,
                     ),
                   ),

@@ -423,6 +423,18 @@ class AppStrings {
   static const cash = "Cash";
   static const card = "Card";
   static const upi = "UPI";
+  static const String print = 'Print';
+  static const String share = 'Share';
+  static const String download = 'Download';
+  static const String sendViaWhatsApp = 'Send via WhatsApp';
+  static const String whatsApp = 'WhatsApp';
+  static const String rate = "Rate";
+  static const String tel = "Tel";
+  static const String invoiceHeader = "INVOICE";
+  static const String customerNameHint = "Customer Name";
+  static const String customerMobileHint = "Customer Mobile";
+  static const String invoicePrefix = "INV-";
+  static const String creating = "Creating...";
 
 // Admin Profile & Subscription Details
   static const role = "Role";
