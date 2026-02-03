@@ -60,11 +60,7 @@ class RevenueBreakdownCardWidget extends StatelessWidget {
               SizedBox(width: 8),
               Text(
                 AppStrings.revenueBreakdown,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF1A1A1A),
-                ),
+                style: f14BoldBlack,
               ),
             ],
           ),
@@ -88,10 +84,7 @@ class RevenueBreakdownCardWidget extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(
                         item['label'] as String,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: f12SemiboldBlack,
                       ),
                     ],
                   ),

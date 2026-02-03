@@ -60,7 +60,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
         child: TextField(
           onChanged: controller.onSearchChanged,
           decoration: InputDecoration(
-            hintText: "Search food...",
+            hintText: AppStrings.searchMenu,
             prefixIcon: const Icon(Icons.search),
             filled: true,
             fillColor: Colors.white,
@@ -97,12 +97,12 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
 
             if (index == 0) {
               catId = '';
-              catName = "All";
+              catName = AppStrings.all;
               itemCount = controller.totalMenuItemCount.value;
             } else {
               final cat = controller.foodCategoryList[index - 1];
               catId = cat.id;
-              catName = cat.name ?? "";
+              catName = cat.name ?? AppStrings.empty;
               itemCount = controller.categoryCounts[catId] ?? 0;
             }
 
@@ -135,7 +135,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
       }
 
       if (controller.menuList.isEmpty) {
-        return const Center(child: Text("No items found"));
+        return const Center(child: Text(AppStrings.noItemFound));
       }
 
       final cardWidth = Helpers.isMobile

@@ -1,27 +1,81 @@
-import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
-class MetricCardWidget extends StatelessWidget {
-  final String title;
-  final String value;
-  final double change;
-  final IconData icon;
-  final List<Color> gradientColors;
-  final String? subtitle;
+class MetricsCardsWidget extends StatelessWidget {
+  final double totalRevenue;
+  final int totalOrders;
+  final double avgOrderValue;
+  final double topItemRevenue;
+  final String topItemName;
+  final String periodText;
+  final dynamic comparison;
 
-  const MetricCardWidget({
+  const MetricsCardsWidget({
     super.key,
-    required this.title,
-    required this.value,
-    required this.change,
-    required this.icon,
-    required this.gradientColors,
-    this.subtitle,
+    required this.totalRevenue,
+    required this.totalOrders,
+    required this.avgOrderValue,
+    required this.topItemRevenue,
+    required this.topItemName,
+    required this.periodText,
+    this.comparison,
   });
 
   @override
   Widget build(BuildContext context) {
+    final revenueChange = comparison?.revenueChange ?? 0.0;
+    final ordersChange = comparison?.ordersChange ?? 0.0;
+
+    return Wrap(
+      spacing: 12,
+      runSpacing: 12,
+      children: [
+        _buildCompactMetricCard(
+          title: AppStrings.revenue,
+          value: '${AppStrings.rupee}${_formatNumber(totalRevenue)}',
+          subtitle: periodText,
+          change: revenueChange,
+          icon: LucideIcons.indianRupee,
+          gradientColors: [const Color(0xFF667EEA), const Color(0xFF764BA2)],
+        ),
+        _buildCompactMetricCard(
+          title: AppStrings.orders,
+          value: totalOrders.toString(),
+          subtitle: periodText,
+          change: ordersChange,
+          icon: LucideIcons.shoppingBag,
+          gradientColors: [const Color(0xFF11998E), const Color(0xFF38EF7D)],
+        ),
+        _buildCompactMetricCard(
+          title: AppStrings.avgValue,
+          value: '${AppStrings.rupee}${avgOrderValue.toStringAsFixed(0)}',
+          subtitle: periodText,
+          change: 0.0,
+          icon: LucideIcons.trendingUp,
+          gradientColors: [const Color(0xFFFF6B6B), const Color(0xFFFFE66D)],
+        ),
+        _buildCompactMetricCard(
+          title: AppStrings.topItem,
+          value: '${AppStrings.rupee}${_formatNumber(topItemRevenue)}',
+          subtitle: topItemName.length > 15
+              ? '${topItemName.substring(0, 15)}${AppStrings.ellipsis}'
+              : topItemName,
+          change: 0.0,
+          icon: LucideIcons.award,
+          gradientColors: [const Color(0xFFFF9A56), const Color(0xFFFF6A88)],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCompactMetricCard({
+    required String title,
+    required String value,
+    required double change,
+    required IconData icon,
+    required List<Color> gradientColors,
+    String? subtitle,
+  }) {
     final isPositive = change >= 0;
     final hasChange = change != 0.0;
 
@@ -85,12 +139,8 @@ class MetricCardWidget extends StatelessWidget {
                             ),
                             const SizedBox(width: 2),
                             Text(
-                              '${change.abs().toStringAsFixed(1)}%',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w600,
-                              ),
+                              '${change.abs().toStringAsFixed(1)}${AppStrings.percentSymbol}',
+                              style: f11SemiboldWhite,
                             ),
                           ],
                         ),
@@ -102,30 +152,18 @@ class MetricCardWidget extends StatelessWidget {
                   children: [
                     Text(
                       value,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: f22BoldWhite,
                     ),
                     const SizedBox(height: 2),
                     Text(
                       title,
-                      style: TextStyle(
-                        color: Colors.white.withOpacity(0.9),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: f12SemiboldWhite,
                     ),
                     if (subtitle != null) ...[
                       const SizedBox(height: 2),
                       Text(
-                        subtitle!,
-                        style: TextStyle(
-                          color: Colors.white.withOpacity(0.7),
-                          fontSize: 10,
-                          fontWeight: FontWeight.w400,
-                        ),
+                        subtitle,
+                        style: f10RegularWhite,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -138,5 +176,16 @@ class MetricCardWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String _formatNumber(double number) {
+    if (number >= 10000000) {
+      return '${(number / 10000000).toStringAsFixed(1)}${AppStrings.cr}';
+    } else if (number >= 100000) {
+      return '${(number / 100000).toStringAsFixed(1)}${AppStrings.lakh}';
+    } else if (number >= 1000) {
+      return '${(number / 1000).toStringAsFixed(1)}${AppStrings.thousand}';
+    }
+    return number.toStringAsFixed(0);
   }
 }

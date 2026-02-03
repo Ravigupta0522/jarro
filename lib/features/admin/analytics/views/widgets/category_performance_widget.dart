@@ -36,11 +36,7 @@ class CategoryPerformanceWidget extends StatelessWidget {
               SizedBox(width: 8),
               Text(
                 AppStrings.categoryPerformance,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF1A1A1A),
-                ),
+                style: f14BoldBlack,
               ),
             ],
           ),
@@ -62,21 +58,14 @@ class CategoryPerformanceWidget extends StatelessWidget {
                   Expanded(
                     child: Text(
                       category.categoryName ?? AppStrings.unknown,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: f12SemiboldBlack,
                     ),
                   ),
                   Row(
                     children: [
                       Text(
                         '${AppStrings.sold}: ',
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: Colors.grey.shade600,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: f10SemiboldGrey,
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -87,11 +76,7 @@ class CategoryPerformanceWidget extends StatelessWidget {
                         ),
                         child: Text(
                           '${category.totalQuantity ?? 0}',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.blue.shade700,
-                          ),
+                          style: f11SemiboldPrimary,
                         ),
                       ),
                     ],
@@ -101,19 +86,11 @@ class CategoryPerformanceWidget extends StatelessWidget {
                     children: [
                       Text(
                         '${AppStrings.revenue}: ',
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: Colors.grey.shade600,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: f10SemiboldGrey,
                       ),
                       Text(
                         '₹${formatNumber((category.totalRevenue ?? 0).toDouble())}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF10B981),
-                        ),
+                        style: f12SemiboldPrimary,
                       ),
                     ],
                   ),

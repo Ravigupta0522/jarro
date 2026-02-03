@@ -138,6 +138,7 @@ class AppStrings {
   static const String restaurant = "Hardoi Kitchen";
   static const String shareQr = "Share QR";
   static const String saveQr = "Save QR";
+  static const String noTablesFound = "No table found";
 
   //Menu Screen
   static const menu = 'Menu';
@@ -339,10 +340,10 @@ class AppStrings {
   static const revenueOverview = "Revenue Overview";
   static const ordersTimeline = "Orders Timeline";
   static const topSellingItems = "Top Selling Items";
-  static const itemName = "ITEM NAME";
-  static const variantCategory = "VARIANT / CATEGORY";
-  static const orders = "ORDERS";
-  static const revenue = "REVENUE";
+  static const itemName = "Item Name";
+  static const variantCategory = "Variant / Category";
+  static const orders = "Orders";
+  static const revenue = "Revenue";
   static const placeholder = "Placeholder";
 
 // subscription screen
@@ -442,22 +443,31 @@ class AppStrings {
   static const String hyphen = "-";
   static const String space = " ";
   static const String empty = "";
+  static const String proceedToBill = "Proceed to Bill";
+  static const String totalPayable = "Total Payable";
+  static const String userMobileOptional = "User Mobile (optional)";
+  static const String prefixPlus91 = "+91 ";
 
   // Keys
-  static const String keySubTotal = "subTotal";
-  static const String keyTaxes = "taxes";
-  static const String keyAmount = "amount";
-  static const String keyName = "name";
-  static const String keyPercentage = "percentage";
-  static const String keyServiceCharge = "serviceCharge";
-  static const String keyTableCharge = "tableCharge";
-  static const String keyDiscount = "discount";
-  static const String keyGrandTotal = "grandTotal";
-  static const String keyMethod = "method";
-  static const String keyStatus = "status";
-  static const String keyQuantity = "quantity";
-  static const String keyPrice = "price";
-  static const String keyTotal = "total";
+  static const String keySubTotal = "SubTotal";
+  static const String keyTaxes = "Taxes";
+  static const String keyAmount = "Amount";
+  static const String keyName = "Name";
+  static const String keyPercentage = "Percentage";
+  static const String keyServiceCharge = "ServiceCharge";
+  static const String keyTableCharge = "TableCharge";
+  static const String keyDiscount = "Discount";
+  static const String keyGrandTotal = "GrandTotal";
+  static const String keyMethod = "Method";
+  static const String keyStatus = "Status";
+  static const String keyQuantity = "Quantity";
+  static const String keyPrice = "Price";
+  static const String keyTotal = "Total";
+  static const String selectVariant = "Select Variant";
+  static const String cap = "Cap";
+  static const String loc = "Loc";
+  static const String seats = "Seats";
+  static const String seat = "Seat";
 
 // Admin Profile & Subscription Details
   static const role = "Role";
@@ -559,9 +569,9 @@ class AppStrings {
   static const String unknown = "Unknown";
 
   // Payment Status Values
-  static const String statusPendingVerification = "pending_verification";
-  static const String statusVerified = "verified";
-  static const String statusRejected = "rejected";
+  static const String statusPendingVerification = "Pending Verification";
+  static const String statusVerified = "Verified";
+  static const String statusRejected = "Rejected";
 
   // Reject Payment Dialog
   static const String rejectPayment = "Reject Payment";
@@ -639,10 +649,32 @@ class AppStrings {
   static const String cr = "Cr";
   static const String lakh = "L";
   static const String thousand = "K";
+  static const String paymentStatistics = "Payment Statistics";
+  static const String completionRate = "Completion Rate";
+  static const String peakHour = "Peak Hour";
+  static const String hourlyPattern = "Hourly Pattern";
+  static const String dayOfWeek = "Day of Week";
+  static const String avg = "Avg";
+  static const String ordersLower = "orders";
+  static const String am = "AM";
+  static const String pm = "PM";
+  static const String hourSuffix = "h";
+  static const String percentSymbol = "%";
+  static const String ellipsis = "...";
 
   // image
   static const foodImageUrl =
       'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?cs=srgb&dl=pexels-chanwalrus-958545.jpg&fm=jpg';
+
+  static const String keyLabel = "label";
+  static const String keyValue = "value";
+  static const String keyColor = "color";
+  static const String keyDay = "day";
+  static const String keyDelivered = "delivered";
+  static const String keyCompleted = "completed";
+  static const String keyPending = "pending";
+  static const String keyPreparing = "preparing";
+  static const String changeVariant = "Change Variant";
 
   static const String loremIpsum =
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '

@@ -39,25 +39,18 @@ class TopSellingItemsWidget extends StatelessWidget {
               SizedBox(width: 8),
               Text(
                 AppStrings.topSellingItems,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF1A1A1A),
-                ),
+                style: f14BoldBlack,
               ),
             ],
           ),
           const SizedBox(height: 12),
           if (displayItems.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 20),
               child: Center(
                 child: Text(
                   AppStrings.noItemsSoldYet,
-                  style: TextStyle(
-                    color: Colors.grey.shade400,
-                    fontSize: 12,
-                  ),
+                  style: f12RegularGrey,
                 ),
               ),
             )
@@ -116,11 +109,9 @@ class TopSellingItemsWidget extends StatelessWidget {
             child: Center(
               child: Text(
                 '$rank',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
-                  color: rankColor,
-                ),
+                style: rank <= 3
+                    ? f11BoldBlack.copyWith(color: rankColor)
+                    : f11SemiboldGrey.copyWith(color: rankColor),
               ),
             ),
           ),
@@ -128,10 +119,7 @@ class TopSellingItemsWidget extends StatelessWidget {
           Expanded(
             child: Text(
               name,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-              ),
+              style: f13BoldBlack,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -139,13 +127,9 @@ class TopSellingItemsWidget extends StatelessWidget {
           const SizedBox(width: 8),
           Row(
             children: [
-              Text(
+              const Text(
                 '${AppStrings.qty}: ',
-                style: TextStyle(
-                  fontSize: 10,
-                  color: Colors.grey.shade600,
-                  fontWeight: FontWeight.w500,
-                ),
+                style: f10SemiboldGrey,
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -155,11 +139,7 @@ class TopSellingItemsWidget extends StatelessWidget {
                 ),
                 child: Text(
                   '$quantity',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.primary,
-                  ),
+                  style: f11SemiboldPrimary,
                 ),
               ),
             ],
@@ -167,11 +147,7 @@ class TopSellingItemsWidget extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             '₹${formatNumber(revenue)}',
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF10B981),
-            ),
+            style: f13BoldGreen,
           ),
         ],
       ),
