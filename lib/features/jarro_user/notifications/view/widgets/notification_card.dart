@@ -82,7 +82,7 @@ class NotificationCard extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                notification.title ?? 'Notification',
+                                notification.title ?? AppStrings.notification,
                                 style: f16BoldBlack.copyWith(
                                   color:
                                       isRead ? AppColors.grey : AppColors.black,
@@ -98,7 +98,7 @@ class NotificationCard extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: const Text(
-                                  "New",
+                                  AppStrings.newLabel,
                                   style: f12BoldWhite,
                                 ),
                               ),
@@ -155,18 +155,17 @@ class NotificationCard extends StatelessWidget {
     return showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Delete Notification'),
-        content:
-            const Text('Are you sure you want to delete this notification?'),
+        title: const Text(AppStrings.deleteNotification),
+        content: const Text(AppStrings.deleteNotificationConfirmation),
         actions: [
           TextButton(
             onPressed: () => Get.back(result: false),
-            child: const Text('Cancel'),
+            child: const Text(AppStrings.cancel),
           ),
           TextButton(
             onPressed: () => Get.back(result: true),
             child: const Text(
-              'Delete',
+              AppStrings.delete,
               style: TextStyle(color: AppColors.red),
             ),
           ),

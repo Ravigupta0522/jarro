@@ -233,7 +233,7 @@ class UserFoodCard extends GetView<UserOrderController> {
               size: 14, color: AppColors.orange),
           const SizedBox(width: 5),
           Text(
-            "${menuItem.preparationTime} min",
+            "${menuItem.preparationTime} ${AppStrings.minsLowerCase}",
             style: const TextStyle(
               fontSize: 12,
               color: AppColors.orange,

@@ -49,7 +49,7 @@ class UserAppBarWithDrawer extends StatelessWidget
               ),
             )
           : Text(
-              "JARRo",
+              AppStrings.appName,
               style: TextStyle(
                 fontFamily: GoogleFonts.dmSans().fontFamily,
                 fontSize: 28,

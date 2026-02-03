@@ -13,7 +13,7 @@ class MyCartScreen extends GetView<UserOrderController> {
       backgroundColor: AppColors.white,
       appBar: const UserAppBarWithDrawer(
         showBackButton: true,
-        title: "My Cart",
+        title: AppStrings.myCart,
       ),
       body: cartBody(),
       bottomNavigationBar: bottomSummary(),
@@ -154,7 +154,7 @@ class MyCartScreen extends GetView<UserOrderController> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            "₹${menuItem.price.toStringAsFixed(2)}",
+                            "${AppStrings.rupeeSymbol}${menuItem.price.toStringAsFixed(2)}",
                             style:
                                 f14BoldBlack.copyWith(color: AppColors.green),
                           ),
@@ -192,7 +192,7 @@ class MyCartScreen extends GetView<UserOrderController> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      "Total: ₹${(menuItem.price * menuItem.quantity).toStringAsFixed(2)}",
+                      "${AppStrings.total}: ${AppStrings.rupeeSymbol}${(menuItem.price * menuItem.quantity).toStringAsFixed(2)}",
                       style: f12BoldBlack,
                     ),
                   ],
@@ -230,7 +230,7 @@ class MyCartScreen extends GetView<UserOrderController> {
         ),
         verticalSpace5,
         Text(
-          "₹${((menuItem.price) * (menuItem.quantity)).toStringAsFixed(2)}",
+          "${AppStrings.rupeeSymbol}${((menuItem.price) * (menuItem.quantity)).toStringAsFixed(2)}",
           style: f15BoldBlack,
         ),
       ],
@@ -383,7 +383,7 @@ class MyCartScreen extends GetView<UserOrderController> {
 
           totalCharges += chargeAmount;
           chargeWidgets.add(_buildChargeRow(
-            charge.name ?? 'Charge',
+            charge.name ?? AppStrings.charge,
             chargeAmount,
             isPercentage: charge.type == 'percentage',
             percentValue: charge.value?.toDouble(),
@@ -394,7 +394,7 @@ class MyCartScreen extends GetView<UserOrderController> {
 
       if (tableCharge > 0) {
         totalCharges += tableCharge;
-        chargeWidgets.add(_buildChargeRow("Table Charge", tableCharge));
+        chargeWidgets.add(_buildChargeRow(AppStrings.tableCharge, tableCharge));
         chargeWidgets.add(verticalSpace5);
       }
 
@@ -416,8 +416,9 @@ class MyCartScreen extends GetView<UserOrderController> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text("Item Total", style: f14BoldBlack),
-                Text("₹${subtotal.toStringAsFixed(2)}", style: f14BoldBlack),
+                const Text(AppStrings.itemTotal, style: f14BoldBlack),
+                Text("${AppStrings.rupeeSymbol}${subtotal.toStringAsFixed(2)}",
+                    style: f14BoldBlack),
               ],
             ),
             if (chargeWidgets.isNotEmpty) ...[
@@ -432,12 +433,12 @@ class MyCartScreen extends GetView<UserOrderController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      "To Pay: ",
+                      AppStrings.toPay,
                       style: f16BoldBlack,
                     ),
                     horizontalSpace5,
                     Text(
-                      "₹${totalPrice.toStringAsFixed(1)}",
+                      "${AppStrings.rupeeSymbol}${totalPrice.toStringAsFixed(1)}",
                       style: f16BoldBlack.copyWith(color: AppColors.green),
                     ),
                   ],
@@ -467,7 +468,7 @@ class MyCartScreen extends GetView<UserOrderController> {
       children: [
         Text(displayLabel, style: f14RegularGrey),
         Text(
-          "₹${amount.toStringAsFixed(2)}",
+          "${AppStrings.rupeeSymbol}${amount.toStringAsFixed(2)}",
           style: f14RegularGrey,
         ),
       ],

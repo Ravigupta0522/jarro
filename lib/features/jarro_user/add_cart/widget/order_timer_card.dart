@@ -113,7 +113,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                             size: 14, color: AppColors.orange),
                         horizontalSpace5,
                         const Text(
-                          "WAITING",
+                          AppStrings.waiting,
                           style: TextStyle(
                             color: AppColors.orange,
                             fontWeight: FontWeight.bold,
@@ -127,7 +127,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                   verticalSpace10,
                   // Title
                   const Text(
-                    "Waiting for confirmation",
+                    AppStrings.waitingforconfirmation,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -137,7 +137,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                   verticalSpace5,
                   // Subtitle
                   const Text(
-                    "Restaurant will confirm your order soon",
+                    AppStrings.restaurantConfirmOrderSoon,
                     style: TextStyle(
                       fontSize: 13,
                       color: AppColors.grey,
@@ -171,7 +171,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                     size: 24,
                   ),
                   Text(
-                    "Soon",
+                    AppStrings.soon,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 12,
@@ -221,7 +221,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                           size: 14, color: AppColors.green),
                       horizontalSpace5,
                       Text(
-                        _isNearEnd ? "ALMOST READY" : "ON TIME",
+                        _isNearEnd ? AppStrings.almostReady : AppStrings.onTime,
                         style: const TextStyle(
                           color: AppColors.green,
                           fontWeight: FontWeight.bold,
@@ -236,8 +236,8 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                 // Title
                 Text(
                   _isNearEnd
-                      ? "Almost ready for delivery"
-                      : "Preparing your food",
+                      ? AppStrings.almostReadyForDelivery
+                      : AppStrings.preparingYourFood,
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -248,8 +248,8 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                 // Subtitle
                 Text(
                   _isNearEnd
-                      ? "Just a few more moments!"
-                      : "Chefs are working magic on your order",
+                      ? AppStrings.justaFewMoreMoments
+                      : AppStrings.chefsWorkingMagicOrder,
                   style: const TextStyle(
                     fontSize: 13,
                     color: AppColors.grey,
@@ -262,7 +262,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                     child: Row(
                       children: [
                         const Text(
-                          "View Guidelines",
+                          AppStrings.viewGuidelines,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -307,7 +307,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                   ),
                 ),
                 const Text(
-                  "mins",
+                  AppStrings.mins,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 12,

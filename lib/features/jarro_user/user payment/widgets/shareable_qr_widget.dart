@@ -37,7 +37,7 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
 
           // Restaurant Name
           Text(
-            restaurant?.name ?? 'Restaurant Name',
+            restaurant?.name ?? AppStrings.defaultRestaurantName,
             style: const TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w600,
@@ -69,7 +69,7 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
                 ),
                 const SizedBox(width: 8),
                 Obx(() => Text(
-                      "Total: ₹${controller.totalAmount.value.toStringAsFixed(2)}",
+                      "${AppStrings.total}: ${AppStrings.rupeeSymbol}${controller.totalAmount.value.toStringAsFixed(2)}",
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -123,7 +123,7 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
 
           // Footer Text
           const Text(
-            "✨ Scan and pay securely ✨",
+            AppStrings.scanAndPaySecurely,
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
@@ -132,7 +132,7 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
           ),
           verticalSpace5,
           const Text(
-            "Scan QR Code to Pay\nUse any UPI app to scan and pay",
+            "${AppStrings.scanQrToPay}\n${AppStrings.useAnyUpiApp}",
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 16,
@@ -141,7 +141,7 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
           ),
           verticalSpace20,
           const Text(
-            "Powered by JARRO",
+            AppStrings.jarroMessage,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,

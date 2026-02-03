@@ -52,7 +52,7 @@ class QrScannerScreen extends GetView<ScannerController> {
             left: 0,
             right: 0,
             child: Text(
-              "Place the QR code inside the box to scan",
+              AppStrings.placeTheQrCodeInsideTheBoxToScan,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white.withOpacity(0.9),
