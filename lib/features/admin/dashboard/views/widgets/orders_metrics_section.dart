@@ -81,7 +81,8 @@ class OrdersMetricsSection extends StatelessWidget {
     double cardWidth;
 
     if (isDesktop) {
-      int crossAxisCount = maxWidth > 1200 ? 5 : (maxWidth > 900 ? 4 : 3);
+      // Desktop: Show all 6 cards in one row on large screens
+      int crossAxisCount = maxWidth > 1000 ? 6 : (maxWidth > 800 ? 3 : 2);
       cardWidth = (maxWidth -
               (isDesktop ? 40 : 32) -
               (spacing * (crossAxisCount - 1))) /

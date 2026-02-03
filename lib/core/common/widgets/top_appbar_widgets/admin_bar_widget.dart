@@ -1,4 +1,3 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/profile_icon.dart';
 
 import '../../../helpers/exports.dart';

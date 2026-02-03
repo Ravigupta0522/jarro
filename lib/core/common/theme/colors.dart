@@ -27,6 +27,7 @@ class AppColors {
   static const darkerGrey = Color(0xFF999999);
   static const greyLight = Color(0xFFF5F5F5);
   static const grey600 = Color(0xFF7F7F7F);
+  static const greyShade600 = Color(0xFF757575); // Material grey shade 600
   static const grey800 = Color(0xFF3C3C3C);
   static const greyTourBackground = Color(0xFFA4A6AA);
   static const greyBlue = Color(0xFFB1B5B8);

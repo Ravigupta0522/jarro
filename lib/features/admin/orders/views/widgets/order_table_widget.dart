@@ -353,7 +353,7 @@ class OrderTable extends GetView<AdminOrderController> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: Colors.grey.shade300),
+              border: Border.all(color: AppColors.grey300),
             ),
             child: DropdownButtonHideUnderline(
               child: DropdownButton<OrderStatus>(
@@ -415,13 +415,12 @@ class OrderTable extends GetView<AdminOrderController> {
                       : Colors.white,
                   borderRadius: BorderRadius.circular(6),
                   border: Border.all(
-                      color:
-                          isHovered ? AppColors.primary : Colors.grey.shade300),
+                      color: isHovered ? AppColors.primary : AppColors.grey300),
                 ),
                 child: Icon(Icons.visibility_outlined,
                     size: 16,
                     color:
-                        isHovered ? AppColors.primary : Colors.grey.shade600),
+                        isHovered ? AppColors.primary : AppColors.greyShade600),
               ),
             );
           },
@@ -442,13 +441,12 @@ class OrderTable extends GetView<AdminOrderController> {
                       : Colors.white,
                   borderRadius: BorderRadius.circular(6),
                   border: Border.all(
-                      color:
-                          isHovered ? AppColors.primary : Colors.grey.shade300),
+                      color: isHovered ? AppColors.primary : AppColors.grey300),
                 ),
                 child: Icon(Icons.receipt_long_outlined,
                     size: 16,
                     color:
-                        isHovered ? AppColors.primary : Colors.grey.shade600),
+                        isHovered ? AppColors.primary : AppColors.greyShade600),
               ),
             );
           },

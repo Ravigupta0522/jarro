@@ -1,8 +1,5 @@
-// ✅ Dashboard Card Widget
-import 'package:google_fonts/google_fonts.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
-
 import '../../../../../core/helpers/exports.dart';
 
 Widget orderMenuCard(Counts counts) {
@@ -17,48 +14,48 @@ Widget orderMenuCard(Counts counts) {
             title: OrderStatus.pending.label,
             count: counts.pending.toString(),
             icon: Icons.access_time_rounded,
-            color: Colors.purple,
-            bgColor: Colors.purple.shade50,
+            color: AppColors.purple,
+            bgColor: AppColors.purple500.withOpacity(0.1),
           ),
           horizontalSpace10,
           OrderCard(
             title: OrderStatus.preparing.label,
             count: counts.preparing.toString(),
             icon: Icons.restaurant_menu_rounded,
-            color: Colors.orange,
-            bgColor: Colors.orange.shade50,
+            color: AppColors.orange,
+            bgColor: AppColors.amber50,
           ),
           horizontalSpace10,
           OrderCard(
             title: OrderStatus.ready.label,
             count: counts.ready.toString(),
             icon: Icons.dinner_dining_rounded,
-            color: Colors.pink,
-            bgColor: Colors.pink.shade50,
+            color: AppColors.dangerRed,
+            bgColor: AppColors.dangerRed.withOpacity(0.1),
           ),
           horizontalSpace10,
           OrderCard(
             title: OrderStatus.delivered.label,
             count: counts.delivered.toString(),
             icon: Icons.delivery_dining_rounded,
-            color: Colors.blue,
-            bgColor: Colors.blue.shade50,
+            color: AppColors.accentBlue,
+            bgColor: AppColors.accentBlue.withOpacity(0.1),
           ),
           horizontalSpace10,
           OrderCard(
             title: OrderStatus.completed.label,
             count: counts.completed.toString(),
             icon: Icons.check_circle_rounded,
-            color: Colors.green,
-            bgColor: Colors.green.shade50,
+            color: AppColors.successGreen,
+            bgColor: AppColors.successGreen.withOpacity(0.1),
           ),
           horizontalSpace10,
           OrderCard(
             title: OrderStatus.cancelled.label,
             count: counts.cancelled.toString(),
             icon: Icons.cancel_rounded,
-            color: Colors.red,
-            bgColor: Colors.red.shade50,
+            color: AppColors.red,
+            bgColor: AppColors.red.withOpacity(0.1),
           ),
         ],
       ),
@@ -109,16 +106,15 @@ class OrderCard extends StatelessWidget {
                 ? (Matrix4.identity()..translate(0.0, -4.0, 0.0))
                 : Matrix4.identity(),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.white,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
-                color:
-                    isSelected ? color.withOpacity(0.5) : Colors.grey.shade200,
+                color: isSelected ? color.withOpacity(0.5) : AppColors.border,
                 width: isSelected ? 1.5 : 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(isHovered ? 0.08 : 0.02),
+                  color: AppColors.black.withOpacity(isHovered ? 0.08 : 0.02),
                   blurRadius: isHovered ? 10 : 4,
                   offset: Offset(0, isHovered ? 4 : 2),
                 )
@@ -146,13 +142,13 @@ class OrderCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF3F4F6), // Light cool grey
+                            color: AppColors.background,
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child:
-                              Icon(icon, color: Colors.grey.shade600, size: 18),
+                          child: Icon(icon,
+                              color: AppColors.textSecondary, size: 18),
                         ),
-                        const SizedBox(width: 10),
+                        horizontalSpace10,
                         // Text Content
                         Expanded(
                           child: Column(
@@ -163,18 +159,14 @@ class OrderCard extends StatelessWidget {
                                 title,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.dmSans(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.grey.shade600,
+                                style: f12SemiboldGrey.copyWith(
+                                  color: AppColors.textSecondary,
                                 ),
                               ),
-                              const SizedBox(height: 2),
+                              verticalSpace2,
                               Text(
                                 count,
-                                style: GoogleFonts.dmSans(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                                style: f18BoldBlack.copyWith(
                                   color: color,
                                 ),
                               ),

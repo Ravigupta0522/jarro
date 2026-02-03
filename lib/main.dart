@@ -4,7 +4,6 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/services/tts_notification_service.dart';
 import 'package:vfoods/features/admin/splash/splash.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 void main() async {
   runZonedGuarded<Future<void>>(() async {
