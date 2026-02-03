@@ -27,7 +27,7 @@ class AppStrings {
   static const String passwordChangedMessage =
       'Your Password changed successfully. Please Login with your new password. your new password is ';
   static const String rememberMe = 'Remember me';
-  static const String appName = 'JARRo';
+  //static const String appName = 'JARRo';
 
   // Forgot Password
   static const forgotPassword = 'Forgot Password?';
@@ -175,6 +175,9 @@ class AppStrings {
   static const selectCategories = 'Select Category';
   static const noMenuItemFound = "No menu items found";
   static const noItemFound = "No items found";
+  static const String noMenuItemsFound = "No Menu Items Found";
+  static const String startAddingMenuItem =
+      "Start by adding your first menu item to get started";
 
 //add menu content
   static const String foodImage = "Food Image";
@@ -749,4 +752,106 @@ class AppStrings {
   static const String bestPerformers = "Best performers";
   static const String noSalesData = "No sales data yet";
   // static const String sold = "sold"; // Duplicate
+  static const String label = "Label";
+  static const String close = "Close";
+  static const String selectedImages = "Selected Images";
+  static const String labelHint = "Quarter, Half, Full";
+  static const String qtyHint = "250ml, 2PC, 250g";
+  static const String priceHint = "99.9 , 250.0";
+  static const String allStatus = "All Status";
+  static const String tableColon = "Table: ";
+  static const String newOrderDefault = "New Order";
+  static const String viewProducts = "View Products";
+  static const String unknownItem = "Unknown";
+  static const String updateProfileLogo = "Update Profile Logo";
+  static const String profileLogo = "Profile Logo";
+  static const String saveLogo = "Save Logo";
+  static const String planEndDate = "Plan End Date";
+  static const String editProfile = "Edit Profile";
+  static const String managePaymentQrCodes = "Manage payment QR codes";
+  static const String getHelpAndSupport = "Get help and support";
+  static const String operatingHours = "Operating Hours";
+  static const String setBusinessHoursAndLogo = "Set business hours & logo";
+  static const String viewAndEditProfile = "View and edit profile";
+  static const String addCharge = "Add Charge";
+  static const String chargeName = "Charge Name";
+  static const String chargeNameHint = "e.g., CGST, Service Charge";
+  static const String chargeNameHintShort = "e.g., CGST";
+  static const String valueLabel = "Value";
+  static const String remove = "Remove";
+  static const String manageWeeklySchedule =
+      "Manage your restaurant's weekly schedule";
+  static const String operation24x7 = "24/7 Operation";
+  static const String alwaysOpen = "Always Open";
+  static const String alwaysOpenMessage = "Your restaurant is always open";
+  static const String enable24x7Mode = "Enable 24/7 operation mode";
+  static const String alwaysOpenDescription =
+      "Your restaurant is set to operate 24/7. Custom weekly schedules are disabled.";
+  static const String weeklySchedule = "Weekly Schedule";
+  static const String open = "Open";
+  static const String closed = "Closed";
+  static const String openingTime = "Opening Time";
+  static const String closingTime = "Closing Time";
+  static const String saveOperatingHours = "Save Operating Hours";
+  static const String tapToChangeLogo = "Tap to change logo";
+  static const String tableQrTheme = "Table QR Theme";
+  static const String customGradient = "Custom Gradient";
+  static const String topColor = "Top Color";
+  static const String bottomColor = "Bottom Color";
+  static const String applyGradient = "Apply Gradient";
+
+  // Support Screen
+  static const String supportPhone = "+91 8874327867";
+  static const String supportEmail = "contact@vsafesoftware.com";
+  static const String whatsappNumber = "+91 8874327867";
+  static const String help247 = "We're here to help you 24/7";
+  static const String phoneSupport = "Phone Support";
+  static const String callUsAnytime =
+      "Call us anytime for immediate assistance";
+  static const String callUsAnytimeShort = "Call us anytime";
+  static const String whatsAppChat = "WhatsApp Chat";
+  static const String quickResponseWhatsApp = "Quick responses via WhatsApp";
+  static const String emailSupport = "Email Support";
+  static const String sendDetailedQueries = "Send us detailed queries";
+  static const String phone = "Phone";
+  static const String chatNow = "Chat now";
+  static const String quickResponse = "Quick response";
+  static const String sendMail = "Send Mail";
+  static const String detailedQueries = "Detailed queries";
+  static const String couldNotInitiateCall = "Could not initiate call";
+  static const String couldNotOpenWhatsApp = "Could not open WhatsApp";
+  static const String couldNotOpenEmail = "Could not open email client";
+  static const String emailSubject = "Admin Support";
+  static const String emailBody = "Hello, I need help with...";
+
+  // Admin Info Widget
+  static const String contactInformation = "Contact Information";
+  static const String edit = "Edit";
+  static const String emailAddress = "Email Address";
+  // static const String mobileNumber = "Mobile Number"; // Already exists
+  static const String joinedOn = "Joined On";
+  static const String lastUpdated = "Last Updated";
+  static const String activeStatus =
+      "ACTIVE"; // Uppercase to match existing usage
+  static const String currentPlanDetails = "Current plan details";
+  static const String planType = "Plan Type";
+  static const String expiryDate = "Expiry Date";
+  static const String plan = "Plan";
+  static const String forYourRestaurant = "for Your Restaurant";
+  static const String percentOff = "% Off";
+  static const String title = "title";
+  static const String content = "content";
+
+  // Tables Widget
+  static const String noTablesFoundTitle = "No Tables Found";
+  static const String addTablesToStart =
+      "Add tables to start managing your restaurant seating";
+  static const String preview = "Preview";
+  static const String tablePreview = "Table Preview";
+  static const String pricePerHourOptional = 'Price Per Hour (Optional)';
+  static const String enterPricePerHour = 'Enter price per hour';
+  static const String amenitiesOptional = 'Amenities (Optional)';
+  static const String pleaseEnterTableNumber = "Please enter table number";
+  static const String pleaseSelectTableStatus = "Please select table status";
+  static const String pleaseEnterValidCapacity = "Please enter valid capacity";
 }

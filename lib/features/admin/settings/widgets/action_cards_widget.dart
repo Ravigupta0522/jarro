@@ -28,7 +28,7 @@ class ActionCardsWidget extends StatelessWidget {
                 ? MobileSettingsActionCard(
                     icon: Icons.qr_code_2_rounded,
                     title: AppStrings.uploadQrAndUpiId,
-                    description: 'Manage payment QR codes',
+                    description: AppStrings.managePaymentQrCodes,
                     gradient: const LinearGradient(
                       colors: [AppColors.primary, AppColors.darkBlue],
                     ),
@@ -37,7 +37,7 @@ class ActionCardsWidget extends StatelessWidget {
                 : SettingsActionCard(
                     icon: Icons.qr_code_2_rounded,
                     title: AppStrings.uploadQrAndUpiId,
-                    description: 'Manage payment QR codes',
+                    description: AppStrings.managePaymentQrCodes,
                     gradient: const LinearGradient(
                       colors: [AppColors.primary, AppColors.darkBlue],
                     ),
@@ -47,7 +47,7 @@ class ActionCardsWidget extends StatelessWidget {
                 ? MobileSettingsActionCard(
                     icon: Icons.support_agent_rounded,
                     title: AppStrings.customerSupport,
-                    description: 'Get help and support',
+                    description: AppStrings.getHelpAndSupport,
                     gradient: const LinearGradient(
                       colors: [AppColors.green, AppColors.successGreen],
                     ),
@@ -56,7 +56,7 @@ class ActionCardsWidget extends StatelessWidget {
                 : SettingsActionCard(
                     icon: Icons.support_agent_rounded,
                     title: AppStrings.customerSupport,
-                    description: 'Get help and support',
+                    description: AppStrings.getHelpAndSupport,
                     gradient: const LinearGradient(
                       colors: [AppColors.green, AppColors.successGreen],
                     ),
@@ -66,7 +66,7 @@ class ActionCardsWidget extends StatelessWidget {
                 ? MobileSettingsActionCard(
                     icon: Icons.person_rounded,
                     title: AppStrings.userDetails,
-                    description: 'View and edit profile',
+                    description: AppStrings.viewAndEditProfile,
                     gradient: const LinearGradient(
                       colors: [AppColors.accentOrange, AppColors.orange],
                     ),
@@ -75,7 +75,7 @@ class ActionCardsWidget extends StatelessWidget {
                 : SettingsActionCard(
                     icon: Icons.person_rounded,
                     title: AppStrings.userDetails,
-                    description: 'View and edit profile',
+                    description: AppStrings.viewAndEditProfile,
                     gradient: const LinearGradient(
                       colors: [AppColors.accentOrange, AppColors.orange],
                     ),
@@ -84,8 +84,8 @@ class ActionCardsWidget extends StatelessWidget {
             isMobile
                 ? MobileSettingsActionCard(
                     icon: Icons.access_time_rounded,
-                    title: 'Operating Hours',
-                    description: 'Set business hours & logo',
+                    title: AppStrings.operatingHours,
+                    description: AppStrings.setBusinessHoursAndLogo,
                     gradient: const LinearGradient(
                       colors: [AppColors.accentPurple, AppColors.purple],
                     ),
@@ -93,8 +93,8 @@ class ActionCardsWidget extends StatelessWidget {
                   )
                 : SettingsActionCard(
                     icon: Icons.access_time_rounded,
-                    title: 'Operating Hours',
-                    description: 'Set business hours & logo',
+                    title: AppStrings.operatingHours,
+                    description: AppStrings.setBusinessHoursAndLogo,
                     gradient: const LinearGradient(
                       colors: [AppColors.accentPurple, AppColors.purple],
                     ),

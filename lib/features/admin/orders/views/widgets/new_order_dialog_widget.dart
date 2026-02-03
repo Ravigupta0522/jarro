@@ -67,7 +67,7 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
-                              "Table: ${widget.order.tableNumber}",
+                              "${AppStrings.tableColon}${widget.order.tableNumber}",
                               style: f16BoldPrimary,
                             ),
                           ),
@@ -75,13 +75,10 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
 
                         // 📝 Title
                         Text(
-                          widget.order.message ?? "New Order",
+                          widget.order.message ?? AppStrings.newOrderDefault,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.orange.shade900,
-                          ),
+                          style: f20BoldOrange.copyWith(
+                              color: Colors.orange.shade900),
                         ),
                         verticalSpace10,
 
@@ -97,13 +94,12 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               const Text(
-                                "Total Amount",
+                                AppStrings.totalAmount,
                                 style: f16BoldBlack,
                               ),
                               Text(
                                 "₹${widget.order.totalAmount ?? 0}",
-                                style: f16BoldBlack.copyWith(
-                                    color: AppColors.green),
+                                style: f16BoldGreen,
                               ),
                             ],
                           ),
@@ -117,7 +113,7 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                           collapsedBackgroundColor: Colors.grey.shade100,
                           backgroundColor: Colors.grey.shade50,
                           title: Text(
-                              "View Products (${widget.order.items?.length ?? 0})",
+                              "${AppStrings.viewProducts} (${widget.order.items?.length ?? 0})",
                               style: f16BoldGrey),
                           children: [
                             ListView.separated(
@@ -133,12 +129,12 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                                   dense: true,
                                   title: Text(
                                       item.menuName?.capitalizeFirstLetter() ??
-                                          'Unknown',
+                                          AppStrings.unknownItem,
                                       style: f16BoldBlack),
                                   subtitle: Row(
                                     children: [
                                       Text(
-                                        "Qty: ${item.quantity ?? 0}${item.variantLabel != null ? ' / ${item.variantLabel!.capitalizeFirstLetter()}' : ''}",
+                                        "${AppStrings.quantity}: ${item.quantity ?? 0}${item.variantLabel != null ? ' / ${item.variantLabel!.capitalizeFirstLetter()}' : ''}",
                                       ),
                                     ],
                                   ),
@@ -182,7 +178,7 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                               binding: BindingsBuilder.put(
                                   () => AdminOrderController()));
                         },
-                        text: "Accept",
+                        text: AppStrings.accept,
                       ),
                     ),
                     horizontalSpace10,
@@ -199,7 +195,7 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                           Get.find<AdminOrderController>()
                               .fetchOrders(showLoading: false);
                         },
-                        text: "Reject",
+                        text: AppStrings.reject,
                       ),
                     ),
                   ],

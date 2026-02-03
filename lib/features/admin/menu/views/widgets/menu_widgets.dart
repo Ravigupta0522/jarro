@@ -56,8 +56,8 @@ class MenuWidget extends GetView<AppMenuController> {
         return EmptyStateWidget(
           key: const ValueKey('empty'),
           imagePath: Assets.icons.emptyMenu.path,
-          title: 'No Menu Items Found',
-          subtitle: 'Start by adding your first menu item to get started',
+          title: AppStrings.noMenuItemsFound,
+          subtitle: AppStrings.startAddingMenuItem,
         );
       }
 
@@ -246,10 +246,7 @@ class MenuWidget extends GetView<AppMenuController> {
                 ),
                 child: Text(
                   label,
-                  style: TextStyle(
-                    color: isSelected ? AppColors.white : AppColors.black87,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: isSelected ? f14SemiboldWhite : f14SemiboldBlack,
                 ),
               ),
               if (count != null)
@@ -274,11 +271,7 @@ class MenuWidget extends GetView<AppMenuController> {
                     ),
                     child: Text(
                       count.toString(),
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: f10boldWhite,
                     ),
                   ),
                 ),

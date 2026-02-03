@@ -65,8 +65,8 @@ class TablesWidget extends GetView<TablesController> {
       if (controller.tableList.isEmpty) {
         return EmptyStateWidget(
           imagePath: Assets.icons.emptyTables.path,
-          title: 'No Tables Found',
-          subtitle: 'Add tables to start managing your restaurant seating',
+          title: AppStrings.noTablesFoundTitle,
+          subtitle: AppStrings.addTablesToStart,
         );
       }
 

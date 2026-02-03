@@ -78,7 +78,7 @@ class ProfilePictureDialog extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Update Profile Logo', style: f20BoldBlack),
+                        Text(AppStrings.updateProfileLogo, style: f20BoldBlack),
                       ],
                     ),
                   ),
@@ -107,7 +107,7 @@ class ProfilePictureDialog extends StatelessWidget {
                       onImagesChanged: (newImages) {
                         controller.selectedLogo.assignAll(newImages);
                       },
-                      title: 'Profile Logo',
+                      title: AppStrings.profileLogo,
                       pickerHeight: 50,
                       isSingleSelection: true,
                     );
@@ -151,7 +151,7 @@ class ProfilePictureDialog extends StatelessWidget {
                           // Dialog stays open so user can retry
                         }
                       },
-                      text: "Save Logo",
+                      text: AppStrings.saveLogo,
                     ),
                   ),
                 ],

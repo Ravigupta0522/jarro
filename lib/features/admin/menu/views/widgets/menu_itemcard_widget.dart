@@ -241,16 +241,17 @@ class MenuItemCard extends GetView<AppMenuController> {
                                 children: [
                                   Padding(
                                     padding: EdgeInsets.all(8.0),
-                                    child: Text("Label", style: f14BoldBlack),
+                                    child: Text(AppStrings.label,
+                                        style: f14BoldBlack),
                                   ),
                                   Padding(
                                     padding: EdgeInsets.all(8.0),
-                                    child:
-                                        Text("Quantity", style: f14BoldBlack),
+                                    child: Text(AppStrings.keyQuantity,
+                                        style: f14BoldBlack),
                                   ),
                                   Padding(
                                     padding: EdgeInsets.all(8.0),
-                                    child: Text("Price",
+                                    child: Text(AppStrings.price,
                                         style: TextStyle(
                                             fontWeight: FontWeight.bold)),
                                   ),
@@ -279,7 +280,7 @@ class MenuItemCard extends GetView<AppMenuController> {
                                       child: Text(
                                         variant.price != null
                                             ? variant.price!.toINRCurrency()
-                                            : "-",
+                                            : AppStrings.dash,
                                         style: f14RegularGrey,
                                       ),
                                     ),
@@ -295,7 +296,7 @@ class MenuItemCard extends GetView<AppMenuController> {
                   actions: [
                     TextButton(
                       onPressed: () => Get.back(),
-                      child: const Text("Close"),
+                      child: const Text(AppStrings.close),
                     ),
                   ],
                 ),
@@ -308,11 +309,11 @@ class MenuItemCard extends GetView<AppMenuController> {
                 TextSpan(
                   text: firstVariant != null
                       ? "${(firstVariant.label ?? '').toTitleCase()} | "
-                      : "-",
+                      : AppStrings.dash,
                   style: f16BoldPrimary.copyWith(fontSize: 12),
                 ),
                 TextSpan(
-                  text: firstVariant?.price?.toINRCurrency() ?? '-',
+                  text: firstVariant?.price?.toINRCurrency() ?? AppStrings.dash,
                   style: f16BoldPrimary.copyWith(fontSize: 16),
                 ),
               ],

@@ -6,9 +6,9 @@ class AdminSupportScreen extends StatelessWidget {
   const AdminSupportScreen({super.key});
 
   // Admin contact info
-  final String supportPhone = "+91 8874327867";
-  final String supportEmail = "contact@vsafesoftware.com";
-  final String whatsappNumber = "+91 8874327867";
+  final String supportPhone = AppStrings.supportPhone;
+  final String supportEmail = AppStrings.supportEmail;
+  final String whatsappNumber = AppStrings.whatsappNumber;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,7 @@ class AdminSupportScreen extends StatelessWidget {
                 icon: const Icon(Icons.arrow_back, color: AppColors.primary),
               ),
               title: const Text(
-                "Settings and Preferences",
+                AppStrings.settingsHeader,
                 style: f16BoldGrey,
               ),
               centerTitle: true,
@@ -120,7 +120,7 @@ class AdminSupportScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 4),
                   Text(
-                    'We\'re here to help you 24/7',
+                    AppStrings.help247,
                     style: f12RegularGrey,
                   ),
                 ],
@@ -138,9 +138,9 @@ class AdminSupportScreen extends StatelessWidget {
         Expanded(
           child: _buildContactCard(
             icon: Icons.phone_rounded,
-            title: 'Phone Support',
+            title: AppStrings.phoneSupport,
             subtitle: supportPhone,
-            description: 'Call us anytime for immediate assistance',
+            description: AppStrings.callUsAnytime,
             gradient: const LinearGradient(
               colors: [AppColors.green, AppColors.successGreen],
             ),
@@ -151,9 +151,9 @@ class AdminSupportScreen extends StatelessWidget {
         Expanded(
           child: _buildContactCard(
             icon: Icons.chat_bubble_rounded,
-            title: 'WhatsApp Chat',
+            title: AppStrings.whatsAppChat,
             subtitle: '+$whatsappNumber',
-            description: 'Quick responses via WhatsApp',
+            description: AppStrings.quickResponseWhatsApp,
             gradient: const LinearGradient(
               colors: [Color(0xFF25D366), Color(0xFF128C7E)],
             ),
@@ -164,9 +164,9 @@ class AdminSupportScreen extends StatelessWidget {
         Expanded(
           child: _buildContactCard(
             icon: Icons.email_rounded,
-            title: 'Email Support',
+            title: AppStrings.emailSupport,
             subtitle: supportEmail,
-            description: 'Send us detailed queries',
+            description: AppStrings.sendDetailedQueries,
             gradient: const LinearGradient(
               colors: [AppColors.primary, AppColors.darkBlue],
             ),
@@ -197,9 +197,9 @@ class AdminSupportScreen extends StatelessWidget {
         children: [
           _buildContactCard(
             icon: Icons.phone_rounded,
-            title: 'Phone',
+            title: AppStrings.phone,
             subtitle: supportPhone,
-            description: 'Call us anytime',
+            description: AppStrings.callUsAnytimeShort,
             gradient: const LinearGradient(
               colors: [AppColors.green, AppColors.successGreen],
             ),
@@ -208,9 +208,9 @@ class AdminSupportScreen extends StatelessWidget {
           ),
           _buildContactCard(
             icon: Icons.chat_bubble_rounded,
-            title: 'WhatsApp',
-            subtitle: 'Chat now',
-            description: 'Quick response',
+            title: AppStrings.whatsApp,
+            subtitle: AppStrings.chatNow,
+            description: AppStrings.quickResponse,
             gradient: const LinearGradient(
               colors: [Color(0xFF25D366), Color(0xFF128C7E)],
             ),
@@ -219,9 +219,9 @@ class AdminSupportScreen extends StatelessWidget {
           ),
           _buildContactCard(
             icon: Icons.email_rounded,
-            title: 'Email',
-            subtitle: 'Send Mail',
-            description: 'Detailed queries',
+            title: AppStrings.email,
+            subtitle: AppStrings.sendMail,
+            description: AppStrings.detailedQueries,
             gradient: const LinearGradient(
               colors: [AppColors.primary, AppColors.darkBlue],
             ),
@@ -512,8 +512,8 @@ class AdminSupportScreen extends StatelessWidget {
       await launchUrl(telUrl);
     } else {
       Get.snackbar(
-        "Error",
-        "Could not initiate call",
+        AppStrings.error,
+        AppStrings.couldNotInitiateCall,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: AppColors.red,
         colorText: AppColors.white,
@@ -527,8 +527,8 @@ class AdminSupportScreen extends StatelessWidget {
       await launchUrl(whatsappUrl, mode: LaunchMode.externalApplication);
     } else {
       Get.snackbar(
-        "Error",
-        "Could not open WhatsApp",
+        AppStrings.error,
+        AppStrings.couldNotOpenWhatsApp,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: AppColors.red,
         colorText: AppColors.white,
@@ -538,13 +538,13 @@ class AdminSupportScreen extends StatelessWidget {
 
   Future<void> _sendEmail() async {
     final emailUrl = Uri.parse(
-        "mailto:$supportEmail?subject=Admin%20Support&body=Hello,%20I%20need%20help%20with...");
+        "mailto:$supportEmail?subject=${Uri.encodeComponent(AppStrings.emailSubject)}&body=${Uri.encodeComponent(AppStrings.emailBody)}");
     if (await canLaunchUrl(emailUrl)) {
       await launchUrl(emailUrl);
     } else {
       Get.snackbar(
-        "Error",
-        "Could not open email client",
+        AppStrings.error,
+        AppStrings.couldNotOpenEmail,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: AppColors.red,
         colorText: AppColors.white,

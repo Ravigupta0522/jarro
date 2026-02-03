@@ -77,6 +77,7 @@ const f13BoldWhite = AppTextStyle(13, bold, AppColors.white);
 const f13BoldBlack = AppTextStyle(13, bold, AppColors.black);
 const f13BoldGreen = AppTextStyle(13, bold, AppColors.green);
 const f13SemiBoldPrimary = AppTextStyle(13, semiBold, AppColors.primary);
+const f13SemiboldWhite = AppTextStyle(13, semiBold, AppColors.white);
 
 // ==================== FONT SIZE 14 ====================
 const f14RegularBlack = AppTextStyle(14, regular, AppColors.black);
@@ -162,6 +163,7 @@ const f20BoldBlack = AppTextStyle(20, bold, AppColors.black);
 const f20BoldWhite = AppTextStyle(20, bold, AppColors.white);
 const f20BoldGrey = AppTextStyle(20, bold, AppColors.grey);
 const f20BoldPrimary = AppTextStyle(20, bold, AppColors.primary);
+const f20BoldOrange = AppTextStyle(20, bold, AppColors.orange);
 
 // ==================== FONT SIZE 22 ====================
 const f22SemiboldBlack = AppTextStyle(22, semiBold, AppColors.black);
