@@ -123,7 +123,7 @@ class ManualMenuCard extends StatelessWidget {
                                   side: BorderSide(
                                       color: AppColors.grey.withOpacity(0.5)),
                                 ),
-                                tooltip: "Select Variant",
+                                tooltip: AppStrings.selectVariant,
                                 initialValue: selectedVariant,
                                 offset: const Offset(0, 4),
                                 onSelected: (variant) {
@@ -187,7 +187,7 @@ class ManualMenuCard extends StatelessWidget {
                                             Row(
                                               children: [
                                                 Text(
-                                                  "₹${variant.price?.toInt() ?? 0}",
+                                                  "${AppStrings.rupeeSymbol}${variant.price?.toInt() ?? 0}",
                                                   style: isSelected
                                                       ? f14BoldWhite
                                                       : f14BoldBlack,
@@ -257,7 +257,7 @@ class ManualMenuCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            "₹$price",
+            "${AppStrings.rupeeSymbol}${price}",
             style: f12BoldPrimary,
           ),
           const Text(" / ", style: f10RegularGrey),
@@ -288,7 +288,7 @@ class ManualMenuCard extends StatelessWidget {
       return Helpers.isDesktop
           ? PopupMenuButton<MenuVariants>(
               constraints: const BoxConstraints(minWidth: 220),
-              tooltip: "Select Variant",
+              tooltip: AppStrings.selectVariant,
               offset: const Offset(0, 45),
               elevation: 3,
               shadowColor: Colors.black12,
@@ -303,26 +303,6 @@ class ManualMenuCard extends StatelessWidget {
               itemBuilder: (context) {
                 return item.variants!.map((variant) {
                   final isLast = item.variants!.last == variant;
-                  // Since we are adding a NEW item, technically none are "selected",
-                  // unless we check referencing the item's first variant or similar default.
-                  // However, often the user just wants to see the list.
-                  // But if consistent UI is needed, we could check if this variant is present in cart?
-                  // For now, let's keep it clean without a pre-checked mark unless requested,
-                  // or just add the checkmark structure but defaulting to false isSelected
-                  // if no "current selection" context exists (which is true for an "Add" button).
-                  // WAIT - The user request implies they want the "desktop side ke dropdown" (plural/general) to have this.
-                  // Let's check if the item is already in cart to show text selection, or just leave it blank.
-                  // The previous code didn't calculate isSelected for Add Button.
-                  // Let's maintain visual consistency: structure should match, but maybe checkmark only appears if we can determine selection.
-                  // Actually, for an "Add" button, usually nothing is selected yet.
-                  // However, if the user picks "Half" and adds it, next time they open it, it's still just an "Add" button.
-                  // I will add the structure so it looks identical (wide width, light border), but the checkmark
-                  // logic might be redundant if nothing is "selected".
-                  // BUT, the prompt says "esme bhi right mark bnao" (make right mark in this too).
-                  // "Esme bhi" likely refers to the dropdown I just edited (the label chip one).
-                  // I will apply the style (width/border) to THIS button too for consistency,
-                  // and include the checkmark logic structure, but logic-wise `isSelected` might be false always or based on something.
-                  // Let's check if cart has it?
                   final cartItem = controller.cart.firstWhereOrNull((c) =>
                       c.id == item.id && c.variant?.label == variant.label);
                   final isSelected = cartItem != null;
@@ -370,7 +350,7 @@ class ManualMenuCard extends StatelessWidget {
                           Row(
                             children: [
                               Text(
-                                "₹${variant.price?.toInt() ?? 0}",
+                                "${AppStrings.rupeeSymbol}${variant.price?.toInt() ?? 0}",
                                 style:
                                     isSelected ? f14BoldWhite : f14BoldPrimary,
                               ),

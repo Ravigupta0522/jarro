@@ -91,8 +91,8 @@ class ManualTableCard extends StatelessWidget {
                           const Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text("Cap :", style: f12BoldGrey),
-                              Text("Loc :", style: f12BoldGrey),
+                              Text(AppStrings.cap, style: f12BoldGrey),
+                              Text(AppStrings.loc, style: f12BoldGrey),
                             ],
                           ),
                           horizontalSpace5,

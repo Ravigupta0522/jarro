@@ -51,7 +51,7 @@ class MobileCartScreen extends GetView<ManualBillController> {
             children: [
               // Image
               ClipRRect(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(10),
                 child: Image.network(
                   item.imageUrls?.isNotEmpty == true
                       ? item.imageUrls!.first
@@ -65,7 +65,7 @@ class MobileCartScreen extends GetView<ManualBillController> {
                       height: 60,
                       decoration: BoxDecoration(
                         color: Colors.grey.shade200,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: const Icon(Icons.image_not_supported,
                           size: 24, color: Colors.grey),
@@ -237,11 +237,11 @@ class MobileCartScreen extends GetView<ManualBillController> {
         color: Colors.white,
         child: Column(
           children: [
-            _row("Subtotal", "₹${subtotal.toStringAsFixed(2)}"),
+            _row("Sub Total", "₹${subtotal.toStringAsFixed(2)}"),
             if (discount > 0) ...[
               verticalSpace5,
               _row("Discount", "- ₹${discount.toStringAsFixed(2)}",
-                  valueColor: AppColors.green),
+                  valueColor: Colors.red),
             ],
             ...controller.chargesList.map((charge) {
               if (charge.isActive != true) return const SizedBox.shrink();
@@ -362,7 +362,7 @@ class MobileCartScreen extends GetView<ManualBillController> {
                   children: [
                     const Text(
                       "Total Payable",
-                      style: f14RegularGrey,
+                      style: f12RegularGrey,
                     ),
                     Text(
                       "₹${grandTotal.toStringAsFixed(2)}",
@@ -401,13 +401,13 @@ class MobileCartScreen extends GetView<ManualBillController> {
       children: [
         Text(
           title,
-          style: isBold ? f16BoldBlack : f14RegularBlack,
+          style: isBold ? f16BoldBlack : f14RegularGrey,
         ),
         Text(
           value,
           style: TextStyle(
             fontSize: fontSize,
-            fontWeight: isBold ? FontWeight.w700 : FontWeight.w500,
+            fontWeight: isBold ? FontWeight.w700 : FontWeight.w700,
             color: valueColor ?? AppColors.black,
           ),
         ),

@@ -108,6 +108,8 @@ class AppStrings {
   static const reserved = 'reserved';
   static const capacity = 'Capacity:';
   static const location = 'Location:';
+  static const cap = 'Cap :';
+  static const loc = 'Loc :';
   static const importTablesExcel = "Import Tables Excel File";
   static const String tableUpdatedSuccess = 'Table updated successfully';
   static const String enterTableNumberOrLocation =
@@ -159,6 +161,10 @@ class AppStrings {
   static const selectCategories = 'Select Category';
   static const noMenuItemFound = "No menu items found";
   static const noItemFound = "No items found";
+  static const searchFood = "Search food...";
+  static const noTableFound = "No table found";
+  static const noCategoryFound = "No category found";
+  static const selectVariant = "Select Variant";
 
 //add menu content
   static const String foodImage = "Food Image";

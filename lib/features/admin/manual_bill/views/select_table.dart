@@ -29,18 +29,19 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        _statusItem('available'),
+                        _statusItem(AppStrings.available),
                         horizontalSpace16,
-                        _statusItem('occupied'),
+                        _statusItem(AppStrings.occupied),
                         horizontalSpace16,
-                        _statusItem('reserved'),
+                        _statusItem(AppStrings.reserved),
                       ],
                     ),
                   ),
                   Expanded(
                     child: Obx(() {
                       if (controller.tableList.isEmpty) {
-                        return const Center(child: Text("No table found"));
+                        return const Center(
+                            child: Text(AppStrings.noTableFound));
                       }
 
                       final cardWidth =
@@ -96,7 +97,7 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
         horizontalSpace8,
         Text(
           status.capitalizeFirstLetter(),
-          style: f14RegularBlack,
+          style: f12RegularGrey,
         ),
       ],
     );

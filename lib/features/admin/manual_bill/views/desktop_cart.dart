@@ -39,7 +39,7 @@ class DesktopCartWidget extends GetView<ManualBillController> {
               padding: EdgeInsets.symmetric(horizontal: 16),
               child: Text(
                 AppStrings.yourCart,
-                style: f16BoldPrimary,
+                style: f16BoldBlack,
               ),
             ),
             Expanded(child: _buildCartList()),
@@ -67,7 +67,7 @@ class DesktopCartWidget extends GetView<ManualBillController> {
             children: [
               // Image
               ClipRRect(
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(10),
                 child: Image.network(
                   item.imageUrls?.isNotEmpty == true
                       ? item.imageUrls!.first
@@ -81,7 +81,7 @@ class DesktopCartWidget extends GetView<ManualBillController> {
                       height: 50,
                       decoration: BoxDecoration(
                         color: Colors.grey.shade200,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: const Icon(Icons.restaurant,
                           size: 24, color: Colors.grey),
@@ -149,7 +149,7 @@ class DesktopCartWidget extends GetView<ManualBillController> {
                               shadowColor: Colors.black12,
                               color: Colors.white,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                                 side: BorderSide(
                                     color: AppColors.grey.withOpacity(0.2)),
                               ),
@@ -364,8 +364,8 @@ class DesktopCartWidget extends GetView<ManualBillController> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: f14RegularBlack),
-        Text(value, style: f14RegularBlack),
+        Text(label, style: f14RegularGrey),
+        Text(value, style: f14BoldBlack),
       ],
     );
   }
@@ -405,7 +405,7 @@ class DesktopCartWidget extends GetView<ManualBillController> {
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.grey.shade300),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: DropdownButton<String>(
                     value: controller.discountType.value,
@@ -466,7 +466,7 @@ class DesktopCartWidget extends GetView<ManualBillController> {
                   children: [
                     const Text(
                       "Total",
-                      style: f14RegularGrey,
+                      style: f12RegularGrey,
                     ),
                     Text(
                       "₹${grandTotal.toStringAsFixed(2)}",
