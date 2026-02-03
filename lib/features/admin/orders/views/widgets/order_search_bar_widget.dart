@@ -1,3 +1,4 @@
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
@@ -48,7 +49,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
           key: const ValueKey('order_search_field'),
           textEditingController: controller.searchController,
           focusNode: controller.searchFocusNode,
-          hintText: "Search orders...",
+          hintText: AppStrings.searchOrders,
           suffixIcon: Icons.search,
           onTextChanged: controller.onSearch,
         ),
@@ -63,16 +64,19 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
         builder: (isHovered) => PopupMenuButton<String>(
           onSelected: controller.onStatusSelected,
           itemBuilder: (_) => [
-            const PopupMenuItem(
-              value: "All Status",
-              child: Text("All", style: f14RegularGrey),
+            PopupMenuItem(
+              value: AppStrings.all,
+              child: Text(AppStrings.all,
+                  style: GoogleFonts.dmSans(
+                      fontSize: 14, color: const Color(0xFF6B7280))),
             ),
             ...OrderStatus.values.map(
               (status) => PopupMenuItem(
                 value: status.stringValue,
                 child: Text(
                   status.stringValue.capitalizeFirstLetter(),
-                  style: f14RegularGrey,
+                  style: GoogleFonts.dmSans(
+                      fontSize: 14, color: const Color(0xFF6B7280)),
                 ),
               ),
             ),
@@ -92,7 +96,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
       final startDate = controller.startDate.value;
       final endDate = controller.endDate.value;
       final text = startDate.isEmpty
-          ? "Date Range"
+          ? AppStrings.dateRange
           : "${controller.formatDisplayDate(startDate)} - "
               "${controller.formatDisplayDate(endDate)}";
       final icon = startDate.isEmpty ? Icons.arrow_drop_down : Icons.close;
@@ -131,7 +135,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
           : Matrix4.identity(),
       decoration: BoxDecoration(
         border: Border.all(
-            color: isHovered ? AppColors.primary : AppColors.primary),
+            color: isHovered ? AppColors.primary : Colors.grey.shade300),
         borderRadius: BorderRadius.circular(8),
         color: AppColors.white,
         boxShadow: isHovered
@@ -149,22 +153,26 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
         children: [
           Icon(
             icon,
-            color: AppColors.primary,
-            size: Helpers.isMobile ? 16 : 20,
+            color: isHovered ? AppColors.primary : Colors.grey.shade600,
+            size: Helpers.isMobile ? 16 : 18,
           ),
           SizedBox(width: Helpers.isMobile ? 4 : 8),
           Flexible(
             child: Text(
               text,
-              style: Helpers.isMobile ? f12RegularBlack : f14RegularBlack,
+              style: GoogleFonts.dmSans(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: isHovered ? AppColors.primary : const Color(0xFF1F2937),
+              ),
               overflow: TextOverflow.ellipsis,
             ),
           ),
           SizedBox(width: Helpers.isMobile ? 2 : 4),
           Icon(
             trailingIcon,
-            color: AppColors.primary,
-            size: Helpers.isMobile ? 18 : 24,
+            color: isHovered ? AppColors.primary : Colors.grey.shade400,
+            size: Helpers.isMobile ? 18 : 20,
           ),
         ],
       ),
@@ -201,7 +209,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text(
-                          'Select Date Range',
+                          AppStrings.selectDateRange,
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -249,7 +257,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text(
-                                  'Start Date',
+                                  AppStrings.startDate,
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: AppColors.grey,
@@ -259,7 +267,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                 Text(
                                   start != null
                                       ? DateFormat('dd MMM yyyy').format(start!)
-                                      : 'Select date',
+                                      : AppStrings.selectDate,
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500,
@@ -307,7 +315,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text(
-                                  'End Date',
+                                  AppStrings.endDate,
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: AppColors.grey,
@@ -317,7 +325,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                 Text(
                                   end != null
                                       ? DateFormat('dd MMM yyyy').format(end!)
-                                      : 'Select date',
+                                      : AppStrings.selectDate,
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500,
@@ -354,7 +362,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                         );
                                       }
                                     : null,
-                                text: "Apply",
+                                text: AppStrings.apply,
                               ),
                               verticalSpace12,
                               OutlinedButton(
@@ -369,7 +377,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                   ),
                                 ),
                                 child: const Text(
-                                  'Cancel',
+                                  AppStrings.cancel,
                                   style: TextStyle(color: AppColors.grey),
                                 ),
                               ),
@@ -381,7 +389,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                               TextButton(
                                 onPressed: () => Navigator.pop(context),
                                 child: const Text(
-                                  'Cancel',
+                                  AppStrings.cancel,
                                   style: TextStyle(color: AppColors.grey),
                                 ),
                               ),
@@ -397,7 +405,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                         );
                                       }
                                     : null,
-                                text: "Apply",
+                                text: AppStrings.apply,
                               ),
                             ],
                           ),

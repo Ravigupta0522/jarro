@@ -36,9 +36,9 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
                             if (counts == null) return const SizedBox.shrink();
                             return orderMenuCard(counts);
                           }),
-                        verticalSpace10,
+                        verticalSpace5,
                         const OrderSearchBarWidget(),
-                        verticalSpace10,
+                        verticalSpace5,
                         table(),
                       ],
                     ),

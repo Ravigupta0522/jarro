@@ -42,7 +42,7 @@ class UserAppBarWithDrawer extends StatelessWidget
       title: title != null
           ? Text(
               title!,
-              style: GoogleFonts.poppins(
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
                 color: AppColors.primary,
@@ -50,7 +50,8 @@ class UserAppBarWithDrawer extends StatelessWidget
             )
           : Text(
               "JARRo",
-              style: GoogleFonts.oleoScript(
+              style: TextStyle(
+                fontFamily: GoogleFonts.dmSans().fontFamily,
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.5,

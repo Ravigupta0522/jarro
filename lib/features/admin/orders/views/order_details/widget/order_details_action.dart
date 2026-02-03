@@ -53,7 +53,7 @@ Widget invoiceActionButtons(
                     final invoice = Invoice.fromJson(matchingInvoice.toJson());
 
                     final invoiceResponse = CreateInvoicesResponse(
-                      message: 'Invoice fetched successfully',
+                      message: AppStrings.invoiceFetchedSuccess,
                       invoice: invoice,
                     );
 
@@ -68,10 +68,10 @@ Widget invoiceActionButtons(
                           BindingsBuilder.put(() => AdminInvoiceController()),
                     );
                   } else {
-                    Helpers.showSnackBar('Invoice not found');
+                    Helpers.showSnackBar(AppStrings.invoiceNotFound);
                   }
                 } else {
-                  Helpers.showSnackBar('Invoice not found');
+                  Helpers.showSnackBar(AppStrings.invoiceNotFound);
                 }
               } catch (e, stackTrace) {
                 Get.back(); // Close loading
@@ -99,7 +99,7 @@ Widget invoiceActionButtons(
                 );
               }
             },
-            text: 'Create Invoice',
+            text: AppStrings.createInvoice,
           ),
         ),
         horizontalSpace16,
@@ -156,7 +156,7 @@ Widget invoiceActionButtons(
                   controller.fetchOrders(
                       showLoading: false); // Refresh all orders
 
-                  Helpers.showSnackBar("Invoice created successfully ✅");
+                  Helpers.showSnackBar(AppStrings.invoiceCreatedSuccess);
 
                   // Navigate to preview
                   Get.to(
@@ -167,14 +167,14 @@ Widget invoiceActionButtons(
                         BindingsBuilder.put(() => AdminInvoiceController()),
                   );
                 } else {
-                  Helpers.showSnackBar('Failed to generate invoice');
+                  Helpers.showSnackBar(AppStrings.invoiceGenerationFailed);
                 }
               } catch (e, stackTrace) {
                 if (Get.isDialogOpen == true) Get.back();
                 ErrorHandler.handleError(e, stackTrace: stackTrace);
               }
             },
-            text: 'Generate & Share',
+            text: AppStrings.generateShare,
             backgroundColor: AppColors.green,
           ),
         ),

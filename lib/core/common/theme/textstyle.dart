@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:vfoods/core/common/theme/colors.dart';
-import 'package:vfoods/core/helpers/constants.dart';
 
 const regular = FontWeight.w400;
 const semiBold = FontWeight.w600;
@@ -17,14 +16,13 @@ class AppTextStyle extends TextStyle {
     double fontSize,
     FontWeight fontWeight,
     Color color, {
-    TextDecoration decoration = TextDecoration.none,
-    String fontFamily = AppConstants.fontFamily,
+    TextDecoration super.decoration = TextDecoration.none,
+    super.fontFamily,
+    super.height,
   }) : super(
           fontSize: fontSize,
           fontWeight: fontWeight,
           color: color,
-          decoration: decoration,
-          fontFamily: fontFamily,
         );
 }
 
@@ -192,5 +190,4 @@ const f36BoldBlack = AppTextStyle(36, bold, AppColors.black);
 // ==================== FONT SIZE 40 ====================
 const f40BoldBlack = AppTextStyle(40, bold, AppColors.black);
 
-// ==================== FONT SIZE 48 ====================
 const f48BoldBlack = AppTextStyle(48, bold, AppColors.black);

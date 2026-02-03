@@ -88,3 +88,30 @@ SizedBox get horizontalSpace8 => const SizedBox(
 SizedBox get horizontalSpace16 => const SizedBox(
       width: 16,
     );
+// --- Large Spacing ---
+SizedBox get horizontalSpace24 => const SizedBox(
+      width: 24,
+    );
+SizedBox get horizontalSpace32 => const SizedBox(
+      width: 32,
+    );
+SizedBox get horizontalSpace40 => const SizedBox(
+      width: 40,
+    );
+SizedBox get horizontalSpace48 => const SizedBox(
+      width: 48,
+    );
+
+// --- Large Vertical Spacing ---
+SizedBox get verticalSpace32 => const SizedBox(
+      height: 32,
+    );
+SizedBox get verticalSpace40 => const SizedBox(
+      height: 40,
+    );
+SizedBox get verticalSpace48 => const SizedBox(
+      height: 48,
+    );
+SizedBox get verticalSpace64 => const SizedBox(
+      height: 64,
+    );

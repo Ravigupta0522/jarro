@@ -30,7 +30,7 @@ class AdminInfoWidget extends StatelessWidget {
         return LayoutBuilder(builder: (context, constraints) {
           return Column(
             children: [
-              if (Helpers.isDesktop) AdminHeaderWidget(),
+              if (Helpers.isDesktop) const AdminHeaderWidget(),
               Expanded(
                 child: SingleChildScrollView(
                   padding: EdgeInsets.all(Helpers.isDesktop ? 40 : 16),

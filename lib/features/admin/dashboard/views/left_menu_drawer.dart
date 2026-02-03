@@ -14,12 +14,12 @@ import 'package:vfoods/features/admin/subscription/subscription.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/tables.dart';
 import 'package:vfoods/features/admin/admin_payments/controller/payments_controller.dart';
-import '../../../../../core/helpers/exports.dart';
-import '../../../settings/controller/admin_profile_controller.dart';
-import '../../../analytics/analytics.dart';
-import 'drawer_menu_item.dart';
-import 'drawer_logo.dart';
-import 'drawer_logout_button.dart';
+import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
+import 'package:vfoods/features/admin/analytics/analytics.dart';
+import 'widgets/drawer_menu_item.dart';
+import 'widgets/drawer_logo.dart';
+import 'widgets/drawer_logout_button.dart';
 
 class LeftMenuDrawer extends GetWidget<DashboardController> {
   const LeftMenuDrawer({super.key});
@@ -32,7 +32,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   Widget build(BuildContext context) {
     return Container(
       height: Helpers.height,
-      width: 200,
+      width: Helpers.isMobile ? 200 : 230,
       decoration: const BoxDecoration(
         color: Color(0xFF1F2937),
         boxShadow: [
@@ -122,10 +122,12 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           AppStrings.orderheader,
                           () {
                             controller.selectedScreen(HomeScreenType.order);
-                            Get.find<AdminOrderController>()
-                                .selectedStatus
-                                .value = null;
-                            Get.find<AdminOrderController>().fetchOrders();
+                            if (Get.isRegistered<AdminOrderController>()) {
+                              Get.find<AdminOrderController>()
+                                  .selectedStatus
+                                  .value = null;
+                              Get.find<AdminOrderController>().fetchOrders();
+                            }
                             Get.offAll(() => const OrdersScreen(),
                                 binding: BindingsBuilder.put(
                                     () => AdminOrderController()));
@@ -168,18 +170,6 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                     () => SubscriptionController()));
                           },
                         ),
-                        // iconRow(
-                        //   isSelected: controller.selectedScreen() ==
-                        //       HomeScreenType.feedback,
-                        //   Assets.svg.feedback.path,
-                        //   AppStrings.feedbackHeader,
-                        //   () {
-                        //     controller.selectedScreen(HomeScreenType.feedback);
-                        //     Get.offAll(() => const AdminFeedbackScreen(),
-                        //         binding: BindingsBuilder.put(
-                        //             () => AdminFeedbackController()));
-                        //   },
-                        // ),
                         iconRow(
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.settings,
@@ -220,7 +210,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
     String text,
     Function() onTap, {
     bool isSelected = false,
-    double size = 27,
+    double size = 22,
   }) {
     return DrawerMenuItem(
       icon: icon,
