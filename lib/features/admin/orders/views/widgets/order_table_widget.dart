@@ -71,10 +71,10 @@ class OrderTable extends GetView<AdminOrderController> {
                   MaterialStateProperty.all(const Color(0xFFF9FAFB)),
               headingRowHeight: 48,
               dataRowHeight: 60,
-              headingTextStyle: TextStyle(
+              headingTextStyle: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF6B7280),
+                color: Color(0xFF6B7280),
                 letterSpacing: 0.5,
               ),
               dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
@@ -121,17 +121,17 @@ class OrderTable extends GetView<AdminOrderController> {
       cells: [
         DataCell(Text(
           order.orderNumber ?? AppStrings.dash,
-          style: TextStyle(
+          style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
-              color: const Color(0xFF111827)),
+              color: Color(0xFF111827)),
         )),
         DataCell(Text(
           order.user?.name ?? AppStrings.dash,
-          style: TextStyle(
+          style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
-              color: const Color(0xFF374151)),
+              color: Color(0xFF374151)),
         )),
         DataCell(ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 100),
@@ -140,24 +140,24 @@ class OrderTable extends GetView<AdminOrderController> {
             alignment: Alignment.center,
             child: Text(
               order.user?.mobile ?? AppStrings.dash,
-              style: TextStyle(fontSize: 14, color: const Color(0xFF6B7280)),
+              style: const TextStyle(fontSize: 14, color: Color(0xFF6B7280)),
             ),
           ),
         )),
         DataCell(Text(
           order.tableId?.tableNumber ?? AppStrings.dash,
-          style: TextStyle(fontWeight: FontWeight.w600),
+          style: const TextStyle(fontWeight: FontWeight.w600),
         )),
         DataCell(Text(
           order.items?.length.toString() ?? "0",
-          style: TextStyle(fontSize: 14, color: const Color(0xFF374151)),
+          style: const TextStyle(fontSize: 14, color: Color(0xFF374151)),
         )),
         DataCell(Text(
           "${AppStrings.rupee}${_getOrderTotal(order).toStringAsFixed(2)}",
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: const Color(0xFF111827),
+            color: Color(0xFF111827),
           ),
         )),
         DataCell(Obx(() {
@@ -168,7 +168,7 @@ class OrderTable extends GetView<AdminOrderController> {
         })),
         DataCell(Text(
           Helpers.timeAgo(order.timeStamp?.orderedAt),
-          style: TextStyle(fontSize: 13, color: const Color(0xFF6B7280)),
+          style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280)),
         )),
         DataCell(_buildDueTime(order)),
         DataCell(_buildActions(order)),
@@ -182,7 +182,7 @@ class OrderTable extends GetView<AdminOrderController> {
         order.status == OrderStatus.delivered ||
         order.status == OrderStatus.cancelled ||
         order.status == OrderStatus.pending) {
-      return Text(AppStrings.dash, style: TextStyle(color: Colors.grey));
+      return const Text(AppStrings.dash, style: TextStyle(color: Colors.grey));
     }
 
     // Try to get confirmation time, otherwise fall back to update time
@@ -217,7 +217,7 @@ class OrderTable extends GetView<AdminOrderController> {
           color: AppColors.orange.withOpacity(0.1),
           borderRadius: BorderRadius.circular(6),
         ),
-        child: Text(
+        child: const Text(
           AppStrings.dueNow,
           style: TextStyle(
               fontSize: 12,
@@ -358,7 +358,7 @@ class OrderTable extends GetView<AdminOrderController> {
             child: DropdownButtonHideUnderline(
               child: DropdownButton<OrderStatus>(
                 value: currentStatus,
-                style: TextStyle(
+                style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: Colors.black87),

@@ -1,7 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/orders/orders.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
-import 'package:vfoods/features/admin/dashboard/controller/dashboard_controller.dart';
 import 'dashboard_metric_card.dart';
 
 class OrdersMetricsSection extends StatelessWidget {

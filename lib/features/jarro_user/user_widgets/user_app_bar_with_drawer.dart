@@ -42,7 +42,7 @@ class UserAppBarWithDrawer extends StatelessWidget
       title: title != null
           ? Text(
               title!,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
                 color: AppColors.primary,

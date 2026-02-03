@@ -184,7 +184,7 @@ class AdminSupportScreen extends StatelessWidget {
       // itemWidth = (width - crossAxisSpacing) / 2
       // aspectRatio = itemWidth / targetHeight
       final itemWidth = (width - 12) / 2;
-      final targetHeight = 145.0;
+      const targetHeight = 145.0;
       final ratio = itemWidth / targetHeight;
 
       return GridView.count(

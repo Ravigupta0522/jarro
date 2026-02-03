@@ -16,16 +16,13 @@ class AppTextStyle extends TextStyle {
     double fontSize,
     FontWeight fontWeight,
     Color color, {
-    TextDecoration decoration = TextDecoration.none,
-    String? fontFamily,
-    double? height,
+    TextDecoration super.decoration = TextDecoration.none,
+    super.fontFamily,
+    super.height,
   }) : super(
           fontSize: fontSize,
           fontWeight: fontWeight,
           color: color,
-          decoration: decoration,
-          fontFamily: fontFamily,
-          height: height,
         );
 }
 

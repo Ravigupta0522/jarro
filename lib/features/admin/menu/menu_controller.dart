@@ -34,11 +34,6 @@ class AppMenuController extends GetxController {
   RxString filterAvailability = ''.obs;
   RxList<MenuItem> filteredMenuList = RxList<MenuItem>();
 
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
   // ------------------- Helpers -------------------
   Future<dio.MultipartFile> toMultipartFile(PlatformFile file) async {
     if (kIsWeb) {
