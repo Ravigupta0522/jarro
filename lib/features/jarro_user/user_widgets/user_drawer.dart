@@ -12,8 +12,9 @@ class UserDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final userName = StorageService().userFullName ?? 'Guest User';
-    final userMobile = StorageService().userMobile ?? 'Not Available';
+    final userName = StorageService().userFullName ?? AppStrings.guestUser;
+    final userMobile =
+        StorageService().userMobile ?? AppStrings.notAvailableFull;
 
     return Drawer(
       backgroundColor: AppColors.white,
@@ -31,7 +32,7 @@ class UserDrawer extends StatelessWidget {
                 children: [
                   _buildMenuItem(
                     icon: Icons.menu_book,
-                    title: 'Full Menu',
+                    title: AppStrings.fullMenu,
                     onTap: () {
                       Get.back(); // Close drawer
                       Get.to(() => const FullMenuScreen());
@@ -39,7 +40,7 @@ class UserDrawer extends StatelessWidget {
                   ),
                   _buildMenuItem(
                     icon: Icons.receipt_long,
-                    title: 'Your Bills',
+                    title: AppStrings.yourBills,
                     onTap: () {
                       Get.back(); // Close drawer
                       _navigateToInvoices();
@@ -47,7 +48,7 @@ class UserDrawer extends StatelessWidget {
                   ),
                   _buildMenuItem(
                     icon: Icons.notifications,
-                    title: 'Notifications',
+                    title: AppStrings.notifications,
                     onTap: () {
                       Get.back(); // Close drawer
                       _navigateToNotifications();
@@ -55,7 +56,7 @@ class UserDrawer extends StatelessWidget {
                   ),
                   _buildMenuItem(
                     icon: Icons.feedback,
-                    title: 'Feedback',
+                    title: AppStrings.feedbackHeader,
                     onTap: () {
                       Get.back(); // Close drawer
                       Get.to(() => const FeedbackScreen());
@@ -64,7 +65,7 @@ class UserDrawer extends StatelessWidget {
                   const Divider(height: 1, thickness: 1),
                   _buildMenuItem(
                     icon: Icons.info_outline,
-                    title: 'About',
+                    title: AppStrings.about,
                     onTap: () {
                       Get.back(); // Close drawer
                       _showAboutDialog();
@@ -78,7 +79,7 @@ class UserDrawer extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.all(16.0),
               child: Text(
-                'Version 1.0.0',
+                AppStrings.appVersion,
                 style: f12RegularGrey,
                 textAlign: TextAlign.center,
               ),
@@ -207,7 +208,7 @@ class UserDrawer extends StatelessWidget {
     showUserDetailsDialog(
       savedName: savedName,
       savedMobile: savedMobile,
-      messageText: ' to receive notifications',
+      messageText: AppStrings.receiveNotificationsSuffix,
       onConfirm: (name, mobile) {
         // Connect socket with user details
         UserSocketService.instance.ensureConnection(
@@ -233,7 +234,7 @@ class UserDrawer extends StatelessWidget {
           children: [
             const Icon(Icons.restaurant, color: AppColors.primary),
             horizontalSpace10,
-            const Text('About JARRo'),
+            const Text(AppStrings.aboutJarro),
           ],
         ),
         content: Column(
@@ -241,7 +242,7 @@ class UserDrawer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'JARRo - Your Digital Restaurant Companion',
+              AppStrings.jarroTagline,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -249,12 +250,12 @@ class UserDrawer extends StatelessWidget {
             ),
             verticalSpace10,
             const Text(
-              'Scan, Order, and Enjoy!\n\nMaking dining experiences seamless and delightful.',
+              AppStrings.aboutDescription,
               style: f14RegularGrey,
             ),
             verticalSpace15,
             const Text(
-              '© 2026 JARRo. All rights reserved.',
+              AppStrings.copyrightText,
               style: f12RegularGrey,
             ),
           ],
@@ -263,7 +264,7 @@ class UserDrawer extends StatelessWidget {
           TextButton(
             onPressed: () => Get.back(),
             child: const Text(
-              'Close',
+              AppStrings.close,
               style: TextStyle(color: AppColors.primary),
             ),
           ),

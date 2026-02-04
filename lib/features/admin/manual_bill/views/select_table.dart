@@ -41,7 +41,7 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                     child: Obx(() {
                       if (controller.tableList.isEmpty) {
                         return const Center(
-                            child: Text(AppStrings.noTableFound));
+                            child: Text(AppStrings.noTablesFound));
                       }
 
                       final cardWidth =

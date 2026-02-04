@@ -59,7 +59,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
         child: TextField(
           onChanged: controller.onSearchChanged,
           decoration: InputDecoration(
-            hintText: AppStrings.searchFood,
+            hintText: AppStrings.searchMenu,
             prefixIcon: const Icon(Icons.search),
             filled: true,
             fillColor: Colors.white,
@@ -101,7 +101,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
             } else {
               final cat = controller.foodCategoryList[index - 1];
               catId = cat.id;
-              catName = cat.name ?? "";
+              catName = cat.name ?? AppStrings.empty;
               itemCount = controller.categoryCounts[catId] ?? 0;
             }
 

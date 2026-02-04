@@ -167,7 +167,7 @@ class AdminInfoWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      user.username?.toUpperCase() ?? 'N/A',
+                      user.username?.toUpperCase() ?? AppStrings.na,
                       style: f20BoldBlack,
                     ),
                     verticalSpace4,
@@ -179,7 +179,7 @@ class AdminInfoWidget extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        user.role?.toUpperCase() ?? 'N/A',
+                        user.role?.toUpperCase() ?? AppStrings.na,
                         style: f12BoldPrimary,
                       ),
                     ),
@@ -193,7 +193,7 @@ class AdminInfoWidget extends StatelessWidget {
           // Details
           Row(
             children: [
-              const Text('Contact Information', style: f16BoldBlack),
+              const Text(AppStrings.contactInformation, style: f16BoldBlack),
               const Spacer(), // Added Spacer here
               RoundedButton(
                 width: 80,
@@ -201,21 +201,21 @@ class AdminInfoWidget extends StatelessWidget {
                 backgroundColor: AppColors.primary,
                 foregroundColor: AppColors.white,
                 onPressed: () => Get.to(() => const EditAdminInfoScreen()),
-                text: 'Edit',
+                text: AppStrings.edit,
               ),
             ],
           ),
           verticalSpace16,
           _buildInfoTile(
             Icons.email_rounded,
-            'Email Address',
-            user.email ?? 'N/A',
+            AppStrings.emailAddress,
+            user.email ?? AppStrings.na,
           ),
           verticalSpace16,
           _buildInfoTile(
             Icons.phone_rounded,
-            'Mobile Number',
-            user.mobile ?? 'N/A',
+            AppStrings.mobileNumber,
+            user.mobile ?? AppStrings.na,
           ),
           verticalSpace16,
 
@@ -228,7 +228,7 @@ class AdminInfoWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Joined On', style: f12RegularGrey),
+                    const Text(AppStrings.joinedOn, style: f12RegularGrey),
                     verticalSpace4,
                     Text(Helpers.format(user.createdAt), style: f14BoldBlack),
                   ],
@@ -238,7 +238,7 @@ class AdminInfoWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Last Updated', style: f12RegularGrey),
+                    const Text(AppStrings.lastUpdated, style: f12RegularGrey),
                     verticalSpace4,
                     Text(Helpers.format(user.updatedAt), style: f14BoldBlack),
                   ],
@@ -262,7 +262,7 @@ class AdminInfoWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('Subscription', style: f20BoldBlack),
+              const Text(AppStrings.subscription, style: f20BoldBlack),
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -272,19 +272,19 @@ class AdminInfoWidget extends StatelessWidget {
                   border: Border.all(color: AppColors.green),
                 ),
                 child: Text(
-                  subscription.status?.toUpperCase() ?? 'ACTIVE',
+                  subscription.status?.toUpperCase() ?? AppStrings.activeStatus,
                   style: f12BoldGreen,
                 ),
               ),
             ],
           ),
           verticalSpace4,
-          const Text('Current plan details', style: f14RegularGrey),
+          const Text(AppStrings.currentPlanDetails, style: f14RegularGrey),
           const Divider(height: 40),
           _buildInfoTile(
             Icons.workspace_premium_rounded,
-            'Plan Type',
-            subscription.type?.toUpperCase() ?? 'N/A',
+            AppStrings.planType,
+            subscription.type?.toUpperCase() ?? AppStrings.na,
             isHighlighted: true,
           ),
           verticalSpace20,
@@ -302,7 +302,7 @@ class AdminInfoWidget extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Expiry Date', style: f12RegularGrey),
+                    const Text(AppStrings.expiryDate, style: f12RegularGrey),
                     verticalSpace4,
                     Text(
                       Helpers.format(subscription.endDate),

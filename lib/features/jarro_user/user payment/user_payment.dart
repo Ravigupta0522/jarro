@@ -205,13 +205,13 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
                     ),
                     verticalSpace12,
                     const Text(
-                      'कृपया काउंटर पर जाकर भुगतान करें',
+                      AppStrings.payAtCounterHindi,
                       style: f16BoldBlack,
                       textAlign: TextAlign.center,
                     ),
                     verticalSpace8,
                     const Text(
-                      'Please pay at the counter',
+                      AppStrings.payAtCounter,
                       style: f12BoldGrey,
                       textAlign: TextAlign.center,
                     ),
@@ -302,7 +302,7 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
         controller.userOrderController.qrInfoResponse.value?.table?.restaurant;
 
     return Text(
-      restaurant?.name ?? 'Restaurant Name',
+      restaurant?.name ?? AppStrings.defaultRestaurantName,
       style: f16BoldBlack,
       textAlign: TextAlign.center,
     );
@@ -454,7 +454,7 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
               const Icon(Icons.check_circle_rounded, color: AppColors.green),
               horizontalSpace8,
               const Text(
-                "Payment Verified - Order Completed",
+                AppStrings.paymentVerifiedOrderCompleted,
                 style: TextStyle(
                   color: AppColors.green,
                   fontWeight: FontWeight.bold,
@@ -488,7 +488,7 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
               ),
               horizontalSpace12,
               const Text(
-                "Verification Pending...",
+                AppStrings.verificationPending,
                 style: TextStyle(
                   color: AppColors.orange,
                   fontWeight: FontWeight.bold,

@@ -223,7 +223,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             ),
             Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
             Text(
-              'Tap to change logo',
+              AppStrings.tapToChangeLogo,
               style: (Helpers.isDesktop ? f14RegularBlack : f12RegularBlack)
                   .copyWith(
                 color: AppColors.primary,
@@ -248,7 +248,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
           child: Column(
             children: [
               Text(
-                'Table QR Theme',
+                AppStrings.tableQrTheme,
                 style: f14BoldBlack.copyWith(
                   fontSize: (buttonSize * 0.25).clamp(11.0, 14.0),
                   color: AppColors.primary,
@@ -333,7 +333,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             children: [
               // Title
               const Text(
-                'Custom Gradient',
+                AppStrings.customGradient,
                 style: f20BoldBlack,
                 textAlign: TextAlign.center,
               ),
@@ -362,7 +362,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                             ),
                             child: Column(
                               children: [
-                                const Text("Top Color", style: f14BoldBlack),
+                                const Text(AppStrings.topColor,
+                                    style: f14BoldBlack),
                                 verticalSpace8,
                                 CircleAvatar(
                                   backgroundColor: startColor.value,
@@ -393,7 +394,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                             ),
                             child: Column(
                               children: [
-                                const Text("Bottom Color", style: f14BoldBlack),
+                                const Text(AppStrings.bottomColor,
+                                    style: f14BoldBlack),
                                 verticalSpace8,
                                 CircleAvatar(
                                   backgroundColor: endColor.value,
@@ -471,7 +473,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text('Apply Gradient', style: f14BoldWhite),
+                      child: const Text(AppStrings.applyGradient,
+                          style: f14BoldWhite),
                     ),
                   ),
                 ],

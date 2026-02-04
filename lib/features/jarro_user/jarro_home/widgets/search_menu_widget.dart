@@ -13,7 +13,7 @@ class SearchMenuScreen extends GetView<UserOrderController> {
       backgroundColor: AppColors.white,
       appBar: const UserAppBarWithDrawer(
         showBackButton: true,
-        title: "Search Menu...",
+        title: AppStrings.searchMenu,
       ),
       body: AnimatedShimmer(
         isLoading: controller.loading.value,
@@ -44,7 +44,7 @@ class SearchMenuScreen extends GetView<UserOrderController> {
               child: EmptyStateWidget(
             imagePath: Assets.icons.emptyMenu.path,
             title: AppStrings.noMenuItemFound,
-            subtitle: "Try changing the category or search for something else",
+            subtitle: AppStrings.tryChangingCategory,
           ));
         }
         return ListView.builder(
@@ -68,7 +68,7 @@ class SearchMenuScreen extends GetView<UserOrderController> {
 
             if (controller.selectedCategoryId.value.isNotEmpty) ...[
               FilterChipButton(
-                label: 'Clear',
+                label: AppStrings.clear,
                 icon: Icons.close,
                 selected: false,
                 onTap: () => controller.clearFilter(),
@@ -151,7 +151,7 @@ void showFilterBottomSheet(BuildContext context) {
                       children: [
                         Expanded(
                           child: Text(
-                            'Filters & Sorting',
+                            AppStrings.filtersAndSorting,
                             style: TextStyle(
                                 fontSize: 22, fontWeight: FontWeight.w700),
                           ),
@@ -176,9 +176,10 @@ void showFilterBottomSheet(BuildContext context) {
                           child: ListView(
                             padding: const EdgeInsets.symmetric(vertical: 20),
                             children: [
-                              _railItem(true, Icons.sort, 'Sort By'),
-                              _railItem(false, Icons.star, 'Rating'),
-                              _railItem(false, Icons.local_offer, 'Offers'),
+                              _railItem(true, Icons.sort, AppStrings.sortBy),
+                              _railItem(false, Icons.star, AppStrings.rating),
+                              _railItem(
+                                  false, Icons.local_offer, AppStrings.offers),
                             ],
                           ),
                         ),
@@ -194,7 +195,8 @@ void showFilterBottomSheet(BuildContext context) {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      _sectionTitle('Restaurant Rating'),
+                                      _sectionTitle(
+                                          AppStrings.restaurantRating),
                                       const SizedBox(height: 12),
                                       Row(
                                         children: [
@@ -240,13 +242,13 @@ void showFilterBottomSheet(BuildContext context) {
                         TextButton(
                             onPressed: () => Navigator.pop(ctx),
                             child: const Text(
-                              'Close',
+                              AppStrings.close,
                               style: f16BoldBlack,
                             )),
                         horizontalSpace12,
                         Expanded(
                           child: PrimaryButton(
-                              onPressed: () {}, text: 'Show results'),
+                              onPressed: () {}, text: AppStrings.showResults),
                         ),
                       ],
                     ),

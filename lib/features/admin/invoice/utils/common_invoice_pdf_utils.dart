@@ -26,7 +26,7 @@ Future<Uint8List> generateCommonInvoicePdf({
             ),
             if ((restaurantAddress ?? '').isNotEmpty)
               pw.Text(
-                restaurantAddress!.replaceAll('\n', ' '),
+                restaurantAddress!.replaceAll('\n', AppStrings.space),
                 style: const pw.TextStyle(fontSize: 7),
                 textAlign: pw.TextAlign.center,
               ),
@@ -37,15 +37,15 @@ Future<Uint8List> generateCommonInvoicePdf({
   pw.Widget buildCustomerInfo() => pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.Text('Invoice ID: $invoiceId',
+          pw.Text('${AppStrings.invoiceId}${AppStrings.colon} $invoiceId',
               style: const pw.TextStyle(fontSize: 10)),
           pw.SizedBox(height: 3),
-          pw.Text('Customer: $customerName',
+          pw.Text('${AppStrings.name}${AppStrings.colon} $customerName',
               style: const pw.TextStyle(fontSize: 10)),
-          pw.Text('Mobile: $customerMobile',
+          pw.Text('${AppStrings.mobile}${AppStrings.colon} $customerMobile',
               style: const pw.TextStyle(fontSize: 10)),
           pw.Text(
-            'Date: ${Helpers.format(invoiceDate, pattern: "dd-MM-yyyy")}',
+            '${AppStrings.date}${AppStrings.colon} ${Helpers.format(invoiceDate, pattern: AppStrings.dateFormat)}',
             style: const pw.TextStyle(fontSize: 10),
           ),
         ],
@@ -53,11 +53,13 @@ Future<Uint8List> generateCommonInvoicePdf({
 
   pw.Widget buildTableHeader() => pw.Row(
         children: [
-          _col('No.', flex: 2, bold: true),
-          _col('Item', flex: 8, bold: true),
-          _col('Qty.', flex: 3, align: pw.TextAlign.right, bold: true),
-          _col('Price', flex: 3, align: pw.TextAlign.right, bold: true),
-          _col('Amount', flex: 3, align: pw.TextAlign.right, bold: true),
+          _col(AppStrings.sNo, flex: 2, bold: true),
+          _col(AppStrings.item, flex: 8, bold: true),
+          _col(AppStrings.qty, flex: 3, align: pw.TextAlign.right, bold: true),
+          _col(AppStrings.price,
+              flex: 3, align: pw.TextAlign.right, bold: true),
+          _col(AppStrings.total,
+              flex: 3, align: pw.TextAlign.right, bold: true),
         ],
       );
 
@@ -67,43 +69,46 @@ Future<Uint8List> generateCommonInvoicePdf({
         return pw.Row(
           children: [
             _col('$i', flex: 2),
-            _col(item['name'] ?? '', flex: 8),
-            _col((item['quantity'] ?? 0).toString(),
+            _col(item[AppStrings.keyName] ?? '', flex: 8),
+            _col((item[AppStrings.keyQuantity] ?? 0).toString(),
                 flex: 3, align: pw.TextAlign.right),
-            _col(fmt(item['price']), flex: 3, align: pw.TextAlign.right),
-            _col(fmt(item['total']), flex: 3, align: pw.TextAlign.right),
+            _col(fmt(item[AppStrings.keyPrice]),
+                flex: 3, align: pw.TextAlign.right),
+            _col(fmt(item[AppStrings.keyTotal]),
+                flex: 3, align: pw.TextAlign.right),
           ],
         );
       }).toList();
 
   List<pw.Widget> buildCharges() {
     final widgets = <pw.Widget>[
-      _amountRow('Subtotal', charges['subTotal']),
+      _amountRow(AppStrings.subTotal, charges[AppStrings.keySubTotal]),
     ];
 
-    if (charges['taxes'] is List) {
-      for (var tax in charges['taxes']) {
-        final amount = tax['amount'];
+    if (charges[AppStrings.keyTaxes] is List) {
+      for (var tax in charges[AppStrings.keyTaxes]) {
+        final amount = tax[AppStrings.keyAmount];
         if (amount != null && amount > 0) {
           widgets.add(_amountRow(
-              '${tax['name']} (${tax['percentage'] ?? ''})', amount));
+              '${tax[AppStrings.keyName]} (${tax[AppStrings.keyPercentage] ?? ''})',
+              amount));
         }
       }
     }
 
-    final serviceCharge = charges['serviceCharge'];
+    final serviceCharge = charges[AppStrings.keyServiceCharge];
     if (serviceCharge != null && serviceCharge > 0) {
-      widgets.add(_amountRow('Service Charge', serviceCharge));
+      widgets.add(_amountRow(AppStrings.serviceCharge, serviceCharge));
     }
 
-    final tableCharge = charges['tableCharge'];
+    final tableCharge = charges[AppStrings.keyTableCharge];
     if (tableCharge != null && tableCharge > 0) {
-      widgets.add(_amountRow('Table Charge', tableCharge));
+      widgets.add(_amountRow(AppStrings.tableCharge, tableCharge));
     }
 
-    final discount = charges['discount'];
+    final discount = charges[AppStrings.keyDiscount];
     if (discount != null && discount > 0) {
-      widgets.add(_amountRow('Discount', discount));
+      widgets.add(_amountRow(AppStrings.discount, discount));
     }
 
     return widgets;
@@ -113,10 +118,11 @@ Future<Uint8List> generateCommonInvoicePdf({
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           pw.Divider(),
-          _amountRow('Grand Total', charges['grandTotal'], bold: true),
+          _amountRow(AppStrings.grandTotal, charges[AppStrings.keyGrandTotal],
+              bold: true),
           pw.SizedBox(height: 6),
           pw.Text(
-            'Payment: ${payment['method'] ?? ''} - ${payment['status'] ?? ''}',
+            '${AppStrings.paymentMethod}${AppStrings.colon} ${payment[AppStrings.keyMethod] ?? ''} ${AppStrings.hyphen} ${payment[AppStrings.keyStatus] ?? ''}',
             style: const pw.TextStyle(fontSize: 10),
           ),
         ],
@@ -173,11 +179,12 @@ pw.Widget _amountRow(String label, dynamic value, {bool bold = false}) {
     fontSize: 10,
     fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal,
   );
-  String formatted = (value == null) ? '0.00' : value.toStringAsFixed(2);
+  String formatted =
+      (value == null) ? AppStrings.zeroAmount : value.toStringAsFixed(2);
   return pw.Row(
     mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
     children: [
-      pw.Text('$label:', style: style),
+      pw.Text('$label${AppStrings.colon}', style: style),
       pw.Text(formatted, style: style),
     ],
   );

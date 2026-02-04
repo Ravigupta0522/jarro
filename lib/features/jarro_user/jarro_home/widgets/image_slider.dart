@@ -179,7 +179,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'JARRO',
+              AppStrings.appName.toUpperCase(),
               style: TextStyle(
                 color: Colors.white,
                 fontSize: isMobile ? 24 : 36,
@@ -232,20 +232,20 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
   Map<String, String> _getPromoData(int index) {
     final banners = [
       {
-        'title': 'JARRO Table Ordering',
-        'subtitle': 'Scan • Browse Menu • Order in seconds',
+        'title': AppStrings.jarroTableOrdering,
+        'subtitle': AppStrings.scanBrowseOrder,
       },
       {
-        'title': 'Dine Smarter',
-        'subtitle': 'Skip waiting — order directly from your seat',
+        'title': AppStrings.dineSmarter,
+        'subtitle': AppStrings.skipWaitingOrder,
       },
       {
-        'title': 'Pay From Your Table',
-        'subtitle': 'Secure payments • instant confirmation',
+        'title': AppStrings.payFromTable,
+        'subtitle': AppStrings.securePayments,
       },
       {
-        'title': 'Kitchen Gets Order Instantly',
-        'subtitle': 'Faster service, better experience',
+        'title': AppStrings.kitchenGetsOrder,
+        'subtitle': AppStrings.fasterService,
       },
     ];
 

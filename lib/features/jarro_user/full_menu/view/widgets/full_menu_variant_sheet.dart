@@ -62,7 +62,7 @@ class FullMenuVariantSheet extends StatelessWidget {
                                   variant.quantityDesc != null &&
                                   variant.quantityDesc!.isNotEmpty) ...[
                                 const TextSpan(
-                                  text: " / ",
+                                  text: " ${AppStrings.slash} ",
                                   style: TextStyle(color: Colors.black),
                                 ),
                                 TextSpan(
@@ -75,7 +75,8 @@ class FullMenuVariantSheet extends StatelessWidget {
                             ],
                           ),
                         )),
-                        Text("₹ ${variant.price!.toStringAsFixed(0)}",
+                        Text(
+                            "${AppStrings.rupeeSymbol} ${variant.price!.toStringAsFixed(0)}",
                             style: f15BoldBlack),
                         Radio<MenuVariants>(
                           value: variant,
@@ -105,14 +106,14 @@ class FullMenuVariantSheet extends StatelessWidget {
         Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            'Quantity',
+            AppStrings.keyQuantity,
             style: f16BoldBlack,
           ),
         ),
         Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            'Select any 1',
+            AppStrings.selectAny1,
             style: f13RegularGrey,
           ),
         ),

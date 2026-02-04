@@ -117,9 +117,9 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                 }
               },
               tabs: const [
-                Tab(text: "Pending"),
-                Tab(text: "Verified"),
-                Tab(text: "Rejected"),
+                Tab(text: AppStrings.pending),
+                Tab(text: AppStrings.verified),
+                Tab(text: AppStrings.rejected),
               ],
             ),
           ),
@@ -201,8 +201,10 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(payment.user?.name ?? 'N/A', style: f14BoldBlack),
-                  Text(payment.user?.mobile ?? 'N/A', style: f12RegularGrey),
+                  Text(payment.user?.name ?? AppStrings.notAvailable,
+                      style: f14BoldBlack),
+                  Text(payment.user?.mobile ?? AppStrings.notAvailable,
+                      style: f12RegularGrey),
                 ],
               ),
               buildStatusChip(payment.status),
@@ -215,26 +217,26 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text("Amount", style: f10RegularGrey),
+                  const Text(AppStrings.amount, style: f10RegularGrey),
                   Text('₹${payment.amount ?? 0}', style: f14BoldPrimary),
                 ],
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  const Text("Submitted On", style: f10RegularGrey),
+                  const Text(AppStrings.submittedOn, style: f10RegularGrey),
                   Text(
                     payment.submittedAt != null
                         ? Helpers.format(payment.submittedAt,
                             pattern: 'dd MMM, hh:mm a')
-                        : 'N/A',
+                        : AppStrings.notAvailable,
                     style: f12SemiboldBlack,
                   ),
                 ],
               ),
             ],
           ),
-          if (payment.status == 'pending_verification' ||
+          if (payment.status == AppStrings.statusPendingVerification ||
               payment.screenshotUrl != null) ...[
             verticalSpace12,
             Row(
@@ -250,11 +252,11 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8)),
                       ),
-                      child:
-                          const Text('View Screenshot', style: f12BoldPrimary),
+                      child: const Text(AppStrings.viewScreenshot,
+                          style: f12BoldPrimary),
                     ),
                   ),
-                if (payment.status == 'pending_verification') ...[
+                if (payment.status == AppStrings.statusPendingVerification) ...[
                   horizontalSpace10,
                   Expanded(
                     child: ElevatedButton(
@@ -269,7 +271,8 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8)),
                       ),
-                      child: const Text('Approve', style: f12BoldWhite),
+                      child:
+                          const Text(AppStrings.approve, style: f12BoldWhite),
                     ),
                   ),
                   horizontalSpace10,
@@ -286,7 +289,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8)),
                       ),
-                      child: const Text('Reject', style: f12BoldWhite),
+                      child: const Text(AppStrings.reject, style: f12BoldWhite),
                     ),
                   ),
                 ],

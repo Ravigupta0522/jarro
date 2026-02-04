@@ -52,11 +52,14 @@ class FullMenuTableHeader extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _buildHeaderCell("No", flex: 1),
-            _buildHeaderCell("Item Name", flex: 4, textAlign: TextAlign.left),
-            _buildHeaderCell("Variant", flex: 3, textAlign: TextAlign.left),
-            _buildHeaderCell("Price", flex: 2, textAlign: TextAlign.left),
-            _buildHeaderCell("Action", flex: 2, isLast: true),
+            _buildHeaderCell(AppStrings.sNo, flex: 1),
+            _buildHeaderCell(AppStrings.itemName,
+                flex: 4, textAlign: TextAlign.left),
+            _buildHeaderCell(AppStrings.variant,
+                flex: 3, textAlign: TextAlign.left),
+            _buildHeaderCell(AppStrings.price,
+                flex: 2, textAlign: TextAlign.left),
+            _buildHeaderCell(AppStrings.action, flex: 2, isLast: true),
           ],
         ),
       ),
@@ -244,7 +247,9 @@ class FullMenuItemRow extends StatelessWidget {
               flex: 2,
               alignment: Alignment.centerLeft,
               child: Text(
-                firstVariant != null ? "₹ ${firstVariant.price}" : "-",
+                firstVariant != null
+                    ? "${AppStrings.rupeeSymbol} ${firstVariant.price}"
+                    : "-",
                 style:
                     const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
               ),

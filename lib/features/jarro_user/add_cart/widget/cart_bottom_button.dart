@@ -65,13 +65,13 @@ class ItemAddedInCartButton extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(" $totalItems items added", style: f16BoldWhite),
+              Text("$totalItems ${AppStrings.itemsAdded}", style: f16BoldWhite),
               horizontalSpace5,
               _arrowIcon(),
             ],
           ),
           const AutoSizeText(
-            "Woohoo! Item added, let’s get this feast started 🍽️",
+            AppStrings.woohooItemAdded,
             minFontSize: 8,
             style: f12RegularWhite,
             maxLines: 1,
@@ -146,18 +146,20 @@ class OrderStatusBottomButton extends StatelessWidget {
   String _getTitleText(OrderStatus status) {
     switch (status) {
       case OrderStatus.pending:
-        return "Order Pending";
+        return AppStrings.orderPending;
       case OrderStatus.preparing:
-        return "Order Preparing";
+        return AppStrings.orderPreparing;
       case OrderStatus.ready:
-        return "Order Ready";
+        return AppStrings.orderReady;
       case OrderStatus.delivered:
         // Show "Pay Now" only if no orders are pending
         if (controller.isAnyOrderPending) {
           final count = controller.deliveredOrdersCount;
-          return count == 1 ? "1 Order Delivered" : "$count Orders Delivered";
+          return count == 1
+              ? AppStrings.orderDeliveredSingular
+              : "$count ${AppStrings.orderDeliveredPlural}";
         }
-        return "Pay Now";
+        return AppStrings.payNow;
 
       default:
         return "";
@@ -167,19 +169,19 @@ class OrderStatusBottomButton extends StatelessWidget {
   String _getMessageText(OrderStatus status) {
     switch (status) {
       case OrderStatus.pending:
-        return "Hang tight… your feast is about to begin 🍴";
+        return AppStrings.hangTightMessage;
       case OrderStatus.preparing:
-        return "Cooking in progress… yummy vibes loading 😋";
+        return AppStrings.cookingProgressMessage;
       case OrderStatus.ready:
-        return "All set! Your food is ready to serve 🔥";
+        return AppStrings.allSetMessage;
       case OrderStatus.delivered:
         if (controller.isAnyOrderPending) {
           final pending = controller.pendingOrdersCount;
-          return "$pending orders still in process ⏳";
+          return "$pending ${AppStrings.pendingProcessMessage}";
         }
-        return "Tap here to complete payment 💰";
+        return AppStrings.paymentMessage;
       case OrderStatus.cancelled:
-        return "This order has been cancelled ❌";
+        return AppStrings.orderCancelledMessage;
       default:
         return "";
     }

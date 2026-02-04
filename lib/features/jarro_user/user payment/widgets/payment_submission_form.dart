@@ -71,11 +71,11 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Submit Payment Proof",
+                  AppStrings.submitPaymentProof,
                   style: f18BoldBlack,
                 ),
                 Text(
-                  "Upload screenshot for verification",
+                  AppStrings.uploadScreenshotForVerification,
                   style: f12RegularGrey,
                 ),
               ],
@@ -102,7 +102,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
       child: Column(
         children: [
           const Text(
-            "Total Amount to Pay",
+            AppStrings.totalAmountToPay,
             style: TextStyle(
               fontSize: 14,
               color: AppColors.grey,
@@ -130,7 +130,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
         Row(
           children: [
             const Text(
-              "Payment Screenshot",
+              AppStrings.paymentScreenshot,
               style: f16BoldBlack,
             ),
             horizontalSpace5,
@@ -216,7 +216,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
                 Icon(Icons.check_circle, color: AppColors.white, size: 16),
                 SizedBox(width: 4),
                 Text(
-                  "Selected",
+                  AppStrings.selected,
                   style: TextStyle(
                     color: AppColors.white,
                     fontSize: 12,
@@ -237,7 +237,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
         Expanded(
           child: _buildPickerButton(
             icon: Icons.photo_library,
-            label: "Gallery",
+            label: AppStrings.gallery,
             onTap: controller.pickScreenshot,
           ),
         ),
@@ -246,7 +246,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
           Expanded(
             child: _buildPickerButton(
               icon: Icons.camera_alt,
-              label: "Camera",
+              label: AppStrings.camera,
               onTap: controller.takeScreenshot,
             ),
           ),
@@ -301,7 +301,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          "Comments (Optional)",
+          AppStrings.comments,
           style: f14SemiboldBlack,
         ),
         verticalSpace8,
@@ -310,7 +310,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
           maxLines: 3,
           maxLength: 200,
           decoration: InputDecoration(
-            hintText: "Add any comments about your payment...",
+            hintText: AppStrings.addAnyCommentsAboutYourPayment,
             hintStyle: f12RegularGrey,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
@@ -368,7 +368,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
                     const Icon(Icons.send, color: AppColors.white, size: 20),
                     horizontalSpace8,
                     const Text(
-                      "Submit Payment",
+                      AppStrings.submitPayment,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,

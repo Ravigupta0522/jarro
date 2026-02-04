@@ -9,7 +9,7 @@ class TableVisualWidget extends StatelessWidget {
     super.key,
     required this.capacity,
     required this.tableNumber,
-    this.status = 'available',
+    this.status = AppStrings.available,
   });
 
   @override
@@ -27,18 +27,18 @@ class TableVisualWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const Text(
-            'Preview',
+            AppStrings.preview,
             style: f14RegularGrey,
           ),
           const SizedBox(height: 12),
           _buildTableLayout(),
           const SizedBox(height: 12),
           Text(
-            tableNumber.isEmpty ? 'Table' : tableNumber,
+            tableNumber.isEmpty ? AppStrings.table : tableNumber,
             style: f16BoldBlack,
           ),
           Text(
-            '$capacity seats',
+            '$capacity ${AppStrings.seats.toLowerCase()}',
             style: f12RegularGrey,
           ),
         ],

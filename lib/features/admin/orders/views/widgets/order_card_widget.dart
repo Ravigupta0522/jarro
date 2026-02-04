@@ -90,10 +90,10 @@ class OrderCard extends StatelessWidget {
         onTap: () {
           if (isSelected) {
             controller.selectedStatus.value = null;
-            controller.selectedStatusFilter.value = "All Status";
+            controller.selectedStatusFilter.value = AppStrings.allStatus;
           } else {
             controller.selectedStatus.value = status;
-            controller.selectedStatusFilter.value = "All Status";
+            controller.selectedStatusFilter.value = AppStrings.allStatus;
           }
           controller.fetchOrders();
         },
