@@ -13,12 +13,9 @@ import 'package:vfoods/features/admin/subscription/subscription.dart';
 import 'package:vfoods/features/admin/tables/controller/tables_controller.dart';
 import 'package:vfoods/features/admin/tables/tables.dart';
 import 'package:vfoods/features/admin/admin_payments/controller/payments_controller.dart';
-import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
-import 'package:vfoods/features/admin/analytics/analytics.dart';
-import 'widgets/drawer_menu_item.dart';
-import 'widgets/drawer_logo.dart';
-import 'widgets/drawer_logout_button.dart';
+import '../../../../core/helpers/exports.dart';
+import '../../settings/controller/admin_profile_controller.dart';
+import '../../analytics/analytics.dart';
 
 class LeftMenuDrawer extends GetWidget<DashboardController> {
   const LeftMenuDrawer({super.key});
@@ -121,12 +118,10 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           AppStrings.orderheader,
                           () {
                             controller.selectedScreen(HomeScreenType.order);
-                            if (Get.isRegistered<AdminOrderController>()) {
-                              Get.find<AdminOrderController>()
-                                  .selectedStatus
-                                  .value = null;
-                              Get.find<AdminOrderController>().fetchOrders();
-                            }
+                            Get.find<AdminOrderController>()
+                                .selectedStatus
+                                .value = null;
+                            Get.find<AdminOrderController>().fetchOrders();
                             Get.offAll(() => const OrdersScreen(),
                                 binding: BindingsBuilder.put(
                                     () => AdminOrderController()));
@@ -169,6 +164,18 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                     () => SubscriptionController()));
                           },
                         ),
+                        // iconRow(
+                        //   isSelected: controller.selectedScreen() ==
+                        //       HomeScreenType.feedback,
+                        //   Assets.svg.feedback.path,
+                        //   AppStrings.feedbackHeader,
+                        //   () {
+                        //     controller.selectedScreen(HomeScreenType.feedback);
+                        //     Get.offAll(() => const AdminFeedbackScreen(),
+                        //         binding: BindingsBuilder.put(
+                        //             () => AdminFeedbackController()));
+                        //   },
+                        // ),
                         iconRow(
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.settings,
@@ -193,7 +200,43 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                     ),
                   ),
                 ),
-                const DrawerLogoutButton(),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF1F2937), // Match styling
+                    border: Border(top: BorderSide(color: Colors.white12)),
+                  ),
+                  child: Material(
+                    color: AppColors.green,
+                    borderRadius: BorderRadius.circular(12),
+                    child: InkWell(
+                      onTap: () {
+                        AuthController().logOut();
+                      },
+                      borderRadius: BorderRadius.circular(12),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 12),
+                        child: const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.logout_rounded,
+                                color: Colors.white, size: 20),
+                            SizedBox(width: 12),
+                            Text(
+                              AppStrings.logout,
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
           )),
@@ -201,7 +244,59 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   }
 
   Widget logo() {
-    return const DrawerLogo();
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.primary.withOpacity(0.4),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: const Icon(
+              Icons.restaurant_menu_rounded,
+              color: Colors.white,
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                AppStrings.appName,
+                style: TextStyle(
+                  fontFamily: GoogleFonts.dmSans().fontFamily,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                  height: 1.0,
+                ),
+              ),
+              const SizedBox(height: 2),
+              const Text(
+                AppStrings.appSubTitle,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white54,
+                  letterSpacing: 0.5,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 
   Widget iconRow(
@@ -211,12 +306,111 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
     bool isSelected = false,
     double size = 22,
   }) {
-    return DrawerMenuItem(
+    return _DrawerMenuItem(
       icon: icon,
       text: text,
       onTap: onTap,
       isSelected: isSelected,
       size: size,
+    );
+  }
+}
+
+class _DrawerMenuItem extends StatefulWidget {
+  final String icon;
+  final String text;
+  final Function() onTap;
+  final bool isSelected;
+  final double size;
+
+  const _DrawerMenuItem({
+    required this.icon,
+    required this.text,
+    required this.onTap,
+    required this.isSelected,
+    required this.size,
+  });
+
+  @override
+  State<_DrawerMenuItem> createState() => _DrawerMenuItemState();
+}
+
+class _DrawerMenuItemState extends State<_DrawerMenuItem> {
+  bool isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: MouseRegion(
+        onEnter: (_) => setState(() => isHovered = true),
+        onExit: (_) => setState(() => isHovered = false),
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              color: widget.isSelected
+                  ? AppColors.primary
+                  : (isHovered
+                      ? Colors.white.withOpacity(0.05)
+                      : Colors.transparent),
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: widget.isSelected
+                  ? [
+                      BoxShadow(
+                        color: AppColors.primary.withOpacity(0.3),
+                        blurRadius: 8,
+                        offset: const Offset(0, 4),
+                      )
+                    ]
+                  : null,
+            ),
+            child: Row(
+              children: [
+                SvgPicture.asset(
+                  widget.icon,
+                  width: widget.size,
+                  height: widget.size,
+                  colorFilter: ColorFilter.mode(
+                    widget.isSelected
+                        ? Colors.white
+                        : (isHovered ? Colors.white : const Color(0xFF9CA3AF)),
+                    BlendMode.srcIn,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    widget.text,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight:
+                          widget.isSelected ? FontWeight.w600 : FontWeight.w500,
+                      color: widget.isSelected
+                          ? Colors.white
+                          : (isHovered
+                              ? Colors.white
+                              : const Color(0xFF9CA3AF)),
+                    ),
+                  ),
+                ),
+                if (widget.isSelected)
+                  Container(
+                    width: 6,
+                    height: 6,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                  )
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
