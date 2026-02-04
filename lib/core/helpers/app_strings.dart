@@ -477,8 +477,6 @@ class AppStrings {
   static const String keyPrice = "Price";
   static const String keyTotal = "Total";
   static const String selectVariant = "Select Variant";
-  static const String cap = "Cap";
-  static const String loc = "Loc";
   static const String seats = "Seats";
   static const String seat = "Seat";
 
