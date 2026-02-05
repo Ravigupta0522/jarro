@@ -3,6 +3,7 @@ import 'package:vfoods/features/admin/settings/views/screen_widget/admin_info_wi
 import 'package:vfoods/features/admin/settings/views/screen_widget/customer_support.dart';
 import 'package:vfoods/features/admin/settings/views/screen_widget/qr_uplode_widget.dart';
 import 'package:vfoods/features/admin/settings/views/screen_widget/operating_hours_widget.dart';
+import 'package:vfoods/features/admin/settings/widgets/language_selection_dialog.dart';
 import 'package:vfoods/features/admin/settings/widgets/settings_action_card.dart';
 
 class ActionCardsWidget extends StatelessWidget {
@@ -99,6 +100,31 @@ class ActionCardsWidget extends StatelessWidget {
                       colors: [AppColors.accentPurple, AppColors.purple],
                     ),
                     onTap: () => Get.to(() => const OperatingHoursWidget()),
+                  ),
+            isMobile
+                ? MobileSettingsActionCard(
+                    icon: Icons.translate_rounded,
+                    title: AppStrings.language,
+                    description: AppStrings.changeAppLanguage,
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF2196F3), Color(0xFF1976D2)],
+                    ),
+                    onTap: () => showDialog(
+                      context: context,
+                      builder: (context) => const LanguageSelectionDialog(),
+                    ),
+                  )
+                : SettingsActionCard(
+                    icon: Icons.translate_rounded,
+                    title: AppStrings.language,
+                    description: AppStrings.changeAppLanguage,
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF2196F3), Color(0xFF1976D2)],
+                    ),
+                    onTap: () => showDialog(
+                      context: context,
+                      builder: (context) => const LanguageSelectionDialog(),
+                    ),
                   ),
           ],
         );

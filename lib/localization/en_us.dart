@@ -13,7 +13,8 @@ const Map<String, String> enUS = {
   'submit': 'Submit',
   'back': 'Back',
   'deleteConfirmMessage': 'Are you sure you want to delete',
-  'passwordChangedMessage': 'Your Password changed successfully. Please Login with your new password.',
+  'passwordChangedMessage':
+      'Your Password changed successfully. Please Login with your new password.',
   'login': 'Login',
   'password': 'Password',
   'userName': 'UserName',
@@ -94,7 +95,8 @@ const Map<String, String> enUS = {
   'deleteTable': 'Delete Table',
   'scanToExperience': '✨ Scan to Experience ✨',
   'scanAndPaySecurely': '✨ Scan and pay securely ✨',
-  'scanToExperienceMessage': 'Your table, your moment.\nScan to start ordering instantly',
+  'scanToExperienceMessage':
+      'Your table, your moment.\nScan to start ordering instantly',
   'jarro': 'Jarro.in',
   'jarroMessage': 'Powered by JARRO',
   'restaurant': 'Hardoi Kitchen',
@@ -171,14 +173,16 @@ const Map<String, String> enUS = {
   'addSomeItems': 'Add some items',
   'clear': 'Clear',
   'whatsAppNumber': 'WhatsApp Number',
-  'whatsAppNumberHint': 'We don’t store or share it — it will be used only for this order.',
+  'whatsAppNumberHint':
+      'We don’t store or share it — it will be used only for this order.',
   'enterYour': 'Please enter your ',
   'toReceiveBill': ' to receive your bill.\n',
   'preprationDetails': 'Prepration Details',
   'yourOrderIsCurrently': 'Your order is currently:',
   'orderedItems': 'Ordered Items',
   'noActiveOrder': 'No active order found.',
-  'addMoreItemsInfo': 'If you add something new, it will be added to this order.',
+  'addMoreItemsInfo':
+      'If you add something new, it will be added to this order.',
   'per': '/-',
   'submitting': 'Submitting...',
   'shareFeedback': 'Share Feedback',
@@ -292,7 +296,8 @@ const Map<String, String> enUS = {
   'support247': '24/7 Support',
   'easyCancellation': 'Easy cancellation',
   'transparentPricing': 'Transparent pricing • Upgrade or cancel anytime',
-  'transparentPricing2': 'Transparent pricing • No hidden charges • Upgrade or cancel anytime',
+  'transparentPricing2':
+      'Transparent pricing • No hidden charges • Upgrade or cancel anytime',
   'subscribedHeader': 'You are subscribed to',
   'chooseYourSubscription': 'Choose the Best Plan',
   'manageSubscription': 'Manage your subscription or upgrade anytime.',
@@ -371,21 +376,29 @@ const Map<String, String> enUS = {
   'editYourProfile': 'Edit Your Profile',
   'adminInformation': 'Admin Information',
   'enterUserName': 'Enter User Name',
-  'supportDescription': 'For any queries regarding the app, payments, or features, reach out via chat, call, or email.',
+  'supportDescription':
+      'For any queries regarding the app, payments, or features, reach out via chat, call, or email.',
   'frequentlyAskedQuestions': 'Frequently Asked Questions',
   'faqUpdateQrUpi': 'How do I update QR / UPI?',
-  'faqUpdateQrUpiAnswer': 'Go to QR/UPI section and upload new QR images or update UPI ID.',
+  'faqUpdateQrUpiAnswer':
+      'Go to QR/UPI section and upload new QR images or update UPI ID.',
   'faqViewPayments': 'How can I view user payments?',
-  'faqViewPaymentsAnswer': 'Check the payments tab in the admin panel to see all completed transactions.',
+  'faqViewPaymentsAnswer':
+      'Check the payments tab in the admin panel to see all completed transactions.',
   'faqTechnicalIssues': 'Who do I contact for technical issues?',
-  'faqTechnicalIssuesAnswer': 'Use chat, call, or email from this screen to reach the support team.',
+  'faqTechnicalIssuesAnswer':
+      'Use chat, call, or email from this screen to reach the support team.',
   'faqManageMenu': 'How to manage menu items and categories?',
-  'faqManageMenuAnswer': 'Navigate to the menu section to add, update, or delete menu items and categories.',
+  'faqManageMenuAnswer':
+      'Navigate to the menu section to add, update, or delete menu items and categories.',
   'faqOrderHistory': 'Can I see order history?',
-  'faqOrderHistoryAnswer': 'Yes! Go to order history section to view all past orders.',
+  'faqOrderHistoryAnswer':
+      'Yes! Go to order history section to view all past orders.',
   'faqCustomerComplaints': 'How to handle customer complaints?',
-  'faqCustomerComplaintsAnswer': 'Use chat or call options to communicate with customers directly or escalate issues.',
-  'qrScreenHeader': 'Please add your QR code and UPI ID for receiving payments.',
+  'faqCustomerComplaintsAnswer':
+      'Use chat or call options to communicate with customers directly or escalate issues.',
+  'qrScreenHeader':
+      'Please add your QR code and UPI ID for receiving payments.',
   'qrScreenSubHeader': 'Upload QR code and configure payment details',
   'uploadQrAndUpiId': 'Upload QR & UPI ID For Payments',
   'upiId': 'UPI ID',
@@ -419,7 +432,8 @@ const Map<String, String> enUS = {
   'payment': 'Payment',
   'invoiceGenerated': 'Invoice Generated',
   'showInvoice': 'Show Invoice',
-  'paymentInfoMessage': 'ℹ️ We do not store payment records permanently. All records are automatically deleted after 15 days for security and privacy.',
+  'paymentInfoMessage':
+      'ℹ️ We do not store payment records permanently. All records are automatically deleted after 15 days for security and privacy.',
   'someThingWentWrong': 'Something went wrong. Please try again.',
   'noInternetError': 'No internet connection. Please check your network.',
   'pluginMissingError': 'A required plugin is missing.',
@@ -430,8 +444,13 @@ const Map<String, String> enUS = {
   'timeoutError': 'Request timed out. Please try again.',
   'requestCancelled': 'Request was cancelled.',
   'badResponseError': 'Received an unexpected response from the server.',
-  'connectionError': 'Connection error. Please check your internet and try again.',
-  'loremIpsum': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+  'connectionError':
+      'Connection error. Please check your internet and try again.',
+  'loremIpsum':
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
   'helloName': 'Hello @name',
   'itemCount': 'You have @count items',
+  'language': 'Language',
+  'changeAppLanguage': 'Change App Language',
+  'selectLanguage': 'Select Language',
 };

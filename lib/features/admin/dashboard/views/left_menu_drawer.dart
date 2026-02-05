@@ -53,7 +53,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.dashboard,
                           Assets.svg.home.path,
-                          AppStrings.dashboard,
+                          AppStrings.dashboard.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.dashboard);
                             Get.offAll(() => const AdminDashboardScreen());
@@ -63,7 +63,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected:
                               controller.selectedScreen() == HomeScreenType.pos,
                           Assets.svg.manual.path,
-                          AppStrings.posBilling,
+                          AppStrings.posBilling.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.pos);
                             Get.offAll(
@@ -77,7 +77,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.categories,
                           Assets.svg.categories.path,
-                          AppStrings.categories,
+                          AppStrings.categories.tr,
                           () {
                             controller
                                 .selectedScreen(HomeScreenType.categories);
@@ -90,7 +90,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.tables,
                           Assets.svg.tables.path,
-                          AppStrings.tableHeader,
+                          AppStrings.tableHeader.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.tables);
                             Get.offAll(() => const TablesScreen(),
@@ -102,7 +102,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.menu,
                           Assets.svg.foodProducts.path,
-                          AppStrings.menu,
+                          AppStrings.menu.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.menu);
                             Get.offAll(() => const AdminMenuScreen());
@@ -115,7 +115,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.order,
                           Assets.svg.order.path,
-                          AppStrings.orderheader,
+                          AppStrings.orderheader.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.order);
                             Get.find<AdminOrderController>()
@@ -131,7 +131,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.payments,
                           Assets.svg.payment.path,
-                          AppStrings.payments,
+                          AppStrings.payments.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.payments);
                             Get.offAll(() => const AdminPaymentScreen(),
@@ -143,7 +143,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.analytics,
                           Assets.svg.analytics.path,
-                          AppStrings.analyticsheader,
+                          AppStrings.analyticsheader.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.analytics);
                             Get.offAll(() => const AnalyticsScreen(),
@@ -155,7 +155,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.subscription,
                           Assets.svg.subscription.path,
-                          AppStrings.subscriptionHeader,
+                          AppStrings.subscriptionHeader.tr,
                           () {
                             controller
                                 .selectedScreen(HomeScreenType.subscription);
@@ -180,7 +180,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.settings,
                           Assets.svg.setting.path,
-                          AppStrings.settings,
+                          AppStrings.settings.tr,
                           () {
                             if (controller.selectedScreen() ==
                                 HomeScreenType.settings) {
@@ -201,7 +201,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                   ),
                 ),
                 // Language Selector
-                _buildLanguageSelector(),
+
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: const BoxDecoration(
@@ -226,7 +226,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                 color: Colors.white, size: 20),
                             const SizedBox(width: 12),
                             Text(
-                              AppStrings.logout,
+                              AppStrings.logout.tr,
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,
@@ -297,97 +297,6 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildLanguageSelector() {
-    final storage = Get.find<StorageService>();
-    final currentLanguage = storage.languageCode;
-
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: Colors.white.withOpacity(0.1),
-          width: 1,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "Language",
-            style: f12BoldWhite.copyWith(
-              color: AppColors.grey300,
-              fontSize: 11,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: _languageOption(
-                  label: "English",
-                  code: "en",
-                  isSelected: currentLanguage == "en",
-                  onTap: () {
-                    storage.setLanguageCode("en");
-                    Get.updateLocale(const Locale('en', 'US'));
-                  },
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: _languageOption(
-                  label: "हिंदी",
-                  code: "hi",
-                  isSelected: currentLanguage == "hi",
-                  onTap: () {
-                    storage.setLanguageCode("hi");
-                    Get.updateLocale(const Locale('hi', 'IN'));
-                  },
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _languageOption({
-    required String label,
-    required String code,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(6),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : Colors.transparent,
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(
-            color:
-                isSelected ? AppColors.primary : Colors.white.withOpacity(0.2),
-            width: 1,
-          ),
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: f12BoldWhite.copyWith(
-              color: isSelected ? AppColors.white : AppColors.grey300,
-              fontSize: 12,
-            ),
-          ),
-        ),
       ),
     );
   }
