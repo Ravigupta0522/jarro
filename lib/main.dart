@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:vfoods/localization/app_translations.dart';
+// ignore: unnecessary_import
 import 'package:vfoods/services/storage_service.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/services/tts_notification_service.dart';
@@ -13,6 +14,9 @@ void main() async {
     await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform);
     await GetStorage.init();
+
+    // Initialize StorageService for GetX dependency injection
+    Get.put(StorageService(), permanent: true);
 
     try {
       if (!kIsWeb) {

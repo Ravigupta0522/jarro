@@ -54,6 +54,34 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
         color: AppColors.white,
         child: Row(
           children: [
+            // Menu button to open drawer
+            Builder(
+              builder: (context) => HoverWidget(
+                onTap: () {
+                  Scaffold.of(context).openDrawer();
+                },
+                builder: (isHovered) {
+                  return AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    height: 36,
+                    width: 36,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: isHovered
+                          ? AppColors.primary.withOpacity(0.1)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      Icons.menu,
+                      color: AppColors.primary,
+                      size: 22,
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(width: 16),
             // Back button - fixed size to not affect header height
             if (_shouldShowBackButton()) ...[
               Builder(

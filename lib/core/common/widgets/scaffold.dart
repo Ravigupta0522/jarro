@@ -66,7 +66,7 @@ class AppScaffold extends StatelessWidget {
                           : const AdminHeaderWidget(isMobile: true),
                     )
                   : null),
-          drawer: isMobile && !isUserApp
+          drawer: !isUserApp
               ? (drawer ??
                   const Drawer(
                     child: LeftMenuDrawer(),
