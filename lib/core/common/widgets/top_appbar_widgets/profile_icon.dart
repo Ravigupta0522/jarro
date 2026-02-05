@@ -2,6 +2,9 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/settings/controller/admin_profile_controller.dart';
 import 'package:vfoods/features/admin/settings/settings.dart';
 
+import 'package:vfoods/features/admin/settings/views/screen_widget/admin_info_widgets.dart';
+import 'package:vfoods/features/admin/settings/views/screen_widget/customer_support.dart';
+
 class AppBarProfileIcon extends StatefulWidget {
   const AppBarProfileIcon({super.key});
 
@@ -57,19 +60,37 @@ class _AppBarProfileIconState extends State<AppBarProfileIcon>
   Widget build(BuildContext context) {
     final AdminSocketService controller = Get.find<AdminSocketService>();
 
-    return GestureDetector(
-      onTap: () {
-        final dashboardController = Get.find<DashboardController>();
-
-        // Don't navigate if already on Settings screen
-        if (dashboardController.selectedScreen() == HomeScreenType.settings) {
-          return;
+    return PopupMenuButton<int>(
+      offset: const Offset(0, 35),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      elevation: 4,
+      color: Colors.white,
+      tooltip: 'Account',
+      onSelected: (value) {
+        switch (value) {
+          case 1: // Profile
+            Get.to(() => const AdminInfoWidget());
+            break;
+          case 2: // Support
+            Get.to(() => const AdminSupportScreen());
+            break;
+          case 3: // Settings
+            final dashboardController = Get.find<DashboardController>();
+            dashboardController.selectedScreen(HomeScreenType.settings);
+            Get.offAll(() => const SettingScreen(),
+                binding: BindingsBuilder.put(() => AdminProfileController()));
+            break;
+          case 4: // Logout
+            Get.find<AuthController>().logOut();
+            break;
         }
-
-        dashboardController.selectedScreen(HomeScreenType.settings);
-        Get.offAll(() => const SettingScreen(),
-            binding: BindingsBuilder.put(() => AdminProfileController()));
       },
+      itemBuilder: (context) => [
+        _buildMenuItem(1, Icons.person_outline, "Profile"),
+        _buildMenuItem(2, Icons.support_agent, "Support"),
+        _buildMenuItem(3, Icons.settings_outlined, "Settings"),
+        _buildMenuItem(4, Icons.logout_rounded, "Logout", isDestructive: true),
+      ],
       child: HoverWidget(
         builder: (isHovered) {
           return AnimatedContainer(
@@ -113,6 +134,35 @@ class _AppBarProfileIconState extends State<AppBarProfileIcon>
             ),
           );
         },
+      ),
+    );
+  }
+
+  PopupMenuItem<int> _buildMenuItem(int value, IconData icon, String text,
+      {bool isDestructive = false}) {
+    return PopupMenuItem<int>(
+      value: value,
+      height: 48,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 150),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              size: 20,
+              color: isDestructive ? AppColors.red : AppColors.black,
+            ),
+            const SizedBox(width: 12),
+            Text(
+              text,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: isDestructive ? AppColors.red : AppColors.black,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

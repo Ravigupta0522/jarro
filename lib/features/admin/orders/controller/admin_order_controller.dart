@@ -35,7 +35,7 @@ class AdminOrderController extends GetxController {
       limit = 20.obs;
 
   RxString searchQuery = "".obs;
-  RxString selectedStatusFilter = "All Status".obs;
+  RxString selectedStatusFilter = "All".obs;
   RxString startDate = "".obs;
   RxString endDate = "".obs;
 
@@ -86,6 +86,17 @@ class AdminOrderController extends GetxController {
   }
 
   @override
+  void onInit() {
+    super.onInit();
+    // Sync selectedStatus change to filter text (for Dashboard tap)
+    ever(selectedStatus, (OrderStatus? status) {
+      if (status != null) {
+        selectedStatusFilter.value = status.stringValue.capitalizeFirstLetter();
+      }
+    });
+  }
+
+  @override
   void onReady() {
     super.onReady();
     fetchOrderStatusCount();
@@ -101,7 +112,7 @@ class AdminOrderController extends GetxController {
     _searchDebounce = Timer(const Duration(milliseconds: 500), () {
       if (searchQuery().length > 2) {
         // Reset all filters when searching
-        selectedStatusFilter.value = "All Status";
+        selectedStatusFilter.value = "All";
         selectedStatus.value = null;
         startDate.value = "";
         endDate.value = "";
@@ -147,7 +158,7 @@ class AdminOrderController extends GetxController {
     _searchDebounce?.cancel();
     searchController.clear();
     searchQuery.value = "";
-    selectedStatusFilter.value = "All Status";
+    selectedStatusFilter.value = "All";
     selectedStatus.value = null;
     startDate.value = "";
     endDate.value = "";
@@ -179,7 +190,7 @@ class AdminOrderController extends GetxController {
       }
       final res = await apiService.getAdminOrders(
         status: selectedStatus.value?.stringValue ??
-            (selectedStatusFilter.value == "All Status"
+            (selectedStatusFilter.value == "All"
                 ? null
                 : selectedStatusFilter.value.toLowerCase()),
         page: currentPage.value,

@@ -65,6 +65,16 @@ class MyApp extends StatelessWidget {
         Get.put(TtsNotificationService(), permanent: true).init();
       }),
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        primaryColor: AppColors.primary,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          primary: AppColors.primary,
+        ),
+        textTheme: GoogleFonts.dmSansTextTheme(),
+        scaffoldBackgroundColor: AppColors.white,
+      ),
       defaultTransition: Transition.noTransition,
     );
   }

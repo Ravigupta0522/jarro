@@ -1,4 +1,3 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_notification_icon.dart';
 import 'package:vfoods/features/jarro_user/add_cart/my_cart.dart';
 import 'package:vfoods/features/jarro_user/user_invoice/controller/user_invoice_controller.dart';
@@ -18,7 +17,8 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
         children: [
           Text(
             "JARRo",
-            style: GoogleFonts.oleoScript(
+            style: TextStyle(
+              fontFamily: GoogleFonts.dmSans().fontFamily,
               fontSize: 35,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,

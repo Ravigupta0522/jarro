@@ -42,9 +42,10 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
     final date = controller.formatInvoiceDate(invoice.invoiceDate?.toString());
     final time = controller.formatInvoiceTime(invoice.invoiceDate?.toString());
     final amount = controller.formatAmount(invoice.totalAmount?.toDouble());
-    final restaurantName = invoice.restaurantName ?? 'Restaurant';
+    final restaurantName =
+        invoice.restaurantName ?? AppStrings.defaultRestaurantName;
     final restaurantAddress = invoice.restaurantAddress ?? '';
-    const status = 'Paid';
+    const status = AppStrings.paid;
     controller.getStatusColor(status);
 
     return Container(
@@ -145,7 +146,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
                           ),
                           verticalSpace5,
                           Text(
-                            'Order placed on $date, $time',
+                            '${AppStrings.orderPlacedOn} $date, $time',
                             style: f12BoldGrey,
                           ),
                         ],

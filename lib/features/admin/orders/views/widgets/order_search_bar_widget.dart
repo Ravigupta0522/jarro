@@ -48,7 +48,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
           key: const ValueKey('order_search_field'),
           textEditingController: controller.searchController,
           focusNode: controller.searchFocusNode,
-          hintText: "Search orders...",
+          hintText: AppStrings.searchOrders,
           suffixIcon: Icons.search,
           onTextChanged: controller.onSearch,
         ),
@@ -63,16 +63,23 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
         builder: (isHovered) => PopupMenuButton<String>(
           onSelected: controller.onStatusSelected,
           itemBuilder: (_) => [
-            const PopupMenuItem(
-              value: "All Status",
-              child: Text("All", style: f14RegularGrey),
+            PopupMenuItem(
+              value: AppStrings.all,
+              child: Text(
+                AppStrings.all,
+                style: f14RegularGrey.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
             ),
             ...OrderStatus.values.map(
               (status) => PopupMenuItem(
                 value: status.stringValue,
                 child: Text(
                   status.stringValue.capitalizeFirstLetter(),
-                  style: f14RegularGrey,
+                  style: f14RegularGrey.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
             ),
@@ -92,7 +99,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
       final startDate = controller.startDate.value;
       final endDate = controller.endDate.value;
       final text = startDate.isEmpty
-          ? "Date Range"
+          ? AppStrings.dateRange
           : "${controller.formatDisplayDate(startDate)} - "
               "${controller.formatDisplayDate(endDate)}";
       final icon = startDate.isEmpty ? Icons.arrow_drop_down : Icons.close;
@@ -130,8 +137,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
           ? (Matrix4.identity()..translate(0.0, -2.0, 0.0))
           : Matrix4.identity(),
       decoration: BoxDecoration(
-        border: Border.all(
-            color: isHovered ? AppColors.primary : AppColors.primary),
+        border:
+            Border.all(color: isHovered ? AppColors.primary : AppColors.border),
         borderRadius: BorderRadius.circular(8),
         color: AppColors.white,
         boxShadow: isHovered
@@ -149,22 +156,24 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
         children: [
           Icon(
             icon,
-            color: AppColors.primary,
-            size: Helpers.isMobile ? 16 : 20,
+            color: isHovered ? AppColors.primary : AppColors.textSecondary,
+            size: Helpers.isMobile ? 16 : 18,
           ),
           SizedBox(width: Helpers.isMobile ? 4 : 8),
           Flexible(
             child: Text(
               text,
-              style: Helpers.isMobile ? f12RegularBlack : f14RegularBlack,
+              style: f14SemiboldBlack.copyWith(
+                color: isHovered ? AppColors.primary : AppColors.textPrimary,
+              ),
               overflow: TextOverflow.ellipsis,
             ),
           ),
           SizedBox(width: Helpers.isMobile ? 2 : 4),
           Icon(
             trailingIcon,
-            color: AppColors.primary,
-            size: Helpers.isMobile ? 18 : 24,
+            color: isHovered ? AppColors.primary : AppColors.textSecondary,
+            size: Helpers.isMobile ? 18 : 20,
           ),
         ],
       ),
@@ -201,11 +210,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text(
-                          'Select Date Range',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          AppStrings.selectDateRange,
+                          style: f18BoldBlack,
                         ),
                         IconButton(
                           icon: const Icon(Icons.close),
@@ -249,20 +255,15 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text(
-                                  'Start Date',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: AppColors.grey,
-                                  ),
+                                  AppStrings.startDate,
+                                  style: f12RegularGrey,
                                 ),
-                                const SizedBox(height: 4),
+                                verticalSpace4,
                                 Text(
                                   start != null
                                       ? DateFormat('dd MMM yyyy').format(start!)
-                                      : 'Select date',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
+                                      : AppStrings.selectDate,
+                                  style: f14SemiboldBlack.copyWith(
                                     color: start != null
                                         ? AppColors.black
                                         : AppColors.grey,
@@ -307,20 +308,15 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text(
-                                  'End Date',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: AppColors.grey,
-                                  ),
+                                  AppStrings.endDate,
+                                  style: f12RegularGrey,
                                 ),
-                                const SizedBox(height: 4),
+                                verticalSpace4,
                                 Text(
                                   end != null
                                       ? DateFormat('dd MMM yyyy').format(end!)
-                                      : 'Select date',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
+                                      : AppStrings.selectDate,
+                                  style: f14SemiboldBlack.copyWith(
                                     color: end != null
                                         ? AppColors.black
                                         : AppColors.grey,
@@ -354,7 +350,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                         );
                                       }
                                     : null,
-                                text: "Apply",
+                                text: AppStrings.apply,
                               ),
                               verticalSpace12,
                               OutlinedButton(
@@ -363,14 +359,16 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 14, horizontal: 24),
                                   side: const BorderSide(
-                                      color: AppColors.grey, width: 1),
+                                    color: AppColors.border,
+                                    width: 1,
+                                  ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
                                 child: const Text(
-                                  'Cancel',
-                                  style: TextStyle(color: AppColors.grey),
+                                  AppStrings.cancel,
+                                  style: f14RegularGrey,
                                 ),
                               ),
                             ],
@@ -381,8 +379,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                               TextButton(
                                 onPressed: () => Navigator.pop(context),
                                 child: const Text(
-                                  'Cancel',
-                                  style: TextStyle(color: AppColors.grey),
+                                  AppStrings.cancel,
+                                  style: f14RegularGrey,
                                 ),
                               ),
                               horizontalSpace12,
@@ -397,7 +395,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                         );
                                       }
                                     : null,
-                                text: "Apply",
+                                text: AppStrings.apply,
                               ),
                             ],
                           ),
@@ -442,10 +440,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                   children: [
                     Text(
                       DateFormat('MMMM yyyy').format(initialDate),
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: f18BoldBlack,
                     ),
                     IconButton(
                       icon: const Icon(Icons.close),

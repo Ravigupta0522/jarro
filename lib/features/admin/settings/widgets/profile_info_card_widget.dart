@@ -29,7 +29,7 @@ class ProfileInformationWidgets extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Restaurant Information',
+                  AppStrings.restaurantInformation,
                   style: isMobile ? f18BoldBlack : f20BoldBlack,
                 ),
                 IconButton(
@@ -43,7 +43,7 @@ class ProfileInformationWidgets extends StatelessWidget {
                   },
                   icon: const Icon(Icons.edit_outlined),
                   color: AppColors.primary,
-                  tooltip: 'Edit Profile',
+                  tooltip: AppStrings.editProfile,
                   iconSize: isMobile ? 20 : 24,
                 ),
               ],
@@ -51,25 +51,25 @@ class ProfileInformationWidgets extends StatelessWidget {
             const SizedBox(height: 10),
             _buildInfoRow(
               icon: Icons.restaurant,
-              label: 'Restaurant Name',
-              value: restaurant?.name ?? 'N/A',
+              label: AppStrings.restaurantName,
+              value: restaurant?.name ?? AppStrings.notAvailable,
             ),
             Divider(height: isMobile ? 12 : 16),
             _buildInfoRow(
               icon: Icons.location_on_rounded,
-              label: 'Address',
-              value: restaurant?.address ?? 'N/A',
+              label: AppStrings.address,
+              value: restaurant?.address ?? AppStrings.notAvailable,
             ),
             Divider(height: isMobile ? 12 : 16),
             _buildInfoRow(
               icon: Icons.phone_rounded,
-              label: 'Phone',
-              value: restaurant?.phone ?? 'N/A',
+              label: AppStrings.restaurantPhone,
+              value: restaurant?.phone ?? AppStrings.notAvailable,
             ),
             Divider(height: isMobile ? 12 : 16),
             _buildInfoRow(
               icon: Icons.calendar_today_rounded,
-              label: 'Plan End Date',
+              label: AppStrings.planEndDate,
               value: Helpers.format(subscription?.endDate ?? DateTime.now()),
             ),
           ],

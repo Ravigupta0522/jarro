@@ -12,7 +12,7 @@ class UserNotificationScreen extends GetView<NotificationController> {
       backgroundColor: AppColors.white,
       appBar: const UserAppBarWithDrawer(
         showBackButton: true,
-        title: "Notifications",
+        title: AppStrings.notifications,
       ),
       body: _buildBody(),
     );
@@ -73,10 +73,7 @@ class UserNotificationScreen extends GetView<NotificationController> {
             color: AppColors.grey.withOpacity(0.5),
           ),
           verticalSpace20,
-          const Text(
-            "No notifications yet",
-            style: f16RegularGrey,
-          ),
+          const Text(AppStrings.noNotifications, style: f16RegularGrey),
         ],
       ),
     );

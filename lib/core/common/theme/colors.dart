@@ -27,6 +27,7 @@ class AppColors {
   static const darkerGrey = Color(0xFF999999);
   static const greyLight = Color(0xFFF5F5F5);
   static const grey600 = Color(0xFF7F7F7F);
+  static const greyShade600 = Color(0xFF757575); // Material grey shade 600
   static const grey800 = Color(0xFF3C3C3C);
   static const greyTourBackground = Color(0xFFA4A6AA);
   static const greyBlue = Color(0xFFB1B5B8);
@@ -93,4 +94,12 @@ class AppColors {
   // Amber Colors
   static const amber50 = Color(0xFFFEF3C7);
   static const amber500 = Color(0xFFF59E0B);
+
+  // --- Professional Design System Structure ---
+  static const background = Color(0xFFF3F4F6);
+  static const surface = Colors.white;
+  static const border = Color(0xFFE5E7EB);
+  static const textPrimary = Color(0xFF111827);
+  static const textSecondary = Color(0xFF6B7280);
+  static const shadowColor = Color.fromRGBO(0, 0, 0, 0.05); // Soft shadow
 }

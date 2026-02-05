@@ -34,11 +34,7 @@ class InvoiceCompactActionButton extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   label,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: f11MediumPrimary,
                 ),
               ],
             ),
@@ -97,7 +93,7 @@ class InvoiceVerticalActionButton extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 label,
-                style: const TextStyle(fontSize: 12, color: Colors.white),
+                style: f12RegularWhite,
                 textAlign: TextAlign.center,
               ),
             ],

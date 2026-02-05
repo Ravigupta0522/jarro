@@ -66,7 +66,9 @@ class PaymentStatusDialog {
                 const SizedBox(height: 20),
                 // Title
                 Text(
-                  isVerified ? 'Payment Verified! 🎉' : 'Payment Rejected',
+                  isVerified
+                      ? AppStrings.paymentVerifiedEmoji
+                      : AppStrings.paymentRejected,
                   style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -90,7 +92,7 @@ class PaymentStatusDialog {
                     rejectionReason.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Text(
-                    'Reason: $rejectionReason',
+                    '${AppStrings.reason}$rejectionReason',
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -124,7 +126,7 @@ class PaymentStatusDialog {
                                       children: [
                                         CircularProgressIndicator(),
                                         SizedBox(height: 16),
-                                        Text('Loading invoice...'),
+                                        Text(AppStrings.loadingInvoice),
                                       ],
                                     ),
                                   ),
@@ -159,7 +161,8 @@ class PaymentStatusDialog {
                           // Close loading dialog
                           Get.back();
 
-                          Helpers.showSnackBar('Failed to load invoice: $e');
+                          Helpers.showSnackBar(
+                              '${AppStrings.failedToLoadInvoice}$e');
 
                           // Navigate to home on error
                           Get.offAll(
@@ -180,7 +183,7 @@ class PaymentStatusDialog {
                       ),
                       icon: const Icon(Icons.receipt_long),
                       label: const Text(
-                        'View Invoice',
+                        AppStrings.viewInvoice,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
@@ -210,7 +213,7 @@ class PaymentStatusDialog {
                         ),
                       ),
                       child: const Text(
-                        'Close',
+                        AppStrings.close,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
@@ -243,7 +246,7 @@ class PaymentStatusDialog {
                         ),
                       ),
                       child: const Text(
-                        'OK',
+                        AppStrings.ok,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,

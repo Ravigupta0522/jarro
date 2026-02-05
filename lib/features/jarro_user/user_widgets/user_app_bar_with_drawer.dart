@@ -1,4 +1,3 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_notification_icon.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
@@ -42,15 +41,16 @@ class UserAppBarWithDrawer extends StatelessWidget
       title: title != null
           ? Text(
               title!,
-              style: GoogleFonts.poppins(
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
                 color: AppColors.primary,
               ),
             )
           : Text(
-              "JARRo",
-              style: GoogleFonts.oleoScript(
+              AppStrings.appName,
+              style: TextStyle(
+                fontFamily: GoogleFonts.dmSans().fontFamily,
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.5,

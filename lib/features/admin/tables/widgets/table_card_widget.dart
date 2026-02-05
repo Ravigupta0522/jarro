@@ -101,18 +101,19 @@ class TableCardWidget extends GetWidget<TablesController> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildInfoRow(Icons.people, "Capacity: ${latestTable.capacity}"),
+          _buildInfoRow(
+              Icons.people, "${AppStrings.capacity} ${latestTable.capacity}"),
           verticalSpace8,
           _buildInfoRow(
             Icons.location_on,
-            "Location: ${latestTable.location ?? 'N/A'}",
+            "${AppStrings.location} ${latestTable.location ?? AppStrings.na}",
           ),
           if (latestTable.pricePerHour != null &&
               latestTable.pricePerHour! > 0) ...[
             verticalSpace8,
             _buildInfoRow(
               Icons.currency_rupee,
-              "₹${latestTable.pricePerHour}/hr",
+              "${AppStrings.rupeeSymbol}${latestTable.pricePerHour}/hr",
             ),
           ],
           if (latestTable.amenities != null &&
@@ -588,7 +589,7 @@ class TableCardWidget extends GetWidget<TablesController> {
             children: [
               // Title
               const Text(
-                'Custom Gradient',
+                AppStrings.customGradient,
                 style: f20BoldBlack,
                 textAlign: TextAlign.center,
               ),
@@ -617,7 +618,8 @@ class TableCardWidget extends GetWidget<TablesController> {
                             ),
                             child: Column(
                               children: [
-                                const Text("Top Color", style: f14BoldBlack),
+                                const Text(AppStrings.topColor,
+                                    style: f14BoldBlack),
                                 verticalSpace8,
                                 CircleAvatar(
                                   backgroundColor: startColor.value,
@@ -648,7 +650,8 @@ class TableCardWidget extends GetWidget<TablesController> {
                             ),
                             child: Column(
                               children: [
-                                const Text("Bottom Color", style: f14BoldBlack),
+                                const Text(AppStrings.bottomColor,
+                                    style: f14BoldBlack),
                                 verticalSpace8,
                                 CircleAvatar(
                                   backgroundColor: endColor.value,
@@ -722,7 +725,8 @@ class TableCardWidget extends GetWidget<TablesController> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text('Apply Gradient', style: f14BoldWhite),
+                      child: const Text(AppStrings.applyGradient,
+                          style: f14BoldWhite),
                     ),
                   ),
                 ],

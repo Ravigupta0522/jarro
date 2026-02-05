@@ -190,11 +190,11 @@ class QrUploadWidget extends GetView<AdminProfileController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('Charges', style: f18BoldBlack),
+              const Text(AppStrings.charges, style: f18BoldBlack),
               IconButton(
                 onPressed: controller.addCharge,
                 icon: const Icon(Icons.add_circle, color: AppColors.primary),
-                tooltip: 'Add Charge',
+                tooltip: AppStrings.addCharge,
               ),
             ],
           ),
@@ -237,8 +237,8 @@ class QrUploadWidget extends GetView<AdminProfileController> {
           children: [
             Expanded(
               child: AppTextField(
-                titleText: 'Charge Name',
-                hintText: 'e.g., CGST',
+                titleText: AppStrings.chargeName,
+                hintText: AppStrings.chargeNameHintShort,
                 textEditingController: charge.nameCtrl,
                 prefixIcon: Icons.label,
                 isRequired: true,
@@ -247,7 +247,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             horizontalSpace10,
             Expanded(
               child: AppTextField(
-                titleText: 'Value',
+                titleText: AppStrings.valueLabel,
                 hintText: '0',
                 textEditingController: charge.valueCtrl,
                 keyboardType: TextInputType.number,
@@ -265,7 +265,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Type', style: f12BoldGrey),
+                  const Text(AppStrings.type, style: f12BoldGrey),
                   verticalSpace5,
                   Obx(
                     () => Container(
@@ -283,8 +283,11 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                         isExpanded: true,
                         items: const [
                           DropdownMenuItem(
-                              value: 'percentage', child: Text('%')),
-                          DropdownMenuItem(value: 'amount', child: Text('₹')),
+                              value: 'percentage',
+                              child: Text(AppStrings.percentSymbol)),
+                          DropdownMenuItem(
+                              value: 'amount',
+                              child: Text(AppStrings.rupeeSymbol)),
                         ],
                         onChanged: (value) {
                           if (value != null) {
@@ -300,7 +303,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             horizontalSpace10,
             Column(
               children: [
-                const Text('Active', style: f12BoldGrey),
+                const Text(AppStrings.active, style: f12BoldGrey),
                 verticalSpace5,
                 Obx(
                   () => Checkbox(
@@ -323,7 +326,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                   IconButton(
                     onPressed: () => controller.removeCharge(index),
                     icon: const Icon(Icons.delete, color: AppColors.red),
-                    tooltip: 'Remove',
+                    tooltip: AppStrings.remove,
                     padding: const EdgeInsets.all(8),
                     constraints: const BoxConstraints(),
                   ),
@@ -343,8 +346,8 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             Expanded(
               flex: 2,
               child: AppTextField(
-                titleText: 'Charge Name',
-                hintText: 'e.g., CGST, Service Charge',
+                titleText: AppStrings.chargeName,
+                hintText: AppStrings.chargeNameHint,
                 textEditingController: charge.nameCtrl,
                 prefixIcon: Icons.label,
                 isRequired: false,
@@ -353,7 +356,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             horizontalSpace10,
             Expanded(
               child: AppTextField(
-                titleText: 'Value',
+                titleText: AppStrings.valueLabel,
                 hintText: '0',
                 textEditingController: charge.valueCtrl,
                 keyboardType: TextInputType.number,
@@ -364,7 +367,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             horizontalSpace10,
             Column(
               children: [
-                const Text('Type', style: f12BoldGrey),
+                const Text(AppStrings.type, style: f12BoldGrey),
                 verticalSpace5,
                 Obx(
                   () => Container(
@@ -380,8 +383,12 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                       underline: const SizedBox(),
                       isDense: true,
                       items: const [
-                        DropdownMenuItem(value: 'percentage', child: Text('%')),
-                        DropdownMenuItem(value: 'amount', child: Text('₹')),
+                        DropdownMenuItem(
+                            value: 'percentage',
+                            child: Text(AppStrings.percentSymbol)),
+                        DropdownMenuItem(
+                            value: 'amount',
+                            child: Text(AppStrings.rupeeSymbol)),
                       ],
                       onChanged: (value) {
                         if (value != null) {
@@ -396,7 +403,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             horizontalSpace10,
             Column(
               children: [
-                const Text('Active', style: f12BoldGrey),
+                const Text(AppStrings.active, style: f12BoldGrey),
                 verticalSpace5,
                 Obx(
                   () => Checkbox(
@@ -419,7 +426,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                   IconButton(
                     onPressed: () => controller.removeCharge(index),
                     icon: const Icon(Icons.delete, color: AppColors.red),
-                    tooltip: 'Remove',
+                    tooltip: AppStrings.remove,
                   ),
                 ],
               ),

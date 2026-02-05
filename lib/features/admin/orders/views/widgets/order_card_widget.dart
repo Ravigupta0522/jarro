@@ -1,12 +1,11 @@
-// ✅ Dashboard Card Widget
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
-
 import '../../../../../core/helpers/exports.dart';
 
 Widget orderMenuCard(Counts counts) {
   return SingleChildScrollView(
     scrollDirection: Axis.horizontal,
+    physics: const BouncingScrollPhysics(),
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10.0),
       child: Row(
@@ -14,43 +13,49 @@ Widget orderMenuCard(Counts counts) {
           OrderCard(
             title: OrderStatus.pending.label,
             count: counts.pending.toString(),
-            icon: Icons.access_time,
-            color: Colors.purple.shade100,
+            icon: Icons.access_time_rounded,
+            color: AppColors.purple,
+            bgColor: AppColors.purple500.withOpacity(0.1),
           ),
-          const SizedBox(width: 16),
+          horizontalSpace10,
           OrderCard(
             title: OrderStatus.preparing.label,
             count: counts.preparing.toString(),
-            icon: Icons.remove_circle_outline,
-            color: Colors.yellow.shade100,
+            icon: Icons.restaurant_menu_rounded,
+            color: AppColors.orange,
+            bgColor: AppColors.amber50,
           ),
-          const SizedBox(width: 16),
+          horizontalSpace10,
           OrderCard(
             title: OrderStatus.ready.label,
             count: counts.ready.toString(),
-            icon: Icons.local_dining_outlined,
-            color: Colors.orange.shade100,
+            icon: Icons.dinner_dining_rounded,
+            color: AppColors.dangerRed,
+            bgColor: AppColors.dangerRed.withOpacity(0.1),
           ),
-          const SizedBox(width: 16),
+          horizontalSpace10,
           OrderCard(
             title: OrderStatus.delivered.label,
             count: counts.delivered.toString(),
-            icon: Icons.delivery_dining,
-            color: Colors.blue.shade100,
+            icon: Icons.delivery_dining_rounded,
+            color: AppColors.accentBlue,
+            bgColor: AppColors.accentBlue.withOpacity(0.1),
           ),
-          const SizedBox(width: 16),
+          horizontalSpace10,
           OrderCard(
             title: OrderStatus.completed.label,
             count: counts.completed.toString(),
-            icon: Icons.check_circle_outline,
-            color: Colors.green.shade100,
+            icon: Icons.check_circle_rounded,
+            color: AppColors.successGreen,
+            bgColor: AppColors.successGreen.withOpacity(0.1),
           ),
-          const SizedBox(width: 16),
+          horizontalSpace10,
           OrderCard(
             title: OrderStatus.cancelled.label,
             count: counts.cancelled.toString(),
-            icon: Icons.cancel_outlined,
-            color: Colors.red.shade100,
+            icon: Icons.cancel_rounded,
+            color: AppColors.red,
+            bgColor: AppColors.red.withOpacity(0.1),
           ),
         ],
       ),
@@ -62,13 +67,16 @@ class OrderCard extends StatelessWidget {
   final String title, count;
   final IconData icon;
   final Color color;
+  final Color bgColor;
 
-  const OrderCard(
-      {super.key,
-      required this.title,
-      required this.count,
-      required this.icon,
-      required this.color});
+  const OrderCard({
+    super.key,
+    required this.title,
+    required this.count,
+    required this.icon,
+    required this.color,
+    required this.bgColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -80,120 +88,93 @@ class OrderCard extends StatelessWidget {
 
       return HoverWidget(
         onTap: () {
-          // Toggle logic: if already selected, deselect; otherwise select
           if (isSelected) {
             controller.selectedStatus.value = null;
-            // Reset dropdown filter to "All Status" when deselecting card
-            controller.selectedStatusFilter.value = "All Status";
+            controller.selectedStatusFilter.value = AppStrings.allStatus;
           } else {
             controller.selectedStatus.value = status;
-            // Clear dropdown filter when using card filter
-            controller.selectedStatusFilter.value = "All Status";
+            controller.selectedStatusFilter.value = AppStrings.allStatus;
           }
           controller.fetchOrders();
         },
         builder: (isHovered) {
-          return AnimatedShimmer(
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
-              transform: isHovered || isSelected
-                  ? (Matrix4.identity()
-                    ..translate(0.0, -8.0, 0.0)
-                    ..scale(1.05))
-                  : Matrix4.identity(),
-              width: Helpers.isMobile ? 120 : 160,
-              padding: EdgeInsets.all(Helpers.isMobile ? 10 : 16),
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? AppColors.primary.withOpacity(0.1)
-                    : AppColors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: isSelected
-                      ? AppColors.primary
-                      : (isHovered
-                          ? AppColors.primary.withOpacity(0.5)
-                          : AppColors.primary.withOpacity(0.3)),
-                  width: isSelected || isHovered ? 2 : 1,
-                ),
-                boxShadow: isSelected || isHovered
-                    ? [
-                        BoxShadow(
-                          color: AppColors.primary.withOpacity(0.25),
-                          blurRadius: isHovered ? 20 : 12,
-                          spreadRadius: isHovered ? 2 : 0,
-                          offset: isHovered
-                              ? const Offset(0, 8)
-                              : const Offset(0, 4),
+          return AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            width: Helpers.isMobile ? 135 : 160,
+            transform: isHovered
+                ? (Matrix4.identity()..translate(0.0, -4.0, 0.0))
+                : Matrix4.identity(),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: isSelected ? color.withOpacity(0.5) : AppColors.border,
+                width: isSelected ? 1.5 : 1,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.black.withOpacity(isHovered ? 0.08 : 0.02),
+                  blurRadius: isHovered ? 10 : 4,
+                  offset: Offset(0, isHovered ? 4 : 2),
+                )
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Stack(
+                children: [
+                  // Left Color Bar
+                  Positioned(
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: 5,
+                    child: Container(color: color),
+                  ),
+                  // Content
+                  Padding(
+                    padding: const EdgeInsets.only(
+                        left: 15, right: 10, top: 10, bottom: 10),
+                    child: Row(
+                      children: [
+                        // Icon Box
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: AppColors.background,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Icon(icon,
+                              color: AppColors.textSecondary, size: 18),
                         ),
-                        BoxShadow(
-                          color: color.withOpacity(0.15),
-                          blurRadius: isHovered ? 15 : 8,
-                          spreadRadius: isHovered ? 1 : 0,
-                          offset: const Offset(0, 2),
-                        ),
-                      ]
-                    : [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 4,
-                          offset: const Offset(0, 2),
+                        horizontalSpace10,
+                        // Text Content
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: f12SemiboldGrey.copyWith(
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                              verticalSpace2,
+                              Text(
+                                count,
+                                style: f18BoldBlack.copyWith(
+                                  color: color,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
-              ),
-              child: Row(
-                children: [
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeInOut,
-                    child: CircleAvatar(
-                      radius: Helpers.isMobile ? 16 : 20,
-                      backgroundColor: color,
-                      child: AnimatedRotation(
-                        turns: isHovered ? 0.05 : 0.0,
-                        duration: const Duration(milliseconds: 300),
-                        child: Icon(
-                          icon,
-                          color: isHovered || isSelected
-                              ? Colors.black87
-                              : Colors.black54,
-                          size: Helpers.isMobile
-                              ? (isHovered ? 18 : 16)
-                              : (isHovered ? 26 : 24),
-                        ),
-                      ),
                     ),
-                  ),
-                  SizedBox(width: Helpers.isMobile ? 8 : 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style:
-                            (Helpers.isMobile ? f12RegularGrey : f14RegularGrey)
-                                .copyWith(
-                          fontWeight:
-                              isSelected ? FontWeight.w600 : FontWeight.normal,
-                          color: isHovered || isSelected
-                              ? AppColors.black
-                              : AppColors.grey,
-                        ),
-                      ),
-                      AnimatedDefaultTextStyle(
-                        duration: const Duration(milliseconds: 300),
-                        style: (Helpers.isMobile ? f16BoldBlack : f20BoldBlack)
-                            .copyWith(
-                          fontSize: Helpers.isMobile
-                              ? (isHovered ? 17 : 16)
-                              : (isHovered ? 22 : 20),
-                          color:
-                              isSelected ? AppColors.primary : AppColors.black,
-                        ),
-                        child: Text(count),
-                      ),
-                    ],
                   ),
                 ],
               ),

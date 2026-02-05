@@ -67,7 +67,7 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
                                   variant.quantityDesc != null &&
                                   variant.quantityDesc!.isNotEmpty) ...[
                                 const TextSpan(
-                                  text: " / ",
+                                  text: " ${AppStrings.slash} ",
                                   style: TextStyle(color: Colors.black),
                                 ),
                                 TextSpan(
@@ -80,7 +80,8 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
                             ],
                           ),
                         )),
-                        Text("₹ ${variant.price!.toStringAsFixed(0)}",
+                        Text(
+                            "${AppStrings.rupeeSymbol} ${variant.price!.toStringAsFixed(0)}",
                             style: f15BoldBlack),
                         Radio<MenuVariants>(
                           value: variant,
@@ -112,14 +113,16 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
         Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            isCartUpdate ? 'Change Variant' : 'Quantity',
+            isCartUpdate ? AppStrings.changeVariant : AppStrings.keyQuantity,
             style: f16BoldBlack,
           ),
         ),
         Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            isCartUpdate ? 'Select a different variant' : 'Select any 1',
+            isCartUpdate
+                ? AppStrings.selectADifferentVariant
+                : AppStrings.selectAny1,
             style: f13RegularGrey,
           ),
         ),

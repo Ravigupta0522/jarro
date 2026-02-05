@@ -232,12 +232,14 @@ class RevenueBreakdown {
   num? taxes;
   num? serviceCharge;
   num? discount;
+  num? appliedCharges;
 
   RevenueBreakdown({
     this.subTotal,
     this.taxes,
     this.serviceCharge,
     this.discount,
+    this.appliedCharges,
   });
 
   factory RevenueBreakdown.fromJson(Map<String, dynamic> json) =>
@@ -246,6 +248,7 @@ class RevenueBreakdown {
         taxes: json["taxes"],
         serviceCharge: json["serviceCharge"],
         discount: json["discount"],
+        appliedCharges: json["appliedCharges"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -253,6 +256,7 @@ class RevenueBreakdown {
         "taxes": taxes,
         "serviceCharge": serviceCharge,
         "discount": discount,
+        "appliedCharges": appliedCharges,
       };
 }
 

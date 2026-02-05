@@ -24,7 +24,7 @@ extension CurrencyExtension on num? {
 
     return NumberFormat.currency(
       locale: 'en_IN',
-      symbol: '₹',
+      symbol: AppStrings.rupeeSymbol,
       decimalDigits: isWhole ? 0 : 2,
     ).format(this!);
   }
@@ -53,17 +53,17 @@ extension OrderStatusX on OrderStatus {
   String get label {
     switch (this) {
       case OrderStatus.pending:
-        return "Pending";
+        return AppStrings.statusPending;
       case OrderStatus.preparing:
-        return "Preparing";
+        return AppStrings.statusPreparing;
       case OrderStatus.ready:
-        return "Ready";
+        return AppStrings.statusReady;
       case OrderStatus.delivered:
-        return "Delivered";
+        return AppStrings.statusDelivered;
       case OrderStatus.cancelled:
-        return "Cancelled";
+        return AppStrings.statusCancelled;
       case OrderStatus.completed:
-        return "Completed";
+        return AppStrings.statusCompleted;
     }
   }
 
@@ -150,11 +150,11 @@ extension PaymentStatusExtension on PaymentStatus {
   String get label {
     switch (this) {
       case PaymentStatus.pending:
-        return 'Pending Verification';
+        return AppStrings.pendingVerification;
       case PaymentStatus.verified:
-        return 'Verified';
+        return AppStrings.verified;
       case PaymentStatus.rejected:
-        return 'Rejected';
+        return AppStrings.rejected;
     }
   }
 }

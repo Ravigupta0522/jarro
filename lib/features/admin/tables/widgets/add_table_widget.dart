@@ -182,9 +182,9 @@ class AddTableContent extends GetView<TablesController> {
     return Obx(() => TableVisualWidget(
           capacity: controller.capacity.value,
           tableNumber: controller.tableNamePreview.value.isEmpty
-              ? 'Table Preview'
+              ? AppStrings.tablePreview
               : controller.tableNamePreview.value,
-          status: controller.selectedStatus.value ?? 'available',
+          status: controller.selectedStatus.value ?? AppStrings.available,
         ));
   }
 
@@ -198,10 +198,10 @@ class AddTableContent extends GetView<TablesController> {
 
   AppTextField _pricePerHour() {
     return AppTextField(
-      titleText: 'Price Per Hour (Optional)',
+      titleText: AppStrings.pricePerHourOptional,
       isRequired: false,
       textInputAction: TextInputAction.next,
-      hintText: 'Enter price per hour',
+      hintText: AppStrings.enterPricePerHour,
       keyboardType: TextInputType.number,
       textEditingController: controller.pricePerHourCtrl,
     );
@@ -213,7 +213,7 @@ class AddTableContent extends GetView<TablesController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Amenities (Optional)', style: f14BoldBlack),
+          const Text(AppStrings.amenitiesOptional, style: f14BoldBlack),
           const SizedBox(height: 8),
           Obx(() => Wrap(
                 spacing: 8,
@@ -243,16 +243,16 @@ class AddTableContent extends GetView<TablesController> {
 
   bool validateTableForm() {
     if (controller.tableNameCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar("Please enter table number");
+      Helpers.showSnackBar(AppStrings.pleaseEnterTableNumber);
       return false;
     }
     if (controller.selectedStatus.value == null ||
         controller.selectedStatus.value!.isEmpty) {
-      Helpers.showSnackBar("Please select table status");
+      Helpers.showSnackBar(AppStrings.pleaseSelectTableStatus);
       return false;
     }
     if (controller.capacity.value < 1) {
-      Helpers.showSnackBar("Please enter valid capacity");
+      Helpers.showSnackBar(AppStrings.pleaseEnterValidCapacity);
       return false;
     }
     // if (controller.selectedAmenities.isEmpty) {

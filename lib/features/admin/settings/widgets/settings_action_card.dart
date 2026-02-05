@@ -134,9 +134,7 @@ class MobileSettingsActionCard extends StatelessWidget {
             ),
           ],
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(8),
@@ -150,19 +148,27 @@ class MobileSettingsActionCard extends StatelessWidget {
                 size: 20,
               ),
             ),
-            const Spacer(),
-            Text(
-              title,
-              style: f14BoldBlack.copyWith(height: 1.2),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              description,
-              style: f10RegularGrey,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+            horizontalSpace5,
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: f14BoldBlack.copyWith(height: 1.2),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    description,
+                    style: f10RegularGrey,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
           ],
         ),

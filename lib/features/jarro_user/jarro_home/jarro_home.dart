@@ -297,7 +297,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
   Widget _menuItemList() {
     return Obx(() {
       if (controller.loading.value) {
-        return const UserLoadingWidget(message: "Loading...");
+        return const UserLoadingWidget(message: AppStrings.loading);
       }
       if (controller.menuList.isEmpty) {
         return _emptyMenuState();
@@ -378,7 +378,7 @@ class JarroHomeScreen extends GetView<UserOrderController> {
                 ),
                 const SizedBox(width: 12),
                 const Text(
-                  'Search menu items...',
+                  AppStrings.searchMenuItems,
                   style: TextStyle(
                     fontSize: 14,
                     color: AppColors.grey600,

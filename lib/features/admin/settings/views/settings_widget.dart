@@ -39,7 +39,7 @@ class AdminSetting extends StatelessWidget {
           return Column(
             children: [
               if (Helpers.isDesktop)
-                AdminHeaderWidget(
+                const AdminHeaderWidget(
                   showBackButton: false,
                 ),
               Expanded(

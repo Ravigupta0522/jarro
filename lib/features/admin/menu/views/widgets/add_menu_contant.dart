@@ -55,15 +55,6 @@ class AddMenuContent extends GetView<AppMenuController> {
                   : AppStrings.addMenu,
               style: f22SemiboldPrimary,
             )),
-        // const Spacer(),
-        // SizedBox(
-        //   width: 100,
-        //   height: 30,
-        //   child: PrimaryButton(
-        //     onPressed: _importMenuExcel,
-        //     text: AppStrings.import,
-        //   ),
-        // ),
       ],
     );
   }
@@ -192,8 +183,8 @@ class MenuVariantsWidget extends GetView<AppMenuController> {
                         child: AppTextField(
                           textEditingController:
                               TextEditingController(text: variant.label),
-                          titleText: 'Label',
-                          hintText: 'Quarter, Half, Full',
+                          titleText: AppStrings.label,
+                          hintText: AppStrings.labelHint,
                           onTextChanged: (value) => variant.label = value,
                         ),
                       ),
@@ -203,8 +194,8 @@ class MenuVariantsWidget extends GetView<AppMenuController> {
                         child: AppTextField(
                           textEditingController:
                               TextEditingController(text: variant.quantityDesc),
-                          titleText: 'Qty',
-                          hintText: '250ml, 2PC, 250g',
+                          titleText: AppStrings.qty,
+                          hintText: AppStrings.qtyHint,
                           onTextChanged: (value) =>
                               variant.quantityDesc = value,
                         ),
@@ -215,8 +206,8 @@ class MenuVariantsWidget extends GetView<AppMenuController> {
                         child: AppTextField(
                           textEditingController: TextEditingController(
                               text: variant.price?.toString()),
-                          titleText: 'Price',
-                          hintText: '99.9 , 250.0',
+                          titleText: AppStrings.price,
+                          hintText: AppStrings.priceHint,
                           keyboardType: TextInputType.number,
                           onTextChanged: (value) =>
                               variant.price = double.tryParse(value),

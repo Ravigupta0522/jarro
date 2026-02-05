@@ -35,7 +35,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
           Expanded(
             child: Obx(() => Text(
                   getHeaderText(),
-                  style: f16BoldGrey,
+                  style: f16BoldPrimary,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                 )),
@@ -114,15 +114,44 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                   },
                 ),
               ),
-              const SizedBox(width: 12),
+              horizontalSpace8,
             ],
             Expanded(
-              child: Obx(() => Text(
-                    getHeaderText(),
-                    style: f16BoldGrey,
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                  )),
+              child: Obx(() {
+                final authController = Get.find<AuthController>();
+                if (Helpers.isDesktop &&
+                    authController.restaurant.value != null) {
+                  return Row(
+                    children: [
+                      const Icon(
+                        Icons.restaurant_rounded,
+                        color: AppColors.primary,
+                        size: 18,
+                      ),
+                      horizontalSpace10,
+                      Flexible(
+                        child: Text(
+                          authController.restaurant.value?.name?.capitalize ??
+                              '',
+                          style: GoogleFonts.dancingScript(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.black,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                        ),
+                      ),
+                    ],
+                  );
+                }
+                return Text(
+                  getHeaderText(),
+                  style: f16BoldBlack,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                );
+              }),
             ),
             const AppBarProfileIcon()
           ],
@@ -134,7 +163,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
   String getHeaderText() {
     final authController = Get.find<AuthController>();
     if (Helpers.isDesktop && authController.restaurant.value != null) {
-      return 'Welcome ${authController.restaurant.value?.name ?? ''}';
+      return authController.restaurant.value?.name?.capitalize ?? '';
     }
 
     String text = '';
@@ -186,7 +215,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
   bool _shouldShowBackButton() {
     if (showBackButton != null) return showBackButton!;
 
-    final currentRoute = Get.currentRoute;
+    final currentRoute = Get.currentRoute.split('?').first;
 
     return !AppConstants.mainRoutes.contains(currentRoute);
   }

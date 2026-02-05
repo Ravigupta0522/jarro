@@ -135,7 +135,7 @@ class LoginContent extends GetWidget<AuthController> {
     return Column(
       children: [
         Text(
-          'Sign In',
+          AppStrings.signIn,
           style: TextStyle(
             fontSize: 32,
             fontWeight: FontWeight.bold,
@@ -164,7 +164,7 @@ class LoginContent extends GetWidget<AuthController> {
         Padding(
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
-            'User Name',
+            AppStrings.userName,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -222,7 +222,7 @@ class LoginContent extends GetWidget<AuthController> {
         Padding(
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
-            'Password',
+            AppStrings.password,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -308,7 +308,7 @@ class LoginContent extends GetWidget<AuthController> {
               ),
               horizontalSpace8,
               Text(
-                'Remember me',
+                AppStrings.rememberMe,
                 style: TextStyle(
                   fontSize: 13,
                   color: Colors.grey.shade700,
@@ -325,7 +325,7 @@ class LoginContent extends GetWidget<AuthController> {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           child: Text(
-            'Forgot Password?',
+            AppStrings.forgotPassword,
             style: TextStyle(
               fontSize: 13,
               color: Colors.teal.shade700,
@@ -364,7 +364,7 @@ class LoginContent extends GetWidget<AuthController> {
           borderRadius: BorderRadius.circular(12),
           child: const Center(
             child: Text(
-              'Sign In',
+              AppStrings.signIn,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,

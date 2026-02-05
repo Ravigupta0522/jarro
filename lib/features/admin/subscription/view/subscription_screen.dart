@@ -68,8 +68,8 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
               ),
               TextSpan(
                 text: currentPlan != null
-                    ? "$currentPlan Plan"
-                    : "for Your Restaurant",
+                    ? "$currentPlan ${AppStrings.plan}"
+                    : AppStrings.forYourRestaurant,
                 style: f20BoldBlack.copyWith(
                   color: AppColors.accentOrange,
                   fontSize: 20,
@@ -226,11 +226,11 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
                         TextSpan(
                           children: [
                             TextSpan(
-                              text: recItem["title"],
+                              text: recItem[AppStrings.title],
                               style: f14BoldBlack,
                             ),
                             TextSpan(
-                              text: recItem["content"],
+                              text: recItem[AppStrings.content],
                               style: f14RegularBlack,
                             ),
                           ],
@@ -426,7 +426,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                 ),
               ),
               verticalSpace10,
-              Text("${widget.plan.discountPercentage}% Off"),
+              Text("${widget.plan.discountPercentage}${AppStrings.percentOff}"),
               verticalSpace5,
               Text(widget.plan.billing ?? "", style: f14RegularGrey),
               if (widget.plan.savings != null &&
@@ -441,7 +441,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                 SizedBox(
                   width: double.infinity,
                   child: PrimaryButton(
-                      text: "Contact Us",
+                      text: AppStrings.contactUs,
                       onPressed: () {
                         _showContactDialog(context);
                       }),
@@ -508,7 +508,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  "Expiry Date: ${Helpers.format(
+                  "${AppStrings.expiryDate}: ${Helpers.format(
                     widget.expiryDate!,
                     pattern: 'd MMM yyyy',
                   )}",

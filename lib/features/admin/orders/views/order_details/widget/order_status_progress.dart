@@ -58,7 +58,7 @@ class OrderStatusProgress extends StatelessWidget {
                   const Icon(Icons.lock, color: Colors.orange, size: 16),
                   const SizedBox(width: 4),
                   Text(
-                    '(Locked)',
+                    AppStrings.locked,
                     style: TextStyle(
                       fontSize: 12,
                       color: Colors.orange.shade700,
