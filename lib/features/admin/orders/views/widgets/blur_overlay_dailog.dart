@@ -75,12 +75,20 @@ Widget blurOverlay() {
                   children: [
                     const Text(
                       AppStrings.companyName,
-                      style: f16BoldBlack,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.black,
+                      ),
                     ),
                     verticalSpace4,
                     const Text(
                       AppStrings.companyContact,
-                      style: f14BoldPrimary,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ],
                 ),

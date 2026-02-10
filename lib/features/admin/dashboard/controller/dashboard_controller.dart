@@ -62,4 +62,21 @@ class DashboardController extends GetxController {
       loading(false);
     }
   }
+
+  // Language state
+  final RxString languageCode = 'en'.obs;
+
+  void updateLanguage(String code) {
+    languageCode.value = code;
+    StorageService().setLanguageCode(code);
+    Get.updateLocale(Locale(code, code == 'hi' ? 'IN' : 'US'));
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    // Initialize language from storage
+    final savedLang = StorageService().languageCode;
+    languageCode.value = savedLang;
+  }
 }

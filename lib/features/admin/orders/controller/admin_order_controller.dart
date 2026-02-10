@@ -138,7 +138,17 @@ class AdminOrderController extends GetxController {
 
   void onStatusSelected(String value) {
     selectedStatusFilter.value = value;
-    selectedStatus.value = null;
+    // Clear selectedStatus when "All" is selected or when manually changing filter
+    if (value == "All") {
+      selectedStatus.value = null;
+    } else {
+      // Update selectedStatus to match the filter selection
+      // This ensures proper synchronization
+      final matchingStatus = OrderStatus.values.firstWhereOrNull(
+        (status) => status.stringValue.toLowerCase() == value.toLowerCase(),
+      );
+      selectedStatus.value = matchingStatus;
+    }
     searchFocusNode.unfocus();
     currentPage.value = 1;
     fetchOrders();

@@ -50,7 +50,11 @@ class SetNewPasswordWidget extends GetWidget<AuthController> {
     return const Center(
       child: Text(
         AppStrings.setNewPassword,
-        style: f22SemiboldBlack,
+        style: TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.w600,
+          color: AppColors.black,
+        ),
       ),
     );
   }

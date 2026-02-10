@@ -3,6 +3,7 @@ import 'package:vfoods/features/admin/settings/views/screen_widget/admin_info_wi
 import 'package:vfoods/features/admin/settings/views/screen_widget/customer_support.dart';
 import 'package:vfoods/features/admin/settings/views/screen_widget/qr_uplode_widget.dart';
 import 'package:vfoods/features/admin/settings/views/screen_widget/operating_hours_widget.dart';
+import 'package:vfoods/features/admin/settings/widgets/language_toggle_widget.dart';
 import 'package:vfoods/features/admin/settings/widgets/settings_action_card.dart';
 
 class ActionCardsWidget extends StatelessWidget {
@@ -100,6 +101,7 @@ class ActionCardsWidget extends StatelessWidget {
                     ),
                     onTap: () => Get.to(() => const OperatingHoursWidget()),
                   ),
+            const LanguageToggleWidget(),
           ],
         );
       },

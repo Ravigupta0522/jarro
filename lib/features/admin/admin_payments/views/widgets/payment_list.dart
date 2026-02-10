@@ -60,14 +60,14 @@ Widget buildPaymentsList(AdminPaymentsController controller) {
 }
 
 List<DataColumn> _buildColumns(AdminPaymentsController controller) {
-  return const [
-    DataColumn(label: Text(AppStrings.customer)),
-    DataColumn(label: Text(AppStrings.table)),
-    DataColumn(label: Text(AppStrings.totalAmount)),
-    DataColumn(label: Text(AppStrings.submittedOn)),
-    DataColumn(label: Text(AppStrings.status)),
-    DataColumn(label: Text(AppStrings.screenshot)),
-    DataColumn(label: Text(AppStrings.actions)),
+  return [
+    const DataColumn(label: Text(AppStrings.customer)),
+    const DataColumn(label: Text(AppStrings.table)),
+    const DataColumn(label: Text(AppStrings.totalAmount)),
+    const DataColumn(label: Text(AppStrings.submittedOn)),
+    const DataColumn(label: Text(AppStrings.status)),
+    const DataColumn(label: Text(AppStrings.screenshot)),
+    const DataColumn(label: Text(AppStrings.actions)),
   ];
 }
 

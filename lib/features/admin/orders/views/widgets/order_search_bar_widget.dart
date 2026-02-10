@@ -65,23 +65,62 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
           itemBuilder: (_) => [
             PopupMenuItem(
               value: AppStrings.all,
-              child: Text(
-                AppStrings.all,
-                style: f14RegularGrey.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      AppStrings.all,
+                      style: f14RegularGrey.copyWith(
+                        color: statusFilter == AppStrings.all
+                            ? AppColors.primary
+                            : AppColors.textSecondary,
+                        fontWeight: statusFilter == AppStrings.all
+                            ? FontWeight.w600
+                            : FontWeight.normal,
+                      ),
+                    ),
+                  ),
+                  if (statusFilter == AppStrings.all)
+                    const Icon(
+                      Icons.check,
+                      color: AppColors.primary,
+                      size: 18,
+                    ),
+                ],
               ),
             ),
             ...OrderStatus.values.map(
-              (status) => PopupMenuItem(
-                value: status.stringValue,
-                child: Text(
-                  status.stringValue.capitalizeFirstLetter(),
-                  style: f14RegularGrey.copyWith(
-                    color: AppColors.textSecondary,
+              (status) {
+                final statusValue = status.stringValue.capitalizeFirstLetter();
+                final isSelected = statusFilter.toLowerCase() ==
+                    status.stringValue.toLowerCase();
+                return PopupMenuItem(
+                  value: status.stringValue,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          statusValue,
+                          style: f14RegularGrey.copyWith(
+                            color: isSelected
+                                ? AppColors.primary
+                                : AppColors.textSecondary,
+                            fontWeight: isSelected
+                                ? FontWeight.w600
+                                : FontWeight.normal,
+                          ),
+                        ),
+                      ),
+                      if (isSelected)
+                        const Icon(
+                          Icons.check,
+                          color: AppColors.primary,
+                          size: 18,
+                        ),
+                    ],
                   ),
-                ),
-              ),
+                );
+              },
             ),
           ],
           child: _filterContainer(

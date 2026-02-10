@@ -1,7 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/orders.dart';
-import '../../../dashboard/controller/dashboard_controller.dart';
 import 'dashboard_order_card.dart';
 
 class DashboardOrdersSection extends GetView<DashboardController> {
@@ -93,7 +92,7 @@ class DashboardOrdersSection extends GetView<DashboardController> {
         }
 
         // Desktop: Show as chain with arrows
-        return Container(
+        return SizedBox(
           width: double.infinity,
           child: Wrap(
             alignment: WrapAlignment.start,

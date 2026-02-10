@@ -98,9 +98,6 @@ class ProfilePictureDialog extends StatelessWidget {
               Flexible(
                 child: SingleChildScrollView(
                   child: Obx(() {
-                    final _ = controller.existingLogoUrls.length;
-                    final __ = controller.selectedLogo.length;
-
                     return CustomImagePicker(
                       existingImageUrls: controller.existingLogoUrls,
                       selectedImages: controller.selectedLogo,

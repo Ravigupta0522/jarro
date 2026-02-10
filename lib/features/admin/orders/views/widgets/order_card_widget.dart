@@ -89,11 +89,14 @@ class OrderCard extends StatelessWidget {
       return HoverWidget(
         onTap: () {
           if (isSelected) {
+            // Deselecting - reset to "All"
             controller.selectedStatus.value = null;
-            controller.selectedStatusFilter.value = AppStrings.allStatus;
+            controller.selectedStatusFilter.value = AppStrings.all;
           } else {
+            // Selecting - set to the status
             controller.selectedStatus.value = status;
-            controller.selectedStatusFilter.value = AppStrings.allStatus;
+            controller.selectedStatusFilter.value =
+                status.stringValue.capitalizeFirstLetter();
           }
           controller.fetchOrders();
         },

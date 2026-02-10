@@ -381,7 +381,12 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                       ),
                     ),
                     const TextSpan(
-                        text: AppStrings.slash, style: f12SemiboldGrey),
+                        text: AppStrings.slash,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.grey,
+                        )),
                     TextSpan(
                       text: widget.plan.duration ?? "",
                       style: f12RegularGrey.copyWith(
@@ -406,7 +411,13 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                       style:
                           f30BoldBlack.copyWith(color: AppColors.accentOrange),
                     ),
-                    const TextSpan(text: AppStrings.slash, style: f20BoldGrey),
+                    const TextSpan(
+                        text: AppStrings.slash,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.grey,
+                        )),
                     TextSpan(
                       text: widget.plan.duration ?? "",
                       style: f14RegularGrey,

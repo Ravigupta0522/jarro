@@ -23,7 +23,11 @@ class AddTableContent extends GetView<TablesController> {
                     children: [
                       Text(
                         AppStrings.addTables,
-                        style: f22SemiboldPrimary,
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.primary,
+                        ),
                       ),
                       // const Spacer(),
                       // _importButton()

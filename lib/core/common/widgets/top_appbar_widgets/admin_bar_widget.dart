@@ -1,4 +1,5 @@
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/profile_icon.dart';
+import 'package:vfoods/core/common/widgets/top_appbar_widgets/notification_icon.dart';
 
 import '../../../helpers/exports.dart';
 
@@ -40,6 +41,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                   maxLines: 1,
                 )),
           ),
+          const AppBarNotificationIcon(),
           const AppBarProfileIcon()
         ],
       );
@@ -125,6 +127,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                 );
               }),
             ),
+            const AppBarNotificationIcon(),
             const AppBarProfileIcon()
           ],
         ),
@@ -141,41 +144,41 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
     String text = '';
     switch (controller.selectedScreen()) {
       case HomeScreenType.dashboard:
-        text = AppStrings.dashboard;
+        text = AppStrings.dashboard.tr;
         break;
 
       case HomeScreenType.categories:
-        text = AppStrings.categories;
+        text = AppStrings.categories.tr;
         break;
       case HomeScreenType.tables:
-        text = AppStrings.tables;
+        text = AppStrings.tables.tr;
         break;
       case HomeScreenType.menu:
-        text = AppStrings.menu;
+        text = AppStrings.menu.tr;
         break;
       case HomeScreenType.order:
-        text = AppStrings.orderheader;
+        text = AppStrings.orderheader.tr;
         break;
       case HomeScreenType.pos:
-        text = AppStrings.posBilling;
+        text = AppStrings.posBilling.tr;
         break;
       case HomeScreenType.inventory:
-        text = AppStrings.inventory;
+        text = AppStrings.inventory.tr;
         break;
       case HomeScreenType.feedback:
-        text = AppStrings.feedbackHeader;
+        text = AppStrings.feedbackHeader.tr;
         break;
       case HomeScreenType.subscription:
-        text = AppStrings.subscribedHeader;
+        text = AppStrings.subscribedHeader.tr;
         break;
       case HomeScreenType.analytics:
-        text = AppStrings.analyticsheader;
+        text = AppStrings.analyticsheader.tr;
         break;
       case HomeScreenType.payments:
-        text = AppStrings.paymentsHeader;
+        text = AppStrings.paymentsHeader.tr;
         break;
       case HomeScreenType.settings:
-        text = AppStrings.settingsHeader;
+        text = AppStrings.settingsHeader.tr;
         break;
 
       default:
