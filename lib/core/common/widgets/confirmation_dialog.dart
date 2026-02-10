@@ -1,7 +1,7 @@
 import 'package:vfoods/core/helpers/exports.dart';
 
 class ConfirmationDialog extends StatelessWidget {
-  ConfirmationDialog({
+  const ConfirmationDialog({
     super.key,
     required this.onConfirm,
     String? title,

@@ -124,7 +124,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(AppStrings.variants, style: f16BoldBlack),
+          const Text(AppStrings.variants, style: f16BoldBlack),
           verticalSpace5,
           ...menuItem.variants!.map((variant) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),

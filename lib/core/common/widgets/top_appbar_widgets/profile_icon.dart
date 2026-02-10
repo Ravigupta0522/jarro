@@ -89,6 +89,7 @@ class _AppBarProfileIconState extends State<AppBarProfileIcon>
         _buildMenuItem(1, Icons.person_outline, "Profile"),
         _buildMenuItem(2, Icons.support_agent, "Support"),
         _buildMenuItem(3, Icons.settings_outlined, "Settings"),
+        _buildLanguageToggleMenuItem(),
         _buildMenuItem(4, Icons.logout_rounded, "Logout", isDestructive: true),
       ],
       child: HoverWidget(
@@ -163,6 +164,89 @@ class _AppBarProfileIconState extends State<AppBarProfileIcon>
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  PopupMenuItem<int> _buildLanguageToggleMenuItem() {
+    final currentCode = Get.locale?.languageCode ?? 'en';
+    final RxBool isHindi = (currentCode == 'hi').obs;
+
+    return PopupMenuItem<int>(
+      enabled: false, // Disable selection to prevent menu from closing
+      height: 48,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 150),
+        child: Obx(() {
+          return Row(
+            children: [
+              const Icon(
+                Icons.translate_rounded,
+                size: 20,
+                color: AppColors.primary,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  isHindi.value ? 'हिंदी' : 'English',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.black,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              GestureDetector(
+                onTap: () {
+                  final newCode = isHindi.value ? 'en' : 'hi';
+                  isHindi.value = !isHindi.value;
+                  StorageService().setLanguageCode(newCode);
+                  Get.updateLocale(
+                      Locale(newCode, newCode == 'hi' ? 'IN' : 'US'));
+                },
+                child: Container(
+                  width: 44,
+                  height: 24,
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: AppColors.primary.withOpacity(0.5),
+                      width: 1,
+                    ),
+                  ),
+                  child: AnimatedAlign(
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeInOut,
+                    alignment: isHindi.value
+                        ? Alignment.centerRight
+                        : Alignment.centerLeft,
+                    child: Container(
+                      width: 18,
+                      height: 18,
+                      decoration: const BoxDecoration(
+                        color: AppColors.primary,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: Text(
+                          isHindi.value ? 'हि' : 'EN',
+                          style: const TextStyle(
+                            fontSize: 7,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        }),
       ),
     );
   }

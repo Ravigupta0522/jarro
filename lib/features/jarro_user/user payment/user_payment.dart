@@ -13,9 +13,9 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
       appBar: AppBar(
         foregroundColor: AppColors.white,
         backgroundColor: AppColors.green,
-        title: Text(
+        title: const Text(
           AppStrings.payment,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.white,
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -33,7 +33,7 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
             top: -10000,
             child: RepaintBoundary(
               key: controller.shareableQrKey,
-              child: ShareableQrWidget(),
+              child: const ShareableQrWidget(),
             ),
           ),
         ],
@@ -398,9 +398,9 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
   Widget _buildInstructions() {
     return Column(
       children: [
-        Text(
+        const Text(
           AppStrings.scanQrToPay,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             color: AppColors.black,
@@ -408,7 +408,7 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
           textAlign: TextAlign.center,
         ),
         verticalSpace12,
-        Text(AppStrings.useAnyUpiApp, style: f14RegularBlack)
+        const Text(AppStrings.useAnyUpiApp, style: f14RegularBlack)
       ],
     );
   }
@@ -522,9 +522,9 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
   // -------------------- POWERED BY --------------------
 
   Widget _buildPoweredBy() {
-    return Text(
+    return const Text(
       AppStrings.poweredByJarro,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 12,
         color: AppColors.grey,
       ),

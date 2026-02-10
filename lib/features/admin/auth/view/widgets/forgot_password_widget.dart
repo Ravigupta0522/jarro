@@ -56,10 +56,10 @@ class ForgotPasswordWidget extends GetWidget<AuthController> {
   }
 
   Center headerText() {
-    return Center(
+    return const Center(
       child: Text(
         AppStrings.forgotPassword,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.w600,
           color: AppColors.black,

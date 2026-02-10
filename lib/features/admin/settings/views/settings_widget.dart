@@ -24,7 +24,7 @@ class AdminSetting extends StatelessWidget {
         final paymentSettings = authController.paymentSettings.value;
 
         if (user == null) {
-          return Center(child: Text(AppStrings.noUserFound));
+          return const Center(child: Text(AppStrings.noUserFound));
         }
 
         final loginResponse = LoginResponse(
@@ -63,19 +63,24 @@ class AdminSetting extends StatelessWidget {
 
                             if (isWideScreen) {
                               // Two column layout for desktop
-                              return Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                              return Column(
                                 children: [
-                                  Expanded(
-                                    flex: 2,
-                                    child: ProfileInformationWidgets(
-                                      loginResponse: loginResponse,
-                                    ),
-                                  ),
-                                  horizontalSpace20,
-                                  Expanded(
-                                    flex: 3,
-                                    child: ActionCardsWidget(),
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        flex: 2,
+                                        child: ProfileInformationWidgets(
+                                          loginResponse: loginResponse,
+                                        ),
+                                      ),
+                                      horizontalSpace20,
+                                      const Expanded(
+                                        flex: 3,
+                                        child: ActionCardsWidget(),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               );
@@ -87,7 +92,7 @@ class AdminSetting extends StatelessWidget {
                                     loginResponse: loginResponse,
                                   ),
                                   const SizedBox(height: 16),
-                                  ActionCardsWidget(),
+                                  const ActionCardsWidget(),
                                 ],
                               );
                             }

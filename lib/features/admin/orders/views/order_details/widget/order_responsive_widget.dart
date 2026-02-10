@@ -54,7 +54,7 @@ Widget specialInstructionsCard(AdminOrderController controller) {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(AppStrings.specialInstructions, style: f14BoldBlack),
+              const Text(AppStrings.specialInstructions, style: f14BoldBlack),
               verticalSpace4,
               Text(text, style: f14RegularGrey),
             ],
@@ -78,7 +78,7 @@ Widget _orderItemsCard(AdminOrderController controller) {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppStrings.orderItems, style: f15BoldPrimary),
+        const Text(AppStrings.orderItems, style: f15BoldPrimary),
         verticalSpace10,
         tableHeader(),
         verticalSpace6,
@@ -186,7 +186,7 @@ Widget _chargesCard(AdminOrderController controller) {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppStrings.charges, style: f15BoldPrimary),
+        const Text(AppStrings.charges, style: f15BoldPrimary),
         verticalSpace10,
         chargeRow(AppStrings.subtotal, charges?.subTotal),
         ...applied.map((c) => chargeRow(

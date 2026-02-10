@@ -14,7 +14,7 @@ class CreateInvoicePayment extends GetView<AdminInvoiceController> {
             const Icon(Icons.payment_outlined,
                 size: 18, color: AppColors.primary),
             horizontalSpace8,
-            Text(AppStrings.paymentMethod, style: f12BoldPrimary),
+            const Text(AppStrings.paymentMethod, style: f12BoldPrimary),
           ],
         ),
         verticalSpace5,

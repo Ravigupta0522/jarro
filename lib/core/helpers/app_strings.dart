@@ -776,9 +776,9 @@ class AppStrings {
   static const String managePaymentQrCodes = "Manage payment QR codes";
   static const String getHelpAndSupport = "Get help and support";
   static const String operatingHours = "Operating Hours";
-  static const String language = "language";
-  static const String changeAppLanguage = "changeAppLanguage";
-  static const String selectLanguage = "selectLanguage";
+  static const String language = "Language";
+  static const String changeAppLanguage = "Change App Language";
+  static const String selectLanguage = "Select Language";
   static const String setBusinessHoursAndLogo = "Set business hours & logo";
   static const String viewAndEditProfile = "View and edit profile";
   static const String addCharge = "Add Charge";

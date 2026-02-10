@@ -103,7 +103,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(AppStrings.qrScreenHeader, style: f20BoldBlack),
+          const Text(AppStrings.qrScreenHeader, style: f20BoldBlack),
           verticalSpace4,
           Text(
             AppStrings.qrScreenSubHeader,

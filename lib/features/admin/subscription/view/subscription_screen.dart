@@ -200,7 +200,7 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(AppStrings.recommendations, style: f16BoldPrimary),
+          const Text(AppStrings.recommendations, style: f16BoldPrimary),
           verticalSpace8,
           Container(
             width: double.infinity,
@@ -249,7 +249,7 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
   }
 
   Widget _buildFooterNotes() {
-    return Wrap(
+    return const Wrap(
       spacing: 30,
       runSpacing: 12,
       alignment: WrapAlignment.center,
@@ -380,9 +380,9 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                         decoration: TextDecoration.lineThrough,
                       ),
                     ),
-                    TextSpan(
+                    const TextSpan(
                         text: AppStrings.slash,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: AppColors.grey,
@@ -411,9 +411,9 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                       style:
                           f30BoldBlack.copyWith(color: AppColors.accentOrange),
                     ),
-                    TextSpan(
+                    const TextSpan(
                         text: AppStrings.slash,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: AppColors.grey,

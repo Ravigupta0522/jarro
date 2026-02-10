@@ -72,7 +72,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Icon(
+                    child: const Icon(
                       Icons.menu,
                       color: AppColors.primary,
                       size: 22,

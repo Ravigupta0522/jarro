@@ -115,7 +115,7 @@ class ImportFileWidget extends StatelessWidget {
   }
 
   SizedBox dragAndDropText() {
-    return SizedBox(
+    return const SizedBox(
       width: double.infinity,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

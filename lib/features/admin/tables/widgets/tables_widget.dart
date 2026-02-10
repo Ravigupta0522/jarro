@@ -30,7 +30,7 @@ class TablesWidget extends GetView<TablesController> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Expanded(
+                          const Expanded(
                             child: AppTextField(
                               hintText: AppStrings.searchTable,
                               hintStyle: f14BoldGrey,

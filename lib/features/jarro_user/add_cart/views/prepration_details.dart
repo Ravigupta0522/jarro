@@ -200,7 +200,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppStrings.orderedItems, style: f15BoldBlack),
+        const Text(AppStrings.orderedItems, style: f15BoldBlack),
         verticalSpace12,
         ListView.separated(
           shrinkWrap: true,
@@ -336,7 +336,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
           children: [
             const Icon(Icons.info_outline, size: 18, color: Colors.grey),
             horizontalSpace8,
-            Expanded(
+            const Expanded(
               child: Text(
                 AppStrings.addMoreItemsInfo,
                 style: f14RegularGrey,
@@ -353,7 +353,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
       elevation: 0,
       backgroundColor: AppColors.green,
       foregroundColor: AppColors.white,
-      title: Text(AppStrings.preprationDetails, style: f16BoldWhite),
+      title: const Text(AppStrings.preprationDetails, style: f16BoldWhite),
     );
   }
 

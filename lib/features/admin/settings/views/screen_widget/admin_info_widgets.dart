@@ -24,7 +24,7 @@ class AdminInfoWidget extends StatelessWidget {
         final subscription = authController.subscriptionUser.value;
 
         if (user == null) {
-          return Center(child: Text(AppStrings.noUserFound));
+          return const Center(child: Text(AppStrings.noUserFound));
         }
 
         return LayoutBuilder(builder: (context, constraints) {

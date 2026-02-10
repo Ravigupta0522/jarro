@@ -452,7 +452,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                         ),
                         foregroundColor: AppColors.black,
                       ),
-                      child: Text(AppStrings.cancel, style: f14BoldBlack),
+                      child: const Text(AppStrings.cancel, style: f14BoldBlack),
                     ),
                   ),
                   horizontalSpace12,

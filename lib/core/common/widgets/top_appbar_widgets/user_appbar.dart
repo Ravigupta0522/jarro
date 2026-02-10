@@ -76,7 +76,7 @@ void showUserDetailsDialogForInvoice(UserInvoiceController controller) {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text.rich(
+          const Text.rich(
             TextSpan(
               children: [
                 TextSpan(text: AppStrings.enterYour),
@@ -163,8 +163,8 @@ void showUserDetailsDialog({
             Text.rich(
               TextSpan(
                 children: [
-                  TextSpan(text: AppStrings.enterYour),
-                  TextSpan(
+                  const TextSpan(text: AppStrings.enterYour),
+                  const TextSpan(
                     text: AppStrings.whatsAppNumber,
                     style: TextStyle(
                         fontWeight: FontWeight.bold, color: AppColors.primary),

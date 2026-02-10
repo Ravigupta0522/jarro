@@ -10,7 +10,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: UserAppBarWithDrawer(
+      appBar: const UserAppBarWithDrawer(
         showBackButton: true,
         title: AppStrings.invoicePreview,
       ),
@@ -20,7 +20,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
         }
 
         if (controller.invoices.isEmpty) {
-          return Center(
+          return const Center(
               child: EmptyStateWidget(title: AppStrings.noInvoiceFound));
         }
 
@@ -132,7 +132,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
                         children: [
                           Row(
                             children: [
-                              Text('${AppStrings.invoiceNumber}: ',
+                              const Text('${AppStrings.invoiceNumber}: ',
                                   style: f14BoldBlack),
                               horizontalSpace5,
                               Expanded(
