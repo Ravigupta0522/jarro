@@ -11,6 +11,7 @@ class StorageService {
   final String _userFullNameKey = '_userFullName';
   final String _subscriptionKey = '_subscriptionKey';
   final String _languageCodeKey = '_languageCodeKey';
+  final String _ttsSoundEnabledKey = '_ttsSoundEnabledKey';
   final storage = GetStorage();
 
   String? get accessToken => storage.read(_accessTokenKey) as String?;
@@ -20,6 +21,12 @@ class StorageService {
   String get languageCode => storage.read(_languageCodeKey) as String? ?? 'en';
 
   void setLanguageCode(String code) => storage.write(_languageCodeKey, code);
+
+  bool get isTtsSoundEnabled =>
+      storage.read(_ttsSoundEnabledKey) as bool? ?? true;
+
+  void setTtsSoundEnabled(bool enabled) =>
+      storage.write(_ttsSoundEnabledKey, enabled);
 
   void setCredentials(List<String> cred) =>
       storage.write(_credentialsKey, cred);

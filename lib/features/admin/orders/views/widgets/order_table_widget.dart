@@ -62,38 +62,75 @@ class OrderTable extends GetView<AdminOrderController> {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minWidth: constraints.maxWidth),
-            child: DataTable(
-              headingRowColor:
-                  MaterialStateProperty.all(const Color(0xFFF9FAFB)),
-              headingRowHeight: 48,
-              dataRowHeight: 60,
-              headingTextStyle: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF6B7280),
-                letterSpacing: 0.5,
+        child: Column(
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                child: DataTable(
+                  headingRowColor:
+                      MaterialStateProperty.all(const Color(0xFFF9FAFB)),
+                  headingRowHeight: 48,
+                  dataRowHeight: 60,
+                  headingTextStyle: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF6B7280),
+                    letterSpacing: 0.5,
+                  ),
+                  dataRowColor:
+                      MaterialStateProperty.resolveWith<Color?>((states) {
+                    if (states.contains(MaterialState.hovered)) {
+                      return AppColors.primary.withOpacity(0.04);
+                    }
+                    return AppColors.white;
+                  }),
+                  dividerThickness: 1,
+                  horizontalMargin: 24,
+                  columnSpacing: 24,
+                  border: TableBorder(
+                    bottom: BorderSide(color: Colors.grey.shade200),
+                    horizontalInside: BorderSide(color: Colors.grey.shade100),
+                  ),
+                  columns: _buildColumns(),
+                  rows: controller.orders
+                      .map((order) => _buildRow(order))
+                      .toList(),
+                ),
               ),
-              dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
-                if (states.contains(MaterialState.hovered)) {
-                  return AppColors.primary.withOpacity(0.04);
-                }
-                return AppColors.white;
-              }),
-              dividerThickness: 1,
-              horizontalMargin: 24,
-              columnSpacing: 24,
-              border: TableBorder(
-                bottom: BorderSide(color: Colors.grey.shade200),
-                horizontalInside: BorderSide(color: Colors.grey.shade100),
-              ),
-              columns: _buildColumns(),
-              rows: controller.orders.map((order) => _buildRow(order)).toList(),
             ),
-          ),
+            // Footer with count
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(top: BorderSide(color: Colors.grey.shade200)),
+              ),
+              alignment: Alignment.centerRight,
+              child: RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey.shade600,
+                    fontFamily: 'Outfit',
+                  ),
+                  children: [
+                    const TextSpan(text: '- '),
+                    TextSpan(
+                      text: '$ordersCount',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    TextSpan(text: ' ${ordersCount == 1 ? 'order' : 'orders'}'),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
