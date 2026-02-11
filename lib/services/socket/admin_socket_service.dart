@@ -133,11 +133,14 @@ class AdminSocketService extends GetxService {
           // 🔊 Announce new order IMMEDIATELY (independent of dialog)
           // This ensures sound plays even if previous dialog is still open
           try {
-            if (Get.isRegistered<TtsNotificationService>()) {
+            if (Get.isRegistered<TtsNotificationService>() &&
+                StorageService().isTtsSoundEnabled) {
               Get.find<TtsNotificationService>().announceNewOrder(
                 tableNumber: order.tableNumber ?? order.tableId,
               );
               log('🔊 TTS announcement triggered for table ${order.tableNumber ?? order.tableId}');
+            } else if (!StorageService().isTtsSoundEnabled) {
+              log('🔇 TTS announcement skipped - sound disabled in settings');
             }
           } catch (e) {
             log('⚠️ TTS announcement failed: $e');
@@ -170,11 +173,14 @@ class AdminSocketService extends GetxService {
           // 🔊 Announce new payment IMMEDIATELY (independent of dialog)
           // This ensures sound plays even if previous dialog is still open
           try {
-            if (Get.isRegistered<TtsNotificationService>()) {
+            if (Get.isRegistered<TtsNotificationService>() &&
+                StorageService().isTtsSoundEnabled) {
               Get.find<TtsNotificationService>().announceNewPayment(
                 tableNumber: socketPayment.tableName,
               );
               log('🔊 TTS announcement triggered for table ${socketPayment.tableName}');
+            } else if (!StorageService().isTtsSoundEnabled) {
+              log('🔇 TTS announcement skipped - sound disabled in settings');
             }
           } catch (e) {
             log('⚠️ TTS announcement failed: $e');
