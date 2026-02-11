@@ -4,15 +4,18 @@ class ConfirmationDialog extends StatelessWidget {
   const ConfirmationDialog({
     super.key,
     required this.onConfirm,
-    this.title = AppStrings.confirmationTitle,
-    this.message = AppStrings.confirmationMessage,
-    this.confirmText = AppStrings.yes,
-    this.cancelText = AppStrings.no,
+    String? title,
+    String? message,
+    String? confirmText,
+    String? cancelText,
     this.confirmColor = AppColors.red,
     this.icon = Icons.priority_high_rounded,
     this.iconColor = AppColors.red,
     this.showCancelButton = true,
-  });
+  })  : title = title ?? AppStrings.confirmationTitle,
+        message = message ?? AppStrings.confirmationMessage,
+        confirmText = confirmText ?? AppStrings.yes,
+        cancelText = cancelText ?? AppStrings.no;
 
   final VoidCallback onConfirm;
   final String title;

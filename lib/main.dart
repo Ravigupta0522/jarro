@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:vfoods/localization/app_translations.dart';
+// ignore: unnecessary_import
+import 'package:vfoods/services/storage_service.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/services/tts_notification_service.dart';
 import 'package:vfoods/features/admin/splash/splash.dart';
@@ -11,6 +14,9 @@ void main() async {
     await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform);
     await GetStorage.init();
+
+    // Initialize StorageService for GetX dependency injection
+    Get.put(StorageService(), permanent: true);
 
     try {
       if (!kIsWeb) {
@@ -44,7 +50,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final storage = Get.find<StorageService>();
+    final languageCode = storage.languageCode;
+
     return GetMaterialApp(
+      translations: AppTranslations(),
+      locale: Locale(languageCode, languageCode == 'hi' ? 'IN' : 'US'),
+      fallbackLocale: const Locale('en', 'US'),
       title: 'Jarro Admin',
       home: const SplashScreen(),
       initialBinding: BindingsBuilder(() {

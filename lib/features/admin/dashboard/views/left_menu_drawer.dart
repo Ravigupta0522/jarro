@@ -53,7 +53,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.dashboard,
                           Assets.svg.home.path,
-                          AppStrings.dashboard,
+                          AppStrings.dashboard.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.dashboard);
                             Get.offAll(() => const AdminDashboardScreen());
@@ -63,7 +63,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected:
                               controller.selectedScreen() == HomeScreenType.pos,
                           Assets.svg.manual.path,
-                          AppStrings.posBilling,
+                          AppStrings.posBilling.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.pos);
                             Get.offAll(
@@ -77,7 +77,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.categories,
                           Assets.svg.categories.path,
-                          AppStrings.categories,
+                          AppStrings.categories.tr,
                           () {
                             controller
                                 .selectedScreen(HomeScreenType.categories);
@@ -90,7 +90,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.tables,
                           Assets.svg.tables.path,
-                          AppStrings.tableHeader,
+                          AppStrings.tableHeader.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.tables);
                             Get.offAll(() => const TablesScreen(),
@@ -102,7 +102,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.menu,
                           Assets.svg.foodProducts.path,
-                          AppStrings.menu,
+                          AppStrings.menu.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.menu);
                             Get.offAll(() => const AdminMenuScreen());
@@ -115,7 +115,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.order,
                           Assets.svg.order.path,
-                          AppStrings.orderheader,
+                          AppStrings.orderheader.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.order);
                             Get.find<AdminOrderController>()
@@ -131,7 +131,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.payments,
                           Assets.svg.payment.path,
-                          AppStrings.payments,
+                          AppStrings.payments.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.payments);
                             Get.offAll(() => const AdminPaymentScreen(),
@@ -143,7 +143,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.analytics,
                           Assets.svg.analytics.path,
-                          AppStrings.analyticsheader,
+                          AppStrings.analyticsheader.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.analytics);
                             Get.offAll(() => const AnalyticsScreen(),
@@ -155,7 +155,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.subscription,
                           Assets.svg.subscription.path,
-                          AppStrings.subscriptionHeader,
+                          AppStrings.subscriptionHeader.tr,
                           () {
                             controller
                                 .selectedScreen(HomeScreenType.subscription);
@@ -180,7 +180,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           isSelected: controller.selectedScreen() ==
                               HomeScreenType.settings,
                           Assets.svg.setting.path,
-                          AppStrings.settings,
+                          AppStrings.settings.tr,
                           () {
                             if (controller.selectedScreen() ==
                                 HomeScreenType.settings) {
@@ -200,6 +200,8 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                     ),
                   ),
                 ),
+                // Language Selector
+
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: const BoxDecoration(
@@ -217,15 +219,15 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 12),
-                        child: const Row(
+                        child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.logout_rounded,
+                            const Icon(Icons.logout_rounded,
                                 color: Colors.white, size: 20),
-                            SizedBox(width: 12),
+                            const SizedBox(width: 12),
                             Text(
-                              AppStrings.logout,
-                              style: TextStyle(
+                              AppStrings.logout.tr,
+                              style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,
                                 color: Colors.white,

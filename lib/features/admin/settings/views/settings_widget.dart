@@ -63,19 +63,24 @@ class AdminSetting extends StatelessWidget {
 
                             if (isWideScreen) {
                               // Two column layout for desktop
-                              return Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                              return Column(
                                 children: [
-                                  Expanded(
-                                    flex: 2,
-                                    child: ProfileInformationWidgets(
-                                      loginResponse: loginResponse,
-                                    ),
-                                  ),
-                                  horizontalSpace20,
-                                  const Expanded(
-                                    flex: 3,
-                                    child: ActionCardsWidget(),
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Expanded(
+                                        flex: 2,
+                                        child: ProfileInformationWidgets(
+                                          loginResponse: loginResponse,
+                                        ),
+                                      ),
+                                      horizontalSpace20,
+                                      const Expanded(
+                                        flex: 3,
+                                        child: ActionCardsWidget(),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               );

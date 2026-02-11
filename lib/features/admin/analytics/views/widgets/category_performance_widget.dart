@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
@@ -63,7 +62,7 @@ class CategoryPerformanceWidget extends StatelessWidget {
                   ),
                   Row(
                     children: [
-                      Text(
+                      const Text(
                         '${AppStrings.sold}: ',
                         style: f10SemiboldGrey,
                       ),
@@ -84,7 +83,7 @@ class CategoryPerformanceWidget extends StatelessWidget {
                   const SizedBox(width: 8),
                   Row(
                     children: [
-                      Text(
+                      const Text(
                         '${AppStrings.revenue}: ',
                         style: f10SemiboldGrey,
                       ),

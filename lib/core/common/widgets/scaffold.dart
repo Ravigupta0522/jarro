@@ -69,7 +69,7 @@ class AppScaffold extends StatelessWidget {
                             ),
                     )
                   : null),
-          drawer: isMobile && !isUserApp
+          drawer: !isUserApp
               ? (drawer ??
                   const SizedBox(
                     width: 230,

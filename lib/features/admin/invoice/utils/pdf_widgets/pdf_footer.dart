@@ -1,5 +1,4 @@
 import 'package:pdf/widgets.dart' as pw;
-import 'package:vfoods/core/helpers/app_strings.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
 class PdfFooter extends pw.StatelessWidget {

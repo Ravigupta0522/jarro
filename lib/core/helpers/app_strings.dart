@@ -43,16 +43,16 @@ class AppStrings {
 
   // Dasboard drawer
   static const logo = 'JARRo';
-  static const dashboard = 'Dashboard';
-  static const posBilling = 'POS Billing';
-  static const inventory = 'Inventory';
+  static const dashboard = 'dashboard';
+  static const posBilling = 'posBilling';
+  static const inventory = 'inventory';
   static const accounts = 'Accounts';
   static const investments = 'investments';
   static const creditcard = 'Credit Cards';
   static const loans = 'Loans';
   static const services = 'Services';
   static const myprivileges = 'My Privileges';
-  static const settings = 'Settings';
+  static const settings = 'settings';
   static const overview = 'OverView';
   static const buttontext = 'New Order';
   static const textfieldtext = 'Search For Somthing';
@@ -79,8 +79,8 @@ class AppStrings {
 
   //Inventory Screen
   static const category = "Category";
-  static const categories = "Categories";
-  static const tables = "Tables";
+  static const categories = "categories";
+  static const tables = "tables";
   static const product = "Product";
 
 //manual bill
@@ -112,7 +112,7 @@ class AppStrings {
       'Create your first category to organize your menu items';
 
   //Tables Screen
-  static const tableHeader = 'Tables';
+  static const tableHeader = 'tableHeader';
   static const addTables = 'Add Tables';
   static const tableName = 'Table Name';
   static const tableStatus = 'Status';
@@ -146,7 +146,7 @@ class AppStrings {
   static const String noTablesFound = "No table found";
 
   //Menu Screen
-  static const menu = 'Menu';
+  static const menu = 'menu';
   static const menuItems = 'Menu Items';
   static const addMenuItems = 'Add Menu Item';
   static const updateMenuItems = "Update Menu Item";
@@ -194,9 +194,9 @@ class AppStrings {
   static const String xls = "xls";
 
 //admin Settings
-  static const settingsHeader = 'Settings and Preferences';
+  static const settingsHeader = 'settingsHeader';
   static const adminProfile = "Admin Profile";
-  static const logout = "Logout";
+  static const logout = "logout";
   static const noUserFound = "No User Found";
   static const restaurantId = "Restaurant ID";
   static const createdAt = "Created At";
@@ -281,7 +281,7 @@ class AppStrings {
   static const goBack = 'Go Back';
 
   // Admin Feedback Screen
-  static const feedbackHeader = 'Feedback';
+  static const feedbackHeader = 'feedbackHeader';
   static const customerFeedback = 'Customer Feedback';
   static const loadingFeedback = 'Loading feedback...';
   static const previous = 'Previous';
@@ -299,7 +299,7 @@ class AppStrings {
       'Customer feedback will appear here';
 
   //Admin order Screen
-  static const orderheader = 'Order';
+  static const orderheader = 'orderheader';
   static const orderId = 'Order ID';
   static const newOrder = 'New Orders';
   static const pendingOrders = 'Pending Orders';
@@ -340,7 +340,7 @@ class AppStrings {
   static const subtotalTable = "Subtotal";
 
   //analytics screen
-  static const analyticsheader = 'Analytics';
+  static const analyticsheader = 'analyticsheader';
   static const settingHeader = 'Settings and Preferences';
   static const overviewTitle = "Overview of your restaurant's performance";
   static const totalRevenue = "Total Revenue";
@@ -359,7 +359,7 @@ class AppStrings {
   static const placeholder = "Placeholder";
 
 // subscription screen
-  static const subscriptionHeader = 'Subscription';
+  static const subscriptionHeader = 'subscriptionHeader';
   static const chooseyoursubscription = "Choose Your Subscription Plans";
   static const subscriptionSubHeader =
       "Select a plan that suits your restaurant needs.";
@@ -379,7 +379,7 @@ class AppStrings {
       "Transparent pricing • Upgrade or cancel anytime";
   static const transparentPricing2 =
       "Transparent pricing • No hidden charges • Upgrade or cancel anytime";
-  static const String subscribedHeader = "You are subscribed to";
+  static const String subscribedHeader = "subscribedHeader";
   static const String chooseYourSubscription = "Choose the Best Plan";
   static const String manageSubscription =
       "Manage your subscription or upgrade anytime.";
@@ -549,9 +549,9 @@ class AppStrings {
 //payment screen
   static const String scanQrToPay = "Scan QR Code to Pay";
   static const String useAnyUpiApp = "Use any UPI app to scan and pay";
-  static const String payments = "Payments";
+  static const String payments = "payments";
   static const String totalAmount = "Total Amount";
-  static const String paymentsHeader = "Payment Submissions";
+  static const String paymentsHeader = "paymentsHeader";
   static const String pendingVerification = "Pending Verification";
   static const String verified = "Verified";
   static const String rejected = "Rejected";
@@ -776,6 +776,9 @@ class AppStrings {
   static const String managePaymentQrCodes = "Manage payment QR codes";
   static const String getHelpAndSupport = "Get help and support";
   static const String operatingHours = "Operating Hours";
+  static const String language = "Language";
+  static const String changeAppLanguage = "Change App Language";
+  static const String selectLanguage = "Select Language";
   static const String setBusinessHoursAndLogo = "Set business hours & logo";
   static const String viewAndEditProfile = "View and edit profile";
   static const String addCharge = "Add Charge";

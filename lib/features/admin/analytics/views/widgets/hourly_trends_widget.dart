@@ -161,7 +161,7 @@ class HourlyTrendsWidget extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '${hour}${AppStrings.hourSuffix}',
+                          '$hour${AppStrings.hourSuffix}',
                           style: f9SemiboldGrey.copyWith(
                             color: isPeak
                                 ? AppColors.primary
