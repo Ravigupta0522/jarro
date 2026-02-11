@@ -709,6 +709,7 @@ class AppStrings {
   static const String endDate = "End Date";
   static const String selectDate = "Select date";
   static const String apply = "Apply";
+  static const String downloadExcel = "Download Excel";
   // Order Status
   static const String statusPending = "Pending";
   static const String statusPreparing = "Preparing";

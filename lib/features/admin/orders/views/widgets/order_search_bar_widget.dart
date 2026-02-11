@@ -35,6 +35,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
           _statusFilter(),
           SizedBox(width: spacing),
           _dateRangeFilter(context),
+          SizedBox(width: spacing),
+          _downloadButton(),
         ],
       ),
     );
@@ -119,6 +121,20 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
         ),
       );
     });
+  }
+
+  Widget _downloadButton() {
+    return HoverWidget(
+      onTap: () {
+        controller.searchFocusNode.unfocus();
+        controller.exportOrdersToExcel();
+      },
+      builder: (isHovered) => _filterContainer(
+        icon: Icons.download,
+        text: AppStrings.downloadExcel,
+        isHovered: isHovered,
+      ),
+    );
   }
 
   Widget _filterContainer({
