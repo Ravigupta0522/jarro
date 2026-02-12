@@ -379,7 +379,7 @@ class AppStrings {
       "Transparent pricing • Upgrade or cancel anytime";
   static const transparentPricing2 =
       "Transparent pricing • No hidden charges • Upgrade or cancel anytime";
-  static const String subscribedHeader = "subscribedHeader";
+  static const String subscribedHeader = "Your Are Subscribed to ";
   static const String chooseYourSubscription = "Choose the Best Plan";
   static const String manageSubscription =
       "Manage your subscription or upgrade anytime.";
