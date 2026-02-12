@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:vfoods/core/common/theme/colors.dart';
+import 'package:vfoods/core/common/widgets/sizebox.dart';
 
 class CommonPaginationWidget extends StatelessWidget {
   CommonPaginationWidget({
@@ -56,12 +57,10 @@ class CommonPaginationWidget extends StatelessWidget {
           final isMobile = constraints.maxWidth < 600;
 
           if (isMobile) {
-            // Mobile: Stack layout - count on top, pagination below
-            return Column(
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Order count
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
+                Expanded(
                   child: Text(
                     totalItem == 0
                         ? 'No $itemName found'
@@ -71,8 +70,11 @@ class CommonPaginationWidget extends StatelessWidget {
                       color: AppColors.textSecondary,
                       fontWeight: FontWeight.w500,
                     ),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
                   ),
                 ),
+                horizontalSpace8,
                 // Pagination controls
                 SingleChildScrollView(
                   controller: _scrollController,
@@ -85,7 +87,6 @@ class CommonPaginationWidget extends StatelessWidget {
               ],
             );
           } else {
-            // Desktop: Horizontal layout - count on left, pagination on right
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
