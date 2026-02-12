@@ -103,14 +103,10 @@ class MenuWidget extends GetView<AppMenuController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Obx(() {
-          // Hide category filters ONLY if there are no categories and no total items
-          // This allows filters to persist even if the current filtered view is empty
           if (controller.categories.isEmpty &&
               controller.totalMenuItemCount.value == 0) {
             return const SizedBox.shrink();
           }
-
-          // Use totalMenuItemCount for "All" chip - this never changes with filters
           final totalCount = controller.totalMenuItemCount.value;
 
           return Row(
@@ -120,7 +116,6 @@ class MenuWidget extends GetView<AppMenuController> {
                 controller.filterCategory.value == null,
                 count: totalCount,
                 onTap: () {
-                  // Always allow clicking "All" to reset filters
                   if (controller.filterCategory.value != null) {
                     controller.filterCategory.value = null;
                     controller.applyFilters();
@@ -146,8 +141,6 @@ class MenuWidget extends GetView<AppMenuController> {
                           isSelected,
                           count: count,
                           onTap: () {
-                            // Toggle behavior: if already selected, deselect (set to null)
-                            // This will automatically make "All" selected
                             if (isSelected) {
                               controller.filterCategory.value = null;
                             } else {
@@ -164,10 +157,7 @@ class MenuWidget extends GetView<AppMenuController> {
             ],
           );
         }),
-
-        // Availability Filter - Only show if there are menu items
         Obx(() {
-          // Hide availability filters ONLY if there are no categories and no total items
           if (controller.categories.isEmpty &&
               controller.totalMenuItemCount.value == 0) {
             return const SizedBox.shrink();
@@ -230,7 +220,7 @@ class MenuWidget extends GetView<AppMenuController> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
-                  color: isSelected ? AppColors.green : AppColors.grey200,
+                  color: isSelected ? AppColors.green : AppColors.background,
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: isHovered
                       ? [
