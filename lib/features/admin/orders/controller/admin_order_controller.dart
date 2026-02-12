@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:developer';
+import 'package:excel/excel.dart';
 import 'package:intl/intl.dart';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/helpers/file_download_helper.dart';
 import 'package:vfoods/core/models/response_model/admin_order/admin_order_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/order_count_response.dart';
 import 'package:vfoods/core/models/response_model/admin_order/create_invoice_response.dart'
@@ -492,6 +494,160 @@ class AdminOrderController extends GetxController {
     } catch (e, stackTrace) {
       Get.back(); // Close loading if still open
       ErrorHandler.handleError(e, stackTrace: stackTrace);
+    }
+  }
+
+  // Export filtered orders to Excel
+  Future<void> exportOrdersToExcel() async {
+    try {
+      Helpers.showLoading();
+
+      // Fetch ALL orders matching current filters (without pagination limit)
+      log('🔍 Fetching all filtered orders for export...');
+      final res = await apiService.getAdminOrders(
+        status: selectedStatus.value?.stringValue ??
+            (selectedStatusFilter.value == "All"
+                ? null
+                : selectedStatusFilter.value.toLowerCase()),
+        page: 1,
+        limit: 999999, // Large limit to get all orders
+        search: searchQuery.value.isEmpty ? null : searchQuery.value,
+        startDate: startDate.value.isEmpty ? null : startDate.value,
+        endDate: endDate.value.isEmpty ? null : endDate.value,
+      );
+
+      final allOrders = res.data ?? [];
+
+      if (allOrders.isEmpty) {
+        Helpers.dismissLoadingWidget();
+        Helpers.showSnackBar('No orders to export');
+        return;
+      }
+
+      log('📊 Exporting ${allOrders.length} orders...');
+
+      // Create Excel workbook
+      final excel = Excel.createExcel();
+      final defaultSheet = excel.getDefaultSheet();
+      excel.rename(defaultSheet!, 'Orders');
+      final sheet = excel['Orders'];
+
+      // Add headers with styling
+      final headers = [
+        'Order ID',
+        'Customer',
+        'Mobile',
+        'Table',
+        'Items',
+        'Total',
+        'Status',
+        'Time',
+      ];
+
+      for (var i = 0; i < headers.length; i++) {
+        final cell =
+            sheet.cell(CellIndex.indexByColumnRow(columnIndex: i, rowIndex: 0));
+        cell.value = TextCellValue(headers[i]);
+        cell.cellStyle = CellStyle(
+          bold: true,
+          backgroundColorHex: ExcelColor.blue,
+          fontColorHex: ExcelColor.white,
+        );
+      }
+
+      // Add data rows for ALL filtered orders
+      for (var i = 0; i < allOrders.length; i++) {
+        final order = allOrders[i];
+        final rowIndex = i + 1;
+
+        // Order ID
+        sheet
+            .cell(
+                CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: rowIndex))
+            .value = TextCellValue(order.orderNumber ?? 'N/A');
+
+        // Customer Name
+        sheet
+            .cell(
+                CellIndex.indexByColumnRow(columnIndex: 1, rowIndex: rowIndex))
+            .value = TextCellValue(order.user?.name ?? 'Unknown');
+
+        // Mobile
+        sheet
+            .cell(
+                CellIndex.indexByColumnRow(columnIndex: 2, rowIndex: rowIndex))
+            .value = TextCellValue(order.user?.mobile ?? 'N/A');
+
+        // Table
+        sheet
+            .cell(
+                CellIndex.indexByColumnRow(columnIndex: 3, rowIndex: rowIndex))
+            .value = TextCellValue(order.tableId?.tableNumber ?? 'N/A');
+
+        // Items count
+        final itemCount = order.items?.length ?? 0;
+        sheet
+            .cell(
+                CellIndex.indexByColumnRow(columnIndex: 4, rowIndex: rowIndex))
+            .value = IntCellValue(itemCount);
+
+        // Total
+        final total = order.charges?.grandTotal ?? 0.0;
+        sheet
+            .cell(
+                CellIndex.indexByColumnRow(columnIndex: 5, rowIndex: rowIndex))
+            .value = DoubleCellValue(total);
+
+        // Status
+        sheet
+                .cell(CellIndex.indexByColumnRow(
+                    columnIndex: 6, rowIndex: rowIndex))
+                .value =
+            TextCellValue(
+                order.status?.stringValue.capitalizeFirstLetter() ?? 'N/A');
+
+        // Time
+        final time = order.createdAt != null
+            ? DateFormat('dd/MM/yyyy HH:mm').format(order.createdAt!)
+            : 'N/A';
+        sheet
+            .cell(
+                CellIndex.indexByColumnRow(columnIndex: 7, rowIndex: rowIndex))
+            .value = TextCellValue(time);
+      }
+
+      // Auto-fit columns
+      for (var i = 0; i < headers.length; i++) {
+        sheet.setColumnWidth(i, 20);
+      }
+
+      // Save file
+      final bytes = excel.encode();
+      if (bytes != null) {
+        final timestamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());
+        final fileName = 'Orders_$timestamp.xlsx';
+
+        // Use the helper to download file (works on both web and mobile)
+        final result = await FileDownloadHelper.downloadFile(
+          bytes: Uint8List.fromList(bytes),
+          fileName: fileName,
+          mimeType:
+              'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        );
+
+        Helpers.dismissLoadingWidget();
+        Helpers.showSnackBar(
+            'Excel file saved: $result (${allOrders.length} orders)');
+        log('✅ Excel file saved: $result with ${allOrders.length} orders');
+      } else {
+        Helpers.dismissLoadingWidget();
+        Helpers.showSnackBar('Failed to generate Excel file');
+      }
+    } catch (e, stackTrace) {
+      Helpers.dismissLoadingWidget();
+      log('❌ exportOrdersToExcel error: $e');
+      log('Stack trace: $stackTrace');
+      Helpers.showSnackBar('Failed to export orders: $e');
     }
   }
 
