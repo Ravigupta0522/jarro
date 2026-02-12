@@ -1,6 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
-import 'package:vfoods/features/admin/manual_bill/views/widgets/compact_text_field.dart';
 
 class DesktopBottomActionsWidget extends GetView<ManualBillController> {
   const DesktopBottomActionsWidget({super.key});

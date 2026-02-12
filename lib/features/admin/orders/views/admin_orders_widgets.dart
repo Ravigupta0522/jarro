@@ -75,6 +75,7 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
         currentPage: controller.currentPage(),
         totalItem: controller.totalItem(),
         limit: controller.limit(),
+        itemName: 'orders',
         onPageChanged: (page) {
           controller.currentPage(page);
           controller.fetchOrders();

@@ -8,6 +8,7 @@ class CommonPaginationWidget extends StatelessWidget {
     required this.currentPage,
     required this.totalItem,
     this.limit = 20,
+    this.itemName = '',
     required this.onPageChanged,
   }) {
     _scrollController = ScrollController(initialScrollOffset: 0);
@@ -17,6 +18,7 @@ class CommonPaginationWidget extends StatelessWidget {
   final int currentPage;
   final int totalItem;
   final int limit;
+  final String itemName;
   final void Function(int page) onPageChanged;
 
   late final ScrollController _scrollController;
@@ -41,57 +43,118 @@ class CommonPaginationWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final pages = getVisiblePages();
 
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 20),
-      color: AppColors.transparent,
-      child: SingleChildScrollView(
-        controller: _scrollController, // ← start se scroll
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: [
-            IconButton(
-              icon: const Icon(Icons.arrow_back_ios),
-              onPressed:
-                  isFirstPage ? null : () => onPageChanged(currentPage - 1),
-            ),
-            ...pages.map((page) {
-              if (page == -1) {
-                return const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 4),
-                  child: Text('...'),
-                );
-              }
-              final isSelected = page == currentPage;
+    // Calculate current page range
+    final startItem = totalItem == 0 ? 0 : ((currentPage - 1) * limit) + 1;
+    final endItem =
+        (currentPage * limit > totalItem) ? totalItem : currentPage * limit;
 
-              return GestureDetector(
-                onTap: () => onPageChanged(page),
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: isSelected ? AppColors.primary : AppColors.white,
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: AppColors.primary),
-                  ),
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
+      color: AppColors.transparent,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isMobile = constraints.maxWidth < 600;
+
+          if (isMobile) {
+            // Mobile: Stack layout - count on top, pagination below
+            return Column(
+              children: [
+                // Order count
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
-                    '$page',
-                    style: TextStyle(
-                      color: isSelected ? AppColors.white : AppColors.black,
+                    totalItem == 0
+                        ? 'No $itemName found'
+                        : 'Showing $startItem-$endItem of $totalItem $itemName',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
-              );
-            }),
-            IconButton(
-              icon: const Icon(Icons.arrow_forward_ios),
-              onPressed:
-                  isLastPage ? null : () => onPageChanged(currentPage + 1),
-            ),
-          ],
-        ),
+                // Pagination controls
+                SingleChildScrollView(
+                  controller: _scrollController,
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: _buildPaginationButtons(pages),
+                  ),
+                ),
+              ],
+            );
+          } else {
+            // Desktop: Horizontal layout - count on left, pagination on right
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Order count
+                Text(
+                  totalItem == 0
+                      ? 'No $itemName found'
+                      : 'Showing $startItem-$endItem of $totalItem $itemName',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                // Pagination controls
+                SingleChildScrollView(
+                  controller: _scrollController,
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: _buildPaginationButtons(pages),
+                  ),
+                ),
+              ],
+            );
+          }
+        },
       ),
     );
+  }
+
+  List<Widget> _buildPaginationButtons(List<int> pages) {
+    return [
+      IconButton(
+        icon: const Icon(Icons.arrow_back_ios),
+        onPressed: isFirstPage ? null : () => onPageChanged(currentPage - 1),
+      ),
+      ...pages.map((page) {
+        if (page == -1) {
+          return const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 4),
+            child: Text('...'),
+          );
+        }
+        final isSelected = page == currentPage;
+
+        return GestureDetector(
+          onTap: () => onPageChanged(page),
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: isSelected ? AppColors.primary : AppColors.white,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: AppColors.primary),
+            ),
+            child: Text(
+              '$page',
+              style: TextStyle(
+                color: isSelected ? AppColors.white : AppColors.black,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        );
+      }),
+      IconButton(
+        icon: const Icon(Icons.arrow_forward_ios),
+        onPressed: isLastPage ? null : () => onPageChanged(currentPage + 1),
+      ),
+    ];
   }
 }

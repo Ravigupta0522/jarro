@@ -99,6 +99,7 @@ class ProfilePictureDialog extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Obx(() {
                     final _ = controller.existingLogoUrls.length;
+                    // ignore: non_constant_identifier_names
                     final __ = controller.selectedLogo.length;
 
                     return CustomImagePicker(
