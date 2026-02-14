@@ -8,15 +8,8 @@ class LoginContent extends GetWidget<AuthController> {
   Widget build(BuildContext context) {
     return Container(
       height: Helpers.height,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Colors.white,
-            Colors.teal.shade50.withOpacity(0.3),
-          ],
-        ),
+      decoration: const BoxDecoration(
+        color: AppColors.background,
       ),
       child: Stack(
         children: [
@@ -29,7 +22,7 @@ class LoginContent extends GetWidget<AuthController> {
               height: 150,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.teal.withOpacity(0.1),
+                color: AppColors.primary.withOpacity(0.05),
               ),
             ),
           ),
@@ -41,7 +34,7 @@ class LoginContent extends GetWidget<AuthController> {
               height: 200,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.orange.shade300.withOpacity(0.15),
+                color: AppColors.accentOrange.withOpacity(0.05),
               ),
             ),
           ),
@@ -53,7 +46,7 @@ class LoginContent extends GetWidget<AuthController> {
               height: 250,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.pink.shade200.withOpacity(0.12),
+                color: AppColors.brandPurple.withOpacity(0.05),
               ),
             ),
           ),
@@ -65,7 +58,7 @@ class LoginContent extends GetWidget<AuthController> {
               height: 280,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.orange.shade200.withOpacity(0.15),
+                color: AppColors.amber500.withOpacity(0.05),
               ),
             ),
           ),
@@ -76,9 +69,9 @@ class LoginContent extends GetWidget<AuthController> {
             child: Container(
               width: 8,
               height: 8,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.teal.shade400,
+                color: AppColors.primary,
               ),
             ),
           ),
@@ -88,9 +81,9 @@ class LoginContent extends GetWidget<AuthController> {
             child: Container(
               width: 6,
               height: 6,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.orange.shade400,
+                color: AppColors.accentOrange,
               ),
             ),
           ),
@@ -104,7 +97,7 @@ class LoginContent extends GetWidget<AuthController> {
                   // Logo/Avatar section
                   buildLogoSection(),
                   buildTitleSection(),
-                  verticalSpace15,
+                  verticalSpace20,
                   buildUserNameField(),
                   verticalSpace15,
                   buildPasswordField(),
@@ -136,10 +129,8 @@ class LoginContent extends GetWidget<AuthController> {
       children: [
         Text(
           AppStrings.signIn,
-          style: TextStyle(
-            fontSize: 32,
-            fontWeight: FontWeight.bold,
-            color: Colors.teal.shade800,
+          style: f32BoldBlack.copyWith(
+            color: AppColors.primary,
             letterSpacing: 0.5,
           ),
         ),
@@ -147,9 +138,7 @@ class LoginContent extends GetWidget<AuthController> {
         Text(
           'Manage your restaurant smartly with\nJarro Admin Panel',
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.grey.shade600,
+          style: f14RegularGrey.copyWith(
             height: 1.5,
           ),
         ),
@@ -165,43 +154,39 @@ class LoginContent extends GetWidget<AuthController> {
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
             AppStrings.userName,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Colors.grey.shade700,
+            style: f14BoldBlack.copyWith(
+              color: AppColors.textSecondary,
             ),
           ),
         ),
         Container(
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.teal.shade200, width: 1.5),
+            color: AppColors.white,
+            borderRadius:
+                BorderRadius.circular(10), // Standard: 10px from guide
+            border: Border.all(
+              color: AppColors.border,
+              width: 1,
+            ),
             boxShadow: [
               BoxShadow(
-                color: Colors.teal.shade100.withOpacity(0.3),
-                blurRadius: 8,
+                color: AppColors.black.withOpacity(0.02),
+                blurRadius: 4,
                 offset: const Offset(0, 2),
-              ),
+              )
             ],
           ),
           child: TextField(
             controller: controller.userNameCtrl,
             autofocus: true,
             textInputAction: TextInputAction.next,
-            style: TextStyle(
-              fontSize: 15,
-              color: Colors.grey.shade800,
-            ),
+            style: f15RegularBlack,
             decoration: InputDecoration(
               hintText: 'Enter your username',
-              hintStyle: TextStyle(
-                color: Colors.grey.shade400,
-                fontSize: 14,
-              ),
-              prefixIcon: Icon(
+              hintStyle: f14RegularGrey.copyWith(color: AppColors.grey400),
+              prefixIcon: const Icon(
                 Icons.person_outline,
-                color: Colors.teal.shade600,
+                color: AppColors.primary,
               ),
               border: InputBorder.none,
               contentPadding: const EdgeInsets.symmetric(
@@ -223,25 +208,27 @@ class LoginContent extends GetWidget<AuthController> {
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
             AppStrings.password,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Colors.grey.shade700,
+            style: f14BoldBlack.copyWith(
+              color: AppColors.textSecondary,
             ),
           ),
         ),
         Obx(
           () => Container(
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.teal.shade200, width: 1.5),
+              color: AppColors.white,
+              borderRadius:
+                  BorderRadius.circular(10), // Standard: 10px from guide
+              border: Border.all(
+                color: AppColors.border,
+                width: 1,
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.teal.shade100.withOpacity(0.3),
-                  blurRadius: 8,
+                  color: AppColors.black.withOpacity(0.02),
+                  blurRadius: 4,
                   offset: const Offset(0, 2),
-                ),
+                )
               ],
             ),
             child: TextField(
@@ -249,26 +236,20 @@ class LoginContent extends GetWidget<AuthController> {
               obscureText: !controller.isPasswordVisible(),
               textInputAction: TextInputAction.done,
               onEditingComplete: onPressed,
-              style: TextStyle(
-                fontSize: 15,
-                color: Colors.grey.shade800,
-              ),
+              style: f15RegularBlack,
               decoration: InputDecoration(
                 hintText: 'Enter your password',
-                hintStyle: TextStyle(
-                  color: Colors.grey.shade400,
-                  fontSize: 14,
-                ),
-                prefixIcon: Icon(
+                hintStyle: f14RegularGrey.copyWith(color: AppColors.grey400),
+                prefixIcon: const Icon(
                   Icons.lock_outline,
-                  color: Colors.teal.shade600,
+                  color: AppColors.primary,
                 ),
                 suffixIcon: IconButton(
                   icon: Icon(
                     controller.isPasswordVisible()
                         ? Icons.visibility_outlined
                         : Icons.visibility_off_outlined,
-                    color: Colors.teal.shade600,
+                    color: AppColors.textSecondary,
                   ),
                   onPressed: controller.isPasswordVisible.toggle,
                 ),
@@ -300,7 +281,8 @@ class LoginContent extends GetWidget<AuthController> {
                   onChanged: (value) {
                     controller.rememberMe.value = value ?? false;
                   },
-                  activeColor: Colors.teal.shade700,
+                  activeColor: AppColors.primary,
+                  side: const BorderSide(color: AppColors.border, width: 1.5),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4),
                   ),
@@ -309,9 +291,8 @@ class LoginContent extends GetWidget<AuthController> {
               horizontalSpace8,
               Text(
                 AppStrings.rememberMe,
-                style: TextStyle(
-                  fontSize: 13,
-                  color: Colors.grey.shade700,
+                style: f13RegularGrey.copyWith(
+                  color: AppColors.textSecondary,
                 ),
               ),
             ],
@@ -323,12 +304,12 @@ class LoginContent extends GetWidget<AuthController> {
             padding: EdgeInsets.zero,
             minimumSize: Size.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            foregroundColor: AppColors.primary,
           ),
           child: Text(
             AppStrings.forgotPassword,
-            style: TextStyle(
-              fontSize: 13,
-              color: Colors.teal.shade700,
+            style: f13BoldBlack.copyWith(
+              color: AppColors.primary,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -345,13 +326,13 @@ class LoginContent extends GetWidget<AuthController> {
         borderRadius: BorderRadius.circular(12),
         gradient: LinearGradient(
           colors: [
-            Colors.teal.shade700,
-            Colors.teal.shade600,
+            AppColors.primary,
+            AppColors.primary.withOpacity(0.9),
           ],
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.teal.shade300.withOpacity(0.5),
+            color: AppColors.primary.withOpacity(0.3),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -362,13 +343,10 @@ class LoginContent extends GetWidget<AuthController> {
         child: InkWell(
           onTap: onPressed,
           borderRadius: BorderRadius.circular(12),
-          child: const Center(
+          child: Center(
             child: Text(
               AppStrings.signIn,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+              style: f16BoldWhite.copyWith(
                 letterSpacing: 0.5,
               ),
             ),

@@ -222,24 +222,27 @@ class _AppTextFieldState extends State<AppTextField> {
           ? const OutlineInputBorder(borderSide: BorderSide(color: Colors.red))
           : OutlineInputBorder(
               borderSide: const BorderSide(color: AppColors.primary),
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(10),
             );
     }
   }
 
   OutlineInputBorder _enabledBorder() {
     if (widget.showSuccessBorder) {
-      return const OutlineInputBorder(
-        borderSide: BorderSide(
+      return OutlineInputBorder(
+        borderSide: const BorderSide(
           color: AppColors.green,
         ),
+        borderRadius: BorderRadius.circular(10),
       );
     } else {
       return widget.isShowErrorBorder
-          ? const OutlineInputBorder(borderSide: BorderSide(color: Colors.red))
+          ? OutlineInputBorder(
+              borderSide: const BorderSide(color: Colors.red),
+              borderRadius: BorderRadius.circular(10))
           : OutlineInputBorder(
               borderSide: const BorderSide(color: AppColors.enableBorderColor),
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(10),
             );
     }
   }

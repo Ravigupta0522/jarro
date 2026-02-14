@@ -74,9 +74,8 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                       width: 32,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: isHovered
-                            ? Colors.grey.shade100
-                            : Colors.transparent,
+                        color:
+                            isHovered ? AppColors.grey100 : Colors.transparent,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: const Icon(
