@@ -91,7 +91,7 @@ class AdminSetting extends StatelessWidget {
                                   ProfileInformationWidgets(
                                     loginResponse: loginResponse,
                                   ),
-                                  const SizedBox(height: 16),
+                                  const SizedBox(height: 5),
                                   const ActionCardsWidget(),
                                 ],
                               );
