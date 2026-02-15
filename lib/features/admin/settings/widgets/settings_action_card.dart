@@ -125,12 +125,12 @@ class MobileSettingsActionCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.primary.withOpacity(0.5)),
+          border: Border.all(color: Colors.grey.shade400),
           boxShadow: [
             BoxShadow(
-              color: AppColors.black.withOpacity(0.05),
-              blurRadius: 8,
-              offset: const Offset(0, 4),
+              color: Colors.grey.shade400,
+              blurRadius: 1,
+              offset: const Offset(0, 1),
             ),
           ],
         ),

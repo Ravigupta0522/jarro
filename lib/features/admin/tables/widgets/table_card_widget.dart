@@ -33,14 +33,14 @@ class TableCardWidget extends GetWidget<TablesController> {
               color: AppColors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: color.withOpacity(isHovered ? 0.8 : 0.3),
-                width: 2,
+                color: color.withOpacity(isHovered ? 0.2 : 0.3),
+                width: 0.2,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: color.withOpacity(isHovered ? 0.2 : 0.1),
-                  blurRadius: isHovered ? 16 : 12,
-                  offset: isHovered ? const Offset(0, 10) : const Offset(0, 4),
+                  color: color.withOpacity(isHovered ? 0.1 : 0.1),
+                  blurRadius: isHovered ? 1 : 5,
+                  offset: isHovered ? const Offset(0, 1) : const Offset(0, 0),
                 ),
               ],
             ),
