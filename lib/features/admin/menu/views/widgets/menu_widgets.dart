@@ -9,16 +9,7 @@ class MenuWidget extends GetView<AppMenuController> {
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final RxBool _isFilterOpen = false.obs;
-
-  // ================= INIT =================
-
-  void _initData() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.resetFilters();
-      controller.selectedFilterType.value = 'Category';
-      controller.getCategoryList();
-    });
-  }
+  static bool _isInitialized = false;
 
   void _toggleFilter() {
     if (Helpers.isMobile) {
@@ -36,7 +27,25 @@ class MenuWidget extends GetView<AppMenuController> {
 
   @override
   Widget build(BuildContext context) {
-    _initData();
+    // Ensure controller is initialized
+    try {
+      Get.find<AppMenuController>();
+    } catch (e) {
+      Get.put(AppMenuController(), permanent: true);
+    }
+
+    // Load data only once when widget is first built
+    if (!_isInitialized) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (Get.isRegistered<AppMenuController>()) {
+          controller.resetFilters();
+          controller.selectedFilterType.value = 'Category';
+          controller.getCategoryList();
+          controller.getMenuList();
+          _isInitialized = true;
+        }
+      });
+    }
 
     return Scaffold(
       key: _scaffoldKey,
@@ -111,18 +120,16 @@ class MenuWidget extends GetView<AppMenuController> {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18),
-        child: AnimatedShimmer(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildTopActions(),
-              verticalSpace10,
-              _buildFilterSection(),
-              verticalSpace10,
-              Expanded(child: _buildMenuList()),
-              _buildPagination(),
-            ],
-          ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildTopActions(),
+            verticalSpace10,
+            _buildFilterSection(),
+            verticalSpace10,
+            Expanded(child: _buildMenuList()),
+            _buildPagination(),
+          ],
         ),
       ),
     );
