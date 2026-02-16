@@ -29,8 +29,8 @@ class MenuFilterSheet extends GetView<AppMenuController> {
           ),
           verticalSpace20,
           // Header
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20),
             child: Row(
               children: [
                 Text(
@@ -51,13 +51,13 @@ class MenuFilterSheet extends GetView<AppMenuController> {
                 color: AppColors.lightGrey,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: TextField(
+              child: const TextField(
                 decoration: InputDecoration(
                   hintText: "Search filters...",
                   hintStyle: f14RegularLightGrey,
-                  prefixIcon: const Icon(Icons.search, color: AppColors.grey),
+                  prefixIcon: Icon(Icons.search, color: AppColors.grey),
                   border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                  contentPadding: EdgeInsets.symmetric(vertical: 8),
                 ),
                 // Since this search might filter the options on the right or categories on the left?
                 // Usually "Search filters" searches for options.
@@ -150,7 +150,7 @@ class MenuFilterSheet extends GetView<AppMenuController> {
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    child: Text(
+                    child: const Text(
                       "Clear Filter",
                       style: f14SemiboldBlack,
                     ),
@@ -167,7 +167,7 @@ class MenuFilterSheet extends GetView<AppMenuController> {
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    child: Text(
+                    child: const Text(
                       "Apply",
                       style: f14SemiboldWhite,
                     ),

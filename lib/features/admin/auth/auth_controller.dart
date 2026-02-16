@@ -24,11 +24,14 @@ import '../../../core/models/response_model/restaurant/common_restaurent.dart';
 
 class AuthController extends GetxController {
   final apiService = DioClient().apiService;
-  TextEditingController userNameCtrl = TextEditingController();
-  // TextEditingController userNameCtrl =
-  //   TextEditingController(text: "hardoi_kitchen");
+
+  TextEditingController userNameCtrl =
+      TextEditingController(text: "hardoi_kitchen");
+  TextEditingController passwordCtrl =
+      TextEditingController(text: "hardoi_kitchen");
   TextEditingController emailCtrl = TextEditingController();
-  TextEditingController passwordCtrl = TextEditingController();
+  // TextEditingController userNameCtrl = TextEditingController();
+  // TextEditingController passwordCtrl = TextEditingController();
   TextEditingController newPasswordCtrl = TextEditingController();
   TextEditingController confirmPasswordCtrl = TextEditingController();
   TextEditingController otpCtrl = TextEditingController();

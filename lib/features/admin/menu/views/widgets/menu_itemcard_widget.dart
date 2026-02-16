@@ -20,59 +20,31 @@ class MenuItemCard extends GetView<AppMenuController> {
 
   Widget _buildDesktop(BuildContext context) {
     return HoverWidget(builder: (isHovered) {
-      return AnimatedShimmer(
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-          transform: isHovered
-              ? (Matrix4.identity()..translate(0.0, -5.0, 0.0))
-              : Matrix4.identity(),
-          width: 270,
-          margin: const EdgeInsets.all(5),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(10),
-            boxShadow: [
-              BoxShadow(
-                color: isHovered
-                    ? AppColors.primary.withOpacity(0.1)
-                    : Colors.black12,
-                blurRadius: isHovered ? 12 : 4,
-                spreadRadius: isHovered ? 2 : 1,
-                offset: isHovered ? const Offset(0, 8) : const Offset(0, 0),
-              ),
-            ],
-            border: isHovered
-                ? Border.all(color: AppColors.primary, width: 1.5)
-                : null,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              img(),
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          img(),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                namePriceRow(),
+                description(),
+                verticalSpace5,
+                preprationTime(),
+                verticalSpace5,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    namePriceRow(),
-                    description(),
-                    verticalSpace5,
-                    preprationTime(),
-                    verticalSpace5,
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        itemStatus(menuItem),
-                        editDeleteButton(),
-                      ],
-                    ),
+                    itemStatus(menuItem),
+                    editDeleteButton(),
                   ],
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
       );
     });
   }
@@ -92,7 +64,7 @@ class MenuItemCard extends GetView<AppMenuController> {
 
   Container img() {
     return Container(
-      height: 150,
+      height: 120,
       decoration: BoxDecoration(
         color: AppColors.greyLight,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
@@ -460,12 +432,12 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
               ),
               child: Image.network(
                 imageUrl,
-                height: 85,
+                height: 70,
                 width: double.infinity,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return Container(
-                    height: 85,
+                    height: 70,
                     color: AppColors.greyLight,
                     alignment: Alignment.center,
                     child: const Icon(Icons.image_not_supported,

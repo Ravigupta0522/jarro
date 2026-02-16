@@ -6,6 +6,7 @@ class LoginContent extends GetWidget<AuthController> {
 
   @override
   Widget build(BuildContext context) {
+    bool isMobile = Helpers.isMobile;
     return Container(
       height: Helpers.height,
       decoration: const BoxDecoration(
@@ -90,20 +91,23 @@ class LoginContent extends GetWidget<AuthController> {
           // Main content
           Center(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 30),
+              padding: EdgeInsets.symmetric(
+                horizontal: 40,
+                vertical: isMobile ? 10 : 30,
+              ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   // Logo/Avatar section
-                  buildLogoSection(),
-                  buildTitleSection(),
-                  verticalSpace20,
+                  buildLogoSection(isMobile),
+                  buildTitleSection(isMobile),
+                  SizedBox(height: isMobile ? 10 : 20),
                   buildUserNameField(),
-                  verticalSpace15,
+                  SizedBox(height: isMobile ? 10 : 15),
                   buildPasswordField(),
-                  verticalSpace15,
+                  SizedBox(height: isMobile ? 10 : 15),
                   buildRememberForgotRow(),
-                  verticalSpace30,
+                  SizedBox(height: isMobile ? 20 : 30),
                   buildSignInButton(),
                 ],
               ),
@@ -114,22 +118,22 @@ class LoginContent extends GetWidget<AuthController> {
     );
   }
 
-  Widget buildLogoSection() {
+  Widget buildLogoSection(bool isMobile) {
     return Center(
       child: Image.asset(
         Assets.icons.cheaf.path,
-        width: 220,
-        height: 220,
+        width: isMobile ? 140 : 220,
+        height: isMobile ? 140 : 220,
       ),
     );
   }
 
-  Widget buildTitleSection() {
+  Widget buildTitleSection(bool isMobile) {
     return Column(
       children: [
         Text(
           AppStrings.signIn,
-          style: f32BoldBlack.copyWith(
+          style: (isMobile ? f24BoldBlack : f32BoldBlack).copyWith(
             color: AppColors.primary,
             letterSpacing: 0.5,
           ),

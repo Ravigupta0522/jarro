@@ -24,7 +24,7 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                const Text(
                   "Filters",
                   style: f18BoldBlack,
                 ),
@@ -125,7 +125,7 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    child: Text(
+                    child: const Text(
                       "Clear Filter",
                       style: f14SemiboldBlack,
                     ),
@@ -145,7 +145,7 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    child: Text(
+                    child: const Text(
                       "Apply",
                       style: f14SemiboldWhite,
                     ),

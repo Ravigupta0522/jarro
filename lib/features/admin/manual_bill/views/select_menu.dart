@@ -137,9 +137,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
         return const Center(child: Text(AppStrings.noItemFound));
       }
 
-      final cardWidth = Helpers.isMobile
-          ? (Helpers.width - 48) / 2 // 16*3 spacing/padding
-          : 180.0;
+      final cardWidth = Helpers.isMobile ? (Helpers.width - 48) / 2 : 180.0;
 
       return SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
