@@ -48,23 +48,26 @@ class ProfileInformationWidgets extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            verticalSpace8,
             _buildInfoRow(
               icon: Icons.restaurant,
               label: AppStrings.restaurantName,
-              value: restaurant?.name ?? AppStrings.notAvailable,
+              value: restaurant?.name?.capitalizeFirstLetter() ??
+                  AppStrings.notAvailable,
             ),
             Divider(height: isMobile ? 12 : 16),
             _buildInfoRow(
               icon: Icons.location_on_rounded,
               label: AppStrings.address,
-              value: restaurant?.address ?? AppStrings.notAvailable,
+              value: restaurant?.address?.capitalizeFirstLetter() ??
+                  AppStrings.notAvailable,
             ),
             Divider(height: isMobile ? 12 : 16),
             _buildInfoRow(
               icon: Icons.phone_rounded,
               label: AppStrings.restaurantPhone,
-              value: restaurant?.phone ?? AppStrings.notAvailable,
+              value: restaurant?.phone?.capitalizeFirstLetter() ??
+                  AppStrings.notAvailable,
             ),
             Divider(height: isMobile ? 12 : 16),
             _buildInfoRow(

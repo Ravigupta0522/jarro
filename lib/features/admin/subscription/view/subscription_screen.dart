@@ -18,11 +18,13 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
             if (Helpers.isDesktop)
               const AdminHeaderWidget(showBackButton: false),
             Expanded(
-              child: SingleChildScrollView(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 8.0, horizontal: 10),
-                child: AnimatedShimmer(
-                  isLoading: controller.isLoading.value,
+              child: Obx(() {
+                if (controller.isLoading.value) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                return SingleChildScrollView(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 8.0, horizontal: 10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -34,8 +36,8 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
                       _buildFooterNotes(),
                     ],
                   ),
-                ),
-              ),
+                );
+              }),
             ),
           ],
         );

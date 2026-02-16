@@ -57,14 +57,19 @@ class AdminOrdersScreen extends GetView<AdminOrderController> {
   // ------------------ REMAINING YOUR EXISTING CODE -------------------
   Expanded table() {
     return Expanded(
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            const OrderTable(),
-            verticalSpace20,
-          ],
-        ),
-      ),
+      child: Obx(() {
+        if (controller.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        return SingleChildScrollView(
+          child: Column(
+            children: [
+              const OrderTable(),
+              verticalSpace20,
+            ],
+          ),
+        );
+      }),
     );
   }
 
