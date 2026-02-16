@@ -24,15 +24,34 @@ class SalesTrendCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.grey.shade300, width: 1),
+          border: Border.all(color: Colors.grey.shade200, width: 1),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 8,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(AppStrings.salesSummary, style: f16BoldBlack),
+            Text(
+              AppStrings.salesSummary,
+              style: f16BoldBlack.copyWith(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             verticalSpace4,
-            const Text(AppStrings.overviewOfPerformance, style: f12RegularGrey),
+            Text(
+              AppStrings.overviewOfPerformance,
+              style: f12RegularGrey.copyWith(
+                color: AppColors.textSecondary,
+                fontSize: 13,
+              ),
+            ),
             verticalSpace20,
             Row(
               children: [
@@ -52,10 +71,16 @@ class SalesTrendCard extends StatelessWidget {
                 ),
               ],
             ),
-            verticalSpace20,
-            const Divider(height: 1),
-            verticalSpace20,
-            const Text(AppStrings.revenueBreakdown, style: f14BoldBlack),
+            verticalSpace15,
+            Divider(height: 1, color: Colors.grey.shade200),
+            verticalSpace15,
+            Text(
+              AppStrings.revenueBreakdown,
+              style: f14BoldBlack.copyWith(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             verticalSpace12,
             _buildBreakdownRow(AppStrings.subTotal, breakdown?.subTotal ?? 0),
             verticalSpace8,
@@ -76,14 +101,22 @@ class SalesTrendCard extends StatelessWidget {
       children: [
         Text(
           label,
-          style: f12RegularGrey,
+          style: f12RegularGrey.copyWith(
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+            color: AppColors.textSecondary,
+          ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
         Text(
           value,
-          style: f16BoldBlack,
+          style: f16BoldBlack.copyWith(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            color: AppColors.black,
+          ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -96,12 +129,20 @@ class SalesTrendCard extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label,
-            style: f14RegularGrey.copyWith(color: AppColors.textSecondary)),
+        Text(
+          label,
+          style: f14RegularGrey.copyWith(
+            color: AppColors.textSecondary,
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
         Text(
           "${AppStrings.rupeeSymbol}${amount.toStringAsFixed(2)}",
           style: f14BoldBlack.copyWith(
-            color: isDestructive ? Colors.red : Colors.black,
+            color: isDestructive ? Colors.red.shade600 : AppColors.black,
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ],

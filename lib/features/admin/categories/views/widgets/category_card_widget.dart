@@ -1,15 +1,17 @@
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/categories/views/widgets/add_category_widget.dart';
 import '../../../../../core/models/response_model/category/category_response.dart';
+import 'package:vfoods/features/admin/categories/views/widgets/add_category_widget.dart';
 
 class CategoryCardWidget extends GetWidget<CategoriesController> {
   final Category category;
   final double? width;
+  final double? height;
 
   const CategoryCardWidget({
     super.key,
     required this.category,
-    this.width = 280,
+    this.width = 150,
+    this.height = 150,
   });
 
   @override
@@ -20,60 +22,69 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOut,
           transform: isHovered
-              ? (Matrix4.identity()..translate(0.0, -4.0, 0.0))
+              ? (Matrix4.identity()..translate(0.0, -4.0))
               : Matrix4.identity(),
           width: width,
-          padding: const EdgeInsets.all(16),
+          height: height,
+          padding: EdgeInsets.zero,
           decoration: BoxDecoration(
             color: AppColors.white,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isHovered ? AppColors.primary : AppColors.grey300,
-              width: isHovered ? 2 : 1,
+              width: 1,
             ),
             boxShadow: [
               BoxShadow(
-                color: isHovered
-                    ? AppColors.primary.withOpacity(0.15)
-                    : Colors.black.withOpacity(0.06),
-                blurRadius: isHovered ? 16 : 8,
-                offset: isHovered ? const Offset(0, 6) : const Offset(0, 2),
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: isHovered ? 14 : 8,
+                offset: const Offset(0, 4),
               ),
             ],
           ),
-          child: Row(
+          child: Column(
             children: [
-              buildCategoryImage(category.imageUrl),
-              horizontalSpace16,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      category.name ?? "",
-                      style: f16BoldGrey.copyWith(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    verticalSpace4,
-                    Text(
-                      "${category.menuItemCount ?? 0} ${AppStrings.items.toLowerCase()}",
-                      style: f14RegularGrey.copyWith(
-                        fontSize: 13,
-                        color: AppColors.grey600,
-                      ),
-                    ),
-                    verticalSpace8,
-                    buildStatusIndicator(category.isActive ?? false),
-                  ],
+              /// ================= IMAGE (Full Width) =================
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(16),
+                ),
+                child: SizedBox(
+                  height: 70,
+                  width: double.infinity,
+                  child:
+                      category.imageUrl != null && category.imageUrl!.isNotEmpty
+                          ? Image.network(
+                              category.imageUrl!,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => buildFallbackIcon(),
+                            )
+                          : buildFallbackIcon(),
                 ),
               ),
-              // ✅ Edit / Delete
-              if (category.restaurantId != null)
-                buildEditDeleteActions(category),
+
+              /// ================= CONTENT =================
+              Expanded(
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 5.0, vertical: 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      /// Title
+                      categoryName(),
+                      verticalSpace3,
+
+                      /// Status
+                      buildStatusIndicator(category.isActive ?? false),
+                      verticalSpace10,
+
+                      /// Actions
+                      actionButton(),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         );
@@ -81,125 +92,104 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
     );
   }
 
-  /// ✅ Category Image with fallback
-  Widget buildCategoryImage(String? imageUrl) {
-    if (imageUrl != null && imageUrl.isNotEmpty) {
-      final fullUrl = imageUrl;
-      return Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.08),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Image.network(
-            fullUrl,
-            width: 60,
-            height: 60,
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => buildFallbackIcon(),
-          ),
-        ),
-      );
-    } else {
-      return buildFallbackIcon();
-    }
-  }
-
-  /// ✅ Fallback Icon
-  Widget buildFallbackIcon() {
-    return Container(
-      width: 60,
-      height: 60,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            AppColors.primary,
-            AppColors.primary.withOpacity(0.7),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withOpacity(0.3),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: const Icon(
-        Icons.category_outlined,
-        color: AppColors.white,
-        size: 32,
+  Text categoryName() {
+    return Text(
+      category.name ?? "",
+      textAlign: TextAlign.left,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: f14BoldBlack.copyWith(
+        fontWeight: FontWeight.w600,
+        fontSize: 12,
       ),
     );
   }
 
-  /// ✅ Status Indicator
-  Widget buildStatusIndicator(bool isActive) {
+  Row actionButton() {
     return Row(
-      children: [
-        Container(
-          width: 8,
-          height: 8,
-          decoration: BoxDecoration(
-            color: isActive ? Colors.green : Colors.red,
-            shape: BoxShape.circle,
-          ),
-        ),
-        horizontalSpace5,
-        Text(
-          isActive ? AppStrings.active : AppStrings.inactive.capitalize!,
-          style: f12RegularGrey,
-        ),
-      ],
-    );
-  }
-
-  /// ✅ Edit / Delete Actions
-  Widget buildEditDeleteActions(Category category) {
-    return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        /// ✏ Edit
         HoverWidget(
           onTap: () {
             controller.onEditCategoryTap(category);
             controller.categoryNameController.text = category.name ?? "";
             Get.to(() => const AddCategoriesScreen());
           },
-          builder: (isHovered) => Icon(
+          builder: (hover) => Icon(
             Icons.edit,
-            color: isHovered
-                ? AppColors.primary.withOpacity(0.7)
-                : AppColors.primary,
-            size: isHovered ? 26 : 24,
+            size: hover ? 20 : 18,
+            color:
+                hover ? AppColors.primary.withOpacity(0.8) : AppColors.primary,
           ),
         ),
-        verticalSpace10,
+        horizontalSpace20,
+
+        /// 🗑 Delete
         HoverWidget(
           onTap: () {
             Get.dialog(
               ConfirmationDialog(
+                message: AppStrings.deleteConfirmMessage,
                 onConfirm: () {
                   Get.back();
                   controller.deleteCategory(category);
                 },
-                message: AppStrings.deleteConfirmMessage,
               ),
             );
           },
-          builder: (isHovered) => Icon(
+          builder: (hover) => Icon(
             Icons.delete,
-            color: isHovered ? AppColors.red.withOpacity(0.7) : AppColors.red,
-            size: isHovered ? 26 : 24,
+            size: hover ? 20 : 18,
+            color: hover ? AppColors.red.withOpacity(0.8) : AppColors.red,
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// 🔥 Fallback Icon
+  Widget buildFallbackIcon() {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            AppColors.primary.withOpacity(0.9),
+            AppColors.primary.withOpacity(0.6),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+      ),
+      child: const Center(
+        child: Icon(
+          Icons.restaurant_menu,
+          color: AppColors.white,
+          size: 32,
+        ),
+      ),
+    );
+  }
+
+  /// 🔥 Status Indicator
+  Widget buildStatusIndicator(bool isActive) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        Container(
+          width: 5,
+          height: 5,
+          decoration: BoxDecoration(
+            color: isActive ? Colors.green : Colors.red,
+            shape: BoxShape.circle,
+          ),
+        ),
+        horizontalSpace4,
+        Text(
+          isActive ? AppStrings.active : AppStrings.inactive.capitalize!,
+          style: f12RegularGrey.copyWith(
+            fontWeight: FontWeight.w500,
+            fontSize: 10,
           ),
         ),
       ],

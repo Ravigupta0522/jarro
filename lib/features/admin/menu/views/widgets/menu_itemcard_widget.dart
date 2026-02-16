@@ -1,4 +1,3 @@
-import 'package:readmore/readmore.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import '../../../../../core/helpers/exports.dart';
@@ -20,31 +19,51 @@ class MenuItemCard extends GetView<AppMenuController> {
 
   Widget _buildDesktop(BuildContext context) {
     return HoverWidget(builder: (isHovered) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          img(),
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                namePriceRow(),
-                description(),
-                verticalSpace5,
-                preprationTime(),
-                verticalSpace5,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    itemStatus(menuItem),
-                    editDeleteButton(),
-                  ],
-                ),
-              ],
-            ),
+      return Container(
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: AppColors.grey.withOpacity(0.3),
+            width: 0.5,
           ),
-        ],
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            img(),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 8,
+                vertical: 6,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  namePriceRow(),
+                  description(),
+                  verticalSpace3,
+                  preprationTime(),
+                  verticalSpace5,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      itemStatus(menuItem),
+                      editDeleteButton(),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       );
     });
   }
@@ -64,7 +83,7 @@ class MenuItemCard extends GetView<AppMenuController> {
 
   Container img() {
     return Container(
-      height: 120,
+      height: 100,
       decoration: BoxDecoration(
         color: AppColors.greyLight,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
@@ -161,16 +180,11 @@ class MenuItemCard extends GetView<AppMenuController> {
   }
 
   Widget description() {
-    return ReadMoreText(
+    return Text(
       (menuItem.description ?? '').toTitleCase(),
-      trimLines: 2,
-      colorClickableText: AppColors.primary,
-      trimMode: TrimMode.Line,
-      trimCollapsedText: AppStrings.seeMore,
-      trimExpandedText: AppStrings.showLess,
-      style: f14RegularGrey,
-      moreStyle: f14RegularGrey,
-      lessStyle: f14RegularGrey,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: f12RegularGrey.copyWith(height: 1.2),
     );
   }
 
@@ -183,7 +197,7 @@ class MenuItemCard extends GetView<AppMenuController> {
         Expanded(
           child: ExpandableNameText(
             text: (menuItem.name ?? '').toTitleCase(),
-            style: f16BoldBlack,
+            style: f14BoldBlack,
           ),
         ),
         horizontalSpace10,
@@ -191,7 +205,7 @@ class MenuItemCard extends GetView<AppMenuController> {
           onPressed: () {
             Get.dialog(
               FractionallySizedBox(
-                widthFactor: 0.9,
+                widthFactor: 0.5,
                 child: AlertDialog(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
@@ -292,11 +306,14 @@ class MenuItemCard extends GetView<AppMenuController> {
                   text: firstVariant != null
                       ? "${(firstVariant.label ?? '').toTitleCase()} | "
                       : AppStrings.dash,
-                  style: f16BoldPrimary.copyWith(fontSize: 12),
+                  style: f16BoldPrimary.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.grey600),
                 ),
                 TextSpan(
                   text: firstVariant?.price?.toINRCurrency() ?? AppStrings.dash,
-                  style: f16BoldPrimary.copyWith(fontSize: 16),
+                  style: f16BoldPrimary.copyWith(fontSize: 12),
                 ),
               ],
             ),
@@ -413,12 +430,15 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.greyLight),
+          border: Border.all(
+            color: AppColors.grey.withOpacity(0.3),
+            width: 0.5,
+          ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 6,
-              offset: const Offset(0, 3),
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
             ),
           ],
         ),
@@ -432,12 +452,12 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
               ),
               child: Image.network(
                 imageUrl,
-                height: 70,
+                height: 60,
                 width: double.infinity,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return Container(
-                    height: 70,
+                    height: 60,
                     color: AppColors.greyLight,
                     alignment: Alignment.center,
                     child: const Icon(Icons.image_not_supported,
@@ -448,7 +468,7 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
             ),
 
             Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -569,14 +589,36 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
                         ),
                       );
                     },
-                    child: Text(
-                      firstVariant != null
-                          ? "${firstVariant.label ?? ''} • ${firstVariant.price?.toINRCurrency() ?? ''}"
-                          : AppStrings.dash,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: f12RegularGrey,
-                    ),
+                    child: firstVariant != null
+                        ? RichText(
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            text: TextSpan(
+                              style: f12BoldPrimary, // base style
+                              children: [
+                                TextSpan(
+                                  text: firstVariant.label!
+                                      .capitalizeFirstLetter(),
+                                  style: f12RegularGrey,
+                                ),
+                                // const TextSpan(text: " • "),
+                                // TextSpan(
+                                //   text: firstVariant.quantityDesc!
+                                //       .capitalizeFirstLetter(),
+                                //   style: f12RegularGrey,
+                                // ),
+                                const TextSpan(text: " / "),
+                                TextSpan(
+                                    text: firstVariant.price?.toINRCurrency() ??
+                                        '',
+                                    style: f12BoldPrimary),
+                              ],
+                            ),
+                          )
+                        : Text(
+                            AppStrings.dash,
+                            style: f12BoldPrimary,
+                          ),
                   ),
 
                   verticalSpace3,

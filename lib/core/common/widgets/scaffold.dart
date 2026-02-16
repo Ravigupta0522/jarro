@@ -43,6 +43,7 @@ class AppScaffold extends StatelessWidget {
         final isDesktop = constraints.maxWidth >= 700;
 
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: appBar ??
               (isMobile && isShowAppBar
                   ? AppBar(
@@ -79,16 +80,25 @@ class AppScaffold extends StatelessWidget {
                   ))
               : null,
           backgroundColor: backgroundColor,
-          body: SafeArea(
-            child: GestureDetector(
-              onTap: () => Helpers.hideKeyboard(),
-              child: Row(
-                children: [
-                  (isDesktop && !isUserApp)
-                      ? leftSideWidget ?? const LeftMenuDrawer()
-                      : const SizedBox.shrink(),
-                  Expanded(child: body),
-                ],
+          body: NotificationListener<ScrollNotification>(
+            onNotification: (scrollNotification) {
+              // Hide keyboard when user starts scrolling
+              if (scrollNotification is ScrollStartNotification) {
+                Helpers.hideKeyboard();
+              }
+              return false;
+            },
+            child: SafeArea(
+              child: GestureDetector(
+                onTap: () => Helpers.hideKeyboard(),
+                child: Row(
+                  children: [
+                    (isDesktop && !isUserApp)
+                        ? leftSideWidget ?? const LeftMenuDrawer()
+                        : const SizedBox.shrink(),
+                    Expanded(child: body),
+                  ],
+                ),
               ),
             ),
           ),

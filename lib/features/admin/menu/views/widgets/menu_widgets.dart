@@ -8,6 +8,7 @@ class MenuWidget extends GetView<AppMenuController> {
   MenuWidget({super.key});
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final RxBool _isFilterOpen = false.obs;
 
   // ================= INIT =================
 
@@ -19,6 +20,18 @@ class MenuWidget extends GetView<AppMenuController> {
     });
   }
 
+  void _toggleFilter() {
+    if (Helpers.isMobile) {
+      _scaffoldKey.currentState?.openDrawer();
+    } else {
+      _isFilterOpen.value = !_isFilterOpen.value;
+    }
+  }
+
+  void _closeFilter() {
+    _isFilterOpen.value = false;
+  }
+
   // ================= BUILD =================
 
   @override
@@ -27,12 +40,14 @@ class MenuWidget extends GetView<AppMenuController> {
 
     return Scaffold(
       key: _scaffoldKey,
-      drawer: const MenuFilterDrawer(),
+      drawer: Helpers.isMobile ? const MenuFilterDrawer() : null,
       backgroundColor: AppColors.white,
       body: Column(
         children: [
           _buildHeader(),
-          _buildBody(),
+          Expanded(
+            child: Helpers.isDesktop ? _buildDesktopBody() : _buildMobileBody(),
+          ),
         ],
       ),
     );
@@ -46,9 +61,53 @@ class MenuWidget extends GetView<AppMenuController> {
         : const SizedBox.shrink();
   }
 
-  // ================= BODY =================
+  // ================= DESKTOP BODY WITH SLIDING FILTER =================
 
-  Widget _buildBody() {
+  Widget _buildDesktopBody() {
+    return Obx(() {
+      return Stack(
+        children: [
+          // Main Content
+          _buildMainContent(),
+
+          // Barrier (when filter is open) - BEHIND filter panel
+          if (_isFilterOpen.value)
+            Positioned.fill(
+              child: GestureDetector(
+                onTap: _closeFilter,
+                child: Container(
+                  color: Colors.black.withOpacity(0.3),
+                ),
+              ),
+            ),
+
+          // Filter Panel (slides from left) - ON TOP of barrier
+          AnimatedPositioned(
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+            left: _isFilterOpen.value ? 0 : -400,
+            top: 0,
+            bottom: 0,
+            width: 400,
+            child: Material(
+              elevation: 8,
+              child: MenuFilterDrawer(onClose: _closeFilter),
+            ),
+          ),
+        ],
+      );
+    });
+  }
+
+  // ================= MOBILE BODY =================
+
+  Widget _buildMobileBody() {
+    return _buildMainContent();
+  }
+
+  // ================= MAIN CONTENT =================
+
+  Widget _buildMainContent() {
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -111,45 +170,8 @@ class MenuWidget extends GetView<AppMenuController> {
         return const SizedBox.shrink();
       }
 
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (!Helpers.isMobile) ...[
-            _buildAvailabilityFilter(),
-            verticalSpace10,
-          ],
-          _buildCategoryFilterRow(),
-        ],
-      );
+      return _buildCategoryFilterRow();
     });
-  }
-
-  Widget _buildAvailabilityFilter() {
-    return Row(
-      children: [
-        const Text("Availability: ", style: f14SemiboldBlack),
-        horizontalSpace10,
-        _filterChip(AppStrings.all, controller.selectedAvailability.isEmpty,
-            onTap: () {
-          controller.selectedAvailability.clear();
-          controller.applyFilters(showLoader: false);
-        }),
-        horizontalSpace8,
-        _filterChip(AppStrings.available,
-            controller.selectedAvailability.contains(AppStrings.available),
-            onTap: () {
-          controller.toggleAvailability(AppStrings.available);
-          controller.applyFilters(showLoader: false);
-        }),
-        horizontalSpace8,
-        _filterChip(AppStrings.unavailable,
-            controller.selectedAvailability.contains(AppStrings.unavailable),
-            onTap: () {
-          controller.toggleAvailability(AppStrings.unavailable);
-          controller.applyFilters(showLoader: false);
-        }),
-      ],
-    );
   }
 
   Widget _buildCategoryFilterRow() {
@@ -169,7 +191,7 @@ class MenuWidget extends GetView<AppMenuController> {
             },
           ),
           horizontalSpace8,
-          if (Helpers.isMobile) _buildMobileFilterButton(),
+          _buildFilterButton(),
           ...controller.categories.map((cat) {
             final isSelected = controller.selectedCategories.contains(cat);
             return Padding(
@@ -190,9 +212,9 @@ class MenuWidget extends GetView<AppMenuController> {
     );
   }
 
-  Widget _buildMobileFilterButton() {
+  Widget _buildFilterButton() {
     return InkWell(
-      onTap: () => _scaffoldKey.currentState?.openDrawer(),
+      onTap: _toggleFilter,
       child: Container(
         height: 36,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -268,14 +290,31 @@ class MenuWidget extends GetView<AppMenuController> {
 
       return LayoutBuilder(
         builder: (context, constraints) {
-          final screenWidth = Get.width;
+          // Account for the horizontal padding (18px on each side = 36px total)
+          final availableWidth = constraints.maxWidth;
           const spacing = 8.0;
+          const horizontalPadding = 36.0; // 18px on each side
 
-          int cardCount = Helpers.isMobile ? 2 : (screenWidth / 280).floor();
+          int cardCount;
+          if (Helpers.isMobile) {
+            // For mobile, calculate based on available width
+            // Minimum card width of 140px for mobile
+            const minCardWidth = 140.0;
+            cardCount =
+                ((availableWidth + spacing) / (minCardWidth + spacing)).floor();
+            // Ensure at least 2 and at most 3 cards per row on mobile
+            cardCount = cardCount.clamp(2, 3);
+          } else {
+            // For desktop, use 280px minimum width
+            cardCount =
+                ((Get.width - horizontalPadding + spacing) / (280 + spacing))
+                    .floor();
+          }
+
           cardCount = cardCount > 0 ? cardCount : 1;
 
           final cardWidth =
-              (screenWidth - (spacing * (cardCount - 1))) / cardCount;
+              (availableWidth - (spacing * (cardCount - 1))) / cardCount;
 
           return SingleChildScrollView(
             child: Wrap(

@@ -28,7 +28,7 @@ class TableCardWidget extends GetWidget<TablesController> {
             transform: isHovered
                 ? (Matrix4.identity()..translate(0.0, -5.0, 0.0))
                 : Matrix4.identity(),
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
               color: AppColors.white,
               borderRadius: BorderRadius.circular(16),
@@ -64,7 +64,7 @@ class TableCardWidget extends GetWidget<TablesController> {
       children: [
         _buildTableIcon(latestTable),
         horizontalSpace12,
-        Text(latestTable.tableNumber ?? '', style: f18BoldBlack),
+        Text(latestTable.tableNumber ?? '', style: f16BoldBlack),
         const Spacer(),
         _buildStatusDropdown(),
       ],
@@ -74,7 +74,7 @@ class TableCardWidget extends GetWidget<TablesController> {
   Widget _buildTableIcon(TableModel latestTable) {
     final color = OrderStatusX.tableStatusColor(latestTable.status ?? '');
     return Container(
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: color.withOpacity(0.15),
         borderRadius: BorderRadius.circular(10),
@@ -749,8 +749,8 @@ class TableCardWidget extends GetWidget<TablesController> {
       return IntrinsicWidth(
         child: Container(
           padding: EdgeInsets.symmetric(
-            horizontal: isMobile ? 4 : 12,
-            vertical: 6,
+            horizontal: isMobile ? 4 : 8,
+            vertical: 4,
           ),
           decoration: BoxDecoration(
             color: OrderStatusX.tableStatusColor(latestTable.status ?? ''),
@@ -782,7 +782,6 @@ class TableCardWidget extends GetWidget<TablesController> {
                               style: f12RegularWhite.copyWith(
                                   fontWeight: FontWeight.w600),
                             ),
-                            const SizedBox(width: 2),
                           ],
                         );
                       }).toList();
@@ -793,14 +792,11 @@ class TableCardWidget extends GetWidget<TablesController> {
                   .map(
                     (status) => DropdownMenuItem(
                       value: status.toLowerCase(),
-                      child: SizedBox(
-                        width: 150,
-                        child: Text(
-                          status.capitalizeFirst ?? status,
-                          style: f14RegularWhite,
-                          maxLines: 1,
-                          overflow: TextOverflow.visible,
-                        ),
+                      child: Text(
+                        status.capitalizeFirst ?? status,
+                        style: f14RegularWhite,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   )

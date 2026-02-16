@@ -2,7 +2,9 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 
 class MenuFilterDrawer extends GetView<AppMenuController> {
-  const MenuFilterDrawer({super.key});
+  final VoidCallback? onClose;
+
+  const MenuFilterDrawer({super.key, this.onClose});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +31,10 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
                   style: f18BoldBlack,
                 ),
                 IconButton(
-                  onPressed: () => Get.back(),
+                  onPressed: () {
+                    onClose?.call();
+                    Get.back();
+                  },
                   icon: const Icon(Icons.close, color: AppColors.black),
                 ),
               ],
@@ -114,6 +119,7 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
                   child: OutlinedButton(
                     onPressed: () {
                       controller.clearAllFilters();
+                      onClose?.call();
                       Get.back();
                     },
                     style: OutlinedButton.styleFrom(
@@ -136,6 +142,7 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
                   child: ElevatedButton(
                     onPressed: () {
                       controller.applyFilters();
+                      onClose?.call();
                       Get.back();
                     },
                     style: ElevatedButton.styleFrom(

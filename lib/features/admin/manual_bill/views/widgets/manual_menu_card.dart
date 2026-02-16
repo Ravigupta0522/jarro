@@ -105,6 +105,7 @@ class ManualMenuCard extends StatelessWidget {
                         item: item,
                         controller: controller,
                         qty: qty,
+                        selectedVariant: selectedVariant,
                       ),
                     ],
                   ),

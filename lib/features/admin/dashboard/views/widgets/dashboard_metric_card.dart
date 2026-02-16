@@ -26,25 +26,37 @@ class DashboardMetricCard extends StatelessWidget {
         return SizedBox(
           width: width,
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            constraints: const BoxConstraints(minHeight: 80),
-            padding: const EdgeInsets.all(12),
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+            transform: isHovered
+                ? (Matrix4.identity()..translate(0.0, -4.0, 0.0))
+                : Matrix4.identity(),
+            constraints: const BoxConstraints(minHeight: 100),
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(10),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Colors.white,
+                  color.withOpacity(0.02),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: isHovered
-                    ? color.withOpacity(0.5)
-                    : Colors.grey.withOpacity(0.2),
-                width: 1.5,
+                    ? color.withOpacity(0.4)
+                    : Colors.grey.withOpacity(0.15),
+                width: isHovered ? 2 : 1,
               ),
               boxShadow: [
                 BoxShadow(
                   color: isHovered
-                      ? color.withOpacity(0.05)
-                      : const Color.fromRGBO(0, 0, 0, 0.01),
-                  blurRadius: isHovered ? 8 : 2,
-                  offset: const Offset(0, 2),
+                      ? color.withOpacity(0.15)
+                      : Colors.black.withOpacity(0.04),
+                  blurRadius: isHovered ? 16 : 8,
+                  offset: Offset(0, isHovered ? 8 : 4),
+                  spreadRadius: isHovered ? 2 : 0,
                 ),
               ],
             ),
@@ -61,32 +73,56 @@ class DashboardMetricCard extends StatelessWidget {
                         title,
                         style: f14RegularGrey.copyWith(
                           color: AppColors.textSecondary,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.w600,
                           fontSize: 13,
+                          letterSpacing: 0.3,
                         ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 8),
                       Text(
                         value,
-                        style: f20BoldBlack.copyWith(fontSize: 22),
+                        style: f20BoldBlack.copyWith(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.black,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
-                Container(
-                  width: 40,
-                  height: 40,
+                const SizedBox(width: 12),
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  width: isHovered ? 56 : 52,
+                  height: isHovered ? 56 : 52,
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(10),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        color.withOpacity(0.9),
+                        color,
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(14),
+                    boxShadow: [
+                      BoxShadow(
+                        color: color.withOpacity(0.3),
+                        blurRadius: isHovered ? 12 : 8,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
                   ),
                   child: Center(
-                    child: Icon(icon, color: color, size: 20),
+                    child: Icon(
+                      icon,
+                      color: Colors.white,
+                      size: isHovered ? 28 : 26,
+                    ),
                   ),
                 ),
               ],

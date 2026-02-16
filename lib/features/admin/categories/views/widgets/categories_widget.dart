@@ -37,14 +37,6 @@ class CategoriesWidget extends GetView<CategoriesController> {
                               index: 0,
                               child: LayoutBuilder(
                                   builder: (context, constraints) {
-                                // Logic: < 750 -> 1 column (Mobile)
-                                // >= 750 -> Fixed card width 280 to allow auto-wrapping (2 cols, 3 cols etc)
-
-                                final double cardWidth =
-                                    constraints.maxWidth < 750
-                                        ? constraints.maxWidth
-                                        : 280;
-
                                 return Align(
                                   alignment: Alignment.topLeft,
                                   child: Wrap(
@@ -54,8 +46,9 @@ class CategoriesWidget extends GetView<CategoriesController> {
                                     children: controller.categories
                                         .map((e) => CategoryCardWidget(
                                               key: ValueKey(e.id),
-                                              width: cardWidth,
                                               category: e,
+                                              width:
+                                                  Helpers.isDesktop ? 130 : 120,
                                             ))
                                         .toList(),
                                   ),
