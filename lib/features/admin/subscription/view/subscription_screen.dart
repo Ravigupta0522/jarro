@@ -328,30 +328,28 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
     return HoverWidget(
       builder: (isHovered) {
         return AnimatedContainer(
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeInOut,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
           transform: isHovered && !widget.isActive
-              ? (Matrix4.identity()
-                ..translate(0.0, -10.0, 0.0)
-                ..scale(1.02))
+              ? (Matrix4.identity()..translate(0.0, -5.0, 0.0))
               : Matrix4.identity(),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: widget.isActive
-                  ? AppColors.successGreen
-                  : (isHovered ? planColor : AppColors.primary),
-              width: widget.isActive ? 3 : (isHovered ? 2 : 1),
-            ),
+            border: widget.isActive
+                ? Border.all(color: AppColors.successGreen, width: 1.5)
+                : (isHovered ? Border.all(color: planColor, width: 1.5) : null),
             boxShadow: [
               BoxShadow(
                 color: isHovered && !widget.isActive
-                    ? planColor.withOpacity(0.3)
-                    : Colors.black.withOpacity(0.08),
-                blurRadius: isHovered && !widget.isActive ? 24 : 12,
-                offset: Offset(0, isHovered && !widget.isActive ? 12 : 6),
+                    ? planColor.withOpacity(0.1)
+                    : Colors.black12,
+                blurRadius: isHovered && !widget.isActive ? 12 : 4,
+                spreadRadius: isHovered && !widget.isActive ? 2 : 1,
+                offset: isHovered && !widget.isActive
+                    ? const Offset(0, 8)
+                    : const Offset(0, 0),
               ),
             ],
           ),

@@ -21,9 +21,9 @@ class ActionCardsWidget extends StatelessWidget {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           crossAxisCount: crossAxisCount,
-          mainAxisSpacing: isMobile ? 12 : 20,
-          crossAxisSpacing: isMobile ? 12 : 20,
-          childAspectRatio: isMobile ? 2.5 : 2.5,
+          mainAxisSpacing: isMobile ? 5 : 20,
+          crossAxisSpacing: isMobile ? 5 : 20,
+          childAspectRatio: isMobile ? 1.8 : 2.5,
           children: [
             isMobile
                 ? MobileSettingsActionCard(

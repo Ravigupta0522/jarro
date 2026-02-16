@@ -45,7 +45,9 @@ class LanguageToggleWidget extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'language'.tr,
+                    'language'.tr, maxLines: 1, // ✅ only one line
+                    softWrap: false, // ✅ prevent wrapping
+                    overflow: TextOverflow.ellipsis,
                     style: f14BoldWhite,
                   ),
                   const SizedBox(height: 2),
