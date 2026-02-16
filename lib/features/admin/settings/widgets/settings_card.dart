@@ -51,14 +51,14 @@ class _SettingsCardState extends State<SettingsCard> {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: _isHovering
-                ? (widget.hoverColor ?? AppColors.primary)
-                : (widget.borderColor ?? AppColors.primary),
+                ? (widget.hoverColor ?? Colors.grey.shade400)
+                : (widget.borderColor ?? Colors.grey.shade400),
             width: _isHovering ? 2.0 : (widget.borderWidth ?? 1.0),
           ),
           boxShadow: [
             BoxShadow(
               color: _isHovering
-                  ? (widget.hoverColor ?? AppColors.primary).withOpacity(0.2)
+                  ? (widget.hoverColor ?? Colors.grey.shade400).withOpacity(0.2)
                   : AppColors.black.withOpacity(0.05),
               blurRadius: _isHovering ? 30 : 20,
               offset: Offset(0, _isHovering ? 15 : 10),

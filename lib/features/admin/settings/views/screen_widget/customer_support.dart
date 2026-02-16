@@ -16,32 +16,6 @@ class AdminSupportScreen extends StatelessWidget {
 
     return AppScaffold(
       backgroundColor: AppColors.white,
-      appBar: !isDesktop
-          ? AppBar(
-              backgroundColor: AppColors.white,
-              elevation: 0,
-              leading: IconButton(
-                onPressed: () => Get.back(),
-                icon: const Icon(Icons.arrow_back, color: AppColors.primary),
-              ),
-              title: const Text(
-                AppStrings.settingsHeader,
-                style: f16BoldGrey,
-              ),
-              centerTitle: true,
-              actions: [
-                Padding(
-                  padding: const EdgeInsets.only(right: 16),
-                  child: CircleAvatar(
-                    radius: 16,
-                    backgroundColor: AppColors.primary.withOpacity(0.1),
-                    child: const Icon(Icons.person,
-                        color: AppColors.primary, size: 20),
-                  ),
-                ),
-              ],
-            )
-          : null,
       body: LayoutBuilder(builder: (context, constraints) {
         return Column(
           children: [
