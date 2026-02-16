@@ -30,11 +30,7 @@ class AppScaffold extends StatelessWidget {
     isUserApp = Get.find<DashboardController>().prmData != null;
     final currentRoute = Get.currentRoute.split('?').first;
 
-    final isMainRoute = AppConstants.mainRoutes.any((route) {
-      return currentRoute == route ||
-          currentRoute.contains(route) ||
-          (route != '/' && route != '/home' && currentRoute.endsWith(route));
-    });
+    final isMainRoute = AppConstants.mainRoutes.contains(currentRoute);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -52,8 +48,8 @@ class AppScaffold extends StatelessWidget {
                       elevation: 2,
                       shadowColor: Colors.black.withOpacity(0.1),
                       iconTheme: const IconThemeData(color: AppColors.primary),
-                      automaticallyImplyLeading: isUserApp || !isMainRoute,
-                      leading: (!isUserApp && isMainRoute)
+                      automaticallyImplyLeading: isUserApp,
+                      leading: (!isUserApp)
                           ? Builder(
                               builder: (context) => IconButton(
                                 icon: const Icon(Icons.menu),

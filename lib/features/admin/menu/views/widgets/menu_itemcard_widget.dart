@@ -615,7 +615,7 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
                               ],
                             ),
                           )
-                        : Text(
+                        : const Text(
                             AppStrings.dash,
                             style: f12BoldPrimary,
                           ),
