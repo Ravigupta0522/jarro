@@ -37,7 +37,7 @@ class MenuCardVariantSelector extends StatelessWidget {
             initialValue: selectedVariant,
             offset: const Offset(0, 4),
             onSelected: (variant) {
-              controller.addOrIncrementVariant(item, variant);
+              controller.setActiveVariant(item, variant);
             },
             itemBuilder: (context) {
               return item.variants!.map((variant) {
@@ -128,12 +128,15 @@ class MenuCardVariantSelector extends StatelessWidget {
             "₹$price",
             style: f12BoldPrimary,
           ),
-          const Text(" / ", style: f10RegularGrey),
+          const Text(" • ", style: f12RegularGrey),
           Flexible(
             child: Text(
               selectedVariant?.label!.capitalizeFirstLetter() ??
                   AppStrings.empty,
-              style: f10RegularGrey,
+              style: f12RegularBlack.copyWith(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

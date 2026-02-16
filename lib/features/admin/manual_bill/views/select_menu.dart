@@ -1,7 +1,7 @@
 import 'package:vfoods/core/common/widgets/filter_chip_widget.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 import 'package:vfoods/core/helpers/exports.dart';
-import 'package:vfoods/features/admin/manual_bill/views/mobile_cart.dart';
+import 'package:vfoods/features/admin/manual_bill/views/widgets/mobile_view_cart_bar.dart';
 import 'package:vfoods/features/admin/manual_bill/views/desktop_cart.dart';
 import 'package:vfoods/features/admin/manual_bill/views/widgets/manual_menu_card.dart';
 
@@ -38,13 +38,8 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
               ),
             ],
           ),
-          floatingActionButton: Helpers.isMobile
-              ? FloatingActionButton(
-                  child: const Icon(Icons.shopping_cart_rounded),
-                  onPressed: () {
-                    Get.to(() => const MobileCartScreen());
-                  })
-              : const SizedBox());
+          bottomNavigationBar:
+              Helpers.isMobile ? const MobileViewCartBar() : null);
     });
   }
 
@@ -137,18 +132,16 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
         return const Center(child: Text(AppStrings.noItemFound));
       }
 
-      final cardWidth = Helpers.isMobile
-          ? (Helpers.width - 48) / 2 // 16*3 spacing/padding
-          : 180.0;
+      final cardWidth = Helpers.isMobile ? (Helpers.width - 48) / 2 : 150.0;
 
       return SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: SizedBox(
           width: double.infinity,
           child: Wrap(
             alignment: WrapAlignment.start,
-            spacing: 16,
-            runSpacing: 16,
+            spacing: 12,
+            runSpacing: 12,
             children: controller.menuList.map((item) {
               return ManualMenuCard(
                   item: item, controller: controller, width: cardWidth);

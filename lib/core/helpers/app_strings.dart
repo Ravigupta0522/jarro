@@ -532,7 +532,7 @@ class AppStrings {
       "Please add your QR code and UPI ID for receiving payments.";
   static const qrScreenSubHeader =
       "Upload QR code and configure payment details";
-  static const uploadQrAndUpiId = "Upload QR & UPI ID For Payments";
+  static const uploadQrAndUpiId = "Add QR & UPI ID";
   static const upiId = "UPI ID";
   static const qrImage = "Upload your QR Image*";
   static const enterUpiId = "Enter your UPI ID";

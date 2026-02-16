@@ -39,6 +39,10 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                   ),
                   Expanded(
                     child: Obx(() {
+                      if (controller.loading.value) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+
                       if (controller.tableList.isEmpty) {
                         return const Center(
                             child: Text(AppStrings.noTablesFound));

@@ -30,11 +30,7 @@ class AppScaffold extends StatelessWidget {
     isUserApp = Get.find<DashboardController>().prmData != null;
     final currentRoute = Get.currentRoute.split('?').first;
 
-    final isMainRoute = AppConstants.mainRoutes.any((route) {
-      return currentRoute == route ||
-          currentRoute.contains(route) ||
-          (route != '/' && route != '/home' && currentRoute.endsWith(route));
-    });
+    final isMainRoute = AppConstants.mainRoutes.contains(currentRoute);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -43,6 +39,7 @@ class AppScaffold extends StatelessWidget {
         final isDesktop = constraints.maxWidth >= 700;
 
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: appBar ??
               (isMobile && isShowAppBar
                   ? AppBar(
@@ -51,8 +48,8 @@ class AppScaffold extends StatelessWidget {
                       elevation: 2,
                       shadowColor: Colors.black.withOpacity(0.1),
                       iconTheme: const IconThemeData(color: AppColors.primary),
-                      automaticallyImplyLeading: isUserApp || !isMainRoute,
-                      leading: (!isUserApp && isMainRoute)
+                      automaticallyImplyLeading: isUserApp,
+                      leading: (!isUserApp)
                           ? Builder(
                               builder: (context) => IconButton(
                                 icon: const Icon(Icons.menu),
@@ -79,16 +76,25 @@ class AppScaffold extends StatelessWidget {
                   ))
               : null,
           backgroundColor: backgroundColor,
-          body: SafeArea(
-            child: GestureDetector(
-              onTap: () => Helpers.hideKeyboard(),
-              child: Row(
-                children: [
-                  (isDesktop && !isUserApp)
-                      ? leftSideWidget ?? const LeftMenuDrawer()
-                      : const SizedBox.shrink(),
-                  Expanded(child: body),
-                ],
+          body: NotificationListener<ScrollNotification>(
+            onNotification: (scrollNotification) {
+              // Hide keyboard when user starts scrolling
+              if (scrollNotification is ScrollStartNotification) {
+                Helpers.hideKeyboard();
+              }
+              return false;
+            },
+            child: SafeArea(
+              child: GestureDetector(
+                onTap: () => Helpers.hideKeyboard(),
+                child: Row(
+                  children: [
+                    (isDesktop && !isUserApp)
+                        ? leftSideWidget ?? const LeftMenuDrawer()
+                        : const SizedBox.shrink(),
+                    Expanded(child: body),
+                  ],
+                ),
               ),
             ),
           ),

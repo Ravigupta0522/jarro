@@ -76,7 +76,7 @@ class ManualTableCard extends StatelessWidget {
                   children: [
                     verticalSpace4,
                     Text(
-                      table.tableNumber ?? AppStrings.table,
+                      table.tableNumber!.capitalizeFirstLetter(),
                       style: f20BoldBlack,
                     ),
                     verticalSpace8,

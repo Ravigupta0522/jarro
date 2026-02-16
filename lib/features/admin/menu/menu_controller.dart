@@ -30,9 +30,49 @@ class AppMenuController extends GetxController {
   TextEditingController descriptionCtrl = TextEditingController();
   RxBool isEditMode = false.obs;
   RxString screenTitle = AppStrings.addMenu.obs;
+
+  // Filter States
+  RxString selectedFilterType = 'Category'.obs;
+  RxList<Category> selectedCategories = <Category>[].obs;
+  RxList<String> selectedAvailability = <String>[].obs;
+  RxList<String> selectedPriceRanges = <String>[].obs;
+  RxList<String> selectedRatings = <String>[].obs;
+  RxList<String> selectedPrepTimes = <String>[].obs;
+
+  // Deprecated usage support (will be removed after UI update)
   Rx<Category?> filterCategory = Rx<Category?>(null);
   RxString filterAvailability = ''.obs;
+
   RxList<MenuItem> filteredMenuList = RxList<MenuItem>();
+
+  final List<String> filterTypes = [
+    'Category',
+    'Availability',
+    'Price',
+    'Rating',
+    'Preparation Time'
+  ];
+
+  final List<String> priceOptions = [
+    'Below ₹100',
+    '₹100 - ₹300',
+    '₹300 - ₹500',
+    'Above ₹500'
+  ];
+
+  final List<String> ratingOptions = [
+    '4.5 ★ & above',
+    '4.0 ★ & above',
+    '3.0 ★ & above',
+    '2.0 ★ & above',
+  ];
+
+  final List<String> prepTimeOptions = [
+    'Under 15 mins',
+    '15 - 30 mins',
+    '30 - 45 mins',
+    'Above 45 mins'
+  ];
 
   // ------------------- Helpers -------------------
   Future<dio.MultipartFile> toMultipartFile(PlatformFile file) async {
@@ -54,16 +94,30 @@ class AppMenuController extends GetxController {
   // ------------------- Menu CRUD -------------------
   void getMenuList({bool showLoader = true}) async {
     try {
+      loading(true);
       if (showLoader) {
         Helpers.showLoading();
       }
 
-      final categoryId = filterCategory.value?.id;
-      final availability = filterAvailability.value == AppStrings.available
-          ? true
-          : filterAvailability.value == AppStrings.unavailable
-              ? false
-              : null;
+      // Handle Category Filter (send comma-separated IDs if multiple selected, or single ID)
+      String? categoryId;
+      if (selectedCategories.isNotEmpty) {
+        categoryId = selectedCategories.map((e) => e.id).join(',');
+      } else if (filterCategory.value != null) {
+        categoryId = filterCategory.value!.id;
+      }
+
+      // Handle Availability Filter
+      bool? availability;
+      if (selectedAvailability.contains(AppStrings.available) &&
+          !selectedAvailability.contains(AppStrings.unavailable)) {
+        availability = true;
+      } else if (selectedAvailability.contains(AppStrings.unavailable) &&
+          !selectedAvailability.contains(AppStrings.available)) {
+        availability = false;
+      } else if (filterAvailability.value.isNotEmpty) {
+        availability = filterAvailability.value == AppStrings.available;
+      }
 
       var res = await apiService.getMenuList(
         page: currentPage(),
@@ -73,19 +127,57 @@ class AppMenuController extends GetxController {
         query: searchQuery(),
       );
 
-      menuList.assignAll(res.menuItems ?? []);
-      filteredMenuList.assignAll(res.menuItems ?? []);
+      var items = res.menuItems ?? [];
+
+      // Client-side filtering for Price
+      if (selectedPriceRanges.isNotEmpty) {
+        items = items.where((item) {
+          double price = 0.0;
+          if (item.variants != null && item.variants!.isNotEmpty) {
+            price = item.variants!.first.price ?? 0.0;
+          }
+          return selectedPriceRanges.any((range) {
+            if (range == 'Below ₹100') return price < 100;
+            if (range == '₹100 - ₹300') return price >= 100 && price <= 300;
+            if (range == '₹300 - ₹500') return price >= 300 && price <= 500;
+            if (range == 'Above ₹500') return price > 500;
+            return false;
+          });
+        }).toList();
+      }
+
+      // Client-side filtering for Prep Time
+      if (selectedPrepTimes.isNotEmpty) {
+        items = items.where((item) {
+          int time = item.preparationTime ?? 0;
+          return selectedPrepTimes.any((range) {
+            if (range == 'Under 15 mins') return time < 15;
+            if (range == '15 - 30 mins') return time >= 15 && time <= 30;
+            if (range == '30 - 45 mins') return time >= 30 && time <= 45;
+            if (range == 'Above 45 mins') return time > 45;
+            return false;
+          });
+        }).toList();
+      }
+
+      menuList.assignAll(items);
+      filteredMenuList.assignAll(items);
       totalItem(res.totalItems ?? 0);
       totalPage(res.totalPages ?? 0);
       currentPage(res.page ?? 1);
 
       // Update totalMenuItemCount for "All" chip when no filters are applied
-      if (categoryId == null && availability == null && searchQuery().isEmpty) {
+      if (categoryId == null &&
+          availability == null &&
+          searchQuery().isEmpty &&
+          selectedPriceRanges.isEmpty &&
+          selectedPrepTimes.isEmpty) {
         totalMenuItemCount(res.totalItems ?? 0);
       }
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
+      loading(false);
       if (showLoader) {
         Helpers.dismissLoadingWidget();
       }
@@ -269,9 +361,61 @@ class AppMenuController extends GetxController {
     Get.to(() => const AddMenuScreen());
   }
 
-  void applyFilters({bool showLoader = true}) async {
+  void applyFilters({bool showLoader = false}) async {
     currentPage(1); // Reset to first page when applying new filters
     getMenuList(showLoader: showLoader);
+  }
+
+  void clearAllFilters() {
+    selectedCategories.clear();
+    selectedAvailability.clear();
+    selectedPriceRanges.clear();
+    selectedRatings.clear();
+    selectedPrepTimes.clear();
+    selectedFilterType.value = 'Category';
+    filterCategory.value = null;
+    filterAvailability.value = '';
+    applyFilters(showLoader: false);
+  }
+
+  void toggleCategory(Category category) {
+    if (selectedCategories.contains(category)) {
+      selectedCategories.remove(category);
+    } else {
+      selectedCategories.add(category);
+    }
+  }
+
+  void toggleAvailability(String option) {
+    if (selectedAvailability.contains(option)) {
+      selectedAvailability.remove(option);
+    } else {
+      selectedAvailability.add(option);
+    }
+  }
+
+  void togglePrice(String option) {
+    if (selectedPriceRanges.contains(option)) {
+      selectedPriceRanges.remove(option);
+    } else {
+      selectedPriceRanges.add(option);
+    }
+  }
+
+  void toggleRating(String option) {
+    if (selectedRatings.contains(option)) {
+      selectedRatings.remove(option);
+    } else {
+      selectedRatings.add(option);
+    }
+  }
+
+  void togglePrepTime(String option) {
+    if (selectedPrepTimes.contains(option)) {
+      selectedPrepTimes.remove(option);
+    } else {
+      selectedPrepTimes.add(option);
+    }
   }
 
   void getCategoryList({bool showLoader = false}) async {
@@ -305,11 +449,11 @@ class AppMenuController extends GetxController {
     searchQuery(value);
     currentPage(1);
     if (searchQuery().length > 2 || searchQuery().isEmpty) {
-      applyFilters();
+      getMenuList(showLoader: false);
     }
   }
 
-  Future<void> toggleAvailability(MenuItem menu) async {
+  Future<void> updateMenuAvailability(MenuItem menu) async {
     final index = menuList.indexWhere((m) => m.id == menu.id);
     if (index == -1) return;
 
@@ -334,6 +478,11 @@ class AppMenuController extends GetxController {
     filterCategory.value = null;
     filterAvailability.value = '';
     searchQuery.value = '';
+    selectedCategories.clear();
+    selectedAvailability.clear();
+    selectedPriceRanges.clear();
+    selectedRatings.clear();
+    selectedPrepTimes.clear();
   }
 
   void resetController() {

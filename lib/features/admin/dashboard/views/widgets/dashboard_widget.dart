@@ -11,7 +11,7 @@ class DashboardWidget extends GetView<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: const Color(0xFFF8F9FA), // Subtle light grey background
       body: LayoutBuilder(builder: (context, constraints) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -22,22 +22,22 @@ class DashboardWidget extends GetView<DashboardController> {
             Expanded(
               child: SingleChildScrollView(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildSectionTitle(AppStrings.ordersManagement),
-                    Helpers.isDesktop ? verticalSpace8 : verticalSpace5,
+                    Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
                     OrdersMetricsSection(
                         maxWidth: constraints.maxWidth, isDesktop: isDesktop),
-                    Helpers.isDesktop ? verticalSpace20 : verticalSpace15,
+                    Helpers.isDesktop ? verticalSpace24 : verticalSpace20,
                     _buildSectionTitle(AppStrings.inventoryManagement),
-                    Helpers.isDesktop ? verticalSpace8 : verticalSpace5,
+                    Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
                     InventoryMetricsSection(
                         maxWidth: constraints.maxWidth, isDesktop: isDesktop),
-                    Helpers.isDesktop ? verticalSpace20 : verticalSpace15,
+                    Helpers.isDesktop ? verticalSpace24 : verticalSpace20,
                     _buildSectionTitle(AppStrings.salesSummary),
-                    Helpers.isDesktop ? verticalSpace8 : verticalSpace5,
+                    Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
                     _buildSalesAndTopItemsSection(
                         constraints.maxWidth, context),
                   ],
@@ -51,9 +51,33 @@ class DashboardWidget extends GetView<DashboardController> {
   }
 
   Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: f16BoldBlack,
+    return Row(
+      children: [
+        Container(
+          width: 4,
+          height: 24,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                AppColors.primary,
+                AppColors.primary.withOpacity(0.7),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Text(
+          title,
+          style: f16BoldBlack.copyWith(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.3,
+          ),
+        ),
+      ],
     );
   }
 

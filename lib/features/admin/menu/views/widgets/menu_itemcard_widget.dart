@@ -1,4 +1,3 @@
-import 'package:readmore/readmore.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import '../../../../../core/helpers/exports.dart';
@@ -9,59 +8,61 @@ class MenuItemCard extends GetView<AppMenuController> {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      if (Helpers.isDesktop) {
+        return _buildDesktop(context);
+      } else {
+        return MobileMenuItemCard(menuItem);
+      }
+    });
+  }
+
+  Widget _buildDesktop(BuildContext context) {
     return HoverWidget(builder: (isHovered) {
-      return AnimatedShimmer(
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-          transform: isHovered
-              ? (Matrix4.identity()..translate(0.0, -5.0, 0.0))
-              : Matrix4.identity(),
-          width: 270,
-          margin: const EdgeInsets.all(5),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(10),
-            boxShadow: [
-              BoxShadow(
-                color: isHovered
-                    ? AppColors.primary.withOpacity(0.1)
-                    : Colors.black12,
-                blurRadius: isHovered ? 12 : 4,
-                spreadRadius: isHovered ? 2 : 1,
-                offset: isHovered ? const Offset(0, 8) : const Offset(0, 0),
-              ),
-            ],
-            border: isHovered
-                ? Border.all(color: AppColors.primary, width: 1.5)
-                : null,
+      return Container(
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: AppColors.grey.withOpacity(0.3),
+            width: 0.5,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              img(),
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    namePriceRow(),
-                    description(),
-                    verticalSpace5,
-                    preprationTime(),
-                    verticalSpace5,
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        itemStatus(menuItem),
-                        editDeleteButton(),
-                      ],
-                    ),
-                  ],
-                ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            img(),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 8,
+                vertical: 6,
               ),
-            ],
-          ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  namePriceRow(),
+                  description(),
+                  verticalSpace3,
+                  preprationTime(),
+                  verticalSpace5,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      itemStatus(menuItem),
+                      editDeleteButton(),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       );
     });
@@ -82,7 +83,7 @@ class MenuItemCard extends GetView<AppMenuController> {
 
   Container img() {
     return Container(
-      height: 150,
+      height: 100,
       decoration: BoxDecoration(
         color: AppColors.greyLight,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
@@ -104,7 +105,7 @@ class MenuItemCard extends GetView<AppMenuController> {
       final isOn = currentItem.isAvailable == true;
 
       return GestureDetector(
-        onTap: () => controller.toggleAvailability(currentItem),
+        onTap: () => controller.updateMenuAvailability(currentItem),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 250),
           width: 60,
@@ -179,16 +180,11 @@ class MenuItemCard extends GetView<AppMenuController> {
   }
 
   Widget description() {
-    return ReadMoreText(
+    return Text(
       (menuItem.description ?? '').toTitleCase(),
-      trimLines: 2,
-      colorClickableText: AppColors.primary,
-      trimMode: TrimMode.Line,
-      trimCollapsedText: AppStrings.seeMore,
-      trimExpandedText: AppStrings.showLess,
-      style: f14RegularGrey,
-      moreStyle: f14RegularGrey,
-      lessStyle: f14RegularGrey,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: f12RegularGrey.copyWith(height: 1.2),
     );
   }
 
@@ -201,7 +197,7 @@ class MenuItemCard extends GetView<AppMenuController> {
         Expanded(
           child: ExpandableNameText(
             text: (menuItem.name ?? '').toTitleCase(),
-            style: f16BoldBlack,
+            style: f14BoldBlack,
           ),
         ),
         horizontalSpace10,
@@ -209,7 +205,7 @@ class MenuItemCard extends GetView<AppMenuController> {
           onPressed: () {
             Get.dialog(
               FractionallySizedBox(
-                widthFactor: 0.9,
+                widthFactor: 0.5,
                 child: AlertDialog(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
@@ -310,11 +306,14 @@ class MenuItemCard extends GetView<AppMenuController> {
                   text: firstVariant != null
                       ? "${(firstVariant.label ?? '').toTitleCase()} | "
                       : AppStrings.dash,
-                  style: f16BoldPrimary.copyWith(fontSize: 12),
+                  style: f16BoldPrimary.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.grey600),
                 ),
                 TextSpan(
                   text: firstVariant?.price?.toINRCurrency() ?? AppStrings.dash,
-                  style: f16BoldPrimary.copyWith(fontSize: 16),
+                  style: f16BoldPrimary.copyWith(fontSize: 12),
                 ),
               ],
             ),
@@ -402,5 +401,319 @@ extension StringTitleCase on String {
             ? word
             : '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}')
         .join(' ');
+  }
+}
+
+// MobileMenuItemCard for mobile view
+class MobileMenuItemCard extends GetView<AppMenuController> {
+  final MenuItem menuItem;
+  const MobileMenuItemCard(this.menuItem, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      final currentItem = controller.menuList
+          .firstWhere((m) => m.id == menuItem.id, orElse: () => menuItem);
+
+      final isOn = currentItem.isAvailable == true;
+
+      final firstVariant = menuItem.variants?.isNotEmpty == true
+          ? menuItem.variants!.first
+          : null;
+
+      final imageUrl =
+          (menuItem.imageUrls != null && menuItem.imageUrls!.isNotEmpty)
+              ? menuItem.imageUrls!.first
+              : AppStrings.foodImageUrl;
+
+      return Container(
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: AppColors.grey.withOpacity(0.3),
+            width: 0.5,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            /// IMAGE
+            ClipRRect(
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(14),
+              ),
+              child: Image.network(
+                imageUrl,
+                height: 60,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return Container(
+                    height: 60,
+                    color: AppColors.greyLight,
+                    alignment: Alignment.center,
+                    child: const Icon(Icons.image_not_supported,
+                        color: Colors.grey),
+                  );
+                },
+              ),
+            ),
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  /// NAME
+                  Text(
+                    (menuItem.name ?? '').toTitleCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: f13BoldBlack,
+                  ),
+
+                  verticalSpace3,
+
+                  /// VARIANT + PRICE
+                  GestureDetector(
+                    onTap: () {
+                      Get.dialog(
+                        FractionallySizedBox(
+                          widthFactor: 0.9,
+                          child: AlertDialog(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            title: Text(
+                              (menuItem.name ?? '').toTitleCase(),
+                              style: f16BoldPrimary,
+                            ),
+                            content: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxHeight: Get.height * 0.6,
+                              ),
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: SizedBox(
+                                  width: 600,
+                                  child: SingleChildScrollView(
+                                    child: Table(
+                                      border: TableBorder.all(
+                                          color: AppColors.greyLight),
+                                      columnWidths: const {
+                                        0: FlexColumnWidth(1.5),
+                                        1: FlexColumnWidth(1.5),
+                                        2: FlexColumnWidth(2.5),
+                                      },
+                                      children: [
+                                        const TableRow(
+                                          decoration: BoxDecoration(
+                                              color: AppColors.greyLight),
+                                          children: [
+                                            Padding(
+                                              padding: EdgeInsets.all(8.0),
+                                              child: Text(AppStrings.label,
+                                                  style: f14BoldBlack),
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsets.all(8.0),
+                                              child: Text(
+                                                  AppStrings.keyQuantity,
+                                                  style: f14BoldBlack),
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsets.all(8.0),
+                                              child: Text(AppStrings.price,
+                                                  style: TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.bold)),
+                                            ),
+                                          ],
+                                        ),
+                                        ...?menuItem.variants?.map((variant) {
+                                          return TableRow(
+                                            children: [
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.all(8.0),
+                                                child: Text(
+                                                  (variant.label ?? '')
+                                                      .toTitleCase(),
+                                                  style: f14RegularGrey,
+                                                ),
+                                              ),
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.all(8.0),
+                                                child: Text(
+                                                  (variant.quantityDesc ?? '')
+                                                      .toTitleCase(),
+                                                  style: f14RegularGrey,
+                                                ),
+                                              ),
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.all(8.0),
+                                                child: Text(
+                                                  variant.price != null
+                                                      ? variant.price!
+                                                          .toINRCurrency()
+                                                      : AppStrings.dash,
+                                                  style: f14RegularGrey,
+                                                ),
+                                              ),
+                                            ],
+                                          );
+                                        }),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Get.back(),
+                                child: const Text(AppStrings.close),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                    child: firstVariant != null
+                        ? RichText(
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            text: TextSpan(
+                              style: f12BoldPrimary, // base style
+                              children: [
+                                TextSpan(
+                                  text: firstVariant.label!
+                                      .capitalizeFirstLetter(),
+                                  style: f12RegularGrey,
+                                ),
+                                // const TextSpan(text: " • "),
+                                // TextSpan(
+                                //   text: firstVariant.quantityDesc!
+                                //       .capitalizeFirstLetter(),
+                                //   style: f12RegularGrey,
+                                // ),
+                                const TextSpan(text: " / "),
+                                TextSpan(
+                                    text: firstVariant.price?.toINRCurrency() ??
+                                        '',
+                                    style: f12BoldPrimary),
+                              ],
+                            ),
+                          )
+                        : const Text(
+                            AppStrings.dash,
+                            style: f12BoldPrimary,
+                          ),
+                  ),
+
+                  verticalSpace3,
+
+                  /// DESCRIPTION
+                  Text(
+                    (menuItem.description ?? ''),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: f10RegularGrey,
+                  ),
+
+                  verticalSpace5,
+
+                  /// TIME + TOGGLE
+                  Row(
+                    children: [
+                      const Icon(Icons.timer,
+                          size: 12, color: AppColors.primary),
+                      const SizedBox(width: 3),
+                      Text(
+                        "${menuItem.preparationTime ?? 0}m",
+                        style: f10RegularGrey,
+                      ),
+                    ],
+                  ),
+
+                  verticalSpace6,
+
+                  /// EDIT + DELETE
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      GestureDetector(
+                        onTap: () =>
+                            controller.updateMenuAvailability(currentItem),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          width: 38,
+                          height: 20,
+                          padding: const EdgeInsets.all(2),
+                          decoration: BoxDecoration(
+                            color: isOn ? AppColors.green : AppColors.red,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Align(
+                            alignment: isOn
+                                ? Alignment.centerRight
+                                : Alignment.centerLeft,
+                            child: Container(
+                              width: 14,
+                              height: 14,
+                              decoration: const BoxDecoration(
+                                color: AppColors.white,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              controller.selectedMenu(menuItem);
+                              controller.onEditMenuTap();
+                            },
+                            child: const Icon(Icons.edit,
+                                size: 16, color: AppColors.primary),
+                          ),
+                          const SizedBox(width: 10),
+                          GestureDetector(
+                            onTap: () {
+                              Get.dialog(
+                                ConfirmationDialog(
+                                  onConfirm: () =>
+                                      controller.deleteMenu(menuItem),
+                                  message: AppStrings.deleteConfirmMessage,
+                                ),
+                              );
+                            },
+                            child: const Icon(Icons.delete,
+                                size: 16, color: AppColors.red),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    });
   }
 }

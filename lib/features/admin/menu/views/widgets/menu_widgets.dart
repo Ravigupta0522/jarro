@@ -2,292 +2,145 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/menu/menu_controller.dart';
 import 'package:vfoods/features/admin/menu/views/widgets/add_menu.dart';
 import 'package:vfoods/features/admin/menu/views/widgets/menu_itemcard_widget.dart';
+import 'package:vfoods/features/admin/menu/views/widgets/menu_filter_drawer.dart';
 
 class MenuWidget extends GetView<AppMenuController> {
-  const MenuWidget({super.key});
+  MenuWidget({super.key});
+
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final RxBool _isFilterOpen = false.obs;
+
+  // ================= INIT =================
+
+  void _initData() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.resetFilters();
+      controller.selectedFilterType.value = 'Category';
+      controller.getCategoryList();
+    });
+  }
+
+  void _toggleFilter() {
+    if (Helpers.isMobile) {
+      _scaffoldKey.currentState?.openDrawer();
+    } else {
+      _isFilterOpen.value = !_isFilterOpen.value;
+    }
+  }
+
+  void _closeFilter() {
+    _isFilterOpen.value = false;
+  }
+
+  // ================= BUILD =================
 
   @override
   Widget build(BuildContext context) {
-    // Reset filters and refresh categories when widget is built
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.resetFilters();
-      controller.getCategoryList();
-    });
+    _initData();
 
     return Scaffold(
+      key: _scaffoldKey,
+      drawer: Helpers.isMobile ? const MenuFilterDrawer() : null,
       backgroundColor: AppColors.white,
-      body: LayoutBuilder(builder: (context, constraints) {
-        return Column(
-          children: [
-            Helpers.isDesktop
-                ? const AdminHeaderWidget(showBackButton: false)
-                : const SizedBox.shrink(),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                child: AnimatedShimmer(
-                  child: AnimatedShimmer(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        topActionWidget(),
-                        verticalSpace10,
-                        filterRow(),
-                        verticalSpace10,
-                        Expanded(
-                          child: buildMenuList(),
-                        ),
-                        buildPagination(),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      }),
+      body: Column(
+        children: [
+          _buildHeader(),
+          Expanded(
+            child: Helpers.isDesktop ? _buildDesktopBody() : _buildMobileBody(),
+          ),
+        ],
+      ),
     );
   }
 
-  Widget buildMenuList() {
+  // ================= HEADER =================
+
+  Widget _buildHeader() {
+    return Helpers.isDesktop
+        ? const AdminHeaderWidget(showBackButton: false)
+        : const SizedBox.shrink();
+  }
+
+  // ================= DESKTOP BODY WITH SLIDING FILTER =================
+
+  Widget _buildDesktopBody() {
     return Obx(() {
-      if (controller.filteredMenuList.isEmpty) {
-        return EmptyStateWidget(
-          key: const ValueKey('empty'),
-          imagePath: Assets.icons.emptyMenu.path,
-          title: AppStrings.noMenuItemsFound,
-          subtitle: AppStrings.startAddingMenuItem,
-        );
-      }
+      return Stack(
+        children: [
+          // Main Content
+          _buildMainContent(),
 
-      // Responsive layout using Wrap
-      return LayoutBuilder(
-        key: const ValueKey('menuList'),
-        builder: (context, constraints) {
-          final screenWidth = Get.width;
-          const horizontalPadding = 36.0;
-          const spacing = 8.0;
-
-          int cardCount = (screenWidth / 280).floor();
-          cardCount = cardCount > 0 ? cardCount : 1;
-
-          final cardWidth =
-              ((screenWidth - horizontalPadding - (spacing * (cardCount - 1))) /
-                      cardCount)
-                  .toDouble();
-
-          return SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Wrap(
-                alignment: WrapAlignment.start,
-                spacing: spacing,
-                runSpacing: 8,
-                children: controller.filteredMenuList.map((menuItem) {
-                  return SizedBox(
-                    width: cardWidth,
-                    child: MenuItemCard(menuItem),
-                  );
-                }).toList(),
+          // Barrier (when filter is open) - BEHIND filter panel
+          if (_isFilterOpen.value)
+            Positioned.fill(
+              child: GestureDetector(
+                onTap: _closeFilter,
+                child: Container(
+                  color: Colors.black.withOpacity(0.3),
+                ),
               ),
             ),
-          );
-        },
+
+          // Filter Panel (slides from left) - ON TOP of barrier
+          AnimatedPositioned(
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+            left: _isFilterOpen.value ? 0 : -400,
+            top: 0,
+            bottom: 0,
+            width: 400,
+            child: Material(
+              elevation: 8,
+              child: MenuFilterDrawer(onClose: _closeFilter),
+            ),
+          ),
+        ],
       );
     });
   }
 
-  Widget filterRow() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Obx(() {
-          if (controller.categories.isEmpty &&
-              controller.totalMenuItemCount.value == 0) {
-            return const SizedBox.shrink();
-          }
-          final totalCount = controller.totalMenuItemCount.value;
+  // ================= MOBILE BODY =================
 
-          return Row(
-            children: [
-              filterChip(
-                AppStrings.all,
-                controller.filterCategory.value == null,
-                count: totalCount,
-                onTap: () {
-                  if (controller.filterCategory.value != null) {
-                    controller.filterCategory.value = null;
-                    controller.applyFilters();
-                  }
-                },
-              ),
-              horizontalSpace10,
-              Expanded(
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  clipBehavior: Clip.hardEdge,
-                  child: Row(
-                    children: controller.categories.map((cat) {
-                      final isSelected =
-                          controller.filterCategory.value?.id == cat.id;
-
-                      final count = cat.menuItemCount ?? 0;
-
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 8.0),
-                        child: filterChip(
-                          cat.name ?? '',
-                          isSelected,
-                          count: count,
-                          onTap: () {
-                            if (isSelected) {
-                              controller.filterCategory.value = null;
-                            } else {
-                              controller.filterCategory.value = cat;
-                            }
-                            controller.applyFilters();
-                          },
-                        ),
-                      );
-                    }).toList(),
-                  ),
-                ),
-              ),
-            ],
-          );
-        }),
-        Obx(() {
-          if (controller.categories.isEmpty &&
-              controller.totalMenuItemCount.value == 0) {
-            return const SizedBox.shrink();
-          }
-
-          final options = [AppStrings.available, AppStrings.unavailable];
-
-          return Column(
-            children: [
-              verticalSpace10,
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: options.map((option) {
-                    final isSelected =
-                        controller.filterAvailability.value == option &&
-                            controller.filterAvailability.value.isNotEmpty;
-
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 8.0),
-                      child: filterChip(
-                        option,
-                        isSelected,
-                        onTap: () {
-                          if (isSelected) {
-                            controller.filterAvailability.value = '';
-                          } else {
-                            controller.filterAvailability.value = option;
-                          }
-
-                          controller.applyFilters();
-                        },
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ),
-            ],
-          );
-        })
-      ],
-    );
+  Widget _buildMobileBody() {
+    return _buildMainContent();
   }
 
-  Widget filterChip(String label, bool isSelected,
-      {int? count, required VoidCallback onTap}) {
-    return HoverWidget(
-      onTap: onTap,
-      builder: (isHovered) {
-        return AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-          transform: isHovered
-              ? (Matrix4.identity()..translate(0.0, -4.0, 0.0))
-              : Matrix4.identity(),
-          child: Stack(
-            clipBehavior: Clip.none,
+  // ================= MAIN CONTENT =================
+
+  Widget _buildMainContent() {
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 18),
+        child: AnimatedShimmer(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                decoration: BoxDecoration(
-                  color: isSelected ? AppColors.green : AppColors.background,
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: isHovered
-                      ? [
-                          BoxShadow(
-                            color: isSelected
-                                ? AppColors.green.withOpacity(0.4)
-                                : Colors.black12,
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
-                          )
-                        ]
-                      : [],
-                ),
-                child: Text(
-                  label,
-                  style: isSelected ? f14SemiboldWhite : f14SemiboldBlack,
-                ),
-              ),
-              if (count != null)
-                Positioned(
-                  top: -6,
-                  right: -6,
-                  child: Container(
-                    padding: const EdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                      color: AppColors.black87,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.white, width: 1.5),
-                      boxShadow: isHovered
-                          ? [
-                              const BoxShadow(
-                                color: Colors.black26,
-                                blurRadius: 4,
-                                offset: Offset(0, 2),
-                              )
-                            ]
-                          : [],
-                    ),
-                    child: Text(
-                      count.toString(),
-                      style: f10boldWhite,
-                    ),
-                  ),
-                ),
+              _buildTopActions(),
+              verticalSpace10,
+              _buildFilterSection(),
+              verticalSpace10,
+              Expanded(child: _buildMenuList()),
+              _buildPagination(),
             ],
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 
-  Row topActionWidget() {
+  // ================= TOP ACTIONS =================
+
+  Widget _buildTopActions() {
     return Row(
       children: [
-        searchBar(),
+        _buildSearchBar(),
         horizontalSpace10,
-        ActionButtonWidget(
-          onPressed: () {
-            Get.to(() => const AddMenuScreen());
-          },
-          buttonText: AppStrings.addMenu,
-        ),
+        _buildAddButton(),
       ],
     );
   }
 
-  Expanded searchBar() {
+  Widget _buildSearchBar() {
     return Expanded(
       child: AppTextField(
         hintText: AppStrings.searchMenu,
@@ -299,19 +152,200 @@ class MenuWidget extends GetView<AppMenuController> {
     );
   }
 
-  Widget buildPagination() {
+  Widget _buildAddButton() {
+    return ActionButtonWidget(
+      onPressed: () {
+        Get.to(() => const AddMenuScreen());
+      },
+      buttonText: AppStrings.addMenu,
+    );
+  }
+
+  // ================= FILTER SECTION =================
+
+  Widget _buildFilterSection() {
     return Obx(() {
-      return AnimatedShimmer(
-        child: CommonPaginationWidget(
-          totalPage: controller.totalPage(),
-          currentPage: controller.currentPage(),
-          totalItem: controller.totalItem(),
-          limit: controller.limit(),
-          onPageChanged: (page) {
-            controller.currentPage(page);
-            controller.getMenuList();
-          },
+      if (controller.categories.isEmpty &&
+          controller.totalMenuItemCount.value == 0) {
+        return const SizedBox.shrink();
+      }
+
+      return _buildCategoryFilterRow();
+    });
+  }
+
+  Widget _buildCategoryFilterRow() {
+    final totalCount = controller.totalMenuItemCount.value;
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          _filterChip(
+            AppStrings.all,
+            controller.selectedCategories.isEmpty,
+            count: totalCount,
+            onTap: () {
+              controller.selectedCategories.clear();
+              controller.applyFilters();
+            },
+          ),
+          horizontalSpace8,
+          _buildFilterButton(),
+          ...controller.categories.map((cat) {
+            final isSelected = controller.selectedCategories.contains(cat);
+            return Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: _filterChip(
+                cat.name ?? '',
+                isSelected,
+                count: cat.menuItemCount ?? 0,
+                onTap: () {
+                  controller.toggleCategory(cat);
+                  controller.applyFilters();
+                },
+              ),
+            );
+          }),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFilterButton() {
+    return InkWell(
+      onTap: _toggleFilter,
+      child: Container(
+        height: 36,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: AppColors.background,
+          borderRadius: BorderRadius.circular(20),
         ),
+        child: const Row(
+          children: [
+            Icon(Icons.tune, size: 18),
+            SizedBox(width: 5),
+            Text("Filter"),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _filterChip(String label, bool isSelected,
+      {int? count, required VoidCallback onTap}) {
+    return InkWell(
+      onTap: onTap,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 6),
+            decoration: BoxDecoration(
+              color: isSelected ? AppColors.green : AppColors.background,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Text(
+              label,
+              style: isSelected ? f12SemiboldWhite : f12SemiboldGrey,
+            ),
+          ),
+          if (count != null)
+            Positioned(
+              top: -2,
+              right: -6,
+              child: Container(
+                padding: const EdgeInsets.all(5),
+                decoration: const BoxDecoration(
+                  color: AppColors.black60,
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  count.toString(),
+                  style: f10boldWhite,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  // ================= MENU LIST =================
+
+  Widget _buildMenuList() {
+    return Obx(() {
+      if (controller.loading.value) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      if (controller.filteredMenuList.isEmpty) {
+        return EmptyStateWidget(
+          imagePath: Assets.icons.emptyMenu.path,
+          title: AppStrings.noMenuItemsFound,
+          subtitle: AppStrings.startAddingMenuItem,
+        );
+      }
+
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          // Account for the horizontal padding (18px on each side = 36px total)
+          final availableWidth = constraints.maxWidth;
+          const spacing = 8.0;
+          const horizontalPadding = 36.0; // 18px on each side
+
+          int cardCount;
+          if (Helpers.isMobile) {
+            // For mobile, calculate based on available width
+            // Minimum card width of 140px for mobile
+            const minCardWidth = 140.0;
+            cardCount =
+                ((availableWidth + spacing) / (minCardWidth + spacing)).floor();
+            // Ensure at least 2 and at most 3 cards per row on mobile
+            cardCount = cardCount.clamp(2, 3);
+          } else {
+            // For desktop, use 280px minimum width
+            cardCount =
+                ((Get.width - horizontalPadding + spacing) / (280 + spacing))
+                    .floor();
+          }
+
+          cardCount = cardCount > 0 ? cardCount : 1;
+
+          final cardWidth =
+              (availableWidth - (spacing * (cardCount - 1))) / cardCount;
+
+          return SingleChildScrollView(
+            child: Wrap(
+              spacing: spacing,
+              runSpacing: 8,
+              children: controller.filteredMenuList.map((menuItem) {
+                return SizedBox(
+                  width: cardWidth,
+                  child: MenuItemCard(menuItem),
+                );
+              }).toList(),
+            ),
+          );
+        },
+      );
+    });
+  }
+
+  // ================= PAGINATION =================
+
+  Widget _buildPagination() {
+    return Obx(() {
+      return CommonPaginationWidget(
+        totalPage: controller.totalPage(),
+        currentPage: controller.currentPage(),
+        totalItem: controller.totalItem(),
+        limit: controller.limit(),
+        onPageChanged: (page) {
+          controller.currentPage(page);
+          controller.getMenuList();
+        },
       );
     });
   }

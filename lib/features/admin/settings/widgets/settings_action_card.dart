@@ -122,7 +122,7 @@ class MobileSettingsActionCard extends StatelessWidget {
           transform: isHovered
               ? (Matrix4.identity()..translate(0.0, -4.0, 0.0))
               : Matrix4.identity(),
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(12),
@@ -138,45 +138,42 @@ class MobileSettingsActionCard extends StatelessWidget {
               )
             ],
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Title and Icon Row
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Text(
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
                       title,
-                      style: f14BoldBlack.copyWith(height: 1.2),
+                      style: f14BoldBlack.copyWith(height: 1.1),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                  horizontalSpace5,
-                  // Icon in circular background
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: gradient.colors.first.withOpacity(0.1),
-                      shape: BoxShape.circle,
+                    const SizedBox(height: 2),
+                    Text(
+                      description,
+                      style: f10RegularGrey,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    child: Icon(
-                      icon,
-                      color: gradient.colors.first,
-                      size: 20,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-              const SizedBox(height: 8),
-              // Description
-              Text(
-                description,
-                style: f10RegularGrey,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+              horizontalSpace5,
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: gradient.colors.first.withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  icon,
+                  color: gradient.colors.first,
+                  size: 20,
+                ),
               ),
             ],
           ),

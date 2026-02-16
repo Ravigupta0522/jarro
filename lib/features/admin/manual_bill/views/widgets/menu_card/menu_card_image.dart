@@ -12,7 +12,7 @@ class MenuCardImageWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 100,
+      height: 80,
       width: double.infinity,
       child: ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),

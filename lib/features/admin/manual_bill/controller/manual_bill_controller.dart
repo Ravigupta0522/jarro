@@ -146,12 +146,14 @@ class ManualBillController extends GetxController {
     }
   }
 
-  void addItem(MenuItem item) {
-    // Check for existing item with same id AND variant
-    // Safely get first variant, or null if list is empty/null
-    final firstVariant =
-        (item.variants?.isNotEmpty == true) ? item.variants!.first : null;
-    final variantLabel = firstVariant?.label;
+  void addItem(MenuItem item, {MenuVariants? variant}) {
+    // 1. Determine variant to add
+    // Use passed variant, OR active variant from UI state, OR default to first variant
+    final selectedVariant = variant ??
+        activeVariants[item.id ?? ""] ??
+        ((item.variants?.isNotEmpty == true) ? item.variants!.first : null);
+
+    final variantLabel = selectedVariant?.label;
 
     final existingItem = cart.firstWhereOrNull(
       (cartItem) =>
@@ -166,8 +168,8 @@ class ManualBillController extends GetxController {
           id: item.id,
           name: item.name,
           quantity: 1,
-          price: firstVariant?.price?.toDouble() ?? 0.0,
-          variant: firstVariant,
+          price: selectedVariant?.price?.toDouble() ?? 0.0,
+          variant: selectedVariant,
           categoryId: item.categoryId?.id,
           imageUrls: item.imageUrls?.isNotEmpty == true
               ? [item.imageUrls!.first.toString()]
@@ -180,11 +182,11 @@ class ManualBillController extends GetxController {
   }
 
   void decreaseItem(MenuItem item) {
-    // Check for existing item with same id AND variant
-    // Safely get first variant, or null if list is empty/null
-    final firstVariant =
-        (item.variants?.isNotEmpty == true) ? item.variants!.first : null;
-    final variantLabel = firstVariant?.label;
+    // Check for existing item with active variant
+    final selectedVariant = activeVariants[item.id ?? ""] ??
+        ((item.variants?.isNotEmpty == true) ? item.variants!.first : null);
+
+    final variantLabel = selectedVariant?.label;
 
     final existingItem = cart.firstWhereOrNull(
       (cartItem) =>
@@ -203,9 +205,9 @@ class ManualBillController extends GetxController {
   }
 
   bool isAdded(MenuItem item) {
-    final firstVariant =
-        (item.variants?.isNotEmpty == true) ? item.variants!.first : null;
-    final variantLabel = firstVariant?.label;
+    final selectedVariant = activeVariants[item.id ?? ""] ??
+        ((item.variants?.isNotEmpty == true) ? item.variants!.first : null);
+    final variantLabel = selectedVariant?.label;
     return cart.any(
       (cartItem) =>
           cartItem.id == item.id && cartItem.variant?.label == variantLabel,
@@ -213,9 +215,9 @@ class ManualBillController extends GetxController {
   }
 
   int getQuantity(MenuItem item) {
-    final firstVariant =
-        (item.variants?.isNotEmpty == true) ? item.variants!.first : null;
-    final variantLabel = firstVariant?.label;
+    final selectedVariant = activeVariants[item.id ?? ""] ??
+        ((item.variants?.isNotEmpty == true) ? item.variants!.first : null);
+    final variantLabel = selectedVariant?.label;
     final existingItem = cart.firstWhereOrNull(
       (cartItem) =>
           cartItem.id == item.id && cartItem.variant?.label == variantLabel,
@@ -297,33 +299,21 @@ class ManualBillController extends GetxController {
     searchQuery.value = '';
   }
 
-  void addOrIncrementVariant(MenuItem item, MenuVariants variant) {
-    // Update active variant display state
+  void setActiveVariant(MenuItem item, MenuVariants variant) {
     activeVariants[item.id ?? ""] = variant;
-
-    // Check if this specific variant is already in cart
-    final cartItem = cart.firstWhereOrNull(
-      (c) => c.id == item.id && c.variant?.label == variant.label,
-    );
-
-    if (cartItem != null) {
-      // If exact variant exists, just increment quantity
-      cartItem.quantity++;
-      cart.refresh();
-    } else {
-      // Add new item with selected variant
-      addItem(
-        MenuItem(
-          id: item.id,
-          name: item.name,
-          imageUrls: item.imageUrls,
-          variants: [variant],
-          categoryId: item.categoryId,
-        ),
-      );
-    }
   }
 
+  // Kept for backward compatibility but redirecting to addItem(with variant)
+  // or just using setActiveVariant if implied.
+  // But to support existing external calls we can make it do both or just Add.
+  // The old behavior was: Update Active AND Add/Increment.
+  // We will keep it similar BUT ensure it uses the variant logic correctly.
+  void addOrIncrementVariant(MenuItem item, MenuVariants variant) {
+    activeVariants[item.id ?? ""] = variant;
+    addItem(item, variant: variant);
+  }
+
+  // Mobile Variant Selection
   void showVariantSelection(MenuItem item, MenuVariants? currentVariant) {
     Get.bottomSheet(
       Container(
@@ -357,7 +347,8 @@ class ManualBillController extends GetxController {
                     final isSelected = currentVariant?.label == variant.label;
                     return InkWell(
                       onTap: () {
-                        addOrIncrementVariant(item, variant);
+                        // Only Select, do not Add!
+                        setActiveVariant(item, variant);
                         Get.back();
                       },
                       child: Container(
@@ -426,8 +417,6 @@ class ManualBillController extends GetxController {
   }
 
   void onAddButtonPressed(MenuItem item) {
-    // Default to first variant if simple add
-    // If complex selection is needed, UI should handle via dropdown
     addItem(item);
   }
 

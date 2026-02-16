@@ -26,14 +26,14 @@ class TablesWidget extends GetView<TablesController> {
                     // Search + Add button
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 20.0, vertical: 16),
+                          horizontal: 15.0, vertical: 12),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Expanded(
                             child: AppTextField(
                               hintText: AppStrings.searchTable,
-                              hintStyle: f14BoldGrey,
+                              hintStyle: f12BoldGrey,
                             ),
                           ),
                           horizontalSpace10,
@@ -46,7 +46,6 @@ class TablesWidget extends GetView<TablesController> {
                         ],
                       ),
                     ),
-                    verticalSpace10,
 
                     // Table list
                     _buildTableList(),
@@ -62,6 +61,10 @@ class TablesWidget extends GetView<TablesController> {
 
   Widget _buildTableList() {
     return Obx(() {
+      if (controller.loading.value) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
       if (controller.tableList.isEmpty) {
         return EmptyStateWidget(
           imagePath: Assets.icons.emptyTables.path,
@@ -70,26 +73,37 @@ class TablesWidget extends GetView<TablesController> {
         );
       }
 
-      return Padding(
-        padding: const EdgeInsets.all(5.0),
-        child: Wrap(
-          alignment: Helpers.isDesktop
-              ? WrapAlignment.start
-              : WrapAlignment.spaceEvenly,
-          spacing: 10,
-          runSpacing: 12,
-          children: controller.tableList.map((table) {
-            return LayoutBuilder(
-              builder: (context, constraints) {
-                double cardWidth;
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          // Account for horizontal padding (8px on each side = 16px total)
+          final availableWidth = constraints.maxWidth - 16;
+          const spacing = 10.0;
 
-                if (Helpers.isDesktop) {
-                  cardWidth = 350;
-                } else {
-                  double screenWidth = MediaQuery.of(context).size.width;
-                  cardWidth = (screenWidth - 30) / 2;
-                }
+          int cardCount;
+          if (Helpers.isMobile) {
+            // For mobile, calculate based on available width
+            // Minimum card width of 140px for mobile
+            const minCardWidth = 140.0;
+            cardCount =
+                ((availableWidth + spacing) / (minCardWidth + spacing)).floor();
+            // Ensure at least 2 and at most 3 cards per row on mobile
+            cardCount = cardCount.clamp(2, 3);
+          } else {
+            // For desktop, use 220px minimum width for better fit
+            cardCount = ((availableWidth + spacing) / (220 + spacing)).floor();
+            // Ensure at least 2 cards per row
+            cardCount = cardCount < 2 ? 2 : cardCount;
+          }
 
+          final cardWidth =
+              (availableWidth - (spacing * (cardCount - 1))) / cardCount;
+
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Wrap(
+              spacing: spacing,
+              runSpacing: 12,
+              children: controller.tableList.map((table) {
                 return SizedBox(
                   width: cardWidth,
                   child: TableCardWidget(
@@ -97,10 +111,10 @@ class TablesWidget extends GetView<TablesController> {
                     table: table,
                   ),
                 );
-              },
-            );
-          }).toList(),
-        ),
+              }).toList(),
+            ),
+          );
+        },
       );
     });
   }
