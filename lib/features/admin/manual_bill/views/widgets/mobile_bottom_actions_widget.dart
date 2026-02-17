@@ -10,7 +10,7 @@ class MobileBottomActionsWidget extends GetView<ManualBillController> {
       double grandTotal = controller.grandTotal;
 
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         color: Colors.white,
         child: Column(
           children: [
@@ -70,7 +70,7 @@ class MobileBottomActionsWidget extends GetView<ManualBillController> {
                 ),
               ],
             ),
-            verticalSpace10,
+            verticalSpace5,
             CompactTextField(
               controller: controller.userMobileController,
               labelText: AppStrings.userMobileOptional,
@@ -78,36 +78,39 @@ class MobileBottomActionsWidget extends GetView<ManualBillController> {
               maxLength: 10,
               prefixText: AppStrings.prefixPlus91,
             ),
-            verticalSpace20,
+            verticalSpace10,
 
             // Total and Proceed Button
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      AppStrings.totalPayable,
-                      style: f14RegularGrey,
-                    ),
-                    Text(
-                      "₹${grandTotal.toStringAsFixed(2)}",
-                      style: f18BoldPrimary,
-                    ),
-                  ],
-                ),
-                horizontalSpace30,
-                Expanded(
-                  child: SizedBox(
-                    height: 45,
-                    child: PrimaryButton(
-                      onPressed: controller.onProceedToBill,
-                      text: AppStrings.proceedToBill,
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12, left: 10, right: 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        AppStrings.totalPayable,
+                        style: f14RegularGrey,
+                      ),
+                      Text(
+                        "₹${grandTotal.toStringAsFixed(2)}",
+                        style: f18BoldPrimary,
+                      ),
+                    ],
+                  ),
+                  horizontalSpace30,
+                  Expanded(
+                    child: SizedBox(
+                      height: 45,
+                      child: PrimaryButton(
+                        onPressed: controller.onProceedToBill,
+                        text: AppStrings.proceedToBill,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),

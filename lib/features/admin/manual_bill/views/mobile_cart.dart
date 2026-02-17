@@ -10,6 +10,7 @@ class MobileCartScreen extends GetView<ManualBillController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      resizeToAvoidBottomInset: true,
       backgroundColor: AppColors.white,
       body: Obx(() {
         if (controller.cart.isEmpty) {
@@ -21,12 +22,25 @@ class MobileCartScreen extends GetView<ManualBillController> {
           );
         }
 
-        return const Column(
-          children: [
-            Expanded(child: MobileCartListWidget()),
-            Divider(height: 1),
-            MobileBillSummaryWidget(),
-            MobileBottomActionsWidget(),
+        return const CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: MobileCartListWidget(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+              ),
+            ),
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Divider(height: 1),
+                  MobileBillSummaryWidget(),
+                  MobileBottomActionsWidget(),
+                ],
+              ),
+            ),
           ],
         );
       }),

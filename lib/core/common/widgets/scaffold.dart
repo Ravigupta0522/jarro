@@ -14,6 +14,7 @@ class AppScaffold extends StatelessWidget {
     this.leftSideWidget,
     this.isShowAppBar = true,
     this.isUserApp = false,
+    this.resizeToAvoidBottomInset = false,
   });
   final PreferredSizeWidget? appBar;
   final Widget body;
@@ -23,6 +24,7 @@ class AppScaffold extends StatelessWidget {
   final Widget? floatingActionButton;
   final Widget? bottomNavigationBar;
   final bool isShowAppBar;
+  final bool resizeToAvoidBottomInset;
   bool isUserApp = false;
 
   @override
@@ -39,7 +41,7 @@ class AppScaffold extends StatelessWidget {
         final isDesktop = constraints.maxWidth >= 700;
 
         return Scaffold(
-          resizeToAvoidBottomInset: false,
+          resizeToAvoidBottomInset: resizeToAvoidBottomInset,
           appBar: appBar ??
               (isMobile && isShowAppBar
                   ? AppBar(

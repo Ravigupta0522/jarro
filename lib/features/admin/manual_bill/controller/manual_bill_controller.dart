@@ -508,6 +508,12 @@ class ManualBillController extends GetxController {
           userNameController.clear();
           userMobileController.clear();
 
+          if (Helpers.isMobile) {
+            Get.close(2);
+          } else {
+            Get.back();
+          }
+
           Get.to(
             () => AdminInvoicePreviewScreen(invoiceResponse: invoiceResponse),
             binding: BindingsBuilder.put(() => AdminInvoiceController()),

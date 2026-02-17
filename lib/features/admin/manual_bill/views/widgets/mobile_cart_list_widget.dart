@@ -4,12 +4,21 @@ import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/features/admin/manual_bill/controller/manual_bill_controller.dart';
 
 class MobileCartListWidget extends GetView<ManualBillController> {
-  const MobileCartListWidget({super.key});
+  final bool shrinkWrap;
+  final ScrollPhysics? physics;
+
+  const MobileCartListWidget({
+    super.key,
+    this.shrinkWrap = false,
+    this.physics,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
       return ListView.separated(
+        shrinkWrap: shrinkWrap,
+        physics: physics,
         padding: const EdgeInsets.all(16),
         itemCount: controller.cart.length,
         separatorBuilder: (_, __) => const Divider(height: 24),

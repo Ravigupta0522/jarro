@@ -13,7 +13,7 @@ class DashboardWidget extends GetView<DashboardController> {
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
       body: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,

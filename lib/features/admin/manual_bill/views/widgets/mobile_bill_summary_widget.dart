@@ -11,7 +11,9 @@ class MobileBillSummaryWidget extends GetView<ManualBillController> {
       double discount = controller.calculatedDiscount;
 
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 16,
+        ),
         color: Colors.white,
         child: Column(
           children: [
@@ -46,7 +48,6 @@ class MobileBillSummaryWidget extends GetView<ManualBillController> {
             }),
             verticalSpace5,
             Divider(color: AppColors.grey.withOpacity(.3)),
-            verticalSpace10,
           ],
         ),
       );

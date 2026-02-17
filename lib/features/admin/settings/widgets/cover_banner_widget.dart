@@ -13,7 +13,7 @@ class CoverBannerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final socketService = Get.find<AdminSocketService>();
-    final isMobile = !Helpers.isDesktop;
+    final isMobile = Helpers.isMobile;
 
     return Container(
       height: isMobile ? 120 : 160,
@@ -172,9 +172,9 @@ class CoverBannerWidget extends StatelessWidget {
                       children: [
                         Text(
                           restaurant?.name?.toUpperCase() ?? '',
-                          style: isMobile ? f20BoldWhite : f30BoldWhite,
+                          style: isMobile ? f18BoldWhite : f30BoldWhite,
                           overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
+                          maxLines: 2,
                         ),
                         SizedBox(height: isMobile ? 4 : 8),
                         Container(
@@ -183,7 +183,7 @@ class CoverBannerWidget extends StatelessWidget {
                             vertical: isMobile ? 4 : 6,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.2),
+                            color: Colors.white.withOpacity(0.8),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
                               color: Colors.white.withOpacity(0.3),
@@ -206,8 +206,16 @@ class CoverBannerWidget extends StatelessWidget {
                               Text(
                                 user?.role?.toUpperCase() ?? "",
                                 style: isMobile
-                                    ? f12SemiboldWhite
-                                    : f14SemiboldWhite,
+                                    ? f12SemiboldWhite.copyWith(
+                                        color: socketService.isConnected()
+                                            ? AppColors.green
+                                            : AppColors.red,
+                                      )
+                                    : f14SemiboldWhite.copyWith(
+                                        color: socketService.isConnected()
+                                            ? AppColors.green
+                                            : AppColors.red,
+                                      ),
                               ),
                             ],
                           ),
