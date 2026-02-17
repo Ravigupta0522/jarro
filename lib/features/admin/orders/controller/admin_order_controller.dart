@@ -198,7 +198,7 @@ class AdminOrderController extends GetxController {
   Future<void> fetchOrders({bool showLoading = true}) async {
     try {
       if (showLoading) {
-        Helpers.showLoading();
+        isLoading(true);
       }
       final res = await apiService.getAdminOrders(
         status: selectedStatus.value?.stringValue ??
@@ -220,8 +220,10 @@ class AdminOrderController extends GetxController {
     } catch (e) {
       log("❌ fetchOrders error: $e");
     } finally {
+      isLoading(false);
       // Only dismiss loading if new order dialog is not open
-      if (!AdminSocketService.instance.isNewOrderDialogOpen.value) {
+      if (!AdminSocketService.instance.isNewOrderDialogOpen.value &&
+          showLoading) {
         Helpers.dismissLoadingWidget();
       }
     }
@@ -230,7 +232,7 @@ class AdminOrderController extends GetxController {
   // Fetch orders with ONLY search query (no filters)
   Future<void> fetchOrdersBySearchOnly() async {
     try {
-      Helpers.showLoading();
+      isLoading(true);
       final res = await apiService.getAdminOrders(
         status: null, // No status filter
         page: currentPage.value,
@@ -248,6 +250,7 @@ class AdminOrderController extends GetxController {
     } catch (e) {
       log("❌ fetchOrdersBySearchOnly error: $e");
     } finally {
+      isLoading(false);
       // Only dismiss loading if new order dialog is not open
       if (!AdminSocketService.instance.isNewOrderDialogOpen.value) {
         Helpers.dismissLoadingWidget();

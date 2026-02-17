@@ -95,9 +95,6 @@ class AppMenuController extends GetxController {
   void getMenuList({bool showLoader = true}) async {
     try {
       loading(true);
-      if (showLoader) {
-        Helpers.showLoading();
-      }
 
       // Handle Category Filter (send comma-separated IDs if multiple selected, or single ID)
       String? categoryId;
@@ -178,9 +175,6 @@ class AppMenuController extends GetxController {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading(false);
-      if (showLoader) {
-        Helpers.dismissLoadingWidget();
-      }
     }
   }
 
@@ -382,6 +376,7 @@ class AppMenuController extends GetxController {
     if (selectedCategories.contains(category)) {
       selectedCategories.remove(category);
     } else {
+      selectedCategories.clear();
       selectedCategories.add(category);
     }
   }

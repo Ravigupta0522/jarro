@@ -20,38 +20,43 @@ class TablesWidget extends GetView<TablesController> {
                 ? const AdminHeaderWidget(showBackButton: false)
                 : const SizedBox.shrink(),
             Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    // Search + Add button
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 15.0, vertical: 12),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Expanded(
-                            child: AppTextField(
-                              hintText: AppStrings.searchTable,
-                              hintStyle: f12BoldGrey,
+              child: Obx(() {
+                if (controller.loading.value) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                return SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      // Search + Add button
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 15.0, vertical: 12),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Expanded(
+                              child: AppTextField(
+                                hintText: AppStrings.searchTable,
+                                hintStyle: f12BoldGrey,
+                              ),
                             ),
-                          ),
-                          horizontalSpace10,
-                          ActionButtonWidget(
-                            onPressed: () {
-                              Get.to(() => const AddTableScreen());
-                            },
-                            buttonText: AppStrings.addTable,
-                          ),
-                        ],
+                            horizontalSpace10,
+                            ActionButtonWidget(
+                              onPressed: () {
+                                Get.to(() => const AddTableScreen());
+                              },
+                              buttonText: AppStrings.addTable,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
 
-                    // Table list
-                    _buildTableList(),
-                  ],
-                ),
-              ),
+                      // Table list
+                      _buildTableList(),
+                    ],
+                  ),
+                );
+              }),
             ),
           ],
         );
@@ -61,10 +66,7 @@ class TablesWidget extends GetView<TablesController> {
 
   Widget _buildTableList() {
     return Obx(() {
-      if (controller.loading.value) {
-        return const Center(child: CircularProgressIndicator());
-      }
-
+      // Loading is now handled in the parent widget
       if (controller.tableList.isEmpty) {
         return EmptyStateWidget(
           imagePath: Assets.icons.emptyTables.path,
