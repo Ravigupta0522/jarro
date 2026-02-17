@@ -38,30 +38,50 @@ class _SettingsCardState extends State<SettingsCard> {
       onExit: widget.enableHover
           ? (_) => setState(() => _isHovering = false)
           : null,
-      cursor: SystemMouseCursors.click,
+      cursor: widget.enableHover
+          ? SystemMouseCursors.click
+          : SystemMouseCursors.basic,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeInOut,
-        transform: _isHovering
-            ? (Matrix4.identity()..translate(0.0, -8.0, 0.0))
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOutCubic,
+        transform: _isHovering && isDesktop
+            ? (Matrix4.identity()
+              ..translate(0.0, -4.0, 0.0)
+              ..scale(1.01))
             : Matrix4.identity(),
         padding: widget.padding ?? EdgeInsets.all(isDesktop ? 24 : 16),
         decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(16),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Colors.white,
+              _isHovering && isDesktop
+                  ? AppColors.background.withOpacity(0.5)
+                  : AppColors.background.withOpacity(0.3),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(isDesktop ? 20 : 16),
           border: Border.all(
-            color: _isHovering
-                ? (widget.hoverColor ?? Colors.grey.shade400)
-                : (widget.borderColor ?? Colors.grey.shade400),
-            width: _isHovering ? 2.0 : (widget.borderWidth ?? 1.0),
+            color: _isHovering && isDesktop
+                ? (widget.hoverColor ?? AppColors.primary.withOpacity(0.3))
+                : (widget.borderColor ?? AppColors.border),
+            width: _isHovering && isDesktop ? 2.0 : (widget.borderWidth ?? 1.5),
           ),
           boxShadow: [
             BoxShadow(
-              color: _isHovering
-                  ? (widget.hoverColor ?? Colors.grey.shade400).withOpacity(0.2)
-                  : AppColors.black.withOpacity(0.05),
-              blurRadius: _isHovering ? 30 : 20,
-              offset: Offset(0, _isHovering ? 15 : 10),
+              color: _isHovering && isDesktop
+                  ? (widget.hoverColor ?? AppColors.primary).withOpacity(0.12)
+                  : Colors.black.withOpacity(0.04),
+              blurRadius: _isHovering && isDesktop ? 20 : 10,
+              offset: Offset(0, _isHovering && isDesktop ? 8 : 4),
+              spreadRadius: 0,
+            ),
+            BoxShadow(
+              color: Colors.black.withOpacity(0.02),
+              blurRadius: _isHovering && isDesktop ? 10 : 6,
+              offset: Offset(0, _isHovering && isDesktop ? 3 : 2),
+              spreadRadius: 0,
             ),
           ],
         ),

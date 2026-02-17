@@ -24,31 +24,55 @@ class SettingsActionCard extends StatelessWidget {
       onTap: onTap,
       builder: (isHovered) {
         return AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-          transform: isHovered
-              ? (Matrix4.identity()..translate(0.0, -4.0, 0.0))
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOutCubic,
+          transform: isHovered && !isMobile
+              ? (Matrix4.identity()
+                ..translate(0.0, -4.0, 0.0)
+                ..scale(1.01))
               : Matrix4.identity(),
-          padding: EdgeInsets.all(isMobile ? 12 : 20),
+          padding: EdgeInsets.symmetric(
+            vertical: isMobile ? 10 : 12,
+            horizontal: isMobile ? 12 : 15,
+          ),
           decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(12),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Colors.white,
+                isHovered && !isMobile
+                    ? gradient.colors.first.withOpacity(0.03)
+                    : AppColors.background.withOpacity(0.3),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(isMobile ? 12 : 16),
             border: Border.all(
-              color: isHovered ? gradient.colors.first : AppColors.border,
-              width: isHovered ? 1.5 : 1,
+              color: isHovered && !isMobile
+                  ? gradient.colors.first.withOpacity(0.3)
+                  : AppColors.border,
+              width: isHovered && !isMobile ? 2 : 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: isHovered
+                color: isHovered && !isMobile
                     ? gradient.colors.first.withOpacity(0.1)
-                    : AppColors.black.withOpacity(0.02),
-                blurRadius: isHovered ? 10 : 4,
-                offset: Offset(0, isHovered ? 4 : 2),
-              )
+                    : Colors.black.withOpacity(0.03),
+                blurRadius: isHovered && !isMobile ? 16 : 8,
+                offset: Offset(0, isHovered && !isMobile ? 6 : 3),
+                spreadRadius: 0,
+              ),
+              BoxShadow(
+                color: Colors.black.withOpacity(0.02),
+                blurRadius: isHovered && !isMobile ? 8 : 4,
+                offset: Offset(0, isHovered && !isMobile ? 2 : 1),
+                spreadRadius: 0,
+              ),
             ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // Title and Icon Row
               Row(
@@ -58,7 +82,10 @@ class SettingsActionCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       title,
-                      style: isMobile ? f14BoldBlack : f18BoldBlack,
+                      style: (isMobile ? f14BoldBlack : f18BoldBlack).copyWith(
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.3,
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -68,8 +95,22 @@ class SettingsActionCard extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.all(isMobile ? 10 : 12),
                     decoration: BoxDecoration(
-                      color: gradient.colors.first.withOpacity(0.1),
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          gradient.colors.first.withOpacity(0.15),
+                          gradient.colors.first.withOpacity(0.08),
+                        ],
+                      ),
                       shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: gradient.colors.first.withOpacity(0.15),
+                          blurRadius: 6,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
                     ),
                     child: Icon(
                       icon,
@@ -79,11 +120,14 @@ class SettingsActionCard extends StatelessWidget {
                   ),
                 ],
               ),
-              verticalSpace8,
+              const SizedBox(height: 6),
               // Description
               Text(
                 description,
-                style: isMobile ? f10RegularGrey : f12RegularGrey,
+                style: (isMobile ? f10RegularGrey : f12RegularGrey).copyWith(
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.w500,
+                ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -119,23 +163,28 @@ class MobileSettingsActionCard extends StatelessWidget {
         return AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOut,
-          transform: isHovered
-              ? (Matrix4.identity()..translate(0.0, -4.0, 0.0))
-              : Matrix4.identity(),
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Colors.white,
+                AppColors.background.withOpacity(0.3),
+              ],
+            ),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: AppColors.border,
-              width: 1,
+              width: 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: AppColors.black.withOpacity(isHovered ? 0.08 : 0.02),
-                blurRadius: isHovered ? 10 : 4,
-                offset: Offset(0, isHovered ? 4 : 2),
-              )
+                color: Colors.black.withOpacity(isHovered ? 0.04 : 0.02),
+                blurRadius: isHovered ? 8 : 4,
+                offset: Offset(0, isHovered ? 3 : 2),
+                spreadRadius: 0,
+              ),
             ],
           ),
           child: Row(
@@ -148,14 +197,20 @@ class MobileSettingsActionCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: f14BoldBlack.copyWith(height: 1.1),
+                      style: f14BoldBlack.copyWith(
+                        height: 1.1,
+                        fontWeight: FontWeight.w700,
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 2),
                     Text(
                       description,
-                      style: f10RegularGrey,
+                      style: f10RegularGrey.copyWith(
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w500,
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -164,9 +219,16 @@ class MobileSettingsActionCard extends StatelessWidget {
               ),
               horizontalSpace5,
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: gradient.colors.first.withOpacity(0.1),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      gradient.colors.first.withOpacity(0.15),
+                      gradient.colors.first.withOpacity(0.08),
+                    ],
+                  ),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(

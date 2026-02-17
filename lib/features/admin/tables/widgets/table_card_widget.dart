@@ -64,7 +64,8 @@ class TableCardWidget extends GetWidget<TablesController> {
       children: [
         _buildTableIcon(latestTable),
         horizontalSpace12,
-        Text(latestTable.tableNumber ?? '', style: f16BoldBlack),
+        Text(latestTable.tableNumber!.capitalizeFirstLetter(),
+            style: f16BoldBlack),
         const Spacer(),
         _buildStatusDropdown(),
       ],

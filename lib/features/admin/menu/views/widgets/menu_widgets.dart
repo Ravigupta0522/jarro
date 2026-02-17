@@ -119,16 +119,20 @@ class MenuWidget extends GetView<AppMenuController> {
   Widget _buildMainContent() {
     return Expanded(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 18),
+        padding: EdgeInsets.symmetric(
+          horizontal: Helpers.isDesktop ? 24 : 18,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            verticalSpace10,
             _buildTopActions(),
             verticalSpace10,
             _buildFilterSection(),
             verticalSpace10,
             Expanded(child: _buildMenuList()),
             _buildPagination(),
+            verticalSpace10,
           ],
         ),
       ),
@@ -297,12 +301,14 @@ class MenuWidget extends GetView<AppMenuController> {
 
       return LayoutBuilder(
         builder: (context, constraints) {
-          // Account for the horizontal padding (18px on each side = 36px total)
+          // Use constraints.maxWidth for accurate available width
           final availableWidth = constraints.maxWidth;
           const spacing = 8.0;
           const horizontalPadding = 36.0; // 18px on each side
 
           int cardCount;
+          double cardWidth = 0.0;
+
           if (Helpers.isMobile) {
             // For mobile, calculate based on available width
             // Minimum card width of 140px for mobile
@@ -312,16 +318,36 @@ class MenuWidget extends GetView<AppMenuController> {
             // Ensure at least 2 and at most 3 cards per row on mobile
             cardCount = cardCount.clamp(2, 3);
           } else {
-            // For desktop, use 280px minimum width
-            cardCount =
-                ((Get.width - horizontalPadding + spacing) / (280 + spacing))
-                    .floor();
+            // For desktop, use constraints.maxWidth instead of Get.width
+            const minCardWidth = 200.0;
+            const maxCardWidth = 250.0;
+
+            // Calculate how many cards can fit
+            cardCount = ((availableWidth - horizontalPadding + spacing) /
+                    (minCardWidth + spacing))
+                .floor();
+            cardCount = cardCount > 0 ? cardCount : 1;
+
+            // Calculate card width
+            cardWidth = (availableWidth -
+                    horizontalPadding -
+                    (spacing * (cardCount - 1))) /
+                cardCount;
+
+            // Ensure card width is within bounds
+            if (cardWidth < minCardWidth) {
+              cardWidth = minCardWidth;
+              cardCount = 1;
+            } else if (cardWidth > maxCardWidth) {
+              cardWidth = maxCardWidth;
+            }
           }
 
-          cardCount = cardCount > 0 ? cardCount : 1;
-
-          final cardWidth =
-              (availableWidth - (spacing * (cardCount - 1))) / cardCount;
+          // For mobile, calculate card width after determining card count
+          if (Helpers.isMobile) {
+            cardWidth =
+                (availableWidth - (spacing * (cardCount - 1))) / cardCount;
+          }
 
           return SingleChildScrollView(
             child: Wrap(

@@ -11,42 +11,55 @@ class DashboardWidget extends GetView<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA), // Subtle light grey background
-      body: LayoutBuilder(builder: (context, constraints) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            isDesktop
-                ? const AdminHeaderWidget(showBackButton: false)
-                : const SizedBox.shrink(),
-            Expanded(
-              child: SingleChildScrollView(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildSectionTitle(AppStrings.ordersManagement),
-                    Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
-                    OrdersMetricsSection(
-                        maxWidth: constraints.maxWidth, isDesktop: isDesktop),
-                    Helpers.isDesktop ? verticalSpace24 : verticalSpace20,
-                    _buildSectionTitle(AppStrings.inventoryManagement),
-                    Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
-                    InventoryMetricsSection(
-                        maxWidth: constraints.maxWidth, isDesktop: isDesktop),
-                    Helpers.isDesktop ? verticalSpace24 : verticalSpace20,
-                    _buildSectionTitle(AppStrings.salesSummary),
-                    Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
-                    _buildSalesAndTopItemsSection(
-                        constraints.maxWidth, context),
-                  ],
+      backgroundColor: const Color(0xFFF8F9FA),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              AppColors.background,
+              Colors.white,
+              AppColors.background,
+            ],
+          ),
+        ),
+        child: LayoutBuilder(builder: (context, constraints) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              isDesktop
+                  ? const AdminHeaderWidget(showBackButton: false)
+                  : const SizedBox.shrink(),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildSectionTitle(AppStrings.ordersManagement),
+                      Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
+                      OrdersMetricsSection(
+                          maxWidth: constraints.maxWidth, isDesktop: isDesktop),
+                      Helpers.isDesktop ? verticalSpace24 : verticalSpace20,
+                      _buildSectionTitle(AppStrings.inventoryManagement),
+                      Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
+                      InventoryMetricsSection(
+                          maxWidth: constraints.maxWidth, isDesktop: isDesktop),
+                      Helpers.isDesktop ? verticalSpace24 : verticalSpace20,
+                      _buildSectionTitle(AppStrings.salesSummary),
+                      Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
+                      _buildSalesAndTopItemsSection(
+                          constraints.maxWidth, context),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
-        );
-      }),
+            ],
+          );
+        }),
+      ),
     );
   }
 
@@ -54,27 +67,35 @@ class DashboardWidget extends GetView<DashboardController> {
     return Row(
       children: [
         Container(
-          width: 4,
-          height: 24,
+          width: 5,
+          height: 28,
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
                 AppColors.primary,
-                AppColors.primary.withOpacity(0.7),
+                AppColors.primary.withOpacity(0.6),
               ],
             ),
-            borderRadius: BorderRadius.circular(2),
+            borderRadius: BorderRadius.circular(3),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primary.withOpacity(0.3),
+                blurRadius: 4,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: 14),
         Text(
           title,
           style: f16BoldBlack.copyWith(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.3,
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.3,
+            color: const Color(0xFF1E293B),
           ),
         ),
       ],

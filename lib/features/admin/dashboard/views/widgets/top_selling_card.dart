@@ -14,16 +14,33 @@ class TopSellingCard extends StatelessWidget {
       final topItems = dashboardData?.topItems ?? [];
 
       return Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.grey.shade200, width: 1),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Colors.white,
+              AppColors.background,
+            ],
+          ),
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(
+            color: AppColors.border,
+            width: 1.5,
+          ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 8,
-              offset: const Offset(0, 4),
+              color: AppColors.primary.withOpacity(0.06),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
+              spreadRadius: 0,
+            ),
+            BoxShadow(
+              color: Colors.black.withOpacity(0.03),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+              spreadRadius: 0,
             ),
           ],
         ),
@@ -31,20 +48,60 @@ class TopSellingCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              AppStrings.topSellingItems,
-              style: f16BoldBlack.copyWith(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            verticalSpace4,
-            Text(
-              AppStrings.bestPerformers,
-              style: f12RegularGrey.copyWith(
-                color: AppColors.textSecondary,
-                fontSize: 13,
-              ),
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        AppColors.primary,
+                        AppColors.primary.withOpacity(0.8),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primary.withOpacity(0.25),
+                        blurRadius: 8,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.star_rounded,
+                    color: Colors.white,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppStrings.topSellingItems,
+                        style: f16BoldBlack.copyWith(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.3,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        AppStrings.bestPerformers,
+                        style: f12RegularGrey.copyWith(
+                          color: AppColors.textSecondary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
             verticalSpace20,
             if (topItems.isEmpty)
@@ -74,26 +131,58 @@ class TopSellingCard extends StatelessWidget {
                 ),
                 itemBuilder: (context, index) {
                   final item = topItems[index];
+
+                  // Subtle colors for rankings
+                  Color badgeColor;
+                  List<Color> gradientColors;
+
+                  if (index == 0) {
+                    // Subtle gold for #1
+                    badgeColor = const Color(0xFFD97706);
+                    gradientColors = [
+                      const Color(0xFFF59E0B),
+                      const Color(0xFFD97706),
+                    ];
+                  } else if (index == 1) {
+                    // Subtle silver for #2
+                    badgeColor = const Color(0xFF64748B);
+                    gradientColors = [
+                      const Color(0xFF94A3B8),
+                      const Color(0xFF64748B),
+                    ];
+                  } else if (index == 2) {
+                    // Subtle bronze for #3
+                    badgeColor = const Color(0xFFEA580C);
+                    gradientColors = [
+                      const Color(0xFFF97316),
+                      const Color(0xFFEA580C),
+                    ];
+                  } else {
+                    // App primary color for others
+                    badgeColor = AppColors.primary;
+                    gradientColors = [
+                      AppColors.primary,
+                      AppColors.primary.withOpacity(0.8),
+                    ];
+                  }
+
                   return Row(
                     children: [
                       Container(
-                        width: 44,
-                        height: 44,
+                        width: 48,
+                        height: 48,
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
-                            colors: [
-                              AppColors.primary.withOpacity(0.9),
-                              AppColors.primary,
-                            ],
+                            colors: gradientColors,
                           ),
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(14),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.primary.withOpacity(0.2),
+                              color: badgeColor.withOpacity(0.25),
                               blurRadius: 6,
-                              offset: const Offset(0, 2),
+                              offset: const Offset(0, 3),
                             ),
                           ],
                         ),
@@ -102,8 +191,8 @@ class TopSellingCard extends StatelessWidget {
                             "#${index + 1}",
                             style: f14BoldBlack.copyWith(
                               color: Colors.white,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
                             ),
                           ),
                         ),
