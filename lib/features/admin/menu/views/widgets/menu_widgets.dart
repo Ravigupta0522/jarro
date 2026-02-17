@@ -117,24 +117,22 @@ class MenuWidget extends GetView<AppMenuController> {
   // ================= MAIN CONTENT =================
 
   Widget _buildMainContent() {
-    return Expanded(
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: Helpers.isDesktop ? 24 : 18,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            verticalSpace10,
-            _buildTopActions(),
-            verticalSpace10,
-            _buildFilterSection(),
-            verticalSpace10,
-            Expanded(child: _buildMenuList()),
-            _buildPagination(),
-            verticalSpace10,
-          ],
-        ),
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: Helpers.isDesktop ? 24 : 18,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          verticalSpace10,
+          _buildTopActions(),
+          verticalSpace10,
+          _buildFilterSection(),
+          verticalSpace10,
+          Expanded(child: _buildMenuList()),
+          _buildPagination(),
+          verticalSpace10,
+        ],
       ),
     );
   }
