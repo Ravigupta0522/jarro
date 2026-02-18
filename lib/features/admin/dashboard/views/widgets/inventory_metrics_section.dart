@@ -31,7 +31,7 @@ class InventoryMetricsSection extends StatelessWidget {
             color: const Color(0xFFEC4899),
             onTap: () {
               controller.selectedScreen(HomeScreenType.categories);
-              Get.offAll(() => const CategoriesScreen(),
+              Get.to(() => const CategoriesScreen(),
                   binding: BindingsBuilder.put(() => CategoriesController()));
             }),
         _MetricItem(
@@ -44,7 +44,7 @@ class InventoryMetricsSection extends StatelessWidget {
               menuController.getMenuList();
               menuController.getCategoryList();
               controller.selectedScreen(HomeScreenType.menu);
-              Get.offAll(() => const AdminMenuScreen(),
+              Get.to(() => const AdminMenuScreen(),
                   binding: BindingsBuilder.put(() => AppMenuController()));
             }),
         _MetricItem(
@@ -54,7 +54,7 @@ class InventoryMetricsSection extends StatelessWidget {
             color: const Color(0xFF06B6D4),
             onTap: () {
               controller.selectedScreen(HomeScreenType.tables);
-              Get.offAll(() => const TablesScreen(),
+              Get.to(() => const TablesScreen(),
                   binding: BindingsBuilder.put(() => TablesController()));
             }),
       ];

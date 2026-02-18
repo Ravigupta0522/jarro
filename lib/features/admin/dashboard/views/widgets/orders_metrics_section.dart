@@ -70,7 +70,7 @@ class OrdersMetricsSection extends StatelessWidget {
       Get.find<DashboardController>().selectedScreen(HomeScreenType.order);
     }
 
-    Get.offAll(
+    Get.to(
       () => const OrdersScreen(),
       binding: BindingsBuilder.put(() => AdminOrderController()),
     );

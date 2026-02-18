@@ -26,25 +26,18 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
   Widget build(BuildContext context) {
     super.build(context); // Required for AutomaticKeepAliveClientMixin
 
-    final screenWidth = MediaQuery.of(context).size.width;
-
-    // Responsive breakpoints
-    final isMobile = screenWidth < 600;
-    final isTablet = screenWidth >= 600 && screenWidth < 900;
-    final isDesktop = screenWidth >= 900;
-
-    // Responsive spacing
-    final horizontalPadding = isMobile ? 10.0 : (isTablet ? 16.0 : 20.0);
-    final itemSpacing = isMobile ? 6.0 : (isTablet ? 8.0 : 10.0);
-    final verticalSpacing = isMobile ? 8.0 : 10.0;
+    // Responsive sizing using Helpers
+    final itemSpacing =
+        Helpers.isMobile ? 6.0 : (Helpers.isTablet ? 8.0 : 10.0);
+    final verticalSpacing = Helpers.isMobile ? 8.0 : 10.0;
+    // Calculate horizontal padding
+    final horizontalPadding =
+        Helpers.isMobile ? 10.0 : (Helpers.isTablet ? 16.0 : 20.0);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
       child: _buildResponsiveLayout(
         context,
-        isMobile: isMobile,
-        isTablet: isTablet,
-        isDesktop: isDesktop,
         itemSpacing: itemSpacing,
         verticalSpacing: verticalSpacing,
       ),
@@ -53,12 +46,12 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
 
   Widget _buildResponsiveLayout(
     BuildContext context, {
-    required bool isMobile,
-    required bool isTablet,
-    required bool isDesktop,
     required double itemSpacing,
     required double verticalSpacing,
   }) {
+    final isMobile = Helpers.isMobile;
+    final isTablet = Helpers.isTablet;
+
     if (isMobile) {
       // Mobile: Stacked layout - search bar on top, 3 buttons below
       return Column(
@@ -222,6 +215,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
             icon: Icons.filter_alt,
             text: statusFilter,
             isHovered: isHovered,
+            isActive: statusFilter != AppStrings.all,
           ),
         ),
       );
@@ -250,6 +244,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
           text: text,
           trailingIcon: icon,
           isHovered: isHovered,
+          isActive: startDate.isNotEmpty,
         ),
       );
     });
@@ -274,10 +269,10 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
     required String text,
     IconData trailingIcon = Icons.arrow_drop_down,
     bool isHovered = false,
+    bool isActive = false,
   }) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 600;
-    final isTablet = screenWidth >= 600 && screenWidth < 900;
+    final isMobile = Helpers.isMobile;
+    final isTablet = Helpers.isTablet;
 
     // Responsive sizing
     final horizontalPadding = isMobile ? 6.0 : (isTablet ? 10.0 : 12.0);
@@ -285,6 +280,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
     final trailingIconSize = isMobile ? 16.0 : (isTablet ? 18.0 : 20.0);
     final iconTextSpacing = isMobile ? 3.0 : (isTablet ? 6.0 : 8.0);
     final textTrailingSpacing = isMobile ? 2.0 : (isTablet ? 3.0 : 4.0);
+
+    final showHighlight = isHovered || isActive;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
@@ -294,8 +291,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
           ? (Matrix4.identity()..translate(0.0, -2.0, 0.0))
           : Matrix4.identity(),
       decoration: BoxDecoration(
-        border:
-            Border.all(color: isHovered ? AppColors.primary : AppColors.border),
+        border: Border.all(
+            color: showHighlight ? AppColors.primary : AppColors.border),
         borderRadius: BorderRadius.circular(8),
         color: AppColors.white,
         boxShadow: isHovered
@@ -314,7 +311,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
         children: [
           Icon(
             icon,
-            color: isHovered ? AppColors.primary : AppColors.textSecondary,
+            color: showHighlight ? AppColors.primary : AppColors.textSecondary,
             size: mainIconSize,
           ),
           SizedBox(width: iconTextSpacing),
@@ -322,7 +319,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
             child: Text(
               text,
               style: (isMobile ? f12RegularGrey : f14SemiboldBlack).copyWith(
-                color: isHovered ? AppColors.primary : AppColors.textPrimary,
+                color:
+                    showHighlight ? AppColors.primary : AppColors.textPrimary,
                 fontWeight: isMobile ? FontWeight.w500 : FontWeight.w600,
               ),
               overflow: TextOverflow.ellipsis,
@@ -332,7 +330,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
           SizedBox(width: textTrailingSpacing),
           Icon(
             trailingIcon,
-            color: isHovered ? AppColors.primary : AppColors.textSecondary,
+            color: showHighlight ? AppColors.primary : AppColors.textSecondary,
             size: trailingIconSize,
           ),
         ],

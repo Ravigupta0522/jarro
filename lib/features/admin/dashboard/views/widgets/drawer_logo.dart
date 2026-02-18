@@ -8,7 +8,7 @@ class DrawerLogo extends GetWidget<DashboardController> {
     return InkWell(
       onTap: () {
         controller.selectedScreen(HomeScreenType.dashboard);
-        Get.offAll(() => const AdminDashboardScreen());
+        Get.to(() => const AdminDashboardScreen());
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

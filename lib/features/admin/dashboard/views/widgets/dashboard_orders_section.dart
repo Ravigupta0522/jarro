@@ -202,7 +202,7 @@ class DashboardOrdersSection extends GetView<DashboardController> {
         orderController.selectedStatus.value = status;
         orderController.fetchOrders();
         controller.selectedScreen(HomeScreenType.order);
-        Get.offAll(
+        Get.to(
           () => const OrdersScreen(),
           binding: BindingsBuilder.put(() => AdminOrderController()),
         );

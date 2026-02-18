@@ -77,7 +77,7 @@ class _AppBarProfileIconState extends State<AppBarProfileIcon>
           case 3: // Settings
             final dashboardController = Get.find<DashboardController>();
             dashboardController.selectedScreen(HomeScreenType.settings);
-            Get.offAll(() => const SettingScreen(),
+            Get.to(() => const SettingScreen(),
                 binding: BindingsBuilder.put(() => AdminProfileController()));
             break;
           case 4: // Logout

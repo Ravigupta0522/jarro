@@ -34,76 +34,90 @@ class AppScaffold extends StatelessWidget {
 
     final isMainRoute = AppConstants.mainRoutes.contains(currentRoute);
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        // Calculate responsive breakpoints based on actual screen width
-        final isMobile = constraints.maxWidth < 700;
-        final isDesktop = constraints.maxWidth >= 700;
+    return PopScope(
+      canPop: isUserApp,
+      onPopInvoked: (didPop) {
+        if (didPop) return;
 
-        return Scaffold(
-          resizeToAvoidBottomInset: resizeToAvoidBottomInset,
-          appBar: appBar ??
-              (isMobile && isShowAppBar
-                  ? AppBar(
-                      backgroundColor: AppColors.white,
-                      surfaceTintColor: Colors.transparent,
-                      elevation: 2,
-                      shadowColor: Colors.black.withOpacity(0.1),
-                      iconTheme: const IconThemeData(color: AppColors.primary),
-                      automaticallyImplyLeading: isUserApp,
-                      leading: (!isUserApp)
-                          ? Builder(
-                              builder: (context) => IconButton(
-                                icon: const Icon(Icons.menu),
-                                onPressed: () =>
-                                    Scaffold.of(context).openDrawer(),
+        if (Navigator.canPop(context)) {
+          Navigator.pop(context);
+          return;
+        }
+
+        SystemNavigator.pop();
+      },
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // Calculate responsive breakpoints based on actual screen width
+          final isMobile = constraints.maxWidth < 700;
+          final isDesktop = constraints.maxWidth >= 700;
+
+          return Scaffold(
+            resizeToAvoidBottomInset: resizeToAvoidBottomInset,
+            appBar: appBar ??
+                (isMobile && isShowAppBar
+                    ? AppBar(
+                        backgroundColor: AppColors.white,
+                        surfaceTintColor: Colors.transparent,
+                        elevation: 2,
+                        shadowColor: Colors.black.withOpacity(0.1),
+                        iconTheme:
+                            const IconThemeData(color: AppColors.primary),
+                        automaticallyImplyLeading: isUserApp,
+                        leading: (!isUserApp)
+                            ? Builder(
+                                builder: (context) => IconButton(
+                                  icon: const Icon(Icons.menu),
+                                  onPressed: () =>
+                                      Scaffold.of(context).openDrawer(),
+                                ),
+                              )
+                            : null,
+                        title: isUserApp
+                            ? const UserHeaderWidget()
+                            : AdminHeaderWidget(
+                                isMobile: true,
+                                showBackButton: !isMainRoute,
                               ),
-                            )
-                          : null,
-                      title: isUserApp
-                          ? const UserHeaderWidget()
-                          : AdminHeaderWidget(
-                              isMobile: true,
-                              showBackButton: !isMainRoute,
-                            ),
-                    )
-                  : null),
-          drawer: !isUserApp
-              ? (drawer ??
-                  const SizedBox(
-                    width: 230,
-                    child: Drawer(
-                      child: LeftMenuDrawer(),
-                    ),
-                  ))
-              : null,
-          backgroundColor: backgroundColor,
-          body: NotificationListener<ScrollNotification>(
-            onNotification: (scrollNotification) {
-              // Hide keyboard when user starts scrolling
-              if (scrollNotification is ScrollStartNotification) {
-                Helpers.hideKeyboard();
-              }
-              return false;
-            },
-            child: SafeArea(
-              child: GestureDetector(
-                onTap: () => Helpers.hideKeyboard(),
-                child: Row(
-                  children: [
-                    (isDesktop && !isUserApp)
-                        ? leftSideWidget ?? const LeftMenuDrawer()
-                        : const SizedBox.shrink(),
-                    Expanded(child: body),
-                  ],
+                      )
+                    : null),
+            drawer: !isUserApp
+                ? (drawer ??
+                    const SizedBox(
+                      width: 230,
+                      child: Drawer(
+                        child: LeftMenuDrawer(),
+                      ),
+                    ))
+                : null,
+            backgroundColor: backgroundColor,
+            body: NotificationListener<ScrollNotification>(
+              onNotification: (scrollNotification) {
+                // Hide keyboard when user starts scrolling
+                if (scrollNotification is ScrollStartNotification) {
+                  Helpers.hideKeyboard();
+                }
+                return false;
+              },
+              child: SafeArea(
+                child: GestureDetector(
+                  onTap: () => Helpers.hideKeyboard(),
+                  child: Row(
+                    children: [
+                      (isDesktop && !isUserApp)
+                          ? leftSideWidget ?? const LeftMenuDrawer()
+                          : const SizedBox.shrink(),
+                      Expanded(child: body),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          floatingActionButton: floatingActionButton,
-          bottomNavigationBar: bottomNavigationBar,
-        );
-      },
+            floatingActionButton: floatingActionButton,
+            bottomNavigationBar: bottomNavigationBar,
+          );
+        },
+      ),
     );
   }
 }

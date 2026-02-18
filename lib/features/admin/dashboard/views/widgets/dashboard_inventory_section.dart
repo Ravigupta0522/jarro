@@ -30,7 +30,7 @@ class DashboardInventorySection extends GetView<DashboardController> {
               borderColor: const Color(0xFFFF9800),
               onTap: () {
                 controller.selectedScreen(HomeScreenType.categories);
-                Get.offAll(
+                Get.to(
                   () => const CategoriesScreen(),
                   binding: BindingsBuilder.put(() => CategoriesController()),
                 );
@@ -47,7 +47,7 @@ class DashboardInventorySection extends GetView<DashboardController> {
                 menuController.getMenuList();
                 menuController.getCategoryList();
                 controller.selectedScreen(HomeScreenType.menu);
-                Get.offAll(
+                Get.to(
                   () => const AdminMenuScreen(),
                   binding: BindingsBuilder.put(() => AppMenuController()),
                 );
@@ -61,7 +61,7 @@ class DashboardInventorySection extends GetView<DashboardController> {
               borderColor: const Color(0xFF2196F3),
               onTap: () {
                 controller.selectedScreen(HomeScreenType.tables);
-                Get.offAll(
+                Get.to(
                   () => const TablesScreen(),
                   binding: BindingsBuilder.put(() => TablesController()),
                 );

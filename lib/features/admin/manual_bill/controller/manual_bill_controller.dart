@@ -528,7 +528,7 @@ class ManualBillController extends GetxController {
           final dashboardController = Get.find<DashboardController>();
           dashboardController.selectedScreen(HomeScreenType.order);
 
-          Get.offAll(
+          Get.to(
             () => const OrdersScreen(),
             binding: BindingsBuilder.put(() => AdminOrderController()),
           );
