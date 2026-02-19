@@ -14,7 +14,7 @@ class AppScaffold extends StatelessWidget {
     this.leftSideWidget,
     this.isShowAppBar = true,
     this.isUserApp = false,
-    this.resizeToAvoidBottomInset = false,
+    this.resizeToAvoidBottomInset = true,
     this.showBackButton,
   });
   final PreferredSizeWidget? appBar;

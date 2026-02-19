@@ -8,7 +8,7 @@ class LoginContent extends GetWidget<AuthController> {
   Widget build(BuildContext context) {
     bool isMobile = Helpers.isMobile;
     return Container(
-      height: Helpers.height,
+      height: double.infinity,
       decoration: const BoxDecoration(
         color: AppColors.background,
       ),
@@ -91,9 +91,13 @@ class LoginContent extends GetWidget<AuthController> {
           // Main content
           Center(
             child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(
-                horizontal: 40,
-                vertical: isMobile ? 10 : 30,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: EdgeInsets.only(
+                left: 40,
+                right: 40,
+                top: isMobile ? 10 : 30,
+                bottom: (isMobile ? 10 : 30) +
+                    MediaQuery.of(context).viewInsets.bottom,
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,

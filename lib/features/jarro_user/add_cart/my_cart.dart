@@ -15,18 +15,22 @@ class MyCartScreen extends GetView<UserOrderController> {
         showBackButton: true,
         title: AppStrings.myCart,
       ),
-      body: cartBody(),
+      body: cartBody(context),
       bottomNavigationBar: bottomSummary(),
     );
   }
 
-  Widget cartBody() {
+  Widget cartBody(BuildContext context) {
     return Obx(() {
       if (controller.menuCartList.isEmpty) {
         return emptyCart();
       }
 
       return SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+        ),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
           margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),

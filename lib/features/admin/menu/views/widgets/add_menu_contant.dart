@@ -11,35 +11,43 @@ class AddMenuContent extends GetView<AppMenuController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          return ListView(
-            children: [
-              if (Helpers.isDesktop) const AdminHeaderWidget(),
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: AnimatedShimmer(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      _topActionButton(),
-                      verticalSpace20,
-                      _buildFormFields(context),
-                      verticalSpace20,
-                      const MenuVariantsWidget(), // variants section
-                      verticalSpace20,
-                      _buildImagePicker(),
-                      verticalSpace20,
-                      _saveMenuButton(),
-                    ],
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        resizeToAvoidBottomInset: true,
+        backgroundColor: AppColors.white,
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            return ListView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context).viewInsets.bottom,
+              ),
+              children: [
+                if (Helpers.isDesktop) const AdminHeaderWidget(),
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: AnimatedShimmer(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        _topActionButton(),
+                        verticalSpace20,
+                        _buildFormFields(context),
+                        verticalSpace20,
+                        const MenuVariantsWidget(), // variants section
+                        verticalSpace20,
+                        _buildImagePicker(),
+                        verticalSpace20,
+                        _saveMenuButton(),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     );
   }

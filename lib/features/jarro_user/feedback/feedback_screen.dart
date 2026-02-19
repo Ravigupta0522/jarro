@@ -9,26 +9,34 @@ class FeedbackScreen extends GetView<FeedbackController> {
   Widget build(BuildContext context) {
     _initController();
 
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      appBar: const UserAppBarWithDrawer(
-        showBackButton: true,
-        title: 'Rate your order',
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildOverallRating(),
-            const Divider(height: 1, thickness: 8, color: Color(0xFFF5F5F5)),
-            _buildRatingSection(),
-            const Divider(height: 1, thickness: 8, color: Color(0xFFF5F5F5)),
-            _buildFeedbackSection(),
-            const SizedBox(height: 80),
-          ],
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        resizeToAvoidBottomInset: true,
+        backgroundColor: AppColors.white,
+        appBar: const UserAppBarWithDrawer(
+          showBackButton: true,
+          title: 'Rate your order',
         ),
+        body: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildOverallRating(),
+              const Divider(height: 1, thickness: 8, color: Color(0xFFF5F5F5)),
+              _buildRatingSection(),
+              const Divider(height: 1, thickness: 8, color: Color(0xFFF5F5F5)),
+              _buildFeedbackSection(),
+              const SizedBox(height: 80),
+            ],
+          ),
+        ),
+        bottomNavigationBar: _buildSubmitButton(),
       ),
-      bottomNavigationBar: _buildSubmitButton(),
     );
   }
 
