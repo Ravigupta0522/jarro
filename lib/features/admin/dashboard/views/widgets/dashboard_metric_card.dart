@@ -114,7 +114,7 @@ class DashboardMetricCard extends StatelessWidget {
                                   letterSpacing: 0.5,
                                   height: 1.4,
                                 ),
-                                maxLines: 2,
+                                maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
                               verticalSpace8,
@@ -136,8 +136,8 @@ class DashboardMetricCard extends StatelessWidget {
                         horizontalSpace15,
                         AnimatedContainer(
                           duration: const Duration(milliseconds: 350),
-                          width: isHovered ? 64 : 60,
-                          height: isHovered ? 64 : 60,
+                          width: isHovered ? 52 : 48,
+                          height: isHovered ? 52 : 48,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.topLeft,
@@ -148,7 +148,7 @@ class DashboardMetricCard extends StatelessWidget {
                                 color.withOpacity(0.85),
                               ],
                             ),
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(14),
                             boxShadow: [
                               BoxShadow(
                                 color: color.withOpacity(0.4),
@@ -171,7 +171,7 @@ class DashboardMetricCard extends StatelessWidget {
                               child: Icon(
                                 icon,
                                 color: Colors.white,
-                                size: isHovered ? 32 : 30,
+                                size: isHovered ? 26 : 24,
                               ),
                             ),
                           ),

@@ -20,7 +20,7 @@ Widget invoiceActionButtons(
     if (hasInvoice) {
       return Center(
         child: SizedBox(
-          width: 300,
+          width: Helpers.isMobile ? double.infinity : 300,
           child: PrimaryButton(
             onPressed: () async {
               if (order == null) return;

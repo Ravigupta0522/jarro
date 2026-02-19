@@ -72,98 +72,117 @@ class OrderStatusProgress extends StatelessWidget {
             // Progress bar
             Opacity(
               opacity: isLocked ? 0.6 : 1.0,
-              child: Row(
-                children: List.generate(steps.length, (index) {
+              child: Builder(builder: (context) {
+                final stepWidgets = List.generate(steps.length, (index) {
                   final isLast = index == steps.length - 1;
                   final isActive = index <= currentIndex;
                   final step = steps[index];
 
-                  return Expanded(
-                    child: Row(
-                      children: [
-                        // Step circle
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () async {
-                              // Prevent updates if order is locked (completed with invoice)
-                              if (isLocked) {
-                                return;
-                              }
+                  Widget lineWidget;
+                  if (!isLast) {
+                    if (Helpers.isMobile) {
+                      lineWidget = Container(
+                        height: 2,
+                        width: 10,
+                        margin: const EdgeInsets.only(bottom: 24),
+                        color:
+                            isActive ? AppColors.primary : Colors.grey.shade300,
+                      );
+                    } else {
+                      lineWidget = Expanded(
+                        child: Container(
+                          height: 2,
+                          margin: const EdgeInsets.only(bottom: 24),
+                          color: isActive
+                              ? AppColors.primary
+                              : Colors.grey.shade300,
+                        ),
+                      );
+                    }
+                  } else {
+                    lineWidget = const SizedBox.shrink();
+                  }
 
-                              await controller.updateOrderStatus(
-                                controller.selectedOrder.value?.id ?? "",
-                                step,
-                              );
-                            },
-                            child: MouseRegion(
-                              cursor:
-                                  (isLocked || step == OrderStatus.completed)
-                                      ? SystemMouseCursors.forbidden
-                                      : SystemMouseCursors.click,
-                              child: Column(
-                                children: [
-                                  // Circle
-                                  Container(
-                                    width: 40,
-                                    height: 40,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
+                  Widget stepItem = Row(
+                    children: [
+                      // Step circle
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () async {
+                            // Prevent updates if order is locked (completed with invoice)
+                            if (isLocked) {
+                              return;
+                            }
+
+                            await controller.updateOrderStatus(
+                              controller.selectedOrder.value?.id ?? "",
+                              step,
+                            );
+                          },
+                          child: MouseRegion(
+                            cursor: (isLocked || step == OrderStatus.completed)
+                                ? SystemMouseCursors.forbidden
+                                : SystemMouseCursors.click,
+                            child: Column(
+                              children: [
+                                // Circle
+                                Container(
+                                  width: 32,
+                                  height: 32,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: isActive
+                                        ? AppColors.primary
+                                        : Colors.grey.shade200,
+                                    border: Border.all(
                                       color: isActive
                                           ? AppColors.primary
-                                          : Colors.grey.shade200,
-                                      border: Border.all(
-                                        color: isActive
-                                            ? AppColors.primary
-                                            : Colors.grey.shade300,
-                                        width: 2,
-                                      ),
-                                    ),
-                                    child: Icon(
-                                      index < currentIndex
-                                          ? Icons.check
-                                          : _getStepIcon(step),
-                                      color: isActive
-                                          ? Colors.white
-                                          : Colors.grey.shade400,
-                                      size: 20,
+                                          : Colors.grey.shade300,
+                                      width: 2,
                                     ),
                                   ),
-                                  const SizedBox(height: 8),
-                                  // Label
-                                  Text(
-                                    step.label,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: isActive
-                                          ? FontWeight.w600
-                                          : FontWeight.w400,
-                                      color: isActive
-                                          ? AppColors.primary
-                                          : Colors.grey.shade600,
-                                    ),
-                                    textAlign: TextAlign.center,
+                                  child: Icon(
+                                    index < currentIndex
+                                        ? Icons.check
+                                        : _getStepIcon(step),
+                                    color: isActive
+                                        ? Colors.white
+                                        : Colors.grey.shade400,
+                                    size: 16,
                                   ),
-                                ],
-                              ),
+                                ),
+                                const SizedBox(height: 8),
+                                // Label
+                                Text(
+                                  step.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: Helpers.isMobile ? 9 : 11,
+                                    fontWeight: isActive
+                                        ? FontWeight.w600
+                                        : FontWeight.w400,
+                                    color: isActive
+                                        ? AppColors.primary
+                                        : Colors.grey.shade600,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                        // Connecting line
-                        if (!isLast)
-                          Expanded(
-                            child: Container(
-                              height: 2,
-                              margin: const EdgeInsets.only(bottom: 30),
-                              color: isActive
-                                  ? AppColors.primary
-                                  : Colors.grey.shade300,
-                            ),
-                          ),
-                      ],
-                    ),
+                      ),
+                      // Connecting line
+                      if (!isLast) lineWidget,
+                    ],
                   );
-                }),
-              ),
+
+                  return Expanded(child: stepItem);
+                });
+
+                return Row(children: stepWidgets);
+              }),
             ),
           ],
         ),
