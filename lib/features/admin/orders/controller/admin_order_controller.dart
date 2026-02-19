@@ -639,9 +639,16 @@ class AdminOrderController extends GetxController {
         );
 
         Helpers.dismissLoadingWidget();
-        Helpers.showSnackBar(
-            'Excel file saved: $result (${allOrders.length} orders)');
-        log('✅ Excel file saved: $result with ${allOrders.length} orders');
+
+        String message;
+        if (result.toLowerCase().contains('shared')) {
+          message = '$result (${allOrders.length} orders)';
+        } else {
+          message = 'Excel file saved: $result (${allOrders.length} orders)';
+        }
+
+        Helpers.showSnackBar(message);
+        log('✅ Excel file action: $result with ${allOrders.length} orders');
       } else {
         Helpers.dismissLoadingWidget();
         Helpers.showSnackBar('Failed to generate Excel file');
