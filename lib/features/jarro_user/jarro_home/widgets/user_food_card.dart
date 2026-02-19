@@ -12,19 +12,23 @@ class UserFoodCard extends GetView<UserOrderController> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isAvailable = menuItem.isAvailable ?? true;
+
+    Widget cardContent = Row(
+      children: [
+        _foodImage(isAvailable),
+        Expanded(child: _foodDetails(isAvailable)),
+      ],
+    );
+
     return InkWell(
-      onTap: () => _openFoodDetails(context),
+      onTap: isAvailable ? () => _openFoodDetails(context) : null,
       borderRadius: BorderRadius.circular(20),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         margin: const EdgeInsets.only(bottom: 12),
-        decoration: _boxDecoration(),
-        child: Row(
-          children: [
-            _foodImage(),
-            Expanded(child: _foodDetails()),
-          ],
-        ),
+        decoration: _boxDecoration(isAvailable),
+        child: cardContent,
       ),
     );
   }
@@ -41,17 +45,21 @@ class UserFoodCard extends GetView<UserOrderController> {
   }
 
   /// ---------- Card Decoration ----------
-  BoxDecoration _boxDecoration() {
+  BoxDecoration _boxDecoration(bool isAvailable) {
     return BoxDecoration(
       color: AppColors.white,
       borderRadius: BorderRadius.circular(20),
       border: Border.all(
-        color: AppColors.primary.withOpacity(0.1),
+        color: isAvailable
+            ? AppColors.primary.withOpacity(0.1)
+            : Colors.grey.withOpacity(0.2),
         width: 1.5,
       ),
       boxShadow: [
         BoxShadow(
-          color: AppColors.primary.withOpacity(0.08),
+          color: isAvailable
+              ? AppColors.primary.withOpacity(0.08)
+              : Colors.grey.withOpacity(0.05),
           blurRadius: 16,
           spreadRadius: 1,
           offset: const Offset(0, 4),
@@ -66,7 +74,7 @@ class UserFoodCard extends GetView<UserOrderController> {
   }
 
   /// ---------- Left: Food Image ----------
-  Widget _foodImage() {
+  Widget _foodImage(bool isAvailable) {
     final imageWidget = (menuItem.imageUrls?.isEmpty ?? true)
         ? Image.asset(
             Assets.icons.pizza.path,
@@ -82,7 +90,7 @@ class UserFoodCard extends GetView<UserOrderController> {
             fit: BoxFit.cover,
           );
 
-    return ClipRRect(
+    Widget content = ClipRRect(
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(20),
         bottomLeft: Radius.circular(20),
@@ -94,6 +102,14 @@ class UserFoodCard extends GetView<UserOrderController> {
         ],
       ),
     );
+
+    if (!isAvailable) {
+      return ColorFiltered(
+        colorFilter: const ColorFilter.mode(Colors.grey, BlendMode.saturation),
+        child: content,
+      );
+    }
+    return content;
   }
 
   /// ---------- Gradient Overlay on Image ----------
@@ -120,17 +136,17 @@ class UserFoodCard extends GetView<UserOrderController> {
   }
 
   /// ---------- Right: Food Details ----------
-  Widget _foodDetails() {
+  Widget _foodDetails(bool isAvailable) {
     return Padding(
       padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _foodTitle(),
+          _foodTitle(isAvailable),
           const SizedBox(height: 4),
-          _foodDescription(),
+          _foodDescription(isAvailable),
           verticalSpace12,
-          _foodPrice(),
+          _foodPrice(isAvailable),
           verticalSpace5,
           _timeAndButtonRow(),
         ],
@@ -139,36 +155,36 @@ class UserFoodCard extends GetView<UserOrderController> {
   }
 
   /// ---------- Food Title ----------
-  Widget _foodTitle() {
+  Widget _foodTitle(bool isAvailable) {
     return Text(
       menuItem.name?.capitalizeFirstLetter() ?? "",
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w800,
-        color: Colors.black87,
+        color: isAvailable ? Colors.black87 : Colors.grey[600],
         letterSpacing: 0.3,
       ),
     );
   }
 
   /// ---------- Food Description ----------
-  Widget _foodDescription() {
+  Widget _foodDescription(bool isAvailable) {
     return Text(
       menuItem.description ?? "",
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 13,
-        color: Colors.black54,
+        color: isAvailable ? Colors.black54 : Colors.grey[500],
         height: 1.4,
       ),
     );
   }
 
   /// ---------- Price ----------
-  Widget _foodPrice() {
+  Widget _foodPrice(bool isAvailable) {
     final firstVariant =
         menuItem.variants?.isNotEmpty == true ? menuItem.variants!.first : null;
 
@@ -178,12 +194,16 @@ class UserFoodCard extends GetView<UserOrderController> {
       children: [
         Text(
           "₹ ${firstVariant.price?.toStringAsFixed(2)}",
-          style: f14BoldBlack,
+          style: isAvailable
+              ? f14BoldBlack
+              : f14BoldBlack.copyWith(color: Colors.grey[600]),
         ),
         horizontalSpace5,
         Text(
           "(${firstVariant.label?.capitalizeFirstLetter() ?? ''})",
-          style: f12BoldGrey,
+          style: isAvailable
+              ? f12BoldGrey
+              : f12BoldGrey.copyWith(color: Colors.grey[500]),
         ),
       ],
     );

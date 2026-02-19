@@ -15,6 +15,7 @@ class AppScaffold extends StatelessWidget {
     this.isShowAppBar = true,
     this.isUserApp = false,
     this.resizeToAvoidBottomInset = false,
+    this.showBackButton,
   });
   final PreferredSizeWidget? appBar;
   final Widget body;
@@ -25,6 +26,7 @@ class AppScaffold extends StatelessWidget {
   final Widget? bottomNavigationBar;
   final bool isShowAppBar;
   final bool resizeToAvoidBottomInset;
+  final bool? showBackButton;
   bool isUserApp = false;
 
   @override
@@ -77,7 +79,7 @@ class AppScaffold extends StatelessWidget {
                             ? const UserHeaderWidget()
                             : AdminHeaderWidget(
                                 isMobile: true,
-                                showBackButton: !isMainRoute,
+                                showBackButton: showBackButton ?? !isMainRoute,
                               ),
                       )
                     : null),

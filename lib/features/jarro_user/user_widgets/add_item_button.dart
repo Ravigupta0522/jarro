@@ -19,6 +19,31 @@ class AddItemButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // If item is unavailable, show "Out of Stock" button
+    if (menuItem.isAvailable == false) {
+      return SizedBox(
+        width: width ?? 100,
+        height: height ?? 40,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.grey[300],
+            borderRadius: BorderRadius.circular(4),
+          ),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Text(
+            "Out of Stock",
+            style: (textStyle ?? const TextStyle()).copyWith(
+              color: Colors.grey[600],
+              fontSize: 10,
+              fontWeight: FontWeight.bold,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+
     return Obx(() {
       if (!controller.isQuantitySelected(menuItem).value) {
         return _buildAddButton();

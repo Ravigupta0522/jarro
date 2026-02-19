@@ -8,6 +8,7 @@ class SubscriptionScreen extends GetView<SubscriptionController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      showBackButton: false,
       body: LayoutBuilder(
         builder: (context, constraints) {
           return const SubscriptionCardScreen();

@@ -8,6 +8,7 @@ class AdminMenuScreen extends GetView<AppMenuController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      showBackButton: false,
       body: LayoutBuilder(
         builder: (context, constraints) {
           return MenuWidget();

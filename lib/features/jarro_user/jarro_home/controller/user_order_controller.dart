@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
+import 'package:dio/dio.dart';
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
 import 'package:vfoods/core/models/response_model/menu/menu_cart_item.dart';
@@ -9,6 +10,7 @@ import 'package:vfoods/core/models/response_model/user_order/qr_info_response.da
 
 import 'package:vfoods/features/jarro_user/jarro_home/controller/order_history_controller.dart';
 import 'package:vfoods/features/jarro_user/jarro_home/widgets/select_variant_bottom_sheet.dart';
+import 'package:vfoods/features/jarro_user/jarro_home/widgets/unavailable_items_dialog.dart';
 import 'package:vfoods/features/notifications/controllers/notification_controller.dart';
 
 class UserOrderController extends GetxController with WidgetsBindingObserver {
@@ -354,9 +356,64 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
     }
   }
 
+  Future<List<CartMenuItem>> getUnavailableCartItems() async {
+    List<CartMenuItem> foundUnavailable = [];
+
+    // Check all items in parallel to speed up
+    await Future.wait(menuCartList.map((cartItem) async {
+      try {
+        final menuItem = await apiService.getMenuDetails(cartItem.id!);
+        if (menuItem.isAvailable == false) {
+          foundUnavailable.add(cartItem);
+        }
+      } catch (e) {
+        log("Error checking availability for ${cartItem.name}: $e");
+        foundUnavailable.add(cartItem);
+      }
+    }));
+    return foundUnavailable;
+  }
+
   void placeOrder() async {
     try {
+      if (menuCartList.isEmpty) return;
       Helpers.showLoading();
+
+      // Check availability before placing order
+      List<CartMenuItem> unavailableItems = await getUnavailableCartItems();
+
+      if (unavailableItems.isNotEmpty) {
+        Helpers.dismissLoadingWidget(); // Dismiss loading first
+
+        // Show dialog for unavailable items
+        final rxUnavailableList = unavailableItems.obs;
+        Get.dialog(
+          UnavailableItemsDialog(
+            unavailableItems: rxUnavailableList,
+            onRemoveItem: (item) {
+              menuCartList.removeWhere((element) => element.id == item.id);
+              rxUnavailableList.remove(item);
+              menuCartList.refresh();
+              updateUI.toggle();
+              if (rxUnavailableList.isEmpty) {
+                Get.back(); // Close dialog
+              }
+            },
+            onRemoveAll: () {
+              for (var item in rxUnavailableList) {
+                menuCartList.removeWhere((element) => element.id == item.id);
+              }
+              menuCartList.refresh();
+              updateUI.toggle();
+              Get.back();
+              Helpers.showSnackBar(
+                  "Unavailable items removed. Please review your cart.");
+            },
+          ),
+          barrierDismissible: false,
+        );
+        return;
+      }
 
       // Auto-set parent order ID if there's an active order
       if (parentOrderId.value == null &&
@@ -449,6 +506,67 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
       }
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
+
+      // Handle 400 Bad Request for unavailable items
+      if (e is DioException && e.response?.statusCode == 400) {
+        final data = e.response?.data;
+        if (data != null &&
+            (data['message']
+                    .toString()
+                    .toLowerCase()
+                    .contains('out of stock') ||
+                data['unavailableItems'] != null)) {
+          List<CartMenuItem> foundUnavailable = [];
+
+          if (data['unavailableItems'] != null) {
+            final List<dynamic> unavailableList = data['unavailableItems'];
+            for (var uItem in unavailableList) {
+              var cartItem = menuCartList
+                  .firstWhereOrNull((c) => c.id == uItem['menuItemId']);
+              if (cartItem != null) {
+                foundUnavailable.add(cartItem);
+              }
+            }
+          }
+
+          if (foundUnavailable.isNotEmpty) {
+            // Show the existing dialog
+            final rxUnavailableList = foundUnavailable.obs;
+            Get.dialog(
+              UnavailableItemsDialog(
+                unavailableItems: rxUnavailableList,
+                onRemoveItem: (item) {
+                  menuCartList.removeWhere((element) => element.id == item.id);
+                  rxUnavailableList.remove(item);
+                  menuCartList.refresh();
+                  updateUI.toggle();
+                  if (rxUnavailableList.isEmpty) {
+                    Get.back(); // Close dialog
+                  }
+                },
+                onRemoveAll: () {
+                  for (var item in rxUnavailableList) {
+                    menuCartList
+                        .removeWhere((element) => element.id == item.id);
+                  }
+                  menuCartList.refresh();
+                  updateUI.toggle();
+                  Get.back();
+                  Helpers.showSnackBar(
+                      "Unavailable items removed. Please review your cart.");
+                },
+              ),
+              barrierDismissible: false,
+            );
+            return;
+          } else {
+            // Fallback if we can't identify specific items but message says out of stock
+            Helpers.showSnackBar(
+                data['message'] ?? "Some items are out of stock.");
+            return;
+          }
+        }
+      }
 
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     }

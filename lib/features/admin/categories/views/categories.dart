@@ -7,6 +7,7 @@ class CategoriesScreen extends GetView<CategoriesController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      showBackButton: false,
       body: LayoutBuilder(
         builder: (context, constraints) {
           return const CategoriesWidget();

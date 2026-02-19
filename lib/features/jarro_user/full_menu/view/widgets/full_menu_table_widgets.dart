@@ -170,109 +170,117 @@ class FullMenuItemRow extends StatelessWidget {
         ? item.variants!.first
         : null;
 
+    final bool isAvailable = item.isAvailable ?? true;
+    Widget rowContent = Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // No.
+        FullMenuCell(
+          flex: 1,
+          alignment: Alignment.center,
+          child: Text(
+            "$index",
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+          ),
+        ),
+
+        // Item Name
+        FullMenuCell(
+          flex: 4,
+          alignment: Alignment.centerLeft,
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: Image.network(
+                  (item.imageUrls != null && item.imageUrls!.isNotEmpty)
+                      ? item.imageUrls!.first
+                      : "",
+                  width: 30,
+                  height: 30,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      width: 30,
+                      height: 30,
+                      color: Colors.grey[200],
+                      child: const Icon(Icons.fastfood,
+                          size: 15, color: Colors.grey),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  item.name ?? "",
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 13),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        // Variant
+        FullMenuCell(
+          flex: 3,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            firstVariant?.label ?? "-",
+            style: const TextStyle(fontSize: 13),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+
+        // Price
+        FullMenuCell(
+          flex: 2,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            firstVariant != null
+                ? "${AppStrings.rupeeSymbol} ${firstVariant.price}"
+                : "-",
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+          ),
+        ),
+
+        // Action
+        FullMenuCell(
+          flex: 2,
+          alignment: Alignment.center,
+          isLast: true,
+          child: AddItemButtonWidget(
+            menuItem: item,
+            width: 70,
+            height: 30,
+            textStyle: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ],
+    );
+
+    if (!isAvailable) {
+      rowContent = ColorFiltered(
+        colorFilter: const ColorFilter.mode(Colors.grey, BlendMode.saturation),
+        child: rowContent,
+      );
+    }
+
     return Container(
       decoration: const BoxDecoration(
         border: Border(bottom: BorderSide(color: Colors.grey, width: 0.5)),
       ),
       child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // No.
-            FullMenuCell(
-              flex: 1,
-              alignment: Alignment.center,
-              child: Text(
-                "$index",
-                textAlign: TextAlign.center,
-                style:
-                    const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
-              ),
-            ),
-
-            // Item Name
-            FullMenuCell(
-              flex: 4,
-              alignment: Alignment.centerLeft,
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: Image.network(
-                      (item.imageUrls != null && item.imageUrls!.isNotEmpty)
-                          ? item.imageUrls!.first
-                          : "",
-                      width: 30,
-                      height: 30,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          width: 30,
-                          height: 30,
-                          color: Colors.grey[200],
-                          child: const Icon(Icons.fastfood,
-                              size: 15, color: Colors.grey),
-                        );
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      item.name ?? "",
-                      style: const TextStyle(
-                          fontWeight: FontWeight.bold, fontSize: 13),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Variant
-            FullMenuCell(
-              flex: 3,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                firstVariant?.label ?? "-",
-                style: const TextStyle(fontSize: 13),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-
-            // Price
-            FullMenuCell(
-              flex: 2,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                firstVariant != null
-                    ? "${AppStrings.rupeeSymbol} ${firstVariant.price}"
-                    : "-",
-                style:
-                    const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
-              ),
-            ),
-
-            // Action
-            FullMenuCell(
-              flex: 2,
-              alignment: Alignment.center,
-              isLast: true,
-              child: AddItemButtonWidget(
-                menuItem: item,
-                width: 70,
-                height: 30,
-                textStyle: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ],
-        ),
+        child: rowContent,
       ),
     );
   }

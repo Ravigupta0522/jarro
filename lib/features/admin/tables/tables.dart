@@ -9,6 +9,7 @@ class TablesScreen extends GetView<TablesController> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      showBackButton: false,
       body: LayoutBuilder(
         builder: (context, constraints) {
           return const TablesWidget();
