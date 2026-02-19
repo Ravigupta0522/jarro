@@ -13,7 +13,7 @@ class OrderTable extends GetView<AdminOrderController> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      final ordersCount = controller.orders.length; // Make it reactive
+      final ordersCount = controller.orders.length;
       return AnimatedShimmer(
         isLoading: controller.isLoading.value,
         index: 0,
@@ -45,6 +45,8 @@ class OrderTable extends GetView<AdminOrderController> {
         ),
       );
     }
+
+    final isMobile = Helpers.isMobile;
 
     return Container(
       width: double.infinity,
@@ -93,9 +95,9 @@ class OrderTable extends GetView<AdminOrderController> {
                     bottom: BorderSide(color: Colors.grey.shade200),
                     horizontalInside: BorderSide(color: Colors.grey.shade100),
                   ),
-                  columns: _buildColumns(),
+                  columns: _buildColumns(isMobile),
                   rows: controller.orders
-                      .map((order) => _buildRow(order))
+                      .map((order) => _buildRow(order, isMobile))
                       .toList(),
                 ),
               ),
@@ -137,7 +139,19 @@ class OrderTable extends GetView<AdminOrderController> {
   }
 
   /// Build table headers
-  List<DataColumn> _buildColumns() {
+  List<DataColumn> _buildColumns(bool isMobile) {
+    if (isMobile) {
+      return [
+        DataColumn(label: Text(AppStrings.orderId.toUpperCase())),
+        DataColumn(label: Text(AppStrings.customer.toUpperCase())),
+        DataColumn(label: Text(AppStrings.table.toUpperCase())),
+        DataColumn(label: Text(AppStrings.status.toUpperCase())),
+        DataColumn(label: Text(AppStrings.items.toUpperCase())),
+        DataColumn(label: Text(AppStrings.total.toUpperCase())),
+        DataColumn(label: Text(AppStrings.time.toUpperCase())),
+        DataColumn(label: Text(AppStrings.actions.toUpperCase())),
+      ];
+    }
     return [
       DataColumn(label: Text(AppStrings.orderId.toUpperCase())),
       DataColumn(label: Text(AppStrings.customer.toUpperCase())),
@@ -153,7 +167,54 @@ class OrderTable extends GetView<AdminOrderController> {
   }
 
   /// Build single order row
-  DataRow _buildRow(AdminOrder order) {
+  DataRow _buildRow(AdminOrder order, bool isMobile) {
+    if (isMobile) {
+      return DataRow(
+        cells: [
+          DataCell(Text(
+            order.orderNumber ?? AppStrings.dash,
+            style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: Color(0xFF111827)),
+          )),
+          DataCell(Text(
+            order.user?.name ?? AppStrings.dash,
+            style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: Color(0xFF374151)),
+          )),
+          DataCell(Text(
+            order.tableId?.tableNumber ?? AppStrings.dash,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          )),
+          DataCell(Obx(() {
+            final idx = controller.orders.indexWhere((o) => o.id == order.id);
+            final status =
+                idx != -1 ? controller.orders[idx].status : order.status;
+            return _buildStatusChip(status);
+          })),
+          DataCell(Text(
+            order.items?.length.toString() ?? "0",
+            style: const TextStyle(fontSize: 14, color: Color(0xFF374151)),
+          )),
+          DataCell(Text(
+            "${AppStrings.rupee}${_getOrderTotal(order).toStringAsFixed(2)}",
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF111827),
+            ),
+          )),
+          DataCell(Text(
+            Helpers.timeAgo(order.timeStamp?.orderedAt),
+            style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280)),
+          )),
+          DataCell(_buildActions(order)),
+        ],
+      );
+    }
     return DataRow(
       cells: [
         DataCell(Text(
@@ -367,7 +428,7 @@ class OrderTable extends GetView<AdminOrderController> {
           // If status is not editable (like completed or ready), show as text label
           if (!isStatusEditable) {
             return Container(
-              height: 32,
+              height: 40,
               padding: const EdgeInsets.symmetric(horizontal: 8),
               margin: const EdgeInsets.only(right: 8),
               alignment: Alignment.centerLeft,
@@ -384,7 +445,7 @@ class OrderTable extends GetView<AdminOrderController> {
 
           // Otherwise show dropdown for editable statuses
           return Container(
-            height: 32,
+            height: 40,
             padding: const EdgeInsets.symmetric(horizontal: 8),
             margin: const EdgeInsets.only(right: 8),
             decoration: BoxDecoration(
@@ -444,8 +505,8 @@ class OrderTable extends GetView<AdminOrderController> {
                 Get.to(() => const AdminOrderDetailsWidget());
               },
               child: Container(
-                height: 32,
-                width: 32,
+                height: 40,
+                width: 40,
                 decoration: BoxDecoration(
                   color: isHovered
                       ? AppColors.primary.withOpacity(0.1)
@@ -455,14 +516,14 @@ class OrderTable extends GetView<AdminOrderController> {
                       color: isHovered ? AppColors.primary : AppColors.grey300),
                 ),
                 child: Icon(Icons.visibility_outlined,
-                    size: 16,
+                    size: 20,
                     color:
                         isHovered ? AppColors.primary : AppColors.greyShade600),
               ),
             );
           },
         ),
-        const SizedBox(width: 8),
+        horizontalSpace8,
         HoverWidget(
           builder: (isHovered) {
             return InkWell(
@@ -470,8 +531,8 @@ class OrderTable extends GetView<AdminOrderController> {
                   ? null
                   : () => controller.handleInvoiceButtonClick(order),
               child: Container(
-                height: 32,
-                width: 32,
+                height: 40,
+                width: 40,
                 decoration: BoxDecoration(
                   color: isHovered
                       ? AppColors.primary.withOpacity(0.1)
@@ -481,7 +542,7 @@ class OrderTable extends GetView<AdminOrderController> {
                       color: isHovered ? AppColors.primary : AppColors.grey300),
                 ),
                 child: Icon(Icons.receipt_long_outlined,
-                    size: 16,
+                    size: 20,
                     color:
                         isHovered ? AppColors.primary : AppColors.greyShade600),
               ),
