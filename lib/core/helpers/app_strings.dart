@@ -574,10 +574,10 @@ class AppStrings {
   static const String notAvailable = "N/A";
   static const String unknown = "Unknown";
 
-  // Payment Status Values
-  static const String statusPendingVerification = "Pending Verification";
-  static const String statusVerified = "Verified";
-  static const String statusRejected = "Rejected";
+  // Payment Status Values (must match backend API values exactly)
+  static const String statusPendingVerification = "pending_verification";
+  static const String statusVerified = "verified";
+  static const String statusRejected = "rejected";
 
   // Reject Payment Dialog
   static const String rejectPayment = "Reject Payment";
