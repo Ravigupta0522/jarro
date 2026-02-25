@@ -36,6 +36,7 @@ class ManualBillController extends GetxController {
   RxInt totalMenuItemCount = 0.obs;
   TextEditingController userNameController = TextEditingController();
   TextEditingController userMobileController = TextEditingController();
+  TextEditingController searchController = TextEditingController();
 
   // Billing & Charges
   RxList<payment_settings.Charge> chargesList = <payment_settings.Charge>[].obs;
@@ -297,6 +298,7 @@ class ManualBillController extends GetxController {
   void resetFilters() {
     selectedCategoryId.value = '';
     searchQuery.value = '';
+    searchController.clear();
   }
 
   void setActiveVariant(MenuItem item, MenuVariants variant) {

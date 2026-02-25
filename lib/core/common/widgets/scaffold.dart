@@ -95,14 +95,17 @@ class AppScaffold extends StatelessWidget {
             backgroundColor: backgroundColor,
             body: NotificationListener<ScrollNotification>(
               onNotification: (scrollNotification) {
-                // Hide keyboard when user starts scrolling
-                if (scrollNotification is ScrollStartNotification) {
+                // Only hide keyboard when user drags to scroll,
+                // NOT when keyboard opens and causes a layout/scroll shift.
+                if (scrollNotification is ScrollStartNotification &&
+                    scrollNotification.dragDetails != null) {
                   Helpers.hideKeyboard();
                 }
                 return false;
               },
               child: SafeArea(
                 child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
                   onTap: () => Helpers.hideKeyboard(),
                   child: Row(
                     children: [

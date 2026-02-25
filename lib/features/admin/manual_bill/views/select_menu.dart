@@ -52,6 +52,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
       child: SizedBox(
         height: 50,
         child: TextField(
+          controller: controller.searchController,
           onChanged: controller.onSearchChanged,
           decoration: InputDecoration(
             hintText: AppStrings.searchMenu,

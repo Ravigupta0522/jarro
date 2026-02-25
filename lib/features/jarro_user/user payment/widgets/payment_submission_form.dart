@@ -17,7 +17,6 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
       ),
       child: SafeArea(
         child: SingleChildScrollView(
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: EdgeInsets.only(
             bottom: MediaQuery.of(context).viewInsets.bottom + 20,
           ),

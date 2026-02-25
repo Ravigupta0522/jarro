@@ -27,10 +27,6 @@ class MyCartScreen extends GetView<UserOrderController> {
       }
 
       return SingleChildScrollView(
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom,
-        ),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
           margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),

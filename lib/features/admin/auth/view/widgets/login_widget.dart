@@ -91,7 +91,6 @@ class LoginContent extends GetWidget<AuthController> {
           // Main content
           Center(
             child: SingleChildScrollView(
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               padding: EdgeInsets.only(
                 left: 40,
                 right: 40,
