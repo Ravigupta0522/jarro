@@ -17,6 +17,7 @@ class TablesController extends GetxController {
   final authController = Get.find<AuthController>();
   final GlobalKey qrKey = GlobalKey();
   RxList<TableModel> tableList = <TableModel>[].obs;
+  RxList<TableModel> filteredTableList = <TableModel>[].obs;
   Rx<TableModel?> selectedTable = Rx<TableModel?>(null);
   RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
 
@@ -57,10 +58,29 @@ class TablesController extends GetxController {
       loading.value = true;
       var res = await apiService.getTableList();
       tableList.assignAll(res.tables ?? []);
+      // Reset search and show all
+      searchTableCtrl.clear();
+      filteredTableList.assignAll(tableList);
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading.value = false;
+    }
+  }
+
+  // Filter tables by search query
+  void onSearch(String query) {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) {
+      filteredTableList.assignAll(tableList);
+    } else {
+      filteredTableList.assignAll(
+        tableList.where((t) {
+          final name = (t.tableNumber ?? '').toLowerCase();
+          final location = (t.location ?? '').toLowerCase();
+          return name.contains(q) || location.contains(q);
+        }).toList(),
+      );
     }
   }
 
@@ -102,6 +122,7 @@ class TablesController extends GetxController {
       await apiService.deleteTable(table.id!);
       Helpers.dismissLoadingWidget();
       tableList.removeWhere((t) => t.id == table.id);
+      filteredTableList.removeWhere((t) => t.id == table.id);
       tableList.refresh();
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
@@ -191,6 +212,8 @@ class TablesController extends GetxController {
     capacity.value = 1;
     selectedAmenities.clear();
     selectedTable.value = null;
+    // Also refresh filtered list after any change
+    filteredTableList.assignAll(tableList);
   }
 
   Future<void> captureAndSaveQr() async {

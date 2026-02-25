@@ -19,10 +19,7 @@ class AddMenuContent extends GetView<AppMenuController> {
         body: LayoutBuilder(
           builder: (context, constraints) {
             return ListView(
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).viewInsets.bottom,
-              ),
+              padding: const EdgeInsets.only(bottom: 20),
               children: [
                 if (Helpers.isDesktop) const AdminHeaderWidget(),
                 Padding(
@@ -168,75 +165,169 @@ class AddMenuContent extends GetView<AppMenuController> {
   }
 }
 
-class MenuVariantsWidget extends GetView<AppMenuController> {
+class MenuVariantsWidget extends StatefulWidget {
   const MenuVariantsWidget({super.key});
 
   @override
+  State<MenuVariantsWidget> createState() => _MenuVariantsWidgetState();
+}
+
+class _MenuVariantsWidgetState extends State<MenuVariantsWidget> {
+  final AppMenuController controller = Get.find<AppMenuController>();
+
+  // Stable controllers — one set per variant row
+  List<TextEditingController> labelCtrls = [];
+  List<TextEditingController> qtyCtrls = [];
+  List<TextEditingController> priceCtrls = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _syncControllers();
+    // Re-sync whenever variants list changes (add/remove/reset)
+    ever(controller.variants, (_) {
+      if (mounted) {
+        setState(() => _syncControllers());
+      }
+    });
+  }
+
+  /// Syncs the controller lists to match current variants length.
+  /// Reuses existing controllers where possible so focus is not lost.
+  void _syncControllers() {
+    final variants = controller.variants;
+    final newLen = variants.length;
+    final oldLen = labelCtrls.length;
+
+    if (newLen > oldLen) {
+      // Add controllers for the new variants
+      for (int i = oldLen; i < newLen; i++) {
+        labelCtrls.add(TextEditingController(text: variants[i].label));
+        qtyCtrls.add(TextEditingController(text: variants[i].quantityDesc));
+        priceCtrls
+            .add(TextEditingController(text: variants[i].price?.toString()));
+      }
+    } else if (newLen < oldLen) {
+      // Dispose and remove extra controllers
+      for (int i = newLen; i < oldLen; i++) {
+        labelCtrls[i].dispose();
+        qtyCtrls[i].dispose();
+        priceCtrls[i].dispose();
+      }
+      labelCtrls = labelCtrls.sublist(0, newLen);
+      qtyCtrls = qtyCtrls.sublist(0, newLen);
+      priceCtrls = priceCtrls.sublist(0, newLen);
+    } else {
+      // Same length but might be a full reset — update text if it differs
+      for (int i = 0; i < newLen; i++) {
+        final lText = variants[i].label ?? '';
+        final qText = variants[i].quantityDesc ?? '';
+        final pText = variants[i].price?.toString() ?? '';
+        if (labelCtrls[i].text != lText) labelCtrls[i].text = lText;
+        if (qtyCtrls[i].text != qText) qtyCtrls[i].text = qText;
+        if (priceCtrls[i].text != pText) priceCtrls[i].text = pText;
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final c in labelCtrls) {
+      c.dispose();
+    }
+    for (final c in qtyCtrls) {
+      c.dispose();
+    }
+    for (final c in priceCtrls) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Obx(() => ListView.builder(
-          itemCount: controller.variants.length,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemBuilder: (context, i) {
-            final variant = controller.variants[i];
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+    return Obx(() {
+      final variants = controller.variants;
+      return ListView.builder(
+        itemCount: variants.length,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemBuilder: (context, i) {
+          if (i >= labelCtrls.length) return const SizedBox.shrink();
+          final variant = variants[i];
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: AppTextField(
+                        textEditingController: labelCtrls[i],
+                        titleText: AppStrings.label,
+                        hintText: AppStrings.labelHint,
+                        onTextChanged: (value) => variant.label = value,
+                      ),
+                    ),
+                    horizontalSpace10,
+                    Expanded(
+                      flex: 2,
+                      child: AppTextField(
+                        textEditingController: qtyCtrls[i],
+                        titleText: AppStrings.qty,
+                        hintText: AppStrings.qtyHint,
+                        onTextChanged: (value) => variant.quantityDesc = value,
+                      ),
+                    ),
+                    horizontalSpace10,
+                    Expanded(
+                      flex: 2,
+                      child: AppTextField(
+                        textEditingController: priceCtrls[i],
+                        titleText: AppStrings.price,
+                        hintText: AppStrings.priceHint,
+                        keyboardType: TextInputType.number,
+                        onTextChanged: (value) =>
+                            variant.price = double.tryParse(value),
+                      ),
+                    ),
+                  ],
+                ),
+                verticalSpace10,
+                if (i == variants.length - 1)
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Expanded(
-                        flex: 2,
-                        child: AppTextField(
-                          textEditingController:
-                              TextEditingController(text: variant.label),
-                          titleText: AppStrings.label,
-                          hintText: AppStrings.labelHint,
-                          onTextChanged: (value) => variant.label = value,
+                      IconButton(
+                        onPressed: () {
+                          controller.variants.add(MenuVariants());
+                        },
+                        icon: const Icon(Icons.add, size: 18),
+                        style: ButtonStyle(
+                          minimumSize:
+                              MaterialStateProperty.all(const Size(25, 25)),
+                          backgroundColor:
+                              MaterialStateProperty.all(AppColors.green),
+                          foregroundColor:
+                              MaterialStateProperty.all(AppColors.white),
+                          shape: MaterialStateProperty.all(
+                            RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(4)),
+                          ),
                         ),
                       ),
-                      horizontalSpace10,
-                      Expanded(
-                        flex: 2,
-                        child: AppTextField(
-                          textEditingController:
-                              TextEditingController(text: variant.quantityDesc),
-                          titleText: AppStrings.qty,
-                          hintText: AppStrings.qtyHint,
-                          onTextChanged: (value) =>
-                              variant.quantityDesc = value,
-                        ),
-                      ),
-                      horizontalSpace10,
-                      Expanded(
-                        flex: 2,
-                        child: AppTextField(
-                          textEditingController: TextEditingController(
-                              text: variant.price?.toString()),
-                          titleText: AppStrings.price,
-                          hintText: AppStrings.priceHint,
-                          keyboardType: TextInputType.number,
-                          onTextChanged: (value) =>
-                              variant.price = double.tryParse(value),
-                        ),
-                      ),
-                    ],
-                  ),
-                  verticalSpace10,
-                  if (i == controller.variants.length - 1)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
+                      horizontalSpace8,
+                      if (i > 0)
                         IconButton(
-                          onPressed: () =>
-                              controller.variants.add(MenuVariants()),
-                          icon: const Icon(Icons.add, size: 18),
+                          onPressed: () => controller.variants.removeAt(i),
+                          icon: const Icon(Icons.remove, size: 18),
                           style: ButtonStyle(
                             minimumSize:
-                                MaterialStateProperty.all(const Size(25, 25)),
+                                MaterialStateProperty.all(const Size(32, 32)),
                             backgroundColor:
-                                MaterialStateProperty.all(AppColors.green),
+                                MaterialStateProperty.all(AppColors.red),
                             foregroundColor:
                                 MaterialStateProperty.all(AppColors.white),
                             shape: MaterialStateProperty.all(
@@ -245,30 +336,13 @@ class MenuVariantsWidget extends GetView<AppMenuController> {
                             ),
                           ),
                         ),
-                        horizontalSpace8,
-                        if (i > 0)
-                          IconButton(
-                            onPressed: () => controller.variants.removeAt(i),
-                            icon: const Icon(Icons.remove, size: 18),
-                            style: ButtonStyle(
-                              minimumSize:
-                                  MaterialStateProperty.all(const Size(32, 32)),
-                              backgroundColor:
-                                  MaterialStateProperty.all(AppColors.red),
-                              foregroundColor:
-                                  MaterialStateProperty.all(AppColors.white),
-                              shape: MaterialStateProperty.all(
-                                RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(4)),
-                              ),
-                            ),
-                          ),
-                      ],
-                    )
-                ],
-              ),
-            );
-          },
-        ));
+                    ],
+                  ),
+              ],
+            ),
+          );
+        },
+      );
+    });
   }
 }

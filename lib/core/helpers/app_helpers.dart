@@ -89,7 +89,7 @@ class Helpers {
 
   static hideKeyboard() {
     Get.closeCurrentSnackbar();
-    FocusManager.instance.primaryFocus!.unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
   }
 
   static String format(dynamic date, {String pattern = "d MMM yyyy, h:mm a"}) {

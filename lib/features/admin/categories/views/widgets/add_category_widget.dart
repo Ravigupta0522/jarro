@@ -24,11 +24,7 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
                 if (Helpers.isDesktop) const AdminHeaderWidget(),
                 Expanded(
                   child: ListView(
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    padding: EdgeInsets.only(
-                      bottom: MediaQuery.of(context).viewInsets.bottom,
-                    ),
+                    padding: const EdgeInsets.only(bottom: 20),
                     children: [
                       Padding(
                         padding: EdgeInsets.all(Helpers.isDesktop ? 32 : 20),

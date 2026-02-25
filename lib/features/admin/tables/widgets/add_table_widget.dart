@@ -15,11 +15,7 @@ class AddTableContent extends GetView<TablesController> {
         body: LayoutBuilder(
           builder: (context, constraints) {
             return ListView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: EdgeInsets.only(
-                  bottom: MediaQuery.of(context).viewInsets.bottom,
-                ),
+                padding: const EdgeInsets.only(bottom: 20),
                 children: [
                   if (Helpers.isDesktop) const AdminHeaderWidget(),
                   Padding(

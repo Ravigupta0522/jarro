@@ -44,8 +44,8 @@ class DashboardInventorySection extends GetView<DashboardController> {
               borderColor: const Color(0xFF9C27B0),
               onTap: () {
                 final menuController = Get.find<AppMenuController>();
-                menuController.getMenuList();
-                menuController.getCategoryList();
+                menuController.resetFilters();
+                menuController.menuScreenInitialized = false;
                 controller.selectedScreen(HomeScreenType.menu);
                 Get.to(
                   () => const AdminMenuScreen(),

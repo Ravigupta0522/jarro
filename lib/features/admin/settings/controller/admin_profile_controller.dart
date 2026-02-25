@@ -150,11 +150,13 @@ class AdminProfileController extends GetxController {
 
   @override
   void onClose() {
+    // Mark as disposed FIRST so any in-flight async callbacks bail out
     _isDisposed = true;
     // Dispose all charge controllers
     for (var charge in chargesList) {
       charge.dispose();
     }
+    chargesList.clear();
     // Dispose profile controllers
     usernameCtrl.dispose();
     emailCtrl.dispose();
@@ -375,7 +377,11 @@ class AdminProfileController extends GetxController {
     try {
       if (showLoader) Helpers.showLoading();
       var res = await apiService.getPaymentGST();
-      if (_isDisposed) return;
+      // Bail out if controller was disposed while awaiting
+      if (_isDisposed) {
+        if (showLoader) Helpers.dismissLoadingWidget();
+        return;
+      }
       if (res.settings != null) {
         paymentGSTList.clear();
         paymentGSTList.add(res.settings!);
@@ -433,6 +439,7 @@ class AdminProfileController extends GetxController {
 
   /// Create/Update payment GST settings
   Future<void> createPaymentGST() async {
+    if (_isDisposed) return;
     Helpers.hideKeyboard();
     Helpers.showLoading();
 

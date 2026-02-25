@@ -105,9 +105,11 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                           AppStrings.menu.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.menu);
-                            Get.find<AppMenuController>().getCategoryList();
-                            Get.find<AppMenuController>()
-                                .getMenuList(showLoader: false);
+                            // Reset filters & initialized flag so MenuWidget
+                            // always opens with a clean state
+                            final menuCtrl = Get.find<AppMenuController>();
+                            menuCtrl.resetFilters();
+                            menuCtrl.menuScreenInitialized = false;
                             _navigateToScreen(const AdminMenuScreen());
                           },
                         ),

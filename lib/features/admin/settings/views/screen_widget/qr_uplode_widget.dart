@@ -132,6 +132,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
           existingImageUrls: controller.existingQrUrls,
           selectedImages: controller.selectedQrImages,
           onImagesChanged: controller.selectedQrImages.assignAll,
+          isSingleSelection: true,
         );
       }),
     );
@@ -475,7 +476,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
       text: AppStrings.saveQrAndUpi,
       onPressed: () async {
         await controller.createPaymentGST();
-        Get.close(1);
+        Get.back();
       },
     );
   }
