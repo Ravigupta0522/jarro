@@ -34,10 +34,13 @@ class TablesWidget extends GetView<TablesController> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Expanded(
+                            Expanded(
                               child: AppTextField(
+                                textEditingController:
+                                    controller.searchTableCtrl,
                                 hintText: AppStrings.searchTable,
                                 hintStyle: f12BoldGrey,
+                                onTextChanged: controller.onSearch,
                               ),
                             ),
                             horizontalSpace10,
@@ -67,7 +70,7 @@ class TablesWidget extends GetView<TablesController> {
   Widget _buildTableList() {
     return Obx(() {
       // Loading is now handled in the parent widget
-      if (controller.tableList.isEmpty) {
+      if (controller.filteredTableList.isEmpty) {
         return EmptyStateWidget(
           imagePath: Assets.icons.emptyTables.path,
           title: AppStrings.noTablesFoundTitle,
@@ -105,7 +108,7 @@ class TablesWidget extends GetView<TablesController> {
             child: Wrap(
               spacing: spacing,
               runSpacing: 12,
-              children: controller.tableList.map((table) {
+              children: controller.filteredTableList.map((table) {
                 return SizedBox(
                   width: cardWidth,
                   child: TableCardWidget(

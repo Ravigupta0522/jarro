@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_appbar.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
@@ -104,16 +105,36 @@ class AppScaffold extends StatelessWidget {
                 return false;
               },
               child: SafeArea(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.translucent,
-                  onTap: () => Helpers.hideKeyboard(),
-                  child: Row(
-                    children: [
-                      (isDesktop && !isUserApp)
-                          ? leftSideWidget ?? const LeftMenuDrawer()
-                          : const SizedBox.shrink(),
-                      Expanded(child: body),
-                    ],
+                child: Builder(
+                  builder: (ctx) => Listener(
+                    behavior: HitTestBehavior.translucent,
+                    onPointerDown: (event) {
+                      // Hit-test the render tree at the tap position to check
+                      // whether the user is tapping inside a TextField/TextFormField.
+                      // This runs BEFORE focus is transferred, so it's reliable on
+                      // all platforms (Android, iOS, Web, Desktop).
+                      final renderBox = ctx.findRenderObject() as RenderBox?;
+                      if (renderBox == null) return;
+
+                      final result = BoxHitTestResult();
+                      final localPos = renderBox.globalToLocal(event.position);
+                      renderBox.hitTest(result, position: localPos);
+
+                      final hitsTextField =
+                          result.path.any((e) => e.target is RenderEditable);
+
+                      if (!hitsTextField) {
+                        FocusManager.instance.primaryFocus?.unfocus();
+                      }
+                    },
+                    child: Row(
+                      children: [
+                        (isDesktop && !isUserApp)
+                            ? leftSideWidget ?? const LeftMenuDrawer()
+                            : const SizedBox.shrink(),
+                        Expanded(child: body),
+                      ],
+                    ),
                   ),
                 ),
               ),

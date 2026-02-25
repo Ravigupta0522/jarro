@@ -5,50 +5,43 @@ import 'package:vfoods/features/admin/menu/views/widgets/menu_itemcard_widget.da
 import 'package:vfoods/features/admin/menu/views/widgets/menu_filter_drawer.dart';
 
 class MenuWidget extends GetView<AppMenuController> {
-  MenuWidget({super.key});
-
-  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  final RxBool _isFilterOpen = false.obs;
-  static bool _isInitialized = false;
+  const MenuWidget({super.key});
 
   void _toggleFilter() {
     if (Helpers.isMobile) {
-      _scaffoldKey.currentState?.openDrawer();
+      controller.scaffoldKey.currentState?.openDrawer();
     } else {
-      _isFilterOpen.value = !_isFilterOpen.value;
+      controller.isFilterOpen.value = !controller.isFilterOpen.value;
     }
-  }
-
-  void _closeFilter() {
-    _isFilterOpen.value = false;
   }
 
   // ================= BUILD =================
 
   @override
   Widget build(BuildContext context) {
-    // Ensure controller is initialized
+    // Ensure controller is registered
     try {
       Get.find<AppMenuController>();
     } catch (e) {
       Get.put(AppMenuController(), permanent: true);
     }
 
-    // Load data only once when widget is first built
-    if (!_isInitialized) {
+    // controller.menuScreenInitialized lives in the permanent controller —
+    // survives every widget rebuild (keyboard, MediaQuery, parent setState, etc.)
+    if (!controller.menuScreenInitialized) {
+      controller.menuScreenInitialized = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (Get.isRegistered<AppMenuController>()) {
           controller.resetFilters();
           controller.selectedFilterType.value = 'Category';
           controller.getCategoryList();
           controller.getMenuList();
-          _isInitialized = true;
         }
       });
     }
 
     return Scaffold(
-      key: _scaffoldKey,
+      key: controller.scaffoldKey,
       drawer: Helpers.isMobile ? const MenuFilterDrawer() : null,
       backgroundColor: AppColors.white,
       body: Column(
@@ -76,31 +69,27 @@ class MenuWidget extends GetView<AppMenuController> {
     return Obx(() {
       return Stack(
         children: [
-          // Main Content
           _buildMainContent(),
-
-          // Barrier (when filter is open) - BEHIND filter panel
-          if (_isFilterOpen.value)
+          if (controller.isFilterOpen.value)
             Positioned.fill(
               child: GestureDetector(
-                onTap: _closeFilter,
+                onTap: () => controller.isFilterOpen.value = false,
                 child: Container(
                   color: Colors.black.withOpacity(0.3),
                 ),
               ),
             ),
-
-          // Filter Panel (slides from left) - ON TOP of barrier
           AnimatedPositioned(
             duration: const Duration(milliseconds: 300),
             curve: Curves.easeInOut,
-            left: _isFilterOpen.value ? 0 : -400,
+            left: controller.isFilterOpen.value ? 0 : -400,
             top: 0,
             bottom: 0,
             width: 400,
             child: Material(
               elevation: 8,
-              child: MenuFilterDrawer(onClose: _closeFilter),
+              child: MenuFilterDrawer(
+                  onClose: () => controller.isFilterOpen.value = false),
             ),
           ),
         ],
@@ -152,6 +141,9 @@ class MenuWidget extends GetView<AppMenuController> {
   Widget _buildSearchBar() {
     return Expanded(
       child: AppTextField(
+        // controller.searchController is permanent — survives GetView rebuilds.
+        // This keeps keyboard stable when MediaQuery (keyboard inset) changes.
+        textEditingController: controller.searchController,
         hintText: AppStrings.searchMenu,
         hintStyle: f14RegularLightGrey,
         suffixIcon: Icons.search,
@@ -178,7 +170,6 @@ class MenuWidget extends GetView<AppMenuController> {
           controller.totalMenuItemCount.value == 0) {
         return const SizedBox.shrink();
       }
-
       return _buildCategoryFilterRow();
     });
   }
@@ -188,35 +179,37 @@ class MenuWidget extends GetView<AppMenuController> {
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          _filterChip(
-            AppStrings.all,
-            controller.selectedCategories.isEmpty,
-            count: totalCount,
-            onTap: () {
-              controller.selectedCategories.clear();
-              controller.applyFilters();
-            },
-          ),
-          horizontalSpace8,
-          _buildFilterButton(),
-          ...controller.categories.map((cat) {
-            final isSelected = controller.selectedCategories.contains(cat);
-            return Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: _filterChip(
-                cat.name ?? '',
-                isSelected,
-                count: cat.menuItemCount ?? 0,
-                onTap: () {
-                  controller.toggleCategory(cat);
-                  controller.applyFilters();
-                },
-              ),
-            );
-          }),
-        ],
+      child: Obx(
+        () => Row(
+          children: [
+            _filterChip(
+              AppStrings.all,
+              controller.selectedCategories.isEmpty,
+              count: totalCount,
+              onTap: () {
+                controller.selectedCategories.clear();
+                controller.applyFilters();
+              },
+            ),
+            horizontalSpace8,
+            _buildFilterButton(),
+            ...controller.categories.map((cat) {
+              final isSelected = controller.selectedCategories.contains(cat);
+              return Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: _filterChip(
+                  cat.name ?? '',
+                  isSelected,
+                  count: cat.menuItemCount ?? 0,
+                  onTap: () {
+                    controller.toggleCategory(cat);
+                    controller.applyFilters();
+                  },
+                ),
+              );
+            }),
+          ],
+        ),
       ),
     );
   }
@@ -299,40 +292,32 @@ class MenuWidget extends GetView<AppMenuController> {
 
       return LayoutBuilder(
         builder: (context, constraints) {
-          // Use constraints.maxWidth for accurate available width
           final availableWidth = constraints.maxWidth;
           const spacing = 8.0;
-          const horizontalPadding = 36.0; // 18px on each side
+          const horizontalPadding = 36.0;
 
           int cardCount;
           double cardWidth = 0.0;
 
           if (Helpers.isMobile) {
-            // For mobile, calculate based on available width
-            // Minimum card width of 140px for mobile
             const minCardWidth = 140.0;
             cardCount =
                 ((availableWidth + spacing) / (minCardWidth + spacing)).floor();
-            // Ensure at least 2 and at most 3 cards per row on mobile
             cardCount = cardCount.clamp(2, 3);
           } else {
-            // For desktop, use constraints.maxWidth instead of Get.width
             const minCardWidth = 200.0;
             const maxCardWidth = 250.0;
 
-            // Calculate how many cards can fit
             cardCount = ((availableWidth - horizontalPadding + spacing) /
                     (minCardWidth + spacing))
                 .floor();
             cardCount = cardCount > 0 ? cardCount : 1;
 
-            // Calculate card width
             cardWidth = (availableWidth -
                     horizontalPadding -
                     (spacing * (cardCount - 1))) /
                 cardCount;
 
-            // Ensure card width is within bounds
             if (cardWidth < minCardWidth) {
               cardWidth = minCardWidth;
               cardCount = 1;
@@ -341,7 +326,6 @@ class MenuWidget extends GetView<AppMenuController> {
             }
           }
 
-          // For mobile, calculate card width after determining card count
           if (Helpers.isMobile) {
             cardWidth =
                 (availableWidth - (spacing * (cardCount - 1))) / cardCount;

@@ -9,11 +9,7 @@ class AdminMenuScreen extends GetView<AppMenuController> {
   Widget build(BuildContext context) {
     return AppScaffold(
       showBackButton: false,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          return MenuWidget();
-        },
-      ),
+      body: const MenuWidget(),
     );
   }
 }

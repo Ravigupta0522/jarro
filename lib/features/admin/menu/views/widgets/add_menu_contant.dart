@@ -232,9 +232,15 @@ class _MenuVariantsWidgetState extends State<MenuVariantsWidget> {
 
   @override
   void dispose() {
-    for (final c in labelCtrls) c.dispose();
-    for (final c in qtyCtrls) c.dispose();
-    for (final c in priceCtrls) c.dispose();
+    for (final c in labelCtrls) {
+      c.dispose();
+    }
+    for (final c in qtyCtrls) {
+      c.dispose();
+    }
+    for (final c in priceCtrls) {
+      c.dispose();
+    }
     super.dispose();
   }
 

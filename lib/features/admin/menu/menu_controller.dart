@@ -28,11 +28,18 @@ class AppMenuController extends GetxController {
   TextEditingController menuNameCtrl = TextEditingController();
   TextEditingController preparationTimeCtrl = TextEditingController(text: "30");
   TextEditingController descriptionCtrl = TextEditingController();
+  // Stable search controller — lives in controller so it survives GetView rebuilds
+  TextEditingController searchController = TextEditingController();
+  // Scaffold key for mobile drawer — lives in controller to survive rebuilds
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  // Tracks whether menu screen has already loaded data (reset when navigating away)
+  bool menuScreenInitialized = false;
   RxBool isEditMode = false.obs;
   RxString screenTitle = AppStrings.addMenu.obs;
 
   // Filter States
   RxString selectedFilterType = 'Category'.obs;
+  RxBool isFilterOpen = false.obs; // desktop filter panel state
   RxList<Category> selectedCategories = <Category>[].obs;
   RxList<String> selectedAvailability = <String>[].obs;
   RxList<String> selectedPriceRanges = <String>[].obs;
@@ -473,11 +480,22 @@ class AppMenuController extends GetxController {
     filterCategory.value = null;
     filterAvailability.value = '';
     searchQuery.value = '';
+    searchController.clear();
+    isFilterOpen.value = false;
     selectedCategories.clear();
     selectedAvailability.clear();
     selectedPriceRanges.clear();
     selectedRatings.clear();
     selectedPrepTimes.clear();
+  }
+
+  @override
+  void onClose() {
+    searchController.dispose();
+    menuNameCtrl.dispose();
+    preparationTimeCtrl.dispose();
+    descriptionCtrl.dispose();
+    super.onClose();
   }
 
   void resetController() {

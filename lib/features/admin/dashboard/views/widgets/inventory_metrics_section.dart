@@ -41,8 +41,8 @@ class InventoryMetricsSection extends StatelessWidget {
             color: const Color(0xFFEAB308),
             onTap: () {
               final menuController = Get.find<AppMenuController>();
-              menuController.getMenuList();
-              menuController.getCategoryList();
+              menuController.resetFilters();
+              menuController.menuScreenInitialized = false;
               controller.selectedScreen(HomeScreenType.menu);
               Get.to(() => const AdminMenuScreen(),
                   binding: BindingsBuilder.put(() => AppMenuController()));

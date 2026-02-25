@@ -33,7 +33,9 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
                 IconButton(
                   onPressed: () {
                     onClose?.call();
-                    Get.back();
+                    // On mobile, get.back closes the drawer route.
+                    // On desktop/web, onClose already handles closing the panel.
+                    if (Helpers.isMobile) Get.back();
                   },
                   icon: const Icon(Icons.close, color: AppColors.black),
                 ),
@@ -120,7 +122,7 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
                     onPressed: () {
                       controller.clearAllFilters();
                       onClose?.call();
-                      Get.back();
+                      if (Helpers.isMobile) Get.back();
                     },
                     style: OutlinedButton.styleFrom(
                       side: const BorderSide(
@@ -143,7 +145,7 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
                     onPressed: () {
                       controller.applyFilters();
                       onClose?.call();
-                      Get.back();
+                      if (Helpers.isMobile) Get.back();
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
