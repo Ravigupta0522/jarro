@@ -108,6 +108,7 @@ class CategoriesController extends GetxController {
         categories.add(Category.fromJson(res.category!.toJson()));
         categories.refresh();
         resetController();
+        getCategoryList();
         Get.back();
         Helpers.showSnackBar(AppStrings.categoryCreatedSuccess);
       }
@@ -162,15 +163,17 @@ class CategoriesController extends GetxController {
   /// ----------------- Delete -----------------
   void deleteCategory(Category category) async {
     try {
+      Helpers.showLoading();
+      await apiService.deleteCategory(category.id!);
+
       categories.removeWhere((c) => c.id == category.id);
       categories.assignAll(List<Category>.from(categories));
       if (totalItem.value > 0) totalItem.value--;
       categories.refresh();
-      await apiService.deleteCategory(category.id!);
 
-      getCategoryList(showLoader: false);
+      Helpers.dismissLoadingWidget();
     } catch (e, stackTrace) {
-      getCategoryList(showLoader: false);
+      Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }

@@ -30,6 +30,8 @@ class AppMenuController extends GetxController {
   TextEditingController descriptionCtrl = TextEditingController();
   // Stable search controller — lives in controller so it survives GetView rebuilds
   TextEditingController searchController = TextEditingController();
+  // Scroll controller for category chip row — lives in controller to survive rebuilds
+  ScrollController categoryChipScrollController = ScrollController();
   // Scaffold key for mobile drawer — lives in controller to survive rebuilds
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   // Tracks whether menu screen has already loaded data (reset when navigating away)
@@ -45,6 +47,14 @@ class AppMenuController extends GetxController {
   RxList<String> selectedPriceRanges = <String>[].obs;
   RxList<String> selectedRatings = <String>[].obs;
   RxList<String> selectedPrepTimes = <String>[].obs;
+
+  // Returns true if any filter from the drawer is currently active
+  bool get hasActiveFilters =>
+      selectedCategories.isNotEmpty ||
+      selectedAvailability.isNotEmpty ||
+      selectedPriceRanges.isNotEmpty ||
+      selectedRatings.isNotEmpty ||
+      selectedPrepTimes.isNotEmpty;
 
   // Deprecated usage support (will be removed after UI update)
   Rx<Category?> filterCategory = Rx<Category?>(null);
@@ -489,9 +499,23 @@ class AppMenuController extends GetxController {
     selectedPrepTimes.clear();
   }
 
+  // Smoothly scrolls the category chip row back to the start
+  void scrollChipsToStart() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (categoryChipScrollController.hasClients) {
+        categoryChipScrollController.animateTo(
+          0,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
   @override
   void onClose() {
     searchController.dispose();
+    categoryChipScrollController.dispose();
     menuNameCtrl.dispose();
     preparationTimeCtrl.dispose();
     descriptionCtrl.dispose();

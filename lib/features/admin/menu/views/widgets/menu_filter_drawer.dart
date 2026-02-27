@@ -144,6 +144,8 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
                   child: ElevatedButton(
                     onPressed: () {
                       controller.applyFilters();
+                      controller
+                          .scrollChipsToStart(); // scroll chip row to start
                       onClose?.call();
                       if (Helpers.isMobile) Get.back();
                     },

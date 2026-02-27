@@ -175,64 +175,88 @@ class MenuWidget extends GetView<AppMenuController> {
   }
 
   Widget _buildCategoryFilterRow() {
-    final totalCount = controller.totalMenuItemCount.value;
-
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
+      controller: controller
+          .categoryChipScrollController, // ← scroll controller attached
       child: Obx(
-        () => Row(
-          children: [
-            _filterChip(
-              AppStrings.all,
-              controller.selectedCategories.isEmpty,
-              count: totalCount,
-              onTap: () {
-                controller.selectedCategories.clear();
-                controller.applyFilters();
-              },
-            ),
-            horizontalSpace8,
-            _buildFilterButton(),
-            ...controller.categories.map((cat) {
-              final isSelected = controller.selectedCategories.contains(cat);
-              return Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: _filterChip(
-                  cat.name ?? '',
-                  isSelected,
-                  count: cat.menuItemCount ?? 0,
-                  onTap: () {
-                    controller.toggleCategory(cat);
-                    controller.applyFilters();
-                  },
-                ),
-              );
-            }),
-          ],
-        ),
+        () {
+          // Read totalCount INSIDE Obx so it stays reactive
+          final totalCount = controller.totalMenuItemCount.value;
+
+          // Selected categories first → always visible near start without scrolling
+          final sortedCategories = [
+            ...controller.categories
+                .where((c) => controller.selectedCategories.contains(c)),
+            ...controller.categories
+                .where((c) => !controller.selectedCategories.contains(c)),
+          ];
+
+          return Row(
+            children: [
+              _filterChip(
+                AppStrings.all,
+                controller.selectedCategories.isEmpty,
+                count: totalCount,
+                onTap: () {
+                  controller.selectedCategories.clear();
+                  controller.applyFilters();
+                  controller.scrollChipsToStart(); // scroll back to start
+                },
+              ),
+              horizontalSpace8,
+              _buildFilterButton(),
+              horizontalSpace8,
+              ...sortedCategories.map((cat) {
+                final isSelected = controller.selectedCategories.contains(cat);
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: _filterChip(
+                    cat.name ?? '',
+                    isSelected,
+                    count: cat.menuItemCount ?? 0,
+                    onTap: () {
+                      controller.toggleCategory(cat);
+                      controller.applyFilters();
+                      controller.scrollChipsToStart(); // scroll back to start
+                    },
+                  ),
+                );
+              }),
+            ],
+          );
+        },
       ),
     );
   }
 
   Widget _buildFilterButton() {
-    return InkWell(
-      onTap: _toggleFilter,
-      child: Container(
-        height: 36,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: BoxDecoration(
-          color: AppColors.background,
-          borderRadius: BorderRadius.circular(20),
+    return Obx(() {
+      final isActive = controller.hasActiveFilters;
+      return InkWell(
+        onTap: _toggleFilter,
+        child: Container(
+          height: 36,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            color: isActive ? AppColors.green : AppColors.background,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.tune,
+                  size: 18,
+                  color: isActive ? AppColors.white : AppColors.black),
+              const SizedBox(width: 5),
+              Text(
+                "Filter",
+                style: isActive ? f12SemiboldWhite : f12SemiboldGrey,
+              ),
+            ],
+          ),
         ),
-        child: const Row(
-          children: [
-            Icon(Icons.tune, size: 18),
-            SizedBox(width: 5),
-            Text("Filter"),
-          ],
-        ),
-      ),
-    );
+      );
+    });
   }
 
   Widget _filterChip(String label, bool isSelected,

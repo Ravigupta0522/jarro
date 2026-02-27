@@ -688,9 +688,9 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
                               controller.onEditMenuTap();
                             },
                             child: const Icon(Icons.edit,
-                                size: 16, color: AppColors.primary),
+                                size: 22, color: AppColors.primary),
                           ),
-                          const SizedBox(width: 10),
+                          horizontalSpace15,
                           GestureDetector(
                             onTap: () {
                               Get.dialog(
@@ -702,7 +702,7 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
                               );
                             },
                             child: const Icon(Icons.delete,
-                                size: 16, color: AppColors.red),
+                                size: 22, color: AppColors.red),
                           ),
                         ],
                       ),

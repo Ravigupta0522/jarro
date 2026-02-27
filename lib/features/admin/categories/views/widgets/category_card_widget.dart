@@ -132,7 +132,6 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
               ConfirmationDialog(
                 message: AppStrings.deleteConfirmMessage,
                 onConfirm: () {
-                  Get.back();
                   controller.deleteCategory(category);
                 },
               ),
