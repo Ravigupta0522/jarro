@@ -3,7 +3,7 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_response.dart'
     as invoice_model;
 import 'package:vfoods/core/services/web_share_service.dart';
-import 'package:vfoods/features/jarro_user/user_invoice/widgets/invoice_pdf_generator.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/view/widgets/invoice_pdf_generator.dart';
 
 class UserInvoicePreviewController extends GetxController {
   final invoice_model.UserInvoiceDetailsResponse invoiceResponse;

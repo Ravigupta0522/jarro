@@ -1,6 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/user_order/full_menu_response.dart';
-import 'package:vfoods/features/jarro_user/add_cart/widget/cart_bottom_button.dart';
+import 'package:vfoods/features/jarro_user/add_cart/views/widget/cart_bottom_button.dart';
 import 'package:vfoods/features/jarro_user/full_menu/controller/full_menu_controller.dart';
 import 'package:vfoods/features/jarro_user/user_widgets/user_app_bar_with_drawer.dart';
 import 'package:vfoods/features/jarro_user/full_menu/view/widgets/full_menu_table_widgets.dart';

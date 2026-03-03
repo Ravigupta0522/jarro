@@ -2,9 +2,9 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_response.dart'
     as invoice_model;
 import 'package:vfoods/features/jarro_user/user_invoice/controller/user_invoice_preview_controller.dart';
-import 'package:vfoods/features/jarro_user/user_invoice/widgets/invoice_desktop_layout.dart';
-import 'package:vfoods/features/jarro_user/user_invoice/widgets/invoice_empty_state.dart';
-import 'package:vfoods/features/jarro_user/user_invoice/widgets/invoice_mobile_layout.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/view/widgets/invoice_desktop_layout.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/view/widgets/invoice_empty_state.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/view/widgets/invoice_mobile_layout.dart';
 import 'package:vfoods/features/jarro_user/user_widgets/user_common_appbar.dart';
 
 class UserInvoicePreviewScreen extends StatelessWidget {

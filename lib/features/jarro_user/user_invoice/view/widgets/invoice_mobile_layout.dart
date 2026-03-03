@@ -2,8 +2,8 @@ import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/response_model/invoice/user_invoice_details_response.dart'
     as invoice_model;
 import 'package:vfoods/features/jarro_user/user_invoice/controller/user_invoice_preview_controller.dart';
-import 'package:vfoods/features/jarro_user/user_invoice/widgets/invoice_action_buttons.dart';
-import 'package:vfoods/features/jarro_user/user_invoice/widgets/invoice_preview_widget.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/view/widgets/invoice_action_buttons.dart';
+import 'package:vfoods/features/jarro_user/user_invoice/view/widgets/invoice_preview_widget.dart';
 
 class InvoiceMobileLayout extends GetView<UserInvoicePreviewController> {
   final invoice_model.Data invoice;
