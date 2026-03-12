@@ -51,12 +51,12 @@ class ReceiptFooterSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               // Sub Total
-              _buildChargeRowWidget('${AppStrings.subTotal}:',
+              _buildChargeRowWidget('${AppStrings.subTotal.tr}:',
                   invoice.charges?.subTotal?.toStringAsFixed(2) ?? '0.00'),
               // Discount
               if (invoice.charges?.discount != null &&
                   invoice.charges!.discount! > 0)
-                _buildChargeRowWidget('${AppStrings.discount}:',
+                _buildChargeRowWidget('${AppStrings.discount.tr}:',
                     '-${invoice.charges!.discount!.toStringAsFixed(2)}'),
               // Applied Charges
               if (invoice.charges?.appliedCharges != null)
@@ -89,26 +89,26 @@ class ReceiptFooterSection extends StatelessWidget {
             ),
           ),
           child: Text(
-            '${AppStrings.grandTotal} : ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
+            '${AppStrings.grandTotal.tr} : ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
             style: f16BoldBlack,
           ),
         ),
         verticalSpace8,
 
         // Payment Mode
-        const Text(
-          AppStrings.paymentMethod,
+        Text(
+          AppStrings.paymentMethod.tr,
           style: f11BoldBlack,
         ),
         Text(
-          '${invoice.payment?.method?.capitalizeFirstLetter() ?? AppStrings.cash}: ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
+          '${invoice.payment?.method?.capitalizeFirstLetter() ?? AppStrings.cash.tr}: ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
           style: f10RegularBlack,
         ),
         verticalSpace12,
 
         // Footer
-        const Text(
-          AppStrings.poweredByJarro,
+        Text(
+          AppStrings.poweredByJarro.tr,
           style: f9RegularBlack,
         ),
       ],

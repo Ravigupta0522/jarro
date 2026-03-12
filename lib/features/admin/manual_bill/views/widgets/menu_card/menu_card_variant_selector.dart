@@ -33,7 +33,7 @@ class MenuCardVariantSelector extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               side: BorderSide(color: AppColors.grey.withOpacity(0.5)),
             ),
-            tooltip: AppStrings.selectVariant,
+            tooltip: AppStrings.selectVariant.tr,
             initialValue: selectedVariant,
             offset: const Offset(0, 4),
             onSelected: (variant) {
@@ -68,7 +68,7 @@ class MenuCardVariantSelector extends StatelessWidget {
                             children: [
                               Text(
                                 variant.label?.capitalizeFirstLetter() ??
-                                    AppStrings.empty,
+                                    AppStrings.empty.tr,
                                 style:
                                     isSelected ? f14BoldWhite : f14RegularBlack,
                               ),
@@ -132,7 +132,7 @@ class MenuCardVariantSelector extends StatelessWidget {
           Flexible(
             child: Text(
               selectedVariant?.label!.capitalizeFirstLetter() ??
-                  AppStrings.empty,
+                  AppStrings.empty.tr,
               style: f12RegularBlack.copyWith(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,

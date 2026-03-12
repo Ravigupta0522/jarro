@@ -36,7 +36,7 @@ class MobileCartListWidget extends GetView<ManualBillController> {
                 child: Image.network(
                   item.imageUrls?.isNotEmpty == true
                       ? item.imageUrls!.first
-                      : AppStrings.foodImageUrl,
+                      : AppStrings.foodImageUrl.tr,
                   width: 60,
                   height: 60,
                   fit: BoxFit.cover,
@@ -62,7 +62,7 @@ class MobileCartListWidget extends GetView<ManualBillController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      item.name ?? AppStrings.empty,
+                      item.name ?? AppStrings.empty.tr,
                       style: f14BoldBlack,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,

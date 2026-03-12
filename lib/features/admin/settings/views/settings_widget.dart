@@ -24,7 +24,7 @@ class AdminSetting extends StatelessWidget {
         final paymentSettings = authController.paymentSettings.value;
 
         if (user == null) {
-          return const Center(child: Text(AppStrings.noUserFound));
+          return Center(child: Text(AppStrings.noUserFound.tr));
         }
 
         final loginResponse = LoginResponse(

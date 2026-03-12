@@ -67,8 +67,8 @@ class PaymentStatusDialog {
                 // Title
                 Text(
                   isVerified
-                      ? AppStrings.paymentVerifiedEmoji
-                      : AppStrings.paymentRejected,
+                      ? AppStrings.paymentVerifiedEmoji.tr
+                      : AppStrings.paymentRejected.tr,
                   style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -92,7 +92,7 @@ class PaymentStatusDialog {
                     rejectionReason.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Text(
-                    '${AppStrings.reason}$rejectionReason',
+                    '${AppStrings.reason.tr}$rejectionReason',
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -117,7 +117,7 @@ class PaymentStatusDialog {
                             canPop: false,
                             child: Container(
                               color: Colors.black54,
-                              child: const Center(
+                              child: Center(
                                 child: Card(
                                   child: Padding(
                                     padding: EdgeInsets.all(20),
@@ -126,7 +126,7 @@ class PaymentStatusDialog {
                                       children: [
                                         CircularProgressIndicator(),
                                         SizedBox(height: 16),
-                                        Text(AppStrings.loadingInvoice),
+                                        Text(AppStrings.loadingInvoice.tr),
                                       ],
                                     ),
                                   ),
@@ -162,7 +162,7 @@ class PaymentStatusDialog {
                           Get.back();
 
                           Helpers.showSnackBar(
-                              '${AppStrings.failedToLoadInvoice}$e');
+                              '${AppStrings.failedToLoadInvoice.tr}$e');
 
                           // Navigate to home on error
                           Get.offAll(
@@ -182,8 +182,8 @@ class PaymentStatusDialog {
                         ),
                       ),
                       icon: const Icon(Icons.receipt_long),
-                      label: const Text(
-                        AppStrings.viewInvoice,
+                      label: Text(
+                        AppStrings.viewInvoice.tr,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
@@ -212,8 +212,8 @@ class PaymentStatusDialog {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text(
-                        AppStrings.close,
+                      child: Text(
+                        AppStrings.close.tr,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
@@ -245,8 +245,8 @@ class PaymentStatusDialog {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text(
-                        AppStrings.ok,
+                      child: Text(
+                        AppStrings.ok.tr,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,

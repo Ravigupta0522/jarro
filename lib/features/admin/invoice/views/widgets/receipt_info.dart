@@ -11,8 +11,8 @@ class ReceiptInfo extends StatelessWidget {
     return Column(
       children: [
         // INVOICE Header
-        const Text(
-          AppStrings.invoiceHeader,
+        Text(
+          AppStrings.invoiceHeader.tr,
           style: f14BoldBlack,
         ),
         verticalSpace8,
@@ -25,11 +25,11 @@ class ReceiptInfo extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${AppStrings.invoiceNumber}: ${invoice.id?.substring(0, 8) ?? 'N/A'}',
+                  '${AppStrings.invoiceNumber.tr}: ${invoice.id?.substring(0, 8) ?? 'N/A'}',
                   style: f9RegularBlack,
                 ),
                 Text(
-                  '${AppStrings.name}: ${invoice.user?.name ?? 'Guest'}',
+                  '${AppStrings.name.tr}: ${invoice.user?.name ?? 'Guest'}',
                   style: f9RegularBlack,
                 ),
               ],
@@ -42,7 +42,7 @@ class ReceiptInfo extends StatelessWidget {
                   style: f9RegularBlack,
                 ),
                 Text(
-                  '${AppStrings.mobile}: ${invoice.user?.mobile ?? 'N/A'}',
+                  '${AppStrings.mobile.tr}: ${invoice.user?.mobile ?? 'N/A'}',
                   style: f9RegularBlack,
                 ),
               ],

@@ -22,9 +22,9 @@ class FullMenuScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: const UserAppBarWithDrawer(
+      appBar: UserAppBarWithDrawer(
         showBackButton: true,
-        title: AppStrings.fullMenu,
+        title: AppStrings.fullMenu.tr,
       ),
       body: Obx(() {
         if (controller.isLoading.value) {
@@ -32,7 +32,7 @@ class FullMenuScreen extends StatelessWidget {
         }
 
         if (controller.menuCategories.isEmpty) {
-          return const Center(child: Text(AppStrings.noMenuItemFound));
+          return Center(child: Text(AppStrings.noMenuItemFound.tr));
         }
 
         return Stack(

@@ -26,7 +26,7 @@ Future<Uint8List> generateCommonInvoicePdf({
             ),
             if ((restaurantAddress ?? '').isNotEmpty)
               pw.Text(
-                restaurantAddress!.replaceAll('\n', AppStrings.space),
+                restaurantAddress!.replaceAll('\n', AppStrings.space.tr),
                 style: const pw.TextStyle(fontSize: 7),
                 textAlign: pw.TextAlign.center,
               ),
@@ -37,15 +37,15 @@ Future<Uint8List> generateCommonInvoicePdf({
   pw.Widget buildCustomerInfo() => pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.Text('${AppStrings.invoiceId}${AppStrings.colon} $invoiceId',
+          pw.Text('${AppStrings.invoiceId.tr}${AppStrings.colon.tr} $invoiceId',
               style: const pw.TextStyle(fontSize: 10)),
           pw.SizedBox(height: 3),
-          pw.Text('${AppStrings.name}${AppStrings.colon} $customerName',
+          pw.Text('${AppStrings.name.tr}${AppStrings.colon.tr} $customerName',
               style: const pw.TextStyle(fontSize: 10)),
-          pw.Text('${AppStrings.mobile}${AppStrings.colon} $customerMobile',
+          pw.Text('${AppStrings.mobile.tr}${AppStrings.colon.tr} $customerMobile',
               style: const pw.TextStyle(fontSize: 10)),
           pw.Text(
-            '${AppStrings.date}${AppStrings.colon} ${Helpers.format(invoiceDate, pattern: AppStrings.dateFormat)}',
+            '${AppStrings.date.tr}${AppStrings.colon.tr} ${Helpers.format(invoiceDate, pattern: AppStrings.dateFormat.tr)}',
             style: const pw.TextStyle(fontSize: 10),
           ),
         ],
@@ -53,12 +53,12 @@ Future<Uint8List> generateCommonInvoicePdf({
 
   pw.Widget buildTableHeader() => pw.Row(
         children: [
-          _col(AppStrings.sNo, flex: 2, bold: true),
-          _col(AppStrings.item, flex: 8, bold: true),
-          _col(AppStrings.qty, flex: 3, align: pw.TextAlign.right, bold: true),
-          _col(AppStrings.price,
+          _col(AppStrings.sNo.tr, flex: 2, bold: true),
+          _col(AppStrings.item.tr, flex: 8, bold: true),
+          _col(AppStrings.qty.tr, flex: 3, align: pw.TextAlign.right, bold: true),
+          _col(AppStrings.price.tr,
               flex: 3, align: pw.TextAlign.right, bold: true),
-          _col(AppStrings.total,
+          _col(AppStrings.total.tr,
               flex: 3, align: pw.TextAlign.right, bold: true),
         ],
       );
@@ -69,12 +69,12 @@ Future<Uint8List> generateCommonInvoicePdf({
         return pw.Row(
           children: [
             _col('$i', flex: 2),
-            _col(item[AppStrings.keyName] ?? '', flex: 8),
-            _col((item[AppStrings.keyQuantity] ?? 0).toString(),
+            _col(item[AppStrings.keyName.tr] ?? '', flex: 8),
+            _col((item[AppStrings.keyQuantity.tr] ?? 0).toString(),
                 flex: 3, align: pw.TextAlign.right),
-            _col(fmt(item[AppStrings.keyPrice]),
+            _col(fmt(item[AppStrings.keyPrice.tr]),
                 flex: 3, align: pw.TextAlign.right),
-            _col(fmt(item[AppStrings.keyTotal]),
+            _col(fmt(item[AppStrings.keyTotal.tr]),
                 flex: 3, align: pw.TextAlign.right),
           ],
         );
@@ -82,33 +82,33 @@ Future<Uint8List> generateCommonInvoicePdf({
 
   List<pw.Widget> buildCharges() {
     final widgets = <pw.Widget>[
-      _amountRow(AppStrings.subTotal, charges[AppStrings.keySubTotal]),
+      _amountRow(AppStrings.subTotal.tr, charges[AppStrings.keySubTotal.tr]),
     ];
 
-    if (charges[AppStrings.keyTaxes] is List) {
-      for (var tax in charges[AppStrings.keyTaxes]) {
-        final amount = tax[AppStrings.keyAmount];
+    if (charges[AppStrings.keyTaxes.tr] is List) {
+      for (var tax in charges[AppStrings.keyTaxes.tr]) {
+        final amount = tax[AppStrings.keyAmount.tr];
         if (amount != null && amount > 0) {
           widgets.add(_amountRow(
-              '${tax[AppStrings.keyName]} (${tax[AppStrings.keyPercentage] ?? ''})',
+              '${tax[AppStrings.keyName.tr]} (${tax[AppStrings.keyPercentage.tr] ?? ''})',
               amount));
         }
       }
     }
 
-    final serviceCharge = charges[AppStrings.keyServiceCharge];
+    final serviceCharge = charges[AppStrings.keyServiceCharge.tr];
     if (serviceCharge != null && serviceCharge > 0) {
-      widgets.add(_amountRow(AppStrings.serviceCharge, serviceCharge));
+      widgets.add(_amountRow(AppStrings.serviceCharge.tr, serviceCharge));
     }
 
-    final tableCharge = charges[AppStrings.keyTableCharge];
+    final tableCharge = charges[AppStrings.keyTableCharge.tr];
     if (tableCharge != null && tableCharge > 0) {
-      widgets.add(_amountRow(AppStrings.tableCharge, tableCharge));
+      widgets.add(_amountRow(AppStrings.tableCharge.tr, tableCharge));
     }
 
-    final discount = charges[AppStrings.keyDiscount];
+    final discount = charges[AppStrings.keyDiscount.tr];
     if (discount != null && discount > 0) {
-      widgets.add(_amountRow(AppStrings.discount, discount));
+      widgets.add(_amountRow(AppStrings.discount.tr, discount));
     }
 
     return widgets;
@@ -118,11 +118,11 @@ Future<Uint8List> generateCommonInvoicePdf({
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           pw.Divider(),
-          _amountRow(AppStrings.grandTotal, charges[AppStrings.keyGrandTotal],
+          _amountRow(AppStrings.grandTotal.tr, charges[AppStrings.keyGrandTotal.tr],
               bold: true),
           pw.SizedBox(height: 6),
           pw.Text(
-            '${AppStrings.paymentMethod}${AppStrings.colon} ${payment[AppStrings.keyMethod] ?? ''} ${AppStrings.hyphen} ${payment[AppStrings.keyStatus] ?? ''}',
+            '${AppStrings.paymentMethod.tr}${AppStrings.colon.tr} ${payment[AppStrings.keyMethod.tr] ?? ''} ${AppStrings.hyphen.tr} ${payment[AppStrings.keyStatus.tr] ?? ''}',
             style: const pw.TextStyle(fontSize: 10),
           ),
         ],
@@ -180,11 +180,11 @@ pw.Widget _amountRow(String label, dynamic value, {bool bold = false}) {
     fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal,
   );
   String formatted =
-      (value == null) ? AppStrings.zeroAmount : value.toStringAsFixed(2);
+      (value == null) ? AppStrings.zeroAmount.tr : value.toStringAsFixed(2);
   return pw.Row(
     mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
     children: [
-      pw.Text('$label${AppStrings.colon}', style: style),
+      pw.Text('$label${AppStrings.colon.tr}', style: style),
       pw.Text(formatted, style: style),
     ],
   );

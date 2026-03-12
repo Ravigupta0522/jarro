@@ -27,13 +27,13 @@ class InvoiceMobileLayout extends GetView<UserInvoicePreviewController> {
             children: [
               InvoiceCompactActionButton(
                 icon: Icons.print,
-                label: AppStrings.print,
+                label: AppStrings.print.tr,
                 onPressed: controller.onPrint,
               ),
               // Mobile: Show Share button | Desktop: Show Download button
               InvoiceCompactActionButton(
                 icon: isMobile ? Icons.share : Icons.download,
-                label: isMobile ? AppStrings.share : AppStrings.download,
+                label: isMobile ? AppStrings.share.tr : AppStrings.download.tr,
                 onPressed:
                     isMobile ? controller.onShare : controller.onDownload,
               ),

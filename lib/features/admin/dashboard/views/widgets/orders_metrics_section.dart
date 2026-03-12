@@ -20,37 +20,37 @@ class OrdersMetricsSection extends StatelessWidget {
 
       final items = [
         _MetricItem(
-            title: AppStrings.pending,
+            title: AppStrings.pending.tr,
             value: counts?.pending.toString() ?? "0",
             icon: Icons.receipt_long_rounded,
             color: const Color(0xFFF97316),
             onTap: () => _navigateToOrders(OrderStatus.pending)),
         _MetricItem(
-            title: AppStrings.preparing,
+            title: AppStrings.preparing.tr,
             value: counts?.preparing.toString() ?? "0",
             icon: Icons.outdoor_grill_rounded,
             color: const Color(0xFF3B82F6),
             onTap: () => _navigateToOrders(OrderStatus.preparing)),
         _MetricItem(
-            title: AppStrings.ready,
+            title: AppStrings.ready.tr,
             value: counts?.ready.toString() ?? "0",
             icon: Icons.dinner_dining_rounded,
             color: const Color(0xFFA855F7),
             onTap: () => _navigateToOrders(OrderStatus.ready)),
         _MetricItem(
-            title: AppStrings.delivered,
+            title: AppStrings.delivered.tr,
             value: counts?.delivered.toString() ?? "0",
             icon: Icons.verified_rounded,
             color: const Color(0xFF22C55E),
             onTap: () => _navigateToOrders(OrderStatus.delivered)),
         _MetricItem(
-            title: AppStrings.completed,
+            title: AppStrings.completed.tr,
             value: counts?.completed.toString() ?? "0",
             icon: Icons.check_circle_outline_rounded,
             color: const Color(0xFF64748B),
             onTap: () => _navigateToOrders(OrderStatus.completed)),
         _MetricItem(
-            title: AppStrings.cancelled,
+            title: AppStrings.cancelled.tr,
             value: counts?.cancelled.toString() ?? "0",
             icon: Icons.cancel_rounded,
             color: const Color(0xFF64748B),

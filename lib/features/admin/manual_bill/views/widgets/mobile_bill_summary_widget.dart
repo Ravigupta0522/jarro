@@ -17,10 +17,10 @@ class MobileBillSummaryWidget extends GetView<ManualBillController> {
         color: Colors.white,
         child: Column(
           children: [
-            _row(AppStrings.subTotal, "₹${subtotal.toStringAsFixed(2)}"),
+            _row(AppStrings.subTotal.tr, "₹${subtotal.toStringAsFixed(2)}"),
             if (discount > 0) ...[
               verticalSpace5,
-              _row(AppStrings.discount, "- ₹${discount.toStringAsFixed(2)}",
+              _row(AppStrings.discount.tr, "- ₹${discount.toStringAsFixed(2)}",
                   valueColor: AppColors.green),
             ],
             ...controller.chargesList.map((charge) {
@@ -40,8 +40,8 @@ class MobileBillSummaryWidget extends GetView<ManualBillController> {
                   verticalSpace5,
                   _row(
                       charge.type == 'percentage'
-                          ? "${charge.name} (${charge.value}${AppStrings.percentSymbol})"
-                          : (charge.name ?? AppStrings.empty),
+                          ? "${charge.name} (${charge.value}${AppStrings.percentSymbol.tr})"
+                          : (charge.name ?? AppStrings.empty.tr),
                       "₹${chargeAmount.toStringAsFixed(2)}"),
                 ],
               );

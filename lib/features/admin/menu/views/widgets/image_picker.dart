@@ -7,17 +7,17 @@ class CustomImagePicker extends StatefulWidget {
   final RxList<String> existingImageUrls;
   final RxList<PlatformFile> selectedImages;
   final OnImagesChanged? onImagesChanged;
-  final String title;
+  final String? title;
   final double pickerHeight;
   final double pickerWidth;
   final bool isSingleSelection;
 
-  const CustomImagePicker({
+  CustomImagePicker({
     super.key,
     required this.existingImageUrls,
     required this.selectedImages,
     this.onImagesChanged,
-    this.title = AppStrings.uploadImages,
+    this.title,
     this.pickerHeight = 45,
     this.pickerWidth = double.infinity,
     this.isSingleSelection = false,
@@ -58,7 +58,8 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
                 ),
               ),
               horizontalSpace8,
-              Text(widget.title, style: f14SemiboldBlack),
+              Text(widget.title ?? AppStrings.uploadImages.tr,
+                  style: f14SemiboldBlack),
             ],
           ),
           verticalSpace12,
@@ -135,8 +136,8 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
                               size: 16,
                             ),
                             horizontalSpace6,
-                            const Text(
-                              AppStrings.chooseFile,
+                            Text(
+                              AppStrings.chooseFile.tr,
                               style: f13SemiboldWhite,
                             ),
                           ],
@@ -155,8 +156,8 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
                         ),
                         child: Text(
                           hasImages
-                              ? "${totalImages.length} ${AppStrings.fileSelected}"
-                              : AppStrings.noFileChosen,
+                              ? "${totalImages.length} ${AppStrings.fileSelected.tr}"
+                              : AppStrings.noFileChosen.tr,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -210,7 +211,7 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
                       ),
                       horizontalSpace6,
                       Text(
-                        AppStrings.selectedImages,
+                        AppStrings.selectedImages.tr,
                         style: f12SemiboldBlack.copyWith(
                           color: AppColors.grey800,
                         ),
@@ -276,7 +277,7 @@ class _CustomImagePickerState extends State<CustomImagePicker> {
               horizontalSpace6,
               Expanded(
                 child: Text(
-                  AppStrings.uploadGuidelines,
+                  AppStrings.uploadGuidelines.tr,
                   style: f12RegularGrey.copyWith(
                     color: AppColors.grey600,
                     fontSize: 11,

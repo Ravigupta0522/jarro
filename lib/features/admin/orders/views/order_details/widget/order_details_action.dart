@@ -53,7 +53,7 @@ Widget invoiceActionButtons(
                     final invoice = Invoice.fromJson(matchingInvoice.toJson());
 
                     final invoiceResponse = CreateInvoicesResponse(
-                      message: AppStrings.invoiceFetchedSuccess,
+                      message: AppStrings.invoiceFetchedSuccess.tr,
                       invoice: invoice,
                     );
 
@@ -68,17 +68,17 @@ Widget invoiceActionButtons(
                           BindingsBuilder.put(() => AdminInvoiceController()),
                     );
                   } else {
-                    Helpers.showSnackBar(AppStrings.invoiceNotFound);
+                    Helpers.showSnackBar(AppStrings.invoiceNotFound.tr);
                   }
                 } else {
-                  Helpers.showSnackBar(AppStrings.invoiceNotFound);
+                  Helpers.showSnackBar(AppStrings.invoiceNotFound.tr);
                 }
               } catch (e, stackTrace) {
                 Get.back(); // Close loading
                 ErrorHandler.handleError(e, stackTrace: stackTrace);
               }
             },
-            text: AppStrings.invoicePreview,
+            text: AppStrings.invoicePreview.tr,
             backgroundColor: AppColors.green,
           ),
         ),
@@ -99,7 +99,7 @@ Widget invoiceActionButtons(
                 );
               }
             },
-            text: AppStrings.createInvoice,
+            text: AppStrings.createInvoice.tr,
           ),
         ),
         horizontalSpace16,
@@ -156,7 +156,7 @@ Widget invoiceActionButtons(
                   controller.fetchOrders(
                       showLoading: false); // Refresh all orders
 
-                  Helpers.showSnackBar(AppStrings.invoiceCreatedSuccess);
+                  Helpers.showSnackBar(AppStrings.invoiceCreatedSuccess.tr);
 
                   // Navigate to preview
                   Get.to(
@@ -167,14 +167,14 @@ Widget invoiceActionButtons(
                         BindingsBuilder.put(() => AdminInvoiceController()),
                   );
                 } else {
-                  Helpers.showSnackBar(AppStrings.invoiceGenerationFailed);
+                  Helpers.showSnackBar(AppStrings.invoiceGenerationFailed.tr);
                 }
               } catch (e, stackTrace) {
                 if (Get.isDialogOpen == true) Get.back();
                 ErrorHandler.handleError(e, stackTrace: stackTrace);
               }
             },
-            text: AppStrings.generateShare,
+            text: AppStrings.generateShare.tr,
             backgroundColor: AppColors.green,
           ),
         ),

@@ -93,7 +93,7 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
           children: [
             Expanded(
               child: _buildStatItem(
-                AppStrings.averageRating,
+                AppStrings.averageRating.tr,
                 avgRating.toStringAsFixed(1),
                 Icons.star_rounded,
                 const Color(0xFFF59E0B),
@@ -106,7 +106,7 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
             ),
             Expanded(
               child: _buildStatItem(
-                AppStrings.totalReviews,
+                AppStrings.totalReviews.tr,
                 controller.totalItem.value.toString(),
                 Icons.mark_chat_unread_rounded,
                 AppColors.primary,
@@ -158,7 +158,7 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
     final dateFormat = DateFormat('MMM dd, yyyy • hh:mm a');
     final dateStr = feedback.createdAt != null
         ? dateFormat.format(feedback.createdAt!)
-        : 'Unknown Date';
+        : AppStrings.unknownDate.tr;
 
     return TweenAnimationBuilder(
       duration: Duration(milliseconds: 300 + (index * 50)),
@@ -214,7 +214,7 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          feedback.user?.name ?? 'Unknown User',
+                          feedback.user?.name ?? AppStrings.unknownUser.tr,
                           style: f16BoldBlack,
                         ),
                         verticalSpace4,
@@ -251,7 +251,7 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
                   if (feedback.featureRequest?.isNotEmpty ?? false) ...[
                     verticalSpace16,
                     _buildContentSection(
-                      'Feature Request',
+                      AppStrings.featureRequest.tr,
                       feedback.featureRequest ?? '',
                       Icons.lightbulb_outline_rounded,
                       Colors.amber[700]!,
@@ -260,7 +260,7 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
                   if (feedback.comments?.isNotEmpty ?? false) ...[
                     verticalSpace16,
                     _buildContentSection(
-                      'Comments',
+                      AppStrings.comments.tr,
                       feedback.comments ?? '',
                       Icons.chat_bubble_outline_rounded,
                       AppColors.primary,
@@ -348,12 +348,36 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
 
   Widget _buildRatingsGrid(feedback_model.Ratings ratings) {
     final items = [
-      ('Food', ratings.foodQuality ?? 0, Icons.restaurant_menu_rounded),
-      ('Taste', ratings.foodTaste ?? 0, Icons.emoji_food_beverage_rounded),
-      ('Service', ratings.serviceQuality ?? 0, Icons.room_service_rounded),
-      ('Clean', ratings.cleanliness ?? 0, Icons.cleaning_services_rounded),
-      ('Value', ratings.valueForMoney ?? 0, Icons.attach_money_rounded),
-      ('Speed', ratings.deliverySpeed ?? 0, Icons.speed_rounded),
+      (
+        AppStrings.foodQuality.tr,
+        ratings.foodQuality ?? 0,
+        Icons.restaurant_menu_rounded
+      ),
+      (
+        AppStrings.foodTaste.tr,
+        ratings.foodTaste ?? 0,
+        Icons.emoji_food_beverage_rounded
+      ),
+      (
+        AppStrings.serviceQuality.tr,
+        ratings.serviceQuality ?? 0,
+        Icons.room_service_rounded
+      ),
+      (
+        AppStrings.cleanliness.tr,
+        ratings.cleanliness ?? 0,
+        Icons.cleaning_services_rounded
+      ),
+      (
+        AppStrings.valueForMoney.tr,
+        ratings.valueForMoney ?? 0,
+        Icons.attach_money_rounded
+      ),
+      (
+        AppStrings.deliverySpeed.tr,
+        ratings.deliverySpeed ?? 0,
+        Icons.speed_rounded
+      ),
     ];
 
     return Wrap(
@@ -404,8 +428,8 @@ class AdminFeedbackWidgets extends GetView<AdminFeedbackController> {
   Widget _buildEmptyState() {
     return EmptyStateWidget(
       imagePath: Assets.icons.emptyState.path,
-      title: 'No Feedback Yet',
-      subtitle: 'Customer feedback will be displayed here once received',
+      title: AppStrings.noFeedbackYet.tr,
+      subtitle: AppStrings.customerFeedbackSubtitle.tr,
     );
   }
 }

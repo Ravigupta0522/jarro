@@ -91,7 +91,7 @@ class OrderCard extends StatelessWidget {
           if (isSelected) {
             // Deselecting - reset to "All"
             controller.selectedStatus.value = null;
-            controller.selectedStatusFilter.value = AppStrings.all;
+            controller.selectedStatusFilter.value = AppStrings.all.tr;
           } else {
             // Selecting - set to the status
             controller.selectedStatus.value = status;

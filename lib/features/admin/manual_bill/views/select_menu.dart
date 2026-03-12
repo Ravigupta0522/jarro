@@ -55,7 +55,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
           controller: controller.searchController,
           onChanged: controller.onSearchChanged,
           decoration: InputDecoration(
-            hintText: AppStrings.searchMenu,
+            hintText: AppStrings.searchMenu.tr,
             prefixIcon: const Icon(Icons.search),
             filled: true,
             fillColor: Colors.white,
@@ -92,12 +92,12 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
 
             if (index == 0) {
               catId = '';
-              catName = AppStrings.all;
+              catName = AppStrings.all.tr;
               itemCount = controller.totalMenuItemCount.value;
             } else {
               final cat = controller.foodCategoryList[index - 1];
               catId = cat.id;
-              catName = cat.name ?? AppStrings.empty;
+              catName = cat.name ?? AppStrings.empty.tr;
               itemCount = controller.categoryCounts[catId] ?? 0;
             }
 
@@ -130,7 +130,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
       }
 
       if (controller.menuList.isEmpty) {
-        return const Center(child: Text(AppStrings.noItemFound));
+        return Center(child: Text(AppStrings.noItemFound.tr));
       }
 
       final cardWidth = Helpers.isMobile ? (Helpers.width - 48) / 2 : 150.0;

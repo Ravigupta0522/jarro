@@ -56,8 +56,8 @@ class AddMenuContent extends GetView<AppMenuController> {
       children: [
         Obx(() => Text(
               controller.isEditMode.value
-                  ? AppStrings.updateMenu
-                  : AppStrings.addMenu,
+                  ? AppStrings.updateMenu.tr
+                  : AppStrings.addMenu.tr,
               style: f22SemiboldPrimary,
             )),
       ],
@@ -78,13 +78,13 @@ class AddMenuContent extends GetView<AppMenuController> {
             SizedBox(
               width: fieldWidth,
               child: AppTextField(
-                  titleText: AppStrings.menuItemName,
+                  titleText: AppStrings.menuItemName.tr,
                   textEditingController: controller.menuNameCtrl),
             ),
             SizedBox(
               width: fieldWidth,
               child: Obx(() => AppDropdown<Category>(
-                    titleText: AppStrings.selectCategories,
+                    titleText: AppStrings.selectCategories.tr,
                     items: controller.categories,
                     itemAsString: (cat) => cat.name ?? '',
                     selectedItem: controller.selectedCategory.value?.id == null
@@ -92,20 +92,20 @@ class AddMenuContent extends GetView<AppMenuController> {
                         : controller.selectedCategory.value,
                     onChanged: (newCat) =>
                         controller.selectedCategory.value = newCat,
-                    hintText: AppStrings.chooseCategories,
+                    hintText: AppStrings.chooseCategories.tr,
                   )),
             ),
             SizedBox(
               width: fieldWidth,
               child: AppTextField(
-                  titleText: AppStrings.foodPreparation,
+                  titleText: AppStrings.foodPreparation.tr,
                   textEditingController: controller.preparationTimeCtrl,
                   keyboardType: TextInputType.number),
             ),
             SizedBox(
               width: fieldWidth,
               child: AppTextField(
-                  titleText: AppStrings.foodBio,
+                  titleText: AppStrings.foodBio.tr,
                   textEditingController: controller.descriptionCtrl),
             ),
           ],
@@ -119,14 +119,14 @@ class AddMenuContent extends GetView<AppMenuController> {
     return Obx(() => PrimaryButton(
           onPressed: _onSave,
           text:
-              controller.isEditMode.value ? AppStrings.update : AppStrings.save,
+              controller.isEditMode.value ? AppStrings.update.tr : AppStrings.save.tr,
         ));
   }
 
   Widget _buildImagePicker() {
     return CustomImagePicker(
       pickerHeight: 45,
-      title: AppStrings.foodImage,
+      title: AppStrings.foodImage.tr,
       existingImageUrls: controller.existingImageUrls,
       selectedImages: controller.selectedImages,
       onImagesChanged: (newImages) {
@@ -146,19 +146,19 @@ class AddMenuContent extends GetView<AppMenuController> {
   /// Validation
   bool validateMenuForm() {
     if (controller.menuNameCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterMenuName);
+      Helpers.showSnackBar(AppStrings.enterMenuName.tr);
       return false;
     }
     if (controller.descriptionCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterDescription);
+      Helpers.showSnackBar(AppStrings.enterDescription.tr);
       return false;
     }
     if (controller.preparationTimeCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterMenuPreparationTime);
+      Helpers.showSnackBar(AppStrings.enterMenuPreparationTime.tr);
       return false;
     }
     if (controller.selectedCategory.value == null) {
-      Helpers.showSnackBar(AppStrings.enterCategories);
+      Helpers.showSnackBar(AppStrings.enterCategories.tr);
       return false;
     }
     return true;
@@ -266,8 +266,8 @@ class _MenuVariantsWidgetState extends State<MenuVariantsWidget> {
                       flex: 2,
                       child: AppTextField(
                         textEditingController: labelCtrls[i],
-                        titleText: AppStrings.label,
-                        hintText: AppStrings.labelHint,
+                        titleText: AppStrings.label.tr,
+                        hintText: AppStrings.labelHint.tr,
                         onTextChanged: (value) => variant.label = value,
                       ),
                     ),
@@ -276,8 +276,8 @@ class _MenuVariantsWidgetState extends State<MenuVariantsWidget> {
                       flex: 2,
                       child: AppTextField(
                         textEditingController: qtyCtrls[i],
-                        titleText: AppStrings.qty,
-                        hintText: AppStrings.qtyHint,
+                        titleText: AppStrings.qty.tr,
+                        hintText: AppStrings.qtyHint.tr,
                         onTextChanged: (value) => variant.quantityDesc = value,
                       ),
                     ),
@@ -286,8 +286,8 @@ class _MenuVariantsWidgetState extends State<MenuVariantsWidget> {
                       flex: 2,
                       child: AppTextField(
                         textEditingController: priceCtrls[i],
-                        titleText: AppStrings.price,
-                        hintText: AppStrings.priceHint,
+                        titleText: AppStrings.price.tr,
+                        hintText: AppStrings.priceHint.tr,
                         keyboardType: TextInputType.number,
                         onTextChanged: (value) =>
                             variant.price = double.tryParse(value),

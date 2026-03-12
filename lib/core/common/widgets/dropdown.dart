@@ -239,8 +239,8 @@ class _SearchDropdownState<T> extends State<_SearchDropdown<T>> {
           children: [
             TextField(
               controller: _controller,
-              decoration: const InputDecoration(
-                hintText: 'Search...',
+              decoration: InputDecoration(
+                hintText: AppStrings.search.tr,
                 prefixIcon: Icon(Icons.search),
                 border: OutlineInputBorder(),
               ),

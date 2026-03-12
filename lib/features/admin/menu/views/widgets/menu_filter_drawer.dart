@@ -26,8 +26,8 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  "Filters",
+                Text(
+                  AppStrings.filters.tr,
                   style: f18BoldBlack,
                 ),
                 IconButton(
@@ -133,8 +133,8 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    child: const Text(
-                      "Clear Filter",
+                    child: Text(
+                      AppStrings.clearFilter.tr,
                       style: f14SemiboldBlack,
                     ),
                   ),
@@ -156,8 +156,8 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    child: const Text(
-                      "Apply",
+                    child: Text(
+                      AppStrings.apply.tr,
                       style: f14SemiboldWhite,
                     ),
                   ),
@@ -176,7 +176,7 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
         return Obx(() {
           // Reactive list rebuild when categories change
           if (controller.categories.isEmpty) {
-            return const Center(child: Text("No categories found"));
+            return Center(child: Text(AppStrings.noCategoriesFound.tr));
           }
           return ListView.builder(
             itemCount: controller.categories.length,
@@ -197,7 +197,7 @@ class MenuFilterDrawer extends GetView<AppMenuController> {
           );
         });
       case 'Availability':
-        final options = [AppStrings.available, AppStrings.unavailable];
+        final options = [AppStrings.available.tr, AppStrings.unavailable.tr];
         return ListView.builder(
             itemCount: options.length,
             itemBuilder: (context, index) {

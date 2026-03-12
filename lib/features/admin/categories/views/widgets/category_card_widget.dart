@@ -130,7 +130,7 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
           onTap: () {
             Get.dialog(
               ConfirmationDialog(
-                message: AppStrings.deleteConfirmMessage,
+                message: AppStrings.deleteConfirmMessage.tr,
                 onConfirm: () {
                   controller.deleteCategory(category);
                 },
@@ -185,7 +185,7 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
         ),
         horizontalSpace4,
         Text(
-          isActive ? AppStrings.active : AppStrings.inactive.capitalize!,
+          isActive ? AppStrings.active.tr : AppStrings.inactive.tr.capitalize!,
           style: f12RegularGrey.copyWith(
             fontWeight: FontWeight.w500,
             fontSize: 10,

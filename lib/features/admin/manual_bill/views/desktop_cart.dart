@@ -26,20 +26,20 @@ class DesktopCartWidget extends GetView<ManualBillController> {
         if (controller.cart.isEmpty) {
           return EmptyStateWidget(
             imagePath: Assets.icons.emptyState.path,
-            title: AppStrings.yourCartEmpty,
-            subtitle: AppStrings.yourCartEmptyMessage,
+            title: AppStrings.yourCartEmpty.tr,
+            subtitle: AppStrings.yourCartEmptyMessage.tr,
             imageWidth: 200,
             imageHeight: 200,
           );
         }
 
-        return const Column(
+        return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
               child: Text(
-                AppStrings.yourCart,
+                AppStrings.yourCart.tr,
                 style: f16BoldBlack,
               ),
             ),

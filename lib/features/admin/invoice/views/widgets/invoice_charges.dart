@@ -29,12 +29,12 @@ class CreateInvoiceCharges extends GetView<AdminInvoiceController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const InvoiceCardHeader(title: AppStrings.chargesSummary),
+            InvoiceCardHeader(title: AppStrings.chargesSummary.tr),
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  _chargeRow(AppStrings.subtotal,
+                  _chargeRow(AppStrings.subtotal.tr,
                       controller.subTotal.toStringAsFixed(2),
                       readOnly: true),
                   verticalSpace10,
@@ -43,7 +43,7 @@ class CreateInvoiceCharges extends GetView<AdminInvoiceController> {
                       (charge) {
                         final displayValue = charge.type == 'percentage'
                             ? '${charge.value}%'
-                            : '${AppStrings.rupee}${charge.value}';
+                            : '${AppStrings.rupee.tr}${charge.value}';
                         final calculatedAmount =
                             controller.calculateChargeAmount(charge);
 
@@ -59,7 +59,7 @@ class CreateInvoiceCharges extends GetView<AdminInvoiceController> {
                     ),
                   if (tableCharge > 0) ...[
                     _chargeRow(
-                      AppStrings.tableCharge,
+                      AppStrings.tableCharge.tr,
                       tableCharge.toStringAsFixed(2),
                       readOnly: true,
                     ),
@@ -88,7 +88,7 @@ class CreateInvoiceCharges extends GetView<AdminInvoiceController> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(AppStrings.grandTotal, style: f16BoldPrimary),
+        Text(AppStrings.grandTotal.tr, style: f16BoldPrimary),
         Text(
           total?.toStringAsFixed(2) ?? '0',
           style: f16BoldPrimary,

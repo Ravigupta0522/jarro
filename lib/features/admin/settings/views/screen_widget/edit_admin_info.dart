@@ -44,7 +44,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          AppStrings.editYourProfile,
+          AppStrings.editYourProfile.tr,
           style: isDesktop ? f20BoldBlack : f18BoldBlack,
         ),
         isDesktop ? verticalSpace15 : verticalSpace12,
@@ -119,7 +119,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
     return PrimaryButton(
       width: width,
       onPressed: () => controller.updateRestaurantProfile(),
-      text: AppStrings.save,
+      text: AppStrings.save.tr,
     );
   }
 
@@ -223,7 +223,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             ),
             Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
             Text(
-              AppStrings.tapToChangeLogo,
+              AppStrings.tapToChangeLogo.tr,
               style: (Helpers.isDesktop ? f14RegularBlack : f12RegularBlack)
                   .copyWith(
                 color: AppColors.primary,
@@ -248,7 +248,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
           child: Column(
             children: [
               Text(
-                AppStrings.tableQrTheme,
+                AppStrings.tableQrTheme.tr,
                 style: f14BoldBlack.copyWith(
                   fontSize: (buttonSize * 0.25).clamp(11.0, 14.0),
                   color: AppColors.primary,
@@ -332,8 +332,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             mainAxisSize: MainAxisSize.min,
             children: [
               // Title
-              const Text(
-                AppStrings.customGradient,
+              Text(
+                AppStrings.customGradient.tr,
                 style: f20BoldBlack,
                 textAlign: TextAlign.center,
               ),
@@ -362,7 +362,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                             ),
                             child: Column(
                               children: [
-                                const Text(AppStrings.topColor,
+                                Text(AppStrings.topColor.tr,
                                     style: f14BoldBlack),
                                 verticalSpace8,
                                 CircleAvatar(
@@ -394,7 +394,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                             ),
                             child: Column(
                               children: [
-                                const Text(AppStrings.bottomColor,
+                                Text(AppStrings.bottomColor.tr,
                                     style: f14BoldBlack),
                                 verticalSpace8,
                                 CircleAvatar(
@@ -452,7 +452,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                         ),
                         foregroundColor: AppColors.black,
                       ),
-                      child: const Text(AppStrings.cancel, style: f14BoldBlack),
+                      child: Text(AppStrings.cancel.tr, style: f14BoldBlack),
                     ),
                   ),
                   horizontalSpace12,
@@ -473,7 +473,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text(AppStrings.applyGradient,
+                      child: Text(AppStrings.applyGradient.tr,
                           style: f14BoldWhite),
                     ),
                   ),
@@ -497,7 +497,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              AppStrings.adminInformation,
+              AppStrings.adminInformation.tr,
               style: (Helpers.isDesktop ? f16BoldBlack : f14BoldBlack).copyWith(
                 color: AppColors.primary,
               ),
@@ -510,8 +510,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                 children: [
                   Expanded(
                     child: AppTextField(
-                      titleText: AppStrings.userName,
-                      hintText: AppStrings.enterUserName,
+                      titleText: AppStrings.userName.tr,
+                      hintText: AppStrings.enterUserName.tr,
                       textEditingController: controller.usernameCtrl,
                       prefixIcon: Icons.person,
                     ),
@@ -519,8 +519,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                   Helpers.isDesktop ? horizontalSpace20 : horizontalSpace10,
                   Expanded(
                     child: AppTextField(
-                      titleText: AppStrings.email,
-                      hintText: AppStrings.enterEmail,
+                      titleText: AppStrings.email.tr,
+                      hintText: AppStrings.enterEmail.tr,
                       textEditingController: controller.emailCtrl,
                       prefixIcon: Icons.email,
                       keyboardType: TextInputType.emailAddress,
@@ -532,8 +532,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: AppStrings.userName,
-                  hintText: AppStrings.enterUserName,
+                  titleText: AppStrings.userName.tr,
+                  hintText: AppStrings.enterUserName.tr,
                   textEditingController: controller.usernameCtrl,
                   prefixIcon: Icons.person,
                 ),
@@ -542,8 +542,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: AppStrings.email,
-                  hintText: AppStrings.enterEmail,
+                  titleText: AppStrings.email.tr,
+                  hintText: AppStrings.enterEmail.tr,
                   textEditingController: controller.emailCtrl,
                   prefixIcon: Icons.email,
                   keyboardType: TextInputType.emailAddress,
@@ -554,8 +554,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             ConstrainedBox(
               constraints: BoxConstraints(maxWidth: availableWidth),
               child: AppTextField(
-                titleText: AppStrings.mobileNumber,
-                hintText: AppStrings.enterMobileNumber,
+                titleText: AppStrings.mobileNumber.tr,
+                hintText: AppStrings.enterMobileNumber.tr,
                 textEditingController: controller.mobileCtrl,
                 prefixIcon: Icons.phone,
                 keyboardType: TextInputType.phone,
@@ -565,7 +565,7 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             // Restaurant Information Section
             verticalSpace24,
             Text(
-              AppStrings.restaurantInformation,
+              AppStrings.restaurantInformation.tr,
               style: (Helpers.isDesktop ? f16BoldBlack : f14BoldBlack).copyWith(
                 color: AppColors.primary,
               ),
@@ -577,8 +577,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                 children: [
                   Expanded(
                     child: AppTextField(
-                      titleText: AppStrings.restaurantName,
-                      hintText: AppStrings.enterRestaurantName,
+                      titleText: AppStrings.restaurantName.tr,
+                      hintText: AppStrings.enterRestaurantName.tr,
                       textEditingController: controller.restaurantNameCtrl,
                       prefixIcon: Icons.restaurant,
                     ),
@@ -586,8 +586,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                   horizontalSpace20,
                   Expanded(
                     child: AppTextField(
-                      titleText: AppStrings.restaurantPhone,
-                      hintText: AppStrings.enterRestaurantPhone,
+                      titleText: AppStrings.restaurantPhone.tr,
+                      hintText: AppStrings.enterRestaurantPhone.tr,
                       textEditingController: controller.phoneCtrl,
                       prefixIcon: Icons.phone_in_talk,
                       keyboardType: TextInputType.phone,
@@ -599,8 +599,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: AppStrings.restaurantName,
-                  hintText: AppStrings.enterRestaurantName,
+                  titleText: AppStrings.restaurantName.tr,
+                  hintText: AppStrings.enterRestaurantName.tr,
                   textEditingController: controller.restaurantNameCtrl,
                   prefixIcon: Icons.restaurant,
                 ),
@@ -609,8 +609,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: AppStrings.restaurantPhone,
-                  hintText: AppStrings.enterRestaurantPhone,
+                  titleText: AppStrings.restaurantPhone.tr,
+                  hintText: AppStrings.enterRestaurantPhone.tr,
                   textEditingController: controller.phoneCtrl,
                   prefixIcon: Icons.phone_in_talk,
                   keyboardType: TextInputType.phone,
@@ -621,8 +621,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
             ConstrainedBox(
               constraints: BoxConstraints(maxWidth: availableWidth),
               child: AppTextField(
-                titleText: AppStrings.address,
-                hintText: AppStrings.enterRestaurantAddress,
+                titleText: AppStrings.address.tr,
+                hintText: AppStrings.enterRestaurantAddress.tr,
                 textEditingController: controller.addressCtrl,
                 prefixIcon: Icons.location_on,
                 maxLines: 2,
@@ -635,8 +635,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                 children: [
                   Expanded(
                     child: AppTextField(
-                      titleText: AppStrings.latitude,
-                      hintText: AppStrings.enterLatitude,
+                      titleText: AppStrings.latitude.tr,
+                      hintText: AppStrings.enterLatitude.tr,
                       textEditingController: controller.latitudeCtrl,
                       prefixIcon: Icons.my_location,
                       keyboardType:
@@ -646,8 +646,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
                   horizontalSpace20,
                   Expanded(
                     child: AppTextField(
-                      titleText: AppStrings.longitude,
-                      hintText: AppStrings.enterLongitude,
+                      titleText: AppStrings.longitude.tr,
+                      hintText: AppStrings.enterLongitude.tr,
                       textEditingController: controller.longitudeCtrl,
                       prefixIcon: Icons.my_location,
                       keyboardType:
@@ -660,8 +660,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: AppStrings.latitude,
-                  hintText: AppStrings.enterLatitude,
+                  titleText: AppStrings.latitude.tr,
+                  hintText: AppStrings.enterLatitude.tr,
                   textEditingController: controller.latitudeCtrl,
                   prefixIcon: Icons.my_location,
                   keyboardType:
@@ -672,8 +672,8 @@ class EditAdminInfoScreen extends GetView<AdminProfileController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: availableWidth),
                 child: AppTextField(
-                  titleText: AppStrings.longitude,
-                  hintText: AppStrings.enterLongitude,
+                  titleText: AppStrings.longitude.tr,
+                  hintText: AppStrings.enterLongitude.tr,
                   textEditingController: controller.longitudeCtrl,
                   prefixIcon: Icons.my_location,
                   keyboardType:

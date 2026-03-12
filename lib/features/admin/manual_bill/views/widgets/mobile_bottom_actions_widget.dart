@@ -21,7 +21,7 @@ class MobileBottomActionsWidget extends GetView<ManualBillController> {
                   flex: 1,
                   child: CompactTextField(
                     controller: controller.discountController,
-                    labelText: AppStrings.discount,
+                    labelText: AppStrings.discount.tr,
                     keyboardType: TextInputType.number,
                   ),
                 ),
@@ -73,10 +73,10 @@ class MobileBottomActionsWidget extends GetView<ManualBillController> {
             verticalSpace5,
             CompactTextField(
               controller: controller.userMobileController,
-              labelText: AppStrings.userMobileOptional,
+              labelText: AppStrings.userMobileOptional.tr,
               keyboardType: TextInputType.phone,
               maxLength: 10,
-              prefixText: AppStrings.prefixPlus91,
+              prefixText: AppStrings.prefixPlus91.tr,
             ),
             verticalSpace10,
 
@@ -89,8 +89,8 @@ class MobileBottomActionsWidget extends GetView<ManualBillController> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        AppStrings.totalPayable,
+                      Text(
+                        AppStrings.totalPayable.tr,
                         style: f14RegularGrey,
                       ),
                       Text(
@@ -105,7 +105,7 @@ class MobileBottomActionsWidget extends GetView<ManualBillController> {
                       height: 45,
                       child: PrimaryButton(
                         onPressed: controller.onProceedToBill,
-                        text: AppStrings.proceedToBill,
+                        text: AppStrings.proceedToBill.tr,
                       ),
                     ),
                   ),

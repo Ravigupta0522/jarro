@@ -25,7 +25,7 @@ class PdfFooter extends pw.StatelessWidget {
             ),
           ),
           child: pw.Text(
-            '${AppStrings.grandTotal} : ${grandTotal.toStringAsFixed(2)}',
+            '${AppStrings.grandTotal.tr} : ${grandTotal.toStringAsFixed(2)}',
             style: pw.TextStyle(
               fontSize: 16,
               fontWeight: pw.FontWeight.bold,
@@ -36,21 +36,21 @@ class PdfFooter extends pw.StatelessWidget {
 
         // Payment Mode
         pw.Text(
-          AppStrings.paymentMethod,
+          AppStrings.paymentMethod.tr,
           style: pw.TextStyle(
             fontSize: 11,
             fontWeight: pw.FontWeight.bold,
           ),
         ),
         pw.Text(
-          '${paymentMethod?.capitalizeFirstLetter() ?? AppStrings.cash}: ${grandTotal.toStringAsFixed(2)}',
+          '${paymentMethod?.capitalizeFirstLetter() ?? AppStrings.cash.tr}: ${grandTotal.toStringAsFixed(2)}',
           style: const pw.TextStyle(fontSize: 10),
         ),
         pw.SizedBox(height: 12),
 
         // Footer
         pw.Text(
-          AppStrings.poweredByJarro,
+          AppStrings.poweredByJarro.tr,
           style: const pw.TextStyle(fontSize: 9),
         ),
       ],

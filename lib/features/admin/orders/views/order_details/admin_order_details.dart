@@ -60,8 +60,8 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                     RichText(
                       text: TextSpan(
                         children: [
-                          const TextSpan(
-                              text: AppStrings.orderHash, style: f18BoldBlack),
+                          TextSpan(
+                              text: AppStrings.orderHash.tr, style: f18BoldBlack),
                           TextSpan(
                             text: order?.orderNumber ?? '',
                             style:
@@ -87,8 +87,8 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
                       child: RichText(
                         text: TextSpan(
                           children: [
-                            const TextSpan(
-                                text: AppStrings.orderHash,
+                            TextSpan(
+                                text: AppStrings.orderHash.tr,
                                 style: f18BoldBlack),
                             TextSpan(
                               text: order?.orderNumber ?? '',
@@ -168,7 +168,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
     final isCompleted = status == 'completed';
 
     String getStatusDisplay(String s) {
-      if (s.isEmpty) return AppStrings.unknown;
+      if (s.isEmpty) return AppStrings.unknown.tr;
       return s[0].toUpperCase() + s.substring(1);
     }
 
@@ -192,7 +192,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(AppStrings.orderStatusHeader,
+                Text(AppStrings.orderStatusHeader.tr,
                     style: Helpers.isMobile ? f10RegularGrey : f12BoldGrey),
                 verticalSpace4,
                 Text(
@@ -217,20 +217,20 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
 
     return infoCard(
       icon: Icons.person,
-      title: user?.name?.capitalizeFirstLetter() ?? AppStrings.na,
-      subtitle: user?.mobile ?? AppStrings.na,
+      title: user?.name?.capitalizeFirstLetter() ?? AppStrings.na.tr,
+      subtitle: user?.mobile ?? AppStrings.na.tr,
     );
   }
 
   // ===================== TABLE =====================
   Widget _tableCard() {
     final table = controller.selectedOrder.value?.tableId;
-    final tableNumber = table?.tableNumber ?? AppStrings.na;
-    final location = table?.location ?? AppStrings.noLocation;
+    final tableNumber = table?.tableNumber ?? AppStrings.na.tr;
+    final location = table?.location ?? AppStrings.noLocation.tr;
 
     return infoCard(
       icon: Icons.table_restaurant,
-      title: '${AppStrings.table} $tableNumber',
+      title: '${AppStrings.table.tr} $tableNumber',
       subtitle: location,
     );
   }
@@ -260,11 +260,11 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(AppStrings.paymentDetails,
+                Text(AppStrings.paymentDetails.tr,
                     style: Helpers.isMobile ? f10RegularGrey : f12BoldGrey),
                 verticalSpace4,
                 Text(
-                  "${AppStrings.rupeeSymbol} ${charges?.grandTotal ?? 0}",
+                  "${AppStrings.rupeeSymbol.tr} ${charges?.grandTotal ?? 0}",
                   style: Helpers.isMobile ? f14BoldBlack : f18BoldBlack,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -278,7 +278,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
               borderRadius: BorderRadius.circular(4),
             ),
             child: Text(
-              isPaid ? AppStrings.paid : AppStrings.pending,
+              isPaid ? AppStrings.paid.tr : AppStrings.pending.tr,
               style:
                   f12BoldWhite.copyWith(fontSize: Helpers.isMobile ? 10 : 12),
             ),
@@ -300,7 +300,7 @@ class AdminOrderDetailsWidget extends GetView<AdminOrderController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(AppStrings.gstNumber,
+          Text(AppStrings.gstNumber.tr,
               style: Helpers.isMobile ? f10RegularGrey : f12BoldGrey),
           verticalSpace4,
           Text(

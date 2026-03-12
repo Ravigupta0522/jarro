@@ -348,7 +348,7 @@ class AdminProfileController extends GetxController {
 
       Helpers.dismissLoadingWidget();
       Get.back();
-      Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
+      Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully.tr);
     } catch (e, stackTrace) {
       debugPrint('Error updating operating hours: $e');
       debugPrint('Stack trace: $stackTrace');
@@ -529,7 +529,7 @@ class AdminProfileController extends GetxController {
       }
 
       Helpers.dismissLoadingWidget();
-      Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
+      Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully.tr);
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
@@ -596,7 +596,7 @@ class AdminProfileController extends GetxController {
       }
 
       Helpers.dismissLoadingWidget();
-      Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
+      Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully.tr);
       // Dialog will handle its own closing - removed Get.back()
     } catch (e, stackTrace) {
       debugPrint('Error uploading logo: $e');
@@ -666,7 +666,7 @@ class AdminProfileController extends GetxController {
 
       Helpers.dismissLoadingWidget();
       Get.back();
-      Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully);
+      Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully.tr);
     } catch (e, stackTrace) {
       debugPrint('Error updating restaurant profile: $e');
       debugPrint('Stack trace: $stackTrace');

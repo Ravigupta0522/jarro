@@ -37,7 +37,7 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
 
           // Restaurant Name
           Text(
-            restaurant?.name ?? AppStrings.defaultRestaurantName,
+            restaurant?.name ?? AppStrings.defaultRestaurantName.tr,
             style: const TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w600,
@@ -69,7 +69,7 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
                 ),
                 const SizedBox(width: 8),
                 Obx(() => Text(
-                      "${AppStrings.total}: ${AppStrings.rupeeSymbol}${controller.totalAmount.value.toStringAsFixed(2)}",
+                      "${AppStrings.total.tr}: ${AppStrings.rupeeSymbol.tr}${controller.totalAmount.value.toStringAsFixed(2)}",
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -122,8 +122,8 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
           verticalSpace20,
 
           // Footer Text
-          const Text(
-            AppStrings.scanAndPaySecurely,
+          Text(
+            AppStrings.scanAndPaySecurely.tr,
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
@@ -131,8 +131,8 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
             ),
           ),
           verticalSpace5,
-          const Text(
-            "${AppStrings.scanQrToPay}\n${AppStrings.useAnyUpiApp}",
+          Text(
+            "${AppStrings.scanQrToPay.tr}\n${AppStrings.useAnyUpiApp.tr}",
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 16,
@@ -140,8 +140,8 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
             ),
           ),
           verticalSpace20,
-          const Text(
-            AppStrings.jarroMessage,
+          Text(
+            AppStrings.jarroMessage.tr,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,

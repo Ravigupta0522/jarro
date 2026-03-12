@@ -24,8 +24,8 @@ class UnavailableItemsDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "Items Out of Stock",
+              Text(
+                AppStrings.itemsOutOfStock.tr,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -33,8 +33,8 @@ class UnavailableItemsDialog extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                "The following items in your cart are no longer available. Please remove them to proceed.",
+              Text(
+                AppStrings.itemsNoLongerAvailable.tr,
                 style: TextStyle(fontSize: 14, color: Colors.grey),
               ),
               const SizedBox(height: 16),
@@ -96,8 +96,8 @@ class UnavailableItemsDialog extends StatelessWidget {
                     ),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
-                  child: const Text(
-                    "Remove All Unavailable Items",
+                  child: Text(
+                    AppStrings.removeAllUnavailable.tr,
                     style: TextStyle(
                         color: Colors.white, fontWeight: FontWeight.bold),
                   ),
@@ -107,7 +107,7 @@ class UnavailableItemsDialog extends StatelessWidget {
               Center(
                 child: TextButton(
                   onPressed: () => Get.back(),
-                  child: const Text("Cancel"),
+                  child: Text(AppStrings.cancel.tr),
                 ),
               ),
             ],

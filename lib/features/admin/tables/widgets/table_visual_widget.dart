@@ -3,13 +3,13 @@ import 'package:vfoods/core/helpers/exports.dart';
 class TableVisualWidget extends StatelessWidget {
   final int capacity;
   final String tableNumber;
-  final String status;
+  final String? status;
 
-  const TableVisualWidget({
+  TableVisualWidget({
     super.key,
     required this.capacity,
     required this.tableNumber,
-    this.status = AppStrings.available,
+    this.status,
   });
 
   @override
@@ -20,25 +20,26 @@ class TableVisualWidget extends StatelessWidget {
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-            color: OrderStatusX.tableStatusColor(status).withOpacity(0.3),
+            color: OrderStatusX.tableStatusColor(status ?? AppStrings.available)
+                .withOpacity(0.3),
             width: 2),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(
-            AppStrings.preview,
+          Text(
+            AppStrings.preview.tr,
             style: f14RegularGrey,
           ),
           const SizedBox(height: 12),
           _buildTableLayout(),
           const SizedBox(height: 12),
           Text(
-            tableNumber.isEmpty ? AppStrings.table : tableNumber,
+            tableNumber.isEmpty ? AppStrings.table.tr : tableNumber,
             style: f16BoldBlack,
           ),
           Text(
-            '$capacity ${AppStrings.seats.toLowerCase()}',
+            '$capacity ${AppStrings.seats.tr.toLowerCase()}',
             style: f12RegularGrey,
           ),
         ],
@@ -61,15 +62,20 @@ class TableVisualWidget extends StatelessWidget {
             width: 100,
             height: 100,
             decoration: BoxDecoration(
-              color: OrderStatusX.tableStatusColor(status).withOpacity(0.2),
+              color:
+                  OrderStatusX.tableStatusColor(status ?? AppStrings.available)
+                      .withOpacity(0.2),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                  color: OrderStatusX.tableStatusColor(status), width: 2),
+                  color: OrderStatusX.tableStatusColor(
+                      status ?? AppStrings.available),
+                  width: 2),
             ),
             child: Center(
               child: Icon(
                 Icons.table_restaurant,
-                color: OrderStatusX.tableStatusColor(status),
+                color: OrderStatusX.tableStatusColor(
+                    status ?? AppStrings.available),
                 size: 40,
               ),
             ),
@@ -187,7 +193,7 @@ class TableVisualWidget extends StatelessWidget {
         angle: rotation,
         child: Icon(
           Icons.chair,
-          color: OrderStatusX.tableStatusColor(status),
+          color: OrderStatusX.tableStatusColor(status ?? AppStrings.available),
           size: chairSize,
         ),
       ),

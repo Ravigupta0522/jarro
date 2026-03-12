@@ -52,20 +52,20 @@ class ReceiptHeader extends StatelessWidget {
           ),
         if (restaurantPhone.isNotEmpty)
           Text(
-            '${AppStrings.tel}: $restaurantPhone',
+            '${AppStrings.tel.tr}: $restaurantPhone',
             style: f9RegularBlack,
             textAlign: TextAlign.center,
           ),
         if (restaurantEmail.isNotEmpty)
           Text(
-            '${AppStrings.email}: $restaurantEmail',
+            '${AppStrings.email.tr}: $restaurantEmail',
             style: f9RegularBlack,
             textAlign: TextAlign.center,
           ),
         if (authController.paymentSettings.value?.gstNumber != null &&
             authController.paymentSettings.value!.gstNumber!.isNotEmpty)
           Text(
-            '${AppStrings.gstNumber}: ${authController.paymentSettings.value!.gstNumber}',
+            '${AppStrings.gstNumber.tr}: ${authController.paymentSettings.value!.gstNumber}',
             style: f9RegularBlack,
             textAlign: TextAlign.center,
           ),

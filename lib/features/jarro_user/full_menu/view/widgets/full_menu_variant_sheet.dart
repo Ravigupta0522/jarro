@@ -61,8 +61,8 @@ class FullMenuVariantSheet extends StatelessWidget {
                                   variant.label!.isNotEmpty &&
                                   variant.quantityDesc != null &&
                                   variant.quantityDesc!.isNotEmpty) ...[
-                                const TextSpan(
-                                  text: " ${AppStrings.slash} ",
+                                TextSpan(
+                                  text: " ${AppStrings.slash.tr} ",
                                   style: TextStyle(color: Colors.black),
                                 ),
                                 TextSpan(
@@ -76,7 +76,7 @@ class FullMenuVariantSheet extends StatelessWidget {
                           ),
                         )),
                         Text(
-                            "${AppStrings.rupeeSymbol} ${variant.price!.toStringAsFixed(0)}",
+                            "${AppStrings.rupeeSymbol.tr} ${variant.price!.toStringAsFixed(0)}",
                             style: f15BoldBlack),
                         Radio<MenuVariants>(
                           value: variant,
@@ -101,19 +101,19 @@ class FullMenuVariantSheet extends StatelessWidget {
   }
 
   Column subTitleText() {
-    return const Column(
+    return Column(
       children: [
         Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            AppStrings.keyQuantity,
+            AppStrings.keyQuantity.tr,
             style: f16BoldBlack,
           ),
         ),
         Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            AppStrings.selectAny1,
+            AppStrings.selectAny1.tr,
             style: f13RegularGrey,
           ),
         ),

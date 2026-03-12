@@ -26,14 +26,14 @@ class ReceiptItemsTable extends StatelessWidget {
               Expanded(
                 flex: 4,
                 child: Text(
-                  AppStrings.item.toUpperCase(),
+                  AppStrings.item.tr.toUpperCase(),
                   style: f10BoldBlack,
                 ),
               ),
               Expanded(
                 flex: 1,
                 child: Text(
-                  AppStrings.qty.toUpperCase(),
+                  AppStrings.qty.tr.toUpperCase(),
                   textAlign: TextAlign.center,
                   style: f10BoldBlack,
                 ),
@@ -41,7 +41,7 @@ class ReceiptItemsTable extends StatelessWidget {
               Expanded(
                 flex: 2,
                 child: Text(
-                  AppStrings.rate.toUpperCase(),
+                  AppStrings.rate.tr.toUpperCase(),
                   textAlign: TextAlign.right,
                   style: f10BoldBlack,
                 ),
@@ -49,7 +49,7 @@ class ReceiptItemsTable extends StatelessWidget {
               Expanded(
                 flex: 2,
                 child: Text(
-                  AppStrings.total.toUpperCase(),
+                  AppStrings.total.tr.toUpperCase(),
                   textAlign: TextAlign.right,
                   style: f10BoldBlack,
                 ),

@@ -54,7 +54,7 @@ Widget specialInstructionsCard(AdminOrderController controller) {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(AppStrings.specialInstructions, style: f14BoldBlack),
+              Text(AppStrings.specialInstructions.tr, style: f14BoldBlack),
               verticalSpace4,
               Text(text, style: f14RegularGrey),
             ],
@@ -78,7 +78,7 @@ Widget _orderItemsCard(AdminOrderController controller) {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(AppStrings.orderItems, style: f15BoldPrimary),
+        Text(AppStrings.orderItems.tr, style: f15BoldPrimary),
         verticalSpace10,
         tableHeader(),
         verticalSpace6,
@@ -186,9 +186,9 @@ Widget _chargesCard(AdminOrderController controller) {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(AppStrings.charges, style: f15BoldPrimary),
+        Text(AppStrings.charges.tr, style: f15BoldPrimary),
         verticalSpace10,
-        chargeRow(AppStrings.subtotal, charges?.subTotal),
+        chargeRow(AppStrings.subtotal.tr, charges?.subTotal),
         ...applied.map((c) => chargeRow(
               c.type == 'percentage'
                   ? '${c.name} (${c.value?.toInt()}%)'
@@ -196,9 +196,9 @@ Widget _chargesCard(AdminOrderController controller) {
               c.amount,
             )),
         if ((charges?.discount ?? 0) > 0)
-          chargeRow(AppStrings.discount, charges?.discount, isNegative: true),
+          chargeRow(AppStrings.discount.tr, charges?.discount, isNegative: true),
         const Divider(),
-        chargeRow(AppStrings.grandTotal, charges?.grandTotal, bold: true),
+        chargeRow(AppStrings.grandTotal.tr, charges?.grandTotal, bold: true),
       ],
     ),
   );

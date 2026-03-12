@@ -16,7 +16,7 @@ class UserInvoicePreviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     if (invoiceResponse.data == null) {
       return AppScaffold(
-        appBar: const UserCommonAppBar(title: AppStrings.invoicePreview),
+        appBar: UserCommonAppBar(title: AppStrings.invoicePreview.tr),
         body: const InvoiceEmptyState(),
       );
     }
@@ -26,7 +26,7 @@ class UserInvoicePreviewScreen extends StatelessWidget {
       builder: (controller) {
         return AppScaffold(
           backgroundColor: AppColors.white,
-          appBar: const UserCommonAppBar(title: AppStrings.invoicePreview),
+          appBar: UserCommonAppBar(title: AppStrings.invoicePreview.tr),
           body: LayoutBuilder(
             builder: (context, constraints) {
               if (Helpers.isDesktop && constraints.maxWidth > 900) {

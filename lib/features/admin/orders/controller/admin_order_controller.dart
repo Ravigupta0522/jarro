@@ -460,7 +460,7 @@ class AdminOrderController extends GetxController {
             selectedOrderInvoice.value = invoice;
 
             final invoiceResponseData = invoice_model.CreateInvoicesResponse(
-              message: 'Invoice fetched successfully',
+              message: AppStrings.invoiceFetchedSuccess.tr,
               invoice: invoice,
             );
 

@@ -88,7 +88,7 @@ class SalesTrendCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        AppStrings.salesSummary,
+                        AppStrings.salesSummary.tr,
                         style: f16BoldBlack.copyWith(
                           fontSize: 19,
                           fontWeight: FontWeight.w800,
@@ -97,7 +97,7 @@ class SalesTrendCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        AppStrings.overviewOfPerformance,
+                        AppStrings.overviewOfPerformance.tr,
                         style: f12RegularGrey.copyWith(
                           color: AppColors.textSecondary,
                           fontSize: 13,
@@ -113,18 +113,18 @@ class SalesTrendCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: _buildSummaryMetric(AppStrings.totalRevenue,
-                      "${AppStrings.rupeeSymbol}${totalRevenue.toStringAsFixed(2)}"),
+                  child: _buildSummaryMetric(AppStrings.totalRevenue.tr,
+                      "${AppStrings.rupeeSymbol.tr}${totalRevenue.toStringAsFixed(2)}"),
                 ),
                 horizontalSpace12,
                 Expanded(
                   child: _buildSummaryMetric(
-                      AppStrings.totalOrders, "$totalOrders"),
+                      AppStrings.totalOrders.tr, "$totalOrders"),
                 ),
                 horizontalSpace12,
                 Expanded(
-                  child: _buildSummaryMetric(AppStrings.avgOrderValue,
-                      "${AppStrings.rupeeSymbol}${avgOrderValue.toStringAsFixed(2)}"),
+                  child: _buildSummaryMetric(AppStrings.avgOrderValue.tr,
+                      "${AppStrings.rupeeSymbol.tr}${avgOrderValue.toStringAsFixed(2)}"),
                 ),
               ],
             ),
@@ -132,19 +132,20 @@ class SalesTrendCard extends StatelessWidget {
             Divider(height: 1, color: Colors.grey.shade200),
             verticalSpace15,
             Text(
-              AppStrings.revenueBreakdown,
+              AppStrings.revenueBreakdown.tr,
               style: f14BoldBlack.copyWith(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),
             ),
             verticalSpace12,
-            _buildBreakdownRow(AppStrings.subTotal, breakdown?.subTotal ?? 0),
+            _buildBreakdownRow(
+                AppStrings.subTotal.tr, breakdown?.subTotal ?? 0),
             verticalSpace8,
             _buildBreakdownRow(
-                AppStrings.appliedCharges, breakdown?.appliedCharges ?? 0),
+                AppStrings.appliedCharges.tr, breakdown?.appliedCharges ?? 0),
             verticalSpace8,
-            _buildBreakdownRow(AppStrings.discount, breakdown?.discount ?? 0,
+            _buildBreakdownRow(AppStrings.discount.tr, breakdown?.discount ?? 0,
                 isDestructive: true),
           ],
         ),
@@ -222,7 +223,7 @@ class SalesTrendCard extends StatelessWidget {
           ),
         ),
         Text(
-          "${AppStrings.rupeeSymbol}${amount.toStringAsFixed(2)}",
+          "${AppStrings.rupeeSymbol.tr}${amount.toStringAsFixed(2)}",
           style: f14BoldBlack.copyWith(
             color: isDestructive ? Colors.red.shade600 : AppColors.black,
             fontSize: 15,

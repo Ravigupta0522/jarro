@@ -11,19 +11,19 @@ Widget buildFilterChips(AdminPaymentsController controller) {
         runSpacing: 10,
         children: [
           buildFilterChip(
-            label: AppStrings.pendingVerification,
+            label: AppStrings.pendingVerification.tr,
             isSelected:
                 controller.selectedStatus.value == PaymentStatus.pending,
             onTap: () => controller.filterByStatus(PaymentStatus.pending),
           ),
           buildFilterChip(
-            label: AppStrings.verified,
+            label: AppStrings.verified.tr,
             isSelected:
                 controller.selectedStatus.value == PaymentStatus.verified,
             onTap: () => controller.filterByStatus(PaymentStatus.verified),
           ),
           buildFilterChip(
-            label: AppStrings.rejected,
+            label: AppStrings.rejected.tr,
             isSelected:
                 controller.selectedStatus.value == PaymentStatus.rejected,
             onTap: () => controller.filterByStatus(PaymentStatus.rejected),

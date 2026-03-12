@@ -67,7 +67,7 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
-                              "${AppStrings.tableColon}${widget.order.tableNumber}",
+                              "${AppStrings.tableColon.tr}${widget.order.tableNumber}",
                               style: f16BoldPrimary,
                             ),
                           ),
@@ -75,7 +75,7 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
 
                         // 📝 Title
                         Text(
-                          widget.order.message ?? AppStrings.newOrderDefault,
+                          widget.order.message ?? AppStrings.newOrderDefault.tr,
                           textAlign: TextAlign.center,
                           style: f20BoldOrange.copyWith(
                               color: Colors.orange.shade900),
@@ -93,8 +93,8 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text(
-                                AppStrings.totalAmount,
+                              Text(
+                                AppStrings.totalAmount.tr,
                                 style: f16BoldBlack,
                               ),
                               Text(
@@ -113,7 +113,7 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                           collapsedBackgroundColor: Colors.grey.shade100,
                           backgroundColor: Colors.grey.shade50,
                           title: Text(
-                              "${AppStrings.viewProducts} (${widget.order.items?.length ?? 0})",
+                              "${AppStrings.viewProducts.tr} (${widget.order.items?.length ?? 0})",
                               style: f16BoldGrey),
                           children: [
                             ListView.separated(
@@ -129,12 +129,12 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                                   dense: true,
                                   title: Text(
                                       item.menuName?.capitalizeFirstLetter() ??
-                                          AppStrings.unknownItem,
+                                          AppStrings.unknownItem.tr,
                                       style: f16BoldBlack),
                                   subtitle: Row(
                                     children: [
                                       Text(
-                                        "${AppStrings.quantity}: ${item.quantity ?? 0}${item.variantLabel != null ? ' / ${item.variantLabel!.capitalizeFirstLetter()}' : ''}",
+                                        "${AppStrings.quantity.tr}: ${item.quantity ?? 0}${item.variantLabel != null ? ' / ${item.variantLabel!.capitalizeFirstLetter()}' : ''}",
                                       ),
                                     ],
                                   ),
@@ -178,7 +178,7 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                               binding: BindingsBuilder.put(
                                   () => AdminOrderController()));
                         },
-                        text: AppStrings.accept,
+                        text: AppStrings.accept.tr,
                       ),
                     ),
                     horizontalSpace10,
@@ -195,7 +195,7 @@ class _NewOrderDialogWidgetState extends State<NewOrderDialogWidget> {
                           Get.find<AdminOrderController>()
                               .fetchOrders(showLoading: false);
                         },
-                        text: AppStrings.reject,
+                        text: AppStrings.reject.tr,
                       ),
                     ),
                   ],

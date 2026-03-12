@@ -24,14 +24,10 @@ class PdfInvoiceInfo extends pw.StatelessWidget {
             pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                pw.Text(
-                  '${AppStrings.invoiceNumber}: $invoiceId',
-                  style: const pw.TextStyle(fontSize: 9),
-                ),
-                pw.Text(
-                  '${AppStrings.name}: $customerName',
-                  style: const pw.TextStyle(fontSize: 9),
-                ),
+                pw.Text('${AppStrings.invoiceNumber}: $invoiceId',
+                    style: const pw.TextStyle(fontSize: 9)),
+                pw.Text('${AppStrings.name}: $customerName',
+                    style: const pw.TextStyle(fontSize: 9)),
               ],
             ),
             pw.Column(
@@ -41,10 +37,8 @@ class PdfInvoiceInfo extends pw.StatelessWidget {
                   date,
                   style: const pw.TextStyle(fontSize: 9),
                 ),
-                pw.Text(
-                  '${AppStrings.mobile}: $customerMobile',
-                  style: const pw.TextStyle(fontSize: 9),
-                ),
+                pw.Text('${AppStrings.mobile}: $customerMobile',
+                    style: const pw.TextStyle(fontSize: 9)),
               ],
             ),
           ],

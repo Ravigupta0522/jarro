@@ -58,8 +58,8 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
             children: [
               TextSpan(
                 text: currentPlan != null
-                    ? AppStrings.subscribedHeader
-                    : AppStrings.chooseYourSubscription,
+                    ? AppStrings.subscribedHeader.tr
+                    : AppStrings.chooseYourSubscription.tr,
                 style: f26BoldBlack.copyWith(
                   color: AppColors.primary,
                   fontSize: 28,
@@ -70,8 +70,8 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
               ),
               TextSpan(
                 text: currentPlan != null
-                    ? "$currentPlan ${AppStrings.plan}"
-                    : AppStrings.forYourRestaurant,
+                    ? "$currentPlan ${AppStrings.plan.tr}"
+                    : AppStrings.forYourRestaurant.tr,
                 style: f20BoldBlack.copyWith(
                   color: AppColors.accentOrange,
                   fontSize: 20,
@@ -85,8 +85,8 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
 
         Text(
           currentPlan != null
-              ? AppStrings.manageSubscription
-              : AppStrings.subscriptionSubHeader,
+              ? AppStrings.manageSubscription.tr
+              : AppStrings.subscriptionSubHeader.tr,
           style: f14RegularGrey,
           textAlign: TextAlign.center,
         ),
@@ -180,21 +180,21 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
     final recommendations = [
       if (rec.fullFeatures != null)
         {
-          "title": "✅ ${AppStrings.fullFeatures}: ",
+          "title": "✅ ${AppStrings.fullFeatures.tr}: ",
           "content": rec.fullFeatures!
         },
       if (rec.budgetFriendly != null)
         {
-          "title": "💰 ${AppStrings.budgetFriendly}: ",
+          "title": "💰 ${AppStrings.budgetFriendly.tr}: ",
           "content": rec.budgetFriendly!
         },
       if (rec.costBreakeven != null)
         {
-          "title": "📊 ${AppStrings.costBreakeven}: ",
+          "title": "📊 ${AppStrings.costBreakeven.tr}: ",
           "content": rec.costBreakeven!
         },
       if (rec.suggestion != null)
-        {"title": "💡 ${AppStrings.suggestion}: ", "content": rec.suggestion!},
+        {"title": "💡 ${AppStrings.suggestion.tr}: ", "content": rec.suggestion!},
     ];
 
     return Padding(
@@ -202,7 +202,7 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(AppStrings.recommendations, style: f16BoldPrimary),
+          Text(AppStrings.recommendations.tr, style: f16BoldPrimary),
           verticalSpace8,
           Container(
             width: double.infinity,
@@ -228,11 +228,11 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
                         TextSpan(
                           children: [
                             TextSpan(
-                              text: recItem[AppStrings.title],
+                              text: recItem[AppStrings.title.tr],
                               style: f14BoldBlack,
                             ),
                             TextSpan(
-                              text: recItem[AppStrings.content],
+                              text: recItem[AppStrings.content.tr],
                               style: f14RegularBlack,
                             ),
                           ],
@@ -251,14 +251,14 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
   }
 
   Widget _buildFooterNotes() {
-    return const Wrap(
+    return Wrap(
       spacing: 30,
       runSpacing: 12,
       alignment: WrapAlignment.center,
       children: [
-        FooterNote(icon: Icons.check_circle, text: AppStrings.noHiddenCharges),
-        FooterNote(icon: Icons.support_agent, text: AppStrings.support247),
-        FooterNote(icon: Icons.cancel, text: AppStrings.easyCancellation),
+        FooterNote(icon: Icons.check_circle, text: AppStrings.noHiddenCharges.tr),
+        FooterNote(icon: Icons.support_agent, text: AppStrings.support247.tr),
+        FooterNote(icon: Icons.cancel, text: AppStrings.easyCancellation.tr),
       ],
     );
   }
@@ -321,7 +321,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
       planColor = AppColors.successGreen;
     } else if (widget.plan.popular == true) {
       planColor = AppColors.accentOrange;
-    } else if (widget.plan.type == AppStrings.yearly) {
+    } else if (widget.plan.type == AppStrings.yearly.tr) {
       planColor = AppColors.accentBlue;
     } else {
       planColor = AppColors.accentBlue;
@@ -367,8 +367,8 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: widget.plan.currency == AppStrings.currency
-                          ? "${AppStrings.rupee} "
+                      text: widget.plan.currency == AppStrings.currency.tr
+                          ? "${AppStrings.rupee.tr} "
                           : "${widget.plan.currency}",
                       style: f12RegularGrey.copyWith(
                         decoration: TextDecoration.lineThrough,
@@ -380,8 +380,8 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                         decoration: TextDecoration.lineThrough,
                       ),
                     ),
-                    const TextSpan(
-                        text: AppStrings.slash,
+                    TextSpan(
+                        text: AppStrings.slash.tr,
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -401,8 +401,8 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: widget.plan.currency == AppStrings.currency
-                          ? "${AppStrings.rupee} "
+                      text: widget.plan.currency == AppStrings.currency.tr
+                          ? "${AppStrings.rupee.tr} "
                           : "${widget.plan.currency} ",
                       style: f24BoldGrey,
                     ),
@@ -411,8 +411,8 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                       style:
                           f30BoldBlack.copyWith(color: AppColors.accentOrange),
                     ),
-                    const TextSpan(
-                        text: AppStrings.slash,
+                    TextSpan(
+                        text: AppStrings.slash.tr,
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -426,7 +426,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                 ),
               ),
               verticalSpace10,
-              Text("${widget.plan.discountPercentage}${AppStrings.percentOff}"),
+              Text("${widget.plan.discountPercentage}${AppStrings.percentOff.tr}"),
               verticalSpace5,
               Text(widget.plan.billing ?? "", style: f14RegularGrey),
               if (widget.plan.savings != null &&
@@ -441,7 +441,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                 SizedBox(
                   width: double.infinity,
                   child: PrimaryButton(
-                      text: AppStrings.contactUs,
+                      text: AppStrings.contactUs.tr,
                       onPressed: () {
                         _showContactDialog(context);
                       }),
@@ -459,16 +459,16 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
     Color bgColor;
 
     if (widget.isActive) {
-      label = AppStrings.activePlan;
+      label = AppStrings.activePlan.tr;
       bgColor = AppColors.successGreen;
     } else if (widget.plan.popular == true) {
-      label = AppStrings.popularPlan;
+      label = AppStrings.popularPlan.tr;
       bgColor = AppColors.accentOrange;
-    } else if (widget.plan.type == AppStrings.yearly) {
-      label = AppStrings.bestValuePlan;
+    } else if (widget.plan.type == AppStrings.yearly.tr) {
+      label = AppStrings.bestValuePlan.tr;
       bgColor = AppColors.accentBlue;
     } else {
-      label = AppStrings.flexiblePlan;
+      label = AppStrings.flexiblePlan.tr;
       bgColor = AppColors.accentBlue;
     }
 
@@ -508,7 +508,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  "${AppStrings.expiryDate}: ${Helpers.format(
+                  "${AppStrings.expiryDate.tr}: ${Helpers.format(
                     widget.expiryDate!,
                     pattern: 'd MMM yyyy',
                   )}",
@@ -542,7 +542,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
-              showAllFeatures ? AppStrings.showLess : AppStrings.seeMore,
+              showAllFeatures ? AppStrings.showLess.tr : AppStrings.seeMore.tr,
               style: f14BoldPrimary,
             ),
           ),
@@ -582,10 +582,10 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
   void _showContactDialog(BuildContext context) {
     Get.dialog(
       ConfirmationDialog(
-        title: AppStrings.contactUs,
+        title: AppStrings.contactUs.tr,
         message:
-            '${AppStrings.companyName}\n${AppStrings.companyContact}\n\nPlease contact our support team to upgrade your subscription plan.',
-        confirmText: AppStrings.done,
+            '${AppStrings.companyName.tr}\n${AppStrings.companyContact.tr}\n\nPlease contact our support team to upgrade your subscription plan.',
+        confirmText: AppStrings.done.tr,
         onConfirm: () {},
         icon: Icons.info_outline,
         iconColor: AppColors.primary,

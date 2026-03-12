@@ -15,22 +15,22 @@ class RevenueBreakdownCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = [
       {
-        'label': AppStrings.subtotalLabel,
+        'label': AppStrings.subtotalLabel.tr,
         'value': (revenueBreakdown.subTotal ?? 0).toDouble(),
         'color': const Color(0xFF3B82F6),
       },
       {
-        'label': AppStrings.taxesLabel,
+        'label': AppStrings.taxesLabel.tr,
         'value': (revenueBreakdown.taxes ?? 0).toDouble(),
         'color': const Color(0xFFEF4444),
       },
       {
-        'label': AppStrings.serviceLabel,
+        'label': AppStrings.serviceLabel.tr,
         'value': (revenueBreakdown.serviceCharge ?? 0).toDouble(),
         'color': const Color(0xFFF59E0B),
       },
       {
-        'label': AppStrings.discountLabel,
+        'label': AppStrings.discountLabel.tr,
         'value': (revenueBreakdown.discount ?? 0).toDouble(),
         'color': const Color(0xFF10B981),
       },
@@ -53,12 +53,12 @@ class RevenueBreakdownCardWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(LucideIcons.pieChart, size: 16, color: AppColors.primary),
               SizedBox(width: 8),
               Text(
-                AppStrings.revenueBreakdown,
+                AppStrings.revenueBreakdown.tr,
                 style: f14BoldBlack,
               ),
             ],

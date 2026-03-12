@@ -76,17 +76,17 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
               ),
             ),
             horizontalSpace16,
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    AppStrings.operatingHours,
+                    AppStrings.operatingHours.tr,
                     style: f24BoldBlack,
                   ),
                   SizedBox(height: 4),
                   Text(
-                    AppStrings.manageWeeklySchedule,
+                    AppStrings.manageWeeklySchedule.tr,
                     style: f14RegularGrey,
                   ),
                 ],
@@ -187,7 +187,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        AppStrings.operation24x7,
+                        AppStrings.operation24x7.tr,
                         style: f18BoldBlack.copyWith(
                           color: is24x7 ? AppColors.green : AppColors.grey800,
                         ),
@@ -195,8 +195,8 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
                       verticalSpace4,
                       Text(
                         is24x7
-                            ? AppStrings.alwaysOpenMessage
-                            : AppStrings.enable24x7Mode,
+                            ? AppStrings.alwaysOpenMessage.tr
+                            : AppStrings.enable24x7Mode.tr,
                         style: f14RegularGrey.copyWith(
                           color: AppColors.grey600,
                         ),
@@ -260,13 +260,13 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  AppStrings.alwaysOpen,
+                Text(
+                  AppStrings.alwaysOpen.tr,
                   style: f18BoldBlack,
                 ),
                 verticalSpace8,
                 Text(
-                  AppStrings.alwaysOpenDescription,
+                  AppStrings.alwaysOpenDescription.tr,
                   style: f14RegularGrey.copyWith(
                     color: AppColors.grey600,
                     height: 1.5,
@@ -299,8 +299,8 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
                   ),
                 ),
                 horizontalSpace12,
-                const Text(
-                  AppStrings.weeklySchedule,
+                Text(
+                  AppStrings.weeklySchedule.tr,
                   style: f18BoldBlack,
                 ),
               ],
@@ -398,7 +398,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
                               ),
                               horizontalSpace8,
                               Text(
-                                isOpen ? AppStrings.open : AppStrings.closed,
+                                isOpen ? AppStrings.open.tr : AppStrings.closed.tr,
                                 style: f14SemiboldGrey.copyWith(
                                   color:
                                       isOpen ? AppColors.green : AppColors.red,
@@ -443,7 +443,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
                             children: [
                               Expanded(
                                 child: _buildTimePicker(
-                                  label: AppStrings.openingTime,
+                                  label: AppStrings.openingTime.tr,
                                   time: schedule.openTime ?? '09:00',
                                   icon: Icons.wb_sunny_rounded,
                                   onChanged: (time) {
@@ -463,7 +463,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
                               horizontalSpace20,
                               Expanded(
                                 child: _buildTimePicker(
-                                  label: AppStrings.closingTime,
+                                  label: AppStrings.closingTime.tr,
                                   time: schedule.closeTime ?? '22:00',
                                   icon: Icons.nightlight_round,
                                   onChanged: (time) {
@@ -479,7 +479,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
                         : Column(
                             children: [
                               _buildTimePicker(
-                                label: AppStrings.openingTime,
+                                label: AppStrings.openingTime.tr,
                                 time: schedule.openTime ?? '09:00',
                                 icon: Icons.wb_sunny_rounded,
                                 onChanged: (time) {
@@ -496,7 +496,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
                               ),
                               verticalSpace16,
                               _buildTimePicker(
-                                label: AppStrings.closingTime,
+                                label: AppStrings.closingTime.tr,
                                 time: schedule.closeTime ?? '22:00',
                                 icon: Icons.nightlight_round,
                                 onChanged: (time) {
@@ -617,7 +617,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
         ),
         child: PrimaryButton(
           width: Helpers.isDesktop ? 400 : double.infinity,
-          text: AppStrings.saveOperatingHours,
+          text: AppStrings.saveOperatingHours.tr,
           onPressed: () async {
             await controller.updateRestaurantWorkingHours();
           },

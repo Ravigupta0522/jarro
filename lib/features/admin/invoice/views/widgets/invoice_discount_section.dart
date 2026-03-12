@@ -9,7 +9,7 @@ class InvoiceDiscountSection extends GetView<AdminInvoiceController> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(AppStrings.discount, style: f14BoldBlack),
+        Text(AppStrings.discount.tr, style: f14BoldBlack),
         Obx(() => Row(
               children: [
                 SizedBox(

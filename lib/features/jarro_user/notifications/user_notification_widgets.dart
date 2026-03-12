@@ -10,9 +10,9 @@ class UserNotificationScreen extends GetView<NotificationController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: const UserAppBarWithDrawer(
+      appBar: UserAppBarWithDrawer(
         showBackButton: true,
-        title: AppStrings.notifications,
+        title: AppStrings.notifications.tr,
       ),
       body: _buildBody(),
     );
@@ -73,7 +73,7 @@ class UserNotificationScreen extends GetView<NotificationController> {
             color: AppColors.grey.withOpacity(0.5),
           ),
           verticalSpace20,
-          const Text(AppStrings.noNotifications, style: f16RegularGrey),
+          Text(AppStrings.noNotifications.tr, style: f16RegularGrey),
         ],
       ),
     );

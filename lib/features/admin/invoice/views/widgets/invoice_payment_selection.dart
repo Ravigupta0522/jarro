@@ -8,12 +8,12 @@ class InvoicePaymentSelection extends GetView<AdminInvoiceController> {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: _paymentOptionButton(AppStrings.upi, Icons.qr_code)),
+        Expanded(child: _paymentOptionButton(AppStrings.upi.tr, Icons.qr_code)),
         horizontalSpace10,
-        Expanded(child: _paymentOptionButton(AppStrings.cash, Icons.money)),
+        Expanded(child: _paymentOptionButton(AppStrings.cash.tr, Icons.money)),
         horizontalSpace10,
         Expanded(
-            child: _paymentOptionButton(AppStrings.card, Icons.credit_card)),
+            child: _paymentOptionButton(AppStrings.card.tr, Icons.credit_card)),
       ],
     );
   }

@@ -22,8 +22,8 @@ class InvoiceDesktopLayout extends GetView<UserInvoicePreviewController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                AppStrings.actions,
+              Text(
+                AppStrings.actions.tr,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -32,21 +32,21 @@ class InvoiceDesktopLayout extends GetView<UserInvoicePreviewController> {
               const SizedBox(height: 16),
               InvoiceVerticalActionButton(
                 icon: Icons.print,
-                label: AppStrings.printInvoice,
+                label: AppStrings.printInvoice.tr,
                 color: AppColors.primary,
                 onPressed: controller.onPrint,
               ),
               const SizedBox(height: 12),
               InvoiceVerticalActionButton(
                 icon: Icons.share,
-                label: AppStrings.share,
+                label: AppStrings.share.tr,
                 color: AppColors.green,
                 onPressed: controller.onShare,
               ),
               const SizedBox(height: 12),
               InvoiceVerticalActionButton(
                 icon: Icons.download,
-                label: AppStrings.download,
+                label: AppStrings.download.tr,
                 color: Colors.blue,
                 onPressed: controller.onDownload,
               ),

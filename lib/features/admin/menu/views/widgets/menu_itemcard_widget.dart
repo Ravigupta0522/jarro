@@ -89,7 +89,7 @@ class MenuItemCard extends GetView<AppMenuController> {
         borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
         image: DecorationImage(
           image: NetworkImage(menuItem.imageUrls!.isEmpty
-              ? AppStrings.foodImageUrl
+              ? AppStrings.foodImageUrl.tr
               : menuItem.imageUrls?.first ?? ''),
           fit: BoxFit.cover,
         ),
@@ -162,7 +162,7 @@ class MenuItemCard extends GetView<AppMenuController> {
             Get.dialog(
               ConfirmationDialog(
                 onConfirm: () => controller.deleteMenu(menuItem),
-                message: AppStrings.deleteConfirmMessage,
+                message: AppStrings.deleteConfirmMessage.tr,
               ),
             );
           },
@@ -231,23 +231,23 @@ class MenuItemCard extends GetView<AppMenuController> {
                               2: FlexColumnWidth(2.5),
                             },
                             children: [
-                              const TableRow(
+                              TableRow(
                                 decoration:
                                     BoxDecoration(color: AppColors.greyLight),
                                 children: [
                                   Padding(
                                     padding: EdgeInsets.all(8.0),
-                                    child: Text(AppStrings.label,
+                                    child: Text(AppStrings.label.tr,
                                         style: f14BoldBlack),
                                   ),
                                   Padding(
                                     padding: EdgeInsets.all(8.0),
-                                    child: Text(AppStrings.keyQuantity,
+                                    child: Text(AppStrings.keyQuantity.tr,
                                         style: f14BoldBlack),
                                   ),
                                   Padding(
                                     padding: EdgeInsets.all(8.0),
-                                    child: Text(AppStrings.price,
+                                    child: Text(AppStrings.price.tr,
                                         style: TextStyle(
                                             fontWeight: FontWeight.bold)),
                                   ),
@@ -276,7 +276,7 @@ class MenuItemCard extends GetView<AppMenuController> {
                                       child: Text(
                                         variant.price != null
                                             ? variant.price!.toINRCurrency()
-                                            : AppStrings.dash,
+                                            : AppStrings.dash.tr,
                                         style: f14RegularGrey,
                                       ),
                                     ),
@@ -292,7 +292,7 @@ class MenuItemCard extends GetView<AppMenuController> {
                   actions: [
                     TextButton(
                       onPressed: () => Get.back(),
-                      child: const Text(AppStrings.close),
+                      child: Text(AppStrings.close.tr),
                     ),
                   ],
                 ),
@@ -305,14 +305,14 @@ class MenuItemCard extends GetView<AppMenuController> {
                 TextSpan(
                   text: firstVariant != null
                       ? "${(firstVariant.label ?? '').toTitleCase()} | "
-                      : AppStrings.dash,
+                      : AppStrings.dash.tr,
                   style: f16BoldPrimary.copyWith(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: AppColors.grey600),
                 ),
                 TextSpan(
-                  text: firstVariant?.price?.toINRCurrency() ?? AppStrings.dash,
+                  text: firstVariant?.price?.toINRCurrency() ?? AppStrings.dash.tr,
                   style: f16BoldPrimary.copyWith(fontSize: 12),
                 ),
               ],
@@ -384,7 +384,7 @@ class _ExpandableDescriptionState extends State<ExpandableDescription> {
         GestureDetector(
           onTap: () => setState(() => isExpanded = !isExpanded),
           child: Text(
-            isExpanded ? AppStrings.showLess : AppStrings.seeMore,
+            isExpanded ? AppStrings.showLess.tr : AppStrings.seeMore.tr,
             style: f14RegularGrey.copyWith(color: AppColors.primary),
           ),
         ),
@@ -424,7 +424,7 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
       final imageUrl =
           (menuItem.imageUrls != null && menuItem.imageUrls!.isNotEmpty)
               ? menuItem.imageUrls!.first
-              : AppStrings.foodImageUrl;
+              : AppStrings.foodImageUrl.tr;
 
       return Container(
         decoration: BoxDecoration(
@@ -514,24 +514,24 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
                                         2: FlexColumnWidth(2.5),
                                       },
                                       children: [
-                                        const TableRow(
+                                        TableRow(
                                           decoration: BoxDecoration(
                                               color: AppColors.greyLight),
                                           children: [
                                             Padding(
                                               padding: EdgeInsets.all(8.0),
-                                              child: Text(AppStrings.label,
+                                              child: Text(AppStrings.label.tr,
                                                   style: f14BoldBlack),
                                             ),
                                             Padding(
                                               padding: EdgeInsets.all(8.0),
                                               child: Text(
-                                                  AppStrings.keyQuantity,
+                                                  AppStrings.keyQuantity.tr,
                                                   style: f14BoldBlack),
                                             ),
                                             Padding(
                                               padding: EdgeInsets.all(8.0),
-                                              child: Text(AppStrings.price,
+                                              child: Text(AppStrings.price.tr,
                                                   style: TextStyle(
                                                       fontWeight:
                                                           FontWeight.bold)),
@@ -566,7 +566,7 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
                                                   variant.price != null
                                                       ? variant.price!
                                                           .toINRCurrency()
-                                                      : AppStrings.dash,
+                                                      : AppStrings.dash.tr,
                                                   style: f14RegularGrey,
                                                 ),
                                               ),
@@ -582,7 +582,7 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
                             actions: [
                               TextButton(
                                 onPressed: () => Get.back(),
-                                child: const Text(AppStrings.close),
+                                child: Text(AppStrings.close.tr),
                               ),
                             ],
                           ),
@@ -615,8 +615,8 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
                               ],
                             ),
                           )
-                        : const Text(
-                            AppStrings.dash,
+                        : Text(
+                            AppStrings.dash.tr,
                             style: f12BoldPrimary,
                           ),
                   ),
@@ -697,7 +697,7 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
                                 ConfirmationDialog(
                                   onConfirm: () =>
                                       controller.deleteMenu(menuItem),
-                                  message: AppStrings.deleteConfirmMessage,
+                                  message: AppStrings.deleteConfirmMessage.tr,
                                 ),
                               );
                             },

@@ -4,24 +4,21 @@ class ConfirmationDialog extends StatelessWidget {
   const ConfirmationDialog({
     super.key,
     required this.onConfirm,
-    String? title,
-    String? message,
-    String? confirmText,
-    String? cancelText,
+    this.title,
+    this.message,
+    this.confirmText,
+    this.cancelText,
     this.confirmColor = AppColors.red,
     this.icon = Icons.priority_high_rounded,
     this.iconColor = AppColors.red,
     this.showCancelButton = true,
-  })  : title = title ?? AppStrings.confirmationTitle,
-        message = message ?? AppStrings.confirmationMessage,
-        confirmText = confirmText ?? AppStrings.yes,
-        cancelText = cancelText ?? AppStrings.no;
+  });
 
   final VoidCallback onConfirm;
-  final String title;
-  final String message;
-  final String confirmText;
-  final String cancelText;
+  final String? title;
+  final String? message;
+  final String? confirmText;
+  final String? cancelText;
   final Color confirmColor;
   final IconData icon;
   final Color iconColor;
@@ -64,7 +61,7 @@ class ConfirmationDialog extends StatelessWidget {
 
             // Title
             Text(
-              title,
+              title ?? AppStrings.confirmationTitle.tr,
               style: f20BoldBlack,
               textAlign: TextAlign.center,
             ),
@@ -73,7 +70,7 @@ class ConfirmationDialog extends StatelessWidget {
 
             // Message
             Text(
-              message,
+              message ?? AppStrings.confirmationMessage.tr,
               style: f14RegularGrey,
               textAlign: TextAlign.center,
             ),
@@ -96,7 +93,8 @@ class ConfirmationDialog extends StatelessWidget {
                             ),
                             foregroundColor: AppColors.black,
                           ),
-                          child: Text(cancelText, style: f14BoldBlack),
+                          child: Text(cancelText ?? AppStrings.no.tr,
+                              style: f14BoldBlack),
                         ),
                       ),
                       horizontalSpace12,
@@ -114,7 +112,8 @@ class ConfirmationDialog extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: Text(confirmText, style: f14BoldWhite),
+                          child: Text(confirmText ?? AppStrings.yes.tr,
+                              style: f14BoldWhite),
                         ),
                       ),
                     ],
@@ -134,7 +133,8 @@ class ConfirmationDialog extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: Text(confirmText, style: f14BoldWhite),
+                      child: Text(confirmText ?? AppStrings.yes.tr,
+                          style: f14BoldWhite),
                     ),
                   ),
           ],

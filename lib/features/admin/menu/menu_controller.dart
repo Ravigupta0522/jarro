@@ -37,10 +37,10 @@ class AppMenuController extends GetxController {
   // Tracks whether menu screen has already loaded data (reset when navigating away)
   bool menuScreenInitialized = false;
   RxBool isEditMode = false.obs;
-  RxString screenTitle = AppStrings.addMenu.obs;
+  RxString screenTitle = AppStrings.addMenu.tr.obs;
 
   // Filter States
-  RxString selectedFilterType = 'Category'.obs;
+  RxString selectedFilterType = AppStrings.category.obs;
   RxBool isFilterOpen = false.obs; // desktop filter panel state
   RxList<Category> selectedCategories = <Category>[].obs;
   RxList<String> selectedAvailability = <String>[].obs;
@@ -63,32 +63,32 @@ class AppMenuController extends GetxController {
   RxList<MenuItem> filteredMenuList = RxList<MenuItem>();
 
   final List<String> filterTypes = [
-    'Category',
-    'Availability',
-    'Price',
-    'Rating',
-    'Preparation Time'
+    AppStrings.category,
+    AppStrings.availability,
+    AppStrings.price,
+    AppStrings.rating,
+    AppStrings.preparationTime
   ];
 
   final List<String> priceOptions = [
-    'Below ₹100',
-    '₹100 - ₹300',
-    '₹300 - ₹500',
-    'Above ₹500'
+    AppStrings.below100,
+    AppStrings.between100And300,
+    AppStrings.between300And500,
+    AppStrings.above500
   ];
 
   final List<String> ratingOptions = [
-    '4.5 ★ & above',
-    '4.0 ★ & above',
-    '3.0 ★ & above',
-    '2.0 ★ & above',
+    AppStrings.rating4_5Above,
+    AppStrings.rating4_0Above,
+    AppStrings.rating3_0Above,
+    AppStrings.rating2_0Above,
   ];
 
   final List<String> prepTimeOptions = [
-    'Under 15 mins',
-    '15 - 30 mins',
-    '30 - 45 mins',
-    'Above 45 mins'
+    AppStrings.under15Mins,
+    AppStrings.between15And30Mins,
+    AppStrings.between30And45Mins,
+    AppStrings.above45Mins
   ];
 
   // ------------------- Helpers -------------------
@@ -123,14 +123,14 @@ class AppMenuController extends GetxController {
 
       // Handle Availability Filter
       bool? availability;
-      if (selectedAvailability.contains(AppStrings.available) &&
-          !selectedAvailability.contains(AppStrings.unavailable)) {
+      if (selectedAvailability.contains(AppStrings.available.tr) &&
+          !selectedAvailability.contains(AppStrings.unavailable.tr)) {
         availability = true;
-      } else if (selectedAvailability.contains(AppStrings.unavailable) &&
-          !selectedAvailability.contains(AppStrings.available)) {
+      } else if (selectedAvailability.contains(AppStrings.unavailable.tr) &&
+          !selectedAvailability.contains(AppStrings.available.tr)) {
         availability = false;
       } else if (filterAvailability.value.isNotEmpty) {
-        availability = filterAvailability.value == AppStrings.available;
+        availability = filterAvailability.value == AppStrings.available.tr;
       }
 
       var res = await apiService.getMenuList(
@@ -151,10 +151,12 @@ class AppMenuController extends GetxController {
             price = item.variants!.first.price ?? 0.0;
           }
           return selectedPriceRanges.any((range) {
-            if (range == 'Below ₹100') return price < 100;
-            if (range == '₹100 - ₹300') return price >= 100 && price <= 300;
-            if (range == '₹300 - ₹500') return price >= 300 && price <= 500;
-            if (range == 'Above ₹500') return price > 500;
+            if (range == AppStrings.below100) return price < 100;
+            if (range == AppStrings.between100And300)
+              return price >= 100 && price <= 300;
+            if (range == AppStrings.between300And500)
+              return price >= 300 && price <= 500;
+            if (range == AppStrings.above500) return price > 500;
             return false;
           });
         }).toList();
@@ -165,10 +167,12 @@ class AppMenuController extends GetxController {
         items = items.where((item) {
           int time = item.preparationTime ?? 0;
           return selectedPrepTimes.any((range) {
-            if (range == 'Under 15 mins') return time < 15;
-            if (range == '15 - 30 mins') return time >= 15 && time <= 30;
-            if (range == '30 - 45 mins') return time >= 30 && time <= 45;
-            if (range == 'Above 45 mins') return time > 45;
+            if (range == AppStrings.under15Mins) return time < 15;
+            if (range == AppStrings.between15And30Mins)
+              return time >= 15 && time <= 30;
+            if (range == AppStrings.between30And45Mins)
+              return time >= 30 && time <= 45;
+            if (range == AppStrings.above45Mins) return time > 45;
             return false;
           });
         }).toList();
@@ -226,7 +230,7 @@ class AppMenuController extends GetxController {
       Helpers.dismissLoadingWidget();
       Get.back();
 
-      Helpers.showSnackBar(AppStrings.menuItmeCreatedSuccess);
+      Helpers.showSnackBar(AppStrings.menuItmeCreatedSuccess.tr);
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
@@ -297,7 +301,7 @@ class AppMenuController extends GetxController {
       getMenuList(showLoader: false);
       getCategoryList();
       Helpers.dismissLoadingWidget();
-      Helpers.showSnackBar(res.message ?? AppStrings.success);
+      Helpers.showSnackBar(res.message ?? AppStrings.success.tr);
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
@@ -330,7 +334,7 @@ class AppMenuController extends GetxController {
   // ------------------- Menu Edit -------------------
   void onEditMenuTap() {
     isEditMode(true);
-    screenTitle(AppStrings.updateMenu);
+    screenTitle(AppStrings.updateMenu.tr);
 
     final menu = selectedMenu.value;
     if (menu == null) return;
@@ -383,7 +387,7 @@ class AppMenuController extends GetxController {
     selectedPriceRanges.clear();
     selectedRatings.clear();
     selectedPrepTimes.clear();
-    selectedFilterType.value = 'Category';
+    selectedFilterType.value = AppStrings.category;
     filterCategory.value = null;
     filterAvailability.value = '';
     applyFilters(showLoader: false);
@@ -534,6 +538,6 @@ class AppMenuController extends GetxController {
     variants.refresh();
     selectedMenu.value = null;
     isEditMode(false);
-    screenTitle(AppStrings.addMenu);
+    screenTitle(AppStrings.addMenu.tr);
   }
 }

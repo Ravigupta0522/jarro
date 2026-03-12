@@ -144,7 +144,7 @@ class MenuWidget extends GetView<AppMenuController> {
         // controller.searchController is permanent — survives GetView rebuilds.
         // This keeps keyboard stable when MediaQuery (keyboard inset) changes.
         textEditingController: controller.searchController,
-        hintText: AppStrings.searchMenu,
+        hintText: AppStrings.searchMenu.tr,
         hintStyle: f14RegularLightGrey,
         suffixIcon: Icons.search,
         suffixIconColor: AppColors.grey,
@@ -158,7 +158,7 @@ class MenuWidget extends GetView<AppMenuController> {
       onPressed: () {
         Get.to(() => const AddMenuScreen());
       },
-      buttonText: AppStrings.addMenu,
+      buttonText: AppStrings.addMenu.tr,
     );
   }
 
@@ -195,7 +195,7 @@ class MenuWidget extends GetView<AppMenuController> {
           return Row(
             children: [
               _filterChip(
-                AppStrings.all,
+                AppStrings.all.tr,
                 controller.selectedCategories.isEmpty,
                 count: totalCount,
                 onTap: () {
@@ -309,8 +309,8 @@ class MenuWidget extends GetView<AppMenuController> {
       if (controller.filteredMenuList.isEmpty) {
         return EmptyStateWidget(
           imagePath: Assets.icons.emptyMenu.path,
-          title: AppStrings.noMenuItemsFound,
-          subtitle: AppStrings.startAddingMenuItem,
+          title: AppStrings.noMenuItemsFound.tr,
+          subtitle: AppStrings.startAddingMenuItem.tr,
         );
       }
 

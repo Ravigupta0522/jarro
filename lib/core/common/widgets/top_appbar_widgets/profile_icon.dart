@@ -72,7 +72,7 @@ class _AppBarProfileIconState extends State<AppBarProfileIcon>
             Get.to(() => const AdminInfoWidget());
             break;
           case 2: // Support
-            Get.to(() => const AdminSupportScreen());
+            Get.to(() => AdminSupportScreen());
             break;
           case 3: // Settings
             final dashboardController = Get.find<DashboardController>();

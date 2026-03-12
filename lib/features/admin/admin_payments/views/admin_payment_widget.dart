@@ -29,7 +29,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                   // Info Message Banner - At Top
                   Container(
                     padding: const EdgeInsets.all(12),
-                    margin: const EdgeInsets.symmetric(horizontal: 15),
+                    margin: EdgeInsets.symmetric(horizontal: 15),
                     decoration: BoxDecoration(
                       color: Colors.blue.shade50,
                       borderRadius: BorderRadius.circular(8),
@@ -42,7 +42,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                         horizontalSpace10,
                         Expanded(
                           child: Text(
-                            AppStrings.paymentInfoMessage,
+                            AppStrings.paymentInfoMessage.tr,
                             style: f14RegularBlack.copyWith(
                               color: Colors.blue.shade900,
                             ),
@@ -60,7 +60,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                   Expanded(
                     child: Obx(() {
                       if (controller.loading()) {
-                        return const Center(
+                        return Center(
                           child: CircularProgressIndicator(
                             color: AppColors.primary,
                           ),
@@ -70,7 +70,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                       if (controller.paymentsList.isEmpty) {
                         return EmptyStateWidget(
                           imagePath: Assets.icons.emptyState.path,
-                          title: AppStrings.noPaymentsFound,
+                          title: AppStrings.noPaymentsFound.tr,
                         );
                       }
 
@@ -116,10 +116,10 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                     break;
                 }
               },
-              tabs: const [
-                Tab(text: AppStrings.pending),
-                Tab(text: AppStrings.verified),
-                Tab(text: AppStrings.rejected),
+              tabs: [
+                Tab(text: AppStrings.pending.tr),
+                Tab(text: AppStrings.verified.tr),
+                Tab(text: AppStrings.rejected.tr),
               ],
             ),
           ),
@@ -152,7 +152,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
             children: [
               Image.asset(Assets.icons.emptyState.path, height: 150),
               verticalSpace10,
-              const Text(AppStrings.noPaymentsFound, style: f14RegularGrey),
+              Text(AppStrings.noPaymentsFound.tr, style: f14RegularGrey),
             ],
           ),
         );
@@ -201,9 +201,9 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(payment.user?.name ?? AppStrings.notAvailable,
+                  Text(payment.user?.name ?? AppStrings.notAvailable.tr,
                       style: f14BoldBlack),
-                  Text(payment.user?.mobile ?? AppStrings.notAvailable,
+                  Text(payment.user?.mobile ?? AppStrings.notAvailable.tr,
                       style: f12RegularGrey),
                 ],
               ),
@@ -217,26 +217,26 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(AppStrings.amount, style: f10RegularGrey),
+                  Text(AppStrings.amount.tr, style: f10RegularGrey),
                   Text('₹${payment.amount ?? 0}', style: f14BoldPrimary),
                 ],
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  const Text(AppStrings.submittedOn, style: f10RegularGrey),
+                  Text(AppStrings.submittedOn.tr, style: f10RegularGrey),
                   Text(
                     payment.submittedAt != null
                         ? Helpers.format(payment.submittedAt,
                             pattern: 'dd MMM, hh:mm a')
-                        : AppStrings.notAvailable,
+                        : AppStrings.notAvailable.tr,
                     style: f12SemiboldBlack,
                   ),
                 ],
               ),
             ],
           ),
-          if (payment.status == AppStrings.statusPendingVerification ||
+          if (payment.status == AppStrings.statusPendingVerification.tr ||
               payment.screenshotUrl != null) ...[
             verticalSpace12,
             Row(
@@ -252,11 +252,11 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8)),
                       ),
-                      child: const Text(AppStrings.viewScreenshot,
+                      child: Text(AppStrings.viewScreenshot.tr,
                           style: f12BoldPrimary),
                     ),
                   ),
-                if (payment.status == AppStrings.statusPendingVerification) ...[
+                if (payment.status == AppStrings.statusPendingVerification.tr) ...[
                   horizontalSpace10,
                   Expanded(
                     child: ElevatedButton(
@@ -272,7 +272,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                             borderRadius: BorderRadius.circular(8)),
                       ),
                       child:
-                          const Text(AppStrings.approve, style: f12BoldWhite),
+                          Text(AppStrings.approve.tr, style: f12BoldWhite),
                     ),
                   ),
                   horizontalSpace10,
@@ -289,7 +289,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8)),
                       ),
-                      child: const Text(AppStrings.reject, style: f12BoldWhite),
+                      child: Text(AppStrings.reject.tr, style: f12BoldWhite),
                     ),
                   ),
                 ],

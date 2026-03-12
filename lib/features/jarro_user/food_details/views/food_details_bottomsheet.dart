@@ -124,7 +124,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(AppStrings.variants, style: f16BoldBlack),
+          Text(AppStrings.variants.tr, style: f16BoldBlack),
           verticalSpace5,
           ...menuItem.variants!.map((variant) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),
@@ -146,8 +146,8 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                               variant.label!.isNotEmpty &&
                               variant.quantityDesc != null &&
                               variant.quantityDesc!.isNotEmpty) ...[
-                            const TextSpan(
-                                text: " ${AppStrings.slash} ",
+                            TextSpan(
+                                text: " ${AppStrings.slash.tr} ",
                                 style: f15RegularGrey),
                             TextSpan(
                               text:
@@ -159,7 +159,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
                       ),
                     )),
                     Text(
-                      "${AppStrings.rupeeSymbol}${variant.price?.toStringAsFixed(0) ?? '0'}",
+                      "${AppStrings.rupeeSymbol.tr}${variant.price?.toStringAsFixed(0) ?? '0'}",
                       style: f15BoldBlack,
                     ),
                   ],
@@ -176,7 +176,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(AppStrings.description, style: f16BoldBlack),
+        Text(AppStrings.description.tr, style: f16BoldBlack),
         Text(
           menuItem.description!,
           style: f15RegularGrey,
@@ -193,7 +193,7 @@ class FoodDetailBottomSheet extends GetView<UserOrderController> {
         const Icon(Icons.timer, size: 18, color: Colors.orange),
         horizontalSpace4,
         Text(
-          "${AppStrings.preparedIn} ${menuItem.preparationTime} ${AppStrings.min}",
+          "${AppStrings.preparedIn.tr} ${menuItem.preparationTime} ${AppStrings.min.tr}",
           style: f14BoldBlack.copyWith(color: Colors.orange),
         ),
       ],

@@ -48,8 +48,8 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    AppStrings.paymentDetails,
+                  Text(
+                    AppStrings.paymentDetails.tr,
                     style: f18BoldBlack,
                   ),
                   IconButton(
@@ -88,10 +88,10 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                               );
                             },
                             errorBuilder: (context, error, stackTrace) {
-                              return const SizedBox(
+                              return SizedBox(
                                 height: 200,
                                 child: Center(
-                                  child: Text(AppStrings.failedToLoadImage),
+                                  child: Text(AppStrings.failedToLoadImage.tr),
                                 ),
                               );
                             },
@@ -105,16 +105,16 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _buildInfoRow(AppStrings.customer,
+                          _buildInfoRow(AppStrings.customer.tr,
                               "${widget.payment.user?.name} (${widget.payment.user?.mobile})"),
                           verticalSpace10,
-                          _buildInfoRow(AppStrings.amount,
-                              "${AppStrings.rupee}${widget.payment.amount}"),
+                          _buildInfoRow(AppStrings.amount.tr,
+                              "${AppStrings.rupee.tr}${widget.payment.amount}"),
                           verticalSpace10,
                           if (widget.payment.comments != null &&
                               widget.payment.comments!.isNotEmpty) ...[
-                            const Text(
-                              AppStrings.comments,
+                            Text(
+                              AppStrings.comments.tr,
                               style: f14SemiboldBlack,
                             ),
                             verticalSpace4,
@@ -144,12 +144,12 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(AppStrings.rejectionReason,
+                            Text(AppStrings.rejectionReason.tr,
                                 style: f14BoldRed),
                             verticalSpace10,
                             AppTextField(
                               textEditingController: reasonController,
-                              hintText: AppStrings.enterReasonHint,
+                              hintText: AppStrings.enterReasonHint.tr,
                               maxLines: 3,
                               isRequired: true,
                               autoFocus: true,
@@ -165,7 +165,7 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
             const Divider(height: 1),
 
             // Actions Footer
-            if (widget.payment.status == AppStrings.statusPendingVerification)
+            if (widget.payment.status == AppStrings.statusPendingVerification.tr)
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Row(
@@ -185,7 +185,7 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                             padding: const EdgeInsets.symmetric(vertical: 12),
                           ),
                           icon: const Icon(Icons.close),
-                          label: const Text(AppStrings.reject,
+                          label: Text(AppStrings.reject.tr,
                               overflow: TextOverflow.ellipsis),
                         ),
                       ),
@@ -204,8 +204,8 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                             padding: const EdgeInsets.symmetric(vertical: 12),
                           ),
                           icon: const Icon(Icons.check),
-                          label: const Text(
-                            AppStrings.approvePayment,
+                          label: Text(
+                            AppStrings.approvePayment.tr,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -219,7 +219,7 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                               reasonController.clear();
                             });
                           },
-                          child: const Text(AppStrings.cancel,
+                          child: Text(AppStrings.cancel.tr,
                               overflow: TextOverflow.ellipsis),
                         ),
                       ),
@@ -240,7 +240,7 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 12),
                           ),
-                          child: const Text(AppStrings.confirmReject,
+                          child: Text(AppStrings.confirmReject.tr,
                               overflow: TextOverflow.ellipsis),
                         ),
                       ),

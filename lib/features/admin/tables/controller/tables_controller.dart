@@ -137,7 +137,8 @@ class TablesController extends GetxController {
 
     tableNameCtrl.text = latestTable.tableNumber ?? '';
     locationCtrl.text = latestTable.location ?? '';
-    selectedStatus.value = latestTable.status ?? AppStrings.available;
+    selectedStatus.value =
+        latestTable.status?.toLowerCase() ?? AppStrings.available;
     capacity.value = latestTable.capacity ?? 1;
     pricePerHourCtrl.text = latestTable.pricePerHour?.toString() ?? '';
     selectedAmenities.assignAll(latestTable.amenities ?? []);

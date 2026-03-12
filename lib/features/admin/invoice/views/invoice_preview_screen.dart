@@ -44,14 +44,14 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  AppStrings.actions,
+                Text(
+                  AppStrings.actions.tr,
                   style: f16BoldBlack,
                 ),
                 const SizedBox(height: 16),
                 InvoiceVerticalActionButton(
                   icon: Icons.print,
-                  label: AppStrings.printInvoice,
+                  label: AppStrings.printInvoice.tr,
                   color: AppColors.primary,
                   onPressed: () => controller.printInvoice(invoice),
                 ),
@@ -60,7 +60,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                   const SizedBox(height: 12),
                   InvoiceVerticalActionButton(
                     icon: Icons.share,
-                    label: AppStrings.share,
+                    label: AppStrings.share.tr,
                     color: AppColors.green,
                     onPressed: () => controller.shareInvoice(invoice),
                   ),
@@ -68,7 +68,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                 if (Helpers.isDesktop) const SizedBox(height: 12),
                 InvoiceVerticalActionButton(
                   icon: Icons.download,
-                  label: AppStrings.download,
+                  label: AppStrings.download.tr,
                   color: Colors.blue,
                   onPressed: () => controller.downloadInvoice(invoice),
                 ),
@@ -79,7 +79,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                   }
                   return InvoiceVerticalActionButton(
                     icon: Icons.chat,
-                    label: AppStrings.sendViaWhatsApp,
+                    label: AppStrings.sendViaWhatsApp.tr,
                     color: const Color(0xFF25D366), // WhatsApp green color
                     onPressed: () => controller.sendInvoiceViaWhatsApp(
                       invoice,
@@ -134,14 +134,14 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
             children: [
               InvoiceCompactActionButton(
                 icon: Icons.print,
-                label: AppStrings.print,
+                label: AppStrings.print.tr,
                 onPressed: () => controller.printInvoice(invoice),
               ),
               // Mobile: Show Share button | Desktop: Show Download button
               InvoiceCompactActionButton(
                 icon: Helpers.isMobile ? Icons.share : Icons.download,
                 label:
-                    Helpers.isMobile ? AppStrings.share : AppStrings.download,
+                    Helpers.isMobile ? AppStrings.share.tr : AppStrings.download.tr,
                 onPressed: () => Helpers.isMobile
                     ? controller.shareInvoice(invoice)
                     : controller.downloadInvoice(invoice),
@@ -153,7 +153,7 @@ class AdminInvoicePreviewScreen extends GetView<AdminInvoiceController> {
                 }
                 return InvoiceCompactActionButton(
                   icon: Icons.chat,
-                  label: AppStrings.whatsApp,
+                  label: AppStrings.whatsApp.tr,
                   onPressed: () => controller.sendInvoiceViaWhatsApp(
                     invoice,
                     _invoiceKey,

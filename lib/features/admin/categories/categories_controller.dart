@@ -110,7 +110,7 @@ class CategoriesController extends GetxController {
         resetController();
         getCategoryList();
         Get.back();
-        Helpers.showSnackBar(AppStrings.categoryCreatedSuccess);
+        Helpers.showSnackBar(AppStrings.categoryCreatedSuccess.tr);
       }
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();

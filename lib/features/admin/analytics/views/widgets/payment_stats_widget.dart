@@ -36,12 +36,12 @@ class PaymentStatsWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(LucideIcons.creditCard, size: 16, color: AppColors.primary),
               SizedBox(width: 8),
               Text(
-                AppStrings.paymentStatistics,
+                AppStrings.paymentStatistics.tr,
                 style: f14BoldBlack,
               ),
             ],
@@ -62,13 +62,13 @@ class PaymentStatsWidget extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      AppStrings.completionRate,
+                    Text(
+                      AppStrings.completionRate.tr,
                       style: f10SemiboldGrey,
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${completionRate.toStringAsFixed(1)}${AppStrings.percentSymbol}',
+                      '${completionRate.toStringAsFixed(1)}${AppStrings.percentSymbol.tr}',
                       style: f18BoldGreen.copyWith(
                         color: completionRate > 50
                             ? const Color(0xFF10B981)
@@ -81,11 +81,11 @@ class PaymentStatsWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      '${AppStrings.pending}${AppStrings.colon} $pendingCount',
+                      '${AppStrings.pending.tr}${AppStrings.colon.tr} $pendingCount',
                       style: f10SemiboldGrey,
                     ),
                     Text(
-                      '${AppStrings.rupee}${formatNumber(pendingAmount)}',
+                      '${AppStrings.rupee.tr}${formatNumber(pendingAmount)}',
                       style: f12BoldOrange,
                     ),
                   ],
@@ -96,7 +96,7 @@ class PaymentStatsWidget extends StatelessWidget {
           const SizedBox(height: 12),
           // Payment Methods
           ...paymentMethods.map((method) {
-            final methodName = method.method ?? AppStrings.unknown;
+            final methodName = method.method ?? AppStrings.unknown.tr;
             final count = method.count ?? 0;
             final amount = (method.totalAmount ?? 0).toDouble();
             final avgValue = (method.avgTransactionValue ?? 0).toDouble();
@@ -135,11 +135,11 @@ class PaymentStatsWidget extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            '${AppStrings.rupee}${formatNumber(amount)}',
+                            '${AppStrings.rupee.tr}${formatNumber(amount)}',
                             style: f12BoldPrimary,
                           ),
                           Text(
-                            '${AppStrings.avg}${AppStrings.colon} ${AppStrings.rupee}${formatNumber(avgValue)}',
+                            '${AppStrings.avg.tr}${AppStrings.colon.tr} ${AppStrings.rupee.tr}${formatNumber(avgValue)}',
                             style: f10SemiboldGrey,
                           ),
                         ],
@@ -158,13 +158,13 @@ class PaymentStatsWidget extends StatelessWidget {
   String _formatPaymentMethod(String method) {
     switch (method.toLowerCase()) {
       case 'cash':
-        return AppStrings.cash;
+        return AppStrings.cash.tr;
       case 'upi':
-        return AppStrings.upi;
+        return AppStrings.upi.tr;
       case 'card':
-        return AppStrings.card;
+        return AppStrings.card.tr;
       case 'online':
-        return AppStrings.online;
+        return AppStrings.online.tr;
       default:
         return method.toUpperCase();
     }

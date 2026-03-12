@@ -52,13 +52,13 @@ class OrderStatusProgress extends StatelessWidget {
               children: [
                 const Icon(Icons.timeline, color: AppColors.primary, size: 20),
                 const SizedBox(width: 8),
-                const Text(AppStrings.orderProgress, style: f16BoldPrimary),
+                Text(AppStrings.orderProgress.tr, style: f16BoldPrimary),
                 if (isLocked) ...[
                   const SizedBox(width: 8),
                   const Icon(Icons.lock, color: Colors.orange, size: 16),
                   const SizedBox(width: 4),
                   Text(
-                    AppStrings.locked,
+                    AppStrings.locked.tr,
                     style: TextStyle(
                       fontSize: 12,
                       color: Colors.orange.shade700,

@@ -53,7 +53,7 @@ class DistributionCardWidget extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Text(
-                AppStrings.noData,
+                AppStrings.noData.tr,
                 style: TextStyle(color: Colors.grey.shade400, fontSize: 12),
               ),
             )

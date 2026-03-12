@@ -170,7 +170,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                         //   isSelected: controller.selectedScreen() ==
                         //       HomeScreenType.feedback,
                         //   Assets.svg.feedback.path,
-                        //   AppStrings.feedbackHeader,
+                        //   AppStrings.feedbackHeader.tr,
                         //   () {
                         //     controller.selectedScreen(HomeScreenType.feedback);
                         //     Get.to(() => const AdminFeedbackScreen(),
@@ -283,7 +283,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                AppStrings.appName,
+                AppStrings.appName.tr,
                 style: TextStyle(
                   fontFamily: GoogleFonts.dmSans().fontFamily,
                   fontSize: 22,
@@ -293,8 +293,8 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                 ),
               ),
               const SizedBox(height: 2),
-              const Text(
-                AppStrings.appSubTitle,
+              Text(
+                AppStrings.appSubTitle.tr,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w500,
