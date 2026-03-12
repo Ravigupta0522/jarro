@@ -25,7 +25,7 @@ class TablesController extends GetxController {
   TextEditingController locationCtrl = TextEditingController();
   TextEditingController searchTableCtrl = TextEditingController();
   TextEditingController pricePerHourCtrl = TextEditingController();
-  Rx<String?> selectedStatus = Rx<String?>(AppStrings.available.tr);
+  Rx<String?> selectedStatus = Rx<String?>(AppStrings.available);
   final RxBool isPrintingQr = false.obs;
   RxBool loading = true.obs;
 
@@ -41,9 +41,9 @@ class TablesController extends GetxController {
     'Outdoor',
   ].obs;
   RxList<String> statusList = [
-    AppStrings.available.tr,
-    AppStrings.occupied.tr,
-    AppStrings.reserved.tr,
+    AppStrings.available,
+    AppStrings.occupied,
+    AppStrings.reserved,
   ].obs;
 
   @override
@@ -91,7 +91,7 @@ class TablesController extends GetxController {
       var request = CreateTableRequest(
         tableNumber: tableNameCtrl.text.trim(),
         location: locationCtrl.text.trim(),
-        status: selectedStatus.value ?? AppStrings.available.tr,
+        status: selectedStatus.value ?? AppStrings.available,
         capacity: capacity.value,
         pricePerHour: pricePerHourCtrl.text.trim().isEmpty
             ? null
@@ -137,7 +137,8 @@ class TablesController extends GetxController {
 
     tableNameCtrl.text = latestTable.tableNumber ?? '';
     locationCtrl.text = latestTable.location ?? '';
-    selectedStatus.value = latestTable.status ?? AppStrings.available.tr;
+    selectedStatus.value =
+        latestTable.status?.toLowerCase() ?? AppStrings.available;
     capacity.value = latestTable.capacity ?? 1;
     pricePerHourCtrl.text = latestTable.pricePerHour?.toString() ?? '';
     selectedAmenities.assignAll(latestTable.amenities ?? []);
@@ -151,7 +152,7 @@ class TablesController extends GetxController {
       var request = CreateTableRequest(
         tableNumber: tableNameCtrl.text.trim(),
         location: locationCtrl.text.trim(),
-        status: selectedStatus.value ?? AppStrings.available.tr,
+        status: selectedStatus.value ?? AppStrings.available,
         capacity: capacity.value,
         pricePerHour: pricePerHourCtrl.text.trim().isEmpty
             ? null
@@ -208,7 +209,7 @@ class TablesController extends GetxController {
     tableNameCtrl.clear();
     locationCtrl.clear();
     pricePerHourCtrl.clear();
-    selectedStatus.value = AppStrings.available.tr;
+    selectedStatus.value = AppStrings.available;
     capacity.value = 1;
     selectedAmenities.clear();
     selectedTable.value = null;

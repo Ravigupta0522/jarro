@@ -89,7 +89,7 @@ class AddTableContent extends GetView<TablesController> {
           items: controller.statusList,
           enableSearch: false,
           selectedItem: controller.selectedStatus.value,
-          itemAsString: (e) => e,
+          itemAsString: (e) => e.tr.capitalizeFirst ?? e.tr,
           onChanged: (val) {
             controller.selectedStatus(val);
           },
@@ -190,7 +190,7 @@ class AddTableContent extends GetView<TablesController> {
           tableNumber: controller.tableNamePreview.value.isEmpty
               ? AppStrings.tablePreview.tr
               : controller.tableNamePreview.value,
-          status: controller.selectedStatus.value ?? AppStrings.available.tr,
+          status: controller.selectedStatus.value ?? AppStrings.available,
         ));
   }
 

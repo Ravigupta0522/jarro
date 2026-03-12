@@ -64,8 +64,14 @@ class TableCardWidget extends GetWidget<TablesController> {
       children: [
         _buildTableIcon(latestTable),
         horizontalSpace12,
-        Text(latestTable.tableNumber!.capitalizeFirstLetter(),
-            style: f16BoldBlack),
+        Flexible(
+          child: Text(
+            latestTable.tableNumber!.capitalizeFirstLetter(),
+            style: f16BoldBlack,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
         const Spacer(),
         _buildStatusDropdown(),
       ],
@@ -100,8 +106,8 @@ class TableCardWidget extends GetWidget<TablesController> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildInfoRow(
-              Icons.people, "${AppStrings.capacity.tr} ${latestTable.capacity}"),
+          _buildInfoRow(Icons.people,
+              "${AppStrings.capacity.tr} ${latestTable.capacity}"),
           verticalSpace8,
           _buildInfoRow(
             Icons.location_on,
@@ -779,7 +785,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              status.capitalizeFirst ?? status,
+                              status.tr.capitalizeFirst ?? status.tr,
                               style: f12RegularWhite.copyWith(
                                   fontWeight: FontWeight.w600),
                             ),
@@ -794,7 +800,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                     (status) => DropdownMenuItem(
                       value: status.toLowerCase(),
                       child: Text(
-                        status.capitalizeFirst ?? status,
+                        status.tr.capitalizeFirst ?? status.tr,
                         style: f14RegularWhite,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

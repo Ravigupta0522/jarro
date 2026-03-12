@@ -20,9 +20,8 @@ class TableVisualWidget extends StatelessWidget {
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-            color:
-                OrderStatusX.tableStatusColor(status ?? AppStrings.available.tr)
-                    .withOpacity(0.3),
+            color: OrderStatusX.tableStatusColor(status ?? AppStrings.available)
+                .withOpacity(0.3),
             width: 2),
       ),
       child: Column(
@@ -63,20 +62,20 @@ class TableVisualWidget extends StatelessWidget {
             width: 100,
             height: 100,
             decoration: BoxDecoration(
-              color: OrderStatusX.tableStatusColor(
-                      status ?? AppStrings.available.tr)
-                  .withOpacity(0.2),
+              color:
+                  OrderStatusX.tableStatusColor(status ?? AppStrings.available)
+                      .withOpacity(0.2),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                   color: OrderStatusX.tableStatusColor(
-                      status ?? AppStrings.available.tr),
+                      status ?? AppStrings.available),
                   width: 2),
             ),
             child: Center(
               child: Icon(
                 Icons.table_restaurant,
                 color: OrderStatusX.tableStatusColor(
-                    status ?? AppStrings.available.tr),
+                    status ?? AppStrings.available),
                 size: 40,
               ),
             ),
@@ -194,8 +193,7 @@ class TableVisualWidget extends StatelessWidget {
         angle: rotation,
         child: Icon(
           Icons.chair,
-          color:
-              OrderStatusX.tableStatusColor(status ?? AppStrings.available.tr),
+          color: OrderStatusX.tableStatusColor(status ?? AppStrings.available),
           size: chairSize,
         ),
       ),
