@@ -135,7 +135,7 @@ class LoginContent extends GetWidget<AuthController> {
     return Column(
       children: [
         Text(
-          AppStrings.signIn,
+          AppStrings.signIn.tr,
           style: (isMobile ? f24BoldBlack : f32BoldBlack).copyWith(
             color: AppColors.primary,
             letterSpacing: 0.5,
@@ -143,7 +143,7 @@ class LoginContent extends GetWidget<AuthController> {
         ),
         verticalSpace8,
         Text(
-          'Manage your restaurant smartly with\nJarro Admin Panel',
+          AppStrings.manageRestaurantSubtitle.tr,
           textAlign: TextAlign.center,
           style: f14RegularGrey.copyWith(
             height: 1.5,
@@ -160,7 +160,7 @@ class LoginContent extends GetWidget<AuthController> {
         Padding(
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
-            AppStrings.userName,
+            AppStrings.userName.tr,
             style: f14BoldBlack.copyWith(
               color: AppColors.textSecondary,
             ),
@@ -189,7 +189,7 @@ class LoginContent extends GetWidget<AuthController> {
             textInputAction: TextInputAction.next,
             style: f15RegularBlack,
             decoration: InputDecoration(
-              hintText: 'Enter your username',
+              hintText: AppStrings.enterUsername.tr,
               hintStyle: f14RegularGrey.copyWith(color: AppColors.grey400),
               prefixIcon: const Icon(
                 Icons.person_outline,
@@ -214,7 +214,7 @@ class LoginContent extends GetWidget<AuthController> {
         Padding(
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
-            AppStrings.password,
+            AppStrings.password.tr,
             style: f14BoldBlack.copyWith(
               color: AppColors.textSecondary,
             ),
@@ -245,7 +245,7 @@ class LoginContent extends GetWidget<AuthController> {
               onEditingComplete: onPressed,
               style: f15RegularBlack,
               decoration: InputDecoration(
-                hintText: 'Enter your password',
+                hintText: AppStrings.enterPassword.tr,
                 hintStyle: f14RegularGrey.copyWith(color: AppColors.grey400),
                 prefixIcon: const Icon(
                   Icons.lock_outline,
@@ -297,7 +297,7 @@ class LoginContent extends GetWidget<AuthController> {
               ),
               horizontalSpace8,
               Text(
-                AppStrings.rememberMe,
+                AppStrings.rememberMe.tr,
                 style: f13RegularGrey.copyWith(
                   color: AppColors.textSecondary,
                 ),
@@ -314,7 +314,7 @@ class LoginContent extends GetWidget<AuthController> {
             foregroundColor: AppColors.primary,
           ),
           child: Text(
-            AppStrings.forgotPassword,
+            AppStrings.forgotPassword.tr,
             style: f13BoldBlack.copyWith(
               color: AppColors.primary,
               fontWeight: FontWeight.w600,
@@ -352,7 +352,7 @@ class LoginContent extends GetWidget<AuthController> {
           borderRadius: BorderRadius.circular(12),
           child: Center(
             child: Text(
-              AppStrings.signIn,
+              AppStrings.signIn.tr,
               style: f16BoldWhite.copyWith(
                 letterSpacing: 0.5,
               ),
@@ -371,15 +371,15 @@ class LoginContent extends GetWidget<AuthController> {
 
   bool validate() {
     if (controller.userNameCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterUsername);
+      Helpers.showSnackBar(AppStrings.enterUsername.tr);
       return false;
     }
     if (controller.passwordCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterPassword);
+      Helpers.showSnackBar(AppStrings.enterPassword.tr);
       return false;
     }
     if (controller.passwordCtrl.text.trim().length < 6) {
-      Helpers.showSnackBar(AppStrings.passwordLengthError);
+      Helpers.showSnackBar(AppStrings.passwordLengthError.tr);
       return false;
     }
 

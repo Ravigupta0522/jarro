@@ -9,7 +9,7 @@ class InvoicePdfGenerator {
     final pdf = pw.Document();
 
     final restaurantName =
-        invoice.restaurant?.name ?? AppStrings.defaultRestaurantName;
+        invoice.restaurant?.name ?? AppStrings.defaultRestaurantName.tr;
     final restaurantAddress = invoice.restaurant?.address ?? '';
     final restaurantPhone = invoice.restaurant?.phone ?? '';
 
@@ -63,14 +63,14 @@ class InvoicePdfGenerator {
               ),
               if (restaurantPhone.isNotEmpty)
                 pw.Text(
-                  '${AppStrings.tel}${AppStrings.colon} $restaurantPhone',
+                  '${AppStrings.tel.tr}${AppStrings.colon.tr} $restaurantPhone',
                   style: const pw.TextStyle(fontSize: 9),
                 ),
               pw.SizedBox(height: 8),
 
               // INVOICE Header
               pw.Text(
-                AppStrings.invoiceHeader,
+                AppStrings.invoiceHeader.tr,
                 style: pw.TextStyle(
                   fontSize: 12,
                   fontWeight: pw.FontWeight.bold,
@@ -86,11 +86,11 @@ class InvoicePdfGenerator {
                     crossAxisAlignment: pw.CrossAxisAlignment.start,
                     children: [
                       pw.Text(
-                        '${AppStrings.keyName}${AppStrings.colon} ${invoice.customer?.name ?? AppStrings.guest}',
+                        '${AppStrings.keyName.tr}${AppStrings.colon.tr} ${invoice.customer?.name ?? AppStrings.guest.tr}',
                         style: const pw.TextStyle(fontSize: 9),
                       ),
                       pw.Text(
-                        '${AppStrings.invoice}${AppStrings.colon} ${invoice.invoiceId?.substring(0, 8) ?? AppStrings.na}',
+                        '${AppStrings.invoice.tr}${AppStrings.colon.tr} ${invoice.invoiceId?.substring(0, 8) ?? AppStrings.na.tr}',
                         style: const pw.TextStyle(fontSize: 9),
                       ),
                     ],
@@ -99,12 +99,12 @@ class InvoicePdfGenerator {
                     crossAxisAlignment: pw.CrossAxisAlignment.end,
                     children: [
                       pw.Text(
-                        '${AppStrings.mobile}${AppStrings.colon} ${invoice.customer?.mobile ?? AppStrings.na}',
+                        '${AppStrings.mobile.tr}${AppStrings.colon.tr} ${invoice.customer?.mobile ?? AppStrings.na.tr}',
                         style: const pw.TextStyle(fontSize: 9),
                       ),
                       pw.Text(
                         Helpers.format(invoice.invoiceDate,
-                            pattern: AppStrings.dateTimeFormat),
+                            pattern: AppStrings.dateTimeFormat.tr),
                         style: const pw.TextStyle(fontSize: 9),
                       ),
                     ],
@@ -127,7 +127,7 @@ class InvoicePdfGenerator {
                     pw.Expanded(
                       flex: 4,
                       child: pw.Text(
-                        AppStrings.itemUpper,
+                        AppStrings.itemUpper.tr,
                         style: pw.TextStyle(
                           fontSize: 10,
                           fontWeight: pw.FontWeight.bold,
@@ -137,7 +137,7 @@ class InvoicePdfGenerator {
                     pw.Expanded(
                       flex: 1,
                       child: pw.Text(
-                        AppStrings.qtyUpper,
+                        AppStrings.qtyUpper.tr,
                         textAlign: pw.TextAlign.center,
                         style: pw.TextStyle(
                           fontSize: 10,
@@ -148,7 +148,7 @@ class InvoicePdfGenerator {
                     pw.Expanded(
                       flex: 2,
                       child: pw.Text(
-                        AppStrings.rateUpper,
+                        AppStrings.rateUpper.tr,
                         textAlign: pw.TextAlign.right,
                         style: pw.TextStyle(
                           fontSize: 10,
@@ -159,7 +159,7 @@ class InvoicePdfGenerator {
                     pw.Expanded(
                       flex: 2,
                       child: pw.Text(
-                        AppStrings.totalUpper,
+                        AppStrings.totalUpper.tr,
                         textAlign: pw.TextAlign.right,
                         style: pw.TextStyle(
                           fontSize: 10,
@@ -267,30 +267,30 @@ class InvoicePdfGenerator {
                 children: [
                   if ((invoice.charges?.discount ?? 0) > 0)
                     _buildChargeRow(
-                      '${AppStrings.discount} ${AppStrings.colon}',
+                      '${AppStrings.discount.tr} ${AppStrings.colon.tr}',
                       '-${invoice.charges?.discount?.toStringAsFixed(2) ?? '0.00'}',
                     ),
                   _buildChargeRow(
-                    '${AppStrings.subTotal} ${AppStrings.colon}',
+                    '${AppStrings.subTotal.tr} ${AppStrings.colon.tr}',
                     invoice.charges?.subTotal?.toStringAsFixed(2) ?? '0.00',
                   ),
                   ...?invoice.charges?.taxes
                       ?.where((tax) => (tax.amount ?? 0) > 0)
                       .map(
                         (tax) => _buildChargeRow(
-                          '${tax.name} (${tax.percentage}${AppStrings.percentSymbol}) ${AppStrings.colon}',
+                          '${tax.name} (${tax.percentage}${AppStrings.percentSymbol.tr}) ${AppStrings.colon.tr}',
                           tax.amount?.toStringAsFixed(2) ?? '0.00',
                         ),
                       ),
                   if ((invoice.charges?.serviceCharge ?? 0) > 0)
                     _buildChargeRow(
-                      '${AppStrings.serviceCharge} ${AppStrings.colon}',
+                      '${AppStrings.serviceCharge.tr} ${AppStrings.colon.tr}',
                       invoice.charges?.serviceCharge?.toStringAsFixed(2) ??
                           '0.00',
                     ),
                   if ((invoice.charges?.tableCharge ?? 0) > 0)
                     _buildChargeRow(
-                      '${AppStrings.tableCharge} ${AppStrings.colon}',
+                      '${AppStrings.tableCharge.tr} ${AppStrings.colon.tr}',
                       invoice.charges?.tableCharge?.toStringAsFixed(2) ??
                           '0.00',
                     ),
@@ -309,7 +309,7 @@ class InvoicePdfGenerator {
                 ),
                 child: pw.Center(
                   child: pw.Text(
-                    '${AppStrings.grandTotal} ${AppStrings.colon} ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
+                    '${AppStrings.grandTotal.tr} ${AppStrings.colon.tr} ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
                     style: pw.TextStyle(
                       fontSize: 15,
                       fontWeight: pw.FontWeight.bold,
@@ -322,7 +322,7 @@ class InvoicePdfGenerator {
               // Payment Mode
               pw.Center(
                 child: pw.Text(
-                  AppStrings.paymentMode,
+                  AppStrings.paymentMode.tr,
                   style: pw.TextStyle(
                     fontSize: 11,
                     fontWeight: pw.FontWeight.bold,
@@ -332,7 +332,7 @@ class InvoicePdfGenerator {
               pw.SizedBox(height: 4),
               pw.Center(
                 child: pw.Text(
-                  '${invoice.payment?.method?.capitalizeFirstLetter() ?? AppStrings.cash} : ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
+                  '${invoice.payment?.method?.capitalizeFirstLetter() ?? AppStrings.cash.tr} : ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
                   style: const pw.TextStyle(fontSize: 10),
                 ),
               ),
@@ -341,7 +341,7 @@ class InvoicePdfGenerator {
               // Footer
               pw.Center(
                 child: pw.Text(
-                  AppStrings.thankYouVisitAgain,
+                  AppStrings.thankYouVisitAgain.tr,
                   style: pw.TextStyle(
                     fontSize: 11,
                     fontWeight: pw.FontWeight.bold,
@@ -351,7 +351,7 @@ class InvoicePdfGenerator {
               pw.SizedBox(height: 4),
               pw.Center(
                 child: pw.Text(
-                  AppStrings.poweredByJarro,
+                  AppStrings.poweredByJarro.tr,
                   style: const pw.TextStyle(fontSize: 9),
                 ),
               ),

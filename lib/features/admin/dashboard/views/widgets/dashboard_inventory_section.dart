@@ -25,7 +25,7 @@ class DashboardInventorySection extends GetView<DashboardController> {
             DashboardInventoryCard(
               icon: Icons.category_outlined,
               count: "${data?.totalCategories ?? 0}",
-              label: AppStrings.categories,
+              label: AppStrings.categories.tr,
               width: cardWidth,
               borderColor: const Color(0xFFFF9800),
               onTap: () {
@@ -39,7 +39,7 @@ class DashboardInventorySection extends GetView<DashboardController> {
             DashboardInventoryCard(
               icon: Icons.restaurant_menu,
               count: "${data?.totalMenuItems ?? 0}",
-              label: AppStrings.menuItems,
+              label: AppStrings.menuItems.tr,
               width: cardWidth,
               borderColor: const Color(0xFF9C27B0),
               onTap: () {
@@ -56,7 +56,7 @@ class DashboardInventorySection extends GetView<DashboardController> {
             DashboardInventoryCard(
               icon: Icons.table_bar_outlined,
               count: "${data?.totalTables ?? 0}",
-              label: AppStrings.tables,
+              label: AppStrings.tables.tr,
               width: cardWidth,
               borderColor: const Color(0xFF2196F3),
               onTap: () {

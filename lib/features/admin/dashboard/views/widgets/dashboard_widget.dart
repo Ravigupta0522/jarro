@@ -11,7 +11,7 @@ class DashboardWidget extends GetView<DashboardController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
+      // backgroundColor: const Color(0xFFF8F9FA),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
@@ -38,17 +38,17 @@ class DashboardWidget extends GetView<DashboardController> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildSectionTitle(AppStrings.ordersManagement),
+                      _buildSectionTitle(AppStrings.ordersManagement.tr),
                       Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
                       OrdersMetricsSection(
                           maxWidth: constraints.maxWidth, isDesktop: isDesktop),
                       Helpers.isDesktop ? verticalSpace24 : verticalSpace20,
-                      _buildSectionTitle(AppStrings.inventoryManagement),
+                      _buildSectionTitle(AppStrings.inventoryManagement.tr),
                       Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
                       InventoryMetricsSection(
                           maxWidth: constraints.maxWidth, isDesktop: isDesktop),
                       Helpers.isDesktop ? verticalSpace24 : verticalSpace20,
-                      _buildSectionTitle(AppStrings.salesSummary),
+                      _buildSectionTitle(AppStrings.salesSummary.tr),
                       Helpers.isDesktop ? verticalSpace12 : verticalSpace8,
                       _buildSalesAndTopItemsSection(
                           constraints.maxWidth, context),

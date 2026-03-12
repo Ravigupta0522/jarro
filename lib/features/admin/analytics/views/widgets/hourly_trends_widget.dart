@@ -41,12 +41,12 @@ class HourlyTrendsWidget extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        AppStrings.peakHour,
+                      Text(
+                        AppStrings.peakHour.tr,
                         style: f11SemiboldWhite,
                       ),
                       Text(
-                        '${_formatHour(peakHour)} ${AppStrings.hyphen} $peakOrders ${AppStrings.ordersLower}',
+                        '${_formatHour(peakHour)} ${AppStrings.hyphen.tr} $peakOrders ${AppStrings.ordersLower.tr}',
                         style: f16BoldWhite,
                       ),
                     ],
@@ -106,12 +106,12 @@ class HourlyTrendsWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(LucideIcons.clock, size: 16, color: AppColors.primary),
               SizedBox(width: 8),
               Text(
-                AppStrings.hourlyPattern,
+                AppStrings.hourlyPattern.tr,
                 style: f14BoldBlack,
               ),
             ],
@@ -161,7 +161,7 @@ class HourlyTrendsWidget extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '$hour${AppStrings.hourSuffix}',
+                          '$hour${AppStrings.hourSuffix.tr}',
                           style: f9SemiboldGrey.copyWith(
                             color: isPeak
                                 ? AppColors.primary
@@ -206,12 +206,12 @@ class HourlyTrendsWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(LucideIcons.calendar, size: 16, color: AppColors.primary),
               SizedBox(width: 8),
               Text(
-                AppStrings.dayOfWeek,
+                AppStrings.dayOfWeek.tr,
                 style: f14BoldBlack,
               ),
             ],
@@ -243,7 +243,7 @@ class HourlyTrendsWidget extends StatelessWidget {
                                 style: f9SemiboldGrey,
                               ),
                               Text(
-                                '${AppStrings.rupee}${formatNumber(revenue)}',
+                                '${AppStrings.rupee.tr}${formatNumber(revenue)}',
                                 style: f9SemiboldGrey,
                               ),
                             ],
@@ -284,9 +284,9 @@ class HourlyTrendsWidget extends StatelessWidget {
   }
 
   String _formatHour(int hour) {
-    if (hour == 0) return '12 ${AppStrings.am}';
-    if (hour < 12) return '$hour ${AppStrings.am}';
-    if (hour == 12) return '12 ${AppStrings.pm}';
-    return '${hour - 12} ${AppStrings.pm}';
+    if (hour == 0) return '12 ${AppStrings.am.tr}';
+    if (hour < 12) return '$hour ${AppStrings.am.tr}';
+    if (hour == 12) return '12 ${AppStrings.pm.tr}';
+    return '${hour - 12} ${AppStrings.pm.tr}';
   }
 }

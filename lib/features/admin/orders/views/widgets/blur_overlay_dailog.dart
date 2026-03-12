@@ -51,8 +51,8 @@ Widget blurOverlay() {
                 verticalSpace16,
 
                 // Title
-                const Text(
-                  AppStrings.subscriptionInactive,
+                Text(
+                  AppStrings.subscriptionInactive.tr,
                   style: f20BoldBlack,
                   textAlign: TextAlign.center,
                 ),
@@ -60,8 +60,8 @@ Widget blurOverlay() {
                 verticalSpace8,
 
                 // Message
-                const Text(
-                  AppStrings.subscriptionInactiveMessage,
+                Text(
+                  AppStrings.subscriptionInactiveMessage.tr,
                   style: f14RegularGrey,
                   textAlign: TextAlign.center,
                 ),
@@ -73,8 +73,8 @@ Widget blurOverlay() {
                 // Company Info
                 Column(
                   children: [
-                    const Text(
-                      AppStrings.companyName,
+                    Text(
+                      AppStrings.companyName.tr,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -82,8 +82,8 @@ Widget blurOverlay() {
                       ),
                     ),
                     verticalSpace4,
-                    const Text(
-                      AppStrings.companyContact,
+                    Text(
+                      AppStrings.companyContact.tr,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
@@ -106,7 +106,7 @@ Widget blurOverlay() {
                               binding: BindingsBuilder.put(
                                   () => SubscriptionController()));
                         },
-                        text: AppStrings.viewSubscriptionPlans,
+                        text: AppStrings.viewSubscriptionPlans.tr,
                         width: double.infinity,
                         height: 50,
                         backgroundColor: AppColors.primary,

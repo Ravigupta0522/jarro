@@ -36,12 +36,12 @@ class OrderTable extends GetView<AdminOrderController> {
         ),
         child: EmptyStateWidget(
           imagePath: Assets.icons.emptyOrders.path,
-          title: AppStrings.noOrdersFound,
+          title: AppStrings.noOrdersFound.tr,
           subtitle: controller.searchQuery.value.isNotEmpty ||
                   controller.startDate.value.isNotEmpty ||
-                  controller.selectedStatusFilter.value != AppStrings.all
-              ? AppStrings.tryAdjustingFilters
-              : AppStrings.ordersWillAppearHere,
+                  controller.selectedStatusFilter.value != AppStrings.all.tr
+              ? AppStrings.tryAdjustingFilters.tr
+              : AppStrings.ordersWillAppearHere.tr,
         ),
       );
     }
@@ -142,27 +142,27 @@ class OrderTable extends GetView<AdminOrderController> {
   List<DataColumn> _buildColumns(bool isMobile) {
     if (isMobile) {
       return [
-        DataColumn(label: Text(AppStrings.orderId.toUpperCase())),
-        DataColumn(label: Text(AppStrings.customer.toUpperCase())),
-        DataColumn(label: Text(AppStrings.table.toUpperCase())),
-        DataColumn(label: Text(AppStrings.status.toUpperCase())),
-        DataColumn(label: Text(AppStrings.items.toUpperCase())),
-        DataColumn(label: Text(AppStrings.total.toUpperCase())),
-        DataColumn(label: Text(AppStrings.time.toUpperCase())),
-        DataColumn(label: Text(AppStrings.actions.toUpperCase())),
+        DataColumn(label: Text(AppStrings.orderId.tr.toUpperCase())),
+        DataColumn(label: Text(AppStrings.customer.tr.toUpperCase())),
+        DataColumn(label: Text(AppStrings.table.tr.toUpperCase())),
+        DataColumn(label: Text(AppStrings.status.tr.toUpperCase())),
+        DataColumn(label: Text(AppStrings.items.tr.toUpperCase())),
+        DataColumn(label: Text(AppStrings.total.tr.toUpperCase())),
+        DataColumn(label: Text(AppStrings.time.tr.toUpperCase())),
+        DataColumn(label: Text(AppStrings.actions.tr.toUpperCase())),
       ];
     }
     return [
-      DataColumn(label: Text(AppStrings.orderId.toUpperCase())),
-      DataColumn(label: Text(AppStrings.customer.toUpperCase())),
-      DataColumn(label: Text(AppStrings.mobile.toUpperCase())),
-      DataColumn(label: Text(AppStrings.table.toUpperCase())),
-      DataColumn(label: Text(AppStrings.items.toUpperCase())),
-      DataColumn(label: Text(AppStrings.total.toUpperCase())),
-      DataColumn(label: Text(AppStrings.status.toUpperCase())),
-      DataColumn(label: Text(AppStrings.time.toUpperCase())),
-      const DataColumn(label: Text(AppStrings.dueIn)),
-      DataColumn(label: Text(AppStrings.actions.toUpperCase())),
+      DataColumn(label: Text(AppStrings.orderId.tr.toUpperCase())),
+      DataColumn(label: Text(AppStrings.customer.tr.toUpperCase())),
+      DataColumn(label: Text(AppStrings.mobile.tr.toUpperCase())),
+      DataColumn(label: Text(AppStrings.table.tr.toUpperCase())),
+      DataColumn(label: Text(AppStrings.items.tr.toUpperCase())),
+      DataColumn(label: Text(AppStrings.total.tr.toUpperCase())),
+      DataColumn(label: Text(AppStrings.status.tr.toUpperCase())),
+      DataColumn(label: Text(AppStrings.time.tr.toUpperCase())),
+      DataColumn(label: Text(AppStrings.dueIn.tr)),
+      DataColumn(label: Text(AppStrings.actions.tr.toUpperCase())),
     ];
   }
 
@@ -172,21 +172,21 @@ class OrderTable extends GetView<AdminOrderController> {
       return DataRow(
         cells: [
           DataCell(Text(
-            order.orderNumber ?? AppStrings.dash,
+            order.orderNumber ?? AppStrings.dash.tr,
             style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: Color(0xFF111827)),
           )),
           DataCell(Text(
-            order.user?.name ?? AppStrings.dash,
+            order.user?.name ?? AppStrings.dash.tr,
             style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: Color(0xFF374151)),
           )),
           DataCell(Text(
-            order.tableId?.tableNumber ?? AppStrings.dash,
+            order.tableId?.tableNumber ?? AppStrings.dash.tr,
             style: const TextStyle(fontWeight: FontWeight.w600),
           )),
           DataCell(Obx(() {
@@ -200,7 +200,7 @@ class OrderTable extends GetView<AdminOrderController> {
             style: const TextStyle(fontSize: 14, color: Color(0xFF374151)),
           )),
           DataCell(Text(
-            "${AppStrings.rupee}${_getOrderTotal(order).toStringAsFixed(2)}",
+            "${AppStrings.rupee.tr}${_getOrderTotal(order).toStringAsFixed(2)}",
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -218,14 +218,14 @@ class OrderTable extends GetView<AdminOrderController> {
     return DataRow(
       cells: [
         DataCell(Text(
-          order.orderNumber ?? AppStrings.dash,
+          order.orderNumber ?? AppStrings.dash.tr,
           style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
               color: Color(0xFF111827)),
         )),
         DataCell(Text(
-          order.user?.name ?? AppStrings.dash,
+          order.user?.name ?? AppStrings.dash.tr,
           style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
@@ -237,13 +237,13 @@ class OrderTable extends GetView<AdminOrderController> {
             fit: BoxFit.scaleDown,
             alignment: Alignment.center,
             child: Text(
-              order.user?.mobile ?? AppStrings.dash,
+              order.user?.mobile ?? AppStrings.dash.tr,
               style: const TextStyle(fontSize: 14, color: Color(0xFF6B7280)),
             ),
           ),
         )),
         DataCell(Text(
-          order.tableId?.tableNumber ?? AppStrings.dash,
+          order.tableId?.tableNumber ?? AppStrings.dash.tr,
           style: const TextStyle(fontWeight: FontWeight.w600),
         )),
         DataCell(Text(
@@ -251,7 +251,7 @@ class OrderTable extends GetView<AdminOrderController> {
           style: const TextStyle(fontSize: 14, color: Color(0xFF374151)),
         )),
         DataCell(Text(
-          "${AppStrings.rupee}${_getOrderTotal(order).toStringAsFixed(2)}",
+          "${AppStrings.rupee.tr}${_getOrderTotal(order).toStringAsFixed(2)}",
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -280,7 +280,8 @@ class OrderTable extends GetView<AdminOrderController> {
         order.status == OrderStatus.delivered ||
         order.status == OrderStatus.cancelled ||
         order.status == OrderStatus.pending) {
-      return const Text(AppStrings.dash, style: TextStyle(color: Colors.grey));
+      return Text(AppStrings.dash.tr,
+          style: TextStyle(color: Colors.grey));
     }
 
     // Try to get confirmation time, otherwise fall back to update time
@@ -315,8 +316,8 @@ class OrderTable extends GetView<AdminOrderController> {
           color: AppColors.orange.withOpacity(0.1),
           borderRadius: BorderRadius.circular(6),
         ),
-        child: const Text(
-          AppStrings.dueNow,
+        child: Text(
+          AppStrings.dueNow.tr,
           style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
@@ -333,8 +334,8 @@ class OrderTable extends GetView<AdminOrderController> {
       ),
       child: Text(
         isOverdue
-            ? "${AppStrings.overdue} ${minutes}m"
-            : "${AppStrings.inText} ${minutes}m",
+            ? "${AppStrings.overdue.tr} ${minutes}m"
+            : "${AppStrings.inText.tr} ${minutes}m",
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.bold,
@@ -393,7 +394,7 @@ class OrderTable extends GetView<AdminOrderController> {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(
-        status?.label ?? AppStrings.dash,
+        status?.label ?? AppStrings.dash.tr,
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w600,
@@ -433,7 +434,7 @@ class OrderTable extends GetView<AdminOrderController> {
               margin: const EdgeInsets.only(right: 8),
               alignment: Alignment.centerLeft,
               child: Text(
-                currentStatus?.label ?? AppStrings.dash,
+                currentStatus?.label ?? AppStrings.dash.tr,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -473,10 +474,10 @@ class OrderTable extends GetView<AdminOrderController> {
                     if (value.toString().toLowerCase().contains('cancelled')) {
                       Get.dialog(
                         ConfirmationDialog(
-                          title: AppStrings.cancelOrder,
-                          message: AppStrings.cancelOrderConfirmation,
-                          confirmText: AppStrings.yesCancel,
-                          cancelText: AppStrings.no,
+                          title: AppStrings.cancelOrder.tr,
+                          message: AppStrings.cancelOrderConfirmation.tr,
+                          confirmText: AppStrings.yesCancel.tr,
+                          cancelText: AppStrings.no.tr,
                           confirmColor: Colors.red,
                           icon: Icons.cancel_outlined,
                           iconColor: Colors.red,

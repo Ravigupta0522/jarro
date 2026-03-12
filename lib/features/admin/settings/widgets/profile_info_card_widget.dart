@@ -29,7 +29,7 @@ class ProfileInformationWidgets extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  AppStrings.restaurantInformation,
+                  AppStrings.restaurantInformation.tr,
                   style: isMobile ? f18BoldBlack : f20BoldBlack,
                 ),
                 IconButton(
@@ -43,7 +43,7 @@ class ProfileInformationWidgets extends StatelessWidget {
                   },
                   icon: const Icon(Icons.edit_outlined),
                   color: AppColors.primary,
-                  tooltip: AppStrings.editProfile,
+                  tooltip: AppStrings.editProfile.tr,
                   iconSize: isMobile ? 20 : 24,
                 ),
               ],
@@ -51,28 +51,28 @@ class ProfileInformationWidgets extends StatelessWidget {
             verticalSpace8,
             _buildInfoRow(
               icon: Icons.restaurant,
-              label: AppStrings.restaurantName,
+              label: AppStrings.restaurantName.tr,
               value: restaurant?.name?.capitalizeFirstLetter() ??
-                  AppStrings.notAvailable,
+                  AppStrings.notAvailable.tr,
             ),
             Divider(height: isMobile ? 12 : 16),
             _buildInfoRow(
               icon: Icons.location_on_rounded,
-              label: AppStrings.address,
+              label: AppStrings.address.tr,
               value: restaurant?.address?.capitalizeFirstLetter() ??
-                  AppStrings.notAvailable,
+                  AppStrings.notAvailable.tr,
             ),
             Divider(height: isMobile ? 12 : 16),
             _buildInfoRow(
               icon: Icons.phone_rounded,
-              label: AppStrings.restaurantPhone,
+              label: AppStrings.restaurantPhone.tr,
               value: restaurant?.phone?.capitalizeFirstLetter() ??
-                  AppStrings.notAvailable,
+                  AppStrings.notAvailable.tr,
             ),
             Divider(height: isMobile ? 12 : 16),
             _buildInfoRow(
               icon: Icons.calendar_today_rounded,
-              label: AppStrings.planEndDate,
+              label: AppStrings.planEndDate.tr,
               value: Helpers.format(subscription?.endDate ?? DateTime.now()),
             ),
           ],

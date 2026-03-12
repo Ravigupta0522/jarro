@@ -23,11 +23,11 @@ class AddTableContent extends GetView<TablesController> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        const Row(
+                        Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              AppStrings.addTables,
+                              AppStrings.addTables.tr,
                               style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w600,
@@ -79,13 +79,13 @@ class AddTableContent extends GetView<TablesController> {
         onPressed: () {
           onSave();
         },
-        text: AppStrings.save);
+        text: AppStrings.save.tr);
   }
 
   Obx _status() {
     return Obx(() => AppDropdown<String>(
-          titleText: AppStrings.tableStatus,
-          hintText: AppStrings.tableStatus,
+          titleText: AppStrings.tableStatus.tr,
+          hintText: AppStrings.tableStatus.tr,
           items: controller.statusList,
           enableSearch: false,
           selectedItem: controller.selectedStatus.value,
@@ -98,11 +98,11 @@ class AddTableContent extends GetView<TablesController> {
 
   AppTextField _location() {
     return AppTextField(
-      titleText: AppStrings.location,
+      titleText: AppStrings.location.tr,
       isRequired: false,
       autoFocus: true,
       textInputAction: TextInputAction.next,
-      hintText: AppStrings.tableName,
+      hintText: AppStrings.tableName.tr,
       textEditingController: controller.locationCtrl,
     );
   }
@@ -114,16 +114,16 @@ class AddTableContent extends GetView<TablesController> {
             controller.capacity(value);
           },
           isRequired: true,
-          label: AppStrings.capacity,
+          label: AppStrings.capacity.tr,
         ));
   }
 
   AppTextField _tableName() {
     return AppTextField(
-      titleText: AppStrings.tableName,
+      titleText: AppStrings.tableName.tr,
       autoFocus: true,
       textInputAction: TextInputAction.next,
-      hintText: AppStrings.tableName,
+      hintText: AppStrings.tableName.tr,
       textEditingController: controller.tableNameCtrl,
     );
   }
@@ -152,13 +152,13 @@ class AddTableContent extends GetView<TablesController> {
   //                     ],
   //                     isActionButtonRequired: true,
   //                     isFileDetailVisible: false,
-  //                     title: AppStrings.importTablesExcel,
+  //                     title: AppStrings.importTablesExcel.tr,
   //                   ),
   //                 ),
   //               );
   //             }
   //           },
-  //           text: AppStrings.import));
+  //           text: AppStrings.import.tr));
   // }
 
   Widget _buildFormFields() {
@@ -188,9 +188,9 @@ class AddTableContent extends GetView<TablesController> {
     return Obx(() => TableVisualWidget(
           capacity: controller.capacity.value,
           tableNumber: controller.tableNamePreview.value.isEmpty
-              ? AppStrings.tablePreview
+              ? AppStrings.tablePreview.tr
               : controller.tableNamePreview.value,
-          status: controller.selectedStatus.value ?? AppStrings.available,
+          status: controller.selectedStatus.value ?? AppStrings.available.tr,
         ));
   }
 
@@ -204,10 +204,10 @@ class AddTableContent extends GetView<TablesController> {
 
   AppTextField _pricePerHour() {
     return AppTextField(
-      titleText: AppStrings.pricePerHourOptional,
+      titleText: AppStrings.pricePerHourOptional.tr,
       isRequired: false,
       textInputAction: TextInputAction.next,
-      hintText: AppStrings.enterPricePerHour,
+      hintText: AppStrings.enterPricePerHour.tr,
       keyboardType: TextInputType.number,
       textEditingController: controller.pricePerHourCtrl,
     );
@@ -219,7 +219,7 @@ class AddTableContent extends GetView<TablesController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(AppStrings.amenitiesOptional, style: f14BoldBlack),
+          Text(AppStrings.amenitiesOptional.tr, style: f14BoldBlack),
           const SizedBox(height: 8),
           Obx(() => Wrap(
                 spacing: 8,
@@ -249,16 +249,16 @@ class AddTableContent extends GetView<TablesController> {
 
   bool validateTableForm() {
     if (controller.tableNameCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.pleaseEnterTableNumber);
+      Helpers.showSnackBar(AppStrings.pleaseEnterTableNumber.tr);
       return false;
     }
     if (controller.selectedStatus.value == null ||
         controller.selectedStatus.value!.isEmpty) {
-      Helpers.showSnackBar(AppStrings.pleaseSelectTableStatus);
+      Helpers.showSnackBar(AppStrings.pleaseSelectTableStatus.tr);
       return false;
     }
     if (controller.capacity.value < 1) {
-      Helpers.showSnackBar(AppStrings.pleaseEnterValidCapacity);
+      Helpers.showSnackBar(AppStrings.pleaseEnterValidCapacity.tr);
       return false;
     }
     // if (controller.selectedAmenities.isEmpty) {

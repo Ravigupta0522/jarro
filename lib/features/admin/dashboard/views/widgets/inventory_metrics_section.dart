@@ -25,7 +25,7 @@ class InventoryMetricsSection extends StatelessWidget {
 
       final items = [
         _MetricItem(
-            title: AppStrings.categories,
+            title: AppStrings.categories.tr,
             value: "${data?.totalCategories ?? 0}",
             icon: Icons.category_rounded,
             color: const Color(0xFFEC4899),
@@ -35,7 +35,7 @@ class InventoryMetricsSection extends StatelessWidget {
                   binding: BindingsBuilder.put(() => CategoriesController()));
             }),
         _MetricItem(
-            title: AppStrings.menu,
+            title: AppStrings.menu.tr,
             value: "${data?.totalMenuItems ?? 0}",
             icon: Icons.restaurant_menu_rounded,
             color: const Color(0xFFEAB308),
@@ -48,7 +48,7 @@ class InventoryMetricsSection extends StatelessWidget {
                   binding: BindingsBuilder.put(() => AppMenuController()));
             }),
         _MetricItem(
-            title: AppStrings.tables,
+            title: AppStrings.tables.tr,
             value: "${data?.totalTables ?? 0}",
             icon: Icons.table_bar_rounded,
             color: const Color(0xFF06B6D4),

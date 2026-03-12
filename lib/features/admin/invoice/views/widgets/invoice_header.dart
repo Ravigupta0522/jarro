@@ -13,9 +13,9 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
             Expanded(
               child: AppTextField(
                 readOnly: true,
-                titleText: AppStrings.name,
+                titleText: AppStrings.name.tr,
                 textEditingController: controller.userNameCtrl,
-                hintText: AppStrings.customerNameHint,
+                hintText: AppStrings.customerNameHint.tr,
                 isRequired: false,
               ),
             ),
@@ -23,9 +23,9 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
             Expanded(
               child: AppTextField(
                 readOnly: true,
-                titleText: AppStrings.mobile,
+                titleText: AppStrings.mobile.tr,
                 textEditingController: controller.userMobileCtrl,
-                hintText: AppStrings.customerMobileHint,
+                hintText: AppStrings.customerMobileHint.tr,
                 keyboardType: TextInputType.phone,
                 isRequired: false,
               ),
@@ -38,7 +38,7 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
                 children: [
                   AppTextField(
                     readOnly: true,
-                    titleText: AppStrings.orderNo,
+                    titleText: AppStrings.orderNo.tr,
                     textEditingController: TextEditingController(
                       text: controller.order?.orderNumber ?? '',
                     ),
@@ -47,19 +47,19 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
                   verticalSpace10,
                   AppTextField(
                     readOnly: true,
-                    titleText: AppStrings.invoiceId,
+                    titleText: AppStrings.invoiceId.tr,
                     textEditingController: TextEditingController(
                       text:
-                          "${AppStrings.invoicePrefix}${controller.order?.id?.substring(0, 5) ?? ''}",
+                          "${AppStrings.invoicePrefix.tr}${controller.order?.id?.substring(0, 5) ?? ''}",
                     ),
                     isRequired: false,
                   ),
                   verticalSpace10,
                   AppTextField(
                     readOnly: true,
-                    titleText: AppStrings.tableNumber,
+                    titleText: AppStrings.tableNumber.tr,
                     textEditingController: controller.tableNumberCtrl,
-                    hintText: AppStrings.tableNumber,
+                    hintText: AppStrings.tableNumber.tr,
                     isRequired: false,
                   ),
                 ],
@@ -69,7 +69,7 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
                   Expanded(
                     child: AppTextField(
                       readOnly: true,
-                      titleText: AppStrings.orderNo,
+                      titleText: AppStrings.orderNo.tr,
                       textEditingController: TextEditingController(
                         text: controller.order?.orderNumber ?? '',
                       ),
@@ -80,10 +80,10 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
                   Expanded(
                     child: AppTextField(
                       readOnly: true,
-                      titleText: AppStrings.invoiceId,
+                      titleText: AppStrings.invoiceId.tr,
                       textEditingController: TextEditingController(
                         text:
-                            "${AppStrings.invoicePrefix}${controller.order?.id?.substring(0, 5) ?? ''}",
+                            "${AppStrings.invoicePrefix.tr}${controller.order?.id?.substring(0, 5) ?? ''}",
                       ),
                       isRequired: false,
                     ),
@@ -92,9 +92,9 @@ class CreateInvoiceHeader extends GetView<AdminInvoiceController> {
                   Expanded(
                     child: AppTextField(
                       readOnly: true,
-                      titleText: AppStrings.tableNumber,
+                      titleText: AppStrings.tableNumber.tr,
                       textEditingController: controller.tableNumberCtrl,
-                      hintText: AppStrings.tableNumber,
+                      hintText: AppStrings.tableNumber.tr,
                       isRequired: false,
                     ),
                   ),

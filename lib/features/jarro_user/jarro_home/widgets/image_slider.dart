@@ -179,7 +179,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              AppStrings.appName.toUpperCase(),
+              AppStrings.appName.tr.toUpperCase(),
               style: TextStyle(
                 color: Colors.white,
                 fontSize: isMobile ? 24 : 36,
@@ -232,20 +232,20 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
   Map<String, String> _getPromoData(int index) {
     final banners = [
       {
-        'title': AppStrings.jarroTableOrdering,
-        'subtitle': AppStrings.scanBrowseOrder,
+        'title': AppStrings.jarroTableOrdering.tr,
+        'subtitle': AppStrings.scanBrowseOrder.tr,
       },
       {
-        'title': AppStrings.dineSmarter,
-        'subtitle': AppStrings.skipWaitingOrder,
+        'title': AppStrings.dineSmarter.tr,
+        'subtitle': AppStrings.skipWaitingOrder.tr,
       },
       {
-        'title': AppStrings.payFromTable,
-        'subtitle': AppStrings.securePayments,
+        'title': AppStrings.payFromTable.tr,
+        'subtitle': AppStrings.securePayments.tr,
       },
       {
-        'title': AppStrings.kitchenGetsOrder,
-        'subtitle': AppStrings.fasterService,
+        'title': AppStrings.kitchenGetsOrder.tr,
+        'subtitle': AppStrings.fasterService.tr,
       },
     ];
 

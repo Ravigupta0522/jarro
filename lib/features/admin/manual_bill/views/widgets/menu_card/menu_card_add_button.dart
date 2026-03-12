@@ -64,9 +64,9 @@ class MenuCardAddButton extends StatelessWidget {
                   ]
                 : [],
           ),
-          child: const Center(
+          child: Center(
             child: Text(
-              AppStrings.add,
+              AppStrings.add.tr,
               style: f14BoldWhite,
             ),
           ),

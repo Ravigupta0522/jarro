@@ -38,7 +38,7 @@ class TablesWidget extends GetView<TablesController> {
                               child: AppTextField(
                                 textEditingController:
                                     controller.searchTableCtrl,
-                                hintText: AppStrings.searchTable,
+                                hintText: AppStrings.searchTable.tr,
                                 hintStyle: f12BoldGrey,
                                 onTextChanged: controller.onSearch,
                               ),
@@ -48,7 +48,7 @@ class TablesWidget extends GetView<TablesController> {
                               onPressed: () {
                                 Get.to(() => const AddTableScreen());
                               },
-                              buttonText: AppStrings.addTable,
+                              buttonText: AppStrings.addTable.tr,
                             ),
                           ],
                         ),
@@ -73,8 +73,8 @@ class TablesWidget extends GetView<TablesController> {
       if (controller.filteredTableList.isEmpty) {
         return EmptyStateWidget(
           imagePath: Assets.icons.emptyTables.path,
-          title: AppStrings.noTablesFoundTitle,
-          subtitle: AppStrings.addTablesToStart,
+          title: AppStrings.noTablesFoundTitle.tr,
+          subtitle: AppStrings.addTablesToStart.tr,
         );
       }
 

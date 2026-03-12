@@ -3,12 +3,12 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../widgets/settings_card.dart';
 
 class AdminSupportScreen extends StatelessWidget {
-  const AdminSupportScreen({super.key});
+  AdminSupportScreen({super.key});
 
   // Admin contact info
-  final String supportPhone = AppStrings.supportPhone;
-  final String supportEmail = AppStrings.supportEmail;
-  final String whatsappNumber = AppStrings.whatsappNumber;
+  final String supportPhone = AppStrings.supportPhone.tr;
+  final String supportEmail = AppStrings.supportEmail.tr;
+  final String whatsappNumber = AppStrings.whatsappNumber.tr;
 
   @override
   Widget build(BuildContext context) {
@@ -84,17 +84,17 @@ class AdminSupportScreen extends StatelessWidget {
               ),
             ),
             horizontalSpace16,
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    AppStrings.customerSupport,
+                    AppStrings.customerSupport.tr,
                     style: f20BoldBlack,
                   ),
                   SizedBox(height: 4),
                   Text(
-                    AppStrings.help247,
+                    AppStrings.help247.tr,
                     style: f12RegularGrey,
                   ),
                 ],
@@ -112,9 +112,9 @@ class AdminSupportScreen extends StatelessWidget {
         Expanded(
           child: _buildContactCard(
             icon: Icons.phone_rounded,
-            title: AppStrings.phoneSupport,
+            title: AppStrings.phoneSupport.tr,
             subtitle: supportPhone,
-            description: AppStrings.callUsAnytime,
+            description: AppStrings.callUsAnytime.tr,
             gradient: const LinearGradient(
               colors: [AppColors.green, AppColors.successGreen],
             ),
@@ -125,9 +125,9 @@ class AdminSupportScreen extends StatelessWidget {
         Expanded(
           child: _buildContactCard(
             icon: Icons.chat_bubble_rounded,
-            title: AppStrings.whatsAppChat,
+            title: AppStrings.whatsAppChat.tr,
             subtitle: '+$whatsappNumber',
-            description: AppStrings.quickResponseWhatsApp,
+            description: AppStrings.quickResponseWhatsApp.tr,
             gradient: const LinearGradient(
               colors: [Color(0xFF25D366), Color(0xFF128C7E)],
             ),
@@ -138,9 +138,9 @@ class AdminSupportScreen extends StatelessWidget {
         Expanded(
           child: _buildContactCard(
             icon: Icons.email_rounded,
-            title: AppStrings.emailSupport,
+            title: AppStrings.emailSupport.tr,
             subtitle: supportEmail,
-            description: AppStrings.sendDetailedQueries,
+            description: AppStrings.sendDetailedQueries.tr,
             gradient: const LinearGradient(
               colors: [AppColors.primary, AppColors.darkBlue],
             ),
@@ -171,9 +171,9 @@ class AdminSupportScreen extends StatelessWidget {
         children: [
           _buildContactCard(
             icon: Icons.phone_rounded,
-            title: AppStrings.phone,
+            title: AppStrings.phone.tr,
             subtitle: supportPhone,
-            description: AppStrings.callUsAnytimeShort,
+            description: AppStrings.callUsAnytimeShort.tr,
             gradient: const LinearGradient(
               colors: [AppColors.green, AppColors.successGreen],
             ),
@@ -182,9 +182,9 @@ class AdminSupportScreen extends StatelessWidget {
           ),
           _buildContactCard(
             icon: Icons.chat_bubble_rounded,
-            title: AppStrings.whatsApp,
-            subtitle: AppStrings.chatNow,
-            description: AppStrings.quickResponse,
+            title: AppStrings.whatsApp.tr,
+            subtitle: AppStrings.chatNow.tr,
+            description: AppStrings.quickResponse.tr,
             gradient: const LinearGradient(
               colors: [Color(0xFF25D366), Color(0xFF128C7E)],
             ),
@@ -193,9 +193,9 @@ class AdminSupportScreen extends StatelessWidget {
           ),
           _buildContactCard(
             icon: Icons.email_rounded,
-            title: AppStrings.email,
-            subtitle: AppStrings.sendMail,
-            description: AppStrings.detailedQueries,
+            title: AppStrings.email.tr,
+            subtitle: AppStrings.sendMail.tr,
+            description: AppStrings.detailedQueries.tr,
             gradient: const LinearGradient(
               colors: [AppColors.primary, AppColors.darkBlue],
             ),
@@ -366,8 +366,8 @@ class AdminSupportScreen extends StatelessWidget {
               ),
             ),
             horizontalSpace12,
-            const Text(
-              AppStrings.frequentlyAskedQuestions,
+            Text(
+              AppStrings.frequentlyAskedQuestions.tr,
               style: f20BoldBlack,
             ),
           ],
@@ -381,33 +381,33 @@ class AdminSupportScreen extends StatelessWidget {
   List<Widget> _buildFaqList() {
     final faqs = [
       {
-        "q": AppStrings.faqUpdateQrUpi,
-        "a": AppStrings.faqUpdateQrUpiAnswer,
+        "q": AppStrings.faqUpdateQrUpi.tr,
+        "a": AppStrings.faqUpdateQrUpiAnswer.tr,
         "icon": Icons.qr_code_2_rounded,
       },
       {
-        "q": AppStrings.faqViewPayments,
-        "a": AppStrings.faqViewPaymentsAnswer,
+        "q": AppStrings.faqViewPayments.tr,
+        "a": AppStrings.faqViewPaymentsAnswer.tr,
         "icon": Icons.payment_rounded,
       },
       {
-        "q": AppStrings.faqTechnicalIssues,
-        "a": AppStrings.faqTechnicalIssuesAnswer,
+        "q": AppStrings.faqTechnicalIssues.tr,
+        "a": AppStrings.faqTechnicalIssuesAnswer.tr,
         "icon": Icons.bug_report_rounded,
       },
       {
-        "q": AppStrings.faqManageMenu,
-        "a": AppStrings.faqManageMenuAnswer,
+        "q": AppStrings.faqManageMenu.tr,
+        "a": AppStrings.faqManageMenuAnswer.tr,
         "icon": Icons.restaurant_menu_rounded,
       },
       {
-        "q": AppStrings.faqOrderHistory,
-        "a": AppStrings.faqOrderHistoryAnswer,
+        "q": AppStrings.faqOrderHistory.tr,
+        "a": AppStrings.faqOrderHistoryAnswer.tr,
         "icon": Icons.history_rounded,
       },
       {
-        "q": AppStrings.faqCustomerComplaints,
-        "a": AppStrings.faqCustomerComplaintsAnswer,
+        "q": AppStrings.faqCustomerComplaints.tr,
+        "a": AppStrings.faqCustomerComplaintsAnswer.tr,
         "icon": Icons.feedback_rounded,
       },
     ];
@@ -486,8 +486,8 @@ class AdminSupportScreen extends StatelessWidget {
       await launchUrl(telUrl);
     } else {
       Get.snackbar(
-        AppStrings.error,
-        AppStrings.couldNotInitiateCall,
+        AppStrings.error.tr,
+        AppStrings.couldNotInitiateCall.tr,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: AppColors.red,
         colorText: AppColors.white,
@@ -501,8 +501,8 @@ class AdminSupportScreen extends StatelessWidget {
       await launchUrl(whatsappUrl, mode: LaunchMode.externalApplication);
     } else {
       Get.snackbar(
-        AppStrings.error,
-        AppStrings.couldNotOpenWhatsApp,
+        AppStrings.error.tr,
+        AppStrings.couldNotOpenWhatsApp.tr,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: AppColors.red,
         colorText: AppColors.white,
@@ -512,13 +512,13 @@ class AdminSupportScreen extends StatelessWidget {
 
   Future<void> _sendEmail() async {
     final emailUrl = Uri.parse(
-        "mailto:$supportEmail?subject=${Uri.encodeComponent(AppStrings.emailSubject)}&body=${Uri.encodeComponent(AppStrings.emailBody)}");
+        "mailto:$supportEmail?subject=${Uri.encodeComponent(AppStrings.emailSubject.tr)}&body=${Uri.encodeComponent(AppStrings.emailBody.tr)}");
     if (await canLaunchUrl(emailUrl)) {
       await launchUrl(emailUrl);
     } else {
       Get.snackbar(
-        AppStrings.error,
-        AppStrings.couldNotOpenEmail,
+        AppStrings.error.tr,
+        AppStrings.couldNotOpenEmail.tr,
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: AppColors.red,
         colorText: AppColors.white,

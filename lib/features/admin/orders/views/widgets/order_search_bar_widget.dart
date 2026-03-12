@@ -63,7 +63,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
               key: const ValueKey('order_search_field'),
               textEditingController: controller.searchController,
               focusNode: controller.searchFocusNode,
-              hintText: AppStrings.searchOrders,
+              hintText: AppStrings.searchOrders.tr,
               suffixIcon: Icons.search,
               onTextChanged: controller.onSearch,
             ),
@@ -95,7 +95,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                     key: const ValueKey('order_search_field'),
                     textEditingController: controller.searchController,
                     focusNode: controller.searchFocusNode,
-                    hintText: AppStrings.searchOrders,
+                    hintText: AppStrings.searchOrders.tr,
                     suffixIcon: Icons.search,
                     onTextChanged: controller.onSearch,
                   ),
@@ -127,7 +127,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                 key: const ValueKey('order_search_field'),
                 textEditingController: controller.searchController,
                 focusNode: controller.searchFocusNode,
-                hintText: AppStrings.searchOrders,
+                hintText: AppStrings.searchOrders.tr,
                 suffixIcon: Icons.search,
                 onTextChanged: controller.onSearch,
               ),
@@ -152,23 +152,23 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
           onSelected: controller.onStatusSelected,
           itemBuilder: (_) => [
             PopupMenuItem(
-              value: AppStrings.all,
+              value: AppStrings.all.tr,
               child: Row(
                 children: [
                   Expanded(
                     child: Text(
-                      AppStrings.all,
+                      AppStrings.all.tr,
                       style: f14RegularGrey.copyWith(
-                        color: statusFilter == AppStrings.all
+                        color: statusFilter == AppStrings.all.tr
                             ? AppColors.primary
                             : AppColors.textSecondary,
-                        fontWeight: statusFilter == AppStrings.all
+                        fontWeight: statusFilter == AppStrings.all.tr
                             ? FontWeight.w600
                             : FontWeight.normal,
                       ),
                     ),
                   ),
-                  if (statusFilter == AppStrings.all)
+                  if (statusFilter == AppStrings.all.tr)
                     const Icon(
                       Icons.check,
                       color: AppColors.primary,
@@ -215,7 +215,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
             icon: Icons.filter_alt,
             text: statusFilter,
             isHovered: isHovered,
-            isActive: statusFilter != AppStrings.all,
+            isActive: statusFilter != AppStrings.all.tr,
           ),
         ),
       );
@@ -227,7 +227,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
       final startDate = controller.startDate.value;
       final endDate = controller.endDate.value;
       final text = startDate.isEmpty
-          ? AppStrings.dateRange
+          ? AppStrings.dateRange.tr
           : "${controller.formatDisplayDate(startDate)} - "
               "${controller.formatDisplayDate(endDate)}";
       final icon = startDate.isEmpty ? Icons.arrow_drop_down : Icons.close;
@@ -258,7 +258,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
       },
       builder: (isHovered) => _filterContainer(
         icon: Icons.download,
-        text: AppStrings.downloadExcel,
+        text: AppStrings.downloadExcel.tr,
         isHovered: isHovered,
       ),
     );
@@ -367,8 +367,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
-                          AppStrings.selectDateRange,
+                        Text(
+                          AppStrings.selectDateRange.tr,
                           style: f18BoldBlack,
                         ),
                         IconButton(
@@ -412,15 +412,15 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
-                                  AppStrings.startDate,
+                                Text(
+                                  AppStrings.startDate.tr,
                                   style: f12RegularGrey,
                                 ),
                                 verticalSpace4,
                                 Text(
                                   start != null
                                       ? DateFormat('dd MMM yyyy').format(start!)
-                                      : AppStrings.selectDate,
+                                      : AppStrings.selectDate.tr,
                                   style: f14SemiboldBlack.copyWith(
                                     color: start != null
                                         ? AppColors.black
@@ -465,15 +465,15 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
-                                  AppStrings.endDate,
+                                Text(
+                                  AppStrings.endDate.tr,
                                   style: f12RegularGrey,
                                 ),
                                 verticalSpace4,
                                 Text(
                                   end != null
                                       ? DateFormat('dd MMM yyyy').format(end!)
-                                      : AppStrings.selectDate,
+                                      : AppStrings.selectDate.tr,
                                   style: f14SemiboldBlack.copyWith(
                                     color: end != null
                                         ? AppColors.black
@@ -508,7 +508,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                         );
                                       }
                                     : null,
-                                text: AppStrings.apply,
+                                text: AppStrings.apply.tr,
                               ),
                               verticalSpace12,
                               OutlinedButton(
@@ -524,8 +524,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
-                                child: const Text(
-                                  AppStrings.cancel,
+                                child: Text(
+                                  AppStrings.cancel.tr,
                                   style: f14RegularGrey,
                                 ),
                               ),
@@ -536,8 +536,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                             children: [
                               TextButton(
                                 onPressed: () => Navigator.pop(context),
-                                child: const Text(
-                                  AppStrings.cancel,
+                                child: Text(
+                                  AppStrings.cancel.tr,
                                   style: f14RegularGrey,
                                 ),
                               ),
@@ -553,7 +553,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                         );
                                       }
                                     : null,
-                                text: AppStrings.apply,
+                                text: AppStrings.apply.tr,
                               ),
                             ],
                           ),
@@ -634,7 +634,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
   Future<void> _showDownloadDialog(BuildContext context) async {
     DateTime? startDate;
     DateTime? endDate;
-    String selectedStatus = AppStrings.all;
+    String selectedStatus = AppStrings.all.tr;
 
     await showDialog(
       context: context,
@@ -710,9 +710,9 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           items: [
                             DropdownMenuItem(
-                              value: AppStrings.all,
+                              value: AppStrings.all.tr,
                               child: Text(
-                                AppStrings.all,
+                                AppStrings.all.tr,
                                 style: f14RegularGrey.copyWith(
                                   color: AppColors.textPrimary,
                                 ),
@@ -778,8 +778,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
-                                  AppStrings.startDate,
+                                Text(
+                                  AppStrings.startDate.tr,
                                   style: f12RegularGrey,
                                 ),
                                 verticalSpace4,
@@ -787,7 +787,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                   startDate != null
                                       ? DateFormat('dd MMM yyyy')
                                           .format(startDate!)
-                                      : AppStrings.selectDate,
+                                      : AppStrings.selectDate.tr,
                                   style: f14SemiboldBlack.copyWith(
                                     color: startDate != null
                                         ? AppColors.black
@@ -832,8 +832,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
-                                  AppStrings.endDate,
+                                Text(
+                                  AppStrings.endDate.tr,
                                   style: f12RegularGrey,
                                 ),
                                 verticalSpace4,
@@ -841,7 +841,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                   endDate != null
                                       ? DateFormat('dd MMM yyyy')
                                           .format(endDate!)
-                                      : AppStrings.selectDate,
+                                      : AppStrings.selectDate.tr,
                                   style: f14SemiboldBlack.copyWith(
                                     color: endDate != null
                                         ? AppColors.black
@@ -891,8 +891,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
-                                child: const Text(
-                                  AppStrings.cancel,
+                                child: Text(
+                                  AppStrings.cancel.tr,
                                   style: f14RegularGrey,
                                 ),
                               ),
@@ -903,8 +903,8 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                             children: [
                               TextButton(
                                 onPressed: () => Navigator.pop(context),
-                                child: const Text(
-                                  AppStrings.cancel,
+                                child: Text(
+                                  AppStrings.cancel.tr,
                                   style: f14RegularGrey,
                                 ),
                               ),
@@ -944,7 +944,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
     final originalEndDate = controller.endDate.value;
 
     // Set download filters
-    if (status != AppStrings.all) {
+    if (status != AppStrings.all.tr) {
       controller.selectedStatusFilter.value = status;
     }
     if (startDate != null && endDate != null) {

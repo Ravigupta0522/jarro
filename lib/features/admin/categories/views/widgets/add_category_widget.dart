@@ -78,8 +78,8 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
                                           () => PrimaryButton(
                                             onPressed: onSave,
                                             text: isEdit
-                                                ? AppStrings.update
-                                                : AppStrings.save,
+                                                ? AppStrings.update.tr
+                                                : AppStrings.save.tr,
                                           ),
                                         ),
                                       ),
@@ -104,7 +104,7 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
 
   AppTextField nameTextfield() {
     return AppTextField(
-      titleText: AppStrings.categoryName,
+      titleText: AppStrings.categoryName.tr,
       autoFocus: true,
       keyboardType: TextInputType.text,
       textInputAction: TextInputAction.next,
@@ -112,7 +112,7 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
         FilteringTextInputFormatter.allow(RegExp('[a-zA-Z0-9 ]')),
       ],
       onEditComplete: onSave,
-      hintText: AppStrings.categoryName,
+      hintText: AppStrings.categoryName.tr,
       textEditingController: controller.categoryNameController,
     );
   }
@@ -129,14 +129,14 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
   /// 🔹 Validation
   bool validate() {
     if (controller.categoryNameController.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterCategoryname);
+      Helpers.showSnackBar(AppStrings.enterCategoryname.tr);
       return false;
     }
 
     // When editing, image is optional if there's already an existing image
     // When creating, image is required
     if (!isEdit && controller.selectedImages.isEmpty) {
-      Helpers.showSnackBar(AppStrings.selectCategoryImage);
+      Helpers.showSnackBar(AppStrings.selectCategoryImage.tr);
       return false;
     }
 
@@ -144,7 +144,7 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
     if (isEdit &&
         controller.selectedImages.isEmpty &&
         controller.existingImageUrls.isEmpty) {
-      Helpers.showSnackBar(AppStrings.selectCategoryImage);
+      Helpers.showSnackBar(AppStrings.selectCategoryImage.tr);
       return false;
     }
 
@@ -159,7 +159,7 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
         Obx(
           () => Expanded(
             child: Text(
-              isEdit ? AppStrings.updateCategory : AppStrings.addCategories,
+              isEdit ? AppStrings.updateCategory.tr : AppStrings.addCategories.tr,
               style: f22SemiboldPrimary,
             ),
           ),
@@ -169,7 +169,7 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
         //   height: 30,
         //   child: PrimaryButton(
         //     onPressed: () {},
-        //     text: AppStrings.downloadExcelSample,
+        //     text: AppStrings.downloadExcelSample.tr,
         //   ),
         // ),
         // horizontalSpace10,
@@ -178,7 +178,7 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
         //   height: 30,
         //   child: PrimaryButton(
         //     onPressed: openImportDialog,
-        //     text: AppStrings.import,
+        //     text: AppStrings.import.tr,
         //   ),
         // ),
       ],
@@ -202,7 +202,7 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
             allowedExtensions: const ["xlsx", "xls"],
             isActionButtonRequired: true,
             isFileDetailVisible: false,
-            title: AppStrings.importCategoryExcel,
+            title: AppStrings.importCategoryExcel.tr,
           ),
         ),
       ),
@@ -217,7 +217,7 @@ class AddCategoriesScreen extends GetView<CategoriesController> {
       onImagesChanged: (newImages) {
         controller.selectedImages.value = newImages;
       },
-      title: AppStrings.categoryImage,
+      title: AppStrings.categoryImage.tr,
       isSingleSelection: true,
       pickerHeight: 45,
       pickerWidth: double.infinity,

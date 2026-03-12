@@ -60,7 +60,7 @@ class AddItemButtonWidget extends StatelessWidget {
       child: PrimaryButton(
         backgroundColor: AppColors.green,
         onPressed: () => controller.onAddPressed(menuItem),
-        text: AppStrings.add,
+        text: AppStrings.add.tr,
         buttonTextStyle: textStyle,
         borderRadius: 4,
       ),

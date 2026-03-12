@@ -68,10 +68,10 @@ class CreateInvoiceButton extends GetView<AdminInvoiceController> {
                 const SizedBox(width: 8),
                 Text(
                   isLoading
-                      ? AppStrings.creating
+                      ? AppStrings.creating.tr
                       : hasInvoice
-                          ? AppStrings.invoicePreview
-                          : AppStrings.createInvoice,
+                          ? AppStrings.invoicePreview.tr
+                          : AppStrings.createInvoice.tr,
                   style: f14BoldWhite,
                 ),
               ],

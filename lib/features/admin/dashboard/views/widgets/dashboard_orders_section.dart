@@ -23,8 +23,8 @@ class DashboardOrdersSection extends GetView<DashboardController> {
             runSpacing: 16,
             children: [
               _buildCard(
-                title: AppStrings.pending,
-                subtitle: AppStrings.inKitchen,
+                title: AppStrings.pending.tr,
+                subtitle: AppStrings.inKitchen.tr,
                 icon: Icons.reorder,
                 count: counts?.pending.toString() ?? "0",
                 gradient: const LinearGradient(
@@ -36,8 +36,8 @@ class DashboardOrdersSection extends GetView<DashboardController> {
                 status: OrderStatus.pending,
               ),
               _buildCard(
-                title: AppStrings.preparing,
-                subtitle: AppStrings.beingMade,
+                title: AppStrings.preparing.tr,
+                subtitle: AppStrings.beingMade.tr,
                 icon: Icons.restaurant,
                 count: counts?.preparing.toString() ?? "0",
                 gradient: const LinearGradient(
@@ -49,8 +49,8 @@ class DashboardOrdersSection extends GetView<DashboardController> {
                 status: OrderStatus.preparing,
               ),
               _buildCard(
-                title: AppStrings.ready,
-                subtitle: AppStrings.toServe,
+                title: AppStrings.ready.tr,
+                subtitle: AppStrings.toServe.tr,
                 icon: Icons.check_circle_outline,
                 count: counts?.ready.toString() ?? "0",
                 gradient: const LinearGradient(
@@ -62,8 +62,8 @@ class DashboardOrdersSection extends GetView<DashboardController> {
                 status: OrderStatus.ready,
               ),
               _buildCard(
-                title: AppStrings.delivered,
-                subtitle: AppStrings.completed,
+                title: AppStrings.delivered.tr,
+                subtitle: AppStrings.completed.tr,
                 icon: Icons.check,
                 count: counts?.delivered.toString() ?? "0",
                 gradient: const LinearGradient(
@@ -75,8 +75,8 @@ class DashboardOrdersSection extends GetView<DashboardController> {
                 status: OrderStatus.delivered,
               ),
               _buildCard(
-                title: AppStrings.complete,
-                subtitle: AppStrings.completed,
+                title: AppStrings.complete.tr,
+                subtitle: AppStrings.completed.tr,
                 icon: Icons.check,
                 count: counts?.completed.toString() ?? "0",
                 gradient: const LinearGradient(
@@ -100,8 +100,8 @@ class DashboardOrdersSection extends GetView<DashboardController> {
             runSpacing: 16,
             children: [
               _buildCard(
-                title: AppStrings.pending,
-                subtitle: AppStrings.inKitchen,
+                title: AppStrings.pending.tr,
+                subtitle: AppStrings.inKitchen.tr,
                 icon: Icons.reorder,
                 count: counts?.pending.toString() ?? "0",
                 gradient: const LinearGradient(
@@ -114,8 +114,8 @@ class DashboardOrdersSection extends GetView<DashboardController> {
               ),
               _buildArrow(),
               _buildCard(
-                title: AppStrings.preparing,
-                subtitle: AppStrings.beingMade,
+                title: AppStrings.preparing.tr,
+                subtitle: AppStrings.beingMade.tr,
                 icon: Icons.restaurant,
                 count: counts?.preparing.toString() ?? "0",
                 gradient: const LinearGradient(
@@ -128,8 +128,8 @@ class DashboardOrdersSection extends GetView<DashboardController> {
               ),
               _buildArrow(),
               _buildCard(
-                title: AppStrings.ready,
-                subtitle: AppStrings.toServe,
+                title: AppStrings.ready.tr,
+                subtitle: AppStrings.toServe.tr,
                 icon: Icons.local_dining_outlined,
                 count: counts?.ready.toString() ?? "0",
                 gradient: const LinearGradient(
@@ -145,8 +145,8 @@ class DashboardOrdersSection extends GetView<DashboardController> {
               ),
               _buildArrow(),
               _buildCard(
-                title: AppStrings.delivered,
-                subtitle: AppStrings.completed,
+                title: AppStrings.delivered.tr,
+                subtitle: AppStrings.completed.tr,
                 icon: Icons.delivery_dining,
                 count: counts?.delivered.toString() ?? "0",
                 gradient: const LinearGradient(
@@ -162,8 +162,8 @@ class DashboardOrdersSection extends GetView<DashboardController> {
               ),
               _buildArrow(),
               _buildCard(
-                title: AppStrings.complete,
-                subtitle: AppStrings.completed,
+                title: AppStrings.complete.tr,
+                subtitle: AppStrings.completed.tr,
                 icon: Icons.check,
                 count: counts?.completed.toString() ?? "0",
                 gradient: const LinearGradient(

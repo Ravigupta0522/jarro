@@ -17,7 +17,7 @@ class MobileCartScreen extends GetView<ManualBillController> {
           return Center(
             child: EmptyStateWidget(
               imagePath: Assets.icons.emptyState.path,
-              title: AppStrings.noItemFound,
+              title: AppStrings.noItemFound.tr,
             ),
           );
         }

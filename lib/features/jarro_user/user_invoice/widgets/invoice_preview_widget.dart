@@ -10,7 +10,7 @@ class InvoicePreviewWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final restaurantName =
-        invoice.restaurant?.name ?? AppStrings.defaultRestaurantName;
+        invoice.restaurant?.name ?? AppStrings.defaultRestaurantName.tr;
     final restaurantAddress = invoice.restaurant?.address ?? '';
     final restaurantPhone = invoice.restaurant?.phone ?? '';
 
@@ -63,14 +63,14 @@ class InvoicePreviewWidget extends StatelessWidget {
             ),
             if (restaurantPhone.isNotEmpty)
               Text(
-                '${AppStrings.tel}${AppStrings.colon} $restaurantPhone',
+                '${AppStrings.tel.tr}${AppStrings.colon.tr} $restaurantPhone',
                 style: const TextStyle(fontSize: 9),
               ),
             const SizedBox(height: 8),
 
             // INVOICE Header
-            const Text(
-              AppStrings.invoiceHeader,
+            Text(
+              AppStrings.invoiceHeader.tr,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
@@ -86,11 +86,11 @@ class InvoicePreviewWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${AppStrings.keyName}${AppStrings.colon} ${invoice.customer?.name ?? AppStrings.guest}',
+                      '${AppStrings.keyName.tr}${AppStrings.colon.tr} ${invoice.customer?.name ?? AppStrings.guest.tr}',
                       style: const TextStyle(fontSize: 9),
                     ),
                     Text(
-                      'Invoice${AppStrings.colon} ${invoice.invoiceId?.substring(0, 8) ?? AppStrings.na}',
+                      'Invoice${AppStrings.colon.tr} ${invoice.invoiceId?.substring(0, 8) ?? AppStrings.na.tr}',
                       style: const TextStyle(fontSize: 9),
                     ),
                   ],
@@ -99,12 +99,12 @@ class InvoicePreviewWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      '${AppStrings.mobile}${AppStrings.colon} ${invoice.customer?.mobile ?? AppStrings.na}',
+                      '${AppStrings.mobile.tr}${AppStrings.colon.tr} ${invoice.customer?.mobile ?? AppStrings.na.tr}',
                       style: const TextStyle(fontSize: 9),
                     ),
                     Text(
                       Helpers.format(invoice.invoiceDate,
-                          pattern: AppStrings.dateTimeFormat),
+                          pattern: AppStrings.dateTimeFormat.tr),
                       style: const TextStyle(fontSize: 9),
                     ),
                   ],
@@ -122,12 +122,12 @@ class InvoicePreviewWidget extends StatelessWidget {
                   bottom: BorderSide(width: 1),
                 ),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Expanded(
                     flex: 4,
                     child: Text(
-                      AppStrings.itemUpper,
+                      AppStrings.itemUpper.tr,
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
@@ -137,7 +137,7 @@ class InvoicePreviewWidget extends StatelessWidget {
                   Expanded(
                     flex: 1,
                     child: Text(
-                      AppStrings.qtyUpper,
+                      AppStrings.qtyUpper.tr,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 10,
@@ -148,7 +148,7 @@ class InvoicePreviewWidget extends StatelessWidget {
                   Expanded(
                     flex: 2,
                     child: Text(
-                      AppStrings.rateUpper,
+                      AppStrings.rateUpper.tr,
                       textAlign: TextAlign.right,
                       style: TextStyle(
                         fontSize: 10,
@@ -159,7 +159,7 @@ class InvoicePreviewWidget extends StatelessWidget {
                   Expanded(
                     flex: 2,
                     child: Text(
-                      AppStrings.totalUpper,
+                      AppStrings.totalUpper.tr,
                       textAlign: TextAlign.right,
                       style: TextStyle(
                         fontSize: 10,
@@ -267,28 +267,28 @@ class InvoicePreviewWidget extends StatelessWidget {
               children: [
                 if ((invoice.charges?.discount ?? 0) > 0)
                   _buildChargeRowWidget(
-                    '${AppStrings.discount} ${AppStrings.colon}',
+                    '${AppStrings.discount.tr} ${AppStrings.colon.tr}',
                     '-${invoice.charges?.discount?.toStringAsFixed(2) ?? '0.00'}',
                   ),
                 _buildChargeRowWidget(
-                  '${AppStrings.subTotal} ${AppStrings.colon}',
+                  '${AppStrings.subTotal.tr} ${AppStrings.colon.tr}',
                   invoice.charges?.subTotal?.toStringAsFixed(2) ?? '0.00',
                 ),
                 ...?invoice.charges?.taxes?.map(
                   (tax) => _buildChargeRowWidget(
-                    '${tax.name} (${tax.percentage}${AppStrings.percentSymbol}) ${AppStrings.colon}',
+                    '${tax.name} (${tax.percentage}${AppStrings.percentSymbol.tr}) ${AppStrings.colon.tr}',
                     tax.amount?.toStringAsFixed(2) ?? '0.00',
                   ),
                 ),
                 if ((invoice.charges?.serviceCharge ?? 0) > 0)
                   _buildChargeRowWidget(
-                    '${AppStrings.serviceCharge} ${AppStrings.colon}',
+                    '${AppStrings.serviceCharge.tr} ${AppStrings.colon.tr}',
                     invoice.charges?.serviceCharge?.toStringAsFixed(2) ??
                         '0.00',
                   ),
                 if ((invoice.charges?.tableCharge ?? 0) > 0)
                   _buildChargeRowWidget(
-                    '${AppStrings.tableCharge} ${AppStrings.colon}',
+                    '${AppStrings.tableCharge.tr} ${AppStrings.colon.tr}',
                     invoice.charges?.tableCharge?.toStringAsFixed(2) ?? '0.00',
                   ),
               ],
@@ -306,7 +306,7 @@ class InvoicePreviewWidget extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  '${AppStrings.grandTotal} ${AppStrings.colon} ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
+                  '${AppStrings.grandTotal.tr} ${AppStrings.colon.tr} ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
@@ -317,9 +317,9 @@ class InvoicePreviewWidget extends StatelessWidget {
             const SizedBox(height: 10),
 
             // Payment Mode
-            const Center(
+            Center(
               child: Text(
-                AppStrings.paymentMode,
+                AppStrings.paymentMode.tr,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
@@ -329,16 +329,16 @@ class InvoicePreviewWidget extends StatelessWidget {
             const SizedBox(height: 4),
             Center(
               child: Text(
-                '${invoice.payment?.method?.capitalizeFirstLetter() ?? AppStrings.cash} : ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
+                '${invoice.payment?.method?.capitalizeFirstLetter() ?? AppStrings.cash.tr} : ${invoice.charges?.grandTotal?.toStringAsFixed(2) ?? '0.00'}',
                 style: const TextStyle(fontSize: 10),
               ),
             ),
             const SizedBox(height: 14),
 
             // Footer
-            const Center(
+            Center(
               child: Text(
-                AppStrings.thankYouVisitAgain,
+                AppStrings.thankYouVisitAgain.tr,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
@@ -346,9 +346,9 @@ class InvoicePreviewWidget extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            const Center(
+            Center(
               child: Text(
-                AppStrings.poweredByJarro,
+                AppStrings.poweredByJarro.tr,
                 style: TextStyle(fontSize: 9),
               ),
             ),

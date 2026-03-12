@@ -35,8 +35,8 @@ class CategoriesWidget extends GetView<CategoriesController> {
                             if (controller.categories.isEmpty) {
                               return EmptyStateWidget(
                                 imagePath: Assets.icons.emptyState.path,
-                                title: AppStrings.noCategoriesFound,
-                                subtitle: AppStrings.createFirstCategory,
+                                title: AppStrings.noCategoriesFound.tr,
+                                subtitle: AppStrings.createFirstCategory.tr,
                               );
                             } else {
                               return LayoutBuilder(
@@ -110,7 +110,7 @@ class CategoriesWidget extends GetView<CategoriesController> {
       children: [
         Expanded(
           child: AppTextField(
-            hintText: AppStrings.categoryTextfield,
+            hintText: AppStrings.categoryTextfield.tr,
             hintStyle: f14RegularLightGrey,
             suffixIcon: Icons.search,
             suffixIconColor: Colors.grey,
@@ -123,7 +123,7 @@ class CategoriesWidget extends GetView<CategoriesController> {
             controller.resetController();
             Get.to(() => const AddCategoriesScreen());
           },
-          buttonText: AppStrings.addCategories,
+          buttonText: AppStrings.addCategories.tr,
         ),
       ],
     );

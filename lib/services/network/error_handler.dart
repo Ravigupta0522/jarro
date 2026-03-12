@@ -11,7 +11,7 @@ import 'package:vfoods/core/helpers/exports.dart'; // Required for kIsWeb
 class ErrorHandler {
   static void handleError(dynamic error, {StackTrace? stackTrace}) {
     Helpers.dismissLoadingWidget();
-    String errorMessage = AppStrings.someThingWentWrong;
+    String errorMessage = AppStrings.someThingWentWrong.tr;
     print('*****************************************');
     print('❌Error Handler $error');
 
@@ -21,21 +21,21 @@ class ErrorHandler {
     if (error is DioException) {
       errorMessage = _handleDioError(error);
     } else if (!kIsWeb && error is SocketException) {
-      errorMessage = AppStrings.noInternetError;
+      errorMessage = AppStrings.noInternetError.tr;
     } else if (error is PlatformException) {
-      errorMessage = error.message ?? AppStrings.someThingWentWrong;
+      errorMessage = error.message ?? AppStrings.someThingWentWrong.tr;
     } else if (error is MissingPluginException) {
-      errorMessage = AppStrings.pluginMissingError;
+      errorMessage = AppStrings.pluginMissingError.tr;
     } else if (error is FormatException) {
-      errorMessage = AppStrings.invalidFormatError;
+      errorMessage = AppStrings.invalidFormatError.tr;
     } else if (error is AssertionError) {
       errorMessage = "Assertion failed: ${error.message}";
     } else if (error is TypeError) {
-      errorMessage = AppStrings.typeMismatchError;
+      errorMessage = AppStrings.typeMismatchError.tr;
     } else if (error is ArgumentError) {
       errorMessage = "Invalid argument: ${error.message}";
     } else {
-      errorMessage = AppStrings.unknownError;
+      errorMessage = AppStrings.unknownError.tr;
     }
     print('*****************************************');
     Helpers.showSnackBar(errorMessage);
@@ -106,15 +106,15 @@ class ErrorHandler {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.receiveTimeout:
       case DioExceptionType.sendTimeout:
-        return AppStrings.timeoutError;
+        return AppStrings.timeoutError.tr;
       case DioExceptionType.cancel:
-        return AppStrings.requestCancelled;
+        return AppStrings.requestCancelled.tr;
       case DioExceptionType.badResponse:
-        return AppStrings.badResponseError;
+        return AppStrings.badResponseError.tr;
       case DioExceptionType.connectionError:
-        return AppStrings.connectionError;
+        return AppStrings.connectionError.tr;
       default:
-        return AppStrings.someThingWentWrong;
+        return AppStrings.someThingWentWrong.tr;
     }
   }
 }

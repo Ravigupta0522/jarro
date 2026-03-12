@@ -324,7 +324,7 @@ class AdminInvoiceController extends GetxController {
   Future<Uint8List?> captureInvoiceAsImage(GlobalKey invoiceKey) async {
     try {
       Get.dialog(
-        const Center(
+        Center(
           child: Card(
             child: Padding(
               padding: EdgeInsets.all(24.0),
@@ -333,7 +333,7 @@ class AdminInvoiceController extends GetxController {
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text('Preparing invoice...'),
+                  Text(AppStrings.preparingInvoice.tr),
                 ],
               ),
             ),
@@ -390,7 +390,7 @@ class AdminInvoiceController extends GetxController {
       if (imageBytes == null) return;
 
       Get.dialog(
-        const Center(
+        Center(
           child: Card(
             child: Padding(
               padding: EdgeInsets.all(24.0),
@@ -399,7 +399,7 @@ class AdminInvoiceController extends GetxController {
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text('Sending invoice via WhatsApp...'),
+                  Text(AppStrings.sendingInvoiceViaWhatsApp.tr),
                 ],
               ),
             ),
@@ -478,7 +478,7 @@ class AdminInvoiceController extends GetxController {
   Future<Uint8List?> _generatePdfWithLoading(res.Invoice? invoice) async {
     try {
       Get.dialog(
-        const Center(
+        Center(
           child: Card(
             child: Padding(
               padding: EdgeInsets.all(24.0),
@@ -487,7 +487,7 @@ class AdminInvoiceController extends GetxController {
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text('Generating PDF...'),
+                  Text(AppStrings.generatingPdf.tr),
                 ],
               ),
             ),
@@ -548,7 +548,7 @@ class AdminInvoiceController extends GetxController {
 
       if (kIsWeb) {
         Get.dialog(
-          const Center(
+          Center(
             child: Card(
               child: Padding(
                 padding: EdgeInsets.all(24.0),
@@ -557,7 +557,7 @@ class AdminInvoiceController extends GetxController {
                   children: [
                     CircularProgressIndicator(),
                     SizedBox(height: 16),
-                    Text('Downloading...'),
+                    Text(AppStrings.downloading.tr),
                   ],
                 ),
               ),

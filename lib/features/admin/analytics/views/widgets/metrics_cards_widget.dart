@@ -31,15 +31,15 @@ class MetricsCardsWidget extends StatelessWidget {
       runSpacing: 12,
       children: [
         _buildCompactMetricCard(
-          title: AppStrings.revenue,
-          value: '${AppStrings.rupee}${_formatNumber(totalRevenue)}',
+          title: AppStrings.revenue.tr,
+          value: '${AppStrings.rupee.tr}${_formatNumber(totalRevenue)}',
           subtitle: periodText,
           change: revenueChange,
           icon: LucideIcons.indianRupee,
           gradientColors: [const Color(0xFF667EEA), const Color(0xFF764BA2)],
         ),
         _buildCompactMetricCard(
-          title: AppStrings.orders,
+          title: AppStrings.orders.tr,
           value: totalOrders.toString(),
           subtitle: periodText,
           change: ordersChange,
@@ -47,18 +47,18 @@ class MetricsCardsWidget extends StatelessWidget {
           gradientColors: [const Color(0xFF11998E), const Color(0xFF38EF7D)],
         ),
         _buildCompactMetricCard(
-          title: AppStrings.avgValue,
-          value: '${AppStrings.rupee}${avgOrderValue.toStringAsFixed(0)}',
+          title: AppStrings.avgValue.tr,
+          value: '${AppStrings.rupee.tr}${avgOrderValue.toStringAsFixed(0)}',
           subtitle: periodText,
           change: 0.0,
           icon: LucideIcons.trendingUp,
           gradientColors: [const Color(0xFFFF6B6B), const Color(0xFFFFE66D)],
         ),
         _buildCompactMetricCard(
-          title: AppStrings.topItem,
-          value: '${AppStrings.rupee}${_formatNumber(topItemRevenue)}',
+          title: AppStrings.topItem.tr,
+          value: '${AppStrings.rupee.tr}${_formatNumber(topItemRevenue)}',
           subtitle: topItemName.length > 15
-              ? '${topItemName.substring(0, 15)}${AppStrings.ellipsis}'
+              ? '${topItemName.substring(0, 15)}${AppStrings.ellipsis.tr}'
               : topItemName,
           change: 0.0,
           icon: LucideIcons.award,
@@ -139,7 +139,7 @@ class MetricsCardsWidget extends StatelessWidget {
                             ),
                             const SizedBox(width: 2),
                             Text(
-                              '${change.abs().toStringAsFixed(1)}${AppStrings.percentSymbol}',
+                              '${change.abs().toStringAsFixed(1)}${AppStrings.percentSymbol.tr}',
                               style: f11SemiboldWhite,
                             ),
                           ],
@@ -180,11 +180,11 @@ class MetricsCardsWidget extends StatelessWidget {
 
   String _formatNumber(double number) {
     if (number >= 10000000) {
-      return '${(number / 10000000).toStringAsFixed(1)}${AppStrings.cr}';
+      return '${(number / 10000000).toStringAsFixed(1)}${AppStrings.cr.tr}';
     } else if (number >= 100000) {
-      return '${(number / 100000).toStringAsFixed(1)}${AppStrings.lakh}';
+      return '${(number / 100000).toStringAsFixed(1)}${AppStrings.lakh.tr}';
     } else if (number >= 1000) {
-      return '${(number / 1000).toStringAsFixed(1)}${AppStrings.thousand}';
+      return '${(number / 1000).toStringAsFixed(1)}${AppStrings.thousand.tr}';
     }
     return number.toStringAsFixed(0);
   }

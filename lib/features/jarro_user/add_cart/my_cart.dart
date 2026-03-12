@@ -11,9 +11,9 @@ class MyCartScreen extends GetView<UserOrderController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: const UserAppBarWithDrawer(
+      appBar: UserAppBarWithDrawer(
         showBackButton: true,
-        title: AppStrings.myCart,
+        title: AppStrings.myCart.tr,
       ),
       body: cartBody(context),
       bottomNavigationBar: bottomSummary(),
@@ -67,15 +67,15 @@ class MyCartScreen extends GetView<UserOrderController> {
             repeat: true,
           ),
           const SizedBox(height: 16),
-          const Text(
-            AppStrings.yourBasketEmpty,
+          Text(
+            AppStrings.yourBasketEmpty.tr,
             style: f16BoldGrey,
           ),
           const SizedBox(height: 8),
           TextButton(
             onPressed: Get.back,
-            child: const Text(
-              AppStrings.addSomeItems,
+            child: Text(
+              AppStrings.addSomeItems.tr,
               style: f14RegularPrimary,
               textAlign: TextAlign.center,
             ),
@@ -154,7 +154,7 @@ class MyCartScreen extends GetView<UserOrderController> {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            "${AppStrings.rupeeSymbol}${menuItem.price.toStringAsFixed(2)}",
+                            "${AppStrings.rupeeSymbol.tr}${menuItem.price.toStringAsFixed(2)}",
                             style:
                                 f14BoldBlack.copyWith(color: AppColors.green),
                           ),
@@ -192,7 +192,7 @@ class MyCartScreen extends GetView<UserOrderController> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      "${AppStrings.total}: ${AppStrings.rupeeSymbol}${(menuItem.price * menuItem.quantity).toStringAsFixed(2)}",
+                      "${AppStrings.total.tr}: ${AppStrings.rupeeSymbol.tr}${(menuItem.price * menuItem.quantity).toStringAsFixed(2)}",
                       style: f12BoldBlack,
                     ),
                   ],
@@ -230,7 +230,7 @@ class MyCartScreen extends GetView<UserOrderController> {
         ),
         verticalSpace5,
         Text(
-          "${AppStrings.rupeeSymbol}${((menuItem.price) * (menuItem.quantity)).toStringAsFixed(2)}",
+          "${AppStrings.rupeeSymbol.tr}${((menuItem.price) * (menuItem.quantity)).toStringAsFixed(2)}",
           style: f15BoldBlack,
         ),
       ],
@@ -305,7 +305,7 @@ class MyCartScreen extends GetView<UserOrderController> {
             child: const Icon(Icons.add, color: AppColors.green),
           ),
           horizontalSpace5,
-          Text(AppStrings.addMoreItems,
+          Text(AppStrings.addMoreItems.tr,
               style: f14BoldBlack.copyWith(color: AppColors.green)),
         ],
       ),
@@ -321,7 +321,7 @@ class MyCartScreen extends GetView<UserOrderController> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             OutlinedActionButton(
-              label: AppStrings.addNote,
+              label: AppStrings.addNote.tr,
               icon: Icons.note_add_outlined,
               onPressed: instructionBottomSheet,
             ),
@@ -340,7 +340,7 @@ class MyCartScreen extends GetView<UserOrderController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(AppStrings.noteForRestaurant,
+              Text(AppStrings.noteForRestaurant.tr,
                   style: f14BoldBlack.copyWith(color: AppColors.black60)),
               verticalSpace5,
               Text(
@@ -383,7 +383,7 @@ class MyCartScreen extends GetView<UserOrderController> {
 
           totalCharges += chargeAmount;
           chargeWidgets.add(_buildChargeRow(
-            charge.name ?? AppStrings.charge,
+            charge.name ?? AppStrings.charge.tr,
             chargeAmount,
             isPercentage: charge.type == 'percentage',
             percentValue: charge.value?.toDouble(),
@@ -394,7 +394,7 @@ class MyCartScreen extends GetView<UserOrderController> {
 
       if (tableCharge > 0) {
         totalCharges += tableCharge;
-        chargeWidgets.add(_buildChargeRow(AppStrings.tableCharge, tableCharge));
+        chargeWidgets.add(_buildChargeRow(AppStrings.tableCharge.tr, tableCharge));
         chargeWidgets.add(verticalSpace5);
       }
 
@@ -416,8 +416,8 @@ class MyCartScreen extends GetView<UserOrderController> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(AppStrings.itemTotal, style: f14BoldBlack),
-                Text("${AppStrings.rupeeSymbol}${subtotal.toStringAsFixed(2)}",
+                Text(AppStrings.itemTotal.tr, style: f14BoldBlack),
+                Text("${AppStrings.rupeeSymbol.tr}${subtotal.toStringAsFixed(2)}",
                     style: f14BoldBlack),
               ],
             ),
@@ -432,13 +432,13 @@ class MyCartScreen extends GetView<UserOrderController> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      AppStrings.toPay,
+                    Text(
+                      AppStrings.toPay.tr,
                       style: f16BoldBlack,
                     ),
                     horizontalSpace5,
                     Text(
-                      "${AppStrings.rupeeSymbol}${totalPrice.toStringAsFixed(1)}",
+                      "${AppStrings.rupeeSymbol.tr}${totalPrice.toStringAsFixed(1)}",
                       style: f16BoldBlack.copyWith(color: AppColors.green),
                     ),
                   ],
@@ -468,7 +468,7 @@ class MyCartScreen extends GetView<UserOrderController> {
       children: [
         Text(displayLabel, style: f14RegularGrey),
         Text(
-          "${AppStrings.rupeeSymbol}${amount.toStringAsFixed(2)}",
+          "${AppStrings.rupeeSymbol.tr}${amount.toStringAsFixed(2)}",
           style: f14RegularGrey,
         ),
       ],
@@ -479,7 +479,7 @@ class MyCartScreen extends GetView<UserOrderController> {
     return RoundedButton(
       onPressed: () {
         if (controller.menuCartList.isEmpty) {
-          Helpers.showSnackBar(AppStrings.yourBasketEmpty);
+          Helpers.showSnackBar(AppStrings.yourBasketEmpty.tr);
           return;
         }
 
@@ -509,7 +509,7 @@ class MyCartScreen extends GetView<UserOrderController> {
           showUserDetailsDialog();
         }
       },
-      text: AppStrings.placeOrder,
+      text: AppStrings.placeOrder.tr,
       buttonTextStyle: f14BoldWhite,
       width: 180,
       height: 50,
@@ -530,18 +530,18 @@ class MyCartScreen extends GetView<UserOrderController> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text.rich(
+              Text.rich(
                 TextSpan(
                   children: [
-                    TextSpan(text: AppStrings.enterYour),
+                    TextSpan(text: AppStrings.enterYour.tr),
                     TextSpan(
-                      text: AppStrings.whatsAppNumber,
+                      text: AppStrings.whatsAppNumber.tr,
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: AppColors.primary),
                     ),
-                    TextSpan(text: AppStrings.toReceiveBill),
-                    TextSpan(text: AppStrings.whatsAppNumberHint),
+                    TextSpan(text: AppStrings.toReceiveBill.tr),
+                    TextSpan(text: AppStrings.whatsAppNumberHint.tr),
                   ],
                 ),
                 textAlign: TextAlign.center,
@@ -550,16 +550,16 @@ class MyCartScreen extends GetView<UserOrderController> {
               verticalSpace20,
               AppTextField(
                 textEditingController: controller.userNameController,
-                hintText: AppStrings.name,
-                titleText: AppStrings.name,
+                hintText: AppStrings.name.tr,
+                titleText: AppStrings.name.tr,
                 textCapitalization: TextCapitalization.words,
                 capitalizeFirstLetter: true,
               ),
               verticalSpace20,
               AppTextField(
                 textEditingController: controller.userMobileController,
-                hintText: AppStrings.whatsAppNumber,
-                titleText: AppStrings.whatsAppNumber,
+                hintText: AppStrings.whatsAppNumber.tr,
+                titleText: AppStrings.whatsAppNumber.tr,
                 keyboardType: TextInputType.phone,
                 textMaxLength: 10,
               ),
@@ -578,7 +578,7 @@ class MyCartScreen extends GetView<UserOrderController> {
                           // ✅ Don't call Get.back() here - placeOrder() handles dialog dismissal
                           controller.placeOrder();
                         },
-                        text: AppStrings.confirm,
+                        text: AppStrings.confirm.tr,
                       ),
                     ),
                   ),
@@ -603,12 +603,12 @@ class MyCartScreen extends GetView<UserOrderController> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(AppStrings.addInstructions, style: f18BoldBlack),
+            Text(AppStrings.addInstructions.tr, style: f18BoldBlack),
             verticalSpace10,
             AppTextField(
               textEditingController: controller.instructionCntr,
-              hintText: AppStrings.writeInstructions,
-              titleText: AppStrings.instructions,
+              hintText: AppStrings.writeInstructions.tr,
+              titleText: AppStrings.instructions.tr,
               maxLines: 5,
             ),
             verticalSpace20,
@@ -617,7 +617,7 @@ class MyCartScreen extends GetView<UserOrderController> {
                 Expanded(
                   child: OutlinedPrimaryButton(
                     borderColor: AppColors.green,
-                    text: AppStrings.clear,
+                    text: AppStrings.clear.tr,
                     onPressed: () {
                       controller.instructionCntr.clear();
                       controller.updateUI.toggle();
@@ -629,7 +629,7 @@ class MyCartScreen extends GetView<UserOrderController> {
                 Expanded(
                   child: PrimaryButton(
                     backgroundColor: AppColors.green,
-                    text: AppStrings.save,
+                    text: AppStrings.save.tr,
                     onPressed: () {
                       Get.back();
                       controller.updateUI.toggle();

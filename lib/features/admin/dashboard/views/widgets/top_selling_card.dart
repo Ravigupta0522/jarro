@@ -82,7 +82,7 @@ class TopSellingCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        AppStrings.topSellingItems,
+                        AppStrings.topSellingItems.tr,
                         style: f16BoldBlack.copyWith(
                           fontSize: 19,
                           fontWeight: FontWeight.w800,
@@ -91,7 +91,7 @@ class TopSellingCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        AppStrings.bestPerformers,
+                        AppStrings.bestPerformers.tr,
                         style: f12RegularGrey.copyWith(
                           color: AppColors.textSecondary,
                           fontSize: 13,
@@ -114,7 +114,7 @@ class TopSellingCard extends StatelessWidget {
                     Icon(Icons.eco_outlined,
                         size: 48, color: Colors.grey.withOpacity(0.3)),
                     verticalSpace12,
-                    Text(AppStrings.noSalesData,
+                    Text(AppStrings.noSalesData.tr,
                         style: f14RegularGrey.copyWith(
                             color: AppColors.textSecondary)),
                   ],
@@ -203,7 +203,7 @@ class TopSellingCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              item.itemName ?? AppStrings.unknown,
+                              item.itemName ?? AppStrings.unknown.tr,
                               style: f14BoldBlack.copyWith(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,
@@ -213,7 +213,7 @@ class TopSellingCard extends StatelessWidget {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              "${item.totalQuantity} ${AppStrings.sold}",
+                              "${item.totalQuantity} ${AppStrings.sold.tr}",
                               style: f12RegularGrey.copyWith(
                                 fontSize: 13,
                                 color: AppColors.textSecondary,
@@ -223,7 +223,7 @@ class TopSellingCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        "${AppStrings.rupeeSymbol}${(item.totalRevenue ?? 0).toStringAsFixed(0)}",
+                        "${AppStrings.rupeeSymbol.tr}${(item.totalRevenue ?? 0).toStringAsFixed(0)}",
                         style: f14BoldBlack.copyWith(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,

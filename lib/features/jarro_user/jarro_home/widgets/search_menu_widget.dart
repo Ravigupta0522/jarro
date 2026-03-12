@@ -11,9 +11,9 @@ class SearchMenuScreen extends GetView<UserOrderController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: const UserAppBarWithDrawer(
+      appBar: UserAppBarWithDrawer(
         showBackButton: true,
-        title: AppStrings.searchMenu,
+        title: AppStrings.searchMenu.tr,
       ),
       body: AnimatedShimmer(
         isLoading: controller.loading.value,
@@ -43,8 +43,8 @@ class SearchMenuScreen extends GetView<UserOrderController> {
           return Center(
               child: EmptyStateWidget(
             imagePath: Assets.icons.emptyMenu.path,
-            title: AppStrings.noMenuItemFound,
-            subtitle: AppStrings.tryChangingCategory,
+            title: AppStrings.noMenuItemFound.tr,
+            subtitle: AppStrings.tryChangingCategory.tr,
           ));
         }
         return ListView.builder(
@@ -68,7 +68,7 @@ class SearchMenuScreen extends GetView<UserOrderController> {
 
             if (controller.selectedCategoryId.value.isNotEmpty) ...[
               FilterChipButton(
-                label: AppStrings.clear,
+                label: AppStrings.clear.tr,
                 icon: Icons.close,
                 selected: false,
                 onTap: () => controller.clearFilter(),
@@ -105,7 +105,7 @@ class SearchMenuScreen extends GetView<UserOrderController> {
   AppTextField searchBar() {
     return AppTextField(
       textEditingController: controller.searchController,
-      hintText: AppStrings.searchMenu,
+      hintText: AppStrings.searchMenu.tr,
       hintStyle: f14BoldGrey.copyWith(color: AppColors.grey600),
       suffixIcon: Icons.search,
       suffixIconColor: AppColors.grey,
@@ -145,13 +145,13 @@ void showFilterBottomSheet(BuildContext context) {
                       borderRadius: BorderRadius.circular(100),
                     ),
                   ),
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
                     child: Row(
                       children: [
                         Expanded(
                           child: Text(
-                            AppStrings.filtersAndSorting,
+                            AppStrings.filtersAndSorting.tr,
                             style: TextStyle(
                                 fontSize: 22, fontWeight: FontWeight.w700),
                           ),
@@ -176,10 +176,10 @@ void showFilterBottomSheet(BuildContext context) {
                           child: ListView(
                             padding: const EdgeInsets.symmetric(vertical: 20),
                             children: [
-                              _railItem(true, Icons.sort, AppStrings.sortBy),
-                              _railItem(false, Icons.star, AppStrings.rating),
+                              _railItem(true, Icons.sort, AppStrings.sortBy.tr),
+                              _railItem(false, Icons.star, AppStrings.rating.tr),
                               _railItem(
-                                  false, Icons.local_offer, AppStrings.offers),
+                                  false, Icons.local_offer, AppStrings.offers.tr),
                             ],
                           ),
                         ),
@@ -196,7 +196,7 @@ void showFilterBottomSheet(BuildContext context) {
                                         CrossAxisAlignment.start,
                                     children: [
                                       _sectionTitle(
-                                          AppStrings.restaurantRating),
+                                          AppStrings.restaurantRating.tr),
                                       const SizedBox(height: 12),
                                       Row(
                                         children: [
@@ -241,14 +241,14 @@ void showFilterBottomSheet(BuildContext context) {
                       children: [
                         TextButton(
                             onPressed: () => Navigator.pop(ctx),
-                            child: const Text(
-                              AppStrings.close,
+                            child: Text(
+                              AppStrings.close.tr,
                               style: f16BoldBlack,
                             )),
                         horizontalSpace12,
                         Expanded(
                           child: PrimaryButton(
-                              onPressed: () {}, text: AppStrings.showResults),
+                              onPressed: () {}, text: AppStrings.showResults.tr),
                         ),
                       ],
                     ),

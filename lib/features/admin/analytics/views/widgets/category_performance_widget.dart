@@ -29,12 +29,12 @@ class CategoryPerformanceWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(LucideIcons.barChart3, size: 16, color: AppColors.primary),
               SizedBox(width: 8),
               Text(
-                AppStrings.categoryPerformance,
+                AppStrings.categoryPerformance.tr,
                 style: f14BoldBlack,
               ),
             ],
@@ -56,14 +56,14 @@ class CategoryPerformanceWidget extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      category.categoryName ?? AppStrings.unknown,
+                      category.categoryName ?? AppStrings.unknown.tr,
                       style: f12SemiboldBlack,
                     ),
                   ),
                   Row(
                     children: [
-                      const Text(
-                        '${AppStrings.sold}: ',
+                      Text(
+                        '${AppStrings.sold.tr}: ',
                         style: f10SemiboldGrey,
                       ),
                       Container(
@@ -83,8 +83,8 @@ class CategoryPerformanceWidget extends StatelessWidget {
                   const SizedBox(width: 8),
                   Row(
                     children: [
-                      const Text(
-                        '${AppStrings.revenue}: ',
+                      Text(
+                        '${AppStrings.revenue.tr}: ',
                         style: f10SemiboldGrey,
                       ),
                       Text(

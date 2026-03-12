@@ -19,7 +19,7 @@ class MenuCardImageWidget extends StatelessWidget {
         child: Image.network(
           item.imageUrls?.isNotEmpty == true
               ? item.imageUrls!.first
-              : AppStrings.foodImageUrl,
+              : AppStrings.foodImageUrl.tr,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {
             return Container(

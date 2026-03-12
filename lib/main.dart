@@ -57,7 +57,7 @@ class MyApp extends StatelessWidget {
       translations: AppTranslations(),
       locale: Locale(languageCode, languageCode == 'hi' ? 'IN' : 'US'),
       fallbackLocale: const Locale('en', 'US'),
-      title: 'Jarro Admin',
+      title: AppStrings.appName.tr,
       home: const SplashScreen(),
       initialBinding: BindingsBuilder(() {
         Get.put(AuthController(), permanent: true);

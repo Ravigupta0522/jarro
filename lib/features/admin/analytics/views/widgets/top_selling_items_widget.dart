@@ -32,23 +32,23 @@ class TopSellingItemsWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(LucideIcons.trophy, size: 16, color: Color(0xFFFFD700)),
               SizedBox(width: 8),
               Text(
-                AppStrings.topSellingItems,
+                AppStrings.topSellingItems.tr,
                 style: f14BoldBlack,
               ),
             ],
           ),
           const SizedBox(height: 12),
           if (displayItems.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 20),
               child: Center(
                 child: Text(
-                  AppStrings.noItemsSoldYet,
+                  AppStrings.noItemsSoldYet.tr,
                   style: f12RegularGrey,
                 ),
               ),
@@ -59,7 +59,7 @@ class TopSellingItemsWidget extends StatelessWidget {
               final item = entry.value;
               return _buildTopItemRow(
                 rank: index + 1,
-                name: item.itemName ?? AppStrings.unknown,
+                name: item.itemName ?? AppStrings.unknown.tr,
                 quantity: item.totalQuantity ?? 0,
                 revenue: (item.totalRevenue ?? 0).toDouble(),
               );
@@ -126,8 +126,8 @@ class TopSellingItemsWidget extends StatelessWidget {
           const SizedBox(width: 8),
           Row(
             children: [
-              const Text(
-                '${AppStrings.qty}: ',
+              Text(
+                '${AppStrings.qty.tr}: ',
                 style: f10SemiboldGrey,
               ),
               Container(

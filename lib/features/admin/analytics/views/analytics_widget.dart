@@ -39,11 +39,11 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
             ? (dashboard!.topItems!.first.totalRevenue ?? 0).toDouble()
             : 0.0;
         final topItemName = (dashboard?.topItems?.isNotEmpty ?? false)
-            ? (dashboard!.topItems!.first.itemName ?? AppStrings.notAvailable)
-            : AppStrings.notAvailable;
+            ? (dashboard!.topItems!.first.itemName ?? AppStrings.notAvailable.tr)
+            : AppStrings.notAvailable.tr;
 
         // Format period for display
-        String periodText = AppStrings.thisPeriod;
+        String periodText = AppStrings.thisPeriod.tr;
         if (period?.start != null && period?.end != null) {
           final start = period!.start!;
           final end = period.end!;
@@ -54,11 +54,11 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
               start.month == now.month &&
               start.day == 1 &&
               end.month == now.month) {
-            periodText = AppStrings.thisMonth;
+            periodText = AppStrings.thisMonth.tr;
           } else if (start.year == now.year &&
               start.month == 1 &&
               end.month == 12) {
-            periodText = AppStrings.thisYear;
+            periodText = AppStrings.thisYear.tr;
           } else {
             periodText =
                 '${start.day}/${start.month} - ${end.day}/${end.month}';
@@ -100,10 +100,10 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                         const SizedBox(height: 16),
 
                         // Section: Time-based Trends
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.only(bottom: 12),
                           child: Text(
-                            AppStrings.timeBasedTrends,
+                            AppStrings.timeBasedTrends.tr,
                             style: f16BoldBlack,
                           ),
                         ),
@@ -181,10 +181,10 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                         const SizedBox(height: 16),
 
                         // Section: Menu Performance
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.only(bottom: 12),
                           child: Text(
-                            AppStrings.menuPerformance,
+                            AppStrings.menuPerformance.tr,
                             style: f16BoldBlack,
                           ),
                         ),
@@ -253,10 +253,10 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                         const SizedBox(height: 16),
 
                         // Section: Payment & Financial Insights
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.only(bottom: 12),
                           child: Text(
-                            AppStrings.paymentFinancialInsights,
+                            AppStrings.paymentFinancialInsights.tr,
                             style: f16BoldBlack,
                           ),
                         ),
@@ -282,10 +282,10 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
                         const SizedBox(height: 16),
 
                         // Section: Business Hours Analysis
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.only(bottom: 12),
                           child: Text(
-                            AppStrings.businessHoursAnalysis,
+                            AppStrings.businessHoursAnalysis.tr,
                             style: f16BoldBlack,
                           ),
                         ),
@@ -377,25 +377,25 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
       children: [
         // Order Status
         DistributionCardWidget(
-          title: AppStrings.orderStatus,
+          title: AppStrings.orderStatus.tr,
           icon: LucideIcons.pieChart,
           items: statusDistribution.map((e) {
             return {
-              AppStrings.keyLabel: _formatStatus(e.id ?? ''),
-              AppStrings.keyValue: e.count ?? 0,
-              AppStrings.keyColor: _getStatusColor(e.id ?? ''),
+              AppStrings.keyLabel.tr: _formatStatus(e.id ?? ''),
+              AppStrings.keyValue.tr: e.count ?? 0,
+              AppStrings.keyColor.tr: _getStatusColor(e.id ?? ''),
             };
           }).toList(),
         ),
         // Payment Status
         DistributionCardWidget(
-          title: AppStrings.paymentStatus,
+          title: AppStrings.paymentStatus.tr,
           icon: LucideIcons.creditCard,
           items: paymentStatus.map((e) {
             return {
-              AppStrings.keyLabel: _formatStatus(e.id ?? ''),
-              AppStrings.keyValue: e.count ?? 0,
-              AppStrings.keyColor: _getPaymentColor(e.id ?? ''),
+              AppStrings.keyLabel.tr: _formatStatus(e.id ?? ''),
+              AppStrings.keyValue.tr: e.count ?? 0,
+              AppStrings.keyColor.tr: _getPaymentColor(e.id ?? ''),
             };
           }).toList(),
         ),
@@ -412,11 +412,11 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
   // 🎨 Helper Methods
   String _formatNumber(double number) {
     if (number >= 10000000) {
-      return '${(number / 10000000).toStringAsFixed(1)}${AppStrings.cr}';
+      return '${(number / 10000000).toStringAsFixed(1)}${AppStrings.cr.tr}';
     } else if (number >= 100000) {
-      return '${(number / 100000).toStringAsFixed(1)}${AppStrings.lakh}';
+      return '${(number / 100000).toStringAsFixed(1)}${AppStrings.lakh.tr}';
     } else if (number >= 1000) {
-      return '${(number / 1000).toStringAsFixed(1)}${AppStrings.thousand}';
+      return '${(number / 1000).toStringAsFixed(1)}${AppStrings.thousand.tr}';
     }
     return number.toStringAsFixed(0);
   }
@@ -425,10 +425,10 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
     final formatted = status
         .split('_')
         .map((word) => word[0].toUpperCase() + word.substring(1))
-        .join(AppStrings.space);
+        .join(AppStrings.space.tr);
     // Shorten common statuses
-    if (formatted == AppStrings.preparing) return AppStrings.prep;
-    if (formatted == AppStrings.completed) return AppStrings.done;
+    if (formatted == AppStrings.preparing.tr) return AppStrings.prep.tr;
+    if (formatted == AppStrings.completed.tr) return AppStrings.done.tr;
     return formatted;
   }
 

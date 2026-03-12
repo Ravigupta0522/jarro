@@ -59,7 +59,7 @@ class UserHeaderWidget extends GetWidget<DashboardController> {
                 },
                 color: AppColors.primary,
                 icon: const Icon(Icons.receipt_long),
-                tooltip: 'Invoices',
+                tooltip: AppStrings.invoices.tr,
               ),
               const _CartIconWithBadge(),
             ],
@@ -76,17 +76,17 @@ void showUserDetailsDialogForInvoice(UserInvoiceController controller) {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text.rich(
+          Text.rich(
             TextSpan(
               children: [
-                TextSpan(text: AppStrings.enterYour),
+                TextSpan(text: AppStrings.enterYour.tr),
                 TextSpan(
-                  text: AppStrings.whatsAppNumber,
+                  text: AppStrings.whatsAppNumber.tr,
                   style: TextStyle(
                       fontWeight: FontWeight.bold, color: AppColors.primary),
                 ),
-                TextSpan(text: AppStrings.toReceiveBill),
-                TextSpan(text: AppStrings.whatsAppNumberHint),
+                TextSpan(text: AppStrings.toReceiveBill.tr),
+                TextSpan(text: AppStrings.whatsAppNumberHint.tr),
               ],
             ),
             textAlign: TextAlign.center,
@@ -95,15 +95,15 @@ void showUserDetailsDialogForInvoice(UserInvoiceController controller) {
           verticalSpace20,
           AppTextField(
             textEditingController: controller.userNameController,
-            hintText: AppStrings.name,
-            titleText: AppStrings.name,
+            hintText: AppStrings.name.tr,
+            titleText: AppStrings.name.tr,
             textCapitalization: TextCapitalization.words,
           ),
           verticalSpace20,
           AppTextField(
             textEditingController: controller.userMobileController,
-            hintText: AppStrings.whatsAppNumber,
-            titleText: AppStrings.whatsAppNumber,
+            hintText: AppStrings.whatsAppNumber.tr,
+            titleText: AppStrings.whatsAppNumber.tr,
             keyboardType: TextInputType.phone,
             textMaxLength: 10,
           ),
@@ -132,7 +132,7 @@ void showUserDetailsDialogForInvoice(UserInvoiceController controller) {
                       Get.to(() => const UserInvoiceScreen(),
                           binding: BindingsBuilder.put(() => controller));
                     },
-                    text: AppStrings.confirm,
+                    text: AppStrings.confirm.tr,
                   ),
                 ),
               ),
@@ -163,9 +163,9 @@ void showUserDetailsDialog({
             Text.rich(
               TextSpan(
                 children: [
-                  const TextSpan(text: AppStrings.enterYour),
-                  const TextSpan(
-                    text: AppStrings.whatsAppNumber,
+                  TextSpan(text: AppStrings.enterYour.tr),
+                  TextSpan(
+                    text: AppStrings.whatsAppNumber.tr,
                     style: TextStyle(
                         fontWeight: FontWeight.bold, color: AppColors.primary),
                   ),
@@ -178,15 +178,15 @@ void showUserDetailsDialog({
             verticalSpace20,
             AppTextField(
               textEditingController: nameController,
-              hintText: AppStrings.name,
-              titleText: AppStrings.name,
+              hintText: AppStrings.name.tr,
+              titleText: AppStrings.name.tr,
               textCapitalization: TextCapitalization.words,
             ),
             verticalSpace20,
             AppTextField(
               textEditingController: mobileController,
-              hintText: AppStrings.whatsAppNumber,
-              titleText: AppStrings.whatsAppNumber,
+              hintText: AppStrings.whatsAppNumber.tr,
+              titleText: AppStrings.whatsAppNumber.tr,
               keyboardType: TextInputType.phone,
               textMaxLength: 10,
             ),
@@ -202,14 +202,12 @@ void showUserDetailsDialog({
                         final mobile = mobileController.text.trim();
 
                         if (name.isEmpty || mobile.isEmpty) {
-                          Helpers.showSnackBar(
-                              'Please enter both name and mobile number');
+                          Helpers.showSnackBar(AppStrings.pleaseBothNameMob.tr);
                           return;
                         }
 
                         if (mobile.length != 10) {
-                          Helpers.showSnackBar(
-                              'Please enter a valid 10-digit mobile number');
+                          Helpers.showSnackBar(AppStrings.pleaseValidMobile.tr);
                           return;
                         }
 
@@ -221,7 +219,7 @@ void showUserDetailsDialog({
                         // Call the confirm callback
                         onConfirm(name, mobile);
                       },
-                      text: AppStrings.confirm,
+                      text: AppStrings.confirm.tr,
                     ),
                   ),
                 ),

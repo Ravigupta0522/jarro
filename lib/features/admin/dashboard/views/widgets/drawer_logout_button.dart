@@ -11,7 +11,7 @@ class DrawerLogoutButton extends StatelessWidget {
         onPressed: () {
           AuthController().logOut();
         },
-        text: "   ${AppStrings.logout}",
+        text: "   ${AppStrings.logout.tr}",
         buttonTextStyle: f16BoldWhite,
         height: 50,
         backgroundColor: AppColors.green,

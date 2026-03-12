@@ -25,7 +25,7 @@ class Helpers {
   static showSnackBar(String message, {int duration = 3}) {
     Get.rawSnackbar(
       duration: Duration(seconds: duration),
-      message: message.isNotEmpty ? message : AppStrings.someThingWentWrong,
+      message: message.isNotEmpty ? message : AppStrings.someThingWentWrong.tr,
       snackPosition: isDesktop ? SnackPosition.TOP : SnackPosition.BOTTOM,
       maxWidth: isDesktop ? width * .5 : width,
       mainButton: InkWell(

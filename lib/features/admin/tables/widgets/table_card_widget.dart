@@ -101,18 +101,18 @@ class TableCardWidget extends GetWidget<TablesController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildInfoRow(
-              Icons.people, "${AppStrings.capacity} ${latestTable.capacity}"),
+              Icons.people, "${AppStrings.capacity.tr} ${latestTable.capacity}"),
           verticalSpace8,
           _buildInfoRow(
             Icons.location_on,
-            "${AppStrings.location} ${latestTable.location ?? AppStrings.na}",
+            "${AppStrings.location.tr} ${latestTable.location ?? AppStrings.na.tr}",
           ),
           if (latestTable.pricePerHour != null &&
               latestTable.pricePerHour! > 0) ...[
             verticalSpace8,
             _buildInfoRow(
               Icons.currency_rupee,
-              "${AppStrings.rupeeSymbol}${latestTable.pricePerHour}/hr",
+              "${AppStrings.rupeeSymbol.tr}${latestTable.pricePerHour}/hr",
             ),
           ],
           if (latestTable.amenities != null &&
@@ -214,9 +214,9 @@ class TableCardWidget extends GetWidget<TablesController> {
   void _showDeleteConfirmation() {
     Get.dialog(
       ConfirmationDialog(
-        title: AppStrings.deleteTable,
+        title: AppStrings.deleteTable.tr,
         message:
-            '${AppStrings.areYouSureYouWantToDeleteTable} ${table.tableNumber}?',
+            '${AppStrings.areYouSureYouWantToDeleteTable.tr} ${table.tableNumber}?',
         onConfirm: () {
           controller.deleteTable(table);
           Get.back();
@@ -238,7 +238,7 @@ class TableCardWidget extends GetWidget<TablesController> {
         ) ??
         table;
 
-    final qrData = latestTable.qrCodeUrl ?? AppStrings.noQrCodeUrlAvailable;
+    final qrData = latestTable.qrCodeUrl ?? AppStrings.noQrCodeUrlAvailable.tr;
 
     Get.dialog(
       Obx(() {
@@ -323,7 +323,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                               // -------- Restaurant Name --------
                               Text(
                                 restaurant.name?.toTitleCase ??
-                                    AppStrings.restaurant,
+                                    AppStrings.restaurant.tr,
                                 style: f18BoldWhite.copyWith(
                                   fontSize: isMobile ? 18 : 20,
                                   fontWeight: FontWeight.w600,
@@ -356,7 +356,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                                     const SizedBox(width: 6),
                                     Text(
                                       latestTable.tableNumber ??
-                                          AppStrings.table,
+                                          AppStrings.table.tr,
                                       style: f18BoldWhite.copyWith(
                                         fontSize: isMobile ? 16 : 18,
                                         fontWeight: FontWeight.bold,
@@ -392,12 +392,12 @@ class TableCardWidget extends GetWidget<TablesController> {
 
                               // -------- Footer Text --------
                               Text(
-                                AppStrings.scanToExperience,
+                                AppStrings.scanToExperience.tr,
                                 style: isMobile ? f16BoldWhite : f18BoldWhite,
                               ),
                               verticalSpace5,
                               Text(
-                                AppStrings.scanToExperienceMessage,
+                                AppStrings.scanToExperienceMessage.tr,
                                 textAlign: TextAlign.center,
                                 style: isMobile
                                     ? f12RegularWhite
@@ -405,7 +405,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                               ),
                               verticalSpace12,
                               Text(
-                                AppStrings.jarroMessage,
+                                AppStrings.jarroMessage.tr,
                                 style: isMobile ? f12BoldWhite : f14BoldWhite,
                               ),
                             ],
@@ -587,8 +587,8 @@ class TableCardWidget extends GetWidget<TablesController> {
             mainAxisSize: MainAxisSize.min,
             children: [
               // Title
-              const Text(
-                AppStrings.customGradient,
+              Text(
+                AppStrings.customGradient.tr,
                 style: f20BoldBlack,
                 textAlign: TextAlign.center,
               ),
@@ -617,7 +617,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                             ),
                             child: Column(
                               children: [
-                                const Text(AppStrings.topColor,
+                                Text(AppStrings.topColor.tr,
                                     style: f14BoldBlack),
                                 verticalSpace8,
                                 CircleAvatar(
@@ -649,7 +649,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                             ),
                             child: Column(
                               children: [
-                                const Text(AppStrings.bottomColor,
+                                Text(AppStrings.bottomColor.tr,
                                     style: f14BoldBlack),
                                 verticalSpace8,
                                 CircleAvatar(
@@ -703,7 +703,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                         ),
                         foregroundColor: AppColors.black,
                       ),
-                      child: const Text(AppStrings.cancel, style: f14BoldBlack),
+                      child: Text(AppStrings.cancel.tr, style: f14BoldBlack),
                     ),
                   ),
                   horizontalSpace12,
@@ -724,7 +724,7 @@ class TableCardWidget extends GetWidget<TablesController> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text(AppStrings.applyGradient,
+                      child: Text(AppStrings.applyGradient.tr,
                           style: f14BoldWhite),
                     ),
                   ),

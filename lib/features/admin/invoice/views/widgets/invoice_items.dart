@@ -31,24 +31,24 @@ class CreateInvoiceItems extends GetView<AdminInvoiceController> {
           topRight: Radius.circular(12),
         ),
       ),
-      child: const Row(
+      child: Row(
         children: [
           Expanded(
             flex: 3,
-            child: Text(AppStrings.menuItems, style: f14BoldBlack),
+            child: Text(AppStrings.menuItems.tr, style: f14BoldBlack),
           ),
           Expanded(
             flex: 2,
-            child: Text(AppStrings.variants, style: f14BoldBlack),
+            child: Text(AppStrings.variants.tr, style: f14BoldBlack),
           ),
           Expanded(
             flex: 1,
-            child: Text(AppStrings.qty,
+            child: Text(AppStrings.qty.tr,
                 style: f14BoldBlack, textAlign: TextAlign.center),
           ),
           Expanded(
             flex: 2,
-            child: Text(AppStrings.price,
+            child: Text(AppStrings.price.tr,
                 style: f14BoldBlack, textAlign: TextAlign.right),
           ),
         ],
@@ -102,7 +102,7 @@ class CreateInvoiceItems extends GetView<AdminInvoiceController> {
               Expanded(
                 flex: 2,
                 child: Text(
-                  '${AppStrings.rupee}$price',
+                  '${AppStrings.rupee.tr}$price',
                   textAlign: TextAlign.right,
                   style: f14RegularBlack,
                 ),

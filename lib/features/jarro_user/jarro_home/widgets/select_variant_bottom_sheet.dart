@@ -66,8 +66,8 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
                                   variant.label!.isNotEmpty &&
                                   variant.quantityDesc != null &&
                                   variant.quantityDesc!.isNotEmpty) ...[
-                                const TextSpan(
-                                  text: " ${AppStrings.slash} ",
+                                TextSpan(
+                                  text: " ${AppStrings.slash.tr} ",
                                   style: TextStyle(color: Colors.black),
                                 ),
                                 TextSpan(
@@ -81,7 +81,7 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
                           ),
                         )),
                         Text(
-                            "${AppStrings.rupeeSymbol} ${variant.price!.toStringAsFixed(0)}",
+                            "${AppStrings.rupeeSymbol.tr} ${variant.price!.toStringAsFixed(0)}",
                             style: f15BoldBlack),
                         Radio<MenuVariants>(
                           value: variant,
@@ -113,7 +113,7 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
         Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            isCartUpdate ? AppStrings.changeVariant : AppStrings.keyQuantity,
+            isCartUpdate ? AppStrings.changeVariant.tr : AppStrings.keyQuantity.tr,
             style: f16BoldBlack,
           ),
         ),
@@ -121,8 +121,8 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Text(
             isCartUpdate
-                ? AppStrings.selectADifferentVariant
-                : AppStrings.selectAny1,
+                ? AppStrings.selectADifferentVariant.tr
+                : AppStrings.selectAny1.tr,
             style: f13RegularGrey,
           ),
         ),

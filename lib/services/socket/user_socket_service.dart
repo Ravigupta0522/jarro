@@ -246,7 +246,7 @@ class UserSocketService extends GetxService {
         PaymentStatusDialog.show(
           status: 'verified',
           message: data['message'] ??
-              'Your payment has been verified and invoice generated!',
+              AppStrings.paymentVerifiedAndInvoiceGenerated.tr,
           invoiceId: data['invoiceId'],
         );
         break;
@@ -280,10 +280,10 @@ class UserSocketService extends GetxService {
             children: [
               const Icon(Icons.cancel, color: AppColors.red, size: 28),
               horizontalSpace8,
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Order Cancelled',
-                  style: TextStyle(fontSize: 18),
+                  AppStrings.orderCancelled.tr,
+                  style: const TextStyle(fontSize: 18),
                 ),
               ),
             ],
@@ -318,7 +318,7 @@ class UserSocketService extends GetxService {
                 backgroundColor: AppColors.primary,
                 foregroundColor: AppColors.white,
               ),
-              child: const Text('OK'),
+              child: Text(AppStrings.ok.tr),
             ),
           ],
         ),

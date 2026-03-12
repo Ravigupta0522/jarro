@@ -48,7 +48,7 @@ class UserAppBarWithDrawer extends StatelessWidget
               ),
             )
           : Text(
-              AppStrings.appName,
+              AppStrings.appName.tr,
               style: TextStyle(
                 fontFamily: GoogleFonts.dmSans().fontFamily,
                 fontSize: 28,

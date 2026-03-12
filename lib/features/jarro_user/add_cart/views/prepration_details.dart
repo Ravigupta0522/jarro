@@ -26,7 +26,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
         appBar: appBar(),
         body: Obx(() {
           if (controller.orderHistory.isEmpty) {
-            return const Center(child: Text(AppStrings.noOrdersFound));
+            return Center(child: Text(AppStrings.noOrdersFound.tr));
           }
 
           return SingleChildScrollView(
@@ -138,7 +138,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             children: [
               Expanded(
                 child: Text(
-                  "#${order.orderNumber ?? AppStrings.na}",
+                  "#${order.orderNumber ?? AppStrings.na.tr}",
                   style: f16BoldBlack.copyWith(color: AppColors.primary),
                 ),
               ),
@@ -169,14 +169,14 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                AppStrings.orderTotal,
+                AppStrings.orderTotal.tr,
                 style: f16BoldBlack.copyWith(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               Text(
-                "${AppStrings.rupeeSymbol}${orderTotal.toStringAsFixed(1)}",
+                "${AppStrings.rupeeSymbol.tr}${orderTotal.toStringAsFixed(1)}",
                 style: f18BoldBlack.copyWith(
                   color: AppColors.green,
                   fontWeight: FontWeight.w700,
@@ -200,7 +200,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(AppStrings.orderedItems, style: f15BoldBlack),
+        Text(AppStrings.orderedItems.tr, style: f15BoldBlack),
         verticalSpace12,
         ListView.separated(
           shrinkWrap: true,
@@ -241,7 +241,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
                       ),
                       verticalSpace5,
                       Text(
-                        "${AppStrings.quantity}: $quantity / ${item.variantLabel?.capitalizeFirstLetter() ?? ""}",
+                        "${AppStrings.quantity.tr}: $quantity / ${item.variantLabel?.capitalizeFirstLetter() ?? ""}",
                         style: f14RegularGrey.copyWith(
                           fontWeight: FontWeight.w500,
                         ),
@@ -266,7 +266,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
                   ),
                 ),
                 Text(
-                  "${AppStrings.rupeeSymbol}$totalPrice ${AppStrings.per}",
+                  "${AppStrings.rupeeSymbol.tr}$totalPrice ${AppStrings.per.tr}",
                   style: f16BoldBlack.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -314,7 +314,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
                 horizontalSpace10,
                 Expanded(
                   child: Text(
-                    AppStrings.addMoreItems,
+                    AppStrings.addMoreItems.tr,
                     style: f16BoldBlack.copyWith(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w600,
@@ -336,9 +336,9 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
           children: [
             const Icon(Icons.info_outline, size: 18, color: Colors.grey),
             horizontalSpace8,
-            const Expanded(
+            Expanded(
               child: Text(
-                AppStrings.addMoreItemsInfo,
+                AppStrings.addMoreItemsInfo.tr,
                 style: f14RegularGrey,
               ),
             ),
@@ -353,7 +353,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
       elevation: 0,
       backgroundColor: AppColors.green,
       foregroundColor: AppColors.white,
-      title: const Text(AppStrings.preprationDetails, style: f16BoldWhite),
+      title: Text(AppStrings.preprationDetails.tr, style: f16BoldWhite),
     );
   }
 
@@ -438,7 +438,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
           // Aggregate named charges (tax, service charge, etc)
           if (charges.appliedCharges != null) {
             for (var charge in charges.appliedCharges!) {
-              final name = charge.name ?? AppStrings.charge;
+              final name = charge.name ?? AppStrings.charge.tr;
               final amount = charge.amount ?? 0;
               aggregatedCharges[name] = (aggregatedCharges[name] ?? 0) + amount;
             }
@@ -455,8 +455,8 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
       child: Column(
         children: [
           // Sub total
-          buildPriceRow(AppStrings.subTotal,
-              '${AppStrings.rupeeSymbol}${totalSubTotal.toStringAsFixed(2)}'),
+          buildPriceRow(AppStrings.subTotal.tr,
+              '${AppStrings.rupeeSymbol.tr}${totalSubTotal.toStringAsFixed(2)}'),
 
           // Applied charges
           ...aggregatedCharges.entries
@@ -464,7 +464,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
               .map((entry) {
             return buildPriceRow(
               entry.key,
-              '${AppStrings.rupeeSymbol}${entry.value.toStringAsFixed(2)}',
+              '${AppStrings.rupeeSymbol.tr}${entry.value.toStringAsFixed(2)}',
             );
           }),
 
@@ -472,8 +472,8 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
 
           // Grand total
           buildPriceRow(
-            AppStrings.keyGrandTotal,
-            '${AppStrings.rupeeSymbol}${totalGrandTotal.toStringAsFixed(2)}',
+            AppStrings.keyGrandTotal.tr,
+            '${AppStrings.rupeeSymbol.tr}${totalGrandTotal.toStringAsFixed(2)}',
             bold: true,
           ),
         ],
@@ -511,7 +511,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
   }
 
   String _getItemDuration(String itemName) {
-    if (itemName.isEmpty) return "15 ${AppStrings.minsLowerCase}";
+    if (itemName.isEmpty) return "15 ${AppStrings.minsLowerCase.tr}";
 
     try {
       if (Get.isRegistered<UserOrderController>()) {
@@ -520,7 +520,7 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
             .firstWhereOrNull((element) => element.name == itemName);
 
         if (menuItem != null && menuItem.preparationTime != null) {
-          return "${menuItem.preparationTime} ${AppStrings.minsLowerCase}";
+          return "${menuItem.preparationTime} ${AppStrings.minsLowerCase.tr}";
         }
       }
     } catch (e) {
@@ -531,6 +531,6 @@ class PrepaarationDetails extends GetView<OrderHistoryController> {
     final hash = itemName.codeUnits.fold(0, (sum, char) => sum + char);
     // Duration between 15 and 30 mins
     final minutes = 15 + (hash % 4) * 5;
-    return "$minutes ${AppStrings.minsLowerCase}";
+    return "$minutes ${AppStrings.minsLowerCase.tr}";
   }
 }

@@ -10,9 +10,9 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: const UserAppBarWithDrawer(
+      appBar: UserAppBarWithDrawer(
         showBackButton: true,
-        title: AppStrings.invoicePreview,
+        title: AppStrings.invoicePreview.tr,
       ),
       body: Obx(() {
         if (controller.loading.value) {
@@ -20,8 +20,8 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
         }
 
         if (controller.invoices.isEmpty) {
-          return const Center(
-              child: EmptyStateWidget(title: AppStrings.noInvoiceFound));
+          return Center(
+              child: EmptyStateWidget(title: AppStrings.noInvoiceFound.tr));
         }
 
         return ListView.builder(
@@ -43,9 +43,9 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
     final time = controller.formatInvoiceTime(invoice.invoiceDate?.toString());
     final amount = controller.formatAmount(invoice.totalAmount?.toDouble());
     final restaurantName =
-        invoice.restaurantName ?? AppStrings.defaultRestaurantName;
+        invoice.restaurantName ?? AppStrings.defaultRestaurantName.tr;
     final restaurantAddress = invoice.restaurantAddress ?? '';
-    const status = AppStrings.paid;
+    final status = AppStrings.paid.tr;
     controller.getStatusColor(status);
 
     return Container(
@@ -103,7 +103,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
                         ],
                       ),
                     ),
-                    const Text(
+                    Text(
                       status,
                       style: f12BoldGreen,
                     ),
@@ -132,7 +132,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
                         children: [
                           Row(
                             children: [
-                              const Text('${AppStrings.invoiceNumber}: ',
+                              Text('${AppStrings.invoiceNumber.tr}: ',
                                   style: f14BoldBlack),
                               horizontalSpace5,
                               Expanded(
@@ -146,7 +146,7 @@ class UserInvoiceScreen extends GetView<UserInvoiceController> {
                           ),
                           verticalSpace5,
                           Text(
-                            '${AppStrings.orderPlacedOn} $date, $time',
+                            '${AppStrings.orderPlacedOn.tr} $date, $time',
                             style: f12BoldGrey,
                           ),
                         ],

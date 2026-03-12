@@ -31,8 +31,8 @@ class ForgotPasswordWidget extends GetWidget<AuthController> {
             }
           },
           text: controller.otpResponse() == null
-              ? AppStrings.sendOtp
-              : AppStrings.verifyOtp,
+              ? AppStrings.sendOtp.tr
+              : AppStrings.verifyOtp.tr,
         ));
   }
 
@@ -41,8 +41,8 @@ class ForgotPasswordWidget extends GetWidget<AuthController> {
           visible: controller.otpResponse() != null,
           child: AppTextField(
             textEditingController: controller.otpCtrl,
-            hintText: AppStrings.enterOtp,
-            titleText: AppStrings.enterOtp,
+            hintText: AppStrings.enterOtp.tr,
+            titleText: AppStrings.enterOtp.tr,
           ),
         ));
   }
@@ -50,15 +50,15 @@ class ForgotPasswordWidget extends GetWidget<AuthController> {
   AppTextField emailTextfield() {
     return AppTextField(
       textEditingController: controller.emailCtrl,
-      hintText: AppStrings.emailHint,
-      titleText: AppStrings.email,
+      hintText: AppStrings.emailHint.tr,
+      titleText: AppStrings.email.tr,
     );
   }
 
   Center headerText() {
-    return const Center(
+    return Center(
       child: Text(
-        AppStrings.forgotPassword,
+        AppStrings.forgotPassword.tr,
         style: TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.w600,
@@ -70,7 +70,7 @@ class ForgotPasswordWidget extends GetWidget<AuthController> {
 
   bool validateEmail() {
     if (controller.emailCtrl.text.isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterEmail);
+      Helpers.showSnackBar(AppStrings.enterEmail.tr);
       return false;
     }
     return true;
@@ -78,7 +78,7 @@ class ForgotPasswordWidget extends GetWidget<AuthController> {
 
   bool validateOtp() {
     if (controller.otpCtrl.text.isEmpty) {
-      Helpers.showSnackBar(AppStrings.enteryourOtp);
+      Helpers.showSnackBar(AppStrings.enteryourOtp.tr);
       return false;
     }
     return true;

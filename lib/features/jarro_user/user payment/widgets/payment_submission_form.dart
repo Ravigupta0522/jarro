@@ -66,16 +66,16 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
             ),
           ),
           horizontalSpace12,
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  AppStrings.submitPaymentProof,
+                  AppStrings.submitPaymentProof.tr,
                   style: f18BoldBlack,
                 ),
                 Text(
-                  AppStrings.uploadScreenshotForVerification,
+                  AppStrings.uploadScreenshotForVerification.tr,
                   style: f12RegularGrey,
                 ),
               ],
@@ -101,8 +101,8 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
       ),
       child: Column(
         children: [
-          const Text(
-            AppStrings.totalAmountToPay,
+          Text(
+            AppStrings.totalAmountToPay.tr,
             style: TextStyle(
               fontSize: 14,
               color: AppColors.grey,
@@ -129,8 +129,8 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
       children: [
         Row(
           children: [
-            const Text(
-              AppStrings.paymentScreenshot,
+            Text(
+              AppStrings.paymentScreenshot.tr,
               style: f16BoldBlack,
             ),
             horizontalSpace5,
@@ -210,13 +210,13 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
                 ),
               ],
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.check_circle, color: AppColors.white, size: 16),
                 SizedBox(width: 4),
                 Text(
-                  AppStrings.selected,
+                  AppStrings.selected.tr,
                   style: TextStyle(
                     color: AppColors.white,
                     fontSize: 12,
@@ -237,7 +237,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
         Expanded(
           child: _buildPickerButton(
             icon: Icons.photo_library,
-            label: AppStrings.gallery,
+            label: AppStrings.gallery.tr,
             onTap: controller.pickScreenshot,
           ),
         ),
@@ -246,7 +246,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
           Expanded(
             child: _buildPickerButton(
               icon: Icons.camera_alt,
-              label: AppStrings.camera,
+              label: AppStrings.camera.tr,
               onTap: controller.takeScreenshot,
             ),
           ),
@@ -300,8 +300,8 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          AppStrings.comments,
+        Text(
+          AppStrings.comments.tr,
           style: f14SemiboldBlack,
         ),
         verticalSpace8,
@@ -310,7 +310,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
           maxLines: 3,
           maxLength: 200,
           decoration: InputDecoration(
-            hintText: AppStrings.addAnyCommentsAboutYourPayment,
+            hintText: AppStrings.addAnyCommentsAboutYourPayment.tr,
             hintStyle: f12RegularGrey,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
@@ -367,8 +367,8 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
                   children: [
                     const Icon(Icons.send, color: AppColors.white, size: 20),
                     horizontalSpace8,
-                    const Text(
-                      AppStrings.submitPayment,
+                    Text(
+                      AppStrings.submitPayment.tr,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,

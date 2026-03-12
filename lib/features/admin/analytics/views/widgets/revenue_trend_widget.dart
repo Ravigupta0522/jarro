@@ -46,13 +46,13 @@ class RevenueTrendWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Row(
+              Row(
                 children: [
                   Icon(LucideIcons.trendingUp,
                       size: 16, color: AppColors.primary),
                   SizedBox(width: 8),
                   Text(
-                    AppStrings.revenueTrend,
+                    AppStrings.revenueTrend.tr,
                     style: f14BoldBlack,
                   ),
                 ],
@@ -107,7 +107,7 @@ class RevenueTrendWidget extends StatelessWidget {
                         // Only show revenue text if bar is tall enough
                         if (revenue > 0 && height > 40)
                           Text(
-                            '${AppStrings.rupee}${formatNumber(revenue)}',
+                            '${AppStrings.rupee.tr}${formatNumber(revenue)}',
                             style: f10SemiboldGrey,
                             maxLines: 1,
                             overflow: TextOverflow.clip,
@@ -174,7 +174,7 @@ class RevenueTrendWidget extends StatelessWidget {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            '${AppStrings.rupee}${formatNumber((method.totalRevenue ?? 0).toDouble())}',
+                            '${AppStrings.rupee.tr}${formatNumber((method.totalRevenue ?? 0).toDouble())}',
                             style: f11BoldBlack.copyWith(
                               color: _getPaymentMethodColor(method.id ?? ''),
                             ),
@@ -195,13 +195,13 @@ class RevenueTrendWidget extends StatelessWidget {
   String _formatPaymentMethod(String method) {
     switch (method.toLowerCase()) {
       case 'cash':
-        return AppStrings.cash;
+        return AppStrings.cash.tr;
       case 'upi':
-        return AppStrings.upi;
+        return AppStrings.upi.tr;
       case 'card':
-        return AppStrings.card;
+        return AppStrings.card.tr;
       case 'online':
-        return AppStrings.online;
+        return AppStrings.online.tr;
       default:
         return method.toUpperCase();
     }

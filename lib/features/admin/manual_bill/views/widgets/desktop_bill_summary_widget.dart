@@ -19,10 +19,10 @@ class DesktopBillSummaryWidget extends GetView<ManualBillController> {
         ),
         child: Column(
           children: [
-            _summaryRow("${AppStrings.subTotal}:", subtotal.toStringAsFixed(2)),
+            _summaryRow("${AppStrings.subTotal.tr}:", subtotal.toStringAsFixed(2)),
             if (discount > 0) ...[
               verticalSpace2,
-              _summaryRow("${AppStrings.discount}:",
+              _summaryRow("${AppStrings.discount.tr}:",
                   "- ₹${discount.toStringAsFixed(0)}"),
             ],
             ...controller.chargesList.map((charge) {
@@ -42,7 +42,7 @@ class DesktopBillSummaryWidget extends GetView<ManualBillController> {
                   verticalSpace2,
                   _summaryRow(
                       charge.type == 'percentage'
-                          ? "${charge.name} (${charge.value}${AppStrings.percentSymbol}):"
+                          ? "${charge.name} (${charge.value}${AppStrings.percentSymbol.tr}):"
                           : "${charge.name}:",
                       "₹${chargeAmount.toStringAsFixed(2)}"),
                 ],

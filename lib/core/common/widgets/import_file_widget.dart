@@ -115,7 +115,7 @@ class ImportFileWidget extends StatelessWidget {
   }
 
   SizedBox dragAndDropText() {
-    return const SizedBox(
+    return SizedBox(
       width: double.infinity,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -128,7 +128,7 @@ class ImportFileWidget extends StatelessWidget {
           ),
           SizedBox(height: 5),
           Text(
-            AppStrings.dragAndDropText,
+            AppStrings.dragAndDropText.tr,
             textAlign: TextAlign.center,
           ),
         ],
@@ -161,7 +161,7 @@ class ImportFileWidget extends StatelessWidget {
         Expanded(
           child: OutlinedPrimaryButton(
             onPressed: Get.back,
-            text: AppStrings.cancel,
+            text: AppStrings.cancel.tr,
           ),
         ),
         horizontalSpace10,
@@ -174,7 +174,7 @@ class ImportFileWidget extends StatelessWidget {
                         onConfirm(selectedFile.value);
                       }
                     : null,
-                text: onConfirmText ?? AppStrings.import),
+                text: onConfirmText ?? AppStrings.import.tr),
           ),
         ),
       ],

@@ -103,10 +103,10 @@ class QrUploadWidget extends GetView<AdminProfileController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(AppStrings.qrScreenHeader, style: f20BoldBlack),
+          Text(AppStrings.qrScreenHeader.tr, style: f20BoldBlack),
           verticalSpace4,
           Text(
-            AppStrings.qrScreenSubHeader,
+            AppStrings.qrScreenSubHeader.tr,
             style: f12RegularGrey.copyWith(color: AppColors.grey600),
           ),
         ],
@@ -128,7 +128,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
 
         return CustomImagePicker(
           pickerHeight: 50,
-          title: AppStrings.qrImage,
+          title: AppStrings.qrImage.tr,
           existingImageUrls: controller.existingQrUrls,
           selectedImages: controller.selectedQrImages,
           onImagesChanged: controller.selectedQrImages.assignAll,
@@ -191,11 +191,11 @@ class QrUploadWidget extends GetView<AdminProfileController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(AppStrings.charges, style: f18BoldBlack),
+              Text(AppStrings.charges.tr, style: f18BoldBlack),
               IconButton(
                 onPressed: controller.addCharge,
                 icon: const Icon(Icons.add_circle, color: AppColors.primary),
-                tooltip: AppStrings.addCharge,
+                tooltip: AppStrings.addCharge.tr,
               ),
             ],
           ),
@@ -238,8 +238,8 @@ class QrUploadWidget extends GetView<AdminProfileController> {
           children: [
             Expanded(
               child: AppTextField(
-                titleText: AppStrings.chargeName,
-                hintText: AppStrings.chargeNameHintShort,
+                titleText: AppStrings.chargeName.tr,
+                hintText: AppStrings.chargeNameHintShort.tr,
                 textEditingController: charge.nameCtrl,
                 prefixIcon: Icons.label,
                 isRequired: true,
@@ -248,7 +248,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             horizontalSpace10,
             Expanded(
               child: AppTextField(
-                titleText: AppStrings.valueLabel,
+                titleText: AppStrings.valueLabel.tr,
                 hintText: '0',
                 textEditingController: charge.valueCtrl,
                 keyboardType: TextInputType.number,
@@ -266,7 +266,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(AppStrings.type, style: f12BoldGrey),
+                  Text(AppStrings.type.tr, style: f12BoldGrey),
                   verticalSpace5,
                   Obx(
                     () => Container(
@@ -279,16 +279,16 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                       ),
                       child: DropdownButton<String>(
                         value: charge.type.value,
-                        underline: const SizedBox(),
+                        underline: SizedBox(),
                         isDense: true,
                         isExpanded: true,
-                        items: const [
+                        items: [
                           DropdownMenuItem(
                               value: 'percentage',
-                              child: Text(AppStrings.percentSymbol)),
+                              child: Text(AppStrings.percentSymbol.tr)),
                           DropdownMenuItem(
                               value: 'amount',
-                              child: Text(AppStrings.rupeeSymbol)),
+                              child: Text(AppStrings.rupeeSymbol.tr)),
                         ],
                         onChanged: (value) {
                           if (value != null) {
@@ -304,7 +304,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             horizontalSpace10,
             Column(
               children: [
-                const Text(AppStrings.active, style: f12BoldGrey),
+                Text(AppStrings.active.tr, style: f12BoldGrey),
                 verticalSpace5,
                 Obx(
                   () => Checkbox(
@@ -327,7 +327,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                   IconButton(
                     onPressed: () => controller.removeCharge(index),
                     icon: const Icon(Icons.delete, color: AppColors.red),
-                    tooltip: AppStrings.remove,
+                    tooltip: AppStrings.remove.tr,
                     padding: const EdgeInsets.all(8),
                     constraints: const BoxConstraints(),
                   ),
@@ -347,8 +347,8 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             Expanded(
               flex: 2,
               child: AppTextField(
-                titleText: AppStrings.chargeName,
-                hintText: AppStrings.chargeNameHint,
+                titleText: AppStrings.chargeName.tr,
+                hintText: AppStrings.chargeNameHint.tr,
                 textEditingController: charge.nameCtrl,
                 prefixIcon: Icons.label,
                 isRequired: false,
@@ -357,7 +357,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             horizontalSpace10,
             Expanded(
               child: AppTextField(
-                titleText: AppStrings.valueLabel,
+                titleText: AppStrings.valueLabel.tr,
                 hintText: '0',
                 textEditingController: charge.valueCtrl,
                 keyboardType: TextInputType.number,
@@ -368,7 +368,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             horizontalSpace10,
             Column(
               children: [
-                const Text(AppStrings.type, style: f12BoldGrey),
+                Text(AppStrings.type.tr, style: f12BoldGrey),
                 verticalSpace5,
                 Obx(
                   () => Container(
@@ -381,15 +381,15 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                     ),
                     child: DropdownButton<String>(
                       value: charge.type.value,
-                      underline: const SizedBox(),
+                      underline: SizedBox(),
                       isDense: true,
-                      items: const [
+                      items: [
                         DropdownMenuItem(
                             value: 'percentage',
-                            child: Text(AppStrings.percentSymbol)),
+                            child: Text(AppStrings.percentSymbol.tr)),
                         DropdownMenuItem(
                             value: 'amount',
-                            child: Text(AppStrings.rupeeSymbol)),
+                            child: Text(AppStrings.rupeeSymbol.tr)),
                       ],
                       onChanged: (value) {
                         if (value != null) {
@@ -404,7 +404,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
             horizontalSpace10,
             Column(
               children: [
-                const Text(AppStrings.active, style: f12BoldGrey),
+                Text(AppStrings.active.tr, style: f12BoldGrey),
                 verticalSpace5,
                 Obx(
                   () => Checkbox(
@@ -427,7 +427,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                   IconButton(
                     onPressed: () => controller.removeCharge(index),
                     icon: const Icon(Icons.delete, color: AppColors.red),
-                    tooltip: AppStrings.remove,
+                    tooltip: AppStrings.remove.tr,
                   ),
                 ],
               ),
@@ -441,8 +441,8 @@ class QrUploadWidget extends GetView<AdminProfileController> {
 
   Widget _upiField() {
     return AppTextField(
-      titleText: AppStrings.upiId,
-      hintText: AppStrings.enterUpiId,
+      titleText: AppStrings.upiId.tr,
+      hintText: AppStrings.enterUpiId.tr,
       textEditingController: controller.upiIdCtrl,
       prefixIcon: Icons.account_balance,
       isRequired: false,
@@ -451,8 +451,8 @@ class QrUploadWidget extends GetView<AdminProfileController> {
 
   Widget _gstNumberField() {
     return AppTextField(
-      titleText: AppStrings.gstNumber,
-      hintText: AppStrings.gsthint,
+      titleText: AppStrings.gstNumber.tr,
+      hintText: AppStrings.gsthint.tr,
       textEditingController: controller.gstNumberCtrl,
       isRequired: false,
       prefixIcon: Icons.receipt_long,
@@ -473,7 +473,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
   Widget _buildSaveButton() {
     return PrimaryButton(
       width: Helpers.isDesktop ? 400 : double.infinity,
-      text: AppStrings.saveQrAndUpi,
+      text: AppStrings.saveQrAndUpi.tr,
       onPressed: () async {
         await controller.createPaymentGST();
         Get.back();

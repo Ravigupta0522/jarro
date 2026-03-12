@@ -19,7 +19,7 @@ class UserInvoicePreviewController extends GetxController {
     try {
       // Show loading dialog
       Get.dialog(
-        const Center(
+        Center(
           child: Card(
             child: Padding(
               padding: EdgeInsets.all(24.0),
@@ -28,7 +28,7 @@ class UserInvoicePreviewController extends GetxController {
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text(AppStrings.generatingPdf),
+                  Text(AppStrings.generatingPdf.tr),
                 ],
               ),
             ),
@@ -49,7 +49,7 @@ class UserInvoicePreviewController extends GetxController {
       if (Get.isDialogOpen ?? false) {
         Get.back();
       }
-      Helpers.showSnackBar('${AppStrings.failedToGeneratePdf}$e');
+      Helpers.showSnackBar('${AppStrings.failedToGeneratePdf.tr}$e');
       return null;
     }
   }
@@ -67,7 +67,7 @@ class UserInvoicePreviewController extends GetxController {
     final pdfData = await _generatePdfWithLoading();
     if (pdfData != null) {
       final filename =
-          '${AppStrings.invoiceFilenamePrefix}${invoice?.invoiceId ?? AppStrings.receipt}.pdf';
+          '${AppStrings.invoiceFilenamePrefix.tr}${invoice?.invoiceId ?? AppStrings.receipt.tr}.pdf';
       final isMobile = Helpers.isMobile;
 
       if (kIsWeb) {
@@ -78,7 +78,7 @@ class UserInvoicePreviewController extends GetxController {
             filename: filename,
           );
           if (!success) {
-            Helpers.showSnackBar(AppStrings.failedToShareInvoice);
+            Helpers.showSnackBar(AppStrings.failedToShareInvoice.tr);
           }
         } else {
           // Desktop Web: Download
@@ -98,7 +98,7 @@ class UserInvoicePreviewController extends GetxController {
     final pdfData = await _generatePdfWithLoading();
     if (pdfData != null) {
       final filename =
-          '${AppStrings.invoiceFilenamePrefix}${invoice?.invoiceId ?? AppStrings.receipt}.pdf';
+          '${AppStrings.invoiceFilenamePrefix.tr}${invoice?.invoiceId ?? AppStrings.receipt.tr}.pdf';
       final isMobile = Helpers.isMobile;
 
       if (kIsWeb) {
@@ -111,7 +111,7 @@ class UserInvoicePreviewController extends GetxController {
           filename: filename,
         );
         if (!isMobile) {
-          Helpers.showSnackBar(AppStrings.invoiceDownloaded);
+          Helpers.showSnackBar(AppStrings.invoiceDownloaded.tr);
         }
       }
     }
@@ -120,7 +120,7 @@ class UserInvoicePreviewController extends GetxController {
   Future<void> _handleWebDownload(Uint8List pdfData, String filename) async {
     // Show loading while download happens
     Get.dialog(
-      const Center(
+      Center(
         child: Card(
           child: Padding(
             padding: EdgeInsets.all(24.0),
@@ -129,7 +129,7 @@ class UserInvoicePreviewController extends GetxController {
               children: [
                 CircularProgressIndicator(),
                 SizedBox(height: 16),
-                Text(AppStrings.downloading),
+                Text(AppStrings.downloading.tr),
               ],
             ),
           ),
@@ -149,6 +149,6 @@ class UserInvoicePreviewController extends GetxController {
     // Close loading dialog
     Get.back();
 
-    Helpers.showSnackBar(AppStrings.invoiceDownloaded);
+    Helpers.showSnackBar(AppStrings.invoiceDownloaded.tr);
   }
 }

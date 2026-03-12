@@ -26,30 +26,30 @@ class SetNewPasswordWidget extends GetWidget<AuthController> {
           controller.forgotPassword();
         }
       },
-      text: AppStrings.submit,
+      text: AppStrings.submit.tr,
     );
   }
 
   AppTextField confirmPassTextfield() {
     return AppTextField(
       textEditingController: controller.confirmPasswordCtrl,
-      hintText: AppStrings.confirmPassword,
-      titleText: AppStrings.confirmPassword,
+      hintText: AppStrings.confirmPassword.tr,
+      titleText: AppStrings.confirmPassword.tr,
     );
   }
 
   AppTextField newPassTextfield() {
     return AppTextField(
       textEditingController: controller.newPasswordCtrl,
-      hintText: AppStrings.password,
-      titleText: AppStrings.newPassword,
+      hintText: AppStrings.password.tr,
+      titleText: AppStrings.newPassword.tr,
     );
   }
 
   Center headerText() {
-    return const Center(
+    return Center(
       child: Text(
-        AppStrings.setNewPassword,
+        AppStrings.setNewPassword.tr,
         style: TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.w600,
@@ -62,27 +62,27 @@ class SetNewPasswordWidget extends GetWidget<AuthController> {
   bool validateNewPassword() {
     // Check if new password is empty
     if (controller.newPasswordCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.enterNewPassword);
+      Helpers.showSnackBar(AppStrings.enterNewPassword.tr);
       return false;
     }
 
     // Check if confirm password is empty
     if (controller.confirmPasswordCtrl.text.trim().isEmpty) {
-      Helpers.showSnackBar(AppStrings.confirmNewPassword);
+      Helpers.showSnackBar(AppStrings.confirmNewPassword.tr);
       return false;
     }
 
     // Check new password length
     if (controller.newPasswordCtrl.text.trim().length < 6) {
       // Adjust minimum length as needed
-      Helpers.showSnackBar(AppStrings.passwordLengthError);
+      Helpers.showSnackBar(AppStrings.passwordLengthError.tr);
       return false;
     }
 
     // Check if new password and confirm password match
     if (controller.newPasswordCtrl.text.trim() !=
         controller.confirmPasswordCtrl.text.trim()) {
-      Helpers.showSnackBar(AppStrings.passwordsDoNotMatch);
+      Helpers.showSnackBar(AppStrings.passwordsDoNotMatch.tr);
       return false;
     }
 

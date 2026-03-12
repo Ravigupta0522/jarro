@@ -88,11 +88,11 @@ class ManualTableCard extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Column(
+                          Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text("${AppStrings.cap} :", style: f12BoldGrey),
-                              Text("${AppStrings.loc} :", style: f12BoldGrey),
+                              Text("${AppStrings.cap.tr} :", style: f12BoldGrey),
+                              Text("${AppStrings.loc.tr} :", style: f12BoldGrey),
                             ],
                           ),
                           horizontalSpace5,
@@ -101,7 +101,7 @@ class ManualTableCard extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "${table.capacity.toString()} ${table.capacity! > 1 ? AppStrings.seats : AppStrings.seat}",
+                                  "${table.capacity.toString()} ${table.capacity! > 1 ? AppStrings.seats.tr : AppStrings.seat.tr}",
                                   maxLines: 1,
                                   style: f12RegularGrey,
                                   overflow: TextOverflow.ellipsis,

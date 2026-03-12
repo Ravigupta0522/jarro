@@ -61,13 +61,13 @@ Widget buildPaymentsList(AdminPaymentsController controller) {
 
 List<DataColumn> _buildColumns(AdminPaymentsController controller) {
   return [
-    const DataColumn(label: Text(AppStrings.customer)),
-    const DataColumn(label: Text(AppStrings.table)),
-    const DataColumn(label: Text(AppStrings.totalAmount)),
-    const DataColumn(label: Text(AppStrings.submittedOn)),
-    const DataColumn(label: Text(AppStrings.status)),
-    const DataColumn(label: Text(AppStrings.screenshot)),
-    const DataColumn(label: Text(AppStrings.actions)),
+    DataColumn(label: Text(AppStrings.customer.tr)),
+    DataColumn(label: Text(AppStrings.table.tr)),
+    DataColumn(label: Text(AppStrings.totalAmount.tr)),
+    DataColumn(label: Text(AppStrings.submittedOn.tr)),
+    DataColumn(label: Text(AppStrings.status.tr)),
+    DataColumn(label: Text(AppStrings.screenshot.tr)),
+    DataColumn(label: Text(AppStrings.actions.tr)),
   ];
 }
 
@@ -82,9 +82,9 @@ DataRow _buildRow(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(payment.user?.name ?? AppStrings.notAvailable,
+              Text(payment.user?.name ?? AppStrings.notAvailable.tr,
                   style: f14SemiboldBlack),
-              Text(payment.user?.mobile ?? AppStrings.notAvailable,
+              Text(payment.user?.mobile ?? AppStrings.notAvailable.tr,
                   style: f12RegularGrey),
             ],
           ),
@@ -93,13 +93,13 @@ DataRow _buildRow(
       DataCell(
         Container(
           constraints: const BoxConstraints(minWidth: 60),
-          child: Text(payment.tableId?.tableNumber ?? AppStrings.notAvailable),
+          child: Text(payment.tableId?.tableNumber ?? AppStrings.notAvailable.tr),
         ),
       ),
       DataCell(
         Container(
           constraints: const BoxConstraints(minWidth: 100),
-          child: Text('${AppStrings.rupee}${payment.amount ?? 0}'),
+          child: Text('${AppStrings.rupee.tr}${payment.amount ?? 0}'),
         ),
       ),
       DataCell(
@@ -109,7 +109,7 @@ DataRow _buildRow(
             payment.submittedAt != null
                 ? Helpers.format(payment.submittedAt,
                     pattern: 'dd MMM yyyy, hh:mm a')
-                : AppStrings.notAvailable,
+                : AppStrings.notAvailable.tr,
             overflow: TextOverflow.visible,
             softWrap: true,
           ),
@@ -142,22 +142,22 @@ DataRow _buildRow(
                             ? Border.all(color: AppColors.primary, width: 1)
                             : Border.all(color: Colors.transparent, width: 1),
                       ),
-                      child: const Text(AppStrings.viewScreenshot,
+                      child: Text(AppStrings.viewScreenshot.tr,
                           style: f12BoldPrimary),
                     );
                   },
                 )
-              : const Text(AppStrings.notAvailable),
+              : Text(AppStrings.notAvailable.tr),
         ),
       ),
       DataCell(
         Container(
           constraints: const BoxConstraints(minWidth: 180),
-          child: payment.status == AppStrings.statusPendingVerification
+          child: payment.status == AppStrings.statusPendingVerification.tr
               ? Row(
                   children: [
                     _buildActionButton(
-                        label: AppStrings.accept,
+                        label: AppStrings.accept.tr,
                         color: AppColors.green,
                         icon: Icons.check_circle_outline,
                         onTap: () {
@@ -167,7 +167,7 @@ DataRow _buildRow(
                         }),
                     horizontalSpace10,
                     _buildActionButton(
-                      label: AppStrings.reject,
+                      label: AppStrings.reject.tr,
                       color: AppColors.red,
                       icon: Icons.cancel_outlined,
                       onTap: () {
@@ -179,11 +179,11 @@ DataRow _buildRow(
                   ],
                 )
               : Text(
-                  payment.status == AppStrings.statusVerified
-                      ? AppStrings.verified
-                      : AppStrings.rejected,
+                  payment.status == AppStrings.statusVerified.tr
+                      ? AppStrings.verified.tr
+                      : AppStrings.rejected.tr,
                   style: TextStyle(
-                    color: payment.status == AppStrings.statusVerified
+                    color: payment.status == AppStrings.statusVerified.tr
                         ? AppColors.green
                         : AppColors.red,
                     fontWeight: FontWeight.w600,
@@ -261,14 +261,14 @@ void showRejectDialog(AdminPaymentsController controller, String paymentId) {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(AppStrings.rejectPayment, style: f18BoldBlack),
+            Text(AppStrings.rejectPayment.tr, style: f18BoldBlack),
             verticalSpace10,
-            const Text(AppStrings.enterReasonForRejection,
+            Text(AppStrings.enterReasonForRejection.tr,
                 style: f14RegularGrey),
             verticalSpace10,
             AppTextField(
               textEditingController: reasonController,
-              hintText: AppStrings.reasonHint,
+              hintText: AppStrings.reasonHint.tr,
               maxLines: 3,
               isRequired: false,
             ),
@@ -278,7 +278,7 @@ void showRejectDialog(AdminPaymentsController controller, String paymentId) {
               children: [
                 TextButton(
                   onPressed: () => Get.back(),
-                  child: const Text(AppStrings.cancel),
+                  child: Text(AppStrings.cancel.tr),
                 ),
                 horizontalSpace10,
                 ElevatedButton(
@@ -293,12 +293,12 @@ void showRejectDialog(AdminPaymentsController controller, String paymentId) {
                           paymentId, reasonController.text.trim());
                     } else {
                       Get.snackbar(
-                          AppStrings.error, AppStrings.pleaseEnterAReason,
+                          AppStrings.error.tr, AppStrings.pleaseEnterAReason.tr,
                           backgroundColor: AppColors.red,
                           colorText: Colors.white);
                     }
                   },
-                  child: const Text(AppStrings.reject,
+                  child: Text(AppStrings.reject.tr,
                       style: TextStyle(color: Colors.white)),
                 ),
               ],

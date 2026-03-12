@@ -29,11 +29,11 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        _statusItem(AppStrings.available),
+                        _statusItem(AppStrings.available.tr),
                         horizontalSpace16,
-                        _statusItem(AppStrings.occupied),
+                        _statusItem(AppStrings.occupied.tr),
                         horizontalSpace16,
-                        _statusItem(AppStrings.reserved),
+                        _statusItem(AppStrings.reserved.tr),
                       ],
                     ),
                   ),
@@ -44,8 +44,8 @@ class ManualBillingTableScreen extends GetView<ManualBillController> {
                       }
 
                       if (controller.tableList.isEmpty) {
-                        return const Center(
-                            child: Text(AppStrings.noTablesFound));
+                        return Center(
+                            child: Text(AppStrings.noTablesFound.tr));
                       }
 
                       final cardWidth =

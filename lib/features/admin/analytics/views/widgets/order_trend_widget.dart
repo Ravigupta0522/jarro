@@ -18,12 +18,12 @@ class OrderTrendWidget extends StatelessWidget {
 
     for (var item in timeSeries) {
       final date = item.id?.date;
-      final status = item.id?.status ?? AppStrings.unknown;
+      final status = item.id?.status ?? AppStrings.unknown.tr;
       final count = item.count ?? 0;
 
       if (date != null) {
         final key = '${date.year}-${date.month}-${date.day}';
-        groupedData[key] ??= {AppStrings.keyDay: date.day ?? 0};
+        groupedData[key] ??= {AppStrings.keyDay.tr: date.day ?? 0};
         groupedData[key]![status] = count;
       }
     }
@@ -64,12 +64,12 @@ class OrderTrendWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Row(
+              Row(
                 children: [
                   Icon(LucideIcons.package, size: 16, color: AppColors.primary),
                   SizedBox(width: 8),
                   Text(
-                    AppStrings.orderTrends,
+                    AppStrings.orderTrends.tr,
                     style: f14BoldBlack,
                   ),
                 ],
@@ -110,11 +110,11 @@ class OrderTrendWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: displayDates.map<Widget>((dateKey) {
                 final data = groupedData[dateKey]!;
-                final day = data[AppStrings.keyDay] ?? 0;
-                final delivered = data[AppStrings.keyDelivered] ?? 0;
-                final completed = data[AppStrings.keyCompleted] ?? 0;
-                final pending = data[AppStrings.keyPending] ?? 0;
-                final preparing = data[AppStrings.keyPreparing] ?? 0;
+                final day = data[AppStrings.keyDay.tr] ?? 0;
+                final delivered = data[AppStrings.keyDelivered.tr] ?? 0;
+                final completed = data[AppStrings.keyCompleted.tr] ?? 0;
+                final pending = data[AppStrings.keyPending.tr] ?? 0;
+                final preparing = data[AppStrings.keyPreparing.tr] ?? 0;
                 final total = delivered + completed + pending + preparing;
 
                 return Expanded(
@@ -147,14 +147,14 @@ class OrderTrendWidget extends StatelessWidget {
                                       (total / maxOrders) *
                                       140,
                                   color:
-                                      _getStatusColor(AppStrings.keyPreparing),
+                                      _getStatusColor(AppStrings.keyPreparing.tr),
                                 ),
                               if (pending > 0)
                                 Container(
                                   height: (pending / total) *
                                       (total / maxOrders) *
                                       140,
-                                  color: _getStatusColor(AppStrings.keyPending),
+                                  color: _getStatusColor(AppStrings.keyPending.tr),
                                 ),
                               if (completed > 0)
                                 Container(
@@ -162,7 +162,7 @@ class OrderTrendWidget extends StatelessWidget {
                                       (total / maxOrders) *
                                       140,
                                   color:
-                                      _getStatusColor(AppStrings.keyCompleted),
+                                      _getStatusColor(AppStrings.keyCompleted.tr),
                                 ),
                               if (delivered > 0)
                                 Container(
@@ -170,7 +170,7 @@ class OrderTrendWidget extends StatelessWidget {
                                       (total / maxOrders) *
                                       140,
                                   color:
-                                      _getStatusColor(AppStrings.keyDelivered),
+                                      _getStatusColor(AppStrings.keyDelivered.tr),
                                 ),
                             ],
                           ),
@@ -196,10 +196,10 @@ class OrderTrendWidget extends StatelessWidget {
     final formatted = status
         .split('_')
         .map((word) => word[0].toUpperCase() + word.substring(1))
-        .join(AppStrings.space);
+        .join(AppStrings.space.tr);
     // Shorten common statuses
-    if (formatted == AppStrings.preparing) return AppStrings.prep;
-    if (formatted == AppStrings.completed) return AppStrings.done;
+    if (formatted == AppStrings.preparing.tr) return AppStrings.prep.tr;
+    if (formatted == AppStrings.completed.tr) return AppStrings.done.tr;
     return formatted;
   }
 

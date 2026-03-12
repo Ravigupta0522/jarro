@@ -29,12 +29,12 @@ class MenuFilterSheet extends GetView<AppMenuController> {
           ),
           verticalSpace20,
           // Header
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: 20),
             child: Row(
               children: [
                 Text(
-                  "Filters",
+                  AppStrings.filters.tr,
                   style: f18BoldBlack,
                 ),
               ],
@@ -51,9 +51,9 @@ class MenuFilterSheet extends GetView<AppMenuController> {
                 color: AppColors.lightGrey,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const TextField(
+              child: TextField(
                 decoration: InputDecoration(
-                  hintText: "Search filters...",
+                  hintText: AppStrings.searchFilters.tr,
                   hintStyle: f14RegularLightGrey,
                   prefixIcon: Icon(Icons.search, color: AppColors.grey),
                   border: InputBorder.none,
@@ -106,7 +106,7 @@ class MenuFilterSheet extends GetView<AppMenuController> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 16, vertical: 14),
                                     child: Text(
-                                      type,
+                                      type.tr,
                                       style: isSelected
                                           ? f14SemiboldBlack
                                           : f14RegularGrey,
@@ -150,8 +150,8 @@ class MenuFilterSheet extends GetView<AppMenuController> {
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    child: const Text(
-                      "Clear Filter",
+                    child: Text(
+                      AppStrings.clearFilter.tr,
                       style: f14SemiboldBlack,
                     ),
                   ),
@@ -167,8 +167,8 @@ class MenuFilterSheet extends GetView<AppMenuController> {
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    child: const Text(
-                      "Apply",
+                    child: Text(
+                      AppStrings.apply.tr,
                       style: f14SemiboldWhite,
                     ),
                   ),
@@ -183,7 +183,7 @@ class MenuFilterSheet extends GetView<AppMenuController> {
 
   Widget _buildRightPanel(String type) {
     switch (type) {
-      case 'Category':
+      case AppStrings.category:
         return ListView.builder(
           itemCount: controller.categories.length,
           itemBuilder: (context, index) {
@@ -201,15 +201,16 @@ class MenuFilterSheet extends GetView<AppMenuController> {
             });
           },
         );
-      case 'Availability':
+      case AppStrings.availability:
         return ListView(
-          children: [AppStrings.available, AppStrings.unavailable].map((opt) {
+          children:
+              [AppStrings.available.tr, AppStrings.unavailable.tr].map((opt) {
             return Obx(() {
               final isSelected = controller.selectedAvailability.contains(opt);
               return CheckboxListTile(
                 value: isSelected,
                 activeColor: AppColors.primary,
-                title: Text(opt, style: f14RegularBlack),
+                title: Text(opt.tr, style: f14RegularBlack),
                 controlAffinity: ListTileControlAffinity.leading,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 0),
                 onChanged: (val) => controller.toggleAvailability(opt),
@@ -217,7 +218,7 @@ class MenuFilterSheet extends GetView<AppMenuController> {
             });
           }).toList(),
         );
-      case 'Price':
+      case AppStrings.price:
         return ListView(
           children: controller.priceOptions.map((opt) {
             return Obx(() {
@@ -225,7 +226,7 @@ class MenuFilterSheet extends GetView<AppMenuController> {
               return CheckboxListTile(
                 value: isSelected,
                 activeColor: AppColors.primary,
-                title: Text(opt, style: f14RegularBlack),
+                title: Text(opt.tr, style: f14RegularBlack),
                 controlAffinity: ListTileControlAffinity.leading,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 0),
                 onChanged: (val) => controller.togglePrice(opt),
@@ -233,7 +234,7 @@ class MenuFilterSheet extends GetView<AppMenuController> {
             });
           }).toList(),
         );
-      case 'Rating':
+      case AppStrings.rating:
         return ListView(
           children: controller.ratingOptions.map((opt) {
             return Obx(() {
@@ -241,7 +242,7 @@ class MenuFilterSheet extends GetView<AppMenuController> {
               return CheckboxListTile(
                 value: isSelected,
                 activeColor: AppColors.primary,
-                title: Text(opt, style: f14RegularBlack),
+                title: Text(opt.tr, style: f14RegularBlack),
                 controlAffinity: ListTileControlAffinity.leading,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 0),
                 onChanged: (val) => controller.toggleRating(opt),
@@ -249,7 +250,7 @@ class MenuFilterSheet extends GetView<AppMenuController> {
             });
           }).toList(),
         );
-      case 'Preparation Time':
+      case AppStrings.preparationTime:
         return ListView(
           children: controller.prepTimeOptions.map((opt) {
             return Obx(() {
@@ -257,7 +258,7 @@ class MenuFilterSheet extends GetView<AppMenuController> {
               return CheckboxListTile(
                 value: isSelected,
                 activeColor: AppColors.primary,
-                title: Text(opt, style: f14RegularBlack),
+                title: Text(opt.tr, style: f14RegularBlack),
                 controlAffinity: ListTileControlAffinity.leading,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 0),
                 onChanged: (val) => controller.togglePrepTime(opt),

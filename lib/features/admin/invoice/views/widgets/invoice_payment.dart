@@ -14,7 +14,7 @@ class CreateInvoicePayment extends GetView<AdminInvoiceController> {
             const Icon(Icons.payment_outlined,
                 size: 18, color: AppColors.primary),
             horizontalSpace8,
-            const Text(AppStrings.paymentMethod, style: f12BoldPrimary),
+            Text(AppStrings.paymentMethod.tr, style: f12BoldPrimary),
           ],
         ),
         verticalSpace5,
@@ -46,9 +46,9 @@ class CreateInvoicePayment extends GetView<AdminInvoiceController> {
 
   List<DropdownMenuItem<String>> _paymentItems() {
     return [
-      _paymentItem(AppStrings.cash, Icons.money, Colors.green),
-      _paymentItem(AppStrings.card, Icons.credit_card, Colors.blue),
-      _paymentItem(AppStrings.upi, Icons.qr_code_scanner, Colors.purple),
+      _paymentItem(AppStrings.cash.tr, Icons.money, Colors.green),
+      _paymentItem(AppStrings.card.tr, Icons.credit_card, Colors.blue),
+      _paymentItem(AppStrings.upi.tr, Icons.qr_code_scanner, Colors.purple),
     ];
   }
 

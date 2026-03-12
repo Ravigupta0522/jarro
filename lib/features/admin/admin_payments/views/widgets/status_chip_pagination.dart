@@ -7,26 +7,22 @@ Widget buildStatusChip(String? status) {
   Color textColor;
   String displayText;
 
-  switch (status) {
-    case AppStrings.statusPendingVerification:
-      bgColor = AppColors.orange.withOpacity(0.1);
-      textColor = AppColors.orange;
-      displayText = AppStrings.pendingVerification;
-      break;
-    case AppStrings.statusVerified:
-      bgColor = AppColors.green.withOpacity(0.1);
-      textColor = AppColors.green;
-      displayText = AppStrings.verified;
-      break;
-    case AppStrings.statusRejected:
-      bgColor = AppColors.red.withOpacity(0.1);
-      textColor = AppColors.red;
-      displayText = AppStrings.rejected;
-      break;
-    default:
-      bgColor = AppColors.grey200;
-      textColor = AppColors.grey600;
-      displayText = AppStrings.unknown;
+  if (status == AppStrings.statusPendingVerification.tr) {
+    bgColor = AppColors.orange.withOpacity(0.1);
+    textColor = AppColors.orange;
+    displayText = AppStrings.pendingVerification.tr;
+  } else if (status == AppStrings.statusVerified.tr) {
+    bgColor = AppColors.green.withOpacity(0.1);
+    textColor = AppColors.green;
+    displayText = AppStrings.verified.tr;
+  } else if (status == AppStrings.statusRejected.tr) {
+    bgColor = AppColors.red.withOpacity(0.1);
+    textColor = AppColors.red;
+    displayText = AppStrings.rejected.tr;
+  } else {
+    bgColor = AppColors.grey200;
+    textColor = AppColors.grey600;
+    displayText = AppStrings.unknown.tr;
   }
 
   return Container(

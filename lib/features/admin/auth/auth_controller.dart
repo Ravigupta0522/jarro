@@ -287,8 +287,8 @@ class AuthController extends GetxController {
       Helpers.dismissLoadingWidget();
       Get.dialog(ConfirmationDialog(
         onConfirm: () => Get.offAll(() => const LoginScreen()),
-        message: '${AppStrings.passwordChangedMessage} ${res.password}',
-        confirmText: AppStrings.ok,
+        message: '${AppStrings.passwordChangedMessage.tr} ${res.password}',
+        confirmText: AppStrings.ok.tr,
       ));
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();

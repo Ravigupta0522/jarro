@@ -14,9 +14,9 @@ class FeedbackScreen extends GetView<FeedbackController> {
       child: Scaffold(
         resizeToAvoidBottomInset: true,
         backgroundColor: AppColors.white,
-        appBar: const UserAppBarWithDrawer(
+        appBar: UserAppBarWithDrawer(
           showBackButton: true,
-          title: 'Rate your order',
+          title: AppStrings.rateYourOrder.tr,
         ),
         body: SingleChildScrollView(
           padding: const EdgeInsets.only(bottom: 20),
@@ -49,8 +49,8 @@ class FeedbackScreen extends GetView<FeedbackController> {
       color: AppColors.white,
       child: Column(
         children: [
-          const Text(
-            'How was your overall experience?',
+          Text(
+            AppStrings.overallExperience.tr,
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w600,
@@ -100,8 +100,8 @@ class FeedbackScreen extends GetView<FeedbackController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Rate your experience',
+          Text(
+            AppStrings.rateYourOrder.tr,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w600,
@@ -109,17 +109,20 @@ class FeedbackScreen extends GetView<FeedbackController> {
             ),
           ),
           const SizedBox(height: 20),
-          _buildRatingItem('Food Quality', controller.foodQuality),
+          _buildRatingItem(AppStrings.foodQuality.tr, controller.foodQuality),
           const SizedBox(height: 16),
-          _buildRatingItem('Food Taste', controller.foodTaste),
+          _buildRatingItem(AppStrings.foodTaste.tr, controller.foodTaste),
           const SizedBox(height: 16),
-          _buildRatingItem('Service Quality', controller.serviceQuality),
+          _buildRatingItem(
+              AppStrings.serviceQuality.tr, controller.serviceQuality),
           const SizedBox(height: 16),
-          _buildRatingItem('Delivery Speed', controller.deliverySpeed),
+          _buildRatingItem(
+              AppStrings.deliverySpeed.tr, controller.deliverySpeed),
           const SizedBox(height: 16),
-          _buildRatingItem('Cleanliness', controller.cleanliness),
+          _buildRatingItem(AppStrings.cleanliness.tr, controller.cleanliness),
           const SizedBox(height: 16),
-          _buildRatingItem('Value for Money', controller.valueForMoney),
+          _buildRatingItem(
+              AppStrings.valueForMoney.tr, controller.valueForMoney),
         ],
       ),
     );
@@ -166,8 +169,8 @@ class FeedbackScreen extends GetView<FeedbackController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Share your feedback',
+          Text(
+            AppStrings.shareFeedback.tr,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w600,
@@ -179,7 +182,7 @@ class FeedbackScreen extends GetView<FeedbackController> {
             controller: controller.featureRequestController,
             maxLines: 3,
             decoration: InputDecoration(
-              hintText: 'Any suggestions or feature requests?',
+              hintText: AppStrings.anySuggestions.tr,
               hintStyle: const TextStyle(
                 color: AppColors.grey400,
                 fontSize: 14,
@@ -198,7 +201,7 @@ class FeedbackScreen extends GetView<FeedbackController> {
             controller: controller.commentsController,
             maxLines: 4,
             decoration: InputDecoration(
-              hintText: 'Tell us more about your experience...',
+              hintText: AppStrings.tellUsMore.tr,
               hintStyle: const TextStyle(
                 color: AppColors.grey400,
                 fontSize: 14,
@@ -243,8 +246,8 @@ class FeedbackScreen extends GetView<FeedbackController> {
               ),
               elevation: 0,
             ),
-            child: const Text(
-              'SUBMIT FEEDBACK',
+            child: Text(
+              AppStrings.submitFeedback.tr.toUpperCase(),
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -261,15 +264,15 @@ class FeedbackScreen extends GetView<FeedbackController> {
   String _getRatingText(int rating) {
     switch (rating) {
       case 5:
-        return 'Excellent';
+        return AppStrings.excellent.tr;
       case 4:
-        return 'Very Good';
+        return AppStrings.veryGood.tr;
       case 3:
-        return 'Good';
+        return AppStrings.good.tr;
       case 2:
-        return 'Average';
+        return AppStrings.average.tr;
       case 1:
-        return 'Poor';
+        return AppStrings.poor.tr;
       default:
         return '';
     }

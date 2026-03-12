@@ -13,7 +13,7 @@ class InvoiceReceiptPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (invoice == null) {
-      return const Center(child: Text(AppStrings.noInvoiceFound));
+      return Center(child: Text(AppStrings.noInvoiceFound.tr));
     }
 
     return Container(

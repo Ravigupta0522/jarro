@@ -13,8 +13,8 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
       appBar: AppBar(
         foregroundColor: AppColors.white,
         backgroundColor: AppColors.green,
-        title: const Text(
-          AppStrings.payment,
+        title: Text(
+          AppStrings.payment.tr,
           style: TextStyle(
             color: AppColors.white,
             fontSize: 20,
@@ -204,14 +204,14 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
                       color: AppColors.green,
                     ),
                     verticalSpace12,
-                    const Text(
-                      AppStrings.payAtCounterHindi,
+                    Text(
+                      AppStrings.payAtCounterHindi.tr,
                       style: f16BoldBlack,
                       textAlign: TextAlign.center,
                     ),
                     verticalSpace8,
-                    const Text(
-                      AppStrings.payAtCounter,
+                    Text(
+                      AppStrings.payAtCounter.tr,
                       style: f12BoldGrey,
                       textAlign: TextAlign.center,
                     ),
@@ -302,7 +302,7 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
         controller.userOrderController.qrInfoResponse.value?.table?.restaurant;
 
     return Text(
-      restaurant?.name ?? AppStrings.defaultRestaurantName,
+      restaurant?.name ?? AppStrings.defaultRestaurantName.tr,
       style: f16BoldBlack,
       textAlign: TextAlign.center,
     );
@@ -335,7 +335,7 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
             ),
             horizontalSpace8,
             Text(
-              "${AppStrings.totalAmount}: ₹${controller.totalAmount.value.toStringAsFixed(2)}",
+              "${AppStrings.totalAmount.tr}: ₹${controller.totalAmount.value.toStringAsFixed(2)}",
               style: f16BoldBlack,
             ),
           ],
@@ -398,8 +398,8 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
   Widget _buildInstructions() {
     return Column(
       children: [
-        const Text(
-          AppStrings.scanQrToPay,
+        Text(
+          AppStrings.scanQrToPay.tr,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w600,
@@ -408,7 +408,7 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
           textAlign: TextAlign.center,
         ),
         verticalSpace12,
-        const Text(AppStrings.useAnyUpiApp, style: f14RegularBlack)
+        Text(AppStrings.useAnyUpiApp.tr, style: f14RegularBlack)
       ],
     );
   }
@@ -453,8 +453,8 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
             children: [
               const Icon(Icons.check_circle_rounded, color: AppColors.green),
               horizontalSpace8,
-              const Text(
-                AppStrings.paymentVerifiedOrderCompleted,
+              Text(
+                AppStrings.paymentVerifiedOrderCompleted.tr,
                 style: TextStyle(
                   color: AppColors.green,
                   fontWeight: FontWeight.bold,
@@ -487,8 +487,8 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
                 ),
               ),
               horizontalSpace12,
-              const Text(
-                AppStrings.verificationPending,
+              Text(
+                AppStrings.verificationPending.tr,
                 style: TextStyle(
                   color: AppColors.orange,
                   fontWeight: FontWeight.bold,
@@ -504,7 +504,7 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
         onPressed: () {
           _showPaymentSubmissionBottomSheet();
         },
-        text: AppStrings.submitPaymentProof,
+        text: AppStrings.submitPaymentProof.tr,
       );
     });
   }
@@ -522,8 +522,8 @@ class UserPaymentScreen extends GetView<UserPaymentController> {
   // -------------------- POWERED BY --------------------
 
   Widget _buildPoweredBy() {
-    return const Text(
-      AppStrings.poweredByJarro,
+    return Text(
+      AppStrings.poweredByJarro.tr,
       style: TextStyle(
         fontSize: 12,
         color: AppColors.grey,

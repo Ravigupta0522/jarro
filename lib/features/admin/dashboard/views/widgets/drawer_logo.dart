@@ -14,7 +14,7 @@ class DrawerLogo extends GetWidget<DashboardController> {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Center(
           child: Text(
-            AppStrings.appName,
+            AppStrings.appName.tr,
             style: GoogleFonts.righteous(
               fontSize: 30,
               fontWeight: FontWeight.bold,
