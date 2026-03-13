@@ -152,10 +152,12 @@ class AppMenuController extends GetxController {
           }
           return selectedPriceRanges.any((range) {
             if (range == AppStrings.below100) return price < 100;
-            if (range == AppStrings.between100And300)
+            if (range == AppStrings.between100And300) {
               return price >= 100 && price <= 300;
-            if (range == AppStrings.between300And500)
+            }
+            if (range == AppStrings.between300And500) {
               return price >= 300 && price <= 500;
+            }
             if (range == AppStrings.above500) return price > 500;
             return false;
           });
@@ -168,10 +170,12 @@ class AppMenuController extends GetxController {
           int time = item.preparationTime ?? 0;
           return selectedPrepTimes.any((range) {
             if (range == AppStrings.under15Mins) return time < 15;
-            if (range == AppStrings.between15And30Mins)
+            if (range == AppStrings.between15And30Mins) {
               return time >= 15 && time <= 30;
-            if (range == AppStrings.between30And45Mins)
+            }
+            if (range == AppStrings.between30And45Mins) {
               return time >= 30 && time <= 45;
+            }
             if (range == AppStrings.above45Mins) return time > 45;
             return false;
           });

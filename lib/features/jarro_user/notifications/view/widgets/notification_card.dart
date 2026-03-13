@@ -82,7 +82,8 @@ class NotificationCard extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                notification.title ?? AppStrings.notification.tr,
+                                notification.title ??
+                                    AppStrings.notification.tr,
                                 style: f16BoldBlack.copyWith(
                                   color:
                                       isRead ? AppColors.grey : AppColors.black,
@@ -166,7 +167,7 @@ class NotificationCard extends StatelessWidget {
             onPressed: () => Get.back(result: true),
             child: Text(
               AppStrings.delete.tr,
-              style: TextStyle(color: AppColors.red),
+              style: const TextStyle(color: AppColors.red),
             ),
           ),
         ],

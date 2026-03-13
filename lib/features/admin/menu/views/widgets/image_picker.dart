@@ -12,7 +12,7 @@ class CustomImagePicker extends StatefulWidget {
   final double pickerWidth;
   final bool isSingleSelection;
 
-  CustomImagePicker({
+  const CustomImagePicker({
     super.key,
     required this.existingImageUrls,
     required this.selectedImages,

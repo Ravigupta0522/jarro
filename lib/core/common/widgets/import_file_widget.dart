@@ -121,12 +121,12 @@ class ImportFileWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(
+          const Icon(
             Icons.cloud_upload,
             size: 40,
             color: AppColors.primary,
           ),
-          SizedBox(height: 5),
+          const SizedBox(height: 5),
           Text(
             AppStrings.dragAndDropText.tr,
             textAlign: TextAlign.center,

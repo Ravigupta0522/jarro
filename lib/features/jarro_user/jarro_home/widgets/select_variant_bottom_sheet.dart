@@ -68,7 +68,7 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
                                   variant.quantityDesc!.isNotEmpty) ...[
                                 TextSpan(
                                   text: " ${AppStrings.slash.tr} ",
-                                  style: TextStyle(color: Colors.black),
+                                  style: const TextStyle(color: Colors.black),
                                 ),
                                 TextSpan(
                                   text: variant.quantityDesc!
@@ -113,7 +113,9 @@ class SelectItemVariantBottomSheetWidget extends StatelessWidget {
         Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            isCartUpdate ? AppStrings.changeVariant.tr : AppStrings.keyQuantity.tr,
+            isCartUpdate
+                ? AppStrings.changeVariant.tr
+                : AppStrings.keyQuantity.tr,
             style: f16BoldBlack,
           ),
         ),

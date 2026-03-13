@@ -48,9 +48,9 @@ class RevenueTrendWidget extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(LucideIcons.trendingUp,
+                  const Icon(LucideIcons.trendingUp,
                       size: 16, color: AppColors.primary),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   Text(
                     AppStrings.revenueTrend.tr,
                     style: f14BoldBlack,

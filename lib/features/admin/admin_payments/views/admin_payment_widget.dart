@@ -29,7 +29,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                   // Info Message Banner - At Top
                   Container(
                     padding: const EdgeInsets.all(12),
-                    margin: EdgeInsets.symmetric(horizontal: 15),
+                    margin: const EdgeInsets.symmetric(horizontal: 15),
                     decoration: BoxDecoration(
                       color: Colors.blue.shade50,
                       borderRadius: BorderRadius.circular(8),
@@ -60,7 +60,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                   Expanded(
                     child: Obx(() {
                       if (controller.loading()) {
-                        return Center(
+                        return const Center(
                           child: CircularProgressIndicator(
                             color: AppColors.primary,
                           ),
@@ -256,7 +256,8 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                           style: f12BoldPrimary),
                     ),
                   ),
-                if (payment.status == AppStrings.statusPendingVerification.tr) ...[
+                if (payment.status ==
+                    AppStrings.statusPendingVerification.tr) ...[
                   horizontalSpace10,
                   Expanded(
                     child: ElevatedButton(
@@ -271,8 +272,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8)),
                       ),
-                      child:
-                          Text(AppStrings.approve.tr, style: f12BoldWhite),
+                      child: Text(AppStrings.approve.tr, style: f12BoldWhite),
                     ),
                   ),
                   horizontalSpace10,

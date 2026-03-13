@@ -55,8 +55,9 @@ class RevenueBreakdownCardWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(LucideIcons.pieChart, size: 16, color: AppColors.primary),
-              SizedBox(width: 8),
+              const Icon(LucideIcons.pieChart,
+                  size: 16, color: AppColors.primary),
+              const SizedBox(width: 8),
               Text(
                 AppStrings.revenueBreakdown.tr,
                 style: f14BoldBlack,

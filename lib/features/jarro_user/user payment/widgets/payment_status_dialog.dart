@@ -120,12 +120,12 @@ class PaymentStatusDialog {
                               child: Center(
                                 child: Card(
                                   child: Padding(
-                                    padding: EdgeInsets.all(20),
+                                    padding: const EdgeInsets.all(20),
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        CircularProgressIndicator(),
-                                        SizedBox(height: 16),
+                                        const CircularProgressIndicator(),
+                                        const SizedBox(height: 16),
                                         Text(AppStrings.loadingInvoice.tr),
                                       ],
                                     ),
@@ -184,7 +184,7 @@ class PaymentStatusDialog {
                       icon: const Icon(Icons.receipt_long),
                       label: Text(
                         AppStrings.viewInvoice.tr,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                         ),
@@ -214,7 +214,7 @@ class PaymentStatusDialog {
                       ),
                       child: Text(
                         AppStrings.close.tr,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                         ),
@@ -247,7 +247,7 @@ class PaymentStatusDialog {
                       ),
                       child: Text(
                         AppStrings.ok.tr,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                         ),

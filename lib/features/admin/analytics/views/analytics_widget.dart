@@ -39,7 +39,8 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
             ? (dashboard!.topItems!.first.totalRevenue ?? 0).toDouble()
             : 0.0;
         final topItemName = (dashboard?.topItems?.isNotEmpty ?? false)
-            ? (dashboard!.topItems!.first.itemName ?? AppStrings.notAvailable.tr)
+            ? (dashboard!.topItems!.first.itemName ??
+                AppStrings.notAvailable.tr)
             : AppStrings.notAvailable.tr;
 
         // Format period for display
@@ -101,7 +102,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
 
                         // Section: Time-based Trends
                         Padding(
-                          padding: EdgeInsets.only(bottom: 12),
+                          padding: const EdgeInsets.only(bottom: 12),
                           child: Text(
                             AppStrings.timeBasedTrends.tr,
                             style: f16BoldBlack,
@@ -182,7 +183,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
 
                         // Section: Menu Performance
                         Padding(
-                          padding: EdgeInsets.only(bottom: 12),
+                          padding: const EdgeInsets.only(bottom: 12),
                           child: Text(
                             AppStrings.menuPerformance.tr,
                             style: f16BoldBlack,
@@ -254,7 +255,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
 
                         // Section: Payment & Financial Insights
                         Padding(
-                          padding: EdgeInsets.only(bottom: 12),
+                          padding: const EdgeInsets.only(bottom: 12),
                           child: Text(
                             AppStrings.paymentFinancialInsights.tr,
                             style: f16BoldBlack,
@@ -283,7 +284,7 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
 
                         // Section: Business Hours Analysis
                         Padding(
-                          padding: EdgeInsets.only(bottom: 12),
+                          padding: const EdgeInsets.only(bottom: 12),
                           child: Text(
                             AppStrings.businessHoursAnalysis.tr,
                             style: f16BoldBlack,

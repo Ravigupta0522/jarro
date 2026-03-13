@@ -26,7 +26,7 @@ class UnavailableItemsDialog extends StatelessWidget {
             children: [
               Text(
                 AppStrings.itemsOutOfStock.tr,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: Colors.red,
@@ -35,7 +35,7 @@ class UnavailableItemsDialog extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 AppStrings.itemsNoLongerAvailable.tr,
-                style: TextStyle(fontSize: 14, color: Colors.grey),
+                style: const TextStyle(fontSize: 14, color: Colors.grey),
               ),
               const SizedBox(height: 16),
               Flexible(
@@ -98,7 +98,7 @@ class UnavailableItemsDialog extends StatelessWidget {
                   ),
                   child: Text(
                     AppStrings.removeAllUnavailable.tr,
-                    style: TextStyle(
+                    style: const TextStyle(
                         color: Colors.white, fontWeight: FontWeight.bold),
                   ),
                 ),

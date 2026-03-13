@@ -37,15 +37,15 @@ class DesktopCartWidget extends GetView<ManualBillController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
                 AppStrings.yourCart.tr,
                 style: f16BoldBlack,
               ),
             ),
-            Expanded(child: DesktopCartListWidget()),
-            DesktopBillSummaryWidget(),
-            DesktopBottomActionsWidget(),
+            const Expanded(child: DesktopCartListWidget()),
+            const DesktopBillSummaryWidget(),
+            const DesktopBottomActionsWidget(),
           ],
         );
       }),

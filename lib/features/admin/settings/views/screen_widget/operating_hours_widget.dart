@@ -84,7 +84,7 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
                     AppStrings.operatingHours.tr,
                     style: f24BoldBlack,
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
                     AppStrings.manageWeeklySchedule.tr,
                     style: f14RegularGrey,
@@ -398,7 +398,9 @@ class OperatingHoursWidget extends GetView<AdminProfileController> {
                               ),
                               horizontalSpace8,
                               Text(
-                                isOpen ? AppStrings.open.tr : AppStrings.closed.tr,
+                                isOpen
+                                    ? AppStrings.open.tr
+                                    : AppStrings.closed.tr,
                                 style: f14SemiboldGrey.copyWith(
                                   color:
                                       isOpen ? AppColors.green : AppColors.red,

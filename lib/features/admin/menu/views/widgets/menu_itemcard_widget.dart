@@ -232,23 +232,23 @@ class MenuItemCard extends GetView<AppMenuController> {
                             },
                             children: [
                               TableRow(
-                                decoration:
-                                    BoxDecoration(color: AppColors.greyLight),
+                                decoration: const BoxDecoration(
+                                    color: AppColors.greyLight),
                                 children: [
                                   Padding(
-                                    padding: EdgeInsets.all(8.0),
+                                    padding: const EdgeInsets.all(8.0),
                                     child: Text(AppStrings.label.tr,
                                         style: f14BoldBlack),
                                   ),
                                   Padding(
-                                    padding: EdgeInsets.all(8.0),
+                                    padding: const EdgeInsets.all(8.0),
                                     child: Text(AppStrings.keyQuantity.tr,
                                         style: f14BoldBlack),
                                   ),
                                   Padding(
-                                    padding: EdgeInsets.all(8.0),
+                                    padding: const EdgeInsets.all(8.0),
                                     child: Text(AppStrings.price.tr,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                             fontWeight: FontWeight.bold)),
                                   ),
                                 ],
@@ -312,7 +312,8 @@ class MenuItemCard extends GetView<AppMenuController> {
                       color: AppColors.grey600),
                 ),
                 TextSpan(
-                  text: firstVariant?.price?.toINRCurrency() ?? AppStrings.dash.tr,
+                  text: firstVariant?.price?.toINRCurrency() ??
+                      AppStrings.dash.tr,
                   style: f16BoldPrimary.copyWith(fontSize: 12),
                 ),
               ],
@@ -515,24 +516,27 @@ class MobileMenuItemCard extends GetView<AppMenuController> {
                                       },
                                       children: [
                                         TableRow(
-                                          decoration: BoxDecoration(
+                                          decoration: const BoxDecoration(
                                               color: AppColors.greyLight),
                                           children: [
                                             Padding(
-                                              padding: EdgeInsets.all(8.0),
+                                              padding:
+                                                  const EdgeInsets.all(8.0),
                                               child: Text(AppStrings.label.tr,
                                                   style: f14BoldBlack),
                                             ),
                                             Padding(
-                                              padding: EdgeInsets.all(8.0),
+                                              padding:
+                                                  const EdgeInsets.all(8.0),
                                               child: Text(
                                                   AppStrings.keyQuantity.tr,
                                                   style: f14BoldBlack),
                                             ),
                                             Padding(
-                                              padding: EdgeInsets.all(8.0),
+                                              padding:
+                                                  const EdgeInsets.all(8.0),
                                               child: Text(AppStrings.price.tr,
-                                                  style: TextStyle(
+                                                  style: const TextStyle(
                                                       fontWeight:
                                                           FontWeight.bold)),
                                             ),

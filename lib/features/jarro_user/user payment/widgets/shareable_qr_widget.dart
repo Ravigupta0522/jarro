@@ -124,7 +124,7 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
           // Footer Text
           Text(
             AppStrings.scanAndPaySecurely.tr,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
               color: AppColors.white,
@@ -134,7 +134,7 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
           Text(
             "${AppStrings.scanQrToPay.tr}\n${AppStrings.useAnyUpiApp.tr}",
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 16,
               color: AppColors.white,
             ),
@@ -142,7 +142,7 @@ class ShareableQrWidget extends GetView<UserPaymentController> {
           verticalSpace20,
           Text(
             AppStrings.jarroMessage.tr,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
               color: AppColors.white,

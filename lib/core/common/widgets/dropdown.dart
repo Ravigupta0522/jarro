@@ -241,8 +241,8 @@ class _SearchDropdownState<T> extends State<_SearchDropdown<T>> {
               controller: _controller,
               decoration: InputDecoration(
                 hintText: AppStrings.search.tr,
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.search),
+                border: const OutlineInputBorder(),
               ),
               onChanged: _onSearchChanged,
             ),

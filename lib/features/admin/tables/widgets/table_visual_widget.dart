@@ -5,7 +5,7 @@ class TableVisualWidget extends StatelessWidget {
   final String tableNumber;
   final String? status;
 
-  TableVisualWidget({
+  const TableVisualWidget({
     super.key,
     required this.capacity,
     required this.tableNumber,

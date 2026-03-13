@@ -82,7 +82,7 @@ void showUserDetailsDialogForInvoice(UserInvoiceController controller) {
                 TextSpan(text: AppStrings.enterYour.tr),
                 TextSpan(
                   text: AppStrings.whatsAppNumber.tr,
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontWeight: FontWeight.bold, color: AppColors.primary),
                 ),
                 TextSpan(text: AppStrings.toReceiveBill.tr),
@@ -166,7 +166,7 @@ void showUserDetailsDialog({
                   TextSpan(text: AppStrings.enterYour.tr),
                   TextSpan(
                     text: AppStrings.whatsAppNumber.tr,
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontWeight: FontWeight.bold, color: AppColors.primary),
                   ),
                   TextSpan(text: messageText),

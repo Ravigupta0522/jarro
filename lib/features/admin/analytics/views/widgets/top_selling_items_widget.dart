@@ -34,8 +34,9 @@ class TopSellingItemsWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(LucideIcons.trophy, size: 16, color: Color(0xFFFFD700)),
-              SizedBox(width: 8),
+              const Icon(LucideIcons.trophy,
+                  size: 16, color: Color(0xFFFFD700)),
+              const SizedBox(width: 8),
               Text(
                 AppStrings.topSellingItems.tr,
                 style: f14BoldBlack,
@@ -45,7 +46,7 @@ class TopSellingItemsWidget extends StatelessWidget {
           const SizedBox(height: 12),
           if (displayItems.isEmpty)
             Padding(
-              padding: EdgeInsets.symmetric(vertical: 20),
+              padding: const EdgeInsets.symmetric(vertical: 20),
               child: Center(
                 child: Text(
                   AppStrings.noItemsSoldYet.tr,

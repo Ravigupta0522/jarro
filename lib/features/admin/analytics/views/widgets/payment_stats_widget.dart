@@ -38,8 +38,9 @@ class PaymentStatsWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(LucideIcons.creditCard, size: 16, color: AppColors.primary),
-              SizedBox(width: 8),
+              const Icon(LucideIcons.creditCard,
+                  size: 16, color: AppColors.primary),
+              const SizedBox(width: 8),
               Text(
                 AppStrings.paymentStatistics.tr,
                 style: f14BoldBlack,

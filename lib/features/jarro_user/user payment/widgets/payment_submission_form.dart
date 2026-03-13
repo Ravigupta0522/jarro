@@ -103,7 +103,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
         children: [
           Text(
             AppStrings.totalAmountToPay.tr,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 14,
               color: AppColors.grey,
               fontWeight: FontWeight.w500,
@@ -213,11 +213,12 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.check_circle, color: AppColors.white, size: 16),
-                SizedBox(width: 4),
+                const Icon(Icons.check_circle,
+                    color: AppColors.white, size: 16),
+                const SizedBox(width: 4),
                 Text(
                   AppStrings.selected.tr,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: AppColors.white,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
@@ -369,7 +370,7 @@ class PaymentSubmissionBottomSheet extends GetView<UserPaymentController> {
                     horizontalSpace8,
                     Text(
                       AppStrings.submitPayment.tr,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         color: AppColors.white,

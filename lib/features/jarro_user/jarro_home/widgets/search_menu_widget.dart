@@ -146,13 +146,13 @@ void showFilterBottomSheet(BuildContext context) {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                     child: Row(
                       children: [
                         Expanded(
                           child: Text(
                             AppStrings.filtersAndSorting.tr,
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontSize: 22, fontWeight: FontWeight.w700),
                           ),
                         ),
@@ -177,9 +177,10 @@ void showFilterBottomSheet(BuildContext context) {
                             padding: const EdgeInsets.symmetric(vertical: 20),
                             children: [
                               _railItem(true, Icons.sort, AppStrings.sortBy.tr),
-                              _railItem(false, Icons.star, AppStrings.rating.tr),
                               _railItem(
-                                  false, Icons.local_offer, AppStrings.offers.tr),
+                                  false, Icons.star, AppStrings.rating.tr),
+                              _railItem(false, Icons.local_offer,
+                                  AppStrings.offers.tr),
                             ],
                           ),
                         ),
@@ -248,7 +249,8 @@ void showFilterBottomSheet(BuildContext context) {
                         horizontalSpace12,
                         Expanded(
                           child: PrimaryButton(
-                              onPressed: () {}, text: AppStrings.showResults.tr),
+                              onPressed: () {},
+                              text: AppStrings.showResults.tr),
                         ),
                       ],
                     ),

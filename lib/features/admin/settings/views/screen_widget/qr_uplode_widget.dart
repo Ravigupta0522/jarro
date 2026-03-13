@@ -279,7 +279,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                       ),
                       child: DropdownButton<String>(
                         value: charge.type.value,
-                        underline: SizedBox(),
+                        underline: const SizedBox(),
                         isDense: true,
                         isExpanded: true,
                         items: [
@@ -381,7 +381,7 @@ class QrUploadWidget extends GetView<AdminProfileController> {
                     ),
                     child: DropdownButton<String>(
                       value: charge.type.value,
-                      underline: SizedBox(),
+                      underline: const SizedBox(),
                       isDense: true,
                       items: [
                         DropdownMenuItem(

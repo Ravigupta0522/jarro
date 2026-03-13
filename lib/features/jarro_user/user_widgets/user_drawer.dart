@@ -77,7 +77,7 @@ class UserDrawer extends StatelessWidget {
 
             // App Version
             Padding(
-              padding: EdgeInsets.all(16.0),
+              padding: const EdgeInsets.all(16.0),
               child: Text(
                 AppStrings.appVersion.tr,
                 style: f12RegularGrey,
@@ -243,7 +243,7 @@ class UserDrawer extends StatelessWidget {
           children: [
             Text(
               AppStrings.jarroTagline.tr,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
               ),
@@ -265,7 +265,7 @@ class UserDrawer extends StatelessWidget {
             onPressed: () => Get.back(),
             child: Text(
               AppStrings.close.tr,
-              style: TextStyle(color: AppColors.primary),
+              style: const TextStyle(color: AppColors.primary),
             ),
           ),
         ],

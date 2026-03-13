@@ -295,7 +295,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
               const SizedBox(height: 2),
               Text(
                 AppStrings.appSubTitle.tr,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w500,
                   color: Colors.white54,

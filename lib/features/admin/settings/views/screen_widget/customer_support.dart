@@ -92,7 +92,7 @@ class AdminSupportScreen extends StatelessWidget {
                     AppStrings.customerSupport.tr,
                     style: f20BoldBlack,
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
                     AppStrings.help247.tr,
                     style: f12RegularGrey,

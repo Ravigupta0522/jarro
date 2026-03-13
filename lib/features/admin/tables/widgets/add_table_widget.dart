@@ -28,7 +28,7 @@ class AddTableContent extends GetView<TablesController> {
                           children: [
                             Text(
                               AppStrings.addTables.tr,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.primary,

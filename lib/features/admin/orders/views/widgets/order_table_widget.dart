@@ -281,7 +281,7 @@ class OrderTable extends GetView<AdminOrderController> {
         order.status == OrderStatus.cancelled ||
         order.status == OrderStatus.pending) {
       return Text(AppStrings.dash.tr,
-          style: TextStyle(color: Colors.grey));
+          style: const TextStyle(color: Colors.grey));
     }
 
     // Try to get confirmation time, otherwise fall back to update time
@@ -318,7 +318,7 @@ class OrderTable extends GetView<AdminOrderController> {
         ),
         child: Text(
           AppStrings.dueNow.tr,
-          style: TextStyle(
+          style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
               color: AppColors.orange),

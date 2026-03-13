@@ -114,7 +114,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                         horizontalSpace5,
                         Text(
                           AppStrings.waiting.tr,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: AppColors.orange,
                             fontWeight: FontWeight.bold,
                             fontSize: 10,
@@ -128,7 +128,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                   // Title
                   Text(
                     AppStrings.waitingforconfirmation.tr,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppColors.black,
@@ -138,7 +138,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                   // Subtitle
                   Text(
                     AppStrings.restaurantConfirmOrderSoon.tr,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 13,
                       color: AppColors.grey,
                       height: 1.4,
@@ -165,14 +165,14 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.hourglass_empty_rounded,
                     color: Colors.white,
                     size: 24,
                   ),
                   Text(
                     AppStrings.soon.tr,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
@@ -221,7 +221,9 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                           size: 14, color: AppColors.green),
                       horizontalSpace5,
                       Text(
-                        _isNearEnd ? AppStrings.almostReady.tr : AppStrings.onTime.tr,
+                        _isNearEnd
+                            ? AppStrings.almostReady.tr
+                            : AppStrings.onTime.tr,
                         style: const TextStyle(
                           color: AppColors.green,
                           fontWeight: FontWeight.bold,
@@ -263,7 +265,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                       children: [
                         Text(
                           AppStrings.viewGuidelines.tr,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: AppColors.black,
@@ -308,7 +310,7 @@ class _OrderTimerCardState extends State<OrderTimerCard> {
                 ),
                 Text(
                   AppStrings.mins.tr,
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,

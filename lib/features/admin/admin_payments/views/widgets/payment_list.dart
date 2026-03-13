@@ -93,7 +93,8 @@ DataRow _buildRow(
       DataCell(
         Container(
           constraints: const BoxConstraints(minWidth: 60),
-          child: Text(payment.tableId?.tableNumber ?? AppStrings.notAvailable.tr),
+          child:
+              Text(payment.tableId?.tableNumber ?? AppStrings.notAvailable.tr),
         ),
       ),
       DataCell(
@@ -263,8 +264,7 @@ void showRejectDialog(AdminPaymentsController controller, String paymentId) {
           children: [
             Text(AppStrings.rejectPayment.tr, style: f18BoldBlack),
             verticalSpace10,
-            Text(AppStrings.enterReasonForRejection.tr,
-                style: f14RegularGrey),
+            Text(AppStrings.enterReasonForRejection.tr, style: f14RegularGrey),
             verticalSpace10,
             AppTextField(
               textEditingController: reasonController,
@@ -299,7 +299,7 @@ void showRejectDialog(AdminPaymentsController controller, String paymentId) {
                     }
                   },
                   child: Text(AppStrings.reject.tr,
-                      style: TextStyle(color: Colors.white)),
+                      style: const TextStyle(color: Colors.white)),
                 ),
               ],
             )

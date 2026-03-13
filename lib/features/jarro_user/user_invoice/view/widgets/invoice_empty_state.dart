@@ -31,7 +31,7 @@ class InvoiceEmptyState extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               AppStrings.noInvoiceFound.tr,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),

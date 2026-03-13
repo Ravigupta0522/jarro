@@ -30,7 +30,7 @@ class MenuFilterSheet extends GetView<AppMenuController> {
           verticalSpace20,
           // Header
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Row(
               children: [
                 Text(
@@ -55,9 +55,9 @@ class MenuFilterSheet extends GetView<AppMenuController> {
                 decoration: InputDecoration(
                   hintText: AppStrings.searchFilters.tr,
                   hintStyle: f14RegularLightGrey,
-                  prefixIcon: Icon(Icons.search, color: AppColors.grey),
+                  prefixIcon: const Icon(Icons.search, color: AppColors.grey),
                   border: InputBorder.none,
-                  contentPadding: EdgeInsets.symmetric(vertical: 8),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 8),
                 ),
                 // Since this search might filter the options on the right or categories on the left?
                 // Usually "Search filters" searches for options.

@@ -24,7 +24,7 @@ class InvoiceDesktopLayout extends GetView<UserInvoicePreviewController> {
             children: [
               Text(
                 AppStrings.actions.tr,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),

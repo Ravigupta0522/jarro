@@ -63,7 +63,7 @@ class FullMenuVariantSheet extends StatelessWidget {
                                   variant.quantityDesc!.isNotEmpty) ...[
                                 TextSpan(
                                   text: " ${AppStrings.slash.tr} ",
-                                  style: TextStyle(color: Colors.black),
+                                  style: const TextStyle(color: Colors.black),
                                 ),
                                 TextSpan(
                                   text: variant.quantityDesc!

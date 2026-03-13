@@ -108,8 +108,8 @@ class HourlyTrendsWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(LucideIcons.clock, size: 16, color: AppColors.primary),
-              SizedBox(width: 8),
+              const Icon(LucideIcons.clock, size: 16, color: AppColors.primary),
+              const SizedBox(width: 8),
               Text(
                 AppStrings.hourlyPattern.tr,
                 style: f14BoldBlack,
@@ -208,8 +208,9 @@ class HourlyTrendsWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(LucideIcons.calendar, size: 16, color: AppColors.primary),
-              SizedBox(width: 8),
+              const Icon(LucideIcons.calendar,
+                  size: 16, color: AppColors.primary),
+              const SizedBox(width: 8),
               Text(
                 AppStrings.dayOfWeek.tr,
                 style: f14BoldBlack,

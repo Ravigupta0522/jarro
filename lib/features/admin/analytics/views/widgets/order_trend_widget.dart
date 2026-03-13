@@ -66,8 +66,9 @@ class OrderTrendWidget extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(LucideIcons.package, size: 16, color: AppColors.primary),
-                  SizedBox(width: 8),
+                  const Icon(LucideIcons.package,
+                      size: 16, color: AppColors.primary),
+                  const SizedBox(width: 8),
                   Text(
                     AppStrings.orderTrends.tr,
                     style: f14BoldBlack,
@@ -146,31 +147,32 @@ class OrderTrendWidget extends StatelessWidget {
                                   height: (preparing / total) *
                                       (total / maxOrders) *
                                       140,
-                                  color:
-                                      _getStatusColor(AppStrings.keyPreparing.tr),
+                                  color: _getStatusColor(
+                                      AppStrings.keyPreparing.tr),
                                 ),
                               if (pending > 0)
                                 Container(
                                   height: (pending / total) *
                                       (total / maxOrders) *
                                       140,
-                                  color: _getStatusColor(AppStrings.keyPending.tr),
+                                  color:
+                                      _getStatusColor(AppStrings.keyPending.tr),
                                 ),
                               if (completed > 0)
                                 Container(
                                   height: (completed / total) *
                                       (total / maxOrders) *
                                       140,
-                                  color:
-                                      _getStatusColor(AppStrings.keyCompleted.tr),
+                                  color: _getStatusColor(
+                                      AppStrings.keyCompleted.tr),
                                 ),
                               if (delivered > 0)
                                 Container(
                                   height: (delivered / total) *
                                       (total / maxOrders) *
                                       140,
-                                  color:
-                                      _getStatusColor(AppStrings.keyDelivered.tr),
+                                  color: _getStatusColor(
+                                      AppStrings.keyDelivered.tr),
                                 ),
                             ],
                           ),

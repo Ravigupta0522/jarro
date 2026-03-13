@@ -194,7 +194,10 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
           "content": rec.costBreakeven!
         },
       if (rec.suggestion != null)
-        {"title": "💡 ${AppStrings.suggestion.tr}: ", "content": rec.suggestion!},
+        {
+          "title": "💡 ${AppStrings.suggestion.tr}: ",
+          "content": rec.suggestion!
+        },
     ];
 
     return Padding(
@@ -256,7 +259,8 @@ class SubscriptionCardScreen extends GetView<SubscriptionController> {
       runSpacing: 12,
       alignment: WrapAlignment.center,
       children: [
-        FooterNote(icon: Icons.check_circle, text: AppStrings.noHiddenCharges.tr),
+        FooterNote(
+            icon: Icons.check_circle, text: AppStrings.noHiddenCharges.tr),
         FooterNote(icon: Icons.support_agent, text: AppStrings.support247.tr),
         FooterNote(icon: Icons.cancel, text: AppStrings.easyCancellation.tr),
       ],
@@ -382,7 +386,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                     ),
                     TextSpan(
                         text: AppStrings.slash.tr,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: AppColors.grey,
@@ -413,7 +417,7 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                     ),
                     TextSpan(
                         text: AppStrings.slash.tr,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: AppColors.grey,
@@ -426,7 +430,8 @@ class _SubscriptionCardState extends State<SubscriptionCard> {
                 ),
               ),
               verticalSpace10,
-              Text("${widget.plan.discountPercentage}${AppStrings.percentOff.tr}"),
+              Text(
+                  "${widget.plan.discountPercentage}${AppStrings.percentOff.tr}"),
               verticalSpace5,
               Text(widget.plan.billing ?? "", style: f14RegularGrey),
               if (widget.plan.savings != null &&

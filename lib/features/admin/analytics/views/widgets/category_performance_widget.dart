@@ -31,8 +31,9 @@ class CategoryPerformanceWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(LucideIcons.barChart3, size: 16, color: AppColors.primary),
-              SizedBox(width: 8),
+              const Icon(LucideIcons.barChart3,
+                  size: 16, color: AppColors.primary),
+              const SizedBox(width: 8),
               Text(
                 AppStrings.categoryPerformance.tr,
                 style: f14BoldBlack,
