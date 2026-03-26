@@ -179,9 +179,6 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
       case HomeScreenType.settings:
         text = AppStrings.settingsHeader.tr;
         break;
-
-      default:
-        text = "Not Defined";
     }
     return text;
   }
