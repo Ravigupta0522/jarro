@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart' as dio;
 
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/settings/payment_gst_response.dart';
 import '../../../../core/models/response_model/restaurant/common_restaurent.dart';
 
@@ -644,25 +645,59 @@ class AdminProfileController extends GetxController {
 
       final res = await apiService.updateRestaurantProfile(body);
 
-      // Update AuthController's user and restaurant data with the response
+      final authController = Get.find<AuthController>();
+
+      // ── User update ────────────────────────────────────────────────────────
+      // Prefer API response; fall back to updating current user with form values
       if (res.user != null) {
-        final authController = Get.find<AuthController>();
         authController.user.value = res.user;
-        debugPrint('User data updated successfully');
+      } else if (authController.user.value != null) {
+        // Locally patch user with the values we just saved
+        final current = authController.user.value!;
+        authController.user.value = User(
+          id: current.id,
+          username: usernameCtrl.text.trim(),
+          email: emailCtrl.text.trim(),
+          mobile: mobileCtrl.text.trim(),
+          role: current.role,
+          createdAt: current.createdAt,
+          updatedAt: DateTime.now(),
+          restaurantId: current.restaurantId,
+        );
       }
+      authController.user.refresh();
+      debugPrint('User data updated successfully');
 
+      // ── Restaurant update ──────────────────────────────────────────────────
+      // Prefer API response; fall back to updating current restaurant with form values
       if (res.restaurant != null) {
-        final authController = Get.find<AuthController>();
         authController.restaurant.value = res.restaurant;
-        authController.restaurant
-            .refresh(); // Force refresh to ensure UI updates
         restaurant.value = res.restaurant;
-
-        // Reload the data to ensure UI is in sync
-        loadRestaurantData();
-        initializeProfileControllers(); // Refresh form with updated data
-        debugPrint('Restaurant data updated successfully');
+      } else if (authController.restaurant.value != null) {
+        // Locally patch restaurant with the values we just saved
+        final cur = authController.restaurant.value!;
+        final updated = CommonRestaurant(
+          id: cur.id,
+          name: restaurantNameCtrl.text.trim(),
+          address: addressCtrl.text.trim(),
+          phone: phoneCtrl.text.trim(),
+          ownerId: cur.ownerId,
+          latitude: latitude ?? cur.latitude,
+          longitude: longitude ?? cur.longitude,
+          status: cur.status,
+          logoUrl: cur.logoUrl,
+          operatingHours: cur.operatingHours,
+          createdAt: cur.createdAt,
+          updatedAt: DateTime.now(),
+          v: cur.v,
+        );
+        authController.restaurant.value = updated;
+        restaurant.value = updated;
       }
+      authController.restaurant.refresh();
+      loadRestaurantData();
+      initializeProfileControllers();
+      debugPrint('Restaurant data updated successfully');
 
       Helpers.dismissLoadingWidget();
       Get.back();
