@@ -94,7 +94,7 @@ class CategoryCardWidget extends GetWidget<CategoriesController> {
 
   Text categoryName() {
     return Text(
-      category.name ?? "",
+      category.name?.capitalizeFirstLetter() ?? "",
       textAlign: TextAlign.left,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,

@@ -3,7 +3,7 @@ class AppStrings {
   static const String success = "success";
   static const String view = "view";
   static const String dash = "-";
-  static const String appName = "appName";
+  static const String appName = "JARRo";
   static const String appSubTitle = "appSubTitle";
   // Login Screen
   static const password = 'password';
