@@ -165,7 +165,7 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
             const Divider(height: 1),
 
             // Actions Footer
-            if (widget.payment.status == AppStrings.statusPendingVerification.tr)
+            if (widget.payment.status == AppStrings.statusPendingVerification)
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Row(

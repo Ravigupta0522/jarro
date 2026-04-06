@@ -154,7 +154,7 @@ DataRow _buildRow(
       DataCell(
         Container(
           constraints: const BoxConstraints(minWidth: 180),
-          child: payment.status == AppStrings.statusPendingVerification.tr
+          child: payment.status == AppStrings.statusPendingVerification
               ? Row(
                   children: [
                     _buildActionButton(
@@ -180,11 +180,11 @@ DataRow _buildRow(
                   ],
                 )
               : Text(
-                  payment.status == AppStrings.statusVerified.tr
+                  payment.status == AppStrings.statusVerified
                       ? AppStrings.verified.tr
                       : AppStrings.rejected.tr,
                   style: TextStyle(
-                    color: payment.status == AppStrings.statusVerified.tr
+                    color: payment.status == AppStrings.statusVerified
                         ? AppColors.green
                         : AppColors.red,
                     fontWeight: FontWeight.w600,

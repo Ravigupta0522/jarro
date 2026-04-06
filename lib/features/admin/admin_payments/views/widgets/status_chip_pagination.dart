@@ -7,15 +7,15 @@ Widget buildStatusChip(String? status) {
   Color textColor;
   String displayText;
 
-  if (status == AppStrings.statusPendingVerification.tr) {
+  if (status == AppStrings.statusPendingVerification) {
     bgColor = AppColors.orange.withOpacity(0.1);
     textColor = AppColors.orange;
     displayText = AppStrings.pendingVerification.tr;
-  } else if (status == AppStrings.statusVerified.tr) {
+  } else if (status == AppStrings.statusVerified) {
     bgColor = AppColors.green.withOpacity(0.1);
     textColor = AppColors.green;
     displayText = AppStrings.verified.tr;
-  } else if (status == AppStrings.statusRejected.tr) {
+  } else if (status == AppStrings.statusRejected) {
     bgColor = AppColors.red.withOpacity(0.1);
     textColor = AppColors.red;
     displayText = AppStrings.rejected.tr;

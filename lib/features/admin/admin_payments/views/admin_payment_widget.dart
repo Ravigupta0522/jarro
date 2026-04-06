@@ -236,7 +236,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
               ),
             ],
           ),
-          if (payment.status == AppStrings.statusPendingVerification.tr ||
+          if (payment.status == AppStrings.statusPendingVerification ||
               payment.screenshotUrl != null) ...[
             verticalSpace12,
             Row(
@@ -256,8 +256,7 @@ class AdminPaymentWidgets extends GetView<AdminPaymentsController> {
                           style: f12BoldPrimary),
                     ),
                   ),
-                if (payment.status ==
-                    AppStrings.statusPendingVerification.tr) ...[
+                if (payment.status == AppStrings.statusPendingVerification) ...[
                   horizontalSpace10,
                   Expanded(
                     child: ElevatedButton(
