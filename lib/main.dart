@@ -60,6 +60,7 @@ class MyApp extends StatelessWidget {
       title: AppStrings.appName.tr,
       home: const SplashScreen(),
       initialBinding: BindingsBuilder(() {
+        Get.put(SyncController(), permanent: true);
         Get.put(AuthController(), permanent: true);
         Get.put(DashboardController(), permanent: true);
         Get.put(TtsNotificationService(), permanent: true).init();

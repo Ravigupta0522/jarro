@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:intl/intl.dart';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/services/local_db_service.dart';
 import 'package:vfoods/core/models/response_model/analytics/analytics_dashboard_res.dart';
 import 'package:vfoods/core/models/response_model/analytics/menu_analysis.dart';
 import 'package:vfoods/core/models/response_model/analytics/revenue_analytics.dart';
@@ -51,17 +52,39 @@ class AnalyticsController extends GetxController {
     String? startDate,
     String? endDate,
   }) async {
+    final syncController = Get.find<SyncController>();
     try {
       isLoading.value = true;
-      final response = await apiService.getAnalyticsDashboard(
-        startDate: startDate,
-        endDate: endDate,
-      );
-      dashboardResponse.value = response;
-      log("Fetched dashboard summary: ${response.message}");
+      
+      // Load local data first
+      if (startDate == null && endDate == null) {
+        final localData = await LocalDatabaseService.instance.getAnalyticsDashboard();
+        if (localData != null) {
+          dashboardResponse.value = AnalyticsDashboardResponse.fromJson(localData);
+          syncController.setStatus(SyncStatus.partiallySynced);
+        }
+      }
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        final response = await apiService.getAnalyticsDashboard(
+          startDate: startDate,
+          endDate: endDate,
+        );
+        dashboardResponse.value = response;
+        
+        if (startDate == null && endDate == null) {
+          await LocalDatabaseService.instance.saveAnalyticsDashboard(response.toJson());
+        }
+        syncController.setStatus(SyncStatus.synced);
+        log("Fetched dashboard summary: ${response.message}");
+      }
     } catch (e) {
       log("Error fetching dashboard: $e");
-      Get.snackbar("Error", e.toString());
+      if (dashboardResponse.value == null) {
+        Get.snackbar("Error", e.toString());
+      }
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       isLoading.value = false;
     }

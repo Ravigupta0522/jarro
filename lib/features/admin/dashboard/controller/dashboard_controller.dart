@@ -1,5 +1,6 @@
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
+import 'package:vfoods/services/local_db_service.dart';
 import '../../analytics/controller/analytics_controller.dart';
 
 import '../../../../core/models/response_model/inventory/inventory_response.dart';
@@ -52,12 +53,32 @@ class DashboardController extends GetxController {
   }
 
   void fetchInventory() async {
+    final syncController = Get.find<SyncController>();
     try {
       loading(true);
-      final response = await apiService.getInventory();
-      inventoryData(response);
+      
+      // 1. Try loading from local database first
+      final localData = await LocalDatabaseService.instance.getInventory();
+      if (localData != null) {
+        inventoryData(GetInventoryResponse.fromJson(localData));
+        syncController.setStatus(SyncStatus.partiallySynced);
+      }
+
+      // 2. Fetch from API
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        final response = await apiService.getInventory();
+        inventoryData(response);
+        
+        // 3. Save to local database
+        await LocalDatabaseService.instance.saveInventory(response.toJson());
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e, stackTrace) {
-      ErrorHandler.handleError(e, stackTrace: stackTrace);
+      if (inventoryData.value == null) {
+        ErrorHandler.handleError(e, stackTrace: stackTrace);
+      }
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       loading(false);
     }

@@ -1,5 +1,6 @@
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/profile_icon.dart';
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/notification_icon.dart';
+import 'package:vfoods/core/common/widgets/top_appbar_widgets/sync_icon_widget.dart';
 
 import '../../../helpers/exports.dart';
 
@@ -41,6 +42,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                   maxLines: 1,
                 )),
           ),
+          const SyncIconWidget(),
           const AppBarNotificationIcon(),
           const AppBarProfileIcon()
         ],
@@ -126,6 +128,7 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                 );
               }),
             ),
+            const SyncIconWidget(),
             const AppBarNotificationIcon(),
             const AppBarProfileIcon()
           ],
