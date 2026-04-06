@@ -72,7 +72,7 @@ class MyApp extends StatelessWidget {
           seedColor: AppColors.primary,
           primary: AppColors.primary,
         ),
-        textTheme: GoogleFonts.dmSansTextTheme(),
+        textTheme: ThemeData().textTheme.apply(fontFamily: 'DM Sans'),
         scaffoldBackgroundColor: AppColors.white,
       ),
       defaultTransition: Transition.noTransition,

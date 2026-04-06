@@ -15,7 +15,7 @@ class DrawerLogo extends GetWidget<DashboardController> {
         child: Center(
           child: Text(
             AppStrings.appName.tr,
-            style: GoogleFonts.righteous(
+            style: TextStyle(fontFamily: 'Righteous',
               fontSize: 30,
               fontWeight: FontWeight.bold,
               color: AppColors.white,
