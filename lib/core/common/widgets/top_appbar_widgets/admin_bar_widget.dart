@@ -108,7 +108,8 @@ class AdminHeaderWidget extends GetWidget<DashboardController> {
                         child: Text(
                           authController.restaurant.value?.name?.capitalize ??
                               '',
-                          style: TextStyle(fontFamily: 'Dancing Script',
+                          style: const TextStyle(
+                            fontFamily: 'Dancing Script',
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: AppColors.black,

@@ -78,6 +78,7 @@ dependencies:
   flutter_colorpicker: ^1.1.0
   flutter_tts: ^3.8.5
   excel: ^4.0.6
+  path: ^1.9.1
 
 
 dev_dependencies:

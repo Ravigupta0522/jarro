@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:dio/dio.dart' as dio;
-
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/services/local_db_service.dart';
 import 'package:vfoods/core/models/response_model/auth/login_response.dart';
 import 'package:vfoods/core/models/response_model/settings/payment_gst_response.dart';
 import '../../../../core/models/response_model/restaurant/common_restaurent.dart';
@@ -80,20 +80,14 @@ class AdminProfileController extends GetxController {
 
   // QR Theme Settings
   final RxInt selectedQrThemeIndex = 0.obs;
-  // Custom Color - Default to primary
   final Rx<Color> customQrColor = AppColors.primary.obs;
   final Rx<Color> customQrColorEnd = AppColors.primary.withOpacity(0.8).obs;
 
   final List<List<Color>> qrGradients = [
-    // 1. Default Blue/Purple
     [const Color(0xFF1B237D), const Color(0xFF4A4E91), const Color(0xFF9EA1D4)],
-    // 2. Red/Orange (Sunset)
     [const Color(0xFFC0392B), const Color(0xFFE74C3C), const Color(0xFFF1C40F)],
-    // 3. Green/Teal (Nature)
     [const Color(0xFF117A65), const Color(0xFF1ABC9C), const Color(0xFFA3E4D7)],
-    // 4. Dark/Elegant
     [const Color(0xFF2C3E50), const Color(0xFF4D5656), const Color(0xFF95A5A6)],
-    // 5. Pink/Magenta (Vibrant)
     [const Color(0xFF880E4F), const Color(0xFFE91E63), const Color(0xFFF48FB1)],
   ];
 
@@ -107,7 +101,7 @@ class AdminProfileController extends GetxController {
   void setCustomQrColor(Color colorStart, Color colorEnd) {
     customQrColor.value = colorStart;
     customQrColorEnd.value = colorEnd;
-    selectedQrThemeIndex.value = 999; // 999 indicates custom color
+    selectedQrThemeIndex.value = 999;
     GetStorage().write('selectedQrThemeIndex', 999);
     GetStorage().write('customQrColor', colorStart.value);
     GetStorage().write('customQrColorEnd', colorEnd.value);
@@ -119,31 +113,22 @@ class AdminProfileController extends GetxController {
     final savedIndex = GetStorage().read<int>('selectedQrThemeIndex');
     final savedColor = GetStorage().read<int>('customQrColor');
     final savedColorEnd = GetStorage().read<int>('customQrColorEnd');
-
-    if (savedColor != null) {
-      customQrColor.value = Color(savedColor);
-    }
-
+    if (savedColor != null) customQrColor.value = Color(savedColor);
     if (savedColorEnd != null) {
       customQrColorEnd.value = Color(savedColorEnd);
-    } else if (savedColor != null) {
-      // valid fallback
+    } else if (savedColor != null)
       customQrColorEnd.value = Color(savedColor).withOpacity(0.8);
-    }
-
     if (savedIndex != null) {
       if (savedIndex == 999) {
         selectedQrThemeIndex.value = 999;
-      } else if (savedIndex >= 0 && savedIndex < qrGradients.length) {
+      } else if (savedIndex >= 0 && savedIndex < qrGradients.length)
         selectedQrThemeIndex.value = savedIndex;
-      }
     }
   }
 
   @override
   void onReady() {
     super.onReady();
-    // Don't add default charges here - let getPaymentGST handle it
     getPaymentGST(showLoader: false);
     loadRestaurantData();
     initializeProfileControllers();
@@ -151,14 +136,11 @@ class AdminProfileController extends GetxController {
 
   @override
   void onClose() {
-    // Mark as disposed FIRST so any in-flight async callbacks bail out
     _isDisposed = true;
-    // Dispose all charge controllers
     for (var charge in chargesList) {
       charge.dispose();
     }
     chargesList.clear();
-    // Dispose profile controllers
     usernameCtrl.dispose();
     emailCtrl.dispose();
     mobileCtrl.dispose();
@@ -172,19 +154,15 @@ class AdminProfileController extends GetxController {
     super.onClose();
   }
 
-  /// Add default charges (only Service Charge by default)
   void addDefaultCharges() {
-    chargesList.add(
-      ChargeItem(name: 'Service Charge', value: '0', chargeType: 'percentage'),
-    );
+    chargesList.add(ChargeItem(
+        name: 'Service Charge', value: '0', chargeType: 'percentage'));
   }
 
-  /// Add a new empty charge item
   void addCharge() {
     chargesList.add(ChargeItem());
   }
 
-  /// Remove a charge at specific index
   void removeCharge(int index) {
     if (chargesList.length > 1) {
       chargesList[index].dispose();
@@ -194,39 +172,25 @@ class AdminProfileController extends GetxController {
     }
   }
 
-  /// Load restaurant data from AuthController (from login response)
   void loadRestaurantData() {
     try {
       final authController = Get.find<AuthController>();
       final restaurantData = authController.restaurant.value;
-
       if (restaurantData != null) {
         restaurant.value = restaurantData;
-
-        // Load logo URL
         if (restaurantData.logoUrl != null &&
-            restaurantData.logoUrl!.isNotEmpty) {
+            restaurantData.logoUrl!.isNotEmpty)
           logoUrl.value = restaurantData.logoUrl!;
-        }
-
         if (restaurant.value!.operatingHours != null) {
           is24x7.value = restaurant.value!.operatingHours!.is24x7 ?? false;
-
           if (restaurant.value!.operatingHours!.schedule != null &&
               restaurant.value!.operatingHours!.schedule!.isNotEmpty) {
             final updatedSchedule = <Schedule>[];
-
             for (int i = 0; i < weekSchedule.length; i++) {
               final apiSchedule = restaurant.value!.operatingHours!.schedule!
                   .firstWhereOrNull((s) => s.day == weekSchedule[i].day);
-
-              if (apiSchedule != null) {
-                updatedSchedule.add(apiSchedule);
-              } else {
-                updatedSchedule.add(weekSchedule[i]);
-              }
+              updatedSchedule.add(apiSchedule ?? weekSchedule[i]);
             }
-
             weekSchedule.value = updatedSchedule;
           }
         }
@@ -236,17 +200,12 @@ class AdminProfileController extends GetxController {
     }
   }
 
-  /// Initialize profile form controllers with current data
   void initializeProfileControllers() {
     try {
       final authController = Get.find<AuthController>();
-
-      // User data
       usernameCtrl.text = authController.user.value?.username ?? '';
       emailCtrl.text = authController.user.value?.email ?? '';
       mobileCtrl.text = authController.user.value?.mobile ?? '';
-
-      // Restaurant data
       restaurantNameCtrl.text = authController.restaurant.value?.name ?? '';
       addressCtrl.text = authController.restaurant.value?.address ?? '';
       phoneCtrl.text = authController.restaurant.value?.phone ?? '';
@@ -259,7 +218,6 @@ class AdminProfileController extends GetxController {
     }
   }
 
-  /// Validate profile form fields
   bool validateProfileForm() {
     if (usernameCtrl.text.trim().isEmpty) {
       Helpers.showSnackBar('Please enter your name');
@@ -285,86 +243,57 @@ class AdminProfileController extends GetxController {
       Helpers.showSnackBar('Please enter restaurant phone');
       return false;
     }
-
-    // Validate latitude if provided
     if (latitudeCtrl.text.trim().isNotEmpty) {
-      final latitude = double.tryParse(latitudeCtrl.text.trim());
-      if (latitude == null) {
+      if (double.tryParse(latitudeCtrl.text.trim()) == null) {
         Helpers.showSnackBar('Please enter a valid latitude');
         return false;
       }
     }
-
-    // Validate longitude if provided
     if (longitudeCtrl.text.trim().isNotEmpty) {
-      final longitude = double.tryParse(longitudeCtrl.text.trim());
-      if (longitude == null) {
+      if (double.tryParse(longitudeCtrl.text.trim()) == null) {
         Helpers.showSnackBar('Please enter a valid longitude');
         return false;
       }
     }
-
     return true;
   }
 
-  /// Update restaurant working hours via API
   Future<void> updateRestaurantWorkingHours() async {
     Helpers.hideKeyboard();
-
     try {
       Helpers.showLoading();
       final operatingHoursReq = OperatingHours(
-        is24x7: is24x7.value,
-        schedule: is24x7.value ? [] : weekSchedule,
-      );
-
-      debugPrint('Updating operating hours: ${operatingHoursReq.toJson()}');
-
-      var response = await apiService.updateRestaurantWorkingHours({
-        'operatingHours': operatingHoursReq.toJson(),
-      });
-
-      debugPrint('Update response received');
-
-      // Update AuthController's restaurant data with the response
+          is24x7: is24x7.value, schedule: is24x7.value ? [] : weekSchedule);
+      var response = await apiService.updateRestaurantWorkingHours(
+          {'operatingHours': operatingHoursReq.toJson()});
       if (response.restaurant != null) {
         final authController = Get.find<AuthController>();
         authController.restaurant.value = response.restaurant;
         authController.restaurant.refresh();
         restaurant.value = response.restaurant;
-
-        // Reload the data to ensure UI is in sync
         loadRestaurantData();
-        debugPrint('Restaurant data updated successfully');
       } else if (response.restaurants != null &&
           response.restaurants!.isNotEmpty) {
-        // Handle array response
         final authController = Get.find<AuthController>();
         authController.restaurant.value = response.restaurants!.first;
         authController.restaurant.refresh();
         restaurant.value = response.restaurants!.first;
         loadRestaurantData();
-        debugPrint('Restaurant data updated from array response');
       }
-
       Helpers.dismissLoadingWidget();
       Get.back();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully.tr);
     } catch (e, stackTrace) {
-      debugPrint('Error updating operating hours: $e');
-      debugPrint('Stack trace: $stackTrace');
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
   }
 
-  /// Update individual day schedule
   void updateDaySchedule(int index, Schedule schedule) {
     weekSchedule[index] = schedule;
     weekSchedule.refresh();
   }
 
-  /// Toggle 24/7 mode
   void toggle24x7(bool value) {
     is24x7.value = value;
   }
@@ -373,162 +302,99 @@ class AdminProfileController extends GetxController {
   // PAYMENT GST METHODS
   // ========================================
 
-  /// Get payment GST settings
   Future<void> getPaymentGST({bool showLoader = true}) async {
+    final syncController = Get.find<SyncController>();
     try {
       if (showLoader) Helpers.showLoading();
-      var res = await apiService.getPaymentGST();
-      // Bail out if controller was disposed while awaiting
-      if (_isDisposed) {
-        if (showLoader) Helpers.dismissLoadingWidget();
-        return;
+
+      // Load from local store first
+      final localData =
+          await LocalDatabaseService.instance.getPaymentSettings();
+      if (localData != null) {
+        final res = PaymentGstResponse.fromJson(localData);
+        _handlePaymentGstResponse(res);
+        syncController.setStatus(SyncStatus.partiallySynced);
       }
-      if (res.settings != null) {
-        paymentGSTList.clear();
-        paymentGSTList.add(res.settings!);
-        upiIdCtrl.text = res.settings!.upiId ?? '';
-        gstNumberCtrl.text = res.settings!.gstNumber ?? '';
 
-        // Clear existing charges and populate from response
-        for (var charge in chargesList) {
-          charge.dispose();
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getPaymentGST();
+        if (_isDisposed) {
+          if (showLoader) Helpers.dismissLoadingWidget();
+          return;
         }
-        chargesList.clear();
-
-        if (res.settings!.charges != null &&
-            res.settings!.charges!.isNotEmpty) {
-          for (var charge in res.settings!.charges!) {
-            chargesList.add(
-              ChargeItem(
-                name: charge.name,
-                value: charge.value?.toString(),
-                chargeType: charge.type,
-                active: charge.isActive,
-              ),
-            );
-          }
-        } else {
-          // If no charges in response, add default
-          addDefaultCharges();
-        }
-
-        if (res.settings!.upiQrCodeUrl != null &&
-            res.settings!.upiQrCodeUrl!.isNotEmpty) {
-          existingQrUrls.clear();
-          existingQrUrls.add(res.settings!.upiQrCodeUrl!);
-        }
-      } else {
-        // If no settings found, add default charge
-        if (chargesList.isEmpty) {
-          addDefaultCharges();
-        }
+        _handlePaymentGstResponse(res);
+        await LocalDatabaseService.instance.savePaymentSettings(res.toJson());
+        syncController.setStatus(SyncStatus.synced);
       }
-      if (showLoader) Helpers.dismissLoadingWidget();
     } catch (e, stackTrace) {
-      if (chargesList.isEmpty) {
-        addDefaultCharges();
-      }
+      if (chargesList.isEmpty) addDefaultCharges();
       if (showLoader) Helpers.dismissLoadingWidget();
-
-      if (e is dio.DioException && e.response?.statusCode == 404) {
-        return;
+      if (!(e is dio.DioException && e.response?.statusCode == 404)) {
+        ErrorHandler.handleError(e, stackTrace: stackTrace);
       }
-
-      ErrorHandler.handleError(e, stackTrace: stackTrace);
+      syncController.setStatus(SyncStatus.offline);
+    } finally {
+      if (showLoader) Helpers.dismissLoadingWidget();
     }
   }
 
-  /// Create/Update payment GST settings
+  void _handlePaymentGstResponse(PaymentGstResponse res) {
+    if (res.settings != null) {
+      paymentGSTList.clear();
+      paymentGSTList.add(res.settings!);
+      upiIdCtrl.text = res.settings!.upiId ?? '';
+      gstNumberCtrl.text = res.settings!.gstNumber ?? '';
+      for (var charge in chargesList) {
+        charge.dispose();
+      }
+      chargesList.clear();
+      if (res.settings!.charges != null && res.settings!.charges!.isNotEmpty) {
+        for (var charge in res.settings!.charges!) {
+          chargesList.add(ChargeItem(
+              name: charge.name,
+              value: charge.value?.toString(),
+              chargeType: charge.type,
+              active: charge.isActive));
+        }
+      } else {
+        addDefaultCharges();
+      }
+      if (res.settings!.upiQrCodeUrl != null &&
+          res.settings!.upiQrCodeUrl!.isNotEmpty) {
+        existingQrUrls.clear();
+        existingQrUrls.add(res.settings!.upiQrCodeUrl!);
+      }
+    } else if (chargesList.isEmpty) {
+      addDefaultCharges();
+    }
+  }
+
   Future<void> createPaymentGST() async {
     if (_isDisposed) return;
     Helpers.hideKeyboard();
     Helpers.showLoading();
-
     try {
       dio.MultipartFile? qrMultipartFile;
       List<dio.MultipartFile>? qrCodeParam;
-
       if (selectedQrImages.isNotEmpty) {
         final qrImage = selectedQrImages.first;
-
-        // For web platform, use bytes
         if (kIsWeb && qrImage.bytes != null) {
-          qrMultipartFile = dio.MultipartFile.fromBytes(
-            qrImage.bytes!,
-            filename: qrImage.name,
-          );
-        }
-        // For mobile/desktop platforms, use file path
-        else if (qrImage.path != null) {
-          qrMultipartFile = await dio.MultipartFile.fromFile(
-            qrImage.path!,
-            filename: qrImage.name,
-          );
-        }
-
-        if (qrMultipartFile != null) {
-          qrCodeParam = [qrMultipartFile];
-        }
-      } else if (existingQrUrls.isEmpty) {
-        // User removed the QR image - send empty array to delete it
-        qrCodeParam = [];
-      }
-      // If existingQrUrls is not empty and no new image selected, send null (don't change)
-
-      // Build charges array from dynamic list
+          qrMultipartFile = dio.MultipartFile.fromBytes(qrImage.bytes!,
+              filename: qrImage.name);
+        } else if (qrImage.path != null)
+          qrMultipartFile = await dio.MultipartFile.fromFile(qrImage.path!,
+              filename: qrImage.name);
+        if (qrMultipartFile != null) qrCodeParam = [qrMultipartFile];
+      } else if (existingQrUrls.isEmpty) qrCodeParam = [];
       final chargesJsonList =
           chargesList.map((charge) => charge.toJson()).toList();
       final chargesJson = jsonEncode(chargesJsonList);
-
-      final res = await apiService.paymentGST(
-        upiIdCtrl.text.trim(),
-        gstNumberCtrl.text.trim(),
-        chargesJson,
-        qrCodeParam,
-      );
-
+      final res = await apiService.paymentGST(upiIdCtrl.text.trim(),
+          gstNumberCtrl.text.trim(), chargesJson, qrCodeParam);
       if (_isDisposed) return;
-
-      if (res.settings != null) {
-        paymentGSTList.clear();
-        paymentGSTList.add(res.settings!);
-
-        // Update text fields after successful save
-        upiIdCtrl.text = res.settings!.upiId ?? '';
-        gstNumberCtrl.text = res.settings!.gstNumber ?? '';
-
-        // Clear and update charges list from response
-        for (var charge in chargesList) {
-          charge.dispose();
-        }
-        chargesList.clear();
-
-        if (res.settings!.charges != null &&
-            res.settings!.charges!.isNotEmpty) {
-          for (var charge in res.settings!.charges!) {
-            chargesList.add(
-              ChargeItem(
-                name: charge.name,
-                value: charge.value?.toString(),
-                chargeType: charge.type,
-                active: charge.isActive,
-              ),
-            );
-          }
-        } else {
-          // If no charges in response, add default
-          addDefaultCharges();
-        }
-
-        // Update existing QR image URL and clear selected images
-        existingQrUrls.clear();
-        if (res.settings!.upiQrCodeUrl != null &&
-            res.settings!.upiQrCodeUrl!.isNotEmpty) {
-          existingQrUrls.add(res.settings!.upiQrCodeUrl!);
-        }
-        selectedQrImages.clear();
-      }
-
+      _handlePaymentGstResponse(res);
+      await LocalDatabaseService.instance.savePaymentSettings(res.toJson());
       Helpers.dismissLoadingWidget();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully.tr);
     } catch (e, stackTrace) {
@@ -541,95 +407,55 @@ class AdminProfileController extends GetxController {
   // LOGO UPLOAD METHODS
   // ========================================
 
-  /// Upload restaurant logo
   Future<void> uploadLogo() async {
-    // If no new image selected, just close the dialog
     if (selectedLogo.isEmpty) {
       Get.back();
       return;
     }
-
     Helpers.hideKeyboard();
     Helpers.showLoading();
-
     try {
       dio.MultipartFile? logoMultipartFile;
       final logoImage = selectedLogo.first;
-
-      // For web platform, use bytes
       if (kIsWeb && logoImage.bytes != null) {
-        logoMultipartFile = dio.MultipartFile.fromBytes(
-          logoImage.bytes!,
-          filename: logoImage.name,
-        );
-      }
-      // For mobile/desktop platforms, use file path
-      else if (logoImage.path != null) {
-        logoMultipartFile = await dio.MultipartFile.fromFile(
-          logoImage.path!,
-          filename: logoImage.name,
-        );
-      }
-
-      if (logoMultipartFile == null) {
+        logoMultipartFile = dio.MultipartFile.fromBytes(logoImage.bytes!,
+            filename: logoImage.name);
+      } else if (logoImage.path != null)
+        logoMultipartFile = await dio.MultipartFile.fromFile(logoImage.path!,
+            filename: logoImage.name);
+      if (logoMultipartFile == null)
         throw Exception('Failed to process image file');
-      }
-
       final res = await apiService.uplodeLogo([logoMultipartFile]);
-
-      // Update AuthController's restaurant data with the response
       if (res.restaurant != null) {
         final authController = Get.find<AuthController>();
         authController.restaurant.value = res.restaurant;
         authController.restaurant.refresh();
         restaurant.value = res.restaurant;
-
-        // Update logo URL
         if (res.restaurant!.logoUrl != null &&
-            res.restaurant!.logoUrl!.isNotEmpty) {
+            res.restaurant!.logoUrl!.isNotEmpty)
           logoUrl.value = res.restaurant!.logoUrl!;
-        }
-
-        // Clear selected images after successful upload
         selectedLogo.clear();
-
-        debugPrint('Logo uploaded successfully: ${logoUrl.value}');
       }
-
       Helpers.dismissLoadingWidget();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully.tr);
-      // Dialog will handle its own closing - removed Get.back()
     } catch (e, stackTrace) {
-      debugPrint('Error uploading logo: $e');
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
-      rethrow; // Rethrow so dialog can catch and handle
+      rethrow;
     }
   }
 
-  /// Update restaurant profile with user and restaurant information
   Future<void> updateRestaurantProfile() async {
-    // Validate form first
-    if (!validateProfileForm()) {
-      return;
-    }
-
+    if (!validateProfileForm()) return;
     Helpers.hideKeyboard();
     Helpers.showLoading();
-
     try {
-      // Parse latitude and longitude
       double? latitude;
       double? longitude;
-
-      if (latitudeCtrl.text.trim().isNotEmpty) {
+      if (latitudeCtrl.text.trim().isNotEmpty)
         latitude = double.tryParse(latitudeCtrl.text.trim());
-      }
-
-      if (longitudeCtrl.text.trim().isNotEmpty) {
+      if (longitudeCtrl.text.trim().isNotEmpty)
         longitude = double.tryParse(longitudeCtrl.text.trim());
-      }
-
       final body = {
         'username': usernameCtrl.text.trim(),
         'email': emailCtrl.text.trim(),
@@ -640,71 +466,52 @@ class AdminProfileController extends GetxController {
         if (latitude != null) 'latitude': latitude,
         if (longitude != null) 'longitude': longitude,
       };
-
-      debugPrint('Updating restaurant profile: $body');
-
       final res = await apiService.updateRestaurantProfile(body);
-
       final authController = Get.find<AuthController>();
-
-      // ── User update ────────────────────────────────────────────────────────
-      // Prefer API response; fall back to updating current user with form values
       if (res.user != null) {
         authController.user.value = res.user;
       } else if (authController.user.value != null) {
-        // Locally patch user with the values we just saved
         final current = authController.user.value!;
         authController.user.value = User(
-          id: current.id,
-          username: usernameCtrl.text.trim(),
-          email: emailCtrl.text.trim(),
-          mobile: mobileCtrl.text.trim(),
-          role: current.role,
-          createdAt: current.createdAt,
-          updatedAt: DateTime.now(),
-          restaurantId: current.restaurantId,
-        );
+            id: current.id,
+            username: usernameCtrl.text.trim(),
+            email: emailCtrl.text.trim(),
+            mobile: mobileCtrl.text.trim(),
+            role: current.role,
+            createdAt: current.createdAt,
+            updatedAt: DateTime.now(),
+            restaurantId: current.restaurantId);
       }
       authController.user.refresh();
-      debugPrint('User data updated successfully');
-
-      // ── Restaurant update ──────────────────────────────────────────────────
-      // Prefer API response; fall back to updating current restaurant with form values
       if (res.restaurant != null) {
         authController.restaurant.value = res.restaurant;
         restaurant.value = res.restaurant;
       } else if (authController.restaurant.value != null) {
-        // Locally patch restaurant with the values we just saved
         final cur = authController.restaurant.value!;
         final updated = CommonRestaurant(
-          id: cur.id,
-          name: restaurantNameCtrl.text.trim(),
-          address: addressCtrl.text.trim(),
-          phone: phoneCtrl.text.trim(),
-          ownerId: cur.ownerId,
-          latitude: latitude ?? cur.latitude,
-          longitude: longitude ?? cur.longitude,
-          status: cur.status,
-          logoUrl: cur.logoUrl,
-          operatingHours: cur.operatingHours,
-          createdAt: cur.createdAt,
-          updatedAt: DateTime.now(),
-          v: cur.v,
-        );
+            id: cur.id,
+            name: restaurantNameCtrl.text.trim(),
+            address: addressCtrl.text.trim(),
+            phone: phoneCtrl.text.trim(),
+            ownerId: cur.ownerId,
+            latitude: latitude ?? cur.latitude,
+            longitude: longitude ?? cur.longitude,
+            status: cur.status,
+            logoUrl: cur.logoUrl,
+            operatingHours: cur.operatingHours,
+            createdAt: cur.createdAt,
+            updatedAt: DateTime.now(),
+            v: cur.v);
         authController.restaurant.value = updated;
         restaurant.value = updated;
       }
       authController.restaurant.refresh();
       loadRestaurantData();
       initializeProfileControllers();
-      debugPrint('Restaurant data updated successfully');
-
       Helpers.dismissLoadingWidget();
       Get.back();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully.tr);
     } catch (e, stackTrace) {
-      debugPrint('Error updating restaurant profile: $e');
-      debugPrint('Stack trace: $stackTrace');
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     }

@@ -1,8 +1,9 @@
 import 'dart:convert';
-
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/services/local_db_service.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:vfoods/core/models/response_model/menu/common_menu_res.dart';
+import 'package:vfoods/core/models/response_model/menu/menu_response.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:vfoods/features/admin/menu/views/widgets/add_menu.dart';
 
@@ -28,27 +29,22 @@ class AppMenuController extends GetxController {
   TextEditingController menuNameCtrl = TextEditingController();
   TextEditingController preparationTimeCtrl = TextEditingController(text: "30");
   TextEditingController descriptionCtrl = TextEditingController();
-  // Stable search controller — lives in controller so it survives GetView rebuilds
   TextEditingController searchController = TextEditingController();
-  // Scroll controller for category chip row — lives in controller to survive rebuilds
   ScrollController categoryChipScrollController = ScrollController();
-  // Scaffold key for mobile drawer — lives in controller to survive rebuilds
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  // Tracks whether menu screen has already loaded data (reset when navigating away)
   bool menuScreenInitialized = false;
   RxBool isEditMode = false.obs;
   RxString screenTitle = AppStrings.addMenu.tr.obs;
 
   // Filter States
   RxString selectedFilterType = AppStrings.category.obs;
-  RxBool isFilterOpen = false.obs; // desktop filter panel state
+  RxBool isFilterOpen = false.obs; 
   RxList<Category> selectedCategories = <Category>[].obs;
   RxList<String> selectedAvailability = <String>[].obs;
   RxList<String> selectedPriceRanges = <String>[].obs;
   RxList<String> selectedRatings = <String>[].obs;
   RxList<String> selectedPrepTimes = <String>[].obs;
 
-  // Returns true if any filter from the drawer is currently active
   bool get hasActiveFilters =>
       selectedCategories.isNotEmpty ||
       selectedAvailability.isNotEmpty ||
@@ -56,7 +52,6 @@ class AppMenuController extends GetxController {
       selectedRatings.isNotEmpty ||
       selectedPrepTimes.isNotEmpty;
 
-  // Deprecated usage support (will be removed after UI update)
   Rx<Category?> filterCategory = Rx<Category?>(null);
   RxString filterAvailability = ''.obs;
 
@@ -91,6 +86,13 @@ class AppMenuController extends GetxController {
     AppStrings.above45Mins
   ];
 
+  @override
+  void onInit() {
+    super.onInit();
+    getCategoryList();
+    getMenuList();
+  }
+
   // ------------------- Helpers -------------------
   Future<dio.MultipartFile> toMultipartFile(PlatformFile file) async {
     if (kIsWeb) {
@@ -110,6 +112,7 @@ class AppMenuController extends GetxController {
 
   // ------------------- Menu CRUD -------------------
   void getMenuList({bool showLoader = true}) async {
+    final syncController = Get.find<SyncController>();
     try {
       loading(true);
 
@@ -133,73 +136,102 @@ class AppMenuController extends GetxController {
         availability = filterAvailability.value == AppStrings.available.tr;
       }
 
-      var res = await apiService.getMenuList(
-        page: currentPage(),
-        limit: limit(),
-        categoryId: categoryId,
-        isAvailable: availability,
-        query: searchQuery(),
-      );
-
-      var items = res.menuItems ?? [];
-
-      // Client-side filtering for Price
-      if (selectedPriceRanges.isNotEmpty) {
-        items = items.where((item) {
-          double price = 0.0;
-          if (item.variants != null && item.variants!.isNotEmpty) {
-            price = item.variants!.first.price ?? 0.0;
+      // Load from local database first
+      if (searchQuery().isEmpty) {
+        final localData = await LocalDatabaseService.instance.getMenu(categoryId: categoryId);
+        if (localData != null) {
+          final res = MenuResponse.fromJson(localData);
+          _handleMenuResponse(res, categoryId, availability);
+          syncController.setStatus(SyncStatus.partiallySynced);
+          // Hide main loading spinner immediately as we have data to show
+          loading(false);
+          if (showLoader) {
+            Helpers.dismissLoadingWidget();
           }
-          return selectedPriceRanges.any((range) {
-            if (range == AppStrings.below100) return price < 100;
-            if (range == AppStrings.between100And300) {
-              return price >= 100 && price <= 300;
-            }
-            if (range == AppStrings.between300And500) {
-              return price >= 300 && price <= 500;
-            }
-            if (range == AppStrings.above500) return price > 500;
-            return false;
-          });
-        }).toList();
+        }
       }
 
-      // Client-side filtering for Prep Time
-      if (selectedPrepTimes.isNotEmpty) {
-        items = items.where((item) {
-          int time = item.preparationTime ?? 0;
-          return selectedPrepTimes.any((range) {
-            if (range == AppStrings.under15Mins) return time < 15;
-            if (range == AppStrings.between15And30Mins) {
-              return time >= 15 && time <= 30;
-            }
-            if (range == AppStrings.between30And45Mins) {
-              return time >= 30 && time <= 45;
-            }
-            if (range == AppStrings.above45Mins) return time > 45;
-            return false;
-          });
-        }).toList();
-      }
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getMenuList(
+          page: currentPage(),
+          limit: limit(),
+          categoryId: categoryId,
+          isAvailable: availability,
+          query: searchQuery(),
+        );
 
-      menuList.assignAll(items);
-      filteredMenuList.assignAll(items);
-      totalItem(res.totalItems ?? 0);
-      totalPage(res.totalPages ?? 0);
-      currentPage(res.page ?? 1);
-
-      // Update totalMenuItemCount for "All" chip when no filters are applied
-      if (categoryId == null &&
-          availability == null &&
-          searchQuery().isEmpty &&
-          selectedPriceRanges.isEmpty &&
-          selectedPrepTimes.isEmpty) {
-        totalMenuItemCount(res.totalItems ?? 0);
+        _handleMenuResponse(res, categoryId, availability);
+        if (searchQuery().isEmpty) {
+          await LocalDatabaseService.instance.saveMenu(res.toJson(), categoryId: categoryId);
+        }
+        syncController.setStatus(SyncStatus.synced);
       }
     } catch (e, stackTrace) {
-      ErrorHandler.handleError(e, stackTrace: stackTrace);
+      if (menuList.isEmpty) {
+        ErrorHandler.handleError(e, stackTrace: stackTrace);
+      }
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       loading(false);
+    }
+  }
+
+  void _handleMenuResponse(MenuResponse res, String? categoryId, bool? availability) {
+    var items = res.menuItems ?? [];
+
+    // Client-side filtering for Price
+    if (selectedPriceRanges.isNotEmpty) {
+      items = items.where((item) {
+        double price = 0.0;
+        if (item.variants != null && item.variants!.isNotEmpty) {
+          price = item.variants!.first.price ?? 0.0;
+        }
+        return selectedPriceRanges.any((range) {
+          if (range == AppStrings.below100) return price < 100;
+          if (range == AppStrings.between100And300) {
+            return price >= 100 && price <= 300;
+          }
+          if (range == AppStrings.between300And500) {
+            return price >= 300 && price <= 500;
+          }
+          if (range == AppStrings.above500) return price > 500;
+          return false;
+        });
+      }).toList();
+    }
+
+    // Client-side filtering for Prep Time
+    if (selectedPrepTimes.isNotEmpty) {
+      items = items.where((item) {
+        int time = item.preparationTime ?? 0;
+        return selectedPrepTimes.any((range) {
+          if (range == AppStrings.under15Mins) return time < 15;
+          if (range == AppStrings.between15And30Mins) {
+            return time >= 15 && time <= 30;
+          }
+          if (range == AppStrings.between30And45Mins) {
+            return time >= 30 && time <= 45;
+          }
+          if (range == AppStrings.above45Mins) return time > 45;
+          return false;
+        });
+      }).toList();
+    }
+
+    menuList.assignAll(items);
+    filteredMenuList.assignAll(items);
+    totalItem(res.totalItems ?? 0);
+    totalPage(res.totalPages ?? 0);
+    currentPage(res.page ?? 1);
+
+    // Update totalMenuItemCount for "All" chip when no filters are applied
+    if (categoryId == null &&
+        availability == null &&
+        searchQuery().isEmpty &&
+        selectedPriceRanges.isEmpty &&
+        selectedPrepTimes.isEmpty) {
+      totalMenuItemCount(res.totalItems ?? 0);
     }
   }
 
@@ -208,12 +240,10 @@ class AppMenuController extends GetxController {
     Helpers.showLoading();
 
     try {
-      // Prepare files
       List<dio.MultipartFile> files = await Future.wait(
         selectedImages.map((img) => toMultipartFile(img)).toList(),
       );
 
-      // Call API
       var res = await apiService.createMenu(
         menuNameCtrl.text.trim(),
         selectedCategory.value!.id!,
@@ -381,7 +411,7 @@ class AppMenuController extends GetxController {
   }
 
   void applyFilters({bool showLoader = false}) async {
-    currentPage(1); // Reset to first page when applying new filters
+    currentPage(1); 
     getMenuList(showLoader: showLoader);
   }
 
@@ -439,14 +469,32 @@ class AppMenuController extends GetxController {
   }
 
   void getCategoryList({bool showLoader = false}) async {
+    final syncController = Get.find<SyncController>();
     try {
       if (showLoader) {
         Helpers.showLoading();
       }
-      var res = await apiService.getCategoryList();
-      categories.assignAll(res.categories ?? []);
+
+      // Load local first
+      final localData = await LocalDatabaseService.instance.getCategories();
+      if (localData != null) {
+        final res = CategoriesResponse.fromJson(localData);
+        categories.assignAll(res.categories ?? []);
+        syncController.setStatus(SyncStatus.partiallySynced);
+      }
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getCategoryList();
+        categories.assignAll(res.categories ?? []);
+        await LocalDatabaseService.instance.saveCategories(res.toJson());
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e, stackTrace) {
-      ErrorHandler.handleError(e, stackTrace: stackTrace);
+      if (categories.isEmpty) {
+        ErrorHandler.handleError(e, stackTrace: stackTrace);
+      }
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       if (showLoader) {
         Helpers.dismissLoadingWidget();
@@ -487,7 +535,6 @@ class AppMenuController extends GetxController {
       Helpers.showSnackBar(
           newStatus ? "Marked as Available" : "Marked as Not Available");
     } catch (e, stackTrace) {
-      // revert on error
       menuList[index].isAvailable = !newStatus;
       menuList.refresh();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
@@ -507,7 +554,6 @@ class AppMenuController extends GetxController {
     selectedPrepTimes.clear();
   }
 
-  // Smoothly scrolls the category chip row back to the start
   void scrollChipsToStart() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (categoryChipScrollController.hasClients) {

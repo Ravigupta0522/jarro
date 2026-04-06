@@ -55,35 +55,26 @@ class AnalyticsController extends GetxController {
     final syncController = Get.find<SyncController>();
     try {
       isLoading.value = true;
-      
-      // Load local data first
       if (startDate == null && endDate == null) {
         final localData = await LocalDatabaseService.instance.getAnalyticsDashboard();
         if (localData != null) {
           dashboardResponse.value = AnalyticsDashboardResponse.fromJson(localData);
           syncController.setStatus(SyncStatus.partiallySynced);
+          isLoading.value = false; // Hide main loading immediately as we have data
         }
       }
 
       if (syncController.isOnline) {
         syncController.setStatus(SyncStatus.syncing);
-        final response = await apiService.getAnalyticsDashboard(
-          startDate: startDate,
-          endDate: endDate,
-        );
+        final response = await apiService.getAnalyticsDashboard(startDate: startDate, endDate: endDate);
         dashboardResponse.value = response;
-        
         if (startDate == null && endDate == null) {
           await LocalDatabaseService.instance.saveAnalyticsDashboard(response.toJson());
         }
         syncController.setStatus(SyncStatus.synced);
-        log("Fetched dashboard summary: ${response.message}");
       }
     } catch (e) {
       log("Error fetching dashboard: $e");
-      if (dashboardResponse.value == null) {
-        Get.snackbar("Error", e.toString());
-      }
       syncController.setStatus(SyncStatus.offline);
     } finally {
       isLoading.value = false;
@@ -95,18 +86,30 @@ class AnalyticsController extends GetxController {
     String? endDate,
     int? limit = 10,
   }) async {
+    final syncController = Get.find<SyncController>();
     try {
       isMenuLoading.value = true;
-      final response = await apiService.getMenuPerformance(
-        startDate: startDate,
-        endDate: endDate,
-        limit: limit,
-      );
-      menuAnalysisResponse.value = response;
-      log("Fetched menu performance: ${response.message}");
+      if (startDate == null && endDate == null) {
+        final localData = await LocalDatabaseService.instance.getMenuPerformance();
+        if (localData != null) {
+          menuAnalysisResponse.value = MenuAnalysis.fromJson(localData);
+          syncController.setStatus(SyncStatus.partiallySynced);
+          isMenuLoading.value = false;
+        }
+      }
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        final response = await apiService.getMenuPerformance(startDate: startDate, endDate: endDate, limit: limit);
+        menuAnalysisResponse.value = response;
+        if (startDate == null && endDate == null) {
+          await LocalDatabaseService.instance.saveMenuPerformance(response.toJson());
+        }
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e) {
       log("Error fetching menu performance: $e");
-      Get.snackbar("Error", e.toString());
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       isMenuLoading.value = false;
     }
@@ -117,18 +120,30 @@ class AnalyticsController extends GetxController {
     String? endDate,
     String groupBy = 'day',
   }) async {
+    final syncController = Get.find<SyncController>();
     try {
       isRevenueLoading.value = true;
-      final response = await apiService.getRevenueAnalytics(
-        startDate: startDate,
-        endDate: endDate,
-        groupBy: groupBy,
-      );
-      revenueAnalyticsResponse.value = response;
-      log("Fetched revenue analytics: ${response.message}");
+      if (startDate == null && endDate == null) {
+        final localData = await LocalDatabaseService.instance.getRevenueAnalytics();
+        if (localData != null) {
+          revenueAnalyticsResponse.value = RevenueAnalytics.fromJson(localData);
+          syncController.setStatus(SyncStatus.partiallySynced);
+          isRevenueLoading.value = false;
+        }
+      }
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        final response = await apiService.getRevenueAnalytics(startDate: startDate, endDate: endDate, groupBy: groupBy);
+        revenueAnalyticsResponse.value = response;
+        if (startDate == null && endDate == null) {
+          await LocalDatabaseService.instance.saveRevenueAnalytics(response.toJson());
+        }
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e) {
       log("Error fetching revenue analytics: $e");
-      Get.snackbar("Error", e.toString());
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       isRevenueLoading.value = false;
     }
@@ -139,18 +154,30 @@ class AnalyticsController extends GetxController {
     String? endDate,
     String groupBy = 'day',
   }) async {
+    final syncController = Get.find<SyncController>();
     try {
       isOrderLoading.value = true;
-      final response = await apiService.getOrderAnalytics(
-        startDate: startDate,
-        endDate: endDate,
-        groupBy: groupBy,
-      );
-      orderAnalyticsResponse.value = response;
-      log("Fetched order analytics: ${response.message}");
+      if (startDate == null && endDate == null) {
+        final localData = await LocalDatabaseService.instance.getOrderAnalytics();
+        if (localData != null) {
+          orderAnalyticsResponse.value = OrderAnalytics.fromJson(localData);
+          syncController.setStatus(SyncStatus.partiallySynced);
+          isOrderLoading.value = false;
+        }
+      }
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        final response = await apiService.getOrderAnalytics(startDate: startDate, endDate: endDate, groupBy: groupBy);
+        orderAnalyticsResponse.value = response;
+        if (startDate == null && endDate == null) {
+          await LocalDatabaseService.instance.saveOrderAnalytics(response.toJson());
+        }
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e) {
       log("Error fetching order analytics: $e");
-      Get.snackbar("Error", e.toString());
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       isOrderLoading.value = false;
     }
@@ -160,17 +187,30 @@ class AnalyticsController extends GetxController {
     String? startDate,
     String? endDate,
   }) async {
+    final syncController = Get.find<SyncController>();
     try {
       isPaymentLoading.value = true;
-      final response = await apiService.getPaymentStats(
-        startDate: startDate,
-        endDate: endDate,
-      );
-      paymentStatsResponse.value = response;
-      log("Fetched payment stats: ${response.message}");
+      if (startDate == null && endDate == null) {
+        final localData = await LocalDatabaseService.instance.getPaymentStats();
+        if (localData != null) {
+          paymentStatsResponse.value = PaymentStats.fromJson(localData);
+          syncController.setStatus(SyncStatus.partiallySynced);
+          isPaymentLoading.value = false;
+        }
+      }
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        final response = await apiService.getPaymentStats(startDate: startDate, endDate: endDate);
+        paymentStatsResponse.value = response;
+        if (startDate == null && endDate == null) {
+          await LocalDatabaseService.instance.savePaymentStats(response.toJson());
+        }
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e) {
       log("Error fetching payment stats: $e");
-      Get.snackbar("Error", e.toString());
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       isPaymentLoading.value = false;
     }
@@ -180,17 +220,30 @@ class AnalyticsController extends GetxController {
     String? startDate,
     String? endDate,
   }) async {
+    final syncController = Get.find<SyncController>();
     try {
       isHourlyLoading.value = true;
-      final response = await apiService.getHourlyTrends(
-        startDate: startDate,
-        endDate: endDate,
-      );
-      hourlyTrendsResponse.value = response;
-      log("Fetched hourly trends: ${response.message}");
+      if (startDate == null && endDate == null) {
+        final localData = await LocalDatabaseService.instance.getHourlyTrends();
+        if (localData != null) {
+          hourlyTrendsResponse.value = HourlyTrends.fromJson(localData);
+          syncController.setStatus(SyncStatus.partiallySynced);
+          isHourlyLoading.value = false;
+        }
+      }
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        final response = await apiService.getHourlyTrends(startDate: startDate, endDate: endDate);
+        hourlyTrendsResponse.value = response;
+        if (startDate == null && endDate == null) {
+          await LocalDatabaseService.instance.saveHourlyTrends(response.toJson());
+        }
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e) {
       log("Error fetching hourly trends: $e");
-      Get.snackbar("Error", e.toString());
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       isHourlyLoading.value = false;
     }

@@ -1,4 +1,5 @@
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/services/local_db_service.dart';
 import 'package:vfoods/core/models/request_model/auth/forget_pass_request.dart';
 import 'package:vfoods/core/models/request_model/auth/send_otp_request.dart';
 import 'package:vfoods/core/models/request_model/auth/login_request.dart';
@@ -94,8 +95,20 @@ class AuthController extends GetxController {
       if (!isFirstTime) {
         signIn(isLoggedInUser: true);
       }
+      loadLocalProfile();
       initializeAdminControllers();
       Get.offAll(() => const AdminDashboardScreen());
+    }
+  }
+
+  void loadLocalProfile() async {
+    final localData = await LocalDatabaseService.instance.getUserProfile();
+    if (localData != null) {
+      final res = LoginResponse.fromJson(localData);
+      user(res.user);
+      subscriptionUser(res.subscription);
+      restaurant(res.restaurant);
+      paymentSettings(res.paymentSettings);
     }
   }
 
@@ -133,6 +146,9 @@ class AuthController extends GetxController {
         subscriptionUser(res.subscription);
         restaurant(res.restaurant);
         paymentSettings(res.paymentSettings);
+
+        // Save to Sembast for offline access
+        await LocalDatabaseService.instance.saveUserProfile(res.toJson());
 
         // Initialize AdminSocketService if not already registered
         // Only if we are in ADMIN mode (prmData is null)

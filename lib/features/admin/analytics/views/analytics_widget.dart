@@ -382,9 +382,9 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
           icon: LucideIcons.pieChart,
           items: statusDistribution.map((e) {
             return {
-              AppStrings.keyLabel.tr: _formatStatus(e.id ?? ''),
-              AppStrings.keyValue.tr: e.count ?? 0,
-              AppStrings.keyColor.tr: _getStatusColor(e.id ?? ''),
+              'label': _formatStatus(e.id ?? ''),
+              'value': e.count ?? 0,
+              'color': _getStatusColor(e.id ?? ''),
             };
           }).toList(),
         ),
@@ -394,9 +394,9 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
           icon: LucideIcons.creditCard,
           items: paymentStatus.map((e) {
             return {
-              AppStrings.keyLabel.tr: _formatStatus(e.id ?? ''),
-              AppStrings.keyValue.tr: e.count ?? 0,
-              AppStrings.keyColor.tr: _getPaymentColor(e.id ?? ''),
+              'label': _formatStatus(e.id ?? ''),
+              'value': e.count ?? 0,
+              'color': _getPaymentColor(e.id ?? ''),
             };
           }).toList(),
         ),
@@ -423,8 +423,10 @@ class AnalyticsWidget extends GetView<AnalyticsController> {
   }
 
   String _formatStatus(String status) {
+    if (status.isEmpty) return AppStrings.notAvailable.tr;
     final formatted = status
         .split('_')
+        .where((word) => word.isNotEmpty)
         .map((word) => word[0].toUpperCase() + word.substring(1))
         .join(AppStrings.space.tr);
     // Shorten common statuses

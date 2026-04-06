@@ -228,7 +228,7 @@ class HourlyTrendsWidget extends StatelessWidget {
                 final orders = item.orderCount ?? 0;
                 final revenue = (item.totalRevenue ?? 0).toDouble();
                 final height = maxOrders > 0 ? (orders / maxOrders) * 80 : 0.0;
-                final shortName = dayName.substring(0, 3);
+                final shortName = dayName.length >= 3 ? dayName.substring(0, 3) : dayName;
 
                 return Expanded(
                   child: Padding(

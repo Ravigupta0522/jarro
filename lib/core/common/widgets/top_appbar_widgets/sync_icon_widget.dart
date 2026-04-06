@@ -41,8 +41,8 @@ class SyncIconWidget extends GetWidget<SyncController> {
   }
 
   Widget _buildSyncingIcon() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: 8.0),
       child: SizedBox(
         width: 20,
         height: 20,
