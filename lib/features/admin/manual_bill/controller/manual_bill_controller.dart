@@ -10,7 +10,12 @@ import 'package:vfoods/features/admin/invoice/controller/admin_invoice_controlle
 import 'package:vfoods/features/admin/invoice/views/invoice_preview_screen.dart';
 import 'package:vfoods/features/admin/orders/controller/admin_order_controller.dart';
 import 'package:vfoods/features/admin/orders/orders.dart';
+import 'package:vfoods/services/local_db_service.dart';
 import '../../../../core/helpers/exports.dart';
+import '../../../../core/models/response_model/category/category_response.dart'
+    as category_res;
+import '../../../../core/models/response_model/menu/menu_response.dart'
+    as menu_res;
 import '../../../../core/models/request_model/users/place_order_request.dart'
     as order_request;
 import '../../../../core/models/response_model/table/table_response.dart';
@@ -61,12 +66,32 @@ class ManualBillController extends GetxController {
 
   /// FETCH TABLES
   void getTableList() async {
+    final syncController = Get.find<SyncController>();
     try {
       loading(true);
-      var res = await apiService.getTableList();
-      tableList.assignAll(res.tables ?? []);
+      
+      // Load from local database first
+      final localData = await LocalDatabaseService.instance.getTables();
+      if (localData != null) {
+        final res = TableResponse.fromJson(localData);
+        tableList.assignAll(res.tables ?? []);
+        syncController.setStatus(SyncStatus.partiallySynced);
+        // Hide main loading spinner immediately as we have data to show
+        loading(false);
+      }
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getTableList();
+        tableList.assignAll(res.tables ?? []);
+        await LocalDatabaseService.instance.saveTables(res.toJson());
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e, stackTrace) {
-      ErrorHandler.handleError(e, stackTrace: stackTrace);
+      if (tableList.isEmpty) {
+        ErrorHandler.handleError(e, stackTrace: stackTrace);
+      }
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       loading(false);
     }
@@ -78,72 +103,131 @@ class ManualBillController extends GetxController {
   }
 
   Future<void> getMenuList({String? categoryId}) async {
+    final syncController = Get.find<SyncController>();
     try {
       loading(true);
-      var res = await apiService.getMenuList(
-        page: 1,
-        limit: 5000,
-        categoryId: categoryId,
-        isAvailable: true,
-        query: searchQuery.value.isEmpty ? null : searchQuery.value,
-      );
-      menuList.assignAll(res.menuItems ?? []);
-      if (categoryId == null && searchQuery.value.isEmpty) {
-        allMenuItems.assignAll(res.menuItems ?? []);
-        totalMenuItemCount(res.totalItems ?? 0);
-        categoryCounts.clear();
-        for (var item in allMenuItems) {
-          final catId = item.categoryId?.id;
-          if (catId != null) {
-            categoryCounts[catId] = (categoryCounts[catId] ?? 0) + 1;
-          }
-        }
-        categoryCounts.refresh();
+      
+      // Load from local database first
+      final localData = await LocalDatabaseService.instance.getMenu(categoryId: categoryId);
+      if (localData != null) {
+        final res = menu_res.MenuResponse.fromJson(localData);
+        _handleMenuResponse(res, categoryId);
+        syncController.setStatus(SyncStatus.partiallySynced);
+        // Hide main loading spinner immediately as we have data to show
+        loading(false);
       }
-      if (categoryId == null && isCategoryListRequired) {
-        isCategoryListRequired = false;
-        await getCategoryList();
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getMenuList(
+          page: 1,
+          limit: 5000,
+          categoryId: categoryId,
+          isAvailable: true,
+          query: searchQuery.value.isEmpty ? null : searchQuery.value,
+        );
+        _handleMenuResponse(res, categoryId);
+        await LocalDatabaseService.instance.saveMenu(res.toJson(), categoryId: categoryId);
+        syncController.setStatus(SyncStatus.synced);
       }
     } catch (e) {
       log("❌ Error fetching menu list: $e");
-      menuList.clear();
+      if (menuList.isEmpty) menuList.clear();
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       loading(false);
     }
   }
 
-  Future<void> getCategoryList() async {
-    try {
-      var res = await apiService.getCategoryList();
-
-      foodCategoryList.assignAll(
-        res.categories
-                ?.map((cat) => FoodCategory(
-                      id: cat.id,
-                      name: cat.name,
-                      imageUrl: cat.imageUrl,
-                    ))
-                .toList() ??
-            [],
-      );
-    } catch (e) {
-      log("❌ Error fetching categories: $e");
+  void _handleMenuResponse(menu_res.MenuResponse res, String? categoryId) {
+    menuList.assignAll(res.menuItems ?? []);
+    if (categoryId == null && searchQuery.value.isEmpty) {
+      allMenuItems.assignAll(res.menuItems ?? []);
+      totalMenuItemCount(res.totalItems ?? 0);
+      categoryCounts.clear();
+      for (var item in allMenuItems) {
+        final catId = item.categoryId?.id;
+        if (catId != null) {
+          categoryCounts[catId] = (categoryCounts[catId] ?? 0) + 1;
+        }
+      }
+      categoryCounts.refresh();
+    }
+    if (categoryId == null && isCategoryListRequired) {
+      isCategoryListRequired = false;
+      getCategoryList();
     }
   }
 
-  Future<void> fetchPaymentSettings() async {
+  Future<void> getCategoryList() async {
+    final syncController = Get.find<SyncController>();
     try {
-      var res = await apiService.getPaymentGST();
-      if (res.settings != null &&
-          res.settings!.charges != null &&
-          res.settings!.charges!.isNotEmpty) {
-        chargesList.assignAll(res.settings!.charges!);
+      // Load local data first
+      final localData = await LocalDatabaseService.instance.getCategories();
+      if (localData != null) {
+        final res = category_res.CategoriesResponse.fromJson(localData);
+        _handleCategoryResponse(res);
+        syncController.setStatus(SyncStatus.partiallySynced);
+      }
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getCategoryList();
+        _handleCategoryResponse(res);
+        await LocalDatabaseService.instance.saveCategories(res.toJson());
+        syncController.setStatus(SyncStatus.synced);
+      }
+    } catch (e) {
+      log("❌ Error fetching categories: $e");
+      syncController.setStatus(SyncStatus.offline);
+    }
+  }
+
+  void _handleCategoryResponse(category_res.CategoriesResponse res) {
+    foodCategoryList.assignAll(
+      res.categories
+              ?.map((cat) => FoodCategory(
+                    id: cat.id,
+                    name: cat.name,
+                    imageUrl: cat.imageUrl,
+                  ))
+              .toList() ??
+          [],
+    );
+  }
+
+  Future<void> fetchPaymentSettings() async {
+    final syncController = Get.find<SyncController>();
+    try {
+      // Load local data first
+      final localData = await LocalDatabaseService.instance.getPaymentSettings();
+      if (localData != null) {
+        final res = payment_settings.PaymentGstResponse.fromJson(localData);
+        _handlePaymentSettingsResponse(res);
+        syncController.setStatus(SyncStatus.partiallySynced);
+      }
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getPaymentGST();
+        _handlePaymentSettingsResponse(res);
+        await LocalDatabaseService.instance.savePaymentSettings(res.toJson());
+        syncController.setStatus(SyncStatus.synced);
       }
     } catch (e) {
       if (e is dio.DioException && e.response?.statusCode == 404) {
         return;
       }
       log("❌ Error fetching payment settings: $e");
+      syncController.setStatus(SyncStatus.offline);
+    }
+  }
+
+  void _handlePaymentSettingsResponse(payment_settings.PaymentGstResponse res) {
+    if (res.settings != null &&
+        res.settings!.charges != null &&
+        res.settings!.charges!.isNotEmpty) {
+      chargesList.assignAll(res.settings!.charges!);
     }
   }
 

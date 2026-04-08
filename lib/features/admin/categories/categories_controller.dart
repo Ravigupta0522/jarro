@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/services/local_db_service.dart';
 import 'package:vfoods/core/models/response_model/category/category_response.dart';
 import 'package:dio/dio.dart' as dio;
 
@@ -32,33 +33,58 @@ class CategoriesController extends GetxController {
   /// ----------------- API Calls -----------------
 
   Future<void> getCategoryList({String? query, bool showLoader = true}) async {
+    final syncController = Get.find<SyncController>();
     try {
       if (showLoader) {
         loading(true);
       }
 
-      var res = await apiService.getCategoryList(
-        page: currentPage(),
-        limit: limit(),
-        query: query ?? searchQuery.value,
-      );
-
-      categories(res.categories);
-      totalItem(res.totalCategories);
-      totalPage(res.totalPages);
-      currentPage(res.page);
-      limit(res.limit);
-      limit(res.limit);
-
-      if (showLoader) {
-        loading(false);
+      // Load from local database first
+      if (query == null || query.isEmpty) {
+        final localData = await LocalDatabaseService.instance.getCategories();
+        if (localData != null) {
+          final res = CategoriesResponse.fromJson(localData);
+          _handleCategoryResponse(res);
+          syncController.setStatus(SyncStatus.partiallySynced);
+          // Hide main loading spinner immediately as we have data to show
+          loading(false);
+          if (showLoader) {
+            Helpers.dismissLoadingWidget();
+          }
+        }
       }
 
-      log("Categories fetched: ${res.categories?.length}");
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getCategoryList(
+          page: currentPage(),
+          limit: limit(),
+          query: query ?? searchQuery.value,
+        );
+
+        _handleCategoryResponse(res);
+        if (query == null || query.isEmpty) {
+          await LocalDatabaseService.instance.saveCategories(res.toJson());
+        }
+        syncController.setStatus(SyncStatus.synced);
+        log("Categories fetched: ${res.categories?.length}");
+      }
     } catch (e, stackTrace) {
+      if (categories.isEmpty) {
+        ErrorHandler.handleError(e, stackTrace: stackTrace);
+      }
+      syncController.setStatus(SyncStatus.offline);
+    } finally {
       loading(false);
-      ErrorHandler.handleError(e, stackTrace: stackTrace);
     }
+  }
+
+  void _handleCategoryResponse(CategoriesResponse res) {
+    categories(res.categories);
+    totalItem(res.totalCategories);
+    totalPage(res.totalPages);
+    currentPage(res.page);
+    limit(res.limit);
   }
 
   void onSearch(String value) {

@@ -60,6 +60,7 @@ class MyApp extends StatelessWidget {
       title: AppStrings.appName.tr,
       home: const SplashScreen(),
       initialBinding: BindingsBuilder(() {
+        Get.put(SyncController(), permanent: true);
         Get.put(AuthController(), permanent: true);
         Get.put(DashboardController(), permanent: true);
         Get.put(TtsNotificationService(), permanent: true).init();
@@ -72,7 +73,7 @@ class MyApp extends StatelessWidget {
           seedColor: AppColors.primary,
           primary: AppColors.primary,
         ),
-        textTheme: GoogleFonts.dmSansTextTheme(),
+        textTheme: ThemeData().textTheme.apply(fontFamily: 'DM Sans'),
         scaffoldBackgroundColor: AppColors.white,
       ),
       defaultTransition: Transition.noTransition,

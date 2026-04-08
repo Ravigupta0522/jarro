@@ -61,38 +61,20 @@ class CategoryPerformanceWidget extends StatelessWidget {
                       style: f12SemiboldBlack,
                     ),
                   ),
-                  Row(
-                    children: [
-                      Text(
-                        '${AppStrings.sold.tr}: ',
-                        style: f10SemiboldGrey,
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: Colors.blue.shade50,
-                          borderRadius: BorderRadius.circular(12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          '${AppStrings.revenue.tr}: ₹${formatNumber((category.totalRevenue ?? 0).toDouble())}',
+                          style: f12SemiboldPrimary,
                         ),
-                        child: Text(
-                          '${category.totalQuantity ?? 0}',
-                          style: f11SemiboldPrimary,
+                        Text(
+                          '${AppStrings.sold.tr}: ${category.totalQuantity ?? 0}',
+                          style: f10SemiboldGrey,
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(width: 8),
-                  Row(
-                    children: [
-                      Text(
-                        '${AppStrings.revenue.tr}: ',
-                        style: f10SemiboldGrey,
-                      ),
-                      Text(
-                        '₹${formatNumber((category.totalRevenue ?? 0).toDouble())}',
-                        style: f12SemiboldPrimary,
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),

@@ -8,6 +8,7 @@ import 'package:printing/printing.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/core/models/request_model/table/create_table_request.dart';
 import 'package:vfoods/core/models/response_model/table/table_response.dart';
+import 'package:vfoods/services/local_db_service.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:vfoods/core/services/web_share_service.dart';
 import 'package:vfoods/features/admin/tables/widgets/add_table.dart';
@@ -54,15 +55,38 @@ class TablesController extends GetxController {
 
   // Fetch tables
   void getTableList() async {
+    final syncController = Get.find<SyncController>();
     try {
       loading.value = true;
-      var res = await apiService.getTableList();
-      tableList.assignAll(res.tables ?? []);
-      // Reset search and show all
-      searchTableCtrl.clear();
-      filteredTableList.assignAll(tableList);
+      
+      // Load from local database first
+      final localData = await LocalDatabaseService.instance.getTables();
+      if (localData != null) {
+        final res = TableResponse.fromJson(localData);
+        tableList.assignAll(res.tables ?? []);
+        filteredTableList.assignAll(tableList);
+        syncController.setStatus(SyncStatus.partiallySynced);
+        // Hide main loading spinner immediately as we have data to show
+        loading.value = false;
+      }
+
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getTableList();
+        tableList.assignAll(res.tables ?? []);
+        
+        await LocalDatabaseService.instance.saveTables(res.toJson());
+        
+        // Reset search and show all
+        searchTableCtrl.clear();
+        filteredTableList.assignAll(tableList);
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e, stackTrace) {
-      ErrorHandler.handleError(e, stackTrace: stackTrace);
+      if (tableList.isEmpty) {
+        ErrorHandler.handleError(e, stackTrace: stackTrace);
+      }
+      syncController.setStatus(SyncStatus.offline);
     } finally {
       loading.value = false;
     }
@@ -108,6 +132,7 @@ class TablesController extends GetxController {
         tableList.add(res.table!);
         resetController();
         Get.back();
+        getTableList(); // Refresh and sync local store
       }
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
@@ -124,6 +149,7 @@ class TablesController extends GetxController {
       tableList.removeWhere((t) => t.id == table.id);
       filteredTableList.removeWhere((t) => t.id == table.id);
       tableList.refresh();
+      getTableList(); // Refresh and sync local store
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
       ErrorHandler.handleError(e, stackTrace: stackTrace);
@@ -170,6 +196,7 @@ class TablesController extends GetxController {
         if (index != -1) tableList[index] = res.table!;
         tableList.refresh();
         resetController();
+        getTableList(); // Refresh and sync local store
         if (shouldNavigateBack) {
           Get.back();
         }

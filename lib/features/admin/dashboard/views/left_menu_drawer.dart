@@ -285,7 +285,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
               Text(
                 AppStrings.appName.tr,
                 style: TextStyle(
-                  fontFamily: GoogleFonts.dmSans().fontFamily,
+                  fontFamily: 'DM Sans',
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
