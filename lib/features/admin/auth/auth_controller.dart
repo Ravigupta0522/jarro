@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:vfoods/services/local_db_service.dart';
 import 'package:vfoods/core/models/request_model/auth/forget_pass_request.dart';
@@ -77,11 +78,31 @@ class AuthController extends GetxController {
   }
 
   void getBanners() async {
+    final syncController = Get.find<SyncController>();
     try {
       loading(true);
-      var res = await apiService.getBanners();
-      banners(res.banners);
+
+      // 1. Load from local database first
+      final localData = await LocalDatabaseService.instance.getBanners();
+      if (localData != null) {
+        final res = AuthBanerResponse.fromJson(localData);
+        banners(res.banners);
+        syncController.setStatus(SyncStatus.partiallySynced);
+      }
+
+      // 2. Fetch from API
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getBanners();
+        banners(res.banners);
+
+        // 3. Save to local database
+        await LocalDatabaseService.instance.saveBanners(res.toJson());
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e, stackTrace) {
+      log("❌ getBanners error: $e");
+      syncController.setStatus(SyncStatus.offline);
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {
       loading(false);
@@ -213,7 +234,7 @@ class AuthController extends GetxController {
     return null;
   }
 
-  void logOut() {
+  void logOut() async {
     // Disconnect socket
     if (Get.isRegistered<AdminSocketService>()) {
       AdminSocketService.instance.disconnect();
@@ -245,6 +266,10 @@ class AuthController extends GetxController {
     banners.value = null;
     otpResponse.value = null;
     forgotPasswordToken = '';
+
+    // Clear Sembast local database
+    await LocalDatabaseService.instance.clearAll();
+
     StorageService().clearStorage();
     resetControllers();
     checkLoginStatus();

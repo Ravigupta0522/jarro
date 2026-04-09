@@ -1,3 +1,4 @@
+import 'package:vfoods/core/common/widgets/top_appbar_widgets/sync_icon_widget.dart';
 import 'package:vfoods/core/common/widgets/top_appbar_widgets/user_notification_icon.dart';
 import 'package:vfoods/core/helpers/exports.dart';
 
@@ -74,6 +75,8 @@ class UserAppBarWithDrawer extends StatelessWidget
             ),
       actions: actions ??
           [
+            const SyncIconWidget(),
+            horizontalSpace10,
             const Padding(
               padding: EdgeInsets.only(right: 10),
               child: UserNotificationIcon(),

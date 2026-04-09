@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/services/local_db_service.dart';
 import 'package:vfoods/core/models/response_model/notifications/notification_history.dart';
 import 'package:vfoods/core/models/response_model/notifications/count_notification.dart';
 
@@ -28,6 +29,7 @@ class NotificationController extends GetxController {
   }
 
   Future<void> getUnreadNotificationCount() async {
+    final syncController = Get.find<SyncController>();
     try {
       if (_mobileNumber == null || _mobileNumber!.isEmpty) {
         return;
@@ -41,13 +43,30 @@ class NotificationController extends GetxController {
 
       isLoadingCount(true);
 
-      final CountNotificationResponce res =
-          await apiService.getUnreadNotificationCount(
-        mobileNumber: _mobileNumber!,
-      );
+      // 1. Try loading from local database first
+      final localData = await LocalDatabaseService.instance.getNotificationCount(_mobileNumber!);
+      if (localData != null) {
+        final res = CountNotificationResponce.fromJson(localData);
+        unreadCount(res.data?.unreadCount ?? 0);
+        syncController.setStatus(SyncStatus.partiallySynced);
+      }
 
-      unreadCount(res.data?.unreadCount ?? 0);
+      // 2. Fetch from API
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        final CountNotificationResponce res =
+            await apiService.getUnreadNotificationCount(
+          mobileNumber: _mobileNumber!,
+        );
+
+        unreadCount(res.data?.unreadCount ?? 0);
+        
+        // 3. Save to local database
+        await LocalDatabaseService.instance.saveNotificationCount(res.toJson(), _mobileNumber!);
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e) {
+      syncController.setStatus(SyncStatus.offline);
       ErrorHandler.handleError(e);
     } finally {
       isLoadingCount(false);
@@ -55,6 +74,7 @@ class NotificationController extends GetxController {
   }
 
   Future<void> getNotificationHistory() async {
+    final syncController = Get.find<SyncController>();
     try {
       if (_mobileNumber == null || _mobileNumber!.isEmpty) {
         return;
@@ -62,26 +82,51 @@ class NotificationController extends GetxController {
 
       isLoadingHistory(true);
 
-      final NotificationHistoryResponce res =
-          await apiService.getNotificationHistory(
-        mobileNumber: _mobileNumber!,
-        page: currentPage.value,
-        limit: limit.value,
-      );
+      // 1. Try loading from local database first
+      if (currentPage.value == 1) {
+        final localData = await LocalDatabaseService.instance.getNotifications(_mobileNumber!);
+        if (localData != null) {
+          final res = NotificationHistoryResponce.fromJson(localData);
+          _handleNotificationResponse(res);
+          syncController.setStatus(SyncStatus.partiallySynced);
+          isLoadingHistory(false);
+        }
+      }
 
-      notifications(res.data ?? []);
+      // 2. Fetch from API
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        final NotificationHistoryResponce res =
+            await apiService.getNotificationHistory(
+          mobileNumber: _mobileNumber!,
+          page: currentPage.value,
+          limit: limit.value,
+        );
 
-      if (res.pagination != null) {
-        totalItem(res.pagination!.totalNotifications ?? 0);
-        totalPage(res.pagination!.totalPages ?? 0);
-        currentPage(res.pagination!.page ?? 1);
-        limit(res.pagination!.limit ?? 20);
+        _handleNotificationResponse(res);
+
+        // 3. Save to local database
+        if (currentPage.value == 1) {
+          await LocalDatabaseService.instance.saveNotifications(res.toJson(), _mobileNumber!);
+        }
+        syncController.setStatus(SyncStatus.synced);
       }
     } catch (e) {
       log('Error: $e', name: 'NotificationHistory');
+      syncController.setStatus(SyncStatus.offline);
       ErrorHandler.handleError(e);
     } finally {
       isLoadingHistory(false);
+    }
+  }
+
+  void _handleNotificationResponse(NotificationHistoryResponce res) {
+    notifications(res.data ?? []);
+    if (res.pagination != null) {
+      totalItem(res.pagination!.totalNotifications ?? 0);
+      totalPage(res.pagination!.totalPages ?? 0);
+      currentPage(res.pagination!.page ?? 1);
+      limit(res.pagination!.limit ?? 20);
     }
   }
 

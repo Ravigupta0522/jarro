@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/services/local_db_service.dart';
 import 'package:vfoods/core/models/request_model/users/place_order_request.dart';
 import 'package:dio/dio.dart';
 import 'package:vfoods/core/models/request_model/users/user_menu_request.dart';
@@ -154,25 +155,63 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
   }
 
   Future<void> getMenuList({String? categoryId}) async {
+    final syncController = Get.find<SyncController>();
     try {
       loading(true);
-      var res = await apiService.userGetMenu(
-        UserMenuRequest(
-          restaurantId: qrInfoResponse.value!.table!.restaurant!.id!,
-          categoryId: categoryId,
-          isCategoryListRequired: isCategoryListRequired && categoryId == null,
-          query: searchQuery.value.isEmpty ? null : searchQuery.value,
-        ),
-      );
+      final restaurantId = qrInfoResponse.value?.table?.restaurant?.id;
+      if (restaurantId == null) return;
 
-      menuList.assignAll(res.menuItems ?? []);
-      filteredMenuList.assignAll(res.menuItems ?? []);
-      if (categoryId == null) {
-        foodCategoryList.assignAll(res.categories ?? []);
+      // 1. Try loading from local database first
+      if (searchQuery.value.isEmpty) {
+        final localData = await LocalDatabaseService.instance.getUserMenu(
+          restaurantId,
+          categoryId: categoryId,
+        );
+        if (localData != null) {
+          final res = UserMenuResponse.fromJson(localData);
+          menuList.assignAll(res.menuItems ?? []);
+          filteredMenuList.assignAll(res.menuItems ?? []);
+          if (categoryId == null) {
+            foodCategoryList.assignAll(res.categories ?? []);
+          }
+          syncController.setStatus(SyncStatus.partiallySynced);
+          loading(false);
+        }
+      }
+
+      // 2. Fetch from API
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.userGetMenu(
+          UserMenuRequest(
+            restaurantId: restaurantId,
+            categoryId: categoryId,
+            isCategoryListRequired:
+                isCategoryListRequired && categoryId == null,
+            query: searchQuery.value.isEmpty ? null : searchQuery.value,
+          ),
+        );
+
+        menuList.assignAll(res.menuItems ?? []);
+        filteredMenuList.assignAll(res.menuItems ?? []);
+        if (categoryId == null) {
+          foodCategoryList.assignAll(res.categories ?? []);
+        }
+
+        // 3. Save to local database
+        if (searchQuery.value.isEmpty) {
+          await LocalDatabaseService.instance.saveUserMenu(
+            res.toJson(),
+            restaurantId,
+            categoryId: categoryId,
+          );
+        }
+        syncController.setStatus(SyncStatus.synced);
       }
     } catch (e) {
       log("❌ Error fetching menu list: $e");
-      menuList.clear();
+      syncController.setStatus(SyncStatus.offline);
+      if (menuList.isEmpty) menuList.clear();
     } finally {
       loading(false);
     }
@@ -216,28 +255,49 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
   }
 
   void getQrResponse() async {
+    final syncController = Get.find<SyncController>();
     try {
       loading(true);
-      var res = await apiService.getTableInfo(dashboardController.prmData!);
-      loading(false);
-      qrInfoResponse(res);
-      paymentSettings.value = res.paymentSettings;
-      isCategoryListRequired = true;
-      log("📌 prmData: ${dashboardController.prmData}");
-      log("📌 Table Info Response: $res");
-      getMenuList();
-      await orderHistoryController.getOrderHistory(
-          restaurantId: res.table?.restaurant?.id);
-      // Check and set parent order ID after order history is fetched
-      _checkAndSetParentOrderId();
+      final prmData = dashboardController.prmData!;
 
-      // Show table charge dialog if price per hour exists
-      if (res.table?.pricePerHour != null && res.table!.pricePerHour! > 0) {
-        _showTableChargeDialog(res.table!.pricePerHour!);
+      // 1. Try loading from local database first
+      final localData = await LocalDatabaseService.instance.getQrInfo(prmData);
+      if (localData != null) {
+        final res = QrInfoResponse.fromJson(localData);
+        _handleQrResponse(res);
+        syncController.setStatus(SyncStatus.partiallySynced);
+        loading(false);
+      }
+
+      // 2. Fetch from API
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getTableInfo(prmData);
+        _handleQrResponse(res);
+
+        // 3. Save to local database
+        await LocalDatabaseService.instance.saveQrInfo(res.toJson(), prmData);
+        syncController.setStatus(SyncStatus.synced);
       }
     } catch (e, stackTrace) {
       loading(false);
+      syncController.setStatus(SyncStatus.offline);
       ErrorHandler.handleError(e, stackTrace: stackTrace);
+    }
+  }
+
+  void _handleQrResponse(QrInfoResponse res) async {
+    qrInfoResponse(res);
+    paymentSettings.value = res.paymentSettings;
+    isCategoryListRequired = true;
+    getMenuList();
+    await orderHistoryController.getOrderHistory(
+        restaurantId: res.table?.restaurant?.id);
+    _checkAndSetParentOrderId();
+
+    // Show table charge dialog if price per hour exists
+    if (res.table?.pricePerHour != null && res.table!.pricePerHour! > 0) {
+      _showTableChargeDialog(res.table!.pricePerHour!);
     }
   }
 

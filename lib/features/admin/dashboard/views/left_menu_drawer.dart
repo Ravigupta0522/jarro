@@ -50,18 +50,16 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.dashboard,
                           Assets.svg.home.path,
                           AppStrings.dashboard.tr,
                           () {
                             controller.selectedScreen(HomeScreenType.dashboard);
                             Get.offAll(() => const AdminDashboardScreen());
                           },
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.dashboard,
                         ),
                         iconRow(
-                          isSelected:
-                              controller.selectedScreen() == HomeScreenType.pos,
                           Assets.svg.manual.path,
                           AppStrings.posBilling.tr,
                           () {
@@ -72,10 +70,10 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                   () => ManualBillController()),
                             );
                           },
+                          isSelected:
+                              controller.selectedScreen() == HomeScreenType.pos,
                         ),
                         iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.categories,
                           Assets.svg.categories.path,
                           AppStrings.categories.tr,
                           () {
@@ -85,10 +83,10 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                 binding: BindingsBuilder.put(
                                     () => CategoriesController()));
                           },
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.categories,
                         ),
                         iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.tables,
                           Assets.svg.tables.path,
                           AppStrings.tableHeader.tr,
                           () {
@@ -97,10 +95,10 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                 binding: BindingsBuilder.put(
                                     () => TablesController()));
                           },
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.tables,
                         ),
                         iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.menu,
                           Assets.svg.foodProducts.path,
                           AppStrings.menu.tr,
                           () {
@@ -112,10 +110,10 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                             menuCtrl.menuScreenInitialized = false;
                             _navigateToScreen(const AdminMenuScreen());
                           },
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.menu,
                         ),
                         iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.order,
                           Assets.svg.order.path,
                           AppStrings.orderheader.tr,
                           () {
@@ -128,10 +126,10 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                 binding: BindingsBuilder.put(
                                     () => AdminOrderController()));
                           },
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.order,
                         ),
                         iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.payments,
                           Assets.svg.payment.path,
                           AppStrings.payments.tr,
                           () {
@@ -140,10 +138,10 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                 binding: BindingsBuilder.put(
                                     () => AdminPaymentsController()));
                           },
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.payments,
                         ),
                         iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.analytics,
                           Assets.svg.analytics.path,
                           AppStrings.analyticsheader.tr,
                           () {
@@ -152,10 +150,10 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                 binding: BindingsBuilder.put(
                                     () => AnalyticsController()));
                           },
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.analytics,
                         ),
                         iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.subscription,
                           Assets.svg.subscription.path,
                           AppStrings.subscriptionHeader.tr,
                           () {
@@ -165,6 +163,8 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                 binding: BindingsBuilder.put(
                                     () => SubscriptionController()));
                           },
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.subscription,
                         ),
                         // iconRow(
                         //   isSelected: controller.selectedScreen() ==
@@ -179,8 +179,6 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                         //   },
                         // ),
                         iconRow(
-                          isSelected: controller.selectedScreen() ==
-                              HomeScreenType.settings,
                           Assets.svg.setting.path,
                           AppStrings.settings.tr,
                           () {
@@ -194,6 +192,8 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                                 binding: BindingsBuilder.put(
                                     () => AdminProfileController()));
                           },
+                          isSelected: controller.selectedScreen() ==
+                              HomeScreenType.settings,
                         ),
                       ],
                     ),
@@ -212,7 +212,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
                     borderRadius: BorderRadius.circular(12),
                     child: InkWell(
                       onTap: () {
-                        AuthController().logOut();
+                        Get.find<AuthController>().logOut();
                       },
                       borderRadius: BorderRadius.circular(12),
                       child: Container(
@@ -245,11 +245,21 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
   }
 
   void _navigateToScreen(Widget screen, {Bindings? binding}) {
+    final targetScreenType = controller.selectedScreen.value;
+
     // Reset stack to Dashboard (root)
     Get.offAll(() => const AdminDashboardScreen());
+
+    // Re-set selection because offAll triggers disposal of previous screens
+    // which might reset selectedScreen to dashboard in their .then() callbacks
+    controller.selectedScreen(targetScreenType);
+
     // Push the new screen with a callback to reset selection on pop
     Get.to(() => screen, binding: binding)?.then((_) {
-      controller.selectedScreen(HomeScreenType.dashboard);
+      if (Get.currentRoute == '/AdminDashboardScreen' ||
+          Get.currentRoute.isEmpty) {
+        controller.selectedScreen(HomeScreenType.dashboard);
+      }
     });
   }
 
@@ -284,7 +294,7 @@ class LeftMenuDrawer extends GetWidget<DashboardController> {
             children: [
               Text(
                 AppStrings.appName.tr,
-                style: TextStyle(
+                style: const TextStyle(
                   fontFamily: 'DM Sans',
                   fontSize: 22,
                   fontWeight: FontWeight.w700,

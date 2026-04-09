@@ -1,5 +1,7 @@
+import 'dart:developer';
 import 'dart:async';
 import 'package:vfoods/core/helpers/exports.dart';
+import 'package:vfoods/services/local_db_service.dart';
 import 'package:vfoods/core/models/response_model/user_order/order_history_response.dart';
 
 class OrderHistoryController extends GetxController {
@@ -13,54 +15,82 @@ class OrderHistoryController extends GetxController {
 
   Future<void> getOrderHistory(
       {bool isFirstTime = false, String? restaurantId}) async {
+    final syncController = Get.find<SyncController>();
     userMobile = StorageService().userMobile;
     userName = StorageService().userFullName;
+
     try {
       if (userMobile == null) return;
 
-      var res = await apiService.getUserOrders(
-          mobile: userMobile, restaurantId: restaurantId);
-      final orders = res.orders ?? [];
-
-      if (orders.isEmpty) {
-        orderHistory.clear();
-        return;
-      }
-
-      orderHistory.assignAll(orders);
-      final latestOrder = orderHistory.first;
-      connectUserSocket();
-
-      if (latestOrder.status == OrderStatus.delivered ||
-          latestOrder.status == OrderStatus.completed) {
-        _shownOrderStatus.clear();
-
-        return;
-      }
-
-      final key =
-          "${latestOrder.orderNumber}-${latestOrder.status?.stringValue}";
-      final lastSavedKey = StorageService().lastShownOrder;
-
-      bool shouldShowDialog = !_shownOrderStatus.contains(key) &&
-          (latestOrder.status != OrderStatus.delivered &&
-                  latestOrder.status != OrderStatus.cancelled &&
-                  latestOrder.status != OrderStatus.completed ||
-              lastSavedKey != key);
-
-      if (shouldShowDialog && isFirstTime) {
-        if (handleOrderStatusDialog(latestOrder)) {
-          _shownOrderStatus.add(key);
-
-          if (latestOrder.status == OrderStatus.delivered ||
-              latestOrder.status == OrderStatus.cancelled ||
-              latestOrder.status == OrderStatus.completed) {
-            StorageService().setLastShownOrder(key);
-          }
+      // 1. Load from local store first
+      if (restaurantId != null) {
+        final localData = await LocalDatabaseService.instance.getOrderHistory(restaurantId);
+        if (localData != null) {
+          final res = OrderHistoryResponse.fromJson(localData);
+          _handleOrderHistory(res, isFirstTime);
+          syncController.setStatus(SyncStatus.partiallySynced);
         }
       }
+
+      // 2. Fetch from API
+      if (syncController.isOnline) {
+        syncController.setStatus(SyncStatus.syncing);
+        var res = await apiService.getUserOrders(
+            mobile: userMobile, restaurantId: restaurantId);
+        
+        _handleOrderHistory(res, isFirstTime);
+
+        // 3. Save to local store
+        if (restaurantId != null) {
+          await LocalDatabaseService.instance.saveOrderHistory(res.toJson(), restaurantId);
+        }
+        syncController.setStatus(SyncStatus.synced);
+      }
     } catch (e, stackTrace) {
+      log("❌ getOrderHistory error: $e");
+      syncController.setStatus(SyncStatus.offline);
       ErrorHandler.handleError(e, stackTrace: stackTrace);
+    }
+  }
+
+  void _handleOrderHistory(OrderHistoryResponse res, bool isFirstTime) {
+    final orders = res.orders ?? [];
+
+    if (orders.isEmpty) {
+      orderHistory.clear();
+      return;
+    }
+
+    orderHistory.assignAll(orders);
+    final latestOrder = orderHistory.first;
+    connectUserSocket();
+
+    if (latestOrder.status == OrderStatus.delivered ||
+        latestOrder.status == OrderStatus.completed) {
+      _shownOrderStatus.clear();
+      return;
+    }
+
+    final key =
+        "${latestOrder.orderNumber}-${latestOrder.status?.stringValue}";
+    final lastSavedKey = StorageService().lastShownOrder;
+
+    bool shouldShowDialog = !_shownOrderStatus.contains(key) &&
+        (latestOrder.status != OrderStatus.delivered &&
+                latestOrder.status != OrderStatus.cancelled &&
+                latestOrder.status != OrderStatus.completed ||
+            lastSavedKey != key);
+
+    if (shouldShowDialog && isFirstTime) {
+      if (handleOrderStatusDialog(latestOrder)) {
+        _shownOrderStatus.add(key);
+
+        if (latestOrder.status == OrderStatus.delivered ||
+            latestOrder.status == OrderStatus.cancelled ||
+            latestOrder.status == OrderStatus.completed) {
+          StorageService().setLastShownOrder(key);
+        }
+      }
     }
   }
 

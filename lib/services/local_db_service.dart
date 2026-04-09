@@ -36,6 +36,27 @@ class LocalDatabaseService {
   // Generic store for various modules
   final _inventoryStore = stringMapStoreFactory.store('inventory');
   final _analyticsStore = stringMapStoreFactory.store('analytics');
+  final _syncQueueStore = stringMapStoreFactory.store('sync_queue');
+
+  // Sync Queue Methods
+  Future<void> addToSyncQueue(String module) async {
+    final db = await database;
+    await _syncQueueStore.record(module).put(db, {
+      'module': module,
+      'timestamp': DateTime.now().toIso8601String(),
+    });
+  }
+
+  Future<void> removeFromSyncQueue(String module) async {
+    final db = await database;
+    await _syncQueueStore.record(module).delete(db);
+  }
+
+  Future<List<String>> getSyncQueue() async {
+    final db = await database;
+    final snapshots = await _syncQueueStore.find(db);
+    return snapshots.map((s) => s.key).toList();
+  }
 
   // Inventory Methods
   Future<void> saveInventory(Map<String, dynamic> data) async {
@@ -142,6 +163,55 @@ class LocalDatabaseService {
     return await _inventoryStore.record(key).get(db);
   }
 
+  // User Side Methods
+  Future<void> saveUserMenu(Map<String, dynamic> data, String restaurantId,
+      {String? categoryId}) async {
+    final db = await database;
+    final key = categoryId != null
+        ? 'user_menu_${restaurantId}_$categoryId'
+        : 'user_menu_$restaurantId';
+    await _inventoryStore.record(key).put(db, data);
+  }
+
+  Future<Map<String, dynamic>?> getUserMenu(String restaurantId,
+      {String? categoryId}) async {
+    final db = await database;
+    final key = categoryId != null
+        ? 'user_menu_${restaurantId}_$categoryId'
+        : 'user_menu_$restaurantId';
+    return await _inventoryStore.record(key).get(db);
+  }
+
+  Future<void> saveQrInfo(Map<String, dynamic> data, String prmData) async {
+    final db = await database;
+    await _inventoryStore.record('qr_info_$prmData').put(db, data);
+  }
+
+  Future<Map<String, dynamic>?> getQrInfo(String prmData) async {
+    final db = await database;
+    return await _inventoryStore.record('qr_info_$prmData').get(db);
+  }
+
+  Future<void> saveOrderHistory(Map<String, dynamic> data, String restaurantId) async {
+    final db = await database;
+    await _inventoryStore.record('order_history_$restaurantId').put(db, data);
+  }
+
+  Future<Map<String, dynamic>?> getOrderHistory(String restaurantId) async {
+    final db = await database;
+    return await _inventoryStore.record('order_history_$restaurantId').get(db);
+  }
+
+  Future<void> saveFullMenu(Map<String, dynamic> data, String restaurantId) async {
+    final db = await database;
+    await _inventoryStore.record('full_menu_$restaurantId').put(db, data);
+  }
+
+  Future<Map<String, dynamic>?> getFullMenu(String restaurantId) async {
+    final db = await database;
+    return await _inventoryStore.record('full_menu_$restaurantId').get(db);
+  }
+
   Future<void> savePaymentSettings(Map<String, dynamic> data) async {
     final db = await database;
     await _inventoryStore.record('payment_settings').put(db, data);
@@ -163,6 +233,17 @@ class LocalDatabaseService {
     final db = await database;
     final key = status != null ? 'orders_list_$status' : 'orders_list_all';
     return await _inventoryStore.record(key).get(db);
+  }
+
+  // Banner Methods
+  Future<void> saveBanners(Map<String, dynamic> data) async {
+    final db = await database;
+    await _inventoryStore.record('banners').put(db, data);
+  }
+
+  Future<Map<String, dynamic>?> getBanners() async {
+    final db = await database;
+    return await _inventoryStore.record('banners').get(db);
   }
 
   Future<void> saveOrderCounts(Map<String, dynamic> data) async {
@@ -235,6 +316,48 @@ class LocalDatabaseService {
   Future<Map<String, dynamic>?> getUserProfile() async {
     final db = await database;
     return await _inventoryStore.record('user_profile').get(db);
+  }
+
+  // Notification Methods
+  Future<void> saveNotifications(Map<String, dynamic> data, String mobile) async {
+    final db = await database;
+    await _inventoryStore.record('notifications_$mobile').put(db, data);
+  }
+
+  Future<Map<String, dynamic>?> getNotifications(String mobile) async {
+    final db = await database;
+    return await _inventoryStore.record('notifications_$mobile').get(db);
+  }
+
+  Future<void> saveNotificationCount(Map<String, dynamic> data, String mobile) async {
+    final db = await database;
+    await _inventoryStore.record('notification_count_$mobile').put(db, data);
+  }
+
+  Future<Map<String, dynamic>?> getNotificationCount(String mobile) async {
+    final db = await database;
+    return await _inventoryStore.record('notification_count_$mobile').get(db);
+  }
+
+  // Invoice Methods
+  Future<void> saveUserInvoices(Map<String, dynamic> data, String mobile) async {
+    final db = await database;
+    await _inventoryStore.record('user_invoices_$mobile').put(db, data);
+  }
+
+  Future<Map<String, dynamic>?> getUserInvoices(String mobile) async {
+    final db = await database;
+    return await _inventoryStore.record('user_invoices_$mobile').get(db);
+  }
+
+  Future<void> saveInvoiceDetails(Map<String, dynamic> data, String invoiceId) async {
+    final db = await database;
+    await _inventoryStore.record('user_invoice_details_$invoiceId').put(db, data);
+  }
+
+  Future<Map<String, dynamic>?> getInvoiceDetails(String invoiceId) async {
+    final db = await database;
+    return await _inventoryStore.record('user_invoice_details_$invoiceId').get(db);
   }
 
   // Clear all data
