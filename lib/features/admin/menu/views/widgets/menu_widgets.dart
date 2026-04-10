@@ -381,7 +381,9 @@ class MenuWidget extends GetView<AppMenuController> {
         currentPage: controller.currentPage(),
         totalItem: controller.totalItem(),
         limit: controller.limit(),
+        itemName: "items",
         onPageChanged: (page) {
+          Helpers.hideKeyboard();
           controller.currentPage(page);
           controller.getMenuList();
         },

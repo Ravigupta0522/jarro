@@ -113,6 +113,11 @@ class AppMenuController extends GetxController {
   // ------------------- Menu CRUD -------------------
   void getMenuList({bool showLoader = true}) async {
     final syncController = Get.find<SyncController>();
+    final int requestedPage = currentPage.value; // Capture intended page
+    
+    // Prevent concurrent identical requests
+    if (loading.value && showLoader) return;
+
     try {
       loading(true);
 
@@ -141,12 +146,15 @@ class AppMenuController extends GetxController {
         final localData = await LocalDatabaseService.instance.getMenu(categoryId: categoryId);
         if (localData != null) {
           final res = MenuResponse.fromJson(localData);
-          _handleMenuResponse(res, categoryId, availability);
-          syncController.setStatus(SyncStatus.partiallySynced);
-          // Hide main loading spinner immediately as we have data to show
-          loading(false);
-          if (showLoader) {
-            Helpers.dismissLoadingWidget();
+          // Only show local data if it matches the requested page, to prevent jumping
+          if (res.page == requestedPage) {
+            _handleMenuResponse(res, categoryId, availability, isLocal: true);
+            syncController.setStatus(SyncStatus.partiallySynced);
+            // Hide main loading spinner immediately as we have data to show
+            loading(false);
+            if (showLoader) {
+              Helpers.dismissLoadingWidget();
+            }
           }
         }
       }
@@ -154,14 +162,14 @@ class AppMenuController extends GetxController {
       if (syncController.isOnline) {
         syncController.setStatus(SyncStatus.syncing);
         var res = await apiService.getMenuList(
-          page: currentPage(),
+          page: requestedPage,
           limit: limit(),
           categoryId: categoryId,
           isAvailable: availability,
           query: searchQuery(),
         );
 
-        _handleMenuResponse(res, categoryId, availability);
+        _handleMenuResponse(res, categoryId, availability, isLocal: false);
         if (searchQuery().isEmpty) {
           await LocalDatabaseService.instance.saveMenu(res.toJson(), categoryId: categoryId);
         }
@@ -177,7 +185,7 @@ class AppMenuController extends GetxController {
     }
   }
 
-  void _handleMenuResponse(MenuResponse res, String? categoryId, bool? availability) {
+  void _handleMenuResponse(MenuResponse res, String? categoryId, bool? availability, {bool isLocal = false}) {
     var items = res.menuItems ?? [];
 
     // Client-side filtering for Price
@@ -223,7 +231,11 @@ class AppMenuController extends GetxController {
     filteredMenuList.assignAll(items);
     totalItem(res.totalItems ?? 0);
     totalPage(res.totalPages ?? 0);
-    currentPage(res.page ?? 1);
+
+    // Only update currentPage if it's a network response to avoid jumping
+    if (!isLocal) {
+      currentPage(res.page ?? 1);
+    }
 
     // Update totalMenuItemCount for "All" chip when no filters are applied
     if (categoryId == null &&

@@ -3,7 +3,7 @@ import 'package:vfoods/core/common/theme/colors.dart';
 import 'package:vfoods/core/common/widgets/sizebox.dart';
 
 class CommonPaginationWidget extends StatelessWidget {
-  CommonPaginationWidget({
+  const CommonPaginationWidget({
     super.key,
     required this.totalPage,
     required this.currentPage,
@@ -11,9 +11,7 @@ class CommonPaginationWidget extends StatelessWidget {
     this.limit = 20,
     this.itemName = '',
     required this.onPageChanged,
-  }) {
-    _scrollController = ScrollController(initialScrollOffset: 0);
-  }
+  });
 
   final int totalPage;
   final int currentPage;
@@ -22,14 +20,14 @@ class CommonPaginationWidget extends StatelessWidget {
   final String itemName;
   final void Function(int page) onPageChanged;
 
-  late final ScrollController _scrollController;
-
   bool get isFirstPage => currentPage <= 1;
   bool get isLastPage => currentPage >= totalPage;
 
   List<int> getVisiblePages() {
     const windowSize = 3;
     List<int> pages = [];
+    if (totalPage <= 1) return [];
+
     pages.add(1);
     if (currentPage > windowSize) pages.add(-1);
     for (int i = currentPage - 1; i <= currentPage + 1; i++) {
@@ -42,6 +40,8 @@ class CommonPaginationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (totalPage <= 1) return const SizedBox.shrink();
+
     final pages = getVisiblePages();
 
     // Calculate current page range
@@ -76,12 +76,13 @@ class CommonPaginationWidget extends StatelessWidget {
                 ),
                 horizontalSpace8,
                 // Pagination controls
-                SingleChildScrollView(
-                  controller: _scrollController,
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: _buildPaginationButtons(pages),
+                Flexible(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: _buildPaginationButtons(pages),
+                    ),
                   ),
                 ),
               ],
@@ -103,7 +104,6 @@ class CommonPaginationWidget extends StatelessWidget {
                 ),
                 // Pagination controls
                 SingleChildScrollView(
-                  controller: _scrollController,
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: _buildPaginationButtons(pages),
@@ -120,7 +120,7 @@ class CommonPaginationWidget extends StatelessWidget {
   List<Widget> _buildPaginationButtons(List<int> pages) {
     return [
       IconButton(
-        icon: const Icon(Icons.arrow_back_ios),
+        icon: const Icon(Icons.arrow_back_ios, size: 16),
         onPressed: isFirstPage ? null : () => onPageChanged(currentPage - 1),
       ),
       ...pages.map((page) {
@@ -146,6 +146,7 @@ class CommonPaginationWidget extends StatelessWidget {
               '$page',
               style: TextStyle(
                 color: isSelected ? AppColors.white : AppColors.black,
+                fontSize: 12,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -153,7 +154,7 @@ class CommonPaginationWidget extends StatelessWidget {
         );
       }),
       IconButton(
-        icon: const Icon(Icons.arrow_forward_ios),
+        icon: const Icon(Icons.arrow_forward_ios, size: 16),
         onPressed: isLastPage ? null : () => onPageChanged(currentPage + 1),
       ),
     ];
