@@ -78,10 +78,8 @@ dependencies:
   flutter_colorpicker: ^1.1.0
   flutter_tts: ^3.8.5
   excel: ^4.0.6
-  path: 1.9.0
+  # path: 1.9.0
 
-dependency_overrides:
-  path: 1.9.0
 
 
 dev_dependencies:
