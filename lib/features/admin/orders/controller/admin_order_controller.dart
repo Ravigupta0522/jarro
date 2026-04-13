@@ -185,6 +185,11 @@ class AdminOrderController extends GetxController {
     fetchOrders();
   }
 
+  void applyToday() {
+    final today = DateTime.now();
+    applyDateRange(today, today);
+  }
+
   String formatDisplayDate(String isoDate) {
     try {
       return DateFormat('dd/MM').format(DateTime.parse(isoDate));
