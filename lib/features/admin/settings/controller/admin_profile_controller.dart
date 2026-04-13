@@ -530,6 +530,7 @@ class AdminProfileController extends GetxController {
       }
 
       Helpers.dismissLoadingWidget();
+      Get.back();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully.tr);
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();
