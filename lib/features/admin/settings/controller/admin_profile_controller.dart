@@ -396,6 +396,7 @@ class AdminProfileController extends GetxController {
       _handlePaymentGstResponse(res);
       await LocalDatabaseService.instance.savePaymentSettings(res.toJson());
       Helpers.dismissLoadingWidget();
+      Get.back();
       Helpers.showSnackBar(AppStrings.yourDataSavedSuccessfully.tr);
     } catch (e, stackTrace) {
       Helpers.dismissLoadingWidget();

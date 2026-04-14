@@ -476,7 +476,6 @@ class QrUploadWidget extends GetView<AdminProfileController> {
       text: AppStrings.saveQrAndUpi.tr,
       onPressed: () async {
         await controller.createPaymentGST();
-        Get.back();
       },
     );
   }

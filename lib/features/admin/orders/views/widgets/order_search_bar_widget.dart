@@ -226,29 +226,104 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
     return Obx(() {
       final startDate = controller.startDate.value;
       final endDate = controller.endDate.value;
+
+      // Check if "Today" is selected
+      final today = DateFormat('yyyy-MM-dd').format(DateTime.now());
+      final isTodaySelected = startDate.startsWith(today) &&
+          endDate.startsWith(today) &&
+          startDate.isNotEmpty;
+
       final text = startDate.isEmpty
           ? AppStrings.dateRange.tr
-          : "${controller.formatDisplayDate(startDate)} - "
-              "${controller.formatDisplayDate(endDate)}";
+          : isTodaySelected
+              ? 'Today'
+              : "${controller.formatDisplayDate(startDate)} - "
+                  "${controller.formatDisplayDate(endDate)}";
       final icon = startDate.isEmpty ? Icons.arrow_drop_down : Icons.close;
 
-      return HoverWidget(
-        onTap: () {
-          controller.searchFocusNode.unfocus();
-          startDate.isNotEmpty
-              ? controller.clearDateRange()
-              : _openDatePicker(context);
-        },
-        builder: (isHovered) => _filterContainer(
-          icon: Icons.calendar_today,
-          text: text,
-          trailingIcon: icon,
-          isHovered: isHovered,
-          isActive: startDate.isNotEmpty,
-        ),
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Today quick-filter chip
+          _todayChip(isTodaySelected),
+          const SizedBox(width: 6),
+          // Date range picker
+          HoverWidget(
+            onTap: () {
+              controller.searchFocusNode.unfocus();
+              startDate.isNotEmpty
+                  ? controller.clearDateRange()
+                  : _openDatePicker(context);
+            },
+            builder: (isHovered) => _filterContainer(
+              icon: Icons.calendar_today,
+              text: text,
+              trailingIcon: icon,
+              isHovered: isHovered,
+              isActive: startDate.isNotEmpty && !isTodaySelected,
+            ),
+          ),
+        ],
       );
     });
   }
+
+  Widget _todayChip(bool isActive) {
+    return GestureDetector(
+      onTap: () {
+        controller.searchFocusNode.unfocus();
+        if (isActive) {
+          controller.clearDateRange();
+        } else {
+          controller.applyToday();
+        }
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        height: 40,
+        padding: EdgeInsets.symmetric(
+          horizontal: Helpers.isMobile ? 8 : 12,
+        ),
+        decoration: BoxDecoration(
+          color: isActive ? AppColors.primary : AppColors.white,
+          border: Border.all(
+            color: isActive ? AppColors.primary : AppColors.border,
+            width: isActive ? 1.5 : 1,
+          ),
+          borderRadius: BorderRadius.circular(8),
+          boxShadow: isActive
+              ? [
+                  BoxShadow(
+                    color: AppColors.primary.withOpacity(0.25),
+                    blurRadius: 6,
+                    offset: const Offset(0, 3),
+                  )
+                ]
+              : [],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.today,
+              size: Helpers.isMobile ? 14 : 16,
+              color: isActive ? Colors.white : AppColors.textSecondary,
+            ),
+            const SizedBox(width: 4),
+            Text(
+              'Today',
+              style: TextStyle(
+                fontSize: Helpers.isMobile ? 12 : 13,
+                fontWeight: FontWeight.w600,
+                color: isActive ? Colors.white : AppColors.textPrimary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
 
   Widget _downloadButton() {
     return HoverWidget(
@@ -388,7 +463,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                           context,
                           initialDate: start ?? DateTime.now(),
                           firstDate: DateTime(2020),
-                          lastDate: DateTime(2100),
+                          lastDate: DateTime.now(),
                         );
                         if (picked != null) {
                           setState(() {
@@ -446,7 +521,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                           context,
                           initialDate: end ?? DateTime.now(),
                           firstDate: start ?? DateTime(2020),
-                          lastDate: DateTime(2100),
+                          lastDate: DateTime.now(),
                         );
                         if (picked != null) {
                           setState(() => end = picked);
@@ -754,7 +829,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                           context,
                           initialDate: startDate ?? DateTime.now(),
                           firstDate: DateTime(2020),
-                          lastDate: DateTime(2100),
+                          lastDate: DateTime.now(),
                         );
                         if (picked != null) {
                           setState(() {
@@ -813,7 +888,7 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                           context,
                           initialDate: endDate ?? DateTime.now(),
                           firstDate: startDate ?? DateTime(2020),
-                          lastDate: DateTime(2100),
+                          lastDate: DateTime.now(),
                         );
                         if (picked != null) {
                           setState(() => endDate = picked);
@@ -948,8 +1023,10 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
       controller.selectedStatusFilter.value = status;
     }
     if (startDate != null && endDate != null) {
-      controller.startDate.value = DateFormat('yyyy-MM-dd').format(startDate);
-      controller.endDate.value = DateFormat('yyyy-MM-dd').format(endDate);
+      controller.startDate.value =
+          '${DateFormat('yyyy-MM-dd').format(startDate)}T00:00:00';
+      controller.endDate.value =
+          '${DateFormat('yyyy-MM-dd').format(endDate)}T23:59:59';
     }
 
     // Download

@@ -18,6 +18,7 @@ class ProcessPaymentDialog extends StatefulWidget {
 
 class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
   bool isRejecting = false;
+  bool isLoading = false;
   final TextEditingController reasonController = TextEditingController();
 
   @override
@@ -171,7 +172,18 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    if (!isRejecting) ...[
+                    if (isLoading)
+                      const Expanded(
+                        child: Center(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 12),
+                            child: CircularProgressIndicator(
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        ),
+                      )
+                    else if (!isRejecting) ...[
                       Expanded(
                         child: OutlinedButton.icon(
                           onPressed: () {
@@ -192,10 +204,12 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                       horizontalSpace10,
                       Expanded(
                         child: ElevatedButton.icon(
-                          onPressed: () {
+                          onPressed: () async {
                             if (widget.payment.id != null) {
-                              Get.back();
-                              widget.controller.approvePayment(widget.payment);
+                              setState(() => isLoading = true);
+                              await widget.controller
+                                  .approvePayment(widget.payment);
+                              if (mounted) Get.back();
                             }
                           },
                           style: ElevatedButton.styleFrom(
@@ -226,13 +240,14 @@ class _ProcessPaymentDialogState extends State<ProcessPaymentDialog> {
                       horizontalSpace10,
                       Expanded(
                         child: ElevatedButton(
-                          onPressed: () {
+                          onPressed: () async {
                             if (reasonController.text.trim().isNotEmpty &&
                                 widget.payment.id != null) {
-                              Get.back();
-                              widget.controller.rejectPayment(
+                              setState(() => isLoading = true);
+                              await widget.controller.rejectPayment(
                                   widget.payment.id!,
                                   reasonController.text.trim());
+                              if (mounted) Get.back();
                             }
                           },
                           style: ElevatedButton.styleFrom(

@@ -149,10 +149,15 @@ class AdminOrderController extends GetxController {
 
   void applyDateRange(DateTime start, DateTime end) {
     final formatter = DateFormat('yyyy-MM-dd');
-    startDate.value = formatter.format(start);
-    endDate.value = formatter.format(end);
+    startDate.value = '${formatter.format(start)}T00:00:00';
+    endDate.value = '${formatter.format(end)}T23:59:59';
     currentPage.value = 1;
     fetchOrders();
+  }
+
+  void applyToday() {
+    final today = DateTime.now();
+    applyDateRange(today, today);
   }
 
   String formatDisplayDate(String isoDate) {

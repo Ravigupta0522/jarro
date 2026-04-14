@@ -83,7 +83,7 @@ class ManualMenuCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        item.name ?? "",
+                        (item.name ?? "").capitalizeFirstLetter(),
                         style: f14BoldBlack,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
