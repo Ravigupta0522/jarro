@@ -223,7 +223,7 @@ class AdminInvoiceController extends GetxController {
     return total;
   }
 
-  Future<void> handleCreateInvoice() async {
+  Future<void> handleCreateInvoice({bool navigateToPreview = true}) async {
     try {
       loading(true);
       final payment = req.Payment(
@@ -252,10 +252,12 @@ class AdminInvoiceController extends GetxController {
       Helpers.showSnackBar("Invoice created successfully ✅");
       await _refreshOrders();
 
-      Get.to(
-        () => AdminInvoicePreviewScreen(invoiceResponse: response),
-        binding: BindingsBuilder.put(() => AdminInvoiceController()),
-      );
+      if (navigateToPreview) {
+        Get.to(
+          () => AdminInvoicePreviewScreen(invoiceResponse: response),
+          binding: BindingsBuilder.put(() => AdminInvoiceController()),
+        );
+      }
     } catch (e, stackTrace) {
       ErrorHandler.handleError(e, stackTrace: stackTrace);
     } finally {

@@ -229,8 +229,9 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
 
       // Check if "Today" is selected
       final today = DateFormat('yyyy-MM-dd').format(DateTime.now());
-      final isTodaySelected =
-          startDate == today && endDate == today && startDate.isNotEmpty;
+      final isTodaySelected = startDate.startsWith(today) &&
+          endDate.startsWith(today) &&
+          startDate.isNotEmpty;
 
       final text = startDate.isEmpty
           ? AppStrings.dateRange.tr
@@ -1022,8 +1023,10 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
       controller.selectedStatusFilter.value = status;
     }
     if (startDate != null && endDate != null) {
-      controller.startDate.value = DateFormat('yyyy-MM-dd').format(startDate);
-      controller.endDate.value = DateFormat('yyyy-MM-dd').format(endDate);
+      controller.startDate.value =
+          '${DateFormat('yyyy-MM-dd').format(startDate)}T00:00:00';
+      controller.endDate.value =
+          '${DateFormat('yyyy-MM-dd').format(endDate)}T23:59:59';
     }
 
     // Download
