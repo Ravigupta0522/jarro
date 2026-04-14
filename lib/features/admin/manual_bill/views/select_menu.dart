@@ -97,7 +97,7 @@ class ManualBillingMenuScreen extends GetView<ManualBillController> {
             } else {
               final cat = controller.foodCategoryList[index - 1];
               catId = cat.id;
-              catName = cat.name ?? AppStrings.empty.tr;
+              catName = (cat.name ?? AppStrings.empty.tr).capitalizeFirstLetter();
               itemCount = controller.categoryCounts[catId] ?? 0;
             }
 

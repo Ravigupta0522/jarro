@@ -111,7 +111,7 @@ class TableCardWidget extends GetWidget<TablesController> {
           verticalSpace8,
           _buildInfoRow(
             Icons.location_on,
-            "${AppStrings.location.tr} ${latestTable.location ?? AppStrings.na.tr}",
+            "${AppStrings.location.tr} ${(latestTable.location ?? AppStrings.na.tr).capitalizeFirstLetter()}",
           ),
           if (latestTable.pricePerHour != null &&
               latestTable.pricePerHour! > 0) ...[
