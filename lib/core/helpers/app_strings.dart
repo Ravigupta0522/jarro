@@ -6,1030 +6,997 @@ class AppStrings {
   static const String appName = "JARRo";
   static const String appSubTitle = "appSubTitle";
   // Login Screen
-  static const password = 'password';
-  static const userName = 'userName';
-  static const signIn = "signIn";
-  static const cancel = "cancel";
+  static const password = 'Password';
+  static const userName = 'User Name';
+  static const signIn = "Sign In";
+  static const cancel = "Cancel";
   static const welcomeSignin = "welcomeSignin";
-  static const email = "email";
-  static const String enterUsername = 'enterUsername';
-  static const String enterPassword = 'enterPassword';
-  static const String enterMobileNumber = 'enterMobileNumber';
+  static const email = "Email";
+  static const String enterUsername = 'Enter Username';
+  static const String enterPassword = 'Enter Password';
+  static const String enterMobileNumber = 'Enter Mobile Number';
   static const String passwordLengthError =
       'Password length should be more than 6 digits';
-  static const String confirmationTitle = "confirmationTitle";
-  static const String confirmationMessage = "confirmationMessage";
-  static const String yes = "yes";
-  static const String no = "no";
-  static const String ok = "ok";
-  static const String done = "done";
-  static const String deleteConfirmMessage = 'deleteConfirmMessage';
+  static const String confirmationTitle = "Confirmation Title";
+  static const String confirmationMessage = "Confirmation Message";
+  static const String yes = "Yes";
+  static const String no = "No";
+  static const String ok = "Ok";
+  static const String done = "Done";
+  static const String deleteConfirmMessage = 'Delete Confirm Message';
   static const String passwordChangedMessage =
       'Your Password changed successfully. Please Login with your new password. your new password is ';
-  static const String rememberMe = 'rememberMe';
+  static const String rememberMe = 'Remember Me';
   //static const String appName = 'appName';
 
   // Forgot Password
-  static const forgotPassword = 'forgotPassword';
-  static const String enterEmail = "enterEmail";
-  static const String enteryourOtp = "enteryourOtp";
-  static const String enterNewPassword = "enterNewPassword";
-  static const String confirmNewPassword = "confirmNewPassword";
-  static const String passwordsDoNotMatch = "passwordsDoNotMatch";
+  static const forgotPassword = 'Forgot Password';
+  static const String enterEmail = "Enter Email";
+  static const String enteryourOtp = "Enter your Otp";
+  static const String enterNewPassword = "Enter New Password";
+  static const String confirmNewPassword = "Confirm New Password";
+  static const String passwordsDoNotMatch = "Passwords Do Not Match";
 
 // static const String submit = "submit";
-  static const String verifyOtp = "verifyOtp";
-  static const String resendOtp = "resendOtp";
+  static const String verifyOtp = "Verify OTP";
+  static const String resendOtp = "Resend OTP";
 
   // Dasboard drawer
-  static const logo = 'logo';
-  static const dashboard = 'dashboard';
-  static const posBilling = 'posBilling';
-  static const inventory = 'inventory';
-  static const accounts = 'accounts';
-  static const investments = 'investments';
-  static const creditcard = 'creditcard';
-  static const loans = 'loans';
-  static const services = 'services';
-  static const myprivileges = 'myprivileges';
-  static const settings = 'settings';
-  static const overview = 'overview';
-  static const buttontext = 'buttontext';
-  static const textfieldtext = 'textfieldtext';
-  static const emailHint = "emailHint";
-  static const sendOtp = "sendOtp";
-  static const enterOtp = "enterOtp";
-  static const submit = "submit";
-  static const save = "save";
+  static const logo = 'Logo';
+  static const dashboard = 'Dashboard';
+  static const posBilling = 'POS Billing';
+  static const inventory = 'Inventory';
+  static const accounts = 'Accounts';
+  static const investments = 'Investments';
+  static const creditcard = 'Credit Card';
+  static const loans = 'Loans';
+  static const services = 'Services';
+  static const myprivileges = 'My Privileges';
+  static const settings = 'Settings';
+  static const overview = 'Overview';
+  static const buttontext = 'Button Text';
+  static const textfieldtext = 'Text Field Text';
+  static const emailHint = "Email Hint";
+  static const sendOtp = "Send OTP";
+  static const enterOtp = "Enter OTP";
+  static const submit = "Submit";
+  static const save = "Save";
 
   // Dashboard
-  static const String inventorySnapshot = 'inventorySnapshot';
-  static const String complete = 'complete';
-  static const String inKitchen = 'inKitchen';
-  static const String beingMade = 'beingMade';
-  static const String toServe = 'toServe';
-  static const String ready = 'ready';
-  static const String delivered = 'delivered';
-  static const update = "update";
+  static const String inventorySnapshot = 'Inventory Snapshot';
+  static const String complete = 'Complete';
+  static const String inKitchen = 'In Kitchen';
+  static const String beingMade = 'Being Made';
+  static const String toServe = 'To Serve';
+  static const String ready = 'Ready';
+  static const String delivered = 'Delivered';
+  static const update = "Update";
 
   // Set New Password
-  static const newPassword = "newPassword";
-  static const confirmPassword = "confirmPassword";
-  static const setNewPassword = "setNewPassword";
+  static const newPassword = "New Password";
+  static const confirmPassword = "Confirm Password";
+  static const setNewPassword = "Set New Password";
 
   //Inventory Screen
-  static const category = "category";
-  static const categories = "categories";
-  static const tables = "tables";
-  static const product = "product";
+  static const category = "Category";
+  static const categories = "Categories";
+  static const tables = "Tables";
+  static const product = "Product";
 
 //manual bill
-  static const yourCart = 'yourCart';
-  static const yourCartEmpty = 'yourCartEmpty';
-  static const yourCartEmptyMessage = "yourCartEmptyMessage";
+  static const yourCart = 'Your Cart';
+  static const yourCartEmpty = 'Your Cart Empty';
+  static const yourCartEmptyMessage = "Your Cart is Empty";
 
   // Categories screen
-  static const categoryHeader = 'categoryHeader';
-  static const categoryTextfield = 'categoryTextfield';
-  static const addCategories = 'addCategories';
-  static const updateCategory = 'updateCategory';
-  static const categoryName = 'categoryName';
-  static const import = 'import';
-  static const dragAndDropText = "dragAndDropText";
-  static const importCategoryExcel = "importCategoryExcel";
-  static const importExcelTitle = "importExcelTitle";
-  static const downloadExcelSample = "downloadExcelSample";
-  static const String enterCategoryname = 'enterCategoryname';
-  static const String categoryCreatedSuccess = 'categoryCreatedSuccess';
-  static const String categoryUpdatedSuccess = 'categoryUpdatedSuccess';
-  static const String categoryImage = 'categoryImage';
+  static const categoryHeader = 'Category Header';
+  static const categoryTextfield = 'Category Textfield';
+  static const addCategories = 'Add Categories';
+  static const updateCategory = 'Update Category';
+  static const categoryName = 'Category Name';
+  static const import = 'Import';
+  static const dragAndDropText = "Drag & Drop Text";
+  static const importCategoryExcel = "Import Category Excel";
+  static const importExcelTitle = "Import Excel File";
+  static const downloadExcelSample = "Download Sample File";
+  static const String enterCategoryname = 'Enter Category Name';
+  static const String categoryCreatedSuccess = 'Category Created Success';
+  static const String categoryUpdatedSuccess = 'Category Updated Success';
+  static const String categoryImage = 'Category Image';
   static const String categoryUploadGuidelines =
       'You can upload "png", "jpg", "jpeg" files.';
-  static const String selectCategoryImage = 'selectCategoryImage';
-  static const String active = 'active';
-  static const String noCategoriesFound = 'noCategoriesFound';
+  static const String selectCategoryImage = 'Select Category Image';
+  static const String active = 'Active';
+  static const String noCategoriesFound = 'No Categories Found';
   static const String createFirstCategory =
       'Create your first category to organize your menu items';
 
-  //Tables Screen
-  static const tableHeader = 'tableHeader';
-  static const addTables = 'addTables';
-  static const tableName = 'tableName';
-  static const tableStatus = 'tableStatus';
-  static const available = 'available';
-  static const unavailable = 'unavailable';
-  static const occupied = 'occupied';
-  static const inactive = 'inactive';
-  static const reserved = 'reserved';
-  static const capacity = 'capacity';
-  static const location = 'location';
-  static const cap = 'cap';
-  static const loc = 'loc';
-  static const importTablesExcel = "importTablesExcel";
-  static const String tableUpdatedSuccess = 'tableUpdatedSuccess';
+  static const tableHeader = 'Table Header';
+  static const addTables = 'Add Tables';
+  static const tableName = 'Table Name';
+  static const tableStatus = 'Table Status';
+  static const available = 'Available';
+  static const unavailable = 'Unavailable';
+  static const occupied = 'Occupied';
+  static const inactive = 'Inactive';
+  static const reserved = 'Reserved';
+  static const capacity = 'Capacity';
+  static const location = 'Location';
+  static const cap = 'Cap';
+  static const loc = 'Loc';
+  static const importTablesExcel = "Import Tables Excel";
+  static const String tableUpdatedSuccess = 'Table Updated Success';
   static const String enterTableNumberOrLocation =
       "Enter Table Number / Location";
   static const String noQrCodeUrlAvailable =
-      "No QR Code URL available for this table";
+      "No QR Code URL Available For This Table";
   static const String areYouSureYouWantToDeleteTable =
-      "Are you sure you want to delete table";
-  static const String deleteTable = "deleteTable";
-  static const String scanToExperience = "scanToExperience";
-  static const String scanAndPaySecurely = "scanAndPaySecurely";
+      "Are You Sure You Want To Delete Table";
+  static const String deleteTable = "Delete Table";
+  static const String scanToExperience = "Scan To Experience";
+  static const String scanAndPaySecurely = "Scan And Pay Securely";
   static const String scanToExperienceMessage =
-      "Your table, your moment.\nScan to start ordering instantly";
-  static const String jarro = "jarro";
-  static const String jarroMessage = "jarroMessage";
-  static const String restaurant = "restaurant";
-  static const String shareQr = "shareQr";
-  static const String saveQr = "saveQr";
-  static const String noTablesFound = "noTablesFound";
+      "Your Table, Your Moment.\nScan To Start Ordering Instantly";
+  static const String jarro = "Jarro";
+  static const String jarroMessage = "Jarro Message";
+  static const String restaurant = "Restaurant";
+  static const String shareQr = "Share QR";
+  static const String saveQr = "Save QR";
+  static const String noTablesFound = "No Tables Found";
 
-  //Menu Screen
-  static const menu = 'menu';
-  static const menuItems = 'menuItems';
-  static const addMenuItems = 'addMenuItems';
-  static const updateMenuItems = "updateMenuItems";
-  static const addMenu = 'addMenu';
-  static const updateMenu = "updateMenu";
-  static const menuItemName = 'menuItemName';
-  static const foodPrize = 'foodPrize';
-  static const foodPreparation = 'foodPreparation';
-  static const foodType = 'foodType';
-  static const foodBio = 'foodBio';
-  static const foodImg = 'foodImg';
-  static const foodStatus = 'foodStatus';
-  static const searchMenu = 'searchMenu';
-  static const String enterMenuItemName = 'enterMenuItemName';
+//Menu Screen
+  static const menu = 'Menu';
+  static const menuItems = 'Menu Items';
+  static const addMenuItems = 'Add Menu Items';
+  static const updateMenuItems = "Update Menu Items";
+  static const addMenu = 'Add Menu';
+  static const updateMenu = "Update Menu";
+  static const menuItemName = 'Menu Item Name';
+  static const foodPrize = 'Food Prize';
+  static const foodPreparation = 'Food Preparation';
+  static const foodType = 'Food Type';
+  static const foodBio = 'Food Bio';
+  static const foodImg = 'Food Image';
+  static const foodStatus = 'Food Status';
+  static const searchMenu = 'Search Menu';
+  static const String enterMenuItemName = 'Enter Menu Item Name';
   static const String enterMenuItemDescription =
-      'Please enter Menu Item description';
-  static const String menuItmeCreatedSuccess = 'menuItmeCreatedSuccess';
-  static const String menuItemUpdatedSuccess = 'menuItemUpdatedSuccess';
-  static const importMenuExcel = "importMenuExcel";
-  static const importTableExcel = "importTableExcel";
+      'Please Enter Menu Item Description';
+  static const String menuItmeCreatedSuccess = 'Menu Itme Created Success';
+  static const String menuItemUpdatedSuccess = 'Menu Item Updated Success';
+  static const importMenuExcel = "Import Menu Excel";
+  static const importTableExcel = "Import Table Excel";
 
-  static const enterMenuName = 'enterMenuName';
-  static const enterDescription = 'enterDescription';
-  static const enterMenuPrice = 'enterMenuPrice';
-  static const enterMenuPreparationTime = 'enterMenuPreparationTime';
-  static const enterCategories = 'enterCategories';
-  static const chooseCategories = 'chooseCategories';
-  static const selectCategories = 'selectCategories';
-  static const noMenuItemFound = "noMenuItemFound";
-  static const noItemFound = "noItemFound";
-  static const searchFood = "searchFood";
-  static const noTableFound = "noTableFound";
-  static const noCategoryFound = "noCategoryFound";
-  // static const selectVariant = "selectVariant"; // Duplicate of line 482
-  static const String noMenuItemsFound = "noMenuItemsFound";
+  static const enterMenuName = 'Enter Menu Name';
+  static const enterDescription = 'Enter Description';
+  static const enterMenuPrice = 'Enter Menu Price';
+  static const enterMenuPreparationTime = 'Enter Menu Preparation Time';
+  static const enterCategories = 'Enter Categories';
+  static const chooseCategories = 'Choose Categories';
+  static const selectCategories = 'Select Categories';
+  static const noMenuItemFound = "No Menu Item Found";
+  static const noItemFound = "No Item Found";
+  static const searchFood = "Search Food";
+  static const noTableFound = "No Table Found";
+  static const noCategoryFound = "No Category Found";
+// static const selectVariant = "Select Variant";
+  static const String noMenuItemsFound = "No Menu Items Found";
   static const String startAddingMenuItem =
-      "Start by adding your first menu item to get started";
+      "Start By Adding Your First Menu Item To Get Started";
 
 //add menu content
-  static const String foodImage = "foodImage";
-  static const String chooseFile = "chooseFile";
-  static const String noFileChosen = "noFileChosen";
-  static const String uploadGuidelines = 'uploadGuidelines';
-  static const String xlsx = "xlsx";
-  static const String xls = "xls";
+  static const String foodImage = "Food Image";
+  static const String chooseFile = "Choose File";
+  static const String noFileChosen = "No File Chosen";
+  static const String uploadGuidelines = 'Upload Guidelines';
+  static const String xlsx = "Xlsx";
+  static const String xls = "Xls";
 
 //admin Settings
-  static const settingsHeader = 'settingsHeader';
-  static const adminProfile = "adminProfile";
-  static const logout = "logout";
-  static const noUserFound = "noUserFound";
-  static const restaurantId = "restaurantId";
-  static const createdAt = "createdAt";
-  static const taxes = "taxes";
-  static const gstNumber = "gstNumber";
-  static const hello = "hello";
-  static const uploadImages = "uploadImages";
+  static const settingsHeader = 'Settings Header';
+  static const adminProfile = "Admin Profile";
+  static const logout = "Logout";
+  static const noUserFound = "No User Found";
+  static const restaurantId = "Restaurant Id";
+  static const createdAt = "Created At";
+  static const taxes = "Taxes";
+  static const gstNumber = "Gst Number";
+  static const hello = "Hello";
+  static const uploadImages = "Upload Images";
 
-  //Jarro home screen
-  static const all = 'all';
-  static const hamburger = 'hamburger';
-  static const pizza = 'pizza';
-  static const add = 'add';
-  static const seeMore = "seeMore";
-  static const showLess = "showLess";
-  static const placeOrder = "placeOrder";
-  static const noCategoryfound = "noCategoryfound";
+//Jarro home screen
+  static const all = 'All';
+  static const hamburger = 'Hamburger';
+  static const pizza = 'Pizza';
+  static const add = 'Add';
+  static const seeMore = "See More";
+  static const showLess = "Show Less";
+  static const placeOrder = "Place Order";
+  static const noCategoryfound = "No Category Found";
 
 // user order
-  static const myCart = 'myCart';
-  static const yourBasketEmpty = 'yourBasketEmpty';
-  static const addNote = 'addNote';
-  static const noteForRestaurant = 'noteForRestaurant';
-  static const buttonOne = 'buttonOne';
-  static const buttonTwo = 'buttonTwo';
-  static const enterYourDetails = 'enterYourDetails';
-  static const confirmYourDetails = 'confirmYourDetails';
-  static const name = 'name';
-  static const mobileNumber = 'mobileNumber';
-  static const confirm = 'confirm';
-  static const addInstructions = 'addInstructions';
-  static const writeInstructions = 'writeInstructions';
-  static const instructions = 'instructions';
-  static const addMoreItems = 'addMoreItems';
-  static const addSomeItems = 'addSomeItems';
-  static const clear = 'clear';
-  static const whatsAppNumber = 'whatsAppNumber';
+  static const myCart = 'My Cart';
+  static const yourBasketEmpty = 'Your Basket Empty';
+  static const addNote = 'Add Note';
+  static const noteForRestaurant = 'Note For Restaurant';
+  static const buttonOne = 'Button One';
+  static const buttonTwo = 'Button Two';
+  static const enterYourDetails = 'Enter Your Details';
+  static const confirmYourDetails = 'Confirm Your Details';
+  static const name = 'Name';
+  static const mobileNumber = 'Mobile Number';
+  static const confirm = 'Confirm';
+  static const addInstructions = 'Add Instructions';
+  static const writeInstructions = 'Write Instructions';
+  static const instructions = 'Instructions';
+  static const addMoreItems = 'Add More Items';
+  static const addSomeItems = 'Add Some Items';
+  static const clear = 'Clear';
+  static const whatsAppNumber = 'Whats App Number';
   static const whatsAppNumberHint =
-      'We don’t store or share it — it will be used only for this order.';
-  static const String enterYour = "enterYour";
-  static const String toReceiveBill = "toReceiveBill";
+      'We Don’t Store Or Share It — It Will Be Used Only For This Order.';
+  static const String enterYour = "Enter Your";
+  static const String toReceiveBill = "To Receive Bill";
 
 //prepration details
-  static const preprationDetails = "preprationDetails";
-  static const yourOrderIsCurrently = "yourOrderIsCurrently";
-  static const orderedItems = "orderedItems";
-  static const String noActiveOrder = "noActiveOrder";
+  static const preprationDetails = "Prepration Details";
+  static const yourOrderIsCurrently = "Your Order Is Currently";
+  static const orderedItems = "Ordered Items";
+  static const String noActiveOrder = "No Active Order";
   static const String addMoreItemsInfo =
-      "If you add something new, it will be added to this order.";
+      "If You Add Something New, It Will Be Added To This Order.";
   static const String per = "/-";
 
-  //user feedback
-  static const back = 'back';
-  static const submitting = 'submitting';
-  static const shareFeedback = 'shareFeedback';
-  static const opinionMatters = 'opinionMatters';
-  static const rateExperience = 'rateExperience';
-  static const helpImprove = 'helpImprove';
-  static const yourInformation = 'yourInformation';
-  static const autoFilled = 'autoFilled';
-  static const fullName = 'fullName';
-  static const enterName = 'enterName';
-  static const enterMobile = 'enterMobile';
-  static const rateCategories = 'rateCategories';
-  static const foodQuality = 'foodQuality';
-  static const foodTaste = 'foodTaste';
-  static const serviceQuality = 'serviceQuality';
-  static const cleanliness = 'cleanliness';
-  static const valueForMoney = 'valueForMoney';
-  static const deliverySpeed = 'deliverySpeed';
-  static const overallRating = 'overallRating';
-  static const additionalFeedback = 'additionalFeedback';
-  static const featureRequest = 'featureRequest';
-  static const featureHint = 'featureHint';
-  static const comments = 'comments';
-  static const commentsHint = 'commentsHint';
-  static const submitFeedback = 'submitFeedback';
-  static const thankYou = 'thankYou';
+//user feedback
+  static const back = 'Back';
+  static const submitting = 'Submitting';
+  static const shareFeedback = 'Share Feedback';
+  static const opinionMatters = 'Opinion Matters';
+  static const rateExperience = 'Rate Experience';
+  static const helpImprove = 'Help Improve';
+  static const yourInformation = 'Your Information';
+  static const autoFilled = 'Auto Filled';
+  static const fullName = 'Full Name';
+  static const enterName = 'Enter Name';
+  static const enterMobile = 'Enter Mobile';
+  static const rateCategories = 'Rate Categories';
+  static const foodQuality = 'Food Quality';
+  static const foodTaste = 'Food Taste';
+  static const serviceQuality = 'Service Quality';
+  static const cleanliness = 'Cleanliness';
+  static const valueForMoney = 'Value For Money';
+  static const deliverySpeed = 'Delivery Speed';
+  static const overallRating = 'Overall Rating';
+  static const additionalFeedback = 'Additional Feedback';
+  static const featureRequest = 'Feature Request';
+  static const featureHint = 'Feature Hint';
+  static const comments = 'Comments';
+  static const commentsHint = 'Comments Hint';
+  static const submitFeedback = 'Submit Feedback';
+  static const thankYou = 'Thank You';
   static const feedbackSubmitted =
-      'Your feedback has been submitted\nsuccessfully.';
-  static const submitAnother = 'submitAnother';
-  static const goBack = 'goBack';
+      'Your Feedback Has Been Submitted\nSuccessfully.';
+  static const submitAnother = 'Submit Another';
+  static const goBack = 'Go Back';
 
-  // Admin Feedback Screen
-  static const feedbackHeader = 'feedbackHeader';
-  static const customerFeedback = 'customerFeedback';
-  static const loadingFeedback = 'loadingFeedback';
-  static const previous = 'previous';
-  static const next = 'next';
-  static const page = 'page';
-  static const of = 'of';
-  static const averageRating = 'averageRating';
-  static const totalReviews = 'totalReviews';
-  static const ratings = 'ratings';
-  static const excellent = 'excellent';
-  static const good = 'good';
-  static const poor = 'poor';
-  static const noFeedbackYet = 'noFeedbackYet';
+// Admin Feedback Screen
+  static const feedbackHeader = 'Feedback Header';
+  static const customerFeedback = 'Customer Feedback';
+  static const loadingFeedback = 'Loading Feedback';
+  static const previous = 'Previous';
+  static const next = 'Next';
+  static const page = 'Page';
+  static const of = 'Of';
+  static const averageRating = 'Average Rating';
+  static const totalReviews = 'Total Reviews';
+  static const ratings = 'Ratings';
+  static const excellent = 'Excellent';
+  static const good = 'Good';
+  static const poor = 'Poor';
+  static const noFeedbackYet = 'No Feedback Yet';
   static const customerFeedbackWillAppearHere =
-      'Customer feedback will appear here';
+      'Customer Feedback Will Appear Here';
 
-  //Admin order Screen
-  static const orderheader = 'orderheader';
-  static const orderId = 'orderId';
-  static const newOrder = 'newOrder';
-  static const pendingOrders = 'pendingOrders';
-  static const deliveredOrders = 'deliveredOrders';
-  static const customer = 'customer';
-  static const table = 'table';
-  static const addTable = 'addTable';
-  static const searchTable = 'searchTable';
-  static const items = 'items';
-  static const total = 'total';
-  static const status = 'status';
-  static const time = 'time';
-  static const actions = 'actions';
-  static const companyName = 'companyName';
-  static const companyContact = "companyContact";
+//Admin order Screen
+  static const orderheader = 'Order Header';
+  static const orderId = 'Order Id';
+  static const newOrder = 'New Order';
+  static const pendingOrders = 'Pending Orders';
+  static const deliveredOrders = 'Delivered Orders';
+  static const customer = 'Customer';
+  static const table = 'Table';
+  static const addTable = 'Add Table';
+  static const searchTable = 'Search Table';
+  static const items = 'Items';
+  static const total = 'Total';
+  static const status = 'Status';
+  static const time = 'Time';
+  static const actions = 'Actions';
+  static const companyName = 'Company Name';
+  static const companyContact = "Company Contact";
 
-  //Admin order details
-  static const orderProgress = "orderProgress";
-  static const customerInfo = "customerInfo";
-  static const specialInstructions = "specialInstructions";
-  static const orderItems = "orderItems";
-  static const item = "item";
-  static const quantity = "quantity";
-  static const subtotal = "subtotal";
-  static const charges = "charges";
-  static const tax = "tax";
-  static const discount = "discount";
-  static const grandTotal = "grandTotal";
-  static const generateInvoice = "generateInvoice";
+//Admin order details
+  static const orderProgress = "Order Progress";
+  static const customerInfo = "Customer Info";
+  static const specialInstructions = "Special Instructions";
+  static const orderItems = "Order Items";
+  static const item = "Item";
+  static const quantity = "Quantity";
+  static const subtotal = "Subtotal";
+  static const charges = "Charges";
+  static const tax = "Tax";
+  static const discount = "Discount";
+  static const grandTotal = "Grand Total";
+  static const generateInvoice = "Generate Invoice";
 
-  static const generateShare = "generateShare";
-  static const generatePrint = "generatePrint";
-  static const mobile_ = "mobile_";
-  static const name_ = "name_";
-  static const orderId_ = 'orderId_';
-  static const generateAndShare = "generateAndShare";
-  static const generateAndPrint = "generateAndPrint";
-  static const subtotalTable = "subtotalTable";
+  static const generateShare = "Generate Share";
+  static const generatePrint = "Generate Print";
+  static const mobile_ = "Mobile";
+  static const name_ = "Name";
+  static const orderId_ = 'Order Id';
+  static const generateAndShare = "Generate And Share";
+  static const generateAndPrint = "Generate And Print";
+  static const subtotalTable = "Subtotal Table";
 
-  //analytics screen
-  static const analyticsheader = 'analyticsheader';
-  static const settingHeader = 'settingHeader';
-  static const overviewTitle = "overviewTitle";
-  static const totalRevenue = "totalRevenue";
-  static const totalOrders = "totalOrders";
-  static const avgOrderValue = "avgOrderValue";
-  static const activeTables = "activeTables";
-  static const fromLastMonth = "fromLastMonth";
-  static const tablesServed = "tablesServed";
-  static const revenueOverview = "revenueOverview";
-  static const ordersTimeline = "ordersTimeline";
-  static const topSellingItems = "topSellingItems";
-  static const itemName = "itemName";
-  static const variantCategory = "variantCategory";
-  static const orders = "orders";
-  static const revenue = "revenue";
-  static const placeholder = "placeholder";
+//analytics screen
+  static const analyticsheader = 'Analytics Header';
+  static const settingHeader = 'Setting Header';
+  static const overviewTitle = "Overview Title";
+  static const totalRevenue = "Total Revenue";
+  static const totalOrders = "Total Orders";
+  static const avgOrderValue = "Avg Order Value";
+  static const activeTables = "Active Tables";
+  static const fromLastMonth = "From Last Month";
+  static const tablesServed = "Tables Served";
+  static const revenueOverview = "Revenue Overview";
+  static const ordersTimeline = "Orders Timeline";
+  static const topSellingItems = "Top Selling Items";
+  static const itemName = "Item Name";
+  static const variantCategory = "Variant Category";
+  static const orders = "Orders";
+  static const revenue = "Revenue";
+  static const placeholder = "Placeholder";
 
 // subscription screen
-  static const subscriptionHeader = 'subscriptionHeader';
-  static const chooseyoursubscription = "chooseyoursubscription";
+  static const subscriptionHeader = 'Subscription Header';
+  static const chooseyoursubscription = "Choose Your Subscription";
   static const subscriptionSubHeader =
-      "Select a plan that suits your restaurant needs.";
-  static const contactUs = "contactUs";
+      "Select A Plan That Suits Your Restaurant Needs.";
+  static const contactUs = "Contact Us";
   static const rupee = "₹";
   static const slash = "/";
-  static const currency = "currency";
-  static const activePlan = "activePlan";
-  static const popularPlan = "popularPlan";
-  static const bestValuePlan = "bestValuePlan";
-  static const flexiblePlan = "flexiblePlan";
-  static const yearly = "yearly";
-  static const noHiddenCharges = "noHiddenCharges";
-  static const support247 = "support247";
-  static const easyCancellation = "easyCancellation";
+  static const currency = "Currency";
+  static const activePlan = "Active Plan";
+  static const popularPlan = "Popular Plan";
+  static const bestValuePlan = "Best Value Plan";
+  static const flexiblePlan = "Flexible Plan";
+  static const yearly = "Yearly";
+  static const noHiddenCharges = "No Hidden Charges";
+  static const support247 = "Support 247";
+  static const easyCancellation = "Easy Cancellation";
   static const transparentPricing =
-      "Transparent pricing • Upgrade or cancel anytime";
+      "Transparent Pricing • Upgrade Or Cancel Anytime";
   static const transparentPricing2 =
-      "Transparent pricing • No hidden charges • Upgrade or cancel anytime";
-  static const String subscribedHeader = "subscribedHeader";
-  static const String chooseYourSubscription = "chooseYourSubscription";
+      "Transparent Pricing • No Hidden Charges • Upgrade Or Cancel Anytime";
+  static const String subscribedHeader = "Subscribed Header";
+  static const String chooseYourSubscription = "Choose Your Subscription";
   static const String manageSubscription =
-      "Manage your subscription or upgrade anytime.";
-  static const String recommendations = "recommendations";
-  static const String fullFeatures = "fullFeatures";
-  static const String budgetFriendly = "budgetFriendly";
-  static const String costBreakeven = "costBreakeven";
-  static const String suggestion = "suggestion";
+      "Manage Your Subscription Or Upgrade Anytime.";
+  static const String recommendations = "Recommendations";
+  static const String fullFeatures = "Full Features";
+  static const String budgetFriendly = "Budget Friendly";
+  static const String costBreakeven = "Cost Breakeven";
+  static const String suggestion = "Suggestion";
 
 //User search
-  static const String filter = "filter";
-  static const String sort = "sort";
-  static const String hightolow = "hightolow";
-  static const String lowtohigh = "lowtohigh";
-  static const String promo = "promo";
-  static const String noMenuFound = "noMenuFound";
-  static const String applied = "applied";
-  static const availableOptions = "availableOptions";
-  static const description = "description";
-  static const preparationTime = "preparationTime";
-  static const preparedIn = "preparedIn";
+  static const String filter = "Filter";
+  static const String sort = "Sort";
+  static const String hightolow = "High To Low";
+  static const String lowtohigh = "Low To High";
+  static const String promo = "Promo";
+  static const String noMenuFound = "No Menu Found";
+  static const String applied = "Applied";
+  static const availableOptions = "Available Options";
+  static const description = "Description";
+  static const preparationTime = "Preparation Time";
+  static const preparedIn = "Prepared In";
 
-  //Invoice Screen
-  static const noOrderSelected = "noOrderSelected";
-  static const String invoice = "invoice";
-  static const createInvoice = "createInvoice";
-  static const printInvoice = "printInvoice";
-  static const invoiceId = "invoiceId";
-  static const processing = "processing";
-  static const taxInvoice = "taxInvoice";
-  static const date = "date";
-  static const orderNo = "orderNo";
-  static const invoiceNumber = "invoiceNumber";
-  static const customerName = "customerName";
-  static const mobile = "mobile";
-  static const tableNumber = "tableNumber";
-  static const variants = "variants";
-  static const qty = "qty";
-  static const price = "price";
-  static const chargesSummary = "chargesSummary";
-  static const subTotal = "subTotal";
-  static const serviceCharge = "serviceCharge";
-  static const tableCharge = "tableCharge";
-  static const paymentInfo = "paymentInfo";
-  static const method = "method";
-  static const txnId = "txnId";
-  static const paidAmount = "paidAmount";
-  static const notes = "notes";
-  static const invoicePreview = 'invoicePreview';
-  static const noInvoiceFound = 'noInvoiceFound';
-  static const thankYouForYourOrder = 'thankYouForYourOrder';
-  static const poweredByJarro = 'poweredByJarro';
-  static const backToBilling = "backToBilling";
-  static const paymentMethod = "paymentMethod";
-  static const cash = "cash";
-  static const card = "card";
-  static const upi = "upi";
-  static const String print = 'print';
-  static const String share = 'share';
-  static const String download = 'download';
-  static const String sendViaWhatsApp = 'sendViaWhatsApp';
-  static const String whatsApp = 'whatsApp';
-  static const String rate = "rate";
-  static const String tel = "tel";
-  static const String invoiceHeader = "invoiceHeader";
-  static const String customerNameHint = "customerNameHint";
-  static const String customerMobileHint = "customerMobileHint";
-  static const String invoicePrefix = "invoicePrefix";
-  static const String creating = "creating";
-  static const String sNo = "sNo";
+//Invoice Screen
+  static const noOrderSelected = "No Order Selected";
+  static const String invoice = "Invoice";
+  static const createInvoice = "Create Invoice";
+  static const printInvoice = "Print Invoice";
+  static const invoiceId = "Invoice Id";
+  static const processing = "Processing";
+  static const taxInvoice = "Tax Invoice";
+  static const date = "Date";
+  static const orderNo = "Order No";
+  static const invoiceNumber = "Invoice Number";
+  static const customerName = "Customer Name";
+  static const mobile = "Mobile";
+  static const tableNumber = "Table Number";
+  static const variants = "Variants";
+  static const qty = "Qty";
+  static const price = "Price";
+  static const chargesSummary = "Charges Summary";
+  static const subTotal = "Sub Total";
+  static const serviceCharge = "Service Charge";
+  static const tableCharge = "Table Charge";
+  static const paymentInfo = "Payment Info";
+  static const method = "Method";
+  static const txnId = "Txn Id";
+  static const paidAmount = "Paid Amount";
+  static const notes = "Notes";
+  static const invoicePreview = 'Invoice Preview';
+  static const noInvoiceFound = 'No Invoice Found';
+  static const thankYouForYourOrder = 'Thank You For Your Order';
+  static const poweredByJarro = 'Powered By Jarro';
+  static const backToBilling = "Back To Billing";
+  static const paymentMethod = "Payment Method";
+  static const cash = "Cash";
+  static const card = "Card";
+  static const upi = "Upi";
+  static const String print = 'Print';
+  static const String share = 'Share';
+  static const String download = 'Download';
+  static const String sendViaWhatsApp = 'Send Via WhatsApp';
+  static const String whatsApp = 'Whats App';
+  static const String rate = "Rate";
+  static const String tel = "Tel";
+  static const String invoiceHeader = "Invoice Header";
+  static const String customerNameHint = "Customer Name Hint";
+  static const String customerMobileHint = "Customer Mobile Hint";
+  static const String invoicePrefix = "Invoice Prefix";
+  static const String creating = "Creating";
+  static const String sNo = "S No";
   static const String zeroAmount = "0.00";
   static const String dateFormat = "dd-MM-yyyy";
   static const String colon = ":";
   static const String hyphen = "-";
-  static const String space = "space";
+  static const String space = "Space";
   static const String empty = "";
-  static const String proceedToBill = "proceedToBill";
-  static const String totalPayable = "totalPayable";
-  static const String userMobileOptional = "userMobileOptional";
-  static const String prefixPlus91 = "prefixPlus91";
+  static const String proceedToBill = "Proceed To Bill";
+  static const String totalPayable = "Total Payable";
+  static const String userMobileOptional = "User Mobile Optional";
+  static const String prefixPlus91 = "Prefix Plus 91";
 
-  // Keys
-  static const String keySubTotal = "keySubTotal";
-  static const String keyTaxes = "keyTaxes";
-  static const String keyAmount = "keyAmount";
-  static const String keyName = "keyName";
-  static const String keyPercentage = "keyPercentage";
-  static const String keyServiceCharge = "keyServiceCharge";
-  static const String keyTableCharge = "keyTableCharge";
-  static const String keyDiscount = "keyDiscount";
-  static const String keyGrandTotal = "keyGrandTotal";
-  static const String keyMethod = "keyMethod";
-  static const String keyStatus = "keyStatus";
-  static const String keyQuantity = "keyQuantity";
-  static const String keyPrice = "keyPrice";
-  static const String keyTotal = "keyTotal";
-  static const String selectVariant = "selectVariant";
-  static const String seats = "seats";
-  static const String seat = "seat";
+// Keys
+  static const String keySubTotal = "Key Sub Total";
+  static const String keyTaxes = "Key Taxes";
+  static const String keyAmount = "Key Amount";
+  static const String keyName = "Key Name";
+  static const String keyPercentage = "Key Percentage";
+  static const String keyServiceCharge = "Key Service Charge";
+  static const String keyTableCharge = "Key Table Charge";
+  static const String keyDiscount = "Key Discount";
+  static const String keyGrandTotal = "Key Grand Total";
+  static const String keyMethod = "Key Method";
+  static const String keyStatus = "Key Status";
+  static const String keyQuantity = "Key Quantity";
+  static const String keyPrice = "Key Price";
+  static const String keyTotal = "Key Total";
+  static const String selectVariant = "Select Variant";
+  static const String seats = "Seats";
+  static const String seat = "Seat";
 
 // Admin Profile & Subscription Details
-  static const role = "role";
-  static const createdUpdated = "createdUpdated";
-  static const subscription = "subscription";
-  static const type = "type";
-  static const startEnd = "startEnd";
+  static const role = "Role";
+  static const createdUpdated = "Created Updated";
+  static const subscription = "Subscription";
+  static const type = "Type";
+  static const startEnd = "Start End";
 
-  static const customerSupport = "customerSupport";
-  static const restaurantInformation = "restaurantInformation";
-  static const restaurantName = "restaurantName";
-  static const enterRestaurantName = "enterRestaurantName";
-  static const restaurantPhone = "restaurantPhone";
-  static const enterRestaurantPhone = "enterRestaurantPhone";
-  static const address = "address";
-  static const enterRestaurantAddress = "enterRestaurantAddress";
-  static const latitude = "latitude";
-  static const enterLatitude = "enterLatitude";
-  static const longitude = "longitude";
-  static const enterLongitude = "enterLongitude";
-  static const editYourProfile = "editYourProfile";
-  static const adminInformation = "adminInformation";
+  static const customerSupport = "Customer Support";
+  static const restaurantInformation = "Restaurant Information";
+  static const restaurantName = "Restaurant Name";
+  static const enterRestaurantName = "Enter Restaurant Name";
+  static const restaurantPhone = "Restaurant Phone";
+  static const enterRestaurantPhone = "Enter Restaurant Phone";
+  static const address = "Address";
+  static const enterRestaurantAddress = "Enter Restaurant Address";
+  static const latitude = "Latitude";
+  static const enterLatitude = "Enter Latitude";
+  static const longitude = "Longitude";
+  static const enterLongitude = "Enter Longitude";
+  static const editYourProfile = "Edit Your Profile";
+  static const adminInformation = "Admin Information";
 
-  static const enterUserName = "enterUserName";
-
-  // Admin Support Screen
-  static const supportDescription =
-      "For any queries regarding the app, payments, or features, reach out via chat, call, or email.";
-  static const frequentlyAskedQuestions = "frequentlyAskedQuestions";
-  static const faqUpdateQrUpi = "faqUpdateQrUpi";
+  static const enterUserName = "Enter User Name";
+  // Admistatic const supportDescription =
+  // "For Any Queries Regarding The App, Payments, Or Features, Reach Out Via Chat, Call, Or Email.";
+  static const frequentlyAskedQuestions = "Frequently Asked Questions";
+  static const faqUpdateQrUpi = "Faq Update Qr Upi";
   static const faqUpdateQrUpiAnswer =
-      "Go to QR/UPI section and upload new QR images or update UPI ID.";
-  static const faqViewPayments = "faqViewPayments";
+      "Go To Qr/Upi Section And Upload New Qr Images Or Update Upi Id.";
+  static const faqViewPayments = "Faq View Payments";
   static const faqViewPaymentsAnswer =
-      "Check the payments tab in the admin panel to see all completed transactions.";
-  static const faqTechnicalIssues = "faqTechnicalIssues";
+      "Check The Payments Tab In The Admin Panel To See All Completed Transactions.";
+  static const faqTechnicalIssues = "Faq Technical Issues";
   static const faqTechnicalIssuesAnswer =
-      "Use chat, call, or email from this screen to reach the support team.";
-  static const faqManageMenu = "faqManageMenu";
+      "Use Chat, Call, Or Email From This Screen To Reach The Support Team.";
+  static const faqManageMenu = "Faq Manage Menu";
   static const faqManageMenuAnswer =
-      "Navigate to the menu section to add, update, or delete menu items and categories.";
-  static const faqOrderHistory = "faqOrderHistory";
+      "Navigate To The Menu Section To Add, Update, Or Delete Menu Items And Categories.";
+  static const faqOrderHistory = "Faq Order History";
   static const faqOrderHistoryAnswer =
-      "Yes! Go to order history section to view all past orders.";
-  static const faqCustomerComplaints = "faqCustomerComplaints";
+      "Yes! Go To Order History Section To View All Past Orders.";
+  static const faqCustomerComplaints = "Faq Customer Complaints";
   static const faqCustomerComplaintsAnswer =
-      "Use chat or call options to communicate with customers directly or escalate issues.";
+      "Use Chat Or Call Options To Communicate With Customers Directly Or Escalate Issues.";
 
 //Qr and UPI ID screen
   static const qrScreenHeader =
-      "Please add your QR code and UPI ID for receiving payments.";
+      "Please Add Your Qr Code And Upi Id For Receiving Payments.";
   static const qrScreenSubHeader =
-      "Upload QR code and configure payment details";
-  static const uploadQrAndUpiId = "uploadQrAndUpiId";
-  static const upiId = "upiId";
-  static const qrImage = "qrImage";
-  static const enterUpiId = "enterUpiId";
-  static const userDetails = "userDetails";
-  static const saveQrAndUpi = "saveQrAndUpi";
-  static const fileSelected = "fileSelected";
-  static const yourDataSavedSuccessfully = "yourDataSavedSuccessfully";
-  static const gstPercentage = "gstPercentage";
-  static const gsthint = "gsthint";
-  static const enterGstNumber = "enterGstNumber";
-  static const enterGstPercentage = "enterGstPercentage";
-  static const enterQrImage = "enterQrImage";
+      "Upload Qr Code And Configure Payment Details";
+  static const uploadQrAndUpiId = "Upload Qr And Upi Id";
+  static const upiId = "Upi Id";
+  static const qrImage = "Qr Image";
+  static const enterUpiId = "Enter Upi Id";
+  static const userDetails = "User Details";
+  static const saveQrAndUpi = "Save Qr And Upi";
+  static const fileSelected = "File Selected";
+  static const yourDataSavedSuccessfully = "Your Data Saved Successfully";
+  static const gstPercentage = "Gst Percentage";
+  static const gsthint = "Gst Hint";
+  static const enterGstNumber = "Enter Gst Number";
+  static const enterGstPercentage = "Enter Gst Percentage";
+  static const enterQrImage = "Enter Qr Image";
 
 //payment screen
-  static const String scanQrToPay = "scanQrToPay";
-  static const String useAnyUpiApp = "useAnyUpiApp";
-  static const String payments = "payments";
-  static const String totalAmount = "totalAmount";
-  static const String paymentsHeader = "paymentsHeader";
-  static const String pendingVerification = "pendingVerification";
-  static const String verified = "verified";
-  static const String rejected = "rejected";
-  static const String accept = "accept";
-  static const String reject = "reject";
-  static const String screenshot = "screenshot";
-  static const String viewScreenshot = "viewScreenshot";
-  static const String noPaymentsFound = "noPaymentsFound";
-  static const String loadingPayments = "loadingPayments";
-  static const String submittedOn = "submittedOn";
-  static const String submitPaymentProof = "submitPaymentProof";
-  static const String payment = "payment";
-  static const String invoiceGenerated = "invoiceGenerated";
-  static const String showInvoice = "showInvoice";
+  static const String scanQrToPay = "Scan Qr To Pay";
+  static const String useAnyUpiApp = "Use Any Upi App";
+  static const String payments = "Payments";
+  static const String totalAmount = "Total Amount";
+  static const String paymentsHeader = "Payments Header";
+  static const String pendingVerification = "Pending Verification";
+  static const String verified = "Verified";
+  static const String rejected = "Rejected";
+  static const String accept = "Accept";
+  static const String reject = "Reject";
+  static const String screenshot = "Screenshot";
+  static const String viewScreenshot = "View Screenshot";
+  static const String noPaymentsFound = "No Payments Found";
+  static const String loadingPayments = "Loading Payments";
+  static const String submittedOn = "Submitted On";
+  static const String submitPaymentProof = "Submit Payment Proof";
+  static const String payment = "Payment";
+  static const String invoiceGenerated = "Invoice Generated";
+  static const String showInvoice = "Show Invoice";
   static const String paymentInfoMessage =
-      "ℹ️ We do not store payment records permanently. All records are automatically deleted after 15 days for security and privacy.";
-  static const String pending = "pending";
-  static const String amount = "amount";
-  static const String approve = "approve";
-  static const String notAvailable = "notAvailable";
-  static const String unknown = "unknown";
+      "ℹ️ We Do Not Store Payment Records Permanently. All Records Are Automatically Deleted After 15 Days For Security And Privacy.";
+  static const String pending = "Pending";
+  static const String amount = "Amount";
+  static const String approve = "Approve";
+  static const String notAvailable = "Not Available";
+  static const String unknown = "Unknown";
 
-  // Payment Status Values (must match backend API values exactly)
-  static const String statusPendingVerification = "pending_verification";
-  static const String statusVerified = "verified";
-  static const String statusRejected = "rejected";
+  static const String statusPendingVerification = "Pending Verification";
+  static const String statusVerified = "Verified";
+  static const String statusRejected = "Rejected";
 
-  // Reject Payment Dialog
-  static const String rejectPayment = "rejectPayment";
-  static const String enterReasonForRejection = "enterReasonForRejection";
-  static const String reasonHint = "reasonHint";
-  static const String error = "error";
-  static const String pleaseEnterAReason = "pleaseEnterAReason";
+  static const String rejectPayment = "Reject Payment";
+  static const String enterReasonForRejection = "Enter Reason For Rejection";
+  static const String reasonHint = "Reason Hint";
+  static const String error = "Error";
+  static const String pleaseEnterAReason = "Please Enter A Reason";
 
-  // Payment Dialog
-  static const String paymentDetails = "paymentDetails";
-  static const String failedToLoadImage = "failedToLoadImage";
-  static const String rejectionReason = "rejectionReason";
-  static const String enterReasonHint = "enterReasonHint";
-  static const String approvePayment = "approvePayment";
-  static const String confirmReject = "confirmReject";
+  static const String paymentDetails = "Payment Details";
+  static const String failedToLoadImage = "Failed To Load Image";
+  static const String rejectionReason = "Rejection Reason";
+  static const String enterReasonHint = "Enter Reason Hint";
+  static const String approvePayment = "Approve Payment";
+  static const String confirmReject = "Confirm Reject";
 
-  // New Payment Dialog
-  static const String newPaymentSubmission = "newPaymentSubmission";
-  static const String paymentScreenshot = "paymentScreenshot";
+  static const String newPaymentSubmission = "New Payment Submission";
+  static const String paymentScreenshot = "Payment Screenshot";
   static const String pleaseProvideReasonForRejection =
-      "Please provide a reason for rejection:";
-  static const String enterRejectionReason = "enterRejectionReason";
+      "Please Provide A Reason For Rejection:";
+  static const String enterRejectionReason = "Enter Rejection Reason";
   static const String pleaseProvideRejectionReason =
-      "Please provide a rejection reason";
+      "Please Provide A Rejection Reason";
 
-  //error handler
   static const String someThingWentWrong =
-      "Something went wrong. Please try again.";
+      "Something Went Wrong. Please Try Again.";
   static const String noInternetError =
-      "No internet connection. Please check your network.";
-  static const String pluginMissingError = "pluginMissingError";
-  static const String invalidFormatError = "invalidFormatError";
-  static const String typeMismatchError = "typeMismatchError";
+      "No Internet Connection. Please Check Your Network.";
+  static const String pluginMissingError = "Plugin Missing Error";
+  static const String invalidFormatError = "Invalid Format Error";
+  static const String typeMismatchError = "Type Mismatch Error";
   static const String unknownError =
-      "An unknown error occurred. Please try again.";
-  static const String defaultError = "defaultError";
+      "An Unknown Error Occurred. Please Try Again.";
+  static const String defaultError = "Default Error";
 
-  static const String timeoutError = "timeoutError";
-  static const String requestCancelled = "requestCancelled";
+  static const String timeoutError = "Timeout Error";
+  static const String requestCancelled = "Request Cancelled";
   static const String badResponseError =
-      "Received an unexpected response from the server.";
+      "Received An Unexpected Response From The Server.";
   static const String connectionError =
-      "Connection error. Please check your internet and try again.";
+      "Connection Error. Please Check Your Internet And Try Again.";
 
-  // Analytics Screen - Additional Strings
-  static const String thisPeriod = "thisPeriod";
-  static const String thisMonth = "thisMonth";
-  static const String thisYear = "thisYear";
-  static const String timeBasedTrends = "timeBasedTrends";
-  static const String menuPerformance = "menuPerformance";
-  static const String paymentFinancialInsights = "paymentFinancialInsights";
-  static const String businessHoursAnalysis = "businessHoursAnalysis";
-  static const String orderStatus = "orderStatus";
-  static const String paymentStatus = "paymentStatus";
-  static const String revenueBreakdown = "revenueBreakdown";
-  static const String subtotalLabel = "subtotalLabel";
-  static const String taxesLabel = "taxesLabel";
-  static const String serviceLabel = "serviceLabel";
-  static const String discountLabel = "discountLabel";
-  static const String topItem = "topItem";
-  static const String avgValue = "avgValue";
-  static const String noData = "noData";
-  static const String noItemsSoldYet = "noItemsSoldYet";
-  static const String categoryPerformance = "categoryPerformance";
-  static const String sold = "sold";
-  static const String revenueTrend = "revenueTrend";
-  static const String orderTrends = "orderTrends";
-  static const String online = "online";
-  static const String preparing = "preparing";
-  static const String completed = "completed";
-  static const String prep = "prep";
-  static const String paid = "paid";
-  static const String failed = "failed";
-  static const String cancelled = "cancelled";
-  static const String cr = "cr";
-  static const String lakh = "lakh";
-  static const String thousand = "thousand";
-  static const String paymentStatistics = "paymentStatistics";
-  static const String completionRate = "completionRate";
-  static const String peakHour = "peakHour";
-  static const String hourlyPattern = "hourlyPattern";
-  static const String dayOfWeek = "dayOfWeek";
-  static const String avg = "avg";
-  static const String ordersLower = "orders";
-  static const String am = "am";
-  static const String pm = "pm";
-  static const String hourSuffix = "h";
+  static const String thisPeriod = "This Period";
+  static const String thisMonth = "This Month";
+  static const String thisYear = "This Year";
+  static const String timeBasedTrends = "Time Based Trends";
+  static const String menuPerformance = "Menu Performance";
+  static const String paymentFinancialInsights = "Payment Financial Insights";
+  static const String businessHoursAnalysis = "Business Hours Analysis";
+  static const String orderStatus = "Order Status";
+  static const String paymentStatus = "Payment Status";
+  static const String revenueBreakdown = "Revenue Breakdown";
+  static const String subtotalLabel = "Subtotal Label";
+  static const String taxesLabel = "Taxes Label";
+  static const String serviceLabel = "Service Label";
+  static const String discountLabel = "Discount Label";
+  static const String topItem = "Top Item";
+  static const String avgValue = "Avg Value";
+  static const String noData = "No Data";
+  static const String noItemsSoldYet = "No Items Sold Yet";
+  static const String categoryPerformance = "Category Performance";
+  static const String sold = "Sold";
+  static const String revenueTrend = "Revenue Trend";
+  static const String orderTrends = "Order Trends";
+  static const String online = "Online";
+  static const String preparing = "Preparing";
+  static const String completed = "Completed";
+  static const String prep = "Prep";
+  static const String paid = "Paid";
+  static const String failed = "Failed";
+  static const String cancelled = "Cancelled";
+  static const String cr = "Cr";
+  static const String lakh = "Lakh";
+  static const String thousand = "Thousand";
+  static const String paymentStatistics = "Payment Statistics";
+  static const String completionRate = "Completion Rate";
+  static const String peakHour = "Peak Hour";
+  static const String hourlyPattern = "Hourly Pattern";
+  static const String dayOfWeek = "Day Of Week";
+  static const String avg = "Avg";
+  static const String ordersLower = "Orders";
+  static const String am = "Am";
+  static const String pm = "Pm";
+  static const String hourSuffix = "H";
   static const String percentSymbol = "%";
   static const String ellipsis = "...";
 
-  // image
   static const foodImageUrl =
       'https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?cs=srgb&dl=pexels-chanwalrus-958545.jpg&fm=jpg';
 
-  static const String keyLabel = "label";
-  static const String keyValue = "value";
-  static const String keyColor = "color";
-  static const String keyDay = "day";
-  static const String keyDelivered = "delivered";
-  static const String keyCompleted = "completed";
-  static const String keyPending = "pending";
-  static const String keyPreparing = "preparing";
-  static const String changeVariant = "changeVariant";
+  static const String keyLabel = "Label";
+  static const String keyValue = "Value";
+  static const String keyColor = "Color";
+  static const String keyDay = "Day";
+  static const String keyDelivered = "Delivered";
+  static const String keyCompleted = "Completed";
+  static const String keyPending = "Pending";
+  static const String keyPreparing = "Preparing";
+  static const String changeVariant = "Change Variant";
 
   static const String loremIpsum =
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '
-      'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. '
-      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi '
-      'ut aliquip ex ea commodo consequat.';
+      'Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit. '
+      'Sed Do Eiusmod Tempor Incididunt Ut Labore Et Dolore Magna Aliqua. '
+      'Ut Enim Ad Minim Veniam, Quis Nostrud Exercitation Ullamco Laboris Nisi '
+      'Ut Aliquip Ex Ea Commodo Consequat.';
 
-  // Order Widget
-  static const String noOrdersFound = 'noOrdersFound';
-  static const String tryAdjustingFilters = 'tryAdjustingFilters';
+  static const String noOrdersFound = 'No Orders Found';
+  static const String tryAdjustingFilters = 'Try Adjusting Filters';
   static const String ordersWillAppearHere =
-      'Orders will appear here once placed';
-  static const String dueIn = "dueIn";
-  static const String dueNow = "dueNow";
-  static const String overdue = "overdue";
-  static const String inText = "inText";
-  static const String cancelOrder = 'cancelOrder';
+      'Orders Will Appear Here Once Placed';
+  static const String dueIn = "Due In";
+  static const String dueNow = "Due Now";
+  static const String overdue = "Overdue";
+  static const String inText = "In Text";
+  static const String cancelOrder = 'Cancel Order';
   static const String cancelOrderConfirmation =
-      'Are you sure you want to cancel this order?';
-  static const String yesCancel = 'yesCancel';
-  // Order Search Bar
-  static const String searchOrders = "searchOrders";
-  static const String dateRange = "dateRange";
-  static const String selectDateRange = "selectDateRange";
-  static const String startDate = "startDate";
-  static const String endDate = "endDate";
-  static const String selectDate = "selectDate";
-  static const String apply = "apply";
-  static const String downloadExcel = "downloadExcel";
-  // Order Status
-  static const String statusPending = "statusPending";
-  static const String statusPreparing = "statusPreparing";
-  static const String statusReady = "statusReady";
-  static const String statusDelivered = "statusDelivered";
-  static const String statusCancelled = "statusCancelled";
-  static const String statusCompleted = "statusCompleted";
+      'Are You Sure You Want To Cancel This Order?';
+  static const String yesCancel = 'Yes Cancel';
 
-  // Symbols
+  static const String searchOrders = "Search Orders";
+  static const String dateRange = "Date Range";
+  static const String selectDateRange = "Select Date Range";
+  static const String startDate = "Start Date";
+  static const String endDate = "End Date";
+  static const String selectDate = "Select Date";
+  static const String apply = "Apply";
+  static const String downloadExcel = "Download Excel";
+
+  static const String statusPending = "Status Pending";
+  static const String statusPreparing = "Status Preparing";
+  static const String statusReady = "Status Ready";
+  static const String statusDelivered = "Status Delivered";
+  static const String statusCancelled = "Status Cancelled";
+  static const String statusCompleted = "Status Completed";
+
   static const String rupeeSymbol = '₹';
-  // Subscription Overlay
-  static const String subscriptionInactive = "subscriptionInactive";
+
+  static const String subscriptionInactive = "Subscription Inactive";
   static const String subscriptionInactiveMessage =
-      "Your subscription is currently inactive.\nPlease activate your plan to continue using all features.\nContact our support team.";
-  static const String viewSubscriptionPlans = "viewSubscriptionPlans";
-  // Order Details
-  static const String orderHash = "orderHash";
-  // static const String unknown = "unknown"; // Duplicate
-  static const String orderStatusHeader =
-      "Order Status"; // changed name to avoid conflict with OrderStatus enum usage context if any
-  static const String na = "na";
-  static const String noLocation = "noLocation";
-  // static const String paymentDetails = "paymentDetails"; // Duplicate check? paymentDetails at 582? Yes.
-  // static const String paid = "paid"; // Duplicate
-  // static const String pending = "pending"; // Duplicate
-  // static const String preparing = "preparing"; // Duplicate
-  // static const String ready = "ready"; // Duplicate
-  // static const String delivered = "delivered"; // Duplicate
-  // static const String completed = "completed"; // Duplicate
-  // static const String cancelled = "cancelled"; // Duplicate
+      "Your Subscription Is Currently Inactive.\nPlease Activate Your Plan To Continue Using All Features.\nContact Our Support Team.";
+  static const String viewSubscriptionPlans = "View Subscription Plans";
+
+  static const String orderHash = "Order Hash";
+  static const String orderStatusHeader = "Order Status";
+  static const String na = "Na";
+  static const String noLocation = "No Location";
   static const String locked = "(Locked)";
 
-  // Invoice Messages
-  static const String invoiceFetchedSuccess = 'invoiceFetchedSuccess';
-  static const String invoiceNotFound = 'invoiceNotFound';
-  static const String invoiceCreatedSuccess = "invoiceCreatedSuccess";
-  static const String invoiceGenerationFailed = 'invoiceGenerationFailed';
+  static const String invoiceFetchedSuccess = 'Invoice Fetched Success';
+  static const String invoiceNotFound = 'Invoice Not Found';
+  static const String invoiceCreatedSuccess = "Invoice Created Success";
+  static const String invoiceGenerationFailed = 'Invoice Generation Failed';
 
-  // Dashboard Widget
-  static const String ordersManagement = "ordersManagement";
-  static const String inventoryManagement = "inventoryManagement";
-  static const String salesSummary = "salesSummary";
-  static const String overviewOfPerformance = "overviewOfPerformance";
-  // static const String revenueBreakdown = "revenueBreakdown"; // Duplicate
-  static const String appliedCharges = "appliedCharges";
-  static const String bestPerformers = "bestPerformers";
-  static const String noSalesData = "noSalesData";
-  // static const String sold = "sold"; // Duplicate
-  static const String label = "label";
-  static const String close = "close";
-  static const String selectedImages = "selectedImages";
-  static const String labelHint = "labelHint";
-  static const String qtyHint = "qtyHint";
-  static const String priceHint = "priceHint";
-  static const String allStatus = "allStatus";
-  static const String tableColon = "tableColon";
-  static const String newOrderDefault = "newOrderDefault";
-  static const String viewProducts = "viewProducts";
-  static const String unknownItem = "unknownItem";
-  static const String updateProfileLogo = "updateProfileLogo";
-  static const String profileLogo = "profileLogo";
-  static const String saveLogo = "saveLogo";
-  static const String planEndDate = "planEndDate";
-  static const String editProfile = "editProfile";
-  static const String managePaymentQrCodes = "managePaymentQrCodes";
-  static const String getHelpAndSupport = "getHelpAndSupport";
-  static const String operatingHours = "operatingHours";
-  static const String language = "language";
-  static const String changeAppLanguage = "changeAppLanguage";
-  static const String selectLanguage = "selectLanguage";
-  static const String setBusinessHoursAndLogo = "setBusinessHoursAndLogo";
-  static const String viewAndEditProfile = "viewAndEditProfile";
-  static const String addCharge = "addCharge";
-  static const String chargeName = "chargeName";
-  static const String chargeNameHint = "chargeNameHint";
-  static const String chargeNameHintShort = "chargeNameHintShort";
-  static const String valueLabel = "valueLabel";
-  static const String remove = "remove";
+  static const String ordersManagement = "Orders Management";
+  static const String inventoryManagement = "Inventory Management";
+  static const String salesSummary = "Sales Summary";
+  static const String overviewOfPerformance = "Overview Of Performance";
+  static const String appliedCharges = "Applied Charges";
+  static const String bestPerformers = "Best Performers";
+  static const String noSalesData = "No Sales Data";
+  static const String label = "Label";
+  static const String close = "Close";
+  static const String selectedImages = "Selected Images";
+  static const String labelHint = "Label Hint";
+  static const String qtyHint = "Qty Hint";
+  static const String priceHint = "Price Hint";
+  static const String allStatus = "All Status";
+  static const String tableColon = "Table :";
+  static const String newOrderDefault = "New Order Default";
+  static const String viewProducts = "View Products";
+  static const String unknownItem = "Unknown Item";
+  static const String updateProfileLogo = "Update Profile Logo";
+  static const String profileLogo = "Profile Logo";
+  static const String saveLogo = "Save Logo";
+  static const String planEndDate = "Plan End Date";
+  static const String editProfile = "Edit Profile";
+  static const String managePaymentQrCodes = "Manage Payment Qr Codes";
+  static const String getHelpAndSupport = "Get Help And Support";
+  static const String operatingHours = "Operating Hours";
+  static const String language = "Language";
+  static const String changeAppLanguage = "Change App Language";
+  static const String selectLanguage = "Select Language";
+  static const String setBusinessHoursAndLogo = "Set Business Hours And Logo";
+  static const String viewAndEditProfile = "View And Edit Profile";
+  static const String addCharge = "Add Charge";
+  static const String chargeName = "Charge Name";
+  static const String chargeNameHint = "Charge Name Hint";
+  static const String chargeNameHintShort = "Charge Name Hint Short";
+  static const String valueLabel = "Value Label";
+  static const String remove = "Remove";
   static const String manageWeeklySchedule =
-      "Manage your restaurant's weekly schedule";
-  static const String operation24x7 = "operation24x7";
-  static const String alwaysOpen = "alwaysOpen";
-  static const String alwaysOpenMessage = "alwaysOpenMessage";
-  static const String enable24x7Mode = "enable24x7Mode";
+      "Manage Your Restaurant's Weekly Schedule";
+  static const String operation24x7 = "Operation 24x7";
+  static const String alwaysOpen = "Always Open";
+  static const String alwaysOpenMessage = "Always Open Message";
+  static const String enable24x7Mode = "Enable 24x7 Mode";
   static const String alwaysOpenDescription =
-      "Your restaurant is set to operate 24/7. Custom weekly schedules are disabled.";
-  static const String weeklySchedule = "weeklySchedule";
-  static const String open = "open";
-  static const String closed = "closed";
-  static const String openingTime = "openingTime";
-  static const String closingTime = "closingTime";
-  static const String saveOperatingHours = "saveOperatingHours";
-  static const String tapToChangeLogo = "tapToChangeLogo";
-  static const String tableQrTheme = "tableQrTheme";
-  static const String customGradient = "customGradient";
-  static const String topColor = "topColor";
-  static const String bottomColor = "bottomColor";
+      "Your Restaurant Is Set To Operate 24/7. Custom Weekly Schedules Are Disabled.";
+  static const String weeklySchedule = "Weekly Schedule";
+  static const String open = "Open";
+  static const String closed = "Closed";
+  static const String openingTime = "Opening Time";
+  static const String closingTime = "Closing Time";
+  static const String saveOperatingHours = "Save Operating Hours";
+  static const String tapToChangeLogo = "Tap To Change Logo";
+  static const String tableQrTheme = "Table Qr Theme";
+  static const String customGradient = "Custom Gradient";
+  static const String topColor = "Top Color";
+  static const String bottomColor = "Bottom Color";
 
-  // Image Slider
-  static const String jarroTableOrdering = "jarroTableOrdering";
-  static const String scanBrowseOrder = "scanBrowseOrder";
-  static const String dineSmarter = "dineSmarter";
+  static const String jarroTableOrdering = "Jarro Table Ordering";
+  static const String scanBrowseOrder = "Scan Browse Order";
+  static const String dineSmarter = "Dine Smarter";
   static const String skipWaitingOrder =
-      "Skip waiting — order directly from your seat";
-  static const String payFromTable = "payFromTable";
-  static const String securePayments = "securePayments";
-  static const String kitchenGetsOrder = "kitchenGetsOrder";
-  static const String fasterService = "fasterService";
-  static const String applyGradient = "applyGradient";
+      "Skip Waiting — Order Directly From Your Seat";
+  static const String payFromTable = "Pay From Table";
+  static const String securePayments = "Secure Payments";
+  static const String kitchenGetsOrder = "Kitchen Gets Order";
+  static const String fasterService = "Faster Service";
+  static const String applyGradient = "Apply Gradient";
 
-  // Support Screen
-  static const String supportPhone = "supportPhone";
+  static const String supportPhone = "Support Phone";
   static const String supportEmail = "contact@vsafesoftware.com";
-  static const String whatsappNumber = "whatsappNumber";
-  static const String help247 = "help247";
-  static const String phoneSupport = "phoneSupport";
+  static const String whatsappNumber = "Whatsapp Number";
+  static const String help247 = "Help 247";
+  static const String phoneSupport = "Phone Support";
   static const String callUsAnytime =
-      "Call us anytime for immediate assistance";
-  static const String callUsAnytimeShort = "callUsAnytimeShort";
-  static const String whatsAppChat = "whatsAppChat";
-  static const String quickResponseWhatsApp = "quickResponseWhatsApp";
-  static const String emailSupport = "emailSupport";
-  static const String sendDetailedQueries = "sendDetailedQueries";
-  static const String phone = "phone";
-  static const String chatNow = "chatNow";
-  static const String quickResponse = "quickResponse";
-  static const String sendMail = "sendMail";
-  static const String detailedQueries = "detailedQueries";
-  static const String couldNotInitiateCall = "couldNotInitiateCall";
-  static const String couldNotOpenWhatsApp = "couldNotOpenWhatsApp";
-  static const String couldNotOpenEmail = "couldNotOpenEmail";
-  static const String emailSubject = "emailSubject";
-  static const String emailBody = "emailBody";
+      "Call Us Anytime For Immediate Assistance";
+  static const String callUsAnytimeShort = "Call Us Anytime Short";
+  static const String whatsAppChat = "Whats App Chat";
+  static const String quickResponseWhatsApp = "Quick Response Whats App";
+  static const String emailSupport = "Email Support";
+  static const String sendDetailedQueries = "Send Detailed Queries";
+  static const String phone = "Phone";
+  static const String chatNow = "Chat Now";
+  static const String quickResponse = "Quick Response";
+  static const String sendMail = "Send Mail";
+  static const String detailedQueries = "Detailed Queries";
+  static const String couldNotInitiateCall = "Could Not Initiate Call";
+  static const String couldNotOpenWhatsApp = "Could Not Open Whats App";
+  static const String couldNotOpenEmail = "Could Not Open Email";
+  static const String emailSubject = "Email Subject";
+  static const String emailBody = "Email Body";
 
-  // Admin Info Widget
-  static const String contactInformation = "contactInformation";
-  static const String edit = "edit";
-  static const String emailAddress = "emailAddress";
-  // static const String mobileNumber = "mobileNumber"; // Already exists
-  static const String joinedOn = "joinedOn";
-  static const String lastUpdated = "lastUpdated";
-  static const String activeStatus =
-      "ACTIVE"; // Uppercase to match existing usage
-  static const String currentPlanDetails = "currentPlanDetails";
-  static const String planType = "planType";
-  static const String expiryDate = "expiryDate";
-  static const String plan = "plan";
-  static const String forYourRestaurant = "forYourRestaurant";
-  static const String percentOff = "percentOff";
-  static const String title = "title";
-  static const String content = "content";
+  static const String contactInformation = "Contact Information";
+  static const String edit = "Edit";
+  static const String emailAddress = "Email Address";
+  static const String joinedOn = "Joined On";
+  static const String lastUpdated = "Last Updated";
+  static const String activeStatus = "ACTIVE";
+  static const String currentPlanDetails = "Current Plan Details";
+  static const String planType = "Plan Type";
+  static const String expiryDate = "Expiry Date";
+  static const String plan = "Plan";
+  static const String forYourRestaurant = "For Your Restaurant";
+  static const String percentOff = "Percent Off";
+  static const String title = "Title";
+  static const String content = "Content";
 
-  // Tables Widget
-  static const String noTablesFoundTitle = "noTablesFoundTitle";
+  static const String noTablesFoundTitle = "No Tables Found Title";
   static const String addTablesToStart =
-      "Add tables to start managing your restaurant seating";
-  static const String preview = "preview";
-  static const String tablePreview = "tablePreview";
-  static const String pricePerHourOptional = 'pricePerHourOptional';
-  static const String enterPricePerHour = 'enterPricePerHour';
-  static const String amenitiesOptional = 'amenitiesOptional';
-  static const String pleaseEnterTableNumber = "pleaseEnterTableNumber";
-  static const String pleaseSelectTableStatus = "pleaseSelectTableStatus";
-  static const String pleaseEnterValidCapacity = "pleaseEnterValidCapacity";
-  static const String itemTotal = "itemTotal";
-  static const String toPay = "toPay";
-  static const String charge = "charge";
-// jarro user side My Cart oder timer card
-  static const String waiting = "waiting";
-  static const String waitingforconfirmation = "waitingforconfirmation";
+      "Add Tables To Start Managing Your Restaurant Seating";
+  static const String preview = "Preview";
+  static const String tablePreview = "Table Preview";
+  static const String pricePerHourOptional = 'Price Per Hour Optional';
+  static const String enterPricePerHour = 'Enter Price Per Hour';
+  static const String amenitiesOptional = 'Amenities Optional';
+  static const String pleaseEnterTableNumber = "Please Enter Table Number";
+  static const String pleaseSelectTableStatus = "Please Select Table Status";
+  static const String pleaseEnterValidCapacity = "Please Enter Valid Capacity";
+  static const String itemTotal = "Item Total";
+  static const String toPay = "To Pay";
+  static const String charge = "Charge";
+
+  static const String waiting = "Waiting";
+  static const String waitingforconfirmation = "Waiting For Confirmation";
   static const String restaurantConfirmOrderSoon =
-      "Restaurant will confirm your order soon";
-  static const String soon = "soon";
-  static const String almostReady = "almostReady";
-  static const String onTime = "onTime";
-  static const String almostReadyForDelivery = "almostReadyForDelivery";
-  static const String preparingYourFood = "preparingYourFood";
-  static const String justaFewMoreMoments = "justaFewMoreMoments";
+      "Restaurant Will Confirm Your Order Soon";
+  static const String soon = "Soon";
+  static const String almostReady = "Almost Ready";
+  static const String onTime = "On Time";
+  static const String almostReadyForDelivery = "Almost Ready For Delivery";
+  static const String preparingYourFood = "Preparing Your Food";
+  static const String justaFewMoreMoments = "Just A Few More Moments";
   static const String chefsWorkingMagicOrder =
-      "Chefs are working magic on your order";
-  static const String viewGuidelines = "viewGuidelines";
-  static const String mins = "mins";
+      "Chefs Are Working Magic On Your Order";
+  static const String viewGuidelines = "View Guidelines";
+  static const String mins = "Mins";
 
-  // cart_bottom screen
-  static const String itemsAdded = "itemsAdded";
+  static const String itemsAdded = "Items Added";
   static const String woohooItemAdded =
-      "Woohoo! Item added, let’s get this feast started 🍽️";
+      "Woohoo! Item Added, Let’s Get This Feast Started 🍽️";
 
-  static const String orderPending = "orderPending";
-  static const String orderPreparing = "orderPreparing";
-  static const String orderReady = "orderReady";
-  static const String orderDeliveredSingular = "orderDeliveredSingular";
-  static const String orderDeliveredPlural = "orderDeliveredPlural";
-  static const String payNow = "payNow";
+  static const String orderPending = "Order Pending";
+  static const String orderPreparing = "Order Preparing";
+  static const String orderReady = "Order Ready";
+  static const String orderDeliveredSingular = "Order Delivered Singular";
+  static const String orderDeliveredPlural = "Order Delivered Plural";
+  static const String payNow = "Pay Now";
 
   static const String hangTightMessage =
-      "Hang tight… your feast is about to begin 🍴";
+      "Hang Tight… Your Feast Is About To Begin 🍴";
   static const String cookingProgressMessage =
-      "Cooking in progress… yummy vibes loading 😋";
-  static const String allSetMessage = "allSetMessage";
-  static const String pendingProcessMessage = "pendingProcessMessage";
-  static const String paymentMessage = "paymentMessage";
-  static const String orderCancelledMessage = "orderCancelledMessage";
-  static const String orderTotal = "orderTotal";
-  static const String minsLowerCase = "mins";
-  static const String min = "min";
-  static const String fullMenu = "fullMenu";
-  static const String variant = "variant";
-  static const String action = "action";
-  static const String selectAny1 = "selectAny1";
-  static const String loading = "loading";
-  static const String searchMenuItems = "searchMenuItems";
-  static const String selectADifferentVariant = "selectADifferentVariant";
+      "Cooking In Progress… Yummy Vibes Loading 😋";
+  static const String allSetMessage = "All Set Message";
+  static const String pendingProcessMessage = "Pending Process Message";
+  static const String paymentMessage = "Payment Message";
+  static const String orderCancelledMessage = "Order Cancelled Message";
+  static const String orderTotal = "Order Total";
+  static const String minsLowerCase = "Mins";
+  static const String min = "Min";
+  static const String fullMenu = "Full Menu";
+  static const String variant = "Variant";
+  static const String action = "Action";
+  static const String selectAny1 = "Select Any 1";
+  static const String loading = "Loading";
+  static const String searchMenuItems = "Search Menu Items";
+  static const String selectADifferentVariant = "Select A Different Variant";
   static const String tryChangingCategory =
-      "Try changing the category or search for something else";
-  static const String filtersAndSorting = "filtersAndSorting";
-  static const String sortBy = "sortBy";
-  static const String rating = "rating";
-  static const String offers = "offers";
-  static const String restaurantRating = "restaurantRating";
-  static const String showResults = "showResults";
-  static const String notifications = "notifications";
-  static const String noNotifications = "noNotifications";
-  static const String notification = "notification";
-  static const String newLabel = "newLabel";
-  static const String delete = "delete";
-  static const String deleteNotification = "deleteNotification";
+      "Try Changing The Category Or Search For Something Else";
+  static const String filtersAndSorting = "Filters And Sorting";
+  static const String sortBy = "Sort By";
+  static const String rating = "Rating";
+  static const String offers = "Offers";
+  static const String restaurantRating = "Restaurant Rating";
+  static const String showResults = "Show Results";
+  static const String notifications = "Notifications";
+  static const String noNotifications = "No Notifications";
+  static const String notification = "Notification";
+  static const String newLabel = "New Label";
+  static const String delete = "Delete";
+  static const String deleteNotification = "Delete Notification";
   static const String deleteNotificationConfirmation =
-      "Are you sure you want to delete this notification?";
+      "Are You Sure You Want To Delete This Notification?";
   static const String placeTheQrCodeInsideTheBoxToScan =
-      "Place the QR code inside the box to scan";
+      "Place The Qr Code Inside The Box To Scan";
 
-  // User Payment Screen
-  static const String payAtCounterHindi = 'payAtCounterHindi';
-  static const String payAtCounter = 'payAtCounter';
-  static const String defaultRestaurantName = 'defaultRestaurantName';
+  static const String payAtCounterHindi = 'Pay At Counter Hindi';
+  static const String payAtCounter = 'Pay At Counter';
+  static const String defaultRestaurantName = 'Default Restaurant Name';
   static const String paymentVerifiedOrderCompleted =
       "Payment Verified - Order Completed";
-  static const String verificationPending = "verificationPending";
+  static const String verificationPending = "Verification Pending";
   static const String uploadScreenshotForVerification =
-      "Upload screenshot for verification";
-  static const String totalAmountToPay = "totalAmountToPay";
-  static const String selected = "selected";
-  static const String gallery = "gallery";
-  static const String camera = "camera";
-  static const String submitPayment = "submitPayment";
+      "Upload Screenshot For Verification";
+  static const String totalAmountToPay = "Total Amount To Pay";
+  static const String selected = "Selected";
+  static const String gallery = "Gallery";
+  static const String camera = "Camera";
+  static const String submitPayment = "Submit Payment";
   static const String addAnyCommentsAboutYourPayment =
-      "Add any comments about your payment...";
-  static const String paymentVerifiedEmoji = "paymentVerifiedEmoji";
-  static const String paymentRejected = "paymentRejected";
-  static const String reason = "reason";
-  static const String loadingInvoice = "loadingInvoice";
-  static const String failedToLoadInvoice = "failedToLoadInvoice";
-  static const String viewInvoice = "viewInvoice";
-  static const String orderPlacedOn = "orderPlacedOn";
-  static const String guest = "guest";
-  static const String thankYouVisitAgain = "thankYouVisitAgain";
-  static const String generatingPdf = "generatingPdf";
-  static const String invoiceFilenamePrefix = "invoice_";
-  static const String receipt = "receipt";
-  static const String failedToShareInvoice = "failedToShareInvoice";
-  static const String downloading = "downloading";
-  static const String invoiceDownloaded = "invoiceDownloaded";
-  static const String paymentMode = "paymentMode";
-  static const String itemUpper = "itemUpper";
-  static const String qtyUpper = "qtyUpper";
-  static const String rateUpper = "rateUpper";
-  static const String totalUpper = "totalUpper";
-  static const String dateTimeFormat = 'dateTimeFormat';
-  static const String failedToGeneratePdf = "failedToGeneratePdf";
+      "Add Any Comments About Your Payment...";
+  static const String paymentVerifiedEmoji = "Payment Verified Emoji";
+  static const String paymentRejected = "Payment Rejected";
+  static const String reason = "Reason";
+  static const String loadingInvoice = "Loading Invoice";
+  static const String failedToLoadInvoice = "Failed To Load Invoice";
+  static const String viewInvoice = "View Invoice";
+  static const String orderPlacedOn = "Order Placed On";
+  static const String guest = "Guest";
+  static const String thankYouVisitAgain = "Thank You Visit Again";
+  static const String generatingPdf = "Generating Pdf";
+  static const String invoiceFilenamePrefix = "Invoice_";
+  static const String receipt = "Receipt";
+  static const String failedToShareInvoice = "Failed To Share Invoice";
+  static const String downloading = "Downloading";
+  static const String invoiceDownloaded = "Invoice Downloaded";
+  static const String paymentMode = "Payment Mode";
+  static const String itemUpper = "Item";
+  static const String qtyUpper = "Qty";
+  static const String rateUpper = "Rate";
+  static const String totalUpper = "Total";
+  static const String dateTimeFormat = 'Date Time Format';
+  static const String failedToGeneratePdf = "Failed To Generate Pdf";
 
-  // User Drawer
-  static const String guestUser = "guestUser";
-  static const String notAvailableFull = "notAvailableFull";
-  static const String yourBills = "yourBills";
-  static const String about = "about";
-  static const String appVersion = "appVersion";
-  static const String receiveNotificationsSuffix = "receiveNotificationsSuffix";
-  static const String aboutJarro = "aboutJarro";
+  static const String guestUser = "Guest User";
+  static const String notAvailableFull = "Not Available Full";
+  static const String yourBills = "Your Bills";
+  static const String about = "About";
+  static const String appVersion = "App Version";
+  static const String receiveNotificationsSuffix =
+      "Receive Notifications Suffix";
+  static const String aboutJarro = "About Jarro";
   static const String jarroTagline =
-      "JARRo - Your Digital Restaurant Companion";
+      "Jarro - Your Digital Restaurant Companion";
   static const String aboutDescription =
-      "Scan, Order, and Enjoy!\n\nMaking dining experiences seamless and delightful.";
-  static const String copyrightText = "copyrightText";
-  static const String preparingInvoice = "preparingInvoice";
-  static const String sendingInvoiceViaWhatsApp = "sendingInvoiceViaWhatsApp";
-  static const String pleaseBothNameMob = "pleaseBothNameMob";
-  static const String pleaseValidMobile = "pleaseValidMobile";
-  static const String invoices = "invoices";
-  static const String itemsOutOfStock = "itemsOutOfStock";
-  static const String itemsNoLongerAvailable = "itemsNoLongerAvailable";
-  static const String removeAllUnavailable = "removeAllUnavailable";
-  static const String filters = "filters";
-  static const String clearFilter = "clearFilter";
-  static const String orderCancelled = "orderCancelled";
+      "Scan, Order, And Enjoy!\n\nMaking Dining Experiences Seamless And Delightful.";
+  static const String copyrightText = "Copyright Text";
+  static const String preparingInvoice = "Preparing Invoice";
+  static const String sendingInvoiceViaWhatsApp =
+      "Sending Invoice Via Whats App";
+  static const String pleaseBothNameMob = "Please Both Name Mob";
+  static const String pleaseValidMobile = "Please Valid Mobile";
+  static const String invoices = "Invoices";
+  static const String itemsOutOfStock = "Items Out Of Stock";
+  static const String itemsNoLongerAvailable = "Items No Longer Available";
+  static const String removeAllUnavailable = "Remove All Unavailable";
+  static const String filters = "Filters";
+  static const String clearFilter = "Clear Filter";
+  static const String orderCancelled = "Order Cancelled";
   static const String paymentVerifiedAndInvoiceGenerated =
-      "paymentVerifiedAndInvoiceGenerated";
-  static const String rateYourOrder = "rateYourOrder";
-  static const String anySuggestions = "anySuggestions";
-  static const String tellUsMore = "tellUsMore";
-  static const String customerFeedbackSubtitle = "customerFeedbackSubtitle";
-  static const String searchFilters = "searchFilters";
-  static const String overallExperience = "overallExperience";
-  static const String veryGood = "veryGood";
-  static const String average = "average";
-  static const String manageRestaurantSubtitle = "manageRestaurantSubtitle";
-  static const String unknownUser = "unknownUser";
-  static const String unknownDate = "unknownDate";
-  static const String below100 = "below100";
-  static const String between100And300 = "between100And300";
-  static const String between300And500 = "between300And500";
-  static const String above500 = "above500";
-  static const String rating4_5Above = "rating4_5Above";
-  static const String rating4_0Above = "rating4_0Above";
-  static const String rating3_0Above = "rating3_0Above";
-  static const String rating2_0Above = "rating2_0Above";
-  static const String under15Mins = "under15Mins";
-  static const String between15And30Mins = "between15And30Mins";
-  static const String between30And45Mins = "between30And45Mins";
-  static const String above45Mins = "above45Mins";
-  static const String availability = "availability";
-  static const String search = "search";
+      "Payment Verified And Invoice Generated";
+  static const String rateYourOrder = "Rate Your Order";
+  static const String anySuggestions = "Any Suggestions";
+  static const String tellUsMore = "Tell Us More";
+  static const String customerFeedbackSubtitle = "Customer Feedback Subtitle";
+  static const String searchFilters = "Search Filters";
+  static const String overallExperience = "Overall Experience";
+  static const String veryGood = "Very Good";
+  static const String average = "Average";
+  static const String manageRestaurantSubtitle = "Manage Restaurant Subtitle";
+  static const String unknownUser = "Unknown User";
+  static const String unknownDate = "Unknown Date";
+  static const String below100 = "Below 100";
+  static const String between100And300 = "Between 100 And 300";
+  static const String between300And500 = "Between 300 And 500";
+  static const String above500 = "Above 500";
+  static const String rating4_5Above = "Rating 4.5 Above";
+  static const String rating4_0Above = "Rating 4.0 Above";
+  static const String rating3_0Above = "Rating 3.0 Above";
+  static const String rating2_0Above = "Rating 2.0 Above";
+  static const String under15Mins = "Under 15 Mins";
+  static const String between15And30Mins = "Between 15 And 30 Mins";
+  static const String between30And45Mins = "Between 30 And 45 Mins";
+  static const String above45Mins = "Above 45 Mins";
+  static const String availability = "Availability";
+  static const String search = "Search";
 }
