@@ -130,7 +130,7 @@ class OrderHistory {
         "specialInstructions": specialInstructions,
         "charges": charges?.toJson(),
         "payment": payment?.toJson(),
-        "status": status,
+        "status": status?.stringValue,
         "timeStamp": timeStamp?.toJson(),
         "createdAt": createdAt?.toIso8601String(),
         "updatedAt": updatedAt?.toIso8601String(),

@@ -12,6 +12,7 @@ Widget orderMenuCard(Counts counts) {
         children: [
           OrderCard(
             title: OrderStatus.pending.label,
+            status: OrderStatus.pending,
             count: counts.pending.toString(),
             icon: Icons.access_time_rounded,
             color: AppColors.purple,
@@ -20,6 +21,7 @@ Widget orderMenuCard(Counts counts) {
           horizontalSpace10,
           OrderCard(
             title: OrderStatus.preparing.label,
+            status: OrderStatus.preparing,
             count: counts.preparing.toString(),
             icon: Icons.restaurant_menu_rounded,
             color: AppColors.orange,
@@ -28,6 +30,7 @@ Widget orderMenuCard(Counts counts) {
           horizontalSpace10,
           OrderCard(
             title: OrderStatus.ready.label,
+            status: OrderStatus.ready,
             count: counts.ready.toString(),
             icon: Icons.dinner_dining_rounded,
             color: AppColors.dangerRed,
@@ -36,6 +39,7 @@ Widget orderMenuCard(Counts counts) {
           horizontalSpace10,
           OrderCard(
             title: OrderStatus.delivered.label,
+            status: OrderStatus.delivered,
             count: counts.delivered.toString(),
             icon: Icons.delivery_dining_rounded,
             color: AppColors.accentBlue,
@@ -44,6 +48,7 @@ Widget orderMenuCard(Counts counts) {
           horizontalSpace10,
           OrderCard(
             title: OrderStatus.completed.label,
+            status: OrderStatus.completed,
             count: counts.completed.toString(),
             icon: Icons.check_circle_rounded,
             color: AppColors.successGreen,
@@ -52,6 +57,7 @@ Widget orderMenuCard(Counts counts) {
           horizontalSpace10,
           OrderCard(
             title: OrderStatus.cancelled.label,
+            status: OrderStatus.cancelled,
             count: counts.cancelled.toString(),
             icon: Icons.cancel_rounded,
             color: AppColors.red,
@@ -65,6 +71,7 @@ Widget orderMenuCard(Counts counts) {
 
 class OrderCard extends StatelessWidget {
   final String title, count;
+  final OrderStatus status;
   final IconData icon;
   final Color color;
   final Color bgColor;
@@ -72,6 +79,7 @@ class OrderCard extends StatelessWidget {
   const OrderCard({
     super.key,
     required this.title,
+    required this.status,
     required this.count,
     required this.icon,
     required this.color,
@@ -81,7 +89,6 @@ class OrderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<AdminOrderController>();
-    final status = OrderStatusX.fromString(title.toLowerCase());
 
     return Obx(() {
       final isSelected = controller.selectedStatus.value == status;

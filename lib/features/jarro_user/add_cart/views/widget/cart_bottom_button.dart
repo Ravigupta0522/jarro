@@ -107,8 +107,13 @@ class OrderStatusBottomButton extends StatelessWidget {
                 _arrowIcon(),
               ],
             ),
-            verticalSpace5,
-            Text(_getMessageText(orderStatus), style: f12RegularWhite),
+            verticalSpace2,
+            Text(
+              _getMessageText(orderStatus),
+              style: f12RegularWhite,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ],
         ),
       );

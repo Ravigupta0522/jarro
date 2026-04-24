@@ -292,7 +292,7 @@ class UserOrderController extends GetxController with WidgetsBindingObserver {
     isCategoryListRequired = true;
     getMenuList();
     await orderHistoryController.getOrderHistory(
-        restaurantId: res.table?.restaurant?.id);
+        isFirstTime: true, restaurantId: res.table?.restaurant?.id);
     _checkAndSetParentOrderId();
 
     // Show table charge dialog if price per hour exists
