@@ -27,7 +27,7 @@ class OrderHistoryController extends GetxController {
         final localData = await LocalDatabaseService.instance.getOrderHistory(restaurantId);
         if (localData != null) {
           final res = OrderHistoryResponse.fromJson(localData);
-          _handleOrderHistory(res, isFirstTime);
+          _handleOrderHistory(res, isFirstTime, fromLocalCache: true);
           syncController.setStatus(SyncStatus.partiallySynced);
         }
       }
@@ -53,7 +53,8 @@ class OrderHistoryController extends GetxController {
     }
   }
 
-  void _handleOrderHistory(OrderHistoryResponse res, bool isFirstTime) {
+  void _handleOrderHistory(OrderHistoryResponse res, bool isFirstTime,
+      {bool fromLocalCache = false}) {
     final orders = res.orders ?? [];
 
     if (orders.isEmpty) {
@@ -83,7 +84,11 @@ class OrderHistoryController extends GetxController {
 
     if (shouldShowDialog && isFirstTime) {
       if (handleOrderStatusDialog(latestOrder)) {
-        _shownOrderStatus.add(key);
+        // Only mark as shown when coming from API (not local cache)
+        // so that if local cache fires first, the API response can still show the dialog
+        if (!fromLocalCache) {
+          _shownOrderStatus.add(key);
+        }
 
         if (latestOrder.status == OrderStatus.delivered ||
             latestOrder.status == OrderStatus.cancelled ||

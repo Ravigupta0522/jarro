@@ -19,8 +19,8 @@ class DashboardController extends GetxController {
     if (!kDebugMode) {
       prmData = Uri.base.queryParameters['data'];
     } else {
-      // comment this line to open admin panel
-      //prmData = '322023439939408761575399';
+      //comment this line to open admin panel
+      prmData = '322023439939408761575399';
     }
 
     if (StorageService().accessToken != null) {
@@ -56,7 +56,7 @@ class DashboardController extends GetxController {
     final syncController = Get.find<SyncController>();
     try {
       loading(true);
-      
+
       // 1. Try loading from local database first
       final localData = await LocalDatabaseService.instance.getInventory();
       if (localData != null) {
@@ -69,7 +69,7 @@ class DashboardController extends GetxController {
         syncController.setStatus(SyncStatus.syncing);
         final response = await apiService.getInventory();
         inventoryData(response);
-        
+
         // 3. Save to local database
         await LocalDatabaseService.instance.saveInventory(response.toJson());
         syncController.setStatus(SyncStatus.synced);

@@ -14,7 +14,31 @@ subprojects {
     afterEvaluate { project ->
         if (project.hasProperty("android")) {
             project.android {
-                compileSdkVersion 34
+                compileSdkVersion 35
+                // AGP 8.x requires namespace — set it from AndroidManifest if missing
+                if (it.namespace == null) {
+                    def manifestFile = project.file("src/main/AndroidManifest.xml")
+                    if (manifestFile.exists()) {
+                        def parsedManifest = new XmlParser().parse(manifestFile)
+                        def packageName = parsedManifest.attribute('package')
+                        if (packageName) {
+                            it.namespace = packageName
+                        }
+                    }
+                }
+            }
+        }
+        // Fix inconsistent JVM target across all subproject Kotlin tasks
+        project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+            kotlinOptions {
+                jvmTarget = "11"
+            }
+        }
+        // Match Java source/target to Kotlin JVM target
+        if (project.hasProperty("android")) {
+            project.android.compileOptions {
+                sourceCompatibility = JavaVersion.VERSION_11
+                targetCompatibility = JavaVersion.VERSION_11
             }
         }
     }
