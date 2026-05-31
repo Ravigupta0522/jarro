@@ -9,9 +9,7 @@ class LoginContent extends GetWidget<AuthController> {
     bool isMobile = Helpers.isMobile;
     return Container(
       height: double.infinity,
-      decoration: const BoxDecoration(
-        color: AppColors.background,
-      ),
+      decoration: const BoxDecoration(color: AppColors.background),
       child: Stack(
         children: [
           // Decorative circles in background
@@ -95,7 +93,8 @@ class LoginContent extends GetWidget<AuthController> {
                 left: 40,
                 right: 40,
                 top: isMobile ? 10 : 30,
-                bottom: (isMobile ? 10 : 30) +
+                bottom:
+                    (isMobile ? 10 : 30) +
                     MediaQuery.of(context).viewInsets.bottom,
               ),
               child: Column(
@@ -145,9 +144,7 @@ class LoginContent extends GetWidget<AuthController> {
         Text(
           AppStrings.manageRestaurantSubtitle.tr,
           textAlign: TextAlign.center,
-          style: f14RegularGrey.copyWith(
-            height: 1.5,
-          ),
+          style: f14RegularGrey.copyWith(height: 1.5),
         ),
       ],
     );
@@ -161,26 +158,22 @@ class LoginContent extends GetWidget<AuthController> {
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
             AppStrings.userName.tr,
-            style: f14BoldBlack.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: f14BoldBlack.copyWith(color: AppColors.textSecondary),
           ),
         ),
         Container(
           decoration: BoxDecoration(
             color: AppColors.white,
-            borderRadius:
-                BorderRadius.circular(10), // Standard: 10px from guide
-            border: Border.all(
-              color: AppColors.border,
-              width: 1,
-            ),
+            borderRadius: BorderRadius.circular(
+              10,
+            ), // Standard: 10px from guide
+            border: Border.all(color: AppColors.border, width: 1),
             boxShadow: [
               BoxShadow(
                 color: AppColors.black.withOpacity(0.02),
                 blurRadius: 4,
                 offset: const Offset(0, 2),
-              )
+              ),
             ],
           ),
           child: TextField(
@@ -215,27 +208,23 @@ class LoginContent extends GetWidget<AuthController> {
           padding: const EdgeInsets.only(left: 4, bottom: 8),
           child: Text(
             AppStrings.password.tr,
-            style: f14BoldBlack.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: f14BoldBlack.copyWith(color: AppColors.textSecondary),
           ),
         ),
         Obx(
           () => Container(
             decoration: BoxDecoration(
               color: AppColors.white,
-              borderRadius:
-                  BorderRadius.circular(10), // Standard: 10px from guide
-              border: Border.all(
-                color: AppColors.border,
-                width: 1,
-              ),
+              borderRadius: BorderRadius.circular(
+                10,
+              ), // Standard: 10px from guide
+              border: Border.all(color: AppColors.border, width: 1),
               boxShadow: [
                 BoxShadow(
                   color: AppColors.black.withOpacity(0.02),
                   blurRadius: 4,
                   offset: const Offset(0, 2),
-                )
+                ),
               ],
             ),
             child: TextField(
@@ -298,9 +287,7 @@ class LoginContent extends GetWidget<AuthController> {
               horizontalSpace8,
               Text(
                 AppStrings.rememberMe.tr,
-                style: f13RegularGrey.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+                style: f13RegularGrey.copyWith(color: AppColors.textSecondary),
               ),
             ],
           ),
@@ -332,10 +319,7 @@ class LoginContent extends GetWidget<AuthController> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         gradient: LinearGradient(
-          colors: [
-            AppColors.primary,
-            AppColors.primary.withOpacity(0.9),
-          ],
+          colors: [AppColors.primary, AppColors.primary.withOpacity(0.9)],
         ),
         boxShadow: [
           BoxShadow(
@@ -353,9 +337,7 @@ class LoginContent extends GetWidget<AuthController> {
           child: Center(
             child: Text(
               AppStrings.signIn.tr,
-              style: f16BoldWhite.copyWith(
-                letterSpacing: 0.5,
-              ),
+              style: f16BoldWhite.copyWith(letterSpacing: 0.5),
             ),
           ),
         ),
