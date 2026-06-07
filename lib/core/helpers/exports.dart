@@ -10,7 +10,7 @@ export 'package:flutter/services.dart';
 export 'package:vfoods/firebase_options.dart';
 export 'package:vfoods/core/common/theme/textstyle.dart';
 export 'package:vfoods/core/helpers/app_strings.dart';
-export 'package:vfoods/core/helpers/constants.dart';
+export 'package:vfoods/core/helpers/app_constants.dart';
 export 'package:vfoods/core/common/widgets/buttons.dart';
 export 'package:vfoods/core/common/widgets/confirmation_dialog.dart';
 export 'package:vfoods/core/common/widgets/textfield.dart';
@@ -47,4 +47,3 @@ export 'package:vfoods/core/common/widgets/empty_state_widget.dart';
 export 'package:vfoods/features/admin/manual_bill/views/widgets/compact_text_field.dart';
 export 'package:vfoods/core/common/widgets/hover_widget.dart';
 export 'package:vfoods/core/common/controllers/sync_controller.dart';
-

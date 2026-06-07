@@ -59,6 +59,13 @@ class MyApp extends StatelessWidget {
       fallbackLocale: const Locale('en', 'US'),
       title: AppStrings.appName.tr,
       home: const SplashScreen(),
+      initialRoute: '/',
+      getPages: [
+        GetPage(name: '/', page: () => const SplashScreen()),
+        GetPage(name: '/JarroHomeScreen', page: () => const SplashScreen()),
+        GetPage(name: '/LoginScreen', page: () => const SplashScreen()),
+        GetPage(name: '/AdminDashboardScreen', page: () => const SplashScreen()),
+      ],
       initialBinding: BindingsBuilder(() {
         Get.put(SyncController(), permanent: true);
         Get.put(AuthController(), permanent: true);

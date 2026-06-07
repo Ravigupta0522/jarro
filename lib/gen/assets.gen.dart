@@ -61,20 +61,20 @@ class $AssetsIconsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
-        burger,
-        cheaf,
-        dLogo,
-        emptyMenu,
-        emptyOrders,
-        emptyState,
-        emptyTables,
-        logo,
-        pizza,
-        poster1,
-        poster2,
-        poster3,
-        poster4
-      ];
+    burger,
+    cheaf,
+    dLogo,
+    emptyMenu,
+    emptyOrders,
+    emptyState,
+    emptyTables,
+    logo,
+    pizza,
+    poster1,
+    poster2,
+    poster3,
+    poster4,
+  ];
 }
 
 class $AssetsLottieGen {
@@ -101,8 +101,13 @@ class $AssetsLottieGen {
       const LottieGenImage('assets/lottie/order_placed.json');
 
   /// List of all assets
-  List<LottieGenImage> get values =>
-      [coking, emptyCart, loading, notFound, orderPlaced];
+  List<LottieGenImage> get values => [
+    coking,
+    emptyCart,
+    loading,
+    notFound,
+    orderPlaced,
+  ];
 }
 
 class $AssetsSvgGen {
@@ -199,50 +204,50 @@ class $AssetsSvgGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [
-        forgotPasswordAmico,
-        mailSentRafiki,
-        addOrder,
-        analytics,
-        bell,
-        categories,
-        clock,
-        customerSupport,
-        delivered,
-        feedback,
-        foodProducts,
-        home,
-        inventory,
-        itemNotFound,
-        loginGirl,
-        manual,
-        newOrder,
-        notification,
-        order,
-        payment,
-        profile,
-        qrCode,
-        setNewPassword,
-        setting,
-        shopBag,
-        subscription,
-        tables
-      ];
+    forgotPasswordAmico,
+    mailSentRafiki,
+    addOrder,
+    analytics,
+    bell,
+    categories,
+    clock,
+    customerSupport,
+    delivered,
+    feedback,
+    foodProducts,
+    home,
+    inventory,
+    itemNotFound,
+    loginGirl,
+    manual,
+    newOrder,
+    notification,
+    order,
+    payment,
+    profile,
+    qrCode,
+    setNewPassword,
+    setting,
+    shopBag,
+    subscription,
+    tables,
+  ];
 }
 
 class Assets {
-  Assets._();
+  const Assets._();
 
+  static const String adiRegistration = 'assets/adi-registration.properties';
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsLottieGen lottie = $AssetsLottieGen();
   static const $AssetsSvgGen svg = $AssetsSvgGen();
+
+  /// List of all assets
+  static List<String> get values => [adiRegistration];
 }
 
 class AssetGenImage {
-  const AssetGenImage(
-    this._assetName, {
-    this.size,
-    this.flavors = const {},
-  });
+  const AssetGenImage(this._assetName, {this.size, this.flavors = const {}});
 
   final String _assetName;
 
@@ -270,7 +275,7 @@ class AssetGenImage {
     bool gaplessPlayback = true,
     bool isAntiAlias = false,
     String? package,
-    FilterQuality filterQuality = FilterQuality.low,
+    FilterQuality filterQuality = FilterQuality.medium,
     int? cacheWidth,
     int? cacheHeight,
   }) {
@@ -302,15 +307,8 @@ class AssetGenImage {
     );
   }
 
-  ImageProvider provider({
-    AssetBundle? bundle,
-    String? package,
-  }) {
-    return AssetImage(
-      _assetName,
-      bundle: bundle,
-      package: package,
-    );
+  ImageProvider provider({AssetBundle? bundle, String? package}) {
+    return AssetImage(_assetName, bundle: bundle, package: package);
   }
 
   String get path => _assetName;
@@ -319,17 +317,11 @@ class AssetGenImage {
 }
 
 class SvgGenImage {
-  const SvgGenImage(
-    this._assetName, {
-    this.size,
-    this.flavors = const {},
-  }) : _isVecFormat = false;
+  const SvgGenImage(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = false;
 
-  const SvgGenImage.vec(
-    this._assetName, {
-    this.size,
-    this.flavors = const {},
-  }) : _isVecFormat = true;
+  const SvgGenImage.vec(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = true;
 
   final String _assetName;
   final Size? size;
@@ -383,7 +375,8 @@ class SvgGenImage {
       placeholderBuilder: placeholderBuilder,
       semanticsLabel: semanticsLabel,
       excludeFromSemantics: excludeFromSemantics,
-      colorFilter: colorFilter ??
+      colorFilter:
+          colorFilter ??
           (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
       clipBehavior: clipBehavior,
       cacheColorFilter: cacheColorFilter,
@@ -396,10 +389,7 @@ class SvgGenImage {
 }
 
 class LottieGenImage {
-  const LottieGenImage(
-    this._assetName, {
-    this.flavors = const {},
-  });
+  const LottieGenImage(this._assetName, {this.flavors = const {}});
 
   final String _assetName;
   final Set<String> flavors;
@@ -416,11 +406,8 @@ class LottieGenImage {
     _lottie.LottieImageProviderFactory? imageProviderFactory,
     Key? key,
     AssetBundle? bundle,
-    Widget Function(
-      BuildContext,
-      Widget,
-      _lottie.LottieComposition?,
-    )? frameBuilder,
+    Widget Function(BuildContext, Widget, _lottie.LottieComposition?)?
+    frameBuilder,
     ImageErrorWidgetBuilder? errorBuilder,
     double? width,
     double? height,
@@ -430,6 +417,9 @@ class LottieGenImage {
     bool? addRepaintBoundary,
     FilterQuality? filterQuality,
     void Function(String)? onWarning,
+    _lottie.LottieDecoder? decoder,
+    _lottie.RenderCache? renderCache,
+    bool? backgroundLoading,
   }) {
     return _lottie.Lottie.asset(
       _assetName,
@@ -454,6 +444,9 @@ class LottieGenImage {
       addRepaintBoundary: addRepaintBoundary,
       filterQuality: filterQuality,
       onWarning: onWarning,
+      decoder: decoder,
+      renderCache: renderCache,
+      backgroundLoading: backgroundLoading,
     );
   }
 

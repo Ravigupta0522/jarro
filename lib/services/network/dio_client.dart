@@ -32,8 +32,10 @@ class DioClient {
         if (options.data is! dio.FormData) {
           options.headers["Content-Type"] = "application/json";
         }
-        options.headers["Authorization"] =
-            "Bearer ${StorageService().accessToken}";
+        final token = StorageService().accessToken;
+        if (token != null && token.isNotEmpty) {
+          options.headers["Authorization"] = "Bearer $token";
+        }
         DateTime startTime = DateTime.now();
         options.extra["startTime"] = startTime;
 
