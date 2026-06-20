@@ -241,28 +241,35 @@ class _OrderSearchBarWidgetState extends State<OrderSearchBarWidget>
                   "${controller.formatDisplayDate(endDate)}";
       final icon = startDate.isEmpty ? Icons.arrow_drop_down : Icons.close;
 
+      final datePickerWidget = HoverWidget(
+        onTap: () {
+          controller.searchFocusNode.unfocus();
+          startDate.isNotEmpty
+              ? controller.clearDateRange()
+              : _openDatePicker(context);
+        },
+        builder: (isHovered) => _filterContainer(
+          icon: Icons.calendar_today,
+          text: text,
+          trailingIcon: icon,
+          isHovered: isHovered,
+          isActive: startDate.isNotEmpty && !isTodaySelected,
+        ),
+      );
+
+      if (Helpers.isMobile) {
+        // Mobile: full Expanded width goes to the date button so text is readable.
+        // The button already shows "Today" as its label when today is selected.
+        return datePickerWidget;
+      }
+
+      // Tablet / Desktop: natural min size
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Today quick-filter chip
           _todayChip(isTodaySelected),
           const SizedBox(width: 6),
-          // Date range picker
-          HoverWidget(
-            onTap: () {
-              controller.searchFocusNode.unfocus();
-              startDate.isNotEmpty
-                  ? controller.clearDateRange()
-                  : _openDatePicker(context);
-            },
-            builder: (isHovered) => _filterContainer(
-              icon: Icons.calendar_today,
-              text: text,
-              trailingIcon: icon,
-              isHovered: isHovered,
-              isActive: startDate.isNotEmpty && !isTodaySelected,
-            ),
-          ),
+          datePickerWidget,
         ],
       );
     });
