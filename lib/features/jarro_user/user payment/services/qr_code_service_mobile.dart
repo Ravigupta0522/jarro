@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:vfoods/core/helpers/exports.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:saver_gallery/saver_gallery.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class QrCodeServiceMobile {
@@ -90,24 +90,28 @@ class QrCodeServiceMobile {
 
         if (status.isGranted || status.isLimited) {
           final timestamp = DateTime.now().millisecondsSinceEpoch;
-          final result = await ImageGallerySaver.saveImage(
+          final result = await SaverGallery.saveImage(
             imageBytes,
             quality: 100,
             name: 'qr_code_$timestamp',
+            androidRelativePath: "Pictures/QR",
+            androidExistNotSave: false,
           );
-          return result['isSuccess'] ?? false;
+          return result.isSuccess;
         } else {
           debugPrint("Permission denied");
           // On some devices ImageGallerySaver works without explicit permission (Scoped Storage)
           // So try one last time even if permission "denied" (generic fallback)
           try {
             final timestamp = DateTime.now().millisecondsSinceEpoch;
-            final result = await ImageGallerySaver.saveImage(
+            final result = await SaverGallery.saveImage(
               imageBytes,
               quality: 100,
               name: 'qr_code_$timestamp',
+              androidRelativePath: "Pictures/QR",
+              androidExistNotSave: false,
             );
-            return result['isSuccess'] ?? false;
+            return result.isSuccess;
           } catch (e) {
             return false;
           }

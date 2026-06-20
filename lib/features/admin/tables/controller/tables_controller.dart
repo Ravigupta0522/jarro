@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:saver_gallery/saver_gallery.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:io';
 import 'package:printing/printing.dart';
@@ -273,13 +273,15 @@ class TablesController extends GetxController {
         );
         Helpers.showSnackBar("QR sent for download!");
       } else {
-        final result = await ImageGallerySaver.saveImage(
+        final result = await SaverGallery.saveImage(
           pngBytes,
           quality: 100,
           name: "QR_${DateTime.now().millisecondsSinceEpoch}",
+          androidRelativePath: "Pictures/JARRO",
+          androidExistNotSave: false,
         );
 
-        if (result['isSuccess']) {
+        if (result.isSuccess) {
           Helpers.showSnackBar("QR saved to gallery!");
         } else {
           Helpers.showSnackBar("Failed to save QR");
